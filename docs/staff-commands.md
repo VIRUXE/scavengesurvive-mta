@@ -9,7 +9,7 @@ details); bans and warnings write theirs inside the `staff_ban` / `staff_warn` p
 | --- | --- | --- |
 | 1 | Game Master | `/a`, `/mute`, `/unmute`, `/warn`, `/kick`, `/idlekick`, `/announce` (upstream `/msg`), `/tell <player> <message>` (port-only, partial names), `/clearchat`, `/aliases`, `/serial`, `/history`, `/reports`, `/acmds` |
 | 2 | Moderator | `/duty`, `/goto`, `/get`, `/gotopos`, `/takeback`, `/freeze`, `/unfreeze`, `/ban`, `/unban`, `/banlist`, `/banned`, `/spec`, `/free`, `/nametags`, `/profile`, `/setmotd`, `/deletereports`, `/field`, `/gender`, `/replay` |
-| 3 | Administrator | `/di <radius>` (port-only: delete loose world items around you), `/whitelist`, `/ip`, `/setactive`, `/resetpassword`, `/adminlist`, `/heal [player]` (port-only: full hp, bleeding stopped, every wound and the wound infection removed), `/hunger <0-100> [player]` and `/thirst <0-100> [player]` (port-only: set the food or thirst bar, 100 is full; lowering it on an on-duty player is refused), `/delveh [vehicle id]` (alias `/dv`, port-only: delete a vehicle and its trunk by id, the one you sit in or the nearest within 10 m; the only way a sunk vehicle goes), `/veh <name|model>` (alias `/vehicle`: spawn a vehicle in front of you) and `/veh <get|goto|enter|owner|delete|respawn|reset|lock|unlock|removekey|destroy> [vehicle id]` (upstream `/vehicle`; the vehicle by id, the one you sit in or the nearest within 10 m; every action but `owner` needs duty below Lead (spawning does not); `owner` shows the vehicle's state, `reset` is `respawn`, and respawn refuses while an off-duty player stands by it) |
+| 3 | Administrator | `/di <radius>` (port-only: delete loose world items around you), `/whitelist`, `/ip`, `/setactive`, `/resetpassword`, `/adminlist`, `/heal [player]` (port-only: full hp, bleeding stopped, every wound and the wound infection removed), `/hunger <0-100> [player]` and `/thirst <0-100> [player]` (port-only: set the food or thirst bar, 100 is full; lowering it on an on-duty player is refused), `/delveh [vehicle id]` (alias `/dv`, port-only: delete a vehicle and its trunk by id, the one you sit in or the nearest within 10 m; the only way a sunk vehicle goes), `/veh` alone (alias `/vehicle`: the vehicle manager window, see below), `/veh <name|model>` (spawn a vehicle in front of you) and `/veh <get|goto|enter|owner|delete|respawn|reset|lock|unlock|removekey|destroy> [vehicle id]` (upstream `/vehicle`; the vehicle by id, the one you sit in or the nearest within 10 m; every action but `owner` and `history` needs duty below Lead (spawning does not); `owner` shows the vehicle's state, `reset` is `respawn`, and respawn refuses while an off-duty player stands by it), plus the port's own `/veh <history|unlockall|eject|flip|repair|refuel|engine|freeze|starter|trunk|glovebox> [vehicle id]`, `/veh <health|fuel> <n> [vehicle id]`, `/veh battery <charge|flat> [vehicle id]` and `/veh colour <a> <b> [vehicle id]` (`/veh help` lists them) |
 | 4 | Lead | `/players`, `/setadmin`, `/restart`, `/sc [type]` (supply crate here), `/wc` (weapons cache here), `/toxic` (where the toxic cloud is), `/toxic here` (form one over you), `/toxic cross` (send one across the map), `/toxic stop` (end it) |
 | 5 | Developer | everything above, `/setskill <skill> <0-1> [player]`, `/knockout <ms> [player]` (0 wakes up); the debug toggles live in the `dev` resource (`/sethp`, `/setfood`, `/setbleed`, `/weather` (a window: weather, who, for how long), `/additem` (items with contents, e.g. a Petrol Can, open the picker to choose liquid and amount), `/spawnveh`, `/rr`, `/move`, `/fly`) |
 | 0 | Player | `/report [name|near|killer] [reason]`, `/bug [description]`, `/issues` (level 2 deletes from the open report) |
@@ -33,6 +33,37 @@ and Escape for the two buttons. Players (level 0) get nothing from the key, as t
 `/acmds` has its own window (`client/commands.lua`): the commands of the player's level grouped under a section
 row per level, usage and description in columns, and a filter box that matches name, usage and description.
 Double-clicking a command (or **Open in panel**) opens the staff panel on that command's form.
+
+## Vehicle manager (`/veh`)
+
+`/veh` with no arguments opens a CEGUI window (`client/vehicles.lua`, server half in `server/vehicles.lua`) that
+replaces typing upstream's `/vehicle` subcommands. Level 3 like the command; the server checks level and duty on
+every request, the window itself grants nothing. It asks for the fleet again every 5 s while open, and the answer to
+each action shows on its status line as well as in chat.
+
+- **Fleet**: every world vehicle (id, type, health, fuel, lock, driver, distance, flags), filtered by text, category
+  and state (occupied, locked, wrecked, sunk, off its spawn point, spawned by staff, never used, flat battery, out
+  of fuel) and sorted by distance, id, type, health or fuel. It opens with the vehicle you sit in or the nearest
+  one selected. The selected vehicle's details: health, fuel, lock, whether a key or keypad is fitted (never the
+  codes), engine, battery and starter motor, body damage, armour, tow bar, colours, trunk and glovebox item counts,
+  spawn point, created and last used, position, and the last 30 enter/exit events (`vehicle_events`), which is the
+  port's answer to upstream's `owner`.
+- Buttons, each a `/veh` subcommand: go to, bring, enter (first free seat or a chosen one), eject all, flip upright,
+  to spawn point, spectate driver (`/spec`), lock, unlock, remove key, remove locks (key, chain and keypad), engine
+  on/off, freeze/release, repair fully (not a wreck), fill tank, charge or flatten battery, new starter, mark on map
+  (a blip that stays after the window closes), set health, set fuel, paint (two palette ids), history, open trunk
+  (from within 12 m), open glovebox (from a seat of that vehicle), set on fire and delete. Several rows can be
+  selected (Ctrl or Shift): every action but go to, bring, enter, spectate, engine, history, trunk and glovebox
+  then runs on all of them (at most 60) and is logged once with the count. Set on fire and delete ask first.
+- **Spawn**: every vehicle type (name, type name, model, category, size, tank, trunk) with a filter, and options for
+  fuel (% of the tank), health, colours, locked, how many (1 to 5, in a row to the right) and "put me in the driver
+  seat". Same rules as `/veh <name|model>`: 5 m in front of you, not in interiors, no spawn point.
+- **World**: the fleet's counts (against the cap, by state, by category), mark the Fleet list on the map, fill to
+  cap (Lead), delete all wrecks, delete all sunk vehicles (occupied ones are left), and respawn the whole fleet
+  (Developer, typed confirmation). Each asks first and needs duty below Lead.
+
+Every action logs `staff.actionTaken` and a `staff_actions` row as `veh <sub>`; repairs, battery charges, starter
+renewals and lock removals also log their own `vehicle.*` event in the `vehicles` resource.
 
 ## Rules carried over from upstream
 

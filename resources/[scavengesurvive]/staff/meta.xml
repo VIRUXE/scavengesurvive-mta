@@ -1,5 +1,5 @@
 <meta>
-    <info author="scavengesurvive-mta" type="script" name="staff" description="Staff commands by level (CEGUI panel and dialogs), reports, bans, whitelist, mute, freeze, spectate, duty" version="0.1.0"/>
+    <info author="scavengesurvive-mta" type="script" name="staff" description="Staff commands by level (CEGUI panel, dialogs and vehicle manager), reports, bans, whitelist, mute, freeze, spectate, duty" version="0.1.0"/>
     <min_mta_version server="1.6.0" client="1.6.0"/>
     <include resource="lib"/>
     <include resource="data"/>
@@ -15,6 +15,7 @@
     <file src="client/dialogs.lua"/>
     <file src="client/panel.lua"/>
     <file src="client/commands.lua"/>
+    <file src="client/vehicles.lua"/>
     <file src="shared/logic/staff.lua"/>
     <export function="getLevel" type="server"/>
     <export function="getMotd" type="server"/>
