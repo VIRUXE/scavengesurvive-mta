@@ -1,11 +1,17 @@
-"""The bin bags torn open: prop_models' binbag_open, rubbishbag_open and trashbag_open, and their binbags.txd.
+"""The bin bags, tied shut and torn open: box_models' wbox_binbag, wbox_rubbishbag and wbox_trashbag (the BinBag,
+RubbishBag and TrashBag items) and prop_models' binbag_open, rubbishbag_open and trashbag_open, with their textures.
 
     python -m tools.make_bags              textures, models, props.lua and meta.xml
-    python -m tools.make_bags txd          binbags.txd from the PNGs
-    python -m tools.make_bags models       the three dff and col (Blender + DragonFF)
-    python -m tools.make_bags preview DIR  renders of the three (texture times day prelight) into DIR
+    python -m tools.make_bags txd          binbags.txd and the closed bags' txds from the PNGs
+    python -m tools.make_bags models       the six dff and col (Blender + DragonFF)
+    python -m tools.make_bags preview DIR  renders of the six (texture times day prelight) into DIR
 
-items draws one of these in place of a BinBag, RubbishBag or TrashBag that was torn open (items/server/spill.lua,
+The closed bags (CLOSED: radius, height, seed) take the place of the parts tools/extract_world_boxes.py cut out of
+GTA's BlackBag models (tools/world_boxes.py PARTS `made`), same ids, file names, footprint and height: a full sack
+sitting on the ground, lumpy with what it holds, its plastic gathered in pleats up to a tied neck with the two ears
+of the knot above it, closed underneath since it is carried. Each brings bag_plastic in a TXD of its own name.
+
+items draws one of the torn ones in place of a BinBag, RubbishBag or TrashBag that was torn open (items/server/spill.lua,
 smallitems.lua TORN_BAG_MODELS). Each is modelled from nothing (BAGS: the closed bag's radius, the height the emptied
 sack slumps to, the compass angle its split side faces, a seed): a sack with its top torn off, standing as a crumpled,
 pleated wall round an open mouth, sagging to one side, and split down the other, where the wall lies flat on the
@@ -31,6 +37,27 @@ SOURCE = ROOT / "tools" / "data" / "bag_hd" / "binbags"
 TXD = "binbags"
 TEXTURES = {"bag_plastic": (512, 512), "bag_inside": (256, 256), "bag_torn": (256, 128)}
 SEGMENTS = 28
+BOX_FILES = ROOT / "resources" / "[scavengesurvive]" / "box_models" / "files"
+
+# file of box_models: radius (m), height with the knot (m), seed of its lumps and pleats
+CLOSED = {
+    "wbox_binbag": (0.46, 0.87, 21),
+    "wbox_rubbishbag": (0.46, 0.70, 22),
+    "wbox_trashbag": (0.38, 0.50, 23),
+}
+CLOSED_SEGMENTS = 20
+# A closed bag's rings from the ground to the tied neck: (radius, height) in units of its radius and height, how
+# deep the pleats cut there (of the radius) and the ring's day light
+CLOSED_RINGS = [
+    ((0.62, 0.00), 0.00, 0.13),
+    ((0.96, 0.09), 0.02, 0.17),
+    ((1.00, 0.30), 0.03, 0.24),
+    ((0.92, 0.52), 0.05, 0.30),
+    ((0.70, 0.71), 0.08, 0.34),
+    ((0.38, 0.83), 0.09, 0.33),
+    ((0.14, 0.89), 0.04, 0.27),
+    ((0.09, 0.92), 0.01, 0.24),
+]
 
 # name: port model id, radius of the closed bag (m), height the torn one slumps to (m), the compass angle (degrees
 # from +X) its split side faces, seed of its pleats and rags
@@ -174,6 +201,81 @@ def bag_mesh(name: str):
     return verts, faces
 
 
+def closed_mesh(name: str):
+    """A closed bag as bag_mesh gives the torn ones: verts and faces, every face of plastic."""
+    import random
+
+    radius, height, seed = CLOSED[name]
+    rnd = random.Random(seed)
+    phase = [rnd.uniform(0, 2 * math.pi) for _ in range(8)]
+    n = CLOSED_SEGMENTS
+    lean = (rnd.uniform(-0.08, 0.08), rnd.uniform(-0.08, 0.08))  # the neck sits off the middle
+
+    def pleat(a):
+        return 0.6 * math.sin(7 * a + phase[0]) + 0.4 * math.sin(11 * a + phase[1])
+
+    def lump(a, k):  # what is inside pushes the plastic out here and there
+        return 0.6 * math.sin(2 * a + phase[2] + 0.9 * k) + 0.4 * math.sin(3 * a + phase[3] - 0.7 * k)
+
+    verts, rings, lights, along = [], [], [], []
+    for k, ((r0, z0), cut, light) in enumerate(CLOSED_RINGS):
+        ring, ring_light = [], []
+        for j in range(n):
+            a = 2 * math.pi * j / n
+            fold = pleat(a)
+            bulge = 0.11 * lump(a, k) * (1.0 if 0 < k < 5 else 0.3)
+            r = r0 * (1.0 + bulge) + cut * fold
+            z = z0 * (1.0 + (0.05 * lump(a + 1.3, k) if 1 < k < 6 else 0.0))
+            up = min(1.0, z0 / 0.9)
+            ring.append(len(verts))
+            verts.append((radius * (r * math.cos(a) + lean[0] * up), radius * (r * math.sin(a) + lean[1] * up), z * height))
+            ring_light.append(max(0.08, light * (1.0 + 0.25 * fold * min(1.0, cut * 20) + 0.6 * bulge)))
+        rings.append(ring)
+        lights.append(ring_light)
+        step = 0.0 if k == 0 else math.hypot((r0 - CLOSED_RINGS[k - 1][0][0]) * radius, (z0 - CLOSED_RINGS[k - 1][0][1]) * height)
+        along.append((along[-1] if along else 0.0) + step)
+
+    faces = []
+    for k in range(len(CLOSED_RINGS) - 1):
+        for j in range(n):
+            m = (j + 1) % n
+            corners = [(k, j, j), (k, m, j + 1), (k + 1, m, j + 1), (k + 1, j, j)]
+            faces.append((
+                [rings[c[0]][c[1]] for c in corners],
+                "plastic",
+                [(c[2] * 2.0 / n, along[c[0]] / 0.55) for c in corners],
+                [lights[c[0]][c[1]] for c in corners],
+            ))
+    # underneath, seen when the bag is carried
+    under = len(verts)
+    verts.append((0.0, 0.0, 0.0))
+    for j in range(n):
+        m = (j + 1) % n
+        faces.append(([rings[0][m], rings[0][j], under], "plastic", [((j + 1) * 2.0 / n, 0.0), (j * 2.0 / n, 0.0), ((j + 0.5) * 2.0 / n, -0.5)], [0.12, 0.12, 0.1]))
+    # the knot: the neck's plastic flares out above the tie as two ears
+    top = len(CLOSED_RINGS) - 1
+    cx, cy, cz = radius * lean[0], radius * lean[1], CLOSED_RINGS[top][0][1] * height
+    turn = rnd.uniform(0, math.pi)
+    for side in (0, 1):
+        a = turn + side * math.pi + rnd.uniform(-0.3, 0.3)
+        out, across = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
+        reach, rise, wide = radius * 0.30, height - cz, radius * 0.17
+        pts = [
+            (cx - across[0] * 0.03, cy - across[1] * 0.03, cz),
+            (cx + across[0] * 0.03, cy + across[1] * 0.03, cz),
+            (cx + out[0] * reach + across[0] * wide, cy + out[1] * reach + across[1] * wide, cz + rise * (0.75 + 0.25 * side)),
+            (cx + out[0] * reach * 1.25, cy + out[1] * reach * 1.25, cz + rise * 0.35),
+            (cx + out[0] * reach - across[0] * wide, cy + out[1] * reach - across[1] * wide, cz + rise * (1.0 - 0.3 * side)),
+        ]
+        uvs = [(0.45, 0.0), (0.55, 0.0), (0.9, 0.5), (0.5, 0.62), (0.1, 0.5)]
+        lit = [0.26, 0.26, 0.36, 0.3, 0.36]
+        for order, shade in (((0, 1, 2, 3, 4), 1.0), ((4, 3, 2, 1, 0), 0.75)):  # both sides of the ear
+            base = len(verts)
+            verts.extend(pts)
+            faces.append(([base + i for i in order], "plastic", [uvs[i] for i in order], [lit[i] * shade for i in order]))
+    return verts, faces
+
+
 def write_txd() -> None:
     from PIL import Image
 
@@ -187,7 +289,9 @@ def write_txd() -> None:
                 raise SystemExit(f"make_bags: {name}.png is {image.size}, expected {size}")
             natives.append(native_dxt1(name, image))
     write(FILES / f"{TXD}.txd", natives)
-    print(f"make_bags: wrote {TXD}.txd")
+    for name in CLOSED:  # box_models loads each box with a TXD of its own name
+        write(BOX_FILES / f"{name}.txd", natives[:1])
+    print(f"make_bags: wrote {TXD}.txd and the closed bags' txds")
 
 
 def _blender(*args: str) -> None:
@@ -207,12 +311,12 @@ def export_models() -> None:
     from tools.vanilla_props import box_col, geometry_bounds
 
     _blender("export", str(FILES))
-    for name in BAGS:
-        path = FILES / f"{name}.dff"
+    for name in list(BAGS) + list(CLOSED):
+        path = (BOX_FILES if name in CLOSED else FILES) / f"{name}.dff"
         if not path.is_file() or path.stat().st_size < 500:
             raise SystemExit(f"make_bags: missing {path.name}")
         lo, hi = geometry_bounds(path.read_bytes())
-        (FILES / f"{name}.col").write_bytes(box_col(name, lo, hi))
+        path.with_suffix(".col").write_bytes(box_col(name, lo, hi))
         print(f"make_bags: {name} bounds {tuple(round(v, 3) for v in lo)} .. {tuple(round(v, 3) for v in hi)}")
 
 
@@ -260,7 +364,7 @@ def _in_blender(mode: str, out_dir: str) -> None:
         return mat
 
     def build(name):
-        verts, faces = bag_mesh(name)
+        verts, faces = closed_mesh(name) if name in CLOSED else bag_mesh(name)
         mesh = bpy.data.meshes.new(name)
         bm = bmesh.new()
         uv = bm.loops.layers.uv.new("UVMap")
@@ -279,7 +383,7 @@ def _in_blender(mode: str, out_dir: str) -> None:
         bm.to_mesh(mesh)
         bm.free()
         mesh.set_sharp_from_angle(angle=math.radians(38))
-        for surface in ("plastic", "inside", "torn"):
+        for surface in ("plastic",) if name in CLOSED else ("plastic", "inside", "torn"):
             mesh.materials.append(material(surface))
         ob = bpy.data.objects.new(name, mesh)
         ob.dff.type = "OBJ"
@@ -289,12 +393,12 @@ def _in_blender(mode: str, out_dir: str) -> None:
         return ob
 
     if mode == "export":
-        for name in BAGS:
+        for name in list(BAGS) + list(CLOSED):
             ob = build(name)
             bpy.ops.object.select_all(action="DESELECT")
             ob.select_set(True)
             bpy.context.view_layer.objects.active = ob
-            bpy.ops.export_dff.scene(filepath=str(out / f"{name}.dff"), export_coll=False, only_selected=True, export_version="0x36003")
+            bpy.ops.export_dff.scene(filepath=str((BOX_FILES if name in CLOSED else out) / f"{name}.dff"), export_coll=False, only_selected=True, export_version="0x36003")
             tris = sum(len(p.vertices) - 2 for p in ob.data.polygons)
             print(f"make_bags: wrote {name}.dff ({tris} triangles)")
             bpy.data.objects.remove(ob)
@@ -319,8 +423,9 @@ def _in_blender(mode: str, out_dir: str) -> None:
     gmat.node_tree.links.new(emit.outputs["Emission"], next(n for n in gmat.node_tree.nodes if n.type == "OUTPUT_MATERIAL").inputs["Surface"])
     ground.materials.append(gmat)
     scene.collection.objects.link(bpy.data.objects.new("ground", ground))
-    for i, name in enumerate(BAGS):
-        build(name).location = ((i - 1) * 1.3, 0, 0)
+    for i, (torn, closed) in enumerate(zip(BAGS, CLOSED)):
+        build(torn).location = ((i - 1) * 1.5, -0.55, 0)
+        build(closed).location = ((i - 1) * 1.5, 0.75, 0)
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     cam.data.lens = 50
     scene.collection.objects.link(cam)
