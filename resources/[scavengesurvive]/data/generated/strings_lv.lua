@@ -140,7 +140,7 @@ return {
     ["Battery unbolted: the car will not start until you tighten it"] = "Akumulators atskrūvēts: auto neiedarbināsies, kamēr to nepievilksi",
     ["Be nice to new players. Everyone was new once."] = "Izturies labi pret jaunajiem spēlētājiem. Katrs kādreiz bija jauns.",
     ["Beef Jerky"] = "Žāvēta liellopa gaļa",
-    ["Before you go: [F] at the back of a truck opens its trunk, [E] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Pirms dodies ceļā: [F] pie kravas auto aizmugures atver bagāžnieku, [E] vadītāja sēdeklī atver cimdu nodalījumu. Ar Terkšķatslēgu var pievilkt vaļīgas durvis un nostiprināt akumulatoru.",
+    ["Before you go: [F] at the back of a truck opens its trunk, [G] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Pirms dodies ceļā: [F] pie kravas auto aizmugures atver bagāžnieku, [G] vadītāja sēdeklī atver cimdu nodalījumu. Ar Terkšķatslēgu var pievilkt vaļīgas durvis un nostiprināt akumulatoru.",
     ["Being treated"] = "Tiek ārstēts",
     ["Better water detection code"] = "Labāks ūdens noteikšanas kods",
     ["Big Ass Sword"] = "Velnišķīgi liels zobens",

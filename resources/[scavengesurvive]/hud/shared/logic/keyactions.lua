@@ -133,7 +133,7 @@ function M.lines(ctx, keys)
         if ctx.hitch then
             add("hitch", ctx.hitch == "unhitch" and tr("Unhitch trailer") or tr("Hitch trailer"))
         end
-        -- not an upstream line either: the glovebox in the dash (E)
+        -- not an upstream line either: the glovebox in the dash (G)
         if ctx.glovebox then
             add("glovebox", tr("Open glovebox"))
         end

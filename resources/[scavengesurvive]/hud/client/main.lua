@@ -182,7 +182,7 @@ local function refreshKeys()
         putaway = keyName("putaway", "y"),
         drop = keyName("dropitem", "n"),
         inventory = keyName("inventory", "h"),
-        glovebox = keyName("glovebox", "e"),
+        glovebox = keyName("glovebox", "g"),
         bay = keyName("enginebay", "e"),
         reload = keyName("reloadweapon", "r"),
         goggles = keyName("goggles", "j"),

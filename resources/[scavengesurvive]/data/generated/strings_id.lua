@@ -142,7 +142,7 @@ return {
     ["Battery unbolted: the car will not start until you tighten it"] = "Baut aki dilepas: mobil tidak akan menyala sampai dikencangkan",
     ["Be nice to new players. Everyone was new once."] = "Bersikap baiklah ke pemain baru. Semua orang pernah jadi pemain baru.",
     ["Beef Jerky"] = "Dendeng sapi",
-    ["Before you go: [F] at the back of a truck opens its trunk, [E] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Sebelum pergi: [F] di belakang kendaraan membuka bagasi, [E] di kursi pengemudi membuka laci dasbor. Di luar sana, kunci ratchet mengencangkan pintu yang longgar dan memasang aki.",
+    ["Before you go: [F] at the back of a truck opens its trunk, [G] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Sebelum pergi: [F] di belakang kendaraan membuka bagasi, [G] di kursi pengemudi membuka laci dasbor. Di luar sana, kunci ratchet mengencangkan pintu yang longgar dan memasang aki.",
     ["Being treated"] = "Sedang diobati",
     ["Better water detection code"] = "Kode deteksi air yang lebih baik",
     ["Big Ass Sword"] = "Pedang Gede Banget",

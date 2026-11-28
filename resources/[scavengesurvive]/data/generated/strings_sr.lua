@@ -135,7 +135,7 @@ return {
     ["Battery unbolted: the car will not start until you tighten it"] = "Akumulator odvrnut: auto neće da upali dok ga ne zategneš",
     ["Be nice to new players. Everyone was new once."] = "Budi fin prema novim igračima. Svi su nekad bili novi.",
     ["Beef Jerky"] = "Sušena govedina",
-    ["Before you go: [F] at the back of a truck opens its trunk, [E] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Pre polaska: [F] sa zadnje strane vozila otvara gepek, [E] na vozačevom sedištu pregradu. Napolju, račna zateže labava vrata i pričvršćuje akumulator.",
+    ["Before you go: [F] at the back of a truck opens its trunk, [G] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Pre polaska: [F] sa zadnje strane vozila otvara gepek, [G] na vozačevom sedištu pregradu. Napolju, račna zateže labava vrata i pričvršćuje akumulator.",
     ["Being treated"] = "Leče te",
     ["Better water detection code"] = "Bolji kod za otkrivanje vode",
     ["Big Ass Sword"] = "Jebeno veliki mač",

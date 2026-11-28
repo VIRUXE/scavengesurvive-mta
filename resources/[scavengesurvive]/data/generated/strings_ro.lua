@@ -142,7 +142,7 @@ return {
     ["Battery unbolted: the car will not start until you tighten it"] = "Bateria desfăcută: mașina nu pornește până o strângi",
     ["Be nice to new players. Everyone was new once."] = "Fii drăguț cu jucătorii noi. Toți am fost noi cândva.",
     ["Beef Jerky"] = "Carne de vită uscată",
-    ["Before you go: [F] at the back of a truck opens its trunk, [E] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Înainte să pleci: [F] în spatele unui vehicul deschide portbagajul, [E] pe scaunul șoferului torpedoul. Acolo afară, un clichet strânge ușile slăbite și fixează bateria.",
+    ["Before you go: [F] at the back of a truck opens its trunk, [G] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Înainte să pleci: [F] în spatele unui vehicul deschide portbagajul, [G] pe scaunul șoferului torpedoul. Acolo afară, un clichet strânge ușile slăbite și fixează bateria.",
     ["Being treated"] = "Ești tratat",
     ["Better water detection code"] = "Cod mai bun pentru detectarea apei",
     ["Big Ass Sword"] = "Sabie al naibii de mare",
