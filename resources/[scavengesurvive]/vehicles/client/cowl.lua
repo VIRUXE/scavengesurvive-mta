@@ -22,7 +22,7 @@ local function wantOpen(vehicle)
 end
 
 local function pose(vehicle, s)
-    local cowl = vlogic.COWLS[getElementModel(vehicle)]
+    local cowl = vlogic.COWLS[baseModel(vehicle)]
     if not cowl then
         return
     end
@@ -52,7 +52,7 @@ local function step()
 end
 
 local function settle(vehicle)
-    if getElementType(vehicle) == "vehicle" and vlogic.COWLS[getElementModel(vehicle)] then
+    if getElementType(vehicle) == "vehicle" and vlogic.COWLS[baseModel(vehicle)] then
         swing[vehicle] = nil
         pose(vehicle, wantOpen(vehicle) and 1 or 0)
     end
@@ -86,7 +86,7 @@ addEventHandler("onClientElementDataChange", root, function(key)
     if key ~= "vehicles.cowl" or getElementType(source) ~= "vehicle" or not isElementStreamedIn(source) then
         return
     end
-    if not vlogic.COWLS[getElementModel(source)] then
+    if not vlogic.COWLS[baseModel(source)] then
         return
     end
     swing[source] = { from = share[source] or 0, to = wantOpen(source) and 1 or 0, start = getTickCount() }
@@ -133,5 +133,5 @@ function atEngine(vehicle, px, py)
     end
     local vx, vy = getElementPosition(vehicle)
     local _, _, vrz = getElementRotation(vehicle)
-    return vlogic.atEngine(getElementModel(vehicle), px, py, vx, vy, vrz)
+    return vlogic.atEngine(baseModel(vehicle), px, py, vx, vy, vrz)
 end

@@ -293,6 +293,7 @@ Fuel tank is in litres, trunk in slots, spawn chance in percent.
 | ![](images/vehicles/478_walton.png) | Walton | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 60 L | 46 | 40 |
 | ![](images/vehicles/456_yankee.png) | Yankee | truck | Industrial | [Truck Wheel](Truck-Wheel) | 60 L | 80 | 40 |
 | ![](images/vehicles/554_yosemite.png) | Yosemite | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 60 L | 44 | 70 |
+|  | Yosemite Dually | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 80 L | 44 | 8 |
 <!-- /table:vehicles -->
 
 ## Map

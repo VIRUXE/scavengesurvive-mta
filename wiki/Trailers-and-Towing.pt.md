@@ -16,6 +16,10 @@ Só o condutor pode engatar. Um engate sobrevive a um reinício do servidor: o r
 
 O Reboque e o reboque Articulado têm malas de 50 e 100 ranhuras; vê a tabela em [Veículos](Vehicles). O Airstream não tem mala, nem motor, nem combustível e não pode ser conduzido por si só.
 
+## A Yosemite Dually
+
+A **Yosemite Dually** é uma Yosemite com rodado duplo atrás, debaixo de guarda-lamas largos, e uma bola de engate a meio da caixa. É um tipo de veículo próprio, raro, que aparece onde aparecem as pick-ups, com um depósito de 80 L, e é a única pick-up com o engate grande: recua até um reboque **Articulado** e carrega em `LCtrl`, como num Linerunner. O reboque segue por cima da caixa, com o chão assente nos taipais e a frente logo atrás da cabine, e roda a partir de um ponto atrás do para-choques traseiro, por isso faz as curvas largas. Não leva [barra de reboque](Tow-Bar) e por isso não reboca os reboques pequenos; uma corda pode na mesma ser atada à traseira. A caixa leva carga como a de qualquer Yosemite enquanto não tiver um reboque por cima.
+
 ## O Airstream {#the-airstream}
 O Airstream rebocável é um veículo: encontra-se nos pontos de aparecimento de veículos (raramente), pode ser trancado e é removido como qualquer veículo quando ninguém lhe toca durante 3 dias; abrir a porta ou estar lá dentro conta como uso.
 

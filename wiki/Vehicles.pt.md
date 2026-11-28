@@ -174,6 +174,7 @@ O depósito está em litros, a mala em espaços, a probabilidade de aparecimento
 | ![](images/vehicles/478_walton.png) | Walton | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 60 L | 46 | 40 |
 | ![](images/vehicles/456_yankee.png) | Yankee | camião | Industrial | [Roda de camião](Truck-Wheel) | 60 L | 80 | 40 |
 | ![](images/vehicles/554_yosemite.png) | Yosemite | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 60 L | 44 | 70 |
+|  | Yosemite Dually | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 80 L | 44 | 8 |
 |  | Admiral | carro | Civil | [Roda de berlina](Saloon-Wheel) | 60 L | 40 | 22 |
 |  | Alpha | carro | Civil | [Roda desportiva](Sport-Wheel) | 55 L | 20 | 4 |
 | ![](images/vehicles/485_baggage.png) | Baggage | carro | Industrial | [Roda de carro pequeno](Small-Car-Wheel) | 14,5 L | 8 | 35,5 |

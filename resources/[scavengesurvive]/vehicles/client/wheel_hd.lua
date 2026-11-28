@@ -59,7 +59,7 @@ local function refresh(vehicle)
     if not isElementStreamedIn(vehicle) then
         return
     end
-    local model = getElementModel(vehicle)
+    local model = baseModel(vehicle)
     local own = data.models[model]
     if not own then
         return

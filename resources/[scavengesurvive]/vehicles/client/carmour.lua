@@ -102,7 +102,7 @@ end
 -- the vehicle's panels match its element data
 local function sync(vehicle)
     local st = stateOf(vehicle)
-    if not st or getElementModel(vehicle) ~= geo.model then
+    if not st or baseModel(vehicle) ~= geo.model then
         return clear(vehicle)
     end
     local want = {}
@@ -242,7 +242,7 @@ end
 -- a panel attached to the vehicle within a Crowbar's reach of the player (server carmour canPry/weldedNear: an
 -- unwelded one is pried off, a welded one only says so); the hud's F weighs it against a built defence beside
 function carmourPanelInReach(vehicle)
-    if not isElement(vehicle) or getElementModel(vehicle) ~= geo.model then
+    if not isElement(vehicle) or baseModel(vehicle) ~= geo.model then
         return false
     end
     local st = stateOf(vehicle)
