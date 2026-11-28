@@ -277,6 +277,7 @@ Fuel tank is in litres, trunk in slots, spawn chance in percent.
 | ![](images/vehicles/543_sadler.png) | Sadler | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 60 L | 40 | 34 |
 |  | Sadler Damaged | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 55 L | 36 | 20 |
 | ![](images/vehicles/495_sandking.png) | Sandking | truck | Unique | [Offroad Wheel](Offroad-Wheel) | 120 L | 46 | 3.5 |
+|  | School Bus | truck | Civilian | [Truck Wheel](Truck-Wheel) | 150 L | 40 | 0 |
 |  | Securicar | truck | Industrial | [Truck Wheel](Truck-Wheel) | 70 L | 50 | 6 |
 |  | Slamvan | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 60 L | 36 | 6 |
 | ![](images/vehicles/578_dft30.png) | Steamroller | truck | Unique | [Truck Wheel](Truck-Wheel) | 60 L | 0 | 0.3 |

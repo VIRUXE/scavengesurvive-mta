@@ -16,7 +16,7 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 3.0 % |
+| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 2.9 % |
 | World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 2.6 % |
 | World loot, survivor | 825 spawn points: 227 in San Fierro, 225 in Los Santos, 113 in Las Venturas, 85 in Red County, 77 in Flint County, 66 in Bone County, 32 in Tierra Robada; also the trunks of 22 vehicle types (APC-30, Bandito, Berkley RC Van, Doomride, Freeway and 17 more) | 1.9 % |
 | World loot, police | 52 spawn points: 15 in San Fierro, 11 in Las Venturas, 9 in Los Santos, 9 in Red County, 4 in Bone County, 3 in Flint County, 1 in Tierra Robada | 1.7 % |
@@ -24,7 +24,7 @@
 | Vehicle trunks, industrial | The trunks of 38 vehicle types (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A and 33 more) | 3.0 % |
 | Vehicle trunks, military | The trunks of 6 vehicle types (Barracks, Hunter, Hydra, Launch, Patriot and 1 more) | 2.5 % |
 | Vehicle trunks, police | The trunks of 9 vehicle types (Enforcer, FBI Rancher, FBI Truck, HPV1000, Police Car and 4 more) | 1.8 % |
-| Vehicle trunks, civilian | The trunks of 132 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 127 more) | 1.1 % |
+| Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 1.1 % |
 
 - As loot it always lands as the wheel of one vehicle style, and a vehicle only takes the wheel of its own style: the Wheel column of [Vehicles](Vehicles) names it.
 

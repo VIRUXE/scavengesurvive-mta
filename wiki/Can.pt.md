@@ -23,7 +23,7 @@
 | Saque do mundo, industrial | 2 431 pontos de aparecimento: 791 em Los Santos, 406 em Las Venturas, 386 em San Fierro, 273 em Flint County, 270 em Red County, 233 em Bone County, 72 em Tierra Robada | 0,9 % |
 | Malas de veículos, porta-luvas | Ainda em lado nenhum | 9,5 % |
 | Malas de veículos, industrial | As malas de 38 tipos de veículo (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A e mais 33) | 3,1 % |
-| Malas de veículos, civil | As malas de 132 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 127) | 1,9 % |
+| Malas de veículos, civil | As malas de 133 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 128) | 1,9 % |
 | Entrega de abastecimentos "Comida e medicamentos" | 36 pontos de entrega | 6,8 % |
 
 ## Fabrico

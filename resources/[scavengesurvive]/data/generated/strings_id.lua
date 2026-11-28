@@ -835,6 +835,7 @@ return {
     ["Put down what you hold with [N]. Then stand in front of the truck and press [E] to open the bonnet."] = "Letakkan benda yang kamu pegang dengan [N]. Lalu berdiri di depan kendaraan dan tekan [E] untuk membuka kap mesin.",
     ["Put only the items above in the Workbench."] = "Masukkan hanya benda-benda di atas ke Meja Kerja.",
     ["Put that down before getting in"] = "Letakkan itu dulu sebelum masuk",
+    ["Put the bag down to tear it open"] = "Letakkan kantongnya dulu untuk merobeknya",
     ["Put torch back"] = "Kembalikan obor",
     ["Racing Wheel"] = "Roda Balap",
     ["Racing Wheel (Flat)"] = "Roda Balap (Kempes)",

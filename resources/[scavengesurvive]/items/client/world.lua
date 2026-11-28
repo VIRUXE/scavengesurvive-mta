@@ -774,6 +774,111 @@ return function(ctx)
         end
     end)
 
+    -- A sealed bag torn open (server/spill.lua). While a player tears at it the bag rocks under their hands, harder
+    -- as it gives (bagTearStarted: its item id and how long it takes; the tearing player's own client also shows the
+    -- progress bar). Then what was inside tumbles out (bagSpilled: the bag and the ids): each of those items, when
+    -- its row arrives, flies from the bag's mouth to its resting place in a low arc, spinning down, one a moment
+    -- after the other, and ends exactly on the pose orient() gave it. The bag too ends on its own pose.
+    local SHAKE_DEG, SHAKE_HZ = 6, 6
+    local TUMBLE_MS, TUMBLE_GAP_MS, TUMBLE_RISE, TUMBLE_MOUTH, TUMBLE_WAIT_MS = 450, 90, 0.35, 0.45, 5000
+    local shakes = {} -- bag item id -> { obj, start, ms, rx, ry, rz }
+    local spilled = {} -- item id -> { bag, n, at }: rows still to come that tumble out of that bag, n-th of them
+    local tumbles = {} -- obj -> { e, fx, fy, fz, tx, ty, tz, rx, ry, rz, spin, start }
+
+    addEventHandler("bagTearStarted", root, function(id, ms)
+        ms = tonumber(ms) or 0
+        if source == localPlayer then
+            exports.ui:progressStart("", ms)
+        end
+        local e = objects[id]
+        if ms > 0 and e and isElement(e.obj) and not shakes[id] then
+            local rx, ry, rz = getElementRotation(e.obj)
+            shakes[id] = { obj = e.obj, start = getTickCount(), ms = ms, rx = rx, ry = ry, rz = rz }
+        end
+    end)
+
+    addEventHandler("bagSpilled", resourceRoot, function(bagId, ids)
+        local now = getTickCount()
+        for id, sp in pairs(spilled) do
+            if now - sp.at > TUMBLE_WAIT_MS then
+                spilled[id] = nil
+            end
+        end
+        for n, id in ipairs(type(ids) == "table" and ids or {}) do
+            spilled[id] = { bag = bagId, n = n, at = now }
+        end
+    end)
+
+    -- a world item's row just became an object: one that came out of a torn bag starts at the bag's mouth
+    local function startTumble(id, e)
+        local sp = spilled[id]
+        spilled[id] = nil
+        local bag = sp and objects[sp.bag]
+        if not bag or not isElement(bag.obj) or not isElement(e.obj) or getTickCount() - sp.at > TUMBLE_WAIT_MS then
+            return
+        end
+        local fx, fy, fz = getElementPosition(bag.obj)
+        local tx, ty, tz = getElementPosition(e.obj)
+        local rx, ry, rz = getElementRotation(e.obj)
+        fz = fz + TUMBLE_MOUTH
+        tumbles[e.obj] = {
+            e = e,
+            fx = fx,
+            fy = fy,
+            fz = fz,
+            tx = tx,
+            ty = ty,
+            tz = tz,
+            rx = rx,
+            ry = ry,
+            rz = rz,
+            spin = (sp.n % 2 == 0 and 1 or -1) * 300,
+            start = getTickCount() + (sp.n - 1) * TUMBLE_GAP_MS,
+        }
+        setElementPosition(e.obj, fx, fy, fz)
+    end
+
+    addEventHandler("onClientPreRender", root, function()
+        if next(shakes) == nil and next(tumbles) == nil then
+            return
+        end
+        local now = getTickCount()
+        for id, sh in pairs(shakes) do
+            local e = objects[id]
+            local s = (now - sh.start) / sh.ms
+            if not e or e.obj ~= sh.obj or not isElement(sh.obj) then
+                shakes[id] = nil
+            elseif s >= 1 then
+                shakes[id] = nil
+                orient(sh.obj, e.row, itemType(e.uname))
+            else
+                local a = SHAKE_DEG * (0.35 + 0.65 * s)
+                local w = (now - sh.start) / 1000 * SHAKE_HZ * 2 * math.pi
+                setElementRotation(sh.obj, sh.rx + a * math.sin(w), sh.ry + a * math.sin(w * 1.37 + 1), sh.rz)
+            end
+        end
+        for obj, tw in pairs(tumbles) do
+            if not isElement(obj) then
+                tumbles[obj] = nil
+            else
+                local s = (now - tw.start) / TUMBLE_MS
+                if s >= 1 then
+                    tumbles[obj] = nil
+                    orient(obj, tw.e.row, itemType(tw.e.uname))
+                elseif s > 0 then
+                    local k = 1 - (1 - s) * (1 - s)
+                    setElementPosition(
+                        obj,
+                        tw.fx + (tw.tx - tw.fx) * k,
+                        tw.fy + (tw.ty - tw.fy) * k,
+                        tw.fz + (tw.tz - tw.fz) * k + TUMBLE_RISE * 4 * s * (1 - s)
+                    )
+                    setElementRotation(obj, tw.rx, tw.ry, tw.rz + tw.spin * (1 - k))
+                end
+            end
+        end
+    end)
+
     -- the fire a row shows: a campfire always, a barbecue while its cook runs (data.doneAt)
     local function updateFires(e, r)
         for _, fx in ipairs(e.fires or {}) do
@@ -914,6 +1019,11 @@ return function(ctx)
         if r.uname == small.LOCKER.uname then
             return models.forSamp(small.lockerModel(lockersOpen[r.id])) or models.forType(t)
         end
+        -- a bin bag torn open (server/spill.lua) draws its torn twin
+        local torn = small.tornBagModel(r.uname, r.data)
+        if torn then
+            return models.forSamp(torn) or models.forType(t)
+        end
         -- a shut Combination Padlock draws its shackle down
         if r.uname == "ComboPadlock" and small.comboShut(r.data) then
             return models.forSamp(small.COMBO_SHUT_MODEL) or models.forType(t)
@@ -1037,6 +1147,10 @@ return function(ctx)
                 e.x, e.y, e.z = r.x or e.x, r.y or e.y, r.z or e.z -- a built defence stands higher than it lay
                 if isElement(e.obj) then -- the row came again because it moved or turned (a door swung)
                     -- a built defence that changed pose swings there from wherever it is drawn now
+                    local model = modelFor(r, t) -- a bin bag torn open since its row last came
+                    if e.row.uname == r.uname and modelFor(e.row, t) ~= model then
+                        setElementModel(e.obj, model)
+                    end
                     local was, now = builtDefence(e.row), builtDefence(r)
                     local from = was and now and was.pose ~= now.pose and getElementMatrix(e.obj)
                     orient(e.obj, r, t)
@@ -1057,6 +1171,7 @@ return function(ctx)
             else
                 e = buildEntry(r, t, isPitched)
                 objects[r.id] = e
+                startTumble(r.id, e)
             end
             attachRider(r.id)
         end

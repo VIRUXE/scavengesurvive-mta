@@ -835,6 +835,7 @@ return {
     ["Put down what you hold with [N]. Then stand in front of the truck and press [E] to open the bonnet."] = "Lasă jos ce ții în mână cu [N]. Apoi stai în fața vehiculului și apasă [E] ca să deschizi capota.",
     ["Put only the items above in the Workbench."] = "Pune în Banca de lucru doar obiectele de mai sus.",
     ["Put that down before getting in"] = "Lasă asta jos înainte să urci",
+    ["Put the bag down to tear it open"] = "Lasă sacul jos ca să-l rupi",
     ["Put torch back"] = "Pune arzătorul la loc",
     ["Racing Wheel"] = "Roată de curse",
     ["Racing Wheel (Flat)"] = "Roată de curse (dezumflată)",

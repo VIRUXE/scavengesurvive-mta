@@ -864,6 +864,7 @@ return {
     ["Put down what you hold with [N]. Then pick up the %s."] = "Nospied [N], lai noliktu to, kas tev rokā. Tad pacel: %s.",
     ["Put down what you hold with [N]. Then stand in front of the truck and press [E] to open the bonnet."] = "Nospied [N], lai noliktu to, kas tev rokā. Tad nostājies auto priekšā un nospied [E], lai atvērtu motora pārsegu.",
     ["Put that down before getting in"] = "Vispirms noliec to, kas tev rokā",
+    ["Put the bag down to tear it open"] = "Noliec maisu zemē, lai to pārplēstu",
     ["Put torch back"] = "Nolikt degli atpakaļ",
     ["Racing Wheel"] = "Sacīkšu ritenis",
     ["Racing Wheel (Flat)"] = "Sacīkšu ritenis (pārdurts)",

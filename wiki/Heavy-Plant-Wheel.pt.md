@@ -28,4 +28,4 @@ Não dá sucata: uma Máquina de sucata destrói-o, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Reparações e fechaduras](Repairing-and-Locks)
+[Reparações e fechaduras](Repairing-and-Locks), [Veículos](Vehicles)

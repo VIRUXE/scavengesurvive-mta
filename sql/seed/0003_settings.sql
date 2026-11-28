@@ -4,6 +4,7 @@ INSERT INTO settings (skey, svalue) VALUES
 ('chat.tip_minutes','5'),
 ('items.empty_despawn_minutes','15'),
 ('items.pickup_radius','2.0'),
+('items.spill_despawn_minutes','30'),
 ('items.sync_radius','150'),
 ('loot.cache_interval_s','1500'),
 ('loot.cache_jitter_s','600'),

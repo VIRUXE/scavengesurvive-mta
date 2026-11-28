@@ -786,12 +786,20 @@ return function(ctx)
         local carryable = (isBag or (t and t.category == "safebox")) and not opts.machine and not opts.takeOnly or false
 
         db.one(
-            "SELECT id, size, kind FROM containers WHERE owner_item_id = ? "
+            "SELECT id, size, kind, sealed FROM containers WHERE owner_item_id = ? "
                 .. "AND kind IN ('bag', 'safebox', 'supply') LIMIT 1",
             { itemRow.id },
             function(cRow, c)
                 if not isElement(c.player) then
                     return
+                end
+                -- a sealed box (a bin bag as the world left it) is torn open where it lies and spills what it
+                -- holds (server/spill.lua); one carried has to be put down first
+                if cRow and tonumber(cRow.sealed) == 1 and ctx.spill then
+                    if not c.pos then
+                        return toast(c.player, "BAGSEALED")
+                    end
+                    return ctx.spill.tear(c.player, c.itemRow)
                 end
                 if cRow then
                     activeContainer[c.player] = {

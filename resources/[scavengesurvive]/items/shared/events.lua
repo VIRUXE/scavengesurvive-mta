@@ -82,6 +82,8 @@ addEvent("machineMenuShown", true)
 addEvent("machineRefuelStarted", true)
 addEvent("machineRefuelStopped", true)
 addEvent("fireworkLaunched", true)
+addEvent("bagTearStarted", true) -- source the player tearing a sealed bag open: the bag's item id, how long it takes
+addEvent("bagSpilled", true) -- the bag's item id and the ids of the items that came out of it
 addEvent("customModelsChanged", false) -- fired by the model resources on every client
 addEvent("uiListActionSelected", false)
 addEvent("uiListClosed", false)

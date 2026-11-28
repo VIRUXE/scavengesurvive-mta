@@ -118,4 +118,7 @@ return {
     [20320] = { dff = "wheel_tractor_flat", txd = "special_wheels", dist = 80 },
     [20321] = { dff = "wheel_kart_flat", txd = "special_wheels", dist = 80 },
     [20322] = { dff = "wheel_racing_flat", txd = "special_wheels", dist = 80 },
+    [20323] = { dff = "binbag_open", txd = "binbags", dist = 120 },
+    [20324] = { dff = "rubbishbag_open", txd = "binbags", dist = 120 },
+    [20325] = { dff = "trashbag_open", txd = "binbags", dist = 120 },
 }

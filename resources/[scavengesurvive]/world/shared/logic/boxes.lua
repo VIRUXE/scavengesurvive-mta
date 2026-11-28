@@ -200,6 +200,10 @@ M.FILLS = {
     },
 }
 
+-- the fills whose box comes sealed (item_create_many `s`): the first player to open it tears it open and what it
+-- holds spills on the ground around it (items/server/spill.lua)
+M.SEALED = { trash = true }
+
 -- min-max rolls of FILLS[fill] that fit `capacity` together, or {} for an unknown fill; sizeOf(uname) is the item
 -- size, rng(a, b) an integer in [a, b]
 function M.fill(fill, capacity, sizeOf, rng)

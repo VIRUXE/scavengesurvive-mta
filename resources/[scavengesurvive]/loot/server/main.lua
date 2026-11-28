@@ -335,6 +335,24 @@ local function settleByShape(uname, def, rest, x, y, z, rz, nx, ny)
     return x + sx * rise, y + sy * rise, z + sz * rise, lrz, lnx, lny
 end
 
+-- A bin bag rolled as loot comes as the map's own do (world/server/boxes.lua): tied shut with rubbish inside, torn
+-- open by the first player to open it (items/server/spill.lua). Its contents ride in its data as { fill = { types } },
+-- which loot_roll turns into the items inside and a sealed container. JSON text, or nil for any other type.
+local function sealedFill(uname, def)
+    if def.category ~= "safebox" or not (def.categoryData and def.categoryData.fill) then
+        return nil
+    end
+    local world = getResourceFromName("world")
+    if not world or getResourceState(world) ~= "running" then
+        return nil
+    end
+    local fill = exports.world:sealedBoxFill(uname)
+    if type(fill) ~= "table" or #fill == 0 then
+        return nil
+    end
+    return toJSON({ fill = fill }, true):sub(2, -2)
+end
+
 -- One spawn's roll for loot_roll: { s = id, cd = cooldown seconds, items = { { u, data, x, y, z, rz, nx, ny } } },
 -- or nil for a spawn whose loot table is unknown (disabled instead). `placed` holds the footprints already on the
 -- ground around (the batch so far and items lying nearby). Try the loaded world's collision first, then the
@@ -385,6 +403,7 @@ local function rollSpawn(s, placed)
                 data = initialData(def, tableName), -- JSON text or nil
                 rz = math.random(0, 359),
             }
+            item.data = item.data or sealedFill(uname, def)
             local pose, rest = itemShape(uname, def)
             local modelz = rest and (def.modelz or 0) or 0
             local x, y, z, rz, nx, ny, lean

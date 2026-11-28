@@ -835,6 +835,7 @@ return {
     ["Put down what you hold with [N]. Then stand in front of the truck and press [E] to open the bonnet."] = "Largue o que está segurando com [N]. Depois fique na frente do veículo e pressione [E] para abrir o capô.",
     ["Put only the items above in the Workbench."] = "Coloque na Bancada de trabalho só os itens acima.",
     ["Put that down before getting in"] = "Largue isso antes de entrar",
+    ["Put the bag down to tear it open"] = "Largue o saco no chão para rasgá-lo",
     ["Put torch back"] = "Devolver maçarico",
     ["Racing Wheel"] = "Roda de corrida",
     ["Racing Wheel (Flat)"] = "Roda de corrida (furada)",

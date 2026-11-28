@@ -871,6 +871,7 @@ return {
     ["Put down what you hold with [N]. Then pick up the %s."] = "7ett dakchi li f yeddek b [N]. Mn ba3d hezz %s.",
     ["Put down what you hold with [N]. Then stand in front of the truck and press [E] to open the bonnet."] = "7ett dakchi li f yeddek b [N]. Mn ba3d w9ef 9oddam camion w brek [E] bach t7ell capot.",
     ["Put that down before getting in"] = "7ett dakchi 9bel ma tle3",
+    ["Put the bag down to tear it open"] = "7ett sac f lard bach t9et3o",
     ["Put torch back"] = "Rjje3 chalumeau",
     ["Racing Wheel"] = "Rwida dyal Course",
     ["Racing Wheel (Flat)"] = "Rwida dyal Course (Mcrevya)",

@@ -785,6 +785,7 @@ return {
     ["Put down what you hold with [N]. Then stand in front of the truck and press [E] to open the bonnet."] = "Odloži ono što držiš tipkom [N]. Zatim stani ispred vozila i pritisni [E] da otvoriš haubu.",
     ["Put only the items above in the Workbench."] = "Stavi u Radni sto samo predmete odozgo.",
     ["Put that down before getting in"] = "Spusti to prije nego uđeš",
+    ["Put the bag down to tear it open"] = "Spusti vreću da je rastrgaš",
     ["Put torch back"] = "Vrati plamenik",
     ["Radio tuned to %.2f"] = "Radio podešen na %.2f",
     Rake = "Grablje",

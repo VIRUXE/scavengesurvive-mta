@@ -835,6 +835,7 @@ return {
     ["Put down what you hold with [N]. Then stand in front of the truck and press [E] to open the bonnet."] = "Положите то, что держите, клавишей [N]. Затем встаньте перед машиной и нажмите [E], чтобы открыть капот.",
     ["Put only the items above in the Workbench."] = "Положите в Верстак только предметы выше.",
     ["Put that down before getting in"] = "Положите это, прежде чем садиться",
+    ["Put the bag down to tear it open"] = "Положите мешок, чтобы разорвать его",
     ["Put torch back"] = "Вернуть горелку",
     ["Racing Wheel"] = "Гоночное колесо",
     ["Racing Wheel (Flat)"] = "Гоночное колесо (пробитое)",

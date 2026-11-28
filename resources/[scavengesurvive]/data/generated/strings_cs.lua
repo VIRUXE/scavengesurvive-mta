@@ -863,6 +863,7 @@ return {
     ["Put down what you hold with [N]. Then stand in front of the truck and press [E] to open the bonnet."] = "Odlož, co držíš, klávesou [N]. Pak se postav před vozidlo a stiskni [E] pro otevření kapoty.",
     ["Put only the items above in the Workbench."] = "Dej do Pracovního stolu jen předměty výše.",
     ["Put that down before getting in"] = "Nejdřív to odlož, než nastoupíš",
+    ["Put the bag down to tear it open"] = "Polož pytel na zem, abys ho mohl roztrhnout",
     ["Put torch back"] = "Vrátit hořák",
     ["Racing Wheel"] = "Závodní kolo",
     ["Racing Wheel (Flat)"] = "Závodní kolo (píchlé)",

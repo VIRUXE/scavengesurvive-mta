@@ -1,6 +1,7 @@
 -- GTA's boxes, crates and bags as items (data/boxes.lua): on start and every world.boxes_respawn_s each spot left
 -- without its item and with no player within world.boxes_player_distance gets one again, every new item in one
--- item_create_many call, a bin bag or a carton with its contents (shared/logic/boxes.lua FILLS) inside.
+-- item_create_many call, a bin bag or a carton with its contents (shared/logic/boxes.lua FILLS) inside, the bin bag
+-- sealed (SEALED).
 -- ctx = { db, util, log, logic = shared/logic/boxes.lua, spots, setting }.
 return function(ctx)
     local db, util, log, logic, spots = ctx.db, ctx.util, ctx.log, ctx.logic, ctx.spots
@@ -41,6 +42,7 @@ return function(ctx)
                 local holds = t and t.category == "safebox" and t.categoryData
                 if holds then -- a bin bag comes with its rubbish, a carton with junk
                     e.c = logic.fill(holds.fill, holds.size, sizeOf, math.random)
+                    e.s = logic.SEALED[holds.fill] and 1 or nil -- a bin bag is tied shut: torn open, it spills
                 end
                 list[#list + 1] = e
             end
@@ -54,6 +56,17 @@ return function(ctx)
                 log.event("world.boxesFilled", line, "warn")
             end)
         end)
+    end
+
+    -- what a box of this type holds when it comes sealed (a bin bag's rubbish), for loot's own spawns of it
+    -- (loot/server/main.lua, loot_roll): a list of item types, or false for a type that does not come sealed
+    function M.sealedFill(uname)
+        local t = exports.data:itemType(uname)
+        local holds = t and t.category == "safebox" and t.categoryData
+        if not holds or not logic.SEALED[holds.fill] then
+            return false
+        end
+        return logic.fill(holds.fill, holds.size, sizeOf, math.random)
     end
 
     function M.start()
