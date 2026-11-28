@@ -81,7 +81,12 @@ MATERIALS = {
     "floor": (GENERIC, (255, 255, 255), 255, False, ("atlas", DARK)),
     "vinyl": (INTERIOR, (150, 215, 160), 255, False, ("atlas", (.02, .04, .235, .47))),
     "lights": (LIGHTS, (255, 255, 255), 255, True, ("atlas", (.775, .515, .975, .735))),
-    "plate": (GENERIC, (255, 255, 255), 255, False, ("atlas", (.012, .888, .243, .992))),
+    # the bumpers are GTA's bus bumpers: this chrome strip, with this rubber insert
+    "bumper": (GENERIC, (255, 255, 255), 255, True, ("band", (.885, .752, .995, .787))),
+    "rubber": (GENERIC, (255, 255, 255), 255, False, ("atlas", (.012, .752, .243, .812))),
+    # the engine writes each vehicle's number on carplate and picks the plate behind it for carpback
+    "plate_back": ("carpback", (255, 255, 255), 255, False, None),
+    "plate_text": ("carplate", (255, 255, 255), 255, False, None),
     "mirror": (None, (142, 156, 164), 255, True, None),
     "light_fl": (LIGHTS, (255, 175, 0), 255, True, None),
     "light_fr": (LIGHTS, (0, 255, 200), 255, True, None),
@@ -336,6 +341,12 @@ def face_y(name, x0, x1, y, z0, z1, mat, uv=None, facing=1):
     return quad(name, [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], mat, uv)
 
 
+def number_plate(x, y, z, facing):
+    """A plate the size of the stock bus's: the plate itself and, just proud of it, the number."""
+    face_y("Number plate", x - .177, x + .177, y, z - .104, z + .104, "plate_back", (0, 0, 1, 1), facing)
+    face_y("Plate number", x - .145, x + .145, y + facing * .006, z - .048, z + .049, "plate_text", (0, 0, 1, 1), facing)
+
+
 for facing, wall in ((1, 3.77), (-1, REAR)):
     y = wall + facing * .022
     box("Sign board", (0, wall + facing * .008, 1.845), (1.34, .03, .26), "paint", .008)
@@ -363,8 +374,9 @@ for side, lamp in ((-1, "light_rl"), (1, "light_rr")):
          AMBER_ROUND)
     lens(cylinder("Reverse lamp", (side * 1.04, y - .026, .355), (0, -1, 0), .07, .028, "lights", 12, radius2=.056),
          PALE_ROUND)
-box("Rear bumper", (0, REAR - .10, -.40), (2.76, .22, .26), "steel", .045, segments=2)
-lens(span("Rear plate", (-.17, REAR - .018, .12), (.17, REAR + .01, .29), "plate"), MATERIALS["plate"][4][1])
+box("Rear bumper", (0, REAR - .10, -.40), (2.76, .22, .26), "bumper", .045, segments=2)
+span("Bumper rubber", (-1.30, REAR - .222, -.44), (1.30, REAR - .20, -.36), "rubber")
+number_plate(-.675, REAR - .008, .13, -1)
 
 # roof hatches
 for y in (-2.86, 1.32):
@@ -408,8 +420,10 @@ for side, lamp in ((-1, "light_fl"), (1, "light_fr")):
     tube("Crossview stalk", (side * 1.20, 5.30, .58), (side * 1.32, 5.46, 1.02), .014, "black", 5)
     cylinder("Crossview mirror", (side * 1.30, 5.455, 1.10), (side * -.25, -1, -.12), .12, .03, "black", 10)
     cylinder("Crossview glass", (side * 1.296, 5.438, 1.098), (side * -.25, -1, -.12), .10, .01, "mirror", 10)
-box("Front bumper", (0, NOSE + .10, -.30), (2.72, .22, .28), "steel", .045, segments=2)
-lens(span("Front plate", (-.17, NOSE + .205, -.38), (.17, NOSE + .22, -.22), "plate"), MATERIALS["plate"][4][1])
+box("Front bumper", (0, NOSE + .10, -.30), (2.72, .22, .28), "bumper", .045, segments=2)
+for side in (-1, 1):  # the rubber insert, either side of the plate
+    span("Bumper rubber", (side * .22, NOSE + .20, -.34), (side * 1.28, NOSE + .222, -.26), "rubber")
+number_plate(0, NOSE + .215, -.30, 1)
 for side in (-1, 1):
     span("Tow hook", (side * .62, NOSE + .20, -.34), (side * .70, NOSE + .27, -.26), "steel", .012)
 
