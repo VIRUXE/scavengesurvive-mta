@@ -798,6 +798,7 @@ return {
     ["Put down what you hold with [N]. Then stand in front of the truck and press [E] to open the bonnet."] = "Pousa o que tens na mão com [N]. Depois põe-te à frente do veículo e prime [E] para abrir o capot.",
     ["Put only the items above in the Workbench."] = "Põe na Bancada de trabalho só os itens acima.",
     ["Put that down before getting in"] = "Pousa isso antes de entrares",
+    ["Put the bag down to tear it open"] = "Pousa o saco para o rasgares",
     ["Put torch back"] = "Pousar o maçarico",
     RADIO = "RÁDIO",
     Radio = "Rádio",

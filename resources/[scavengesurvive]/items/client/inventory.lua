@@ -233,6 +233,7 @@ return function(ctx)
         POTNOACPLNT = "Pot doesn't contain an active plant.",
         POTNOTGROWN = "The plant has not fully grown yet.",
         LOCKERFRONT = "Open the locker from the front, facing its door",
+        BAGSEALED = "Put the bag down to tear it open",
         BODYHARVEST = "The body has already been harvested of the edible (tasty) parts",
         ITEMTWKFINI = "Tweaking finished",
         ITEMTWKMOVE = "Cannot move item with players nearby",
@@ -297,7 +298,10 @@ return function(ctx)
             or made and lang.format("Lock and chain made. Its combination is %s: write it down.", made)
             or charge and lang.format("Car Battery: %d%%", tonumber(charge) or 0)
             or fuseArmed and lang.format("Live explosive! Detonates within %d s. Move away.", tonumber(fuseArmed))
-            or fuseHeld and lang.format("Fuse still burning! Drop it and move away. Detonates within %d s.", tonumber(fuseHeld))
+            or fuseHeld and lang.format(
+                "Fuse still burning! Drop it and move away. Detonates within %d s.",
+                tonumber(fuseHeld)
+            )
             or needTool and lang.format(
                 "You need a %s to continue repairing this vehicle",
                 toolType and toolType.name or needTool

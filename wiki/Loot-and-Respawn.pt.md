@@ -70,7 +70,7 @@ Um ponto de aparecimento fica em espera durante 6 horas, com uma variação até
 ## Outros reaparecimentos {#other-respawns}
 Estes não usam o orçamento de escassez:
 
-- **Caixas, caixotes e sacos** que fazem parte do mapa (cerca de 2800) são repostos de 15 em 15 minutos em qualquer sítio que tenha perdido o item, a não ser que haja um jogador a menos de 60 m. Voltam cheios: os sacos do lixo com lixo, os pacotes e caixas de cartão com tralha, os caixotes com ferragens, o caixote de fruta com fruta e o caixote de armas com munições e, de vez em quando, uma arma. Ver [Contentores e sacos](Containers-and-Bags).
+- **Caixas, caixotes e sacos** que fazem parte do mapa (cerca de 2800) são repostos de 15 em 15 minutos em qualquer sítio que tenha perdido o item, a não ser que haja um jogador a menos de 60 m. Voltam cheios: os sacos do lixo com lixo (e atados: o primeiro a abrir um rasga-o e o conteúdo espalha-se), os pacotes e caixas de cartão com tralha, os caixotes com ferragens, o caixote de fruta com fruta e o caixote de armas com munições e, de vez em quando, uma arma. Ver [Contentores e sacos](Containers-and-Bags).
 - **As árvores** abatidas com uma Motosserra voltam a crescer 3 semanas depois, mesmo através de reinícios; ver [Árvores e madeira](Trees-and-Wood).
 - **As bancadas de trabalho, as máquinas do ferro-velho e os outros itens fixos** que são desmontados ou levados voltam ao sítio quando o servidor reinicia; ver [Mundo e zonas](World-and-Zones).
 - **Os lançamentos de abastecimentos e os depósitos de armas** seguem temporizadores e números de jogadores próprios e não contam para a capacidade de nenhuma zona; ver [Lançamentos de provisões](Supply-Drops).

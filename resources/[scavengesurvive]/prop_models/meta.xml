@@ -22,6 +22,9 @@
     <file src="files/bandage.col"/>
     <file src="files/bandage.dff"/>
     <file src="files/bandage.txd"/>
+    <file src="files/binbag_open.col"/>
+    <file src="files/binbag_open.dff"/>
+    <file src="files/binbags.txd"/>
     <file src="files/bobcat_bonnet_dam.col"/>
     <file src="files/bobcat_bonnet_dam.dff"/>
     <file src="files/bobcat_bonnet_ok.col"/>
@@ -179,6 +182,8 @@
     <file src="files/rope_coil.col"/>
     <file src="files/rope_coil.dff"/>
     <file src="files/rope_coil.txd"/>
+    <file src="files/rubbishbag_open.col"/>
+    <file src="files/rubbishbag_open.dff"/>
     <file src="files/shutter_chain.col"/>
     <file src="files/shutter_chain.dff"/>
     <file src="files/shutter_chain.txd"/>
@@ -250,6 +255,8 @@
     <file src="files/tow_bar.col"/>
     <file src="files/tow_bar.dff"/>
     <file src="files/tow_bar.txd"/>
+    <file src="files/trashbag_open.col"/>
+    <file src="files/trashbag_open.dff"/>
     <file src="files/welder.col"/>
     <file src="files/welder.dff"/>
     <file src="files/welder.txd"/>

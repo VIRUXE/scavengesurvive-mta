@@ -161,6 +161,7 @@ CREATE TABLE IF NOT EXISTS `containers` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `kind` enum('inventory','bag','safebox','vehicle','supply','glovebox') NOT NULL,
   `size` tinyint(4) NOT NULL,
+  `sealed` tinyint(1) NOT NULL DEFAULT 0,
   `owner_char_id` int(11) DEFAULT NULL,
   `owner_item_id` int(11) DEFAULT NULL,
   `owner_vehicle_id` int(11) DEFAULT NULL,
@@ -1243,6 +1244,53 @@ BEGIN
   END IF;
 END//
 
+CREATE OR REPLACE PROCEDURE `container_spill`(IN p_item_id INT, IN p_rows JSON, IN p_despawn_s INT)
+BEGIN
+  -- A sealed box lying in the world (a bin bag the world filled, item_create_many) torn open: everything inside
+  -- goes to the ground around it and the seal is gone, so it opens like any box from then on; the box's data gets
+  -- torn = 1, which is how clients know to draw it torn open. p_rows is MTA's
+  -- toJSON of [{id, x, y, z, rz, nx, ny}] worked out by items/server/spill.lua (hence '$[0][*]'); an item of the
+  -- box the list lacks lands on the box's own spot. They take the box's interior and dimension and, with
+  -- p_despawn_s > 0, despawn after that many seconds unless picked up (item_pickup clears it, ev_despawn_items).
+  DECLARE v_cont INT DEFAULT NULL;
+  DECLARE v_sealed TINYINT DEFAULT NULL;
+  DECLARE v_x FLOAT DEFAULT NULL;
+  DECLARE v_y FLOAT;
+  DECLARE v_z FLOAT;
+  DECLARE v_int INT;
+  DECLARE v_dim INT;
+  DECLARE v_n INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT id, sealed INTO v_cont, v_sealed FROM containers WHERE owner_item_id = p_item_id FOR UPDATE;
+  SELECT x, y, z, interior, dimension INTO v_x, v_y, v_z, v_int, v_dim FROM items
+    WHERE id = p_item_id AND x IS NOT NULL AND holder_char_id IS NULL AND holder_kind IS NULL
+      AND container_id IS NULL FOR UPDATE;
+  IF v_cont IS NULL OR v_sealed IS NULL OR v_sealed = 0 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_SEALED' AS code, NULL AS payload;
+  ELSEIF v_x IS NULL THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_IN_WORLD' AS code, NULL AS payload;
+  ELSE
+    UPDATE items i
+      LEFT JOIN JSON_TABLE(p_rows, '$[0][*]' COLUMNS (
+        id INT PATH '$.id', x FLOAT PATH '$.x', y FLOAT PATH '$.y', z FLOAT PATH '$.z', rz FLOAT PATH '$.rz',
+        nx FLOAT PATH '$.nx', ny FLOAT PATH '$.ny')) j ON j.id = i.id
+      SET i.container_id = NULL, i.slot = NULL,
+        i.x = IFNULL(j.x, v_x), i.y = IFNULL(j.y, v_y), i.z = IFNULL(j.z, v_z), i.rz = IFNULL(j.rz, RAND() * 360),
+        i.ground_nx = j.nx, i.ground_ny = j.ny, i.interior = v_int, i.dimension = v_dim,
+        i.despawn_at = IF(p_despawn_s > 0, NOW() + INTERVAL p_despawn_s SECOND, NULL)
+      WHERE i.container_id = v_cont;
+    SET v_n = ROW_COUNT();
+    UPDATE containers SET sealed = 0 WHERE id = v_cont;
+    UPDATE items SET data = JSON_SET(IFNULL(NULLIF(data, ''), '{}'), '$.torn', 1) WHERE id = p_item_id;
+    COMMIT;
+    SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('spilled', CAST(v_n AS SIGNED)) AS payload;
+  END IF;
+END//
+
 CREATE OR REPLACE PROCEDURE `container_take`(IN p_item_id INT, IN p_char_id INT, IN p_open_container_id INT DEFAULT NULL)
 BEGIN
 
@@ -2005,8 +2053,9 @@ END//
 CREATE OR REPLACE PROCEDURE `item_create_many`(IN p_items JSON)
 BEGIN
   -- MariaDB 13.1 FORMAT JSON extracts each box and its nested contents in one pass over the batch.
-  -- MTA wraps [{u, x, y, z, rz, i, c = [content types]}] in an outer array. Keep input and content slot order;
-  -- create only known generic/safebox types, in dimension 0 with no despawn, atomically as before.
+  -- MTA wraps [{u, x, y, z, rz, i, c = [content types], s}] in an outer array. Keep input and content slot order;
+  -- create only known generic/safebox types, in dimension 0 with no despawn, atomically as before. s = 1 seals a
+  -- box that got contents (a bin bag): the first player to open it tears it open (container_spill).
   DECLARE v_done INT DEFAULT 0;
   DECLARE v_made INT DEFAULT 0;
   DECLARE v_inside INT DEFAULT 0;
@@ -2020,14 +2069,16 @@ BEGIN
   DECLARE v_rz FLOAT;
   DECLARE v_int INT;
   DECLARE v_contents LONGTEXT;
+  DECLARE v_sealed INT;
   DECLARE v_item INT;
   DECLARE v_cont INT;
+  DECLARE v_rows INT;
   DECLARE boxes CURSOR FOR
-    SELECT t.uname, t.category, t.container_size, t.max_hitpoints, j.x, j.y, j.z, j.rz, j.interior, j.contents
+    SELECT t.uname, t.category, t.container_size, t.max_hitpoints, j.x, j.y, j.z, j.rz, j.interior, j.contents, j.sealed
     FROM JSON_TABLE(p_items, '$[0][*]' COLUMNS (
       ord FOR ORDINALITY, u VARCHAR(32) COLLATE utf8mb4_uca1400_ai_ci PATH '$.u',
       x FLOAT PATH '$.x', y FLOAT PATH '$.y', z FLOAT PATH '$.z', rz FLOAT PATH '$.rz',
-      interior INT PATH '$.i', contents LONGTEXT FORMAT JSON PATH '$.c')) j
+      interior INT PATH '$.i', contents LONGTEXT FORMAT JSON PATH '$.c', sealed INT PATH '$.s')) j
     JOIN item_types t ON t.uname = j.u
     WHERE t.category IN ('generic', 'safebox')
     ORDER BY j.ord;
@@ -2037,7 +2088,7 @@ BEGIN
   START TRANSACTION;
   OPEN boxes;
   box_loop: LOOP
-    FETCH boxes INTO v_u, v_cat, v_size, v_hp, v_x, v_y, v_z, v_rz, v_int, v_contents;
+    FETCH boxes INTO v_u, v_cat, v_size, v_hp, v_x, v_y, v_z, v_rz, v_int, v_contents, v_sealed;
     IF v_done THEN LEAVE box_loop; END IF;
     INSERT INTO items (type_uname, hitpoints, data, x, y, z, rz, interior, dimension, loot_spawn_id, loot_zone, despawn_at)
       VALUES (v_u, v_hp, NULL, v_x, v_y, v_z, v_rz, v_int, 0, NULL, NULL, NULL);
@@ -2051,7 +2102,11 @@ BEGIN
         FROM JSON_TABLE(IFNULL(v_contents, '[]'), '$[*]' COLUMNS (
           n FOR ORDINALITY, u VARCHAR(32) COLLATE utf8mb4_uca1400_ai_ci PATH '$')) j
         JOIN item_types t ON t.uname = j.u;
-      SET v_inside = v_inside + ROW_COUNT();
+      SET v_rows = ROW_COUNT();
+      SET v_inside = v_inside + v_rows;
+      IF v_sealed = 1 AND v_rows > 0 THEN
+        UPDATE containers SET sealed = 1 WHERE id = v_cont;
+      END IF;
     END IF;
   END LOOP;
   CLOSE boxes;
@@ -2479,7 +2534,7 @@ CREATE OR REPLACE PROCEDURE `loot_roll`(IN p_rolls JSON, IN p_despawn_minutes IN
 BEGIN
   -- p_rolls: MTA's toJSON of [{s = spawn id, cd = cooldown seconds, items = [{u, data (JSON text or nil), x, y, z, rz, nx?, ny? (ground normal, tools/spawn_ground.py)}]}],
   -- wrapped in an outer array; one transaction places every item (bags get their container, the trigger the
-  -- world position), spends each zone's allowance and cools every point.
+  -- world position, a sealed box its contents), spends each zone's allowance and cools every point.
   DECLARE v_n INT DEFAULT 0;
   DECLARE v_first INT DEFAULT 0;
   DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
@@ -2502,6 +2557,22 @@ BEGIN
     JOIN item_types t ON t.uname = i.type_uname
     WHERE v_n > 0 AND t.category IN ('bag', 'safebox')
       AND NOT EXISTS (SELECT 1 FROM containers c WHERE c.owner_item_id = i.id);
+  -- a box rolled with its contents in its data ({"fill": [types]}, a bin bag's rubbish: loot/server/main.lua
+  -- sealedFill) gets them inside and comes sealed (container_spill), and its data is cleared
+  INSERT INTO items (type_uname, hitpoints, container_id, slot)
+    SELECT t.uname, t.max_hitpoints, c.id, f.n - 1
+    FROM JSON_TABLE(p_rolls, '$[0][*]' COLUMNS (sid INT PATH '$.s')) j
+    JOIN items i ON i.loot_spawn_id = j.sid AND i.id >= v_first AND JSON_EXISTS(i.data, '$.fill')
+    JOIN containers c ON c.owner_item_id = i.id
+    JOIN JSON_TABLE(i.data, '$.fill[*]' COLUMNS (n FOR ORDINALITY,
+      u VARCHAR(32) COLLATE utf8mb4_uca1400_ai_ci PATH '$')) f
+    JOIN item_types t ON t.uname = f.u
+    WHERE v_n > 0;
+  UPDATE items i
+    JOIN JSON_TABLE(p_rolls, '$[0][*]' COLUMNS (sid INT PATH '$.s')) j ON i.loot_spawn_id = j.sid
+    JOIN containers c ON c.owner_item_id = i.id
+    SET c.sealed = 1, i.data = NULL
+    WHERE v_n > 0 AND i.id >= v_first AND JSON_EXISTS(i.data, '$.fill');
   UPDATE world_budget b
     JOIN (SELECT s.zone, COUNT(*) AS n
           FROM JSON_TABLE(p_rolls, '$[0][*]' COLUMNS (sid INT PATH '$.s', NESTED PATH '$.items[*]' COLUMNS (

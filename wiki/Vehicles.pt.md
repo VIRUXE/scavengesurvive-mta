@@ -158,6 +158,7 @@ O depósito está em litros, a mala em espaços, a probabilidade de aparecimento
 | ![](images/vehicles/543_sadler.png) | Sadler | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 60 L | 40 | 34 |
 |  | Sadler Damaged | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 55 L | 36 | 20 |
 | ![](images/vehicles/495_sandking.png) | Sandking | camião | Único | [Roda todo-o-terreno](Offroad-Wheel) | 120 L | 46 | 3,5 |
+|  | School Bus | camião | Civil | [Roda de camião](Truck-Wheel) | 150 L | 40 | 0 |
 |  | Securicar | camião | Industrial | [Roda de camião](Truck-Wheel) | 70 L | 50 | 6 |
 |  | Slamvan | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 60 L | 36 | 6 |
 | ![](images/vehicles/578_dft30.png) | Steamroller | camião | Único | [Roda de camião](Truck-Wheel) | 60 L | 0 | 0,3 |

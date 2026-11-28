@@ -144,6 +144,13 @@ function M.clientItem(item)
 end
 M.COMBO_SHUT_MODEL = 20263 -- prop_models combo_padlock_shut (the item's own model is the padlock open)
 
+-- A bin bag torn open (server/spill.lua, container_spill marks its data torn = 1) draws its torn twin of prop_models
+M.TORN_BAG_MODELS = { BinBag = 20323, RubbishBag = 20324, TrashBag = 20325 }
+
+function M.tornBagModel(uname, data)
+    return type(data) == "table" and tonumber(data.torn) == 1 and M.TORN_BAG_MODELS[uname] or nil
+end
+
 -- "Combination Padlock (Unlocked)" / "(Locked)"
 function M.comboLabel(name, data)
     return name .. " (" .. (M.comboShut(data) and tr("Locked") or tr("Unlocked")) .. ")"

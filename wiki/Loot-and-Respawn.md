@@ -83,7 +83,7 @@ A spawn point cools down for 6 hours, give or take up to a third (about 4 to 8 h
 
 These do not use the scarcity budget:
 
-- **Boxes, crates and bags** that are part of the map (about 2,800 of them) are refilled every 15 minutes at any spot that has lost its item, unless a player is within 60 m. They come back filled: bin bags with rubbish, cartons and cardboard boxes with junk, crates with hardware, the fruit crate with fruit and the weapon crate with ammunition and now and then a weapon. See [Containers & Bags](Containers-and-Bags).
+- **Boxes, crates and bags** that are part of the map (about 2,800 of them) are refilled every 15 minutes at any spot that has lost its item, unless a player is within 60 m. They come back filled: bin bags with rubbish (and tied shut: the first to open one tears it open and it spills), cartons and cardboard boxes with junk, crates with hardware, the fruit crate with fruit and the weapon crate with ammunition and now and then a weapon. See [Containers & Bags](Containers-and-Bags).
 - **Trees** felled with a Chainsaw grow back 3 weeks later, including across restarts; see [Trees & Wood](Trees-and-Wood).
 - **Workbenches, the scrapyard machines and the other fixed items** that are taken down or carried off are put back when the server restarts; see [World & Zones](World-and-Zones).
 - **Supply drops and weapons caches** follow their own timers and player counts and do not count against any zone capacity; see [Supply Drops](Supply-Drops).

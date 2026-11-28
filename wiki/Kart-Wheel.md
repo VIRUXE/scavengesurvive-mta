@@ -28,4 +28,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Repairing & Locks](Repairing-and-Locks)
+[Repairing & Locks](Repairing-and-Locks), [Vehicles](Vehicles)

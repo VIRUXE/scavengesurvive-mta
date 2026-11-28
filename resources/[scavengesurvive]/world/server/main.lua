@@ -199,6 +199,11 @@ addEventHandler("onResourceStart", resourceRoot, function()
     end, weather.CHECK_INTERVAL_MS or 60000, 0)
 end)
 
+-- export: the contents a sealed box of this item type spawns with (a bin bag's rubbish), false for any other type
+function sealedBoxFill(uname)
+    return boxesSrv.sealedFill(uname)
+end
+
 function getWeather()
     return current
 end

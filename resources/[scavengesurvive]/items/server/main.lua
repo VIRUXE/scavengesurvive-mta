@@ -208,7 +208,19 @@ hands = loadFile("server/hands.lua")({
     clientItem = small.clientItem,
 })
 
+-- a sealed box (a bin bag the world filled) is torn open and spills what it holds on the ground
+local spillSrv = loadFile("server/spill.lua")({
+    db = db,
+    state = state,
+    spill = loadFile("shared/logic/spill.lua"),
+    world = world,
+    charId = charId,
+    isBadInteract = isBadInteract,
+    log = log,
+})
+
 local containers = loadFile("server/containers.lua")({
+    spill = spillSrv,
     small = small,
     db = db,
     net = net,
