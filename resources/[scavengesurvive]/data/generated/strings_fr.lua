@@ -143,7 +143,7 @@ return {
     ["Battery tightened"] = "Batterie serrée",
     ["Battery unbolted: the car will not start until you tighten it"] = "Batterie déboulonnée : la voiture ne démarrera pas tant que vous ne la serrez pas",
     ["Beef Jerky"] = "Bœuf séché",
-    ["Before you go: [F] at the back of a truck opens its trunk, [E] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Avant de partir : [F] à l'arrière d'un véhicule ouvre le coffre, [E] au volant la boîte à gants. Dehors, un cliquet resserre les portières lâches et fixe la batterie.",
+    ["Before you go: [F] at the back of a truck opens its trunk, [G] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Avant de partir : [F] à l'arrière d'un véhicule ouvre le coffre, [G] au volant la boîte à gants. Dehors, un cliquet resserre les portières lâches et fixe la batterie.",
     ["Being treated"] = "Se faire soigner",
     ["Better water detection code"] = "Meilleur code de détection de l'eau",
     ["Big Ass Sword"] = "Putain de grosse épée",

@@ -140,7 +140,7 @@ return {
     ["Battery unbolted: the car will not start until you tighten it"] = "Batterie mfekka: tomobil ma ghadich tdemarri 7ta tziyyerha",
     ["Be nice to new players. Everyone was new once."] = "Kon drif m3a players jdad. Kolchi kan jdid chi nhar.",
     ["Beef Jerky"] = "Khli3",
-    ["Before you go: [F] at the back of a truck opens its trunk, [E] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "9bel ma temchi: [F] mn lor dyal camion kat7el coffre dyalo, [E] f korsi dyal chifor kat7el Boite a Gants. Temma, Cliquet kayziyyer l bibane li rkhawin w kaychedd batterie f blasstha.",
+    ["Before you go: [F] at the back of a truck opens its trunk, [G] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "9bel ma temchi: [F] mn lor dyal camion kat7el coffre dyalo, [G] f korsi dyal chifor kat7el Boite a Gants. Temma, Cliquet kayziyyer l bibane li rkhawin w kaychedd batterie f blasstha.",
     ["Being treated"] = "Kaytdawa",
     ["Better water detection code"] = "Code a7sen bach ykchef lma",
     ["Big Ass Sword"] = "Sif Kbir Bzzaf",

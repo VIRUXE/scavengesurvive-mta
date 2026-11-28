@@ -142,7 +142,7 @@ return {
     ["Battery unbolted: the car will not start until you tighten it"] = "Аккумулятор откручен: машина не заведётся, пока не затянете",
     ["Be nice to new players. Everyone was new once."] = "Будьте добры к новичкам. Все когда-то были новичками.",
     ["Beef Jerky"] = "Вяленая говядина",
-    ["Before you go: [F] at the back of a truck opens its trunk, [E] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Перед уходом: [F] сзади машины открывает багажник, [E] на месте водителя — бардачок. Там, снаружи, трещотка затягивает расшатанные двери и крепит аккумулятор.",
+    ["Before you go: [F] at the back of a truck opens its trunk, [G] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Перед уходом: [F] сзади машины открывает багажник, [G] на месте водителя — бардачок. Там, снаружи, трещотка затягивает расшатанные двери и крепит аккумулятор.",
     ["Being treated"] = "Вас лечат",
     ["Better water detection code"] = "Улучшенное определение воды",
     ["Big Ass Sword"] = "Охренительно большой меч",

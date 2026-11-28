@@ -240,7 +240,7 @@ return function(ctx)
     end
     ctx.crowbarFocus = crowbarFocus
 
-    -- From a front seat only the dedicated glovebox key (E) opens the glovebox in the dash.
+    -- From a front seat only the dedicated glovebox key (G) opens the glovebox in the dash.
     local function openGlovebox(seatedIn)
         if getPedOccupiedVehicleSeat(localPlayer) <= 1 and exports.vehicles:hasGlovebox(seatedIn) then
             triggerServerEvent("gloveboxOpenRequested", localPlayer)
@@ -816,7 +816,7 @@ return function(ctx)
     end)
 
     local DEFAULTS =
-        { interact = "f", dropitem = "n", inventory = "h", reloadweapon = "r", glovebox = "e", enginebay = "e" }
+        { interact = "f", dropitem = "n", inventory = "h", reloadweapon = "r", glovebox = "g", enginebay = "e" }
     -- MTA binds Y to team chat in the core, which unbindKey cannot remove (it only touches this resource's binds);
     -- the gamemode has no teams, so an unbound putaway answers Y itself and swallows the key before the chat sees it
     addEventHandler("onClientKey", root, function(key, press)
@@ -834,6 +834,11 @@ return function(ctx)
         if string.lower(getKeyBoundToCommand("inventory") or "") == "i" then
             unbindKey("i", "down", "inventory")
             bindKey("h", "down", "inventory")
+        end
+        -- the glovebox was on E, which is the rudder in aircraft: move those binds to G
+        if string.lower(getKeyBoundToCommand("glovebox") or "") == "e" then
+            unbindKey("e", "down", "glovebox")
+            bindKey("g", "down", "glovebox")
         end
         for cmd, key in pairs(DEFAULTS) do
             if not getKeyBoundToCommand(cmd) then

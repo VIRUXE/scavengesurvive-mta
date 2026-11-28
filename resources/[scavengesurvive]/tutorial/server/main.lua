@@ -31,7 +31,7 @@ local DONE = "You have already completed the tutorial."
 local DASHBOARD_TIP =
     "The dashboard: BAT lights when the battery is low, CHK when the engine is damaged. The needle on the right shows the battery charge."
 local EXTRAS_TIP =
-    "Before you go: [F] at the back of a truck opens its trunk, [E] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."
+    "Before you go: [F] at the back of a truck opens its trunk, [G] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."
 -- lang:end
 -- luacheck: pop
 

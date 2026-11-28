@@ -141,7 +141,7 @@ return {
     ["Battery unbolted: the car will not start until you tighten it"] = "Baterie povolena: auto nenastartuje, dokud ji neutáhneš",
     ["Be nice to new players. Everyone was new once."] = "Buď hodný na nové hráče. Každý byl jednou nový.",
     ["Beef Jerky"] = "Sušené hovězí",
-    ["Before you go: [F] at the back of a truck opens its trunk, [E] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Než půjdeš: [F] vzadu u vozidla otevře kufr, [E] na sedadle řidiče přihrádku. Venku ráčna utáhne uvolněné dveře a upevní baterii.",
+    ["Before you go: [F] at the back of a truck opens its trunk, [G] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."] = "Než půjdeš: [F] vzadu u vozidla otevře kufr, [G] na sedadle řidiče přihrádku. Venku ráčna utáhne uvolněné dveře a upevní baterii.",
     ["Being treated"] = "Jsi ošetřován",
     ["Better water detection code"] = "Lepší kód pro detekci vody",
     ["Big Ass Sword"] = "Zasraně velkej meč",
