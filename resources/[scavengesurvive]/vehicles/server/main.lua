@@ -927,7 +927,8 @@ local function saveHandoff()
                 engine = getVehicleEngineState(v),
                 lights = getVehicleOverrideLights(v),
                 acc = i.acc or false,
-                airborne = (kind == "Helicopter" or kind == "Plane") and not isVehicleOnGround(v)
+                airborne = (kind == "Helicopter" or kind == "Plane")
+                    and not isVehicleOnGround(v)
                     and not isElementInWater(v),
             }
             for seat, ped in pairs(getVehicleOccupants(v) or {}) do
@@ -987,7 +988,11 @@ local function reseatHandoff(byId, motion)
         if v and isElement(v) and not isPedDead(player) and not getPedOccupiedVehicle(player) then
             setElementDimension(player, getElementDimension(v))
             setElementInterior(player, getElementInterior(v))
-            if warpPedIntoVehicle(player, v, s.seat) and motion[v] and motion[v].airborne and not held[v]
+            if
+                warpPedIntoVehicle(player, v, s.seat)
+                and motion[v]
+                and motion[v].airborne
+                and not held[v]
                 and not isElementFrozen(v)
             then
                 held[v] = setElementFrozen(v, true)
@@ -1802,12 +1807,12 @@ end)
 -- The closest free trailer the truck can take within reach (upstream: both lengths and a metre), or nil.
 local function trailerInReach(v, _)
     local hitch = not towSrv.roped(v) and towSrv.hitch(v) -- a rope on the hitch leaves no room for a trailer
+    local only = hitch and towSrv.only(v)
     local px, py, pz = getElementPosition(v)
     local best, bestDist = nil, math.huge
     for otherV, otherInf in pairs(info) do
         local free = otherV ~= v and isElement(otherV) and not getVehicleTowingVehicle(otherV)
         if free and vlogic.canAttachTrailer(hitch, exports.data:vehicleType(otherInf.uname), nil, nil, only) then
-    local only = hitch and towSrv.only(v)
             local tx, ty, tz = getElementPosition(otherV)
             local dist = getDistanceBetweenPoints3D(px, py, pz, tx, ty, tz)
             local reach = vlogic.towReach(getElementModel(v), getElementModel(otherV))
@@ -1986,19 +1991,19 @@ addEventHandler("onTrailerAttach", root, function(truck)
             toast(driver, "TRAILER_ATTACHED")
         end
     else
-        logTrailer("vehicle.trailerAttached", truck, source, "unfit")
-    end
-end)
-
--- A trailer came off on a client (the hitch key, a jackknife, a crash): with a driver the record goes, as upstream;
         -- GTA's own scan hooked a trailer to a vehicle with no hitch for it (only a Tow Bar or a tractor tows it)
--- an unoccupied truck gets its trailer back (someone dragging it away, or desync). The cargo rides on until the
+        logTrailer("vehicle.trailerAttached", truck, source, "unfit")
         local driver = getVehicleController(truck)
         if driver then
             triggerClientEvent(driver, "trailerHitchOrdered", driver, truck, false)
         else
             detachTrailerFromVehicle(truck)
         end
+    end
+end)
+
+-- A trailer came off on a client (the hitch key, a jackknife, a crash): with a driver the record goes, as upstream;
+-- an unoccupied truck gets its trailer back (someone dragging it away, or desync). The cargo rides on until the
 -- trailer stands still (the cargo timer): stored now, a trailer torn off in a crash would leave it mid-tumble.
 addEventHandler("onTrailerDetach", root, function(truck)
     carmourSrv.towEnded(truck)
@@ -2041,7 +2046,8 @@ end
 local BREAK_LOCK_SQL = "UPDATE vehicles SET locked = 0, key_code = NULL, keypad_code = NULL WHERE id = ?"
 local KEYPAD_HOLD_MS = 6000
 local KEYPAD_COOLDOWN_MS = 2000
-local function breakDoorLock(vehicle, player)
+-- via: what took it off ("broken" by a Lock Breaker, "staff" from the vehicle manager)
+local function breakDoorLock(vehicle, player, via)
     local vinf = info[vehicle]
     if not vinf then
         return
@@ -2053,7 +2059,7 @@ local function breakDoorLock(vehicle, player)
     vinf.keypad = nil
     removeElementData(vehicle, "vehicles.combinationLock")
     db.exec(BREAK_LOCK_SQL, { vinf.id })
-    log.event("vehicle.lockToggled", vehicleLine(vehicle, { player = player, locked = 0, via = "broken" }))
+    log.event("vehicle.lockToggled", vehicleLine(vehicle, { player = player, locked = 0, via = via or "broken" }))
 end
 
 local pendingKeypad = {} -- player -> the vehicle whose keypad prompt is open (setup or entry)
@@ -2864,12 +2870,6 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
     -- Wheels need a tyre wrench in hand; a replacement wheel is laid beside the vehicle.
     -- (at the rear it falls through to the trunk, Case 3)
     if wheels.isWheel(uname) and not vlogic.isRear(angle) then
-        return toast(player, "WHEEL_LAY")
-    end
-    if uname == "Wrench" then
-        local function refuse(code, message)
-            log.event("vehicle.wheelRefused", vehicleLine(vehicle, { player = player, ok = false, code = code }))
-            toast(player, message)
         -- only the vehicle's own wheel style fits: a wheel of another style is refused here, in the hand
         local stem = wheels.styleFor(getElementModel(vehicle), getVehicleType(vehicle) == "Automobile")
         if not wheels.fitsStyle(uname, stem) then
@@ -2882,6 +2882,12 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
                 lang.formatFor(player, "This vehicle takes a %s", lang.itemName("Wheel" .. stem, player))
             )
         end
+        return toast(player, "WHEEL_LAY")
+    end
+    if uname == "Wrench" then
+        local function refuse(code, message)
+            log.event("vehicle.wheelRefused", vehicleLine(vehicle, { player = player, ok = false, code = code }))
+            toast(player, message)
         end
         if activeActions[player] or bodySrv.busy(vehicle) then
             return refuse("BUSY", lang.textFor(player, "Finish the current vehicle work first"))
@@ -3674,8 +3680,11 @@ end
 
 -- Dev command support (/veh): a pristine persisted vehicle 5 m in front of the player. It is marked left_spawn so it
 -- never blocks a spawn point and the abandoned-vehicle cleanup can retire it. Returns ok, uname | code; the DB result
--- is reported to the player in chat.
-function spawnVehicle(player, query)
+-- is reported to the player in chat. opts (the staff vehicle manager's Spawn tab): fuel (0-1 of the tank), health,
+-- locked, colors { a, b } (palette ids), warp (the player takes the driver seat), offset (places to the right, for a
+-- row of them).
+function spawnVehicle(player, query, opts)
+    opts = type(opts) == "table" and opts or {}
     if not isElement(player) or getElementType(player) ~= "player" then
         return false, "PLAYER_ONLY"
     end
@@ -3692,16 +3701,18 @@ function spawnVehicle(player, query)
     local px, py, pz = getElementPosition(player)
     local _, _, prz = getElementRotation(player)
     local rad = math.rad(prz)
+    local side = (tonumber(opts.offset) or 0) * 4
+    local health = math.max(vlogic.HEALTH_MIN, math.min(vlogic.HEALTH_MAX, tonumber(opts.health) or vlogic.HEALTH_MAX))
     local row = {
         type_uname = t.uname,
         model = t.model,
-        x = px - math.sin(rad) * 5,
-        y = py + math.cos(rad) * 5,
+        x = px - math.sin(rad) * 5 + math.cos(rad) * side,
+        y = py + math.cos(rad) * 5 + math.sin(rad) * side,
         z = pz + 0.5,
         rz = prz,
-        health = vlogic.HEALTH_MAX,
-        fuel = t.maxFuel or 0,
-        locked = vlogic.LOCK_OPEN,
+        health = health,
+        fuel = (t.maxFuel or 0) * math.max(0, math.min(1, tonumber(opts.fuel) or 1)),
+        locked = opts.locked and vlogic.LOCK_EXTERNAL or vlogic.LOCK_OPEN,
         battery = 100,
         battery_since = unixNow(),
         starter = starter.freshLife(math.random),
@@ -3743,6 +3754,15 @@ function spawnVehicle(player, query)
         local v = create(ctx, true)
         if not v then
             return
+        end
+        local paint = type(opts.colors) == "table" and opts.colors or {}
+        if tonumber(paint[1]) and tonumber(paint[2]) then
+            setVehicleColor(v, tonumber(paint[1]), tonumber(paint[2]), 0, 0)
+            local rgb = table.concat({ getVehicleColor(v, true) }, ",")
+            db.exec("UPDATE vehicles SET colors = ? WHERE id = ?", { rgb, insertId })
+        end
+        if opts.warp and isElement(player) and not getPedOccupiedVehicle(player) then
+            warpPedIntoVehicle(player, v, 0)
         end
         log.event("vehicle.spawnedByCommand", {
             actor = isElement(player) and player or "Console",
@@ -3895,6 +3915,136 @@ function getVehicleContainerId(vehicle)
     return i and i.containerId or false
 end
 
+-- The staff vehicle manager (staff/server/vehicles.lua): what it lists, shows and changes lives in info[v].
+local function staffRow(v, i)
+    local x, y, z = getElementPosition(v)
+    local driver = getVehicleOccupant(v, 0)
+    local occupants = 0
+    for _ in pairs(getVehicleOccupants(v) or {}) do
+        occupants = occupants + 1
+    end
+    local level = i.bay and batteryLevel(i)
+    return {
+        id = i.id,
+        uname = i.uname,
+        x = x,
+        y = y,
+        z = z,
+        int = getElementInterior(v),
+        dim = getElementDimension(v),
+        health = getElementHealth(v),
+        fuel = i.fuel,
+        locked = i.locked,
+        key = i.keyCode ~= nil,
+        keypad = i.keypad ~= nil,
+        driver = driver and getPlayerName(driver) or false,
+        occupants = occupants,
+        blown = isVehicleBlown(v),
+        sunk = i.sunk == true,
+        leftSpawn = i.leftSpawn == true,
+        spawnId = i.spawnId or false,
+        transient = i.transient == true,
+        touched = i.touched == true,
+        battery = level and math.floor(level + 0.5) or false,
+        armoured = carmourSrv.armoured(v) == true,
+        towbar = i.towbar == true,
+        trailer = i.trailerId or false,
+    }
+end
+
+-- One row per vehicle of the fleet (never a key or keypad code, only whether one is fitted).
+function getFleetSnapshot()
+    local out = {}
+    for v, i in pairs(info) do
+        if isElement(v) then
+            out[#out + 1] = staffRow(v, i)
+        end
+    end
+    return out
+end
+
+-- A vehicle's row plus its engine bay, body and cargo containers; false when it is not one of ours.
+function getVehicleDetail(vehicle)
+    local i = isElement(vehicle) and info[vehicle]
+    if not i then
+        return false
+    end
+    local d = staffRow(vehicle, i)
+    d.bay = i.bay == true
+    d.batteryState, d.starterState = i.batteryState, i.starterState
+    d.starter = i.starter or false
+    d.engine = getVehicleEngineState(vehicle)
+    d.frozen = isElementFrozen(vehicle)
+    d.damage = bodySrv.snapshot(vehicle)
+    d.gas = gasSrv.get(vehicle) or false
+    d.containerId, d.gloveboxId = i.containerId or false, i.gloveboxId or false
+    d.colors = table.concat({ getVehicleColor(vehicle) }, " ")
+    return d
+end
+
+-- Staff repair: body, tyres and lights whole again, health at the cap. A wreck stays one. Returns ok, code.
+function repairVehicle(vehicle, actor)
+    local i = isElement(vehicle) and info[vehicle]
+    if not i then
+        return false, "NOT_OURS"
+    end
+    if isVehicleBlown(vehicle) then
+        return false, "WRECK"
+    end
+    fixVehicle(vehicle)
+    setElementHealth(vehicle, vlogic.HEALTH_MAX)
+    updateWheelFreeze(vehicle)
+    log.event("vehicle.repairedByStaff", vehicleLine(vehicle, { uname = i.uname, actor = actor }))
+    return true
+end
+
+-- Staff: a full battery, bolted tight (one is fitted when the bay is empty). Returns ok, code.
+function chargeVehicleBattery(vehicle, actor)
+    local i = isElement(vehicle) and info[vehicle]
+    if not i then
+        return false, "NOT_OURS"
+    end
+    if not i.bay then
+        return false, "NO_BAY"
+    end
+    i.battery, i.batterySince, i.batteryState = 100, unixNow(), bay.TIGHT
+    publishBattery(vehicle, i)
+    publishBayState(i)
+    db.exec("UPDATE vehicles SET battery = ?, battery_since = ?, battery_state = ? WHERE id = ?", {
+        i.battery,
+        i.batterySince,
+        i.batteryState,
+        i.id,
+    })
+    log.event("vehicle.batteryChargedByStaff", vehicleLine(vehicle, { uname = i.uname, actor = actor }))
+    return true
+end
+
+-- Staff: a fresh starter motor, bolted tight. Returns ok, code.
+function renewVehicleStarter(vehicle, actor)
+    local i = isElement(vehicle) and info[vehicle]
+    if not i then
+        return false, "NOT_OURS"
+    end
+    if not i.bay or i.starterState == bay.NONE then
+        return false, "NO_STARTER"
+    end
+    i.starter, i.starterState = starter.freshLife(math.random), bay.TIGHT
+    publishBayState(i)
+    db.exec("UPDATE vehicles SET starter = ?, starter_state = ? WHERE id = ?", { i.starter, i.starterState, i.id })
+    log.event("vehicle.starterRenewedByStaff", vehicleLine(vehicle, { uname = i.uname, actor = actor }))
+    return true
+end
+
+-- Staff: the cut key, the lock and chain and the keypad all go, and the vehicle is left open.
+function removeVehicleLocks(vehicle, actor)
+    if not isElement(vehicle) or not info[vehicle] then
+        return false
+    end
+    breakDoorLock(vehicle, actor, "staff")
+    return true
+end
+
 -- Tops the fleet up to the stored carrying capacity. One-shot: the five-minute refill stays paced.
 -- Returns false when a roll or refill is already running. The count lands in vehicle.filledToCap.
 function fillToCap()
@@ -4019,7 +4169,9 @@ end
 do
     local pending = false
     setTimer(function()
-        if pending then return end
+        if pending then
+            return
+        end
         local trucks, ids, placeholders = {}, {}, {}
         for vehicle, record in pairs(info) do
             local id = tonumber(record.containerId)
@@ -4029,28 +4181,37 @@ do
                 placeholders[#ids] = "?"
             end
         end
-        if #ids == 0 then return end
+        if #ids == 0 then
+            return
+        end
         pending = true
         local sql = "SELECT container_id, type_uname FROM items WHERE container_id IN ("
-            .. table.concat(placeholders, ",") .. ") ORDER BY id"
-        if not db.query(sql, ids, function(rows)
-            pending = false
-            if not rows then return end
-            local loads = {}
-            for _, row in ipairs(rows) do
-                local id = tonumber(row.container_id)
-                loads[id] = loads[id] or {}
-                table.insert(loads[id], row.type_uname)
-            end
-            for id, vehicle in pairs(trucks) do
-                local record = info[vehicle]
-                if record and tonumber(record.containerId) == id and isElement(vehicle) then
-                    local load = loads[id] and table.concat(loads[id], ",") or false
-                    if getElementData(vehicle, "vehicles.bedLoad") ~= load then
-                        setElementData(vehicle, "vehicles.bedLoad", load, "broadcast", "deny")
+            .. table.concat(placeholders, ",")
+            .. ") ORDER BY id"
+        if
+            not db.query(sql, ids, function(rows)
+                pending = false
+                if not rows then
+                    return
+                end
+                local loads = {}
+                for _, row in ipairs(rows) do
+                    local id = tonumber(row.container_id)
+                    loads[id] = loads[id] or {}
+                    table.insert(loads[id], row.type_uname)
+                end
+                for id, vehicle in pairs(trucks) do
+                    local record = info[vehicle]
+                    if record and tonumber(record.containerId) == id and isElement(vehicle) then
+                        local load = loads[id] and table.concat(loads[id], ",") or false
+                        if getElementData(vehicle, "vehicles.bedLoad") ~= load then
+                            setElementData(vehicle, "vehicles.bedLoad", load, "broadcast", "deny")
+                        end
                     end
                 end
-            end
-        end) then pending = false end
+            end)
+        then
+            pending = false
+        end
     end, 2000, 0)
 end

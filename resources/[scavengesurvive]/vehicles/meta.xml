@@ -52,6 +52,12 @@
     <export function="getVehicleKeyCode" type="server"/>
     <export function="setVehicleKeyCode" type="server"/>
     <export function="getVehicleContainerId" type="server"/>
+    <export function="getFleetSnapshot" type="server"/>
+    <export function="getVehicleDetail" type="server"/>
+    <export function="repairVehicle" type="server"/>
+    <export function="chargeVehicleBattery" type="server"/>
+    <export function="renewVehicleStarter" type="server"/>
+    <export function="removeVehicleLocks" type="server"/>
     <export function="damageCarmour" type="server"/>
     <export function="isArmoured" type="server"/>
     <export function="hasCarmourSlots" type="server"/>

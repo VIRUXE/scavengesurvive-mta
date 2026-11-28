@@ -1,5 +1,5 @@
 -- Client half of staff: the CEGUI dialogs the server opens (client/dialogs.lua), the staff panel
--- (client/panel.lua) and the command reference (client/commands.lua), the spectate banner with arrow-key
+-- (client/panel.lua), the command reference (client/commands.lua) and the vehicle manager (client/vehicles.lua), the spectate banner with arrow-key
 -- cycling, and name tags over players when the server turns them on. This resource shows the cursor itself
 -- while one of its windows is open.
 local function loadFile(path)
@@ -36,6 +36,7 @@ local dialogs = loadFile("client/dialogs.lua")(ctx)
 local panel = loadFile("client/panel.lua")(ctx)
 ctx.panel = panel
 local commands = loadFile("client/commands.lua")(ctx)
+local vehicles = loadFile("client/vehicles.lua")(ctx)
 
 addEventHandler("staffListOpened", root, function(key, title, rows, buttons)
     dialogs.listOpen(key, title, rows, buttons)
@@ -49,10 +50,14 @@ addEventHandler("staffDialogOpened", root, function(key, style, title, body, lef
     dialogs.dialogOpen(key, style, title, body, left, right)
 end)
 
--- Escape answers the open dialog or closes the list, then the command reference, then the panel; swallowed so
--- the main menu stays shut.
+-- Escape answers the open dialog or closes the list, then the command reference, the vehicle manager, then the
+-- panel; swallowed so the main menu stays shut.
 addEventHandler("onClientKey", root, function(button, press)
-    if press and button == "escape" and (dialogs.escape() or commands.escape() or panel.escape()) then
+    if
+        press
+        and button == "escape"
+        and (dialogs.escape() or commands.escape() or vehicles.escape() or panel.escape())
+    then
         cancelEvent()
     end
 end)

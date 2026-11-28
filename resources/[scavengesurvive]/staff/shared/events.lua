@@ -12,6 +12,12 @@ addEvent("spectateRequested", true)
 addEvent("staffCommandIssued", true)
 addEvent("staffPanelRequested", true)
 addEvent("staffStateRequested", true)
+addEvent("staffVehiclesRequested", true) -- the vehicle manager (/veh): the fleet, every 5 s while it is open
+addEvent("staffVehiclesClosed", true)
+addEvent("staffVehicleInspectRequested", true)
+addEvent("staffVehicleActionIssued", true)
+addEvent("staffVehicleSpawnIssued", true)
+addEvent("staffFleetActionIssued", true)
 
 -- server to client / client-local
 addEvent("playerBlackoutChanged", true) -- /lights; handled by world/client/blackout.lua
@@ -25,3 +31,6 @@ addEvent("staffPanelShown", true)
 addEvent("staffCommandsShown", true)
 addEvent("staffGhostsChanged", true)
 addEvent("staffEspChanged", true)
+addEvent("staffVehiclesShown", true)
+addEvent("staffVehicleInspected", true)
+addEvent("staffVehicleActionAnswered", true)
