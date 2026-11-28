@@ -35,7 +35,8 @@ SOURCES = [
 # one row per item: the signatures of its parts as tools/extract_world_boxes.py --survey prints them (the first one's
 # mesh is the model, near twins of it share the item), the port model id (20401+), item size (upstream SmallBox 4,
 # LargeBox 6) and hitpoints; `holds`: [size, fill], the item is a container of that size and world/server/boxes.lua
-# fills it from that table of world/shared/logic/boxes.lua FILLS when it spawns
+# fills it from that table of world/shared/logic/boxes.lua FILLS when it spawns; `made`: the tool that models the item
+# anew (python -m tools.make_bags for the bin bags), so the extractor measures the part but leaves its files alone
 PARTS = [
     {"uname": "Carton", "name": "Carton", "model": 20401, "sigs": ["7c0b4b8fae"], "size": 4, "hp": 4, "holds": [8, "junk"]},
     {"uname": "CardboardBox", "name": "Cardboard Box", "model": 20402, "sigs": ["3c786449f7"], "size": 4, "hp": 4, "holds": [8, "junk"]},
@@ -49,9 +50,9 @@ PARTS = [
     {"uname": "BigCrate", "name": "Big Crate", "model": 20410, "sigs": ["7255aa71ea"], "size": 6, "hp": 6, "holds": [10, "crate"]},
     {"uname": "PackingBox", "name": "Packing Box", "model": 20411, "sigs": ["f254c60b24"], "size": 4, "hp": 4, "holds": [10, "junk"]},
     {"uname": "ShippingBox", "name": "Shipping Box", "model": 20414, "sigs": ["bdea89146d"], "size": 4, "hp": 5, "holds": [8, "junk"]},
-    {"uname": "BinBag", "name": "Bin Bag", "model": 20415, "sigs": ["3b3260b1e7"], "size": 3, "hp": 3, "holds": [6, "trash"]},
-    {"uname": "RubbishBag", "name": "Rubbish Bag", "model": 20416, "sigs": ["df480744aa"], "size": 3, "hp": 3, "holds": [6, "trash"]},
-    {"uname": "TrashBag", "name": "Trash Bag", "model": 20417, "sigs": ["eb0b748e79", "c022ac26cd", "3383f52803"], "size": 3, "hp": 3, "holds": [6, "trash"]},
+    {"uname": "BinBag", "name": "Bin Bag", "model": 20415, "sigs": ["3b3260b1e7"], "size": 3, "hp": 3, "holds": [6, "trash"], "made": "make_bags"},
+    {"uname": "RubbishBag", "name": "Rubbish Bag", "model": 20416, "sigs": ["df480744aa"], "size": 3, "hp": 3, "holds": [6, "trash"], "made": "make_bags"},
+    {"uname": "TrashBag", "name": "Trash Bag", "model": 20417, "sigs": ["eb0b748e79", "c022ac26cd", "3383f52803"], "size": 3, "hp": 3, "holds": [6, "trash"], "made": "make_bags"},
     {"uname": "WeaponCrate", "name": "Weapon Crate", "model": 20418, "sigs": ["d373c14cec"], "size": 6, "hp": 6, "holds": [10, "weapons"]},
 ]
 
