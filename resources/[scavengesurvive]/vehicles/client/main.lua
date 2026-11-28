@@ -129,7 +129,7 @@ local function fuelCapOffset(vehicle)
     local model = getElementModel(vehicle)
     local off = capOffsets[model]
     if not off then
-        local x, y, z = vlogic.fixedFuelCapOffset(model)
+        local x, y, z = vlogic.fixedFuelCapOffset(baseModel(vehicle))
         if not x then
             x, y, z = getVehicleModelDummyPosition(model, "gas_cap")
         end
@@ -239,7 +239,7 @@ end)
 local doorTypes = {} -- vehicle type uname -> whether it has a walk-in door (the data resource, asked once)
 
 local function hasWalkInDoor(vehicle)
-    if vlogic.CABIN_DOOR_MODELS[getElementModel(vehicle)] then
+    if vlogic.CABIN_DOOR_MODELS[baseModel(vehicle)] then
         return true
     end
     local uname = getElementData(vehicle, "vehicles.type")
@@ -276,8 +276,7 @@ function nearbyTrailerDoor()
     local px, py, pz = getElementPosition(localPlayer)
     for _, v in ipairs(getElementsByType("vehicle", root, true)) do
         if hasWalkInDoor(v) then
-            local component = vlogic.CABIN_DOOR_MODELS[getElementModel(v)] and vlogic.CABIN_DOOR_COMPONENT
-                or "door_lf_dummy"
+            local component = vlogic.CABIN_DOOR_MODELS[baseModel(v)] and vlogic.CABIN_DOOR_COMPONENT or "door_lf_dummy"
             local hx, hy, hz = getVehicleComponentPosition(v, component, "world")
             local d = hx and getDistanceBetweenPoints3D(px, py, pz, hx, hy, hz)
             if d and d < vlogic.DOOR_REACH then
@@ -295,7 +294,7 @@ function nearbyTrailerDoor()
                     locked = not vlogic.inCargoBox(lx, ly, lz)
                 end
                 local open = getVehicleDoorOpenRatio(v, vlogic.WALK_IN_DOOR) > 0.5
-                if vlogic.CABIN_DOOR_MODELS[getElementModel(v)] then
+                if vlogic.CABIN_DOOR_MODELS[baseModel(v)] then
                     open = getElementData(v, vlogic.CABIN_DOOR_DATA) == 1
                 end
                 return v, open, locked
@@ -394,7 +393,7 @@ function canInstallBodyPart(vehicle, uname)
     if not isElement(vehicle) then
         return false
     end
-    local slot = bodyparts.slotFor(uname, getElementModel(vehicle))
+    local slot = bodyparts.slotFor(uname, baseModel(vehicle))
     if not slot then
         return false
     end
@@ -414,7 +413,7 @@ end
 -- export: the body-part slot of `vehicle` nearest the local player within reach, its condition
 -- ("good" | "bad" | "missing") and whether it is only fitted loose; nil when the model has no slots or none is in reach
 function bodyPartSlot(vehicle)
-    if not isElement(vehicle) or not bodyparts.MODELS[getElementModel(vehicle)] then
+    if not isElement(vehicle) or not bodyparts.MODELS[baseModel(vehicle)] then
         return nil
     end
     local px, py, pz = getElementPosition(localPlayer)
@@ -422,7 +421,7 @@ function bodyPartSlot(vehicle)
     local dx, dy, dz = px - m[4][1], py - m[4][2], pz - m[4][3]
     local lx = dx * m[1][1] + dy * m[1][2] + dz * m[1][3]
     local ly = dx * m[2][1] + dy * m[2][2] + dz * m[2][3]
-    local slot = bodyparts.nearestSlot(getElementModel(vehicle), lx, ly)
+    local slot = bodyparts.nearestSlot(baseModel(vehicle), lx, ly)
     if not slot then
         return nil
     end
@@ -554,7 +553,7 @@ function interactionActions(heldUname)
             and getElementInterior(vehicle) == getElementInterior(localPlayer)
             and getPedContactElement(localPlayer) ~= vehicle
             and getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz) <= 5.5
-            and vlogic.atEngine(getElementModel(vehicle), px, py, vx, vy, rz)
+            and vlogic.atEngine(baseModel(vehicle), px, py, vx, vy, rz)
             and (tonumber(getElementData(vehicle, "vehicles.locked")) or 0) == 0
         then
             local gone = engineCoverFixed(vehicle) -- no cover, or the bonnet taken off

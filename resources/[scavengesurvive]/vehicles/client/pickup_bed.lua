@@ -3,7 +3,9 @@ local objects = {}
 
 local function clear(vehicle)
     for _, object in ipairs(objects[vehicle] or {}) do
-        if isElement(object) then destroyElement(object) end
+        if isElement(object) then
+            destroyElement(object)
+        end
     end
     objects[vehicle] = nil
 end
@@ -20,7 +22,9 @@ local function posedBounds(object, rx, ry, rz)
         { sy * cz + sx * cy * sz, sy * sz - sx * cy * cz, cx * cy },
     }
     local ax, ay, az, bx, by, bz = getElementBoundingBox(object)
-    if not ax then ax, ay, az, bx, by, bz = -0.5, -0.5, -0.5, 0.5, 0.5, 0.5 end
+    if not ax then
+        ax, ay, az, bx, by, bz = -0.5, -0.5, -0.5, 0.5, 0.5, 0.5
+    end
     local function extent(axis)
         local x, y, z = m[1][axis], m[2][axis], m[3][axis]
         local center = ((ax + bx) * x + (ay + by) * y + (az + bz) * z) / 2
@@ -62,11 +66,17 @@ end
 
 local function draw(vehicle)
     clear(vehicle)
-    if getElementType(vehicle) ~= "vehicle" or not isElementStreamedIn(vehicle) then return end
-    local bed = pickupBeds[getElementModel(vehicle)]
-    if not bed then return end
+    if getElementType(vehicle) ~= "vehicle" or not isElementStreamedIn(vehicle) then
+        return
+    end
+    local bed = pickupBeds[baseModel(vehicle)]
+    if not bed then
+        return
+    end
     local load = getElementData(vehicle, "vehicles.bedLoad")
-    if type(load) ~= "string" then return end
+    if type(load) ~= "string" then
+        return
+    end
     local items = split(load, ",")
     local seed = tonumber(getElementData(vehicle, "vehicles.id")) or 1
     local function random()
@@ -87,35 +97,64 @@ local function draw(vehicle)
             local rx, ry = t and t.rotx or 0, t and t.roty or 0
             local rz = (t and t.rotz or 0) + random() * 360
             local cx, cy, bottom, w, d, height = posedBounds(object, rx, ry, rz)
-            cargo[#cargo + 1] = { object = object, rx = rx, ry = ry, rz = rz, cx = cx, cy = cy,
-                bottom = bottom, w = math.max(w, 0.01), d = math.max(d, 0.01), height = height, index = i }
+            cargo[#cargo + 1] = {
+                object = object,
+                rx = rx,
+                ry = ry,
+                rz = rz,
+                cx = cx,
+                cy = cy,
+                bottom = bottom,
+                w = math.max(w, 0.01),
+                d = math.max(d, 0.01),
+                height = height,
+                index = i,
+            }
         end
     end
     table.sort(cargo, function(a, b)
         local aa, ba = a.w * a.d, b.w * b.d
-        if aa == ba then return a.index < b.index end
+        if aa == ba then
+            return a.index < b.index
+        end
         return aa > ba
     end)
     local spaces = { { x = -bed.width / 2, y = bed.rear, w = bed.width, d = bed.depth, z = bed.floor } }
     for _, prop in ipairs(cargo) do
         local x, y, z, scale = placeCargo(spaces, prop, random)
         setObjectScale(prop.object, scale)
-        attachElements(prop.object, vehicle, x - prop.cx * scale, y - prop.cy * scale,
-            z - prop.bottom * scale, prop.rx, prop.ry, prop.rz)
+        attachElements(
+            prop.object,
+            vehicle,
+            x - prop.cx * scale,
+            y - prop.cy * scale,
+            z - prop.bottom * scale,
+            prop.rx,
+            prop.ry,
+            prop.rz
+        )
     end
 end
 
 addEventHandler("onClientElementDataChange", root, function(key)
-    if key == "vehicles.bedLoad" then draw(source) end
+    if key == "vehicles.bedLoad" then
+        draw(source)
+    end
 end)
 addEventHandler("onClientElementStreamIn", root, function()
-    if getElementType(source) == "vehicle" then draw(source) end
+    if getElementType(source) == "vehicle" then
+        draw(source)
+    end
 end)
 for _, event in ipairs({ "onClientElementStreamOut", "onClientElementDestroy" }) do
     addEventHandler(event, root, function()
-        if objects[source] then clear(source) end
+        if objects[source] then
+            clear(source)
+        end
     end)
 end
 addEventHandler("onClientResourceStart", resourceRoot, function()
-    for _, vehicle in ipairs(getElementsByType("vehicle", root, true)) do draw(vehicle) end
+    for _, vehicle in ipairs(getElementsByType("vehicle", root, true)) do
+        draw(vehicle)
+    end
 end)

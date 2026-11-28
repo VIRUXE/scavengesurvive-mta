@@ -4,7 +4,7 @@ local YOSEMITE, TRUNK_DOOR = 554, 1
 local tailgates = {} -- streamed Yosemite -> whether its pose needs updating when shut
 
 local function track(vehicle)
-    if getElementType(vehicle) == "vehicle" and getElementModel(vehicle) == YOSEMITE then
+    if getElementType(vehicle) == "vehicle" and baseModel(vehicle) == YOSEMITE then
         tailgates[vehicle] = true
     end
 end

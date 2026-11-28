@@ -8,6 +8,7 @@
     <script src="shared/events.lua" type="shared"/>
     <script src="shared/pickup_beds.lua" type="shared"/>
     <script src="server/main.lua" type="server"/>
+    <script src="client/model.lua" type="client"/>
     <script src="client/main.lua" type="client"/>
     <script src="client/lugnuts.lua" type="client"/>
     <script src="client/cowl.lua" type="client"/>

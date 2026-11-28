@@ -17,6 +17,10 @@ Only the driver can hitch. A hitch survives a server restart: the trailer is hoo
 
 The Trailer and the Articulated trailer have trunks of 50 and 100 slots; see the table on [Vehicles](Vehicles). The Airstream has no trunk, no engine, no fuel and cannot be driven by itself.
 
+## The Yosemite Dually
+
+The **Yosemite Dually** is a Yosemite with twin rear wheels under wide fenders and a gooseneck ball in the middle of its bed. It is a vehicle type of its own, found rarely where pickups spawn, with an 80 L tank, and it is the only pickup with the large hitch: back it up to an **Articulated** trailer and press `LCtrl`, as in a Linerunner. The trailer rides over the bed, its floor on the bed rails and its nose just behind the cab, and swings from a point behind the rear bumper, so take corners wide. It takes no [Tow Bar](Tow-Bar) and so does not tow the small trailers; a rope can still be tied at its rear. Its bed carries cargo like any Yosemite's while no trailer sits over it.
+
 ## The Airstream
 
 The towable Airstream is a vehicle: it is found at vehicle spawn points (rarely), can be locked, and is removed like any vehicle when nobody has touched it for 3 days; opening its door or standing in it counts as use.
