@@ -26,6 +26,15 @@ id, model, texture dictionary, draw distance) are SA-MP's as well. These assets 
 Rockstar Games respectively and are included so the gamemode runs as upstream designed it; they are not covered
 by this repository's licence.
 
+## Fort Carson strip textures
+
+The roof and parapet in `world/files/fort_carson_strip.txd` use Poly Haven's CC0 photographs.
+The signs also use the plaster for paint wear.
+
+- [Tarred Gravel](https://polyhaven.com/a/tarred_gravel) by Dimitrios Savva
+- [Gravel Floor](https://polyhaven.com/a/gravel_floor) by Matterfield and Jenelle van Heerden
+- [Yellow Plaster](https://polyhaven.com/a/yellow_plaster) by Rob Tuytel
+
 ## Everything else
 
 New code in this repository is released under the Unlicense (see `LICENSE`).
