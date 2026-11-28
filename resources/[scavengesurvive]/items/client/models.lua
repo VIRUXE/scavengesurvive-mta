@@ -1,6 +1,7 @@
 -- Which MTA model an item type's object uses on this client: the SA-MP model loaded by the `samp_models` resource
 -- while it is running, otherwise the vanilla stand-in chosen by data/model_map.lua (type.mtaModel). Also owns the
--- per-colour tint shaders for item types whose DefineItemType colour is not -1 (#96).
+-- per-colour tint shaders for item types whose DefineItemType colour is not -1 (#96), and the lighting floor of the
+-- RELIT types, stock garage doors whose baked vertex colours leave them near black.
 -- Returns { FALLBACK, forType, forSamp, colourRgba, hasTint, applyTint, bounds, onChanged }.
 return function()
     local models = loadstring(exports.lib:getModule("models"), "=lib/models.lua")()
@@ -8,6 +9,12 @@ return function()
     local cache = {}
     local tintShaders = {} -- colour key -> shader, or false when the shader could not be created
     local refreshers = {}
+    -- item types whose stock model is too dark as a loose object (tint.fx Floor): the least vertex light they get
+    -- by day, falling to NIGHT_FLOOR as night falls so they do not glow through the blackout
+    local RELIT = { RustyMetal = true, CorPanel = true }
+    local DAY_FLOOR = 0.55
+    local NIGHT_FLOOR = 0.08
+    local relitShaders = {}
 
     -- SA-MP's DefineItemType colour is 0xAARRGGBB ("0xFF000000" for BurntLog, -1 when unset).
     function M.colourRgba(colour)
@@ -26,18 +33,44 @@ return function()
     end
 
     function M.hasTint(t)
-        return (t and M.colourRgba(t.colour)) ~= nil
+        return t ~= nil and (RELIT[t.uname] == true or M.colourRgba(t.colour) ~= nil)
     end
 
-    local function tintShader(colour, unlit)
-        local key = tostring(colour) .. (unlit and ":unlit" or "")
+    -- GTA's own day/night balance (world/client/blackout.lua): night until 06:00, day from 07:00 to 20:00
+    local function nightBalance()
+        local h, m = getTime()
+        local t = h * 60 + m
+        if t < 360 or t >= 1260 then
+            return 1
+        elseif t < 420 then
+            return (420 - t) / 60
+        elseif t < 1200 then
+            return 0
+        end
+        return (t - 1200) / 60
+    end
+
+    local function currentFloor()
+        return DAY_FLOOR + (NIGHT_FLOOR - DAY_FLOOR) * nightBalance()
+    end
+
+    local function tintShader(t, unlit)
+        local relit = RELIT[t.uname] == true
+        local key = tostring(t.colour) .. (unlit and ":unlit" or "") .. (relit and ":relit" or "")
         if tintShaders[key] == nil then
-            local r, g, b, a = M.colourRgba(colour)
+            local r, g, b, a = M.colourRgba(t.colour)
+            if not r and relit then
+                r, g, b, a = 1, 1, 1, 1
+            end
             local shader = r and dxCreateShader("client/tint.fx") or nil
             if shader then
                 dxSetShaderValue(shader, "Colour", r, g, b, a)
                 if unlit then
                     dxSetShaderValue(shader, "Unlit", true)
+                end
+                if relit and not unlit then
+                    dxSetShaderValue(shader, "Floor", currentFloor())
+                    relitShaders[#relitShaders + 1] = shader
                 end
             end
             tintShaders[key] = shader or false
@@ -45,8 +78,15 @@ return function()
         return tintShaders[key] or nil
     end
 
+    setTimer(function()
+        local floor = currentFloor()
+        for _, shader in ipairs(relitShaders) do
+            dxSetShaderValue(shader, "Floor", floor)
+        end
+    end, 1000, 0)
+
     function M.applyTint(obj, t, unlit)
-        local shader = M.hasTint(t) and tintShader(t.colour, unlit) or nil
+        local shader = M.hasTint(t) and tintShader(t, unlit) or nil
         if shader and isElement(obj) then
             engineApplyShaderToWorldTexture(shader, "*", obj)
         end
