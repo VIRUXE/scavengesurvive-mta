@@ -16,7 +16,7 @@ return function(ctx)
         return false
     end
     local isKnockedOut = ctx.isKnockedOut
-    local clientItem = ctx.clientItem
+    local clientItem, tornBagModel = ctx.clientItem, ctx.tornBagModel
     local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
     local VANILLA_MELEE_MAX = 15
     local RELOAD_COOLDOWN_MS = 1000
@@ -140,7 +140,7 @@ return function(ctx)
             if key == "items.held" then
                 -- a bin bag torn open is carried as its torn twin (smallitems.tornBagModel): the model goes first,
                 -- every client reads it when items.held arrives
-                local model = item and small and small.tornBagModel(item.uname, item.data) or false
+                local model = item and tornBagModel and tornBagModel(item.uname, item.data) or false
                 setElementData(player, "items.heldModel", model, "broadcast", "deny")
             end
             setElementData(player, key, item and item.uname or false, "broadcast", "deny")
