@@ -560,12 +560,13 @@ return function(ctx)
     })
 
     -- Not upstream (its level5.pwn /health only set the caller's own hp); restores hp to full, stops the bleeding and
-    -- removes every wound and the wound infection on the caller or a named player. Food is left alone.
+    -- removes every wound and the wound infection and wakes a knockout, on the caller or a named player. Food is left
+    -- alone.
     ctx.command({
         name = "heal",
         level = 3,
         usage = "/heal [player]",
-        help = "Restore a player's health, stop their bleeding and remove their wounds",
+        help = "Restore a player's health, stop their bleeding, remove their wounds and wake them from a knockout",
         needsDb = false,
         fn = function(p, args)
             local target = args[1] and ctx.target(p, args[1], true) or (not args[1] and p)
