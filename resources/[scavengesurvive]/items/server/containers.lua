@@ -553,6 +553,7 @@ return function(ctx)
                 eyes = clientItem(state.eyes and state.eyes[c.player] or false),
                 armour = clientItem(state.armour and state.armour[c.player] or false),
                 holster = clientItem(state.holster and state.holster[c.player] or false),
+                parachute = clientItem(state.parachute and state.parachute[c.player] or false),
             }
             payload.held = clientItem(state.held and state.held[c.player] or false)
             triggerClientEvent(c.player, "inventoryOpened", c.player, payload)

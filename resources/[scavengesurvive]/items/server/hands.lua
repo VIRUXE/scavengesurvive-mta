@@ -214,6 +214,7 @@ return function(ctx)
         end
         if slot == "parachute" then
             state.parachute[player] = item
+            publish(player, "items.parachute", item)
             return parachuteSrv and parachuteSrv.apply(player, item)
         end
         if state[slot] then

@@ -2,7 +2,8 @@
 -- SA-MP attach data (item type: boneid + attx/y/z + attrx/y/z; bag: per-skin spine offsets with scale; hat, mask and
 -- armour: per-skin wearOffsets, see shared/logic/apparel.lua; goggles sit over the eyes while "items.vision" says
 -- they are switched on and pushed up on the forehead while it does not, shared/logic/goggles.lua).
--- The server only publishes what is carried: element data "items.held" / "items.bag" = type uname or false.
+-- The server only publishes what is carried: element data "items.held" / "items.bag" / "items.parachute" (the worn
+-- Parachute, on the back like a bag) = type uname or false.
 -- "items.heldModel" is the model a held item is drawn with in place of its type's (a bin bag torn open), or false.
 -- A Flashlight switched on raises the holder's arm and shines from the held object (ctx.torch, client/flashlight.lua).
 -- ctx = { models, apparel, carry, goggles, torch } from client/main.lua (client/models.lua, client/flashlight.lua and
@@ -14,6 +15,7 @@ return function(ctx)
     local SLOTS = {
         ["items.held"] = "held",
         ["items.bag"] = "bag",
+        ["items.parachute"] = "parachute",
         ["character.cuffed"] = "cuffs",
         ["items.hat"] = "hat",
         ["items.mask"] = "mask",
@@ -209,9 +211,10 @@ return function(ctx)
         return t and t.categoryData and t.categoryData.bag_offsets
     end
 
-    local function bagAttachment(uname, player)
+    -- offsetsUname: the type whose bag_offsets place it (a worn Parachute sits where the Parachute Bag does)
+    local function bagAttachment(uname, player, offsetsUname)
         -- the wearer's upstream row, or a similar skin's (shared/logic/apparel.lua bagConfig, skins.lua)
-        local cfg = apparel and apparel.bagConfig(uname, baseSkin(player), bagOffsetsOf)
+        local cfg = apparel and apparel.bagConfig(offsetsUname or uname, baseSkin(player), bagOffsetsOf)
         local o = cfg and cfg.offsets or { 0, 0, 0, 0, 0, 0 }
         return attachment(uname, BAG_BONE, o, cfg and cfg.scale or { 1, 1, 1 })
     end
@@ -276,6 +279,8 @@ return function(ctx)
         tracked[player] = tracked[player] or {}
         if slot == "bag" then
             tracked[player][slot] = bagAttachment(uname, player)
+        elseif slot == "parachute" then
+            tracked[player][slot] = bagAttachment(uname, player, "ParaBag")
         elseif slot == "cuffs" then
             tracked[player][slot] = cuffAttachment()
         elseif slot == "hat" or slot == "mask" or slot == "eyes" or slot == "armour" or slot == "holster" then
@@ -376,12 +381,15 @@ return function(ctx)
                 torch.pose(player, slots.held)
                 -- what a player carries is hidden with them (a close-up camera hides the local player)
                 local hidden = getElementAlpha(player) == 0
-                for _, a in pairs(slots) do
+                -- GTA draws its own pack once the parachute is the weapon in use: ours would double it
+                local rigOpen = slots.parachute and getPedWeapon(player) == 46
+                for slot, a in pairs(slots) do
                     if isElement(a.obj) then
                         place(a, player)
-                        if a.hidden ~= hidden then
-                            a.hidden = hidden
-                            setElementAlpha(a.obj, hidden and 0 or 255)
+                        local hide = hidden or (slot == "parachute" and rigOpen)
+                        if a.hidden ~= hide then
+                            a.hidden = hide
+                            setElementAlpha(a.obj, hide and 0 or 255)
                         end
                     end
                 end
@@ -442,6 +450,7 @@ return function(ctx)
     -- bag, hat, mask, goggles and armour offsets are per skin
     local PER_SKIN = {
         ["items.bag"] = "bag",
+        ["items.parachute"] = "parachute",
         ["items.hat"] = "hat",
         ["items.mask"] = "mask",
         ["items.eyes"] = "eyes",

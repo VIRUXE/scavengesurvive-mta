@@ -626,7 +626,13 @@ return function(ctx)
             { id = "held", name = SLOT_NAMES.held, item = last.held, col = 0, row = 1 },
             { id = "holster", name = SLOT_NAMES.holster, item = gear.holster, col = 1, row = 1 },
             { id = "armour", name = SLOT_NAMES.armour, item = gear.armour, col = 0, row = 2 },
-            { id = "bag", name = SLOT_NAMES.bag, item = last.capacity and last.capacity.bag, col = 1, row = 2 },
+            {
+                id = "bag",
+                name = SLOT_NAMES.bag,
+                item = (last.capacity and last.capacity.bag) or gear.parachute,
+                col = 1,
+                row = 2,
+            },
         }
     end
 
