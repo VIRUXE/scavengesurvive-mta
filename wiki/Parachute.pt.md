@@ -10,7 +10,7 @@ Segura o Paraquedas e prime `Y` (ou `F`). Sai das tuas mãos e vai para as costa
 - não o podes vestir com uma mochila vestida (*Não podes vestir um paraquedas com uma mochila vestida*), e
 - com o paraquedas vestido, não podes vestir uma mochila (*Não podes vestir uma mochila com um paraquedas vestido*).
 
-Portanto o paraquedas e a mochila partilham o mesmo lugar nas costas; tira um antes de pores o outro. O paraquedas não aparece nos quadrados de equipamento do inventário.
+Portanto o paraquedas e a mochila partilham o mesmo lugar nas costas; tira um antes de pores o outro. O paraquedas vê-se nas tuas costas (os outros jogadores também o veem) e ocupa o quadrado COSTAS do inventário.
 
 ## Tirar {#taking-it-off}
 Com as **mãos vazias**, prime `N`. O Paraquedas sai das costas para as tuas mãos. Depois pode ser largado, guardado ou entregue como qualquer item, e usado mais tarde.
