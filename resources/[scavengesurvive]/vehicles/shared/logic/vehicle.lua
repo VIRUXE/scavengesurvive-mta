@@ -117,7 +117,9 @@ M.FUEL_CAP_HEIGHT = 1.8 -- the cap is at most this far above or below the player
 
 -- Aircraft with an inaccessible model cap use a service point on the fuselage.
 function M.fixedFuelCapOffset(model)
-    if model == 519 then
+    if model == 425 then
+        return -1.15, -0.65, -0.7 -- Hunter, below the left weapons pylon
+    elseif model == 519 then
         return -1.15, 3.7, -0.65 -- Shamal, forward of the wing
     elseif model == 520 then
         return -1.1, 2.5, -0.35
