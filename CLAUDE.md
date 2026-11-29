@@ -59,15 +59,16 @@ production and the dev box run 13.2.0 outside packages (`docs/runbooks/upgrade-m
   (never hand-edit it); one-off data fixes run directly, no file (`docs/runbooks/change-database-schema.md`).
 - DDL on a system-versioned table (`accounts`, `items`, `bans`) runs `SET SESSION system_versioning_alter_history = KEEP;`
   first in the same session (MariaDB error 4119 otherwise).
-- Logging: the game log goes to Loki through the `logs` resource (`docs/runbooks/logging-loki.md`, design in
-  `docs/superpowers/specs/2026-11-04-logging-loki-design.md`). `local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()`,
+- Logging: the game log goes to MariaDB through the `logs` resource: every `log.event` lands in `game_log` (at, kind,
+  account, character, vehicle and item ids, `data` JSON; pruned after 90 days), seat changes in `vehicle_events`, every
+  deleted vehicle row in `vehicle_removals`. Loki is not used: investigate prod from these tables, never from Loki. `local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()`,
   then `log.event("<domain>.<pastTenseVerb>", { player = player, item_id = id, ... }, level)`; a player element in
   `player`/`attacker`/`victim`/`killer`/`to`/`actor`/`target` is expanded to name + account and character ids. Any
   server-side change a player can dispute (items created, moved, destroyed or traded, deaths, defences, vehicles, account
   actions) logs one event with the ids involved; a refused action logs `ok = false` and the `code`. Fields are flat and
   snake_case, nothing per frame or per tick (batches log a count), and never a password, keypad code or token.
   `serial` and `ip` only in `session.*`. `util.log` stays for free-text diagnostics; a fact a dashboard counts gets a kind.
-  Only `logs` (Loki) and `chat` (the local translator, `ops/translator`) call `fetchRemote`.
+  Only `chat` (the local translator, `ops/translator`) calls `fetchRemote`.
 - Staff tooling lives in the `staff` resource (levels from `accounts.admin_level`, every action in `staff_actions`); a
   new privileged command goes through `ctx.command({ name, level, fn })` there, never into `dev`. Bans are MariaDB rows
   enforced by `auth` on join; never `banPlayer`/`addBan`.
