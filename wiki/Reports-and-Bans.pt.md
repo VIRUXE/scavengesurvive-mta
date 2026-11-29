@@ -19,7 +19,7 @@ Um membro do staff **em serviço** usa uma skin de staff fixa, não sofre dano d
 Sem um motivo na linha de comando, uma janela pede-o. *Denúncia enviada. Obrigado.* confirma-a; o staff vê-a logo se houver algum online e na sua lista de denúncias caso contrário, juntamente com o sítio onde tu (ou o jogador denunciado) estavam. Não te podes denunciar a ti próprio.
 
 ## Comunicar um bug {#reporting-a-bug}
-`/bug <descrição>` (ou só `/bug`, que abre uma janela) cria um relatório de bug de até 128 caracteres. `/issues` lista os relatórios de bug abertos e abre um; os Moderators e acima podem apagar um relatório a partir daí.
+`/bug <descrição>` (ou só `/bug`, que abre uma janela) cria um relatório de bug de até 128 caracteres, que também é publicado no canal de Discord da equipa. `/issues` lista os relatórios de bug abertos e abre um; os Moderators e acima podem apagar um relatório a partir daí.
 
 ## O que o staff pode fazer {#what-the-staff-can-do}
 | Ação | O que vês |

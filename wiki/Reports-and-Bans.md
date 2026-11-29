@@ -22,7 +22,7 @@ Without a reason on the command line a window asks for it. *Report filed. Thank 
 
 ## Reporting a bug
 
-`/bug <description>` (or `/bug` alone, which opens a window) files a bug report of up to 128 characters. `/issues` lists the open bug reports and opens one; Moderators and above can delete a report from there.
+`/bug <description>` (or `/bug` alone, which opens a window) files a bug report of up to 128 characters, which is also posted to the staff's Discord channel. `/issues` lists the open bug reports and opens one; Moderators and above can delete a report from there.
 
 ## What the staff can do
 
