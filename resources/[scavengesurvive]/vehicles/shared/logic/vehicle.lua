@@ -115,9 +115,11 @@ M.FUEL_CAP_REACH, M.FUEL_CAP_FACE_DEG, M.FUEL_CAP_LOOK_DEG = 1.4, 45, 35
 M.FUEL_CAP_HOLD_REACH, M.FUEL_CAP_HOLD_FACE_DEG, M.FUEL_CAP_HOLD_LOOK_DEG = 1.9, 70, 50
 M.FUEL_CAP_HEIGHT = 1.8 -- the cap is at most this far above or below the player's centre
 
--- The Hydra's bounding box reaches the wingtips. Put its cap on the left fuselage ahead of the wing.
+-- Aircraft with an inaccessible model cap use a service point on the fuselage.
 function M.fixedFuelCapOffset(model)
-    if model == 520 then
+    if model == 519 then
+        return -1.15, 3.7, -0.65 -- Shamal, forward of the wing
+    elseif model == 520 then
         return -1.1, 2.5, -0.35
     end
 end
