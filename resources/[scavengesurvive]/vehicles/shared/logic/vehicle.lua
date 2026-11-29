@@ -79,16 +79,20 @@ function M.engineCover(model, category)
     return "bonnet"
 end
 
--- A player at (px, py) is at this vehicle's engine: beside its cowl, or else in the front cone.
+-- Engine access uses the Rhino's rear deck, a cowl's service area, or the front cone.
 function M.atEngine(model, px, py, vx, vy, vrz)
     local cowl = M.COWLS[model]
-    if not cowl then
+    if not cowl and model ~= 432 then
         return M.isFront(M.angleToVehicle(px, py, vx, vy, vrz))
     end
     local rad = math.rad(vrz or 0)
     local sinR, cosR = math.sin(rad), math.cos(rad)
     local dx, dy = px - vx, py - vy
     local lx, ly = dx * cosR + dy * sinR, -dx * sinR + dy * cosR
+    if model == 432 then
+        -- The Rhino's engine is behind the turret. Service it from either rear flank.
+        return math.abs(lx) <= 3.5 and ly >= -5 and ly <= -1.5
+    end
     return (lx - cowl.x) ^ 2 + (ly - cowl.y) ^ 2 <= cowl.reach ^ 2
 end
 
