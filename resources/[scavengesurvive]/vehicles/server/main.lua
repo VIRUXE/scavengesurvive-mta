@@ -1371,7 +1371,9 @@ addEventHandler("onVehicleStartEnter", root, function(player)
         return
     end
     unlockMissingDoors(source)
-    local held = exports.items:getHeld(player)
+    -- staff on duty are out of the game: their character's hands are hidden and touch nothing, so what it carries
+    -- does not count
+    local held = getElementData(player, "staff.duty") ~= true and exports.items:getHeld(player)
     local heldType = held and exports.data:itemType(held.uname)
     if heldType and heldType.useCarryAnim then
         cancelEvent()
