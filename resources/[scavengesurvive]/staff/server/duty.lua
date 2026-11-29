@@ -179,7 +179,9 @@ return function(ctx)
         end
         local hz = geom.below(x, y, z, 0.5, z + 100)
         local wz = geom.water(x, y)
-        if wz and wz < z and (not hz or wz > hz) then
+        -- the surface even when it is a little above the spot: a swimming staff member is just under it, and the sea
+        -- bed below would put the player 40 m down (Kaija, 2026-11-29)
+        if wz and (not hz or wz > hz) then
             hz = wz
         end
         return hz and hz + GROUND_LIFT or z
