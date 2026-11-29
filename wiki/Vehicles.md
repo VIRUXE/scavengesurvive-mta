@@ -230,6 +230,7 @@ Fuel tank is in litres, trunk in slots, spawn chance in percent.
 |  | Benson | truck | Industrial | [Light Truck Wheel](Light-Truck-Wheel) | 100 L | 80 | 10 |
 |  | Berkley RC Van | truck | Unique | [Light Van Wheel](Light-Van-Wheel) | 50 L | 28 | 2 |
 | ![](images/vehicles/422_bobcat.png) | Bobcat | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 60 L | 40 | 76 |
+|  | Bobcat Camper | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 60 L | 64 | 8 |
 |  | BoxBurg | truck | Industrial | [Light Van Wheel](Light-Van-Wheel) | 70 L | 60 | 8 |
 | ![](images/vehicles/498_boxville.png) | Boxville | truck | Industrial | [Light Van Wheel](Light-Van-Wheel) | 75 L | 70 | 55 |
 |  | Burrito | truck | Civilian | [Light Van Wheel](Light-Van-Wheel) | 65 L | 60 | 26 |

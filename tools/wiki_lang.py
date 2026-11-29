@@ -28,6 +28,7 @@ TEXTS = {
         " (firearm)": " (arma de fogo)",
         " (kept)": " (fica)",
         " (melee)": " (corpo a corpo)",
+        "(no %s)": "(sem %s)",
         " A Refining Machine turns it into %s.": " Uma Máquina de refinação transforma-a em %s.",
         " and %d more": " e mais %d",
         "%d drop points": "%d pontos de entrega",

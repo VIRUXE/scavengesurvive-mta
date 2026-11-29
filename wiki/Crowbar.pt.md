@@ -22,8 +22,8 @@
 | Saque do mundo, sobrevivente | 825 pontos de aparecimento: 227 em San Fierro, 225 em Los Santos, 113 em Las Venturas, 85 em Red County, 77 em Flint County, 66 em Bone County, 32 em Tierra Robada; também as malas de 22 tipos de veículo (APC-30, Bandito, Berkley RC Van, Doomride, Freeway e mais 17) | 1,6 % |
 | Malas de veículos, militar | As malas de 6 tipos de veículo (Barracks, Hunter, Hydra, Launch, Patriot e mais 1) | 11,2 % |
 | Malas de veículos, polícia | As malas de 9 tipos de veículo (Enforcer, FBI Rancher, FBI Truck, HPV1000, Police Car e mais 4) | 8,0 % |
-| Malas de veículos, industrial | As malas de 38 tipos de veículo (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A e mais 33) | 2,3 % |
-| Malas de veículos, civil | As malas de 133 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 128) | 2,3 % |
+| Malas de veículos, industrial | As malas de 39 tipos de veículo (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A e mais 34) | 2,3 % |
+| Malas de veículos, civil | As malas de 134 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 129) | 2,3 % |
 | Entrega de abastecimentos "Comida e medicamentos" | 36 pontos de entrega | 3,5 % |
 
 ## Fabrico

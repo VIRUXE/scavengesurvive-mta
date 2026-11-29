@@ -4196,7 +4196,8 @@ do
         local trucks, ids, placeholders = {}, {}, {}
         for vehicle, record in pairs(info) do
             local id = tonumber(record.containerId)
-            if id and isElement(vehicle) and pickupBeds[getElementModel(vehicle)] then
+            local vt = record.uname and exports.data:vehicleType(record.uname)
+            if id and isElement(vehicle) and pickupBeds[getElementModel(vehicle)] and not (vt and vt.bedCovered) then
                 trucks[id] = vehicle
                 ids[#ids + 1] = id
                 placeholders[#ids] = "?"

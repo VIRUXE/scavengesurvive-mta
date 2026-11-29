@@ -469,6 +469,35 @@ M.MODELS = {
     },
 }
 
+-- Vehicle types whose slots differ from their model's, keyed by type uname: the Bobcat Camper's camper stands where
+-- the tailgate was. They share their model's part items (same prefix).
+-- Vehicle types built on another model's parts, less the slots they lack (tools/wiki_tables.py reads these lines)
+local TYPE_PARTS = {
+    BobcatCamper = { model = 422, without = { Tailgate = true } }, -- the camper stands where the tailgate was
+}
+for uname, spec in pairs(TYPE_PARTS) do
+    local base = M.MODELS[spec.model]
+    local entry = { prefix = base.prefix, groundDrop = base.groundDrop, slots = {} }
+    for _, slot in ipairs(base.slots) do
+        if not spec.without[slot.name] then
+            local copy = {}
+            for k, v in pairs(slot) do
+                copy[k] = v
+            end
+            table.insert(entry.slots, copy)
+        end
+    end
+    M.MODELS[uname] = entry
+end
+
+-- the MODELS key of a vehicle of `model` and type `typeUname`
+function M.key(model, typeUname)
+    if typeUname and M.MODELS[typeUname] then
+        return typeUname
+    end
+    return model
+end
+
 local byUname = {} -- part uname -> { good, models = { [model] = slot } }
 for model, def in pairs(M.MODELS) do
     for _, slot in ipairs(def.slots) do

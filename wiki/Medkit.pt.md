@@ -23,7 +23,7 @@
 | Malas de veículos, militar | As malas de 6 tipos de veículo (Barracks, Hunter, Hydra, Launch, Patriot e mais 1) | 5,0 % |
 | Malas de veículos, porta-luvas | Ainda em lado nenhum | 3,8 % |
 | Malas de veículos, polícia | As malas de 9 tipos de veículo (Enforcer, FBI Rancher, FBI Truck, HPV1000, Police Car e mais 4) | 2,7 % |
-| Malas de veículos, civil | As malas de 133 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 128) | 0,6 % |
+| Malas de veículos, civil | As malas de 134 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 129) | 0,6 % |
 | Entrega de abastecimentos "Comida e medicamentos" | 36 pontos de entrega | 5,1 % |
 
 ## Fabrico

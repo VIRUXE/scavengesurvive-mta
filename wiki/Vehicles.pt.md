@@ -111,6 +111,7 @@ O depósito está em litros, a mala em espaços, a probabilidade de aparecimento
 |  | Benson | camião | Industrial | [Roda de camião ligeiro](Light-Truck-Wheel) | 100 L | 80 | 10 |
 |  | Berkley RC Van | camião | Único | [Roda de carrinha ligeira](Light-Van-Wheel) | 50 L | 28 | 2 |
 | ![](images/vehicles/422_bobcat.png) | Bobcat | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 60 L | 40 | 76 |
+|  | Bobcat Camper | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 60 L | 64 | 8 |
 |  | BoxBurg | camião | Industrial | [Roda de carrinha ligeira](Light-Van-Wheel) | 70 L | 60 | 8 |
 | ![](images/vehicles/498_boxville.png) | Boxville | camião | Industrial | [Roda de carrinha ligeira](Light-Van-Wheel) | 75 L | 70 | 55 |
 |  | Burrito | camião | Civil | [Roda de carrinha ligeira](Light-Van-Wheel) | 65 L | 60 | 26 |

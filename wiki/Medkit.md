@@ -23,7 +23,7 @@
 | Vehicle trunks, military | The trunks of 6 vehicle types (Barracks, Hunter, Hydra, Launch, Patriot and 1 more) | 5.0 % |
 | Vehicle trunks, glovebox | Nowhere yet | 3.8 % |
 | Vehicle trunks, police | The trunks of 9 vehicle types (Enforcer, FBI Rancher, FBI Truck, HPV1000, Police Car and 4 more) | 2.7 % |
-| Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 0.6 % |
+| Vehicle trunks, civilian | The trunks of 134 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 129 more) | 0.6 % |
 | Supply drop "Food and Medical" | 36 drop points | 5.1 % |
 
 ## Crafting
