@@ -35,6 +35,13 @@ The signs also use the plaster for paint wear.
 - [Gravel Floor](https://polyhaven.com/a/gravel_floor) by Matterfield and Jenelle van Heerden
 - [Yellow Plaster](https://polyhaven.com/a/yellow_plaster) by Rob Tuytel
 
+## Desert cliff textures
+
+The cliff repaints in `world/files/des_yelrock.txd` and `world/files/des_redrockmid.txd`
+use Rockstar Games' GTA San Andreas terrain textures as image-generation references.
+The original artwork belongs to Rockstar Games. The reviewed PNGs, prompts and source
+dictionary names are in `tools/data/cliff_textures/`.
+
 ## Everything else
 
 New code in this repository is released under the Unlicense (see `LICENSE`).

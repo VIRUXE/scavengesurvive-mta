@@ -106,7 +106,7 @@ local VISIONS = { nightvision = { 1, 0 }, thermalvision = { 0, 1 } }
 local on = true
 local wanted = true -- false while /lights has the city lit for this player
 local shader
-local dirtShader
+local terrainShaders = {}
 local lights = {} -- id -> { x, y, z, dx, dy, dz, radius, r, g, b, interior, dimension, full, gone }
 local lightsDirty = true
 local MAX_ROOMS = 2 -- client/blackout.fx's Room0 .. Room1
@@ -114,8 +114,8 @@ local rooms = {} -- id -> { x1, y1, z1, x2, y2, z2, r, g, b, fill, interior, dim
 
 local function setLightingValue(name, ...)
     dxSetShaderValue(shader, name, ...)
-    if dirtShader then
-        dxSetShaderValue(dirtShader, name, ...)
+    for _, terrain in ipairs(terrainShaders) do
+        dxSetShaderValue(terrain, name, ...)
     end
 end
 
@@ -319,28 +319,20 @@ local function refresh()
     apply()
 end
 
-local function loadDirtDetail()
-    -- Use the same lighting pass on dirt so it also receives floodlights and vision effects.
-    local variant, technique = dxCreateShader("client/blackout.fx", { DIRT_DETAIL = "1" }, -9, 0, false, "world")
+local function applyTerrainDetail(detail, macros, names)
+    -- Terrain uses the same lighting pass as the rest of the world.
+    local variant, technique = dxCreateShader("client/blackout.fx", macros, -9, 0, false, "world")
     if not variant then
         return
     end
-    if technique ~= "lit" then
+    if technique ~= "lit" or not dxSetShaderValue(variant, "DirtDetail", detail) then
         destroyElement(variant)
         return
     end
-    local detail = dxCreateTexture("files/dirt_detail.dds", "dxt1", true, "wrap")
-    if not detail or not dxSetShaderValue(variant, "DirtDetail", detail) then
-        destroyElement(variant)
-        if detail then
-            destroyElement(detail)
-        end
-        return
-    end
-    for _, name in ipairs(DIRT_TEXTURES) do
+    for _, name in ipairs(names) do
         engineApplyShaderToWorldTexture(variant, name)
     end
-    dirtShader = variant
+    terrainShaders[#terrainShaders + 1] = variant
 end
 
 addEventHandler("onClientResourceStart", resourceRoot, function()
@@ -353,7 +345,14 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
         for _, name in ipairs(UNSHADED_TEXTURES) do
             engineRemoveShaderFromWorldTexture(shader, name)
         end
-        loadDirtDetail()
+        local detail = dxCreateTexture("files/dirt_detail.dds", "dxt1", true, "wrap")
+        if detail then
+            applyTerrainDetail(detail, { DIRT_DETAIL = "1" }, DIRT_TEXTURES)
+            applyTerrainDetail(detail, { CLIFF_DETAIL = "1" }, { "des_yelrock", "des_redrockmid" })
+            if #terrainShaders == 0 then
+                destroyElement(detail)
+            end
+        end
         setTimer(updateCap, 1000, 0)
         setTimer(updateLights, 250, 0)
         -- a change of interior or dimension changes which rooms count

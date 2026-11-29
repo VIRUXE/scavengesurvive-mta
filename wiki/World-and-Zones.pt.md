@@ -17,6 +17,8 @@ Todo o San Andreas está aberto: três cidades, o campo entre elas e o deserto a
 | **Bone County** | O deserto no centro-norte: Fort Carson, a Hunter Quarry, El Castillo del Diablo, Verdant Meadows e a Área Restrita ([Área 69](Area-69)) |
 | **Tierra Robada** | O noroeste: Bayside, El Quebrados e a região de ranchos ao longo da baía |
 
+Nas escarpas de Tierra Robada e Bone County, vistas de perto, distinguem-se as pequenas fissuras na rocha clara e as camadas de rocha avermelhada.
+
 ## Onde está o saque {#where-the-loot-is}
 Cada zona tem um conjunto fixo de pontos de saque e pode ter 2 itens por ponto, por isso as cidades são muito mais ricas do que o campo: Los Santos tem cerca de 4000 pontos de saque, San Fierro 3200, Las Venturas 2000, Red County 650, Bone County 550, Flint County 500 e Tierra Robada 180. Como e quando se enchem está em [Saque e reaparecimento](Loot-and-Respawn).
 
