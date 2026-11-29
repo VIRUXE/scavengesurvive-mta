@@ -1603,13 +1603,14 @@ local function setTrailerRecord(truck, trailerId)
     db.exec("UPDATE vehicles SET trailer_id = ? WHERE id = ?", { trailerId, inf.id, n = 2 })
 end
 
--- Walk-in trailers (vehicle types with door = true, the towable Airstream) carry what lies inside them. While one is
--- hitched, the world items in its room are its cargo: their spot in its frame goes to every client as its
--- "vehicles.cargo" element data ({ id, lx, ly, lz, lrz } rows; items hangs their objects on it), and their stored
--- positions follow it, in one item_world_move call: when it stops somewhere new, every CARGO_STORE_MS on the road,
--- and when it has come off the hitch (dropped, or torn off in a crash) and stands still. Standing where it was
--- loaded, its cargo is looked for again every CARGO_TICK_MS, so what is dropped, built or taken there in the meantime
--- joins or leaves it. A walk-in trailer that blows up takes everything inside it along.
+-- Walk-in vehicles (vehicle types with door = true: the towable Airstream, the Bobcat Camper) carry what lies inside
+-- them. While one is hitched, or driven, the world items in its room are its cargo: their spot in its frame goes to
+-- every client as its "vehicles.cargo" element data ({ id, lx, ly, lz, lrz } rows; items hangs their objects on it),
+-- and their stored positions follow it, in one item_world_move call: when it stops somewhere new, every
+-- CARGO_STORE_MS on the road, and when it has come off the hitch (dropped, or torn off in a crash), or its driver has
+-- got out, and it stands still. Standing where it was loaded, its cargo is looked for again every CARGO_TICK_MS, so
+-- what is dropped, built or taken there in the meantime joins or leaves it. A walk-in vehicle that blows up takes
+-- everything inside it along. (The names say trailer: the Airstream came first.)
 local CARGO_TICK_MS = 2000
 local CARGO_STORE_MS = 60000
 local CARGO_MOVED, CARGO_TURNED = 0.3, 3.0 -- metres and degrees from where it was loaded that count as moved
@@ -1623,10 +1624,20 @@ local CARGO_HITCH_MS = 5000 -- a cargo found for a hitch that never came is let 
 -- stored positions put them, set when loaded and on every store), storedAt, hitched (it has been on a hitch) }
 local cargo = {}
 
-local function isWalkIn(v)
+-- the walk-in door of a vehicle (vehicle.lua WALK_INS), nil for any other
+local function walkInOf(v)
     local inf = info[v]
     local vt = inf and exports.data:vehicleType(inf.uname)
-    return vt and vt.door == true or false
+    return vt and vt.door == true and vlogic.walkIn(inf.uname) or nil
+end
+
+local function isWalkIn(v)
+    return walkInOf(v) ~= nil
+end
+
+-- a walk-in vehicle on the move with its cargo: towed, or (one that drives itself) with someone at the wheel
+local function underway(v)
+    return getVehicleTowingVehicle(v) or getVehicleController(v) and true or false
 end
 
 -- getElementMatrix rows: right, forward, up, position
@@ -1666,19 +1677,20 @@ end
 local function loadCargo(trailer)
     local c = cargo[trailer]
     local m, rz = c.m, c.rz
+    local spec = walkInOf(trailer)
     local int, dim = getElementInterior(trailer), getElementDimension(trailer)
     db.query(
         CARGO_SQL .. " AND " .. spatial.bounds(c.x, c.y, vlogic.CARGO_RADIUS),
         { c.x, c.y, vlogic.CARGO_RADIUS },
         function(rows)
-            if not rows or cargo[trailer] ~= c or not isElement(trailer) or c.m ~= m then
+            if not rows or not spec or cargo[trailer] ~= c or not isElement(trailer) or c.m ~= m then
                 return
             end
             local items = {}
             for _, r in ipairs(rows) do
                 if not CARGO_SKIP[r.uname] and tonumber(r.interior) == int and tonumber(r.dimension) == dim then
                     local lx, ly, lz = toLocal(m, r.x, r.y, r.z)
-                    if vlogic.inCargoBox(lx, ly, lz) then
+                    if vlogic.inCargoBox(spec, lx, ly, lz) then
                         items[r.id] = { lx, ly, lz, ((tonumber(r.rz) or 0) - rz) % 360 }
                     end
                 end
@@ -1736,10 +1748,11 @@ local function endCargo(trailer)
     end
 end
 
--- a walk-in trailer blew up: its cargo (whose stored positions may lag behind it) and whatever lies in its room as it
+-- a walk-in vehicle blew up: its cargo (whose stored positions may lag behind it) and whatever lies in its room as it
 -- stands are destroyed, boxes with what they hold
 local function destroyCargo(trailer)
-    if not isWalkIn(trailer) then
+    local spec = walkInOf(trailer)
+    if not spec then
         return
     end
     local c = cargo[trailer]
@@ -1764,7 +1777,7 @@ local function destroyCargo(trailer)
                     here
                     and not gone[r.id]
                     and not CARGO_SKIP[r.uname]
-                    and vlogic.inCargoBox(toLocal(m, r.x, r.y, r.z))
+                    and vlogic.inCargoBox(spec, toLocal(m, r.x, r.y, r.z))
                 then
                     exports.items:destroyWorldItem(r.id, "exploded", true)
                 end
@@ -1781,12 +1794,12 @@ end
 
 setTimer(function()
     for v in pairs(info) do
-        if isElement(v) and not cargo[v] and getVehicleTowingVehicle(v) then
-            startCargo(v) -- also the hitches restored at start, which raise no attach event
+        if isElement(v) and not cargo[v] and underway(v) then
+            startCargo(v) -- also the hitches restored at start (no attach event), and a walk-in vehicle driven off
         end
     end
     for trailer, c in pairs(cargo) do
-        local towed = isElement(trailer) and getVehicleTowingVehicle(trailer)
+        local towed = isElement(trailer) and underway(trailer)
         c.hitched = c.hitched or towed and true
         local speed = 0
         if isElement(trailer) then
@@ -1796,10 +1809,10 @@ setTimer(function()
         if not isElement(trailer) then
             cargo[trailer] = nil
         elseif not towed and not c.hitched and getTickCount() - c.storedAt > CARGO_HITCH_MS then
-            cargo[trailer] = nil -- the hitch it was found for did not come (the trailer never moved)
+            cargo[trailer] = nil -- the hitch or the driver it was found for did not come (it never moved)
             publishCargo(trailer)
         elseif not towed and c.hitched and speed < CARGO_STILL then
-            endCargo(trailer) -- off the hitch and at rest: the cargo is stored where it ended up
+            endCargo(trailer) -- off the hitch, or left by its driver, and at rest: the cargo is stored where it ended up
         else
             local x, y, z = getElementPosition(trailer)
             local _, _, rz = getElementRotation(trailer)
@@ -2050,10 +2063,9 @@ end)
 
 -- Locking a walk-in vehicle (a Key turn, a finished Locksmith Kit hold) shuts its door; any other vehicle has none.
 local function shutWalkInDoor(vehicle)
-    local inf = info[vehicle]
-    local vt = inf and exports.data:vehicleType(inf.uname)
-    if vt and vt.door and getVehicleDoorOpenRatio(vehicle, vlogic.WALK_IN_DOOR) > 0 then
-        setVehicleDoorOpenRatio(vehicle, vlogic.WALK_IN_DOOR, 0, 600)
+    local spec = walkInOf(vehicle)
+    if spec and getVehicleDoorOpenRatio(vehicle, spec.door) > 0 then
+        setVehicleDoorOpenRatio(vehicle, spec.door, 0, 600)
         markUsed(vehicle)
     end
 end
@@ -2143,9 +2155,9 @@ net.handler("vehicleKeypadSubmitted", function(player, vehicle, code)
         pendingKeypad[player] = nil
         lastKeypadTry[player] = nil
         triggerClientEvent(player, "keypadClosed", player)
-        local vt = exports.data:vehicleType(inf.uname)
-        if vt and vt.door then
-            setVehicleDoorOpenRatio(vehicle, vlogic.WALK_IN_DOOR, 1, 600)
+        local spec = walkInOf(vehicle)
+        if spec then
+            setVehicleDoorOpenRatio(vehicle, spec.door, 1, 600)
         else
             inf.locked = vlogic.LOCK_OPEN
             setVehicleLocked(vehicle, false)
@@ -2198,11 +2210,15 @@ net.handler("trailerDoorToggleRequested", function(player, vehicle)
         markUsed(vehicle)
         return
     end
-    local open = getVehicleDoorOpenRatio(vehicle, vlogic.WALK_IN_DOOR) < 0.5
+    local spec = walkInOf(vehicle)
+    if not spec then
+        return
+    end
+    local open = getVehicleDoorOpenRatio(vehicle, spec.door) < 0.5
     if open and inf.locked > 0 then
         -- a locked door opens from inside only: nobody is trapped in the room
         local lx, ly, lz = toLocal(getElementMatrix(vehicle), px, py, pz)
-        if not vlogic.inCargoBox(lx, ly, lz) then
+        if not vlogic.inCargoBox(spec, lx, ly, lz) then
             if inf.keypad and inf.keypad ~= "" then
                 pendingKeypad[player] = vehicle
                 return triggerClientEvent(player, "vehicleKeypadOpened", player, vehicle, false)
@@ -2210,7 +2226,7 @@ net.handler("trailerDoorToggleRequested", function(player, vehicle)
             return toast(player, inf.locked == vlogic.LOCK_EXTERNAL and "LOCKCUSTOML" or "LOCKUSECROW")
         end
     end
-    setVehicleDoorOpenRatio(vehicle, vlogic.WALK_IN_DOOR, open and 1 or 0, 600)
+    setVehicleDoorOpenRatio(vehicle, spec.door, open and 1 or 0, 600)
     markUsed(vehicle)
 end, { rate = 3 })
 
@@ -2790,13 +2806,16 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
 
     local _, _, vrz = getElementRotation(vehicle)
     local angle = vlogic.angleToVehicle(px, py, vx, vy, vrz)
-    -- a walk-in vehicle (the towable Airstream) has its lock at the door, not on a driver side, and no trunk
+    -- a walk-in vehicle has its lock at the door and no trunk; a walk-in trailer (the towable Airstream) has no driver
+    -- side, while one with a cab (the Bobcat Camper) locks there too, the same lock
     local walkIn = vt and vt.door == true
+    local spec = walkIn and walkInOf(vehicle)
     local atDoor = false
-    if walkIn then
+    if spec then
         local dlx, dly = toLocal(getElementMatrix(vehicle), px, py, pz)
-        atDoor = vlogic.nearWalkInDoor(dlx, dly)
+        atDoor = vlogic.nearWalkInDoor(spec, dlx, dly)
     end
+    local atLock = atDoor or (not (walkIn and vt.trailer) and vlogic.isDriverSide(angle))
     local held = exports.items:getHeld(player)
     local uname = held and held.uname
     local hp = getElementHealth(vehicle)
@@ -3015,7 +3034,7 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
     end
 
     -- Case 2: Driver-side interactions (Key, LocksmithKit, LockBreaker, Crowbar)
-    if (walkIn and atDoor) or (not walkIn and vlogic.isDriverSide(angle)) then
+    if atLock then
         if uname == "Key" then
             if inf.locked == vlogic.LOCK_OPEN and hasMissingDoor(vehicle) then
                 return toast(player, "LOCKNODOORS")
@@ -3205,7 +3224,8 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
             return
         end
 
-        if walkIn and (uname == "Keypad" or uname == "AdvancedKeypad") then
+        -- a keypad goes on a walk-in trailer's door only: on a vehicle with a cab it would keep the cab locked too
+        if walkIn and vt.trailer and (uname == "Keypad" or uname == "AdvancedKeypad") then
             if inf.keypad then
                 return toast(player, "KEYPAD_ALREADY")
             end

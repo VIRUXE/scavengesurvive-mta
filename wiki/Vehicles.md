@@ -64,6 +64,8 @@ A vehicle with a hitch can tow a trailer of the same size class. Only a few have
 
 The Airstream is a walk-in caravan with a door and a lock, room for cargo that rides along, two gas bottle mounts and a shell that takes [Vehicle Armour](Vehicle-Armour), which slows the towing vehicle. It is described on [Houses & Trailers](Houses-and-Trailers), together with the trailers standing around the map that can be entered but not towed.
 
+The Bobcat Camper is a Bobcat carrying an old slide-in camper you can walk into: a room tall enough to stand in, a rear door with a lock, and room for cargo that rides along while it is driven. It is rare (spawn chance 8) and has no trunk and no tailgate. It is described on [Houses & Trailers](Houses-and-Trailers#the-bobcat-camper).
+
 ## Pushing
 
 Running or walking into a parked vehicle does not move it. To move one without driving it, stand at its front or rear with empty hands and pick `Push` from the interaction list (`F`), then walk into it: you put both hands on it and it rolls straight along its length, forwards from the rear or backwards from the front, while you keep walking. You can push only an empty car, quad, trailer or light plane that nobody else is pushing, and only up to a weight your [Strength](Skills) allows: 3000 kg untrained, rising evenly to 10,000 kg at full Strength (6500 kg at 0.5), so heavy trucks need a strong player; bikes, boats and helicopters do not move by hand. `Stop pushing` in the same list, walking off its end or round its side, jumping, aiming or someone getting in ends it.
@@ -230,7 +232,7 @@ Fuel tank is in litres, trunk in slots, spawn chance in percent.
 |  | Benson | truck | Industrial | [Light Truck Wheel](Light-Truck-Wheel) | 100 L | 80 | 10 |
 |  | Berkley RC Van | truck | Unique | [Light Van Wheel](Light-Van-Wheel) | 50 L | 28 | 2 |
 | ![](images/vehicles/422_bobcat.png) | Bobcat | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 60 L | 40 | 76 |
-|  | Bobcat Camper | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 60 L | 64 | 8 |
+|  | Bobcat Camper | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 60 L | 0 | 8 |
 |  | BoxBurg | truck | Industrial | [Light Van Wheel](Light-Van-Wheel) | 70 L | 60 | 8 |
 | ![](images/vehicles/498_boxville.png) | Boxville | truck | Industrial | [Light Van Wheel](Light-Van-Wheel) | 75 L | 70 | 55 |
 |  | Burrito | truck | Civilian | [Light Van Wheel](Light-Van-Wheel) | 65 L | 60 | 26 |

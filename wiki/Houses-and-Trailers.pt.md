@@ -78,6 +78,15 @@ Um Airstream à parte é um veículo: uma caravana que se pode engatar, levar em
 - **Botijas de gás** (![](images/items/20203_gas_bottle.png)). Dois suportes de propano ficam no cavalete da frente; uma botija só é visível enquanto um suporte a tiver. Com uma Botija de gás na mão, prime `F` num suporte livre para a encaixar (2,5 segundos); com as mãos vazias, prime `F` a menos de 1,7 m de um suporte ocupado para tirar a botija com o seu gás (2,5 segundos). Um reboque encontrado no mundo começa sem nenhuma, com uma ou com as duas botijas, com 0,5 a 11 kg cada. Nada lá dentro queima esse gás por enquanto: um fogão e um aquecedor estão planeados, por isso para já os suportes só transportam botijas, para soldar ([Blindagem de veículos](Vehicle-Armour)) ou trocar.
 - **Abandonado.** Como qualquer veículo, um Airstream em que ninguém mexe durante algum tempo é removido. Abrir-lhe a porta ou estar lá dentro conta como uso.
 
+## A Bobcat Camper {#the-bobcat-camper}
+
+Uma pick-up Bobcat com uma velha célula campista na caixa: uma sala onde se entra por uma porta atrás, e a carrinha continua a ser conduzida da sua própria cabine.
+
+- **Porta.** Põe-te a pé junto à porta de trás e prime `F` para a abrir ou fechar. Abre para fora, para a direita, e é sólida quando fechada. Há um degrau pendurado debaixo do para-choques para subir.
+- **Fechadura.** A porta da célula e a cabine partilham a única fechadura da carrinha. Chaves, kits de serralheiro, correntes e ferramentas de arrombamento funcionam do lado do condutor ou ao alcance da porta da célula, por dentro ou por fora; trancá-la fecha a porta da célula. Uma porta trancada abre-se sempre por dentro, por isso ninguém fica preso. Não leva teclado numérico.
+- **Sala.** Cerca de 1,6 m de largura entre as cavas das rodas (2 m atrás da caixa), 2,4 m de comprimento e 2 m de altura, forrada e alcatifada, com uma janela de cada lado, uma na parede de trás e uma na porta. A cama por cima da cabine está fechada. Os itens no chão viajam com ela enquanto é conduzida e ficam onde estão quando o condutor sai. Se for pelos ares, tudo o que está lá dentro vai com ela.
+- **Sem mala.** A sala é a sua arrumação: não tem mala nem taipal, e ainda não se lhe podem montar defesas.
+
 ## Mapa {#map}
 Todas as casas, cabanas e reboques onde se pode entrar.
 

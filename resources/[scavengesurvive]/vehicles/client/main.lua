@@ -235,10 +235,11 @@ addEventHandler("trailerHitchOrdered", localPlayer, function(truck, trailer)
     end
 end)
 
--- Walk-in doors (vehicle types with door = true, the towable Airstream): the one within reach of its hinge, on foot.
-local doorTypes = {} -- vehicle type uname -> whether it has a walk-in door (the data resource, asked once)
+-- Walk-in doors (vehicle types with door = true, vehicle.lua WALK_INS): the one within reach of its hinge, on foot.
+local doorTypes = {} -- vehicle type uname -> its walk-in door, or false (the data resource, asked once)
 
-local function hasWalkInDoor(vehicle)
+-- the vehicle's walk-in door (WALK_INS), true for a cabin door (CABIN_DOOR_MODELS), else false
+local function walkInDoor(vehicle)
     if vlogic.CABIN_DOOR_MODELS[baseModel(vehicle)] then
         return true
     end
@@ -248,7 +249,7 @@ local function hasWalkInDoor(vehicle)
     end
     if doorTypes[uname] == nil then
         local vt = exports.data:vehicleType(uname)
-        doorTypes[uname] = vt and vt.door == true or false
+        doorTypes[uname] = vt and vt.door == true and vlogic.walkIn(uname) or false
     end
     return doorTypes[uname]
 end
@@ -275,27 +276,39 @@ function nearbyTrailerDoor()
     end
     local px, py, pz = getElementPosition(localPlayer)
     for _, v in ipairs(getElementsByType("vehicle", root, true)) do
-        if hasWalkInDoor(v) then
-            local component = vlogic.CABIN_DOOR_MODELS[baseModel(v)] and vlogic.CABIN_DOOR_COMPONENT or "door_lf_dummy"
-            local hx, hy, hz = getVehicleComponentPosition(v, component, "world")
+        local spec = walkInDoor(v)
+        if spec then
+            local hx, hy, hz
+            if spec ~= true and spec.reach then
+                local m, r = getElementMatrix(v), spec.reach
+                hx = r.x * m[1][1] + r.y * m[2][1] + r.z * m[3][1] + m[4][1]
+                hy = r.x * m[1][2] + r.y * m[2][2] + r.z * m[3][2] + m[4][2]
+                hz = r.x * m[1][3] + r.y * m[2][3] + r.z * m[3][3] + m[4][3]
+            else
+                local component = spec == true and vlogic.CABIN_DOOR_COMPONENT or spec.component
+                hx, hy, hz = getVehicleComponentPosition(v, component, "world")
+            end
             local d = hx and getDistanceBetweenPoints3D(px, py, pz, hx, hy, hz)
             if d and d < vlogic.DOOR_REACH then
                 local itemD = exports.items:nearestItemDistance()
                 if itemD ~= false and itemD < d then
                     return false
                 end
-                local locked = (tonumber(getElementData(v, "vehicles.locked")) or 0) > 0
+                -- a cabin door has no lock (the server opens it whatever the boat's lock)
+                local locked = spec ~= true and (tonumber(getElementData(v, "vehicles.locked")) or 0) > 0
                 if locked then
                     local m = getElementMatrix(v)
                     local dx, dy, dz = px - m[4][1], py - m[4][2], pz - m[4][3]
                     local lx = dx * m[1][1] + dy * m[1][2] + dz * m[1][3]
                     local ly = dx * m[2][1] + dy * m[2][2] + dz * m[2][3]
                     local lz = dx * m[3][1] + dy * m[3][2] + dz * m[3][3]
-                    locked = not vlogic.inCargoBox(lx, ly, lz)
+                    locked = not vlogic.inCargoBox(spec, lx, ly, lz)
                 end
-                local open = getVehicleDoorOpenRatio(v, vlogic.WALK_IN_DOOR) > 0.5
-                if vlogic.CABIN_DOOR_MODELS[baseModel(v)] then
+                local open
+                if spec == true then
                     open = getElementData(v, vlogic.CABIN_DOOR_DATA) == 1
+                else
+                    open = getVehicleDoorOpenRatio(v, spec.door) > 0.5
                 end
                 return v, open, locked
             end

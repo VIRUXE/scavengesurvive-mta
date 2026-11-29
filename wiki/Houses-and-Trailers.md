@@ -81,6 +81,15 @@ A separate Airstream is a vehicle: a caravan that can be hitched, driven away an
 - **Gas Bottles** (![](images/items/20203_gas_bottle.png)). Two propane mounts sit on the A-frame at the front; a bottle is only visible while a mount holds one. With a Gas Bottle in hand press `F` at a free mount to fit it (2.5 seconds); with empty hands press `F` within 1.7 m of a filled mount to take the bottle off with its gas (2.5 seconds). A trailer found in the world starts with none, one or both bottles, holding 0.5 to 11 kg each. Nothing inside burns that gas yet: a stove and a heater are planned, so for now the mounts only carry bottles, for welding ([Vehicle Armour](Vehicle-Armour)) or trade.
 - **Abandoned.** Like any vehicle, an Airstream nobody has touched for a while is removed. Opening its door or standing in it counts as use.
 
+## The Bobcat Camper
+
+A Bobcat pickup with an old slide-in camper in its bed: a room you walk into through a door at the back, with the truck still driven from its own cab.
+
+- **Door.** Stand at the rear door on foot and press `F` to open or shut it. It swings out to the right and is solid when shut. A step hangs under the bumper to climb in.
+- **Lock.** The camper door and the cab share the truck's one lock. Keys, Locksmith kits, chains and break-in tools work at the driver's side or within reach of the camper door, inside or outside; locking it shuts the camper door. A locked door can always be opened from inside, so nobody is trapped. There is no keypad for it.
+- **Room.** About 1.6 m wide between the wheel arches (2 m behind the bed), 2.4 m long and 2 m high, papered and carpeted, with a window each side, one in the back wall and one in the door. The bunk over the cab is closed off. Items lying on its floor ride with it while it is driven, and stay where they lie when the driver gets out. If it blows up, everything inside goes with it.
+- **No trunk.** The room is its storage: it has no trunk and no tailgate, and no defences can be fitted to it yet.
+
 ## Map
 
 Every enterable house, cabin and trailer.
