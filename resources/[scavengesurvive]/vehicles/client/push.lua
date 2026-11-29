@@ -1,7 +1,7 @@
 -- Pushing vehicles (server/push.lua has the rules, shared/logic/push.lua the numbers):
 -- - no shove by walking or running into one: an empty vehicle standing (almost) still is frozen on this client while
 --   a ped on foot is against it, and let go when nobody is (each client holds it in its own physics, so neither the
---   syncer's nor the runner's game moves it);
+--   syncer's nor the runner's game moves it); one afloat is never held, it keeps bobbing and can be shoved;
 -- - "Push" in the interaction list at an empty vehicle's front or rear (empty hands); once the server allows it this
 --   client syncs the vehicle and, while the player walks into it, rolls it along its own axis at the push's speed.
 --   Walking off its end, turning away, jumping or "Stop pushing" ends it;
@@ -85,12 +85,24 @@ local function release(v)
     end
 end
 
+-- Its hull below the water surface: a floating boat or seaplane bobs and drifts, so it is never held.
+local function afloat(v)
+    local x, y, z = getElementPosition(v)
+    local level = getWaterLevel(x, y, z)
+    if not level then
+        return false
+    end
+    local _, _, minZ = getElementBoundingBox(v)
+    return minZ ~= nil and z + minZ < level
+end
+
 local function holdable(v)
     if
         not isEmpty(v)
         or getElementData(v, "vehicles.pushedBy")
         or isElementAttached(v)
         or getVehicleTowingVehicle(v)
+        or afloat(v)
     then
         return false
     end
