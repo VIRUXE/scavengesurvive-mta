@@ -484,7 +484,7 @@ return function(ctx)
                         if bagId and bagCategory == "bag" then
                             triggerServerEvent("itemBagOpenRequested", localPlayer, bagId)
                         elseif bagId or machineId then
-                            requestWorldInteraction()
+                            requestWorldInteraction(bagId or machineId)
                         elseif inspectUname == "Sign" then
                             triggerServerEvent("signEditRequested", localPlayer, inspectId)
                         elseif inspectUname == "PlantPot" then
