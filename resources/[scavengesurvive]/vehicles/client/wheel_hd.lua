@@ -1,11 +1,16 @@
 -- Content identity comes from decoded TXD pixels. Only the shared tyre is global;
 -- even generic rim/atlas names are bound to the vehicle element that owns them.
-local data
-do
-    local file = assert(fileOpen("shared/data/wheel_hd.lua", true))
+local function loadMaterialData(path)
+    local file = assert(fileOpen(path, true))
     local text = fileRead(file, fileGetSize(file))
     fileClose(file)
-    data = assert(loadstring(text, "=vehicles/wheel_hd-data.lua"))()
+    return assert(loadstring(text, "@" .. path))()
+end
+
+local data = loadMaterialData("shared/data/wheel_hd.lua")
+local trailers = loadMaterialData("shared/data/trailer_hd.lua")
+for id, definition in pairs(trailers.assets) do
+    data.assets[id] = definition
 end
 
 local assets = {} -- content id -> one texture and one immutable shader, shared by all vehicles
@@ -33,7 +38,7 @@ local function asset(id)
             destroyElement(texture)
         end
         assets[id] = false
-        outputDebugString("vehicles: failed to load HD wheel material " .. id, 1)
+        outputDebugString("vehicles: failed to load HD vehicle material " .. id, 1)
         return false
     end
     assets[id] = { texture = texture, shader = shader }
@@ -61,12 +66,16 @@ local function refresh(vehicle)
     end
     local model = baseModel(vehicle)
     local own = data.models[model]
-    if not own then
+    local body = trailers.models[model]
+    if not own and not body then
         return
     end
     local upgrade = getVehicleUpgradeOnSlot(vehicle, 12)
     local wanted = {}
-    for name, id in pairs(own) do
+    for name, id in pairs(body or {}) do
+        wanted[name] = id
+    end
+    for name, id in pairs(own or {}) do
         wanted[name] = id
     end
     for name, id in pairs(data.models[upgrade] or {}) do
@@ -80,7 +89,7 @@ local function refresh(vehicle)
             if engineApplyShaderToWorldTexture(shared.shader, name, vehicle) then
                 state.bindings[name] = id
             else
-                outputDebugString("vehicles: failed to bind HD wheel material " .. name, 1)
+                outputDebugString("vehicles: failed to bind HD vehicle material " .. name, 1)
             end
         end
     end

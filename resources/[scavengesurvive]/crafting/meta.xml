@@ -274,6 +274,16 @@
     <file src="client/icons/20310_dust_mask.png"/>
     <file src="client/icons/20311_half_respirator.png"/>
     <file src="client/icons/20312_filter_cartridge.png"/>
+    <file src="client/icons/20313_wheel_heavy.png"/>
+    <file src="client/icons/20314_wheel_monster.png"/>
+    <file src="client/icons/20315_wheel_tractor.png"/>
+    <file src="client/icons/20316_wheel_kart.png"/>
+    <file src="client/icons/20317_wheel_racing.png"/>
+    <file src="client/icons/20318_wheel_heavy_flat.png"/>
+    <file src="client/icons/20319_wheel_monster_flat.png"/>
+    <file src="client/icons/20320_wheel_tractor_flat.png"/>
+    <file src="client/icons/20321_wheel_kart_flat.png"/>
+    <file src="client/icons/20322_wheel_racing_flat.png"/>
     <file src="client/icons/2034_cj_sawnoff.png"/>
     <file src="client/icons/2037_cj_pistol_ammo.png"/>
     <file src="client/icons/2038_ammo_box_s2.png"/>
