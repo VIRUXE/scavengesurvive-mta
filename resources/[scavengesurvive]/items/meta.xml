@@ -29,6 +29,7 @@
     <file src="client/goggles_thermal.fx"/>
     <file src="shared/logic/carry.lua"/>
     <file src="shared/logic/skins.lua"/>
+    <file src="shared/logic/bodies.lua"/>
     <file src="shared/logic/clothes.lua"/>
     <file src="shared/logic/preview.lua"/>
     <file src="shared/logic/tent.lua"/>

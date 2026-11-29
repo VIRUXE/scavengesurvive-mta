@@ -245,6 +245,7 @@ local NUDGE = {
 -- module (gender and build per ped model), set by the loader. Without it only the wearer's own row is used.
 M.skins = nil
 
+-- The row for a skin and the skin it was tuned on (the wearer's own, or the donor it borrows from).
 local function rowFor(bySkin, skin)
     if not skin then
         return nil
@@ -253,7 +254,77 @@ local function rowFor(bySkin, skin)
         return bySkin[tostring(s)] ~= nil or bySkin[s] ~= nil
     end
     local donor = M.skins and M.skins.fallback(skin, has) or (has(skin) and skin)
-    return donor and (bySkin[tostring(donor)] or bySkin[donor]) or nil
+    return donor and (bySkin[tostring(donor)] or bySkin[donor]) or nil, donor
+end
+
+-- Body fit: M.bodies is shared/logic/bodies.lua (set by the loader), every ped's torso and head measured in the
+-- bone frames gear hangs on (tools/ped_measure.py). A row tuned on one skin moves to another by the ratio of the
+-- two bodies: front-back and side-to-side scale with their depth and width (a head's height with their mean), and
+-- the row keeps its place relative to the top of the shoulders (or crown) and the body's centre line.
+M.bodies = nil
+local FIT_REGION = { hat = "head", mask = "head", eyes = "head", armour = "torso", bag = "torso" }
+-- Armour: upstream's per-skin vests disagree (its women wore larger vests than its men), so every skin wears the
+-- vest of skin 60, fitted to its own body (2026-11-29, dev studio sheets of all spawn skins).
+local ARMOUR_REF = 60
+
+local function clampRatio(r)
+    return math.max(0.6, math.min(1.6, r))
+end
+
+local function bodyFit(region, from, to)
+    local bodies = M.bodies
+    local a = bodies and region and from and bodies[from] and bodies[from][region]
+    local b = bodies and region and to and bodies[to] and bodies[to][region]
+    if not a or not b or from == to then
+        return nil
+    end
+    local ky = clampRatio((b[3] - b[2]) / (a[3] - a[2]))
+    local kz = clampRatio((b[5] - b[4]) / (a[5] - a[4]))
+    -- a stouter torso is not a longer one: a vest or bag keeps its height and its distance below the shoulders
+    local kx = region == "head" and (ky + kz) / 2 or 1
+    return { a = a, b = b, k = { kx, ky, kz } }
+end
+
+-- Rows of the object's rotation (SA-MP order, as client/attach.lua builds it): row i is the object's axis i in the
+-- bone frame.
+local function rotationRows(rx, ry, rz)
+    local cx, sx = math.cos(math.rad(rx)), math.sin(math.rad(rx))
+    local cy, sy = math.cos(math.rad(ry)), math.sin(math.rad(ry))
+    local cz, sz = math.cos(math.rad(rz)), math.sin(math.rad(rz))
+    local X = { { 1, 0, 0 }, { 0, cx, sx }, { 0, -sx, cx } }
+    local Y = { { cy, 0, -sy }, { 0, 1, 0 }, { sy, 0, cy } }
+    local Z = { { cz, sz, 0 }, { -sz, cz, 0 }, { 0, 0, 1 } }
+    local function mul(p, q)
+        local m = {}
+        for i = 1, 3 do
+            m[i] = {}
+            for j = 1, 3 do
+                m[i][j] = p[i][1] * q[1][j] + p[i][2] * q[2][j] + p[i][3] * q[3][j]
+            end
+        end
+        return m
+    end
+    return mul(mul(Z, Y), X)
+end
+
+-- A row { x, y, z, rx, ry, rz, sx, sy, sz } tuned on one body, refitted by bodyFit; rot is the rotation the object
+-- is finally drawn with (a borrowed item may replace the row's own).
+local function fitRow(o, f, rot)
+    local a, b, k = f.a, f.b, f.k
+    local out = {
+        b[1] + k[1] * (o[1] - a[1]),
+        (b[2] + b[3]) / 2 + k[2] * (o[2] - (a[2] + a[3]) / 2),
+        (b[4] + b[5]) / 2 + k[3] * (o[3] - (a[4] + a[5]) / 2),
+        o[4],
+        o[5],
+        o[6],
+    }
+    local r = rotationRows(rot[1], rot[2], rot[3])
+    for i = 1, 3 do
+        local m = r[i][1] ^ 2 * k[1] + r[i][2] ^ 2 * k[2] + r[i][3] ^ 2 * k[3]
+        out[6 + i] = (o[6 + i] or 1) * m
+    end
+    return out
 end
 
 -- Used for a skin with no row of its own and no donor (M.skins unset, or an item with no rows at all).
@@ -276,11 +347,17 @@ function M.attachConfig(slot, uname, skin, wearOffsetsOf)
     if default then
         local borrow = BORROW[uname]
         local o = OVERRIDES[uname] and skin and OVERRIDES[uname][skin]
+        local donor = skin
         if not o and CUT_HATS[uname] then
             o = (skin and rowFor(CUT_HAT_FIT, skin)) or CUT_HAT_ROW
         elseif not o then
             local bySkin = wearOffsetsOf and skin and wearOffsetsOf(borrow and borrow.from or uname)
-            o = bySkin and rowFor(bySkin, skin)
+            if bySkin and slot == "armour" and M.bodies and M.bodies[skin] then
+                o, donor = bySkin[tostring(ARMOUR_REF)] or bySkin[ARMOUR_REF], ARMOUR_REF
+            end
+            if bySkin and not o then
+                o, donor = rowFor(bySkin, skin)
+            end
         elseif borrow then
             borrow = nil -- an override is the final row
         end
@@ -291,11 +368,17 @@ function M.attachConfig(slot, uname, skin, wearOffsetsOf)
             return default
         end
         local shift = borrow and borrow.shift or { 0, 0, 0 }
+        local rot = borrow and borrow.rot or { o[4], o[5], o[6] }
+        local fit = not CUT_HATS[uname] and bodyFit(FIT_REGION[slot], donor, skin)
+        if fit then
+            local moved = { o[1] + shift[1], o[2] + shift[2], o[3] + shift[3], o[4], o[5], o[6], o[7], o[8], o[9] }
+            o = fitRow(moved, fit, rot)
+            shift = { 0, 0, 0 }
+        end
         local nudge = NUDGE[uname] and NUDGE[uname][skin]
         if nudge then
             shift = { shift[1] + nudge[1], shift[2] + nudge[2], shift[3] + nudge[3] }
         end
-        local rot = borrow and borrow.rot or { o[4], o[5], o[6] }
         local mul = borrow and borrow.scale or { 1, 1, 1 }
         if type(mul) == "number" then
             mul = { mul, mul, mul }
@@ -305,7 +388,7 @@ function M.attachConfig(slot, uname, skin, wearOffsetsOf)
             rot = { rot[1], rot[2] + 90, rot[3] }
             return {
                 bone = default.bone,
-                offsets = { o[1], o[2], o[3], rot[1], rot[2], rot[3] },
+                offsets = { o[1] + shift[1], o[2] + shift[2], o[3] + shift[3], rot[1], rot[2], rot[3] },
                 scale = { (o[9] or 1) * 1.54, (o[8] or 1) * 1.93, (o[7] or 1) * 1.61 },
             }
         end
@@ -336,9 +419,16 @@ end
 ---@return table|nil
 function M.bagConfig(uname, skin, bagOffsetsOf)
     local bySkin = bagOffsetsOf and bagOffsetsOf(uname)
-    local o = bySkin and rowFor(bySkin, skin)
+    local o, donor
+    if bySkin then
+        o, donor = rowFor(bySkin, skin)
+    end
     if not o then
         return nil
+    end
+    local fit = bodyFit("torso", donor, skin)
+    if fit then
+        o = fitRow(o, fit, { o[4], o[5], o[6] })
     end
     return {
         bone = 1,

@@ -10,6 +10,8 @@ The vest has a sharper charcoal fabric texture with visible weave, reinforced se
 
 Hold the Armour and press `F`, choose `Wear` on it in the [inventory](Inventory), or click the empty `TORSO` tile while holding it. Click the tile to take it off again; putting on a second piece swaps the first one out. Other players see the vest on your character. It drops on the ground with everything else when you die or use `/dropall`.
 
+The vest is sized to the skin wearing it: every skin's torso is measured from its model, so a slim woman wears a narrower, flatter vest than a heavy man, at the same height below the shoulders.
+
 ## Special Armour
 
 ![Special Armour](images/items/1242_bodyarmour.png)
