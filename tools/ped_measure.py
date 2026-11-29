@@ -161,8 +161,20 @@ def ped_names(gta: Path) -> dict[int, str]:
         if len(parts) > 2 and parts[0].isdigit():
             names[int(parts[0])] = parts[1].lower()
     names.update(MTA_SPECIAL)
-    names.pop(0, None)  # CJ is built from player.img clothes, measured apart
+    names.pop(0, None)  # CJ is built from player.img clothes, measured apart (measure_cj)
     return names
+
+
+def measure_cj(gta: Path):
+    """CJ (model 0) is dressed from player.img parts on the shared skeleton: his torso is the default vest's mesh,
+    his head the bald head's (the hair is a separate part)."""
+    img = gta / "models" / "player.img"
+    index = read_img_index(img)
+    torso = measure(read_img_entry(img, index["vest.dff"])) or {}
+    head = measure(read_img_entry(img, index["head.dff"])) or {}
+    if "torso" in torso and "head" in head:
+        return {"dff": "player (vest, head)", "torso": torso["torso"], "head": head["head"]}
+    return None
 
 
 def main(argv=None):
@@ -176,7 +188,13 @@ def main(argv=None):
     names = ped_names(a.gta)
     ids = a.ids or sorted(names)
     result = {}
+    if not a.ids or 0 in a.ids:
+        cj = measure_cj(a.gta)
+        if cj:
+            result["0"] = cj
     for pid in ids:
+        if pid == 0:
+            continue
         name = names.get(pid)
         entry = name and index.get(name + ".dff")
         if not entry:
