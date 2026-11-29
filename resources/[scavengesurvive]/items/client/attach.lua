@@ -3,6 +3,7 @@
 -- armour: per-skin wearOffsets, see shared/logic/apparel.lua; goggles sit over the eyes while "items.vision" says
 -- they are switched on and pushed up on the forehead while it does not, shared/logic/goggles.lua).
 -- The server only publishes what is carried: element data "items.held" / "items.bag" = type uname or false.
+-- "items.heldModel" is the model a held item is drawn with in place of its type's (a bin bag torn open), or false.
 -- A Flashlight switched on raises the holder's arm and shines from the held object (ctx.torch, client/flashlight.lua).
 -- ctx = { models, apparel, carry, goggles, torch } from client/main.lua (client/models.lua, client/flashlight.lua and
 -- the shared/logic modules).
@@ -158,7 +159,14 @@ return function(ctx)
             t and t.attry or 0,
             t and t.attrz or 0,
         }
-        return attachment(uname, t and t.boneid or 6, o)
+        local a = attachment(uname, t and t.boneid or 6, o)
+        -- a bin bag torn open is carried as its torn twin ("items.heldModel", server/hands.lua publish)
+        local twin = a and tonumber(getElementData(player, "items.heldModel"))
+        if twin then
+            a.twin = twin
+            setElementModel(a.obj, models.forSamp(twin) or models.forType(t))
+        end
+        return a
     end
 
     -- Skins whose mesh carries its own hat, cap or helmet have a hatless twin in skin_models (peds.lua, #75).
@@ -328,7 +336,7 @@ return function(ctx)
             for _, a in pairs(slots) do
                 if isElement(a.obj) then
                     local t = itemType(a.uname)
-                    setElementModel(a.obj, models.forType(t))
+                    setElementModel(a.obj, a.twin and models.forSamp(a.twin) or models.forType(t))
                     models.applyTint(a.obj, t)
                 end
             end

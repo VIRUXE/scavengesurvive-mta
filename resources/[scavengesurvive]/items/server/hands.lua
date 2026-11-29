@@ -137,6 +137,12 @@ return function(ctx)
 
     local function publish(player, key, item)
         if isElement(player) then
+            if key == "items.held" then
+                -- a bin bag torn open is carried as its torn twin (smallitems.tornBagModel): the model goes first,
+                -- every client reads it when items.held arrives
+                local model = item and small and small.tornBagModel(item.uname, item.data) or false
+                setElementData(player, "items.heldModel", model, "broadcast", "deny")
+            end
             setElementData(player, key, item and item.uname or false, "broadcast", "deny")
         end
     end
