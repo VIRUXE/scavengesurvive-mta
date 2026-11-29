@@ -151,7 +151,7 @@ O depósito está em litros, a mala em espaços, a probabilidade de aparecimento
 | ![](images/vehicles/489_rancher.png) | Rancher | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 110 L | 52 | 44 |
 |  | Rancher Lure | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 90 L | 46 | 20 |
 | ![](images/vehicles/599_copcarru.png) | Ranger | camião | Polícia | [Roda de camião ligeiro](Light-Truck-Wheel) | 110 L | 48 | 30 |
-| ![](images/vehicles/432_rhino.png) | Rhino | camião | Militar | [Roda de camião](Truck-Wheel) | 1900 L | 12 | 1 |
+| ![](images/vehicles/432_rhino.png) | Rhino | camião | Militar | [Roda de camião](Truck-Wheel) | 1900 L | 0 | 1 |
 | ![](images/vehicles/515_rdtrain.png) | Roadpain | camião | Único | [Roda de camião](Truck-Wheel) | 210 L | 0 | 1,4 |
 | ![](images/vehicles/440_rumpo.png) | Rumpo | camião | Industrial | [Roda de carrinha ligeira](Light-Van-Wheel) | 55 L | 80 | 45 |
 |  | S.W.A.T. | camião | Polícia | [Roda de camião](Truck-Wheel) | 100 L | 50 | 3 |

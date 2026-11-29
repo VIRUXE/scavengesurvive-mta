@@ -270,7 +270,7 @@ Fuel tank is in litres, trunk in slots, spawn chance in percent.
 | ![](images/vehicles/489_rancher.png) | Rancher | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 110 L | 52 | 44 |
 |  | Rancher Lure | truck | Civilian | [Light Truck Wheel](Light-Truck-Wheel) | 90 L | 46 | 20 |
 | ![](images/vehicles/599_copcarru.png) | Ranger | truck | Police | [Light Truck Wheel](Light-Truck-Wheel) | 110 L | 48 | 30 |
-| ![](images/vehicles/432_rhino.png) | Rhino | truck | Military | [Truck Wheel](Truck-Wheel) | 1900 L | 12 | 1 |
+| ![](images/vehicles/432_rhino.png) | Rhino | truck | Military | [Truck Wheel](Truck-Wheel) | 1900 L | 0 | 1 |
 | ![](images/vehicles/515_rdtrain.png) | Roadpain | truck | Unique | [Truck Wheel](Truck-Wheel) | 210 L | 0 | 1.4 |
 | ![](images/vehicles/440_rumpo.png) | Rumpo | truck | Industrial | [Light Van Wheel](Light-Van-Wheel) | 55 L | 80 | 45 |
 |  | S.W.A.T. | truck | Police | [Truck Wheel](Truck-Wheel) | 100 L | 50 | 3 |
