@@ -3513,6 +3513,15 @@ function deleteVehicle(vehicle, actor)
     if not i then
         return false
     end
+    -- Actorless maintenance often loops over the fleet to reroll untouched spawns.
+    -- A parked vehicle can still belong to someone even if nobody is currently inside.
+    if not isElement(actor) and (
+        i.touched or i.leftSpawn or (tonumber(i.keyCode) or 0) > 0 or (i.keypad or "") ~= ""
+        or next(getVehicleOccupants(vehicle))
+        or getVehicleTowingVehicle(vehicle)
+    ) then
+        return false
+    end
     local lost = destroyCargo(vehicle)
     if not i.leftSpawn then
         coolPoint(i.spawnId)
