@@ -12,7 +12,7 @@ stds.mta_client = dofile(".luacheck/mta_client.lua")
 -- the tow getters, the dummy setters and getVehicleController postdate the generated .luacheck/mta_client.lua list
 files["resources/**/yosemite_dually/client/**"] = { std = "lua51+mta_shared+mta_client", read_globals = { "getVehicleTowingVehicle", "getVehicleController", "getVehicleModelDummyDefaultPosition", "setVehicleModelDummyPosition" } }
 files["resources/**/school_bus/client.lua"] = { std = "lua51+mta_shared+mta_client", read_globals = { "engineRequestModel", "engineFreeModel" } }
-files["resources/**/bobcat_camper/client.lua"] = { std = "lua51+mta_shared+mta_client", read_globals = { "engineRequestModel", "engineFreeModel" } }
+files["resources/**/bobcat_camper/client.lua"] = { std = "lua51+mta_shared+mta_client", read_globals = { "engineRequestModel", "engineFreeModel", "getVehicleDoorOpenRatio" } }
 files["resources/**/vehicles/client/wheel_hd.lua"] = { std = "lua51+mta_shared+mta_client", globals = { "baseModel" }, read_globals = { "dxCreateShader", "dxSetShaderValue", "engineApplyShaderToWorldTexture", "engineRemoveShaderFromWorldTexture", "getVehicleUpgradeOnSlot" } }
 files["resources/**/lib/shared/**"] = { std = "lua51+mta_shared", globals = { "getModule" } }
 files["resources/**/lib/modules/surface.lua"] = { std = "lua51+mta_shared+mta_client" }
@@ -54,7 +54,7 @@ files["resources/**/world/client/**"] = { std = "lua51+mta_shared+mta_client", g
 files["resources/**/world/data/**"] = { std = "lua51", max_line_length = false }
 files["resources/**/vehicles/shared/data/**"] = { std = "lua51", max_line_length = false }
 -- removePedFromVehicle, dxDrawPrimitive3D and the clock/weather getters and setters postdate the generated lists
-files["resources/**/dev/server/**"] = { std = "lua51+mta_shared+mta_server", globals = { "rcon", "isItemSpawnAllowed", "isAllowed" }, read_globals = { "removePedFromVehicle", "removeElementData", "bindKey", "unbindKey" } }
+files["resources/**/dev/server/**"] = { std = "lua51+mta_shared+mta_server", globals = { "rcon", "isItemSpawnAllowed", "isAllowed" }, read_globals = { "removePedFromVehicle", "removeElementData", "bindKey", "unbindKey", "isVehicleOnGround", "getVehicleType" } }
 files["resources/**/sfx/client/**"] = { std = "lua51+mta_shared+mta_client", read_globals = { "playSFX", "playSFX3D", "stopSound", "setClipboard" } }
 files["resources/**/discordchat/server/**"] = { std = "lua51+mta_shared+mta_server", globals = { "logItemSpawn", "sendStaffLog" }, read_globals = { "getZoneName" } }
 files["resources/**/dev/client/**"] = { std = "lua51+mta_shared+mta_client", globals = { "isHeld" }, read_globals = { "executeCommandHandler", "dxDrawPrimitive3D", "getTime", "setTime", "getWeather", "setWeather", "getMinuteDuration", "setMinuteDuration", "createLight", "showChat", "isChatVisible" } }
