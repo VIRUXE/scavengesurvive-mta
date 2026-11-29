@@ -464,10 +464,31 @@ command("dbtest", function(p)
     end, { player = p, t0 = getTickCount() })
 end, true)
 
-command("rr", function(p, name)
+-- Players in an aircraft or in a vehicle that is off the ground. Restarting character or vehicles throws them out
+-- of it and puts it back without them flying (a Cargobob pilot died that way, 2026-11-29), so a restart or stop
+-- waits until nobody is in the air unless the caller says `force`.
+local function airborne()
+    local names = {}
+    for _, p in ipairs(getElementsByType("player")) do
+        local v = getPedOccupiedVehicle(p)
+        if v and not isVehicleOnGround(v) then
+            local kind = getVehicleType(v)
+            if kind ~= "Boat" and kind ~= "Train" then
+                names[#names + 1] = getPlayerName(p)
+            end
+        end
+    end
+    return names
+end
+
+command("rr", function(p, name, force)
     local res = name and getResourceFromName(name)
     if not res then
-        return say(p, "usage: /rr <resource>")
+        return say(p, "usage: /rr <resource> [force]")
+    end
+    local flying = force ~= "force" and airborne() or {}
+    if #flying > 0 then
+        return say(p, "rr %s refused: %s in the air (add force to override)", name, table.concat(flying, ", "))
     end
     say(p, "restartResource(%s) -> %s", name, tostring(restartResource(res)))
 end, true)
@@ -605,14 +626,24 @@ function rcon(line)
             put("no players")
         end
     elseif RESOURCE_VERBS[verb] then
-        local res = rest ~= "" and getResourceFromName(rest)
+        local name, force = rest:match("^(%S+)%s*(%S*)$")
+        local res = name and getResourceFromName(name)
+        local flying = verb ~= "start" and force ~= "force" and airborne() or {}
         if not res then
             ok = false
             put("unknown resource '%s'", rest)
+        elseif #flying > 0 then
+            ok = false
+            put(
+                "%s %s refused: %s in the air; retry when they land, or add force",
+                verb,
+                name,
+                table.concat(flying, ", ")
+            )
         else
             local r = RESOURCE_VERBS[verb](res)
             ok = r == true
-            put("%s %s -> %s", verb, rest, tostring(r))
+            put("%s %s -> %s", verb, name, tostring(r))
         end
     elseif verb == "cmd" then
         local who, cmd, args = rest:match("^(%S+)%s+(%S+)%s*(.-)$")
