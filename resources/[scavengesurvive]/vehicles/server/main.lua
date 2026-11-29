@@ -196,7 +196,22 @@ local UPSERT_BUDGET = "INSERT INTO world_budget (category, zone, cap, remainder,
 -- is someone's and never retired.
 local DELETE_ABANDONED = "DELETE FROM vehicles WHERE left_spawn = 1 AND sunk = 0 "
     .. "AND COALESCE(key_code, 0) = 0 AND keypad_code IS NULL "
-    .. "AND COALESCE(last_used_at, updated_at) < DATE_SUB(NOW(), INTERVAL ? DAY) RETURNING id"
+    .. "AND COALESCE(last_used_at, updated_at) < DATE_SUB(NOW(), INTERVAL ? DAY) "
+    .. "RETURNING id, type_uname, x, y, z"
+
+-- Every vehicle row that is deleted leaves a row in vehicle_removals: which one, why, where, and who for a staff
+-- removal. Written where the DELETE is issued, not where the element is destroyed, so a vehicle that has no element
+-- (already destroyed, or retired by the abandoned sweep) is still recorded. Bulk removals pass count and no id.
+local INSERT_REMOVAL = "INSERT INTO vehicle_removals (vehicle_id, type_uname, reason, actor, x, y, z, count) "
+    .. "VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+
+local function logRemoval(reason, id, uname, x, y, z, actor, count)
+    local who = nil
+    if actor ~= nil then
+        who = isElement(actor) and getPlayerName(actor) or tostring(actor)
+    end
+    db.exec(INSERT_REMOVAL, { id, uname, reason, who, x, y, z, count or 1, n = 8 })
+end
 
 local settings = {}
 local types = nil -- spawn.index(...) of the data resource's vehicle types
@@ -869,6 +884,7 @@ local function refillTick()
         local removed = 0
         for _, r in ipairs(rows or {}) do
             local id = tonumber(r.id)
+            logRemoval("abandoned", id, r.type_uname, r.x, r.y, r.z)
             for v, i in pairs(info) do
                 if i.id == id then
                     log.event("vehicle.removed", vehicleLine(v, { uname = i.uname, reason = "abandoned" }))
@@ -3443,8 +3459,10 @@ addEventHandler("onVehicleExplode", resourceRoot, function()
     if not i.leftSpawn then
         coolPoint(i.spawnId)
     end
+    local wx, wy, wz = getElementPosition(source)
     setTimer(function(v, id)
         db.exec("DELETE FROM vehicles WHERE id = ?", { id })
+        logRemoval("exploded", id, i.uname, wx, wy, wz)
         if isElement(v) then
             log.event("vehicle.removed", vehicleLine(v, { uname = i.uname, reason = "exploded" }))
             forget(v)
@@ -3491,7 +3509,9 @@ function deleteVehicle(vehicle, actor)
         "vehicle.removed",
         vehicleLine(vehicle, { uname = i.uname, reason = "staff", actor = actor, sunk = i.sunk, cargo = lost or 0 })
     )
+    local sx, sy, sz = getElementPosition(vehicle)
     db.exec("DELETE FROM vehicles WHERE id = ?", { i.id })
+    logRemoval("staff", i.id, i.uname, sx, sy, sz, actor)
     forget(vehicle)
     destroyElement(vehicle)
     return i.id, i.uname
@@ -4091,6 +4111,7 @@ function respawnAll()
         end
     end
     log.event("vehicle.removed", { reason = "staff", count = removed })
+    logRemoval("staff", nil, nil, nil, nil, nil, nil, removed)
     info = {}
     -- the dev reset: every point is free again and the roll writes a fresh budget row
     db.exec("DELETE FROM vehicle_spawn_state", {})
