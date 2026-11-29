@@ -582,10 +582,9 @@ M.MODEL_LENGTH = {
     [611] = 2.58,
 }
 
--- A walk-in door (vehicle types with door = true, the towable Airstream): the vehicle's front-left door, which the
--- interact key opens within DOOR_REACH of its hinge (client) and the server accepts within DOOR_SERVER_REACH of the
--- vehicle's centre (it has no component positions).
-M.WALK_IN_DOOR = 2
+-- A walk-in door (vehicle types with door = true, WALK_INS): one of the vehicle's doors, which the interact key opens
+-- within DOOR_REACH of its hinge component (client) and the server accepts within DOOR_SERVER_REACH of the vehicle's
+-- centre (it has no component positions).
 M.DOOR_REACH = 1.8
 M.DOOR_SERVER_REACH = 6.0
 -- Vehicles whose front-left door is a walk-in door the same key works, without the trailer's lock, keypad, armour or
@@ -599,13 +598,40 @@ M.CABIN_DOOR_DATA = "vehicles.cabinDoor"
 -- resets on a boat every frame
 M.CABIN_DOOR_COMPONENT = "cabin_door"
 
--- The door's hinge in the vehicle's frame (airstream_trailer/towable.lua `door`; the server has no component
--- positions): a lock tool or key works within DOOR_LOCK_REACH of it, in the XY plane, inside or outside.
-M.WALK_IN_HINGE = { x = -1.149, y = 1.460 }
+-- Each walk-in vehicle type's door: which of its doors it is (setVehicleDoorOpenRatio), the frame its hinge is
+-- (component, client), the hinge in the vehicle's frame (the server has no component positions; a lock tool or key
+-- works within DOOR_LOCK_REACH of it, in the XY plane, inside or outside) and the room behind it (what it carries
+-- while it moves, and where its locked door still opens from: |x| <= x, y0..y1, z0..z1 in the vehicle's frame, a
+-- little margin for things lying against the walls).
+-- The towable Airstream's is its front-left door (airstream_trailer/towable.lua `door`): walls at x +-1.06, the end
+-- sections reach y -2.6 and 3.95, the floor is z -0.45 and the ceiling 1.8. The Bobcat Camper's is its rear door, the
+-- truck's rear-right (tools/build_bobcat_camper.py DOOR): the room is y -2.87 to -0.51, floor -0.22, ceiling 2.0.
+-- `reach`, when set, is where the door is reached from instead of its hinge (both client and server): the middle of
+-- the camper's doorway, as its hinge is on the far edge of a door met head on.
+M.WALK_INS = {
+    Airstream = {
+        door = 2,
+        component = "door_lf_dummy",
+        hinge = { x = -1.149, y = 1.460 },
+        room = { x = 1.15, y0 = -2.7, y1 = 4.05, z0 = -0.6, z1 = 1.9 },
+    },
+    BobcatCamper = {
+        door = 5,
+        component = "door_rr_dummy",
+        hinge = { x = 0.80, y = -2.92 },
+        reach = { x = 0.41, y = -2.95, z = 0.55 },
+        room = { x = 1.10, y0 = -2.97, y1 = -0.41, z0 = -0.35, z1 = 2.1 },
+    },
+}
 M.DOOR_LOCK_REACH = 2.5
 
-function M.nearWalkInDoor(lx, ly)
-    local h = M.WALK_IN_HINGE
+-- the walk-in door of a vehicle type, nil for a type without one
+function M.walkIn(uname)
+    return uname and M.WALK_INS[uname] or nil
+end
+
+function M.nearWalkInDoor(spec, lx, ly)
+    local h = spec.reach or spec.hinge
     local dx, dy = lx - h.x, ly - h.y
     return dx * dx + dy * dy <= M.DOOR_LOCK_REACH * M.DOOR_LOCK_REACH
 end
@@ -628,14 +654,12 @@ function M.nearGasMount(lx, ly)
     return best
 end
 
--- What a walk-in trailer carries while hitched: the world items inside its room, in the vehicle's frame (the towable
--- Airstream: walls at x ±1.06, the end sections reach y -2.6 and 3.95, the floor is z -0.45 and the ceiling 1.8;
--- a little margin for things lying against the walls), looked for within CARGO_RADIUS of its centre.
-M.CARGO_BOX = { x = 1.15, y0 = -2.7, y1 = 4.05, z0 = -0.6, z1 = 1.9 }
+-- What a walk-in vehicle carries while it moves (towed, or driven): the world items inside its room (WALK_INS), looked
+-- for within CARGO_RADIUS of its centre.
 M.CARGO_RADIUS = 5.5
 
-function M.inCargoBox(lx, ly, lz)
-    local b = M.CARGO_BOX
+function M.inCargoBox(spec, lx, ly, lz)
+    local b = spec.room
     return math.abs(lx) <= b.x and ly >= b.y0 and ly <= b.y1 and lz >= b.z0 and lz <= b.z1
 end
 

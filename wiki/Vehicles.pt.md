@@ -57,6 +57,8 @@ Um veículo com engate pode rebocar um reboque da mesma classe de tamanho. Só a
 
 O Airstream é uma caravana onde se entra, com porta e fechadura, espaço para carga que viaja com ela, dois suportes para botijas de gás e um casco que aceita [Blindagem de veículos](Vehicle-Armour), que abranda o veículo que reboca. Está descrito em [Casas e reboques](Houses-and-Trailers), juntamente com os reboques espalhados pelo mapa onde se pode entrar mas que não se rebocam.
 
+A Bobcat Camper é uma Bobcat com uma velha célula campista onde se entra: uma sala onde se está de pé, uma porta atrás com fechadura e espaço para carga que viaja com ela enquanto é conduzida. É rara (probabilidade de aparecimento 8) e não tem mala nem taipal. Está descrita em [Casas e reboques](Houses-and-Trailers#the-bobcat-camper).
+
 ## Empurrar {#pushing}
 Correr ou andar contra um veículo estacionado não o move. Para mover um sem o conduzir, põe-te à frente ou atrás dele de mãos vazias e escolhe `Push` na lista de interação (`F`), depois anda contra ele: pões as duas mãos nele e ele rola em linha reta ao longo do seu comprimento, para a frente a partir da traseira ou para trás a partir da frente, enquanto continuas a andar. Só podes empurrar um carro, quad, reboque ou avião ligeiro vazio que mais ninguém esteja a empurrar, e só até ao peso que a tua [Força](Skills) permite: 3000 kg sem treino, a subir por igual até 10 000 kg com a Força no máximo (6500 kg com 0,5), por isso os camiões pesados precisam de alguém forte; motas, barcos e helicópteros não se movem à mão. `Stop pushing` na mesma lista, sair pela ponta ou pelo lado, saltar, apontar ou alguém entrar para dentro acaba com isso.
 
@@ -111,7 +113,7 @@ O depósito está em litros, a mala em espaços, a probabilidade de aparecimento
 |  | Benson | camião | Industrial | [Roda de camião ligeiro](Light-Truck-Wheel) | 100 L | 80 | 10 |
 |  | Berkley RC Van | camião | Único | [Roda de carrinha ligeira](Light-Van-Wheel) | 50 L | 28 | 2 |
 | ![](images/vehicles/422_bobcat.png) | Bobcat | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 60 L | 40 | 76 |
-|  | Bobcat Camper | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 60 L | 64 | 8 |
+|  | Bobcat Camper | camião | Civil | [Roda de camião ligeiro](Light-Truck-Wheel) | 60 L | 0 | 8 |
 |  | BoxBurg | camião | Industrial | [Roda de carrinha ligeira](Light-Van-Wheel) | 70 L | 60 | 8 |
 | ![](images/vehicles/498_boxville.png) | Boxville | camião | Industrial | [Roda de carrinha ligeira](Light-Van-Wheel) | 75 L | 70 | 55 |
 |  | Burrito | camião | Civil | [Roda de carrinha ligeira](Light-Van-Wheel) | 65 L | 60 | 26 |

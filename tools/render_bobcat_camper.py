@@ -3,7 +3,9 @@
     blender -b --python tools/render_bobcat_camper.py -- GTA_DIR OUT_DIR [DRAGONFF_DIR]
 
 Imports resources/[scavengesurvive]/bobcat_camper/files/bobcat_camper.dff with its TXD and the game's vehicle.txd,
-paints the truck in two car colours, hangs the wheel on all four dummies and writes OUT_DIR/camper_<view>.png.
+paints the truck in two car colours, hangs the wheel on all four dummies and writes OUT_DIR/camper_<view>.png: the
+outside with the rear door shut, then with it open, and the room from inside. Faces draw one side only, as in the
+game.
 """
 import math
 import sys
@@ -79,9 +81,10 @@ for mat in bpy.data.materials:
         links.new(tex.outputs["Alpha"], alpha.inputs[0])
         links.new(alpha.outputs[0], bsdf.inputs["Alpha"])
     mat.surface_render_method = "BLENDED" if rgba[3] < 0.99 else "DITHERED"
+    mat.use_backface_culling = True
 
 SHOWN = ("chassis", "door_lf_ok", "door_rf_ok", "bonnet_ok", "boot_ok", "bump_front_ok", "bump_rear_ok",
-         "windscreen_ok", "wheel", "exhaust_ok")
+         "windscreen_ok", "wheel", "exhaust_ok", "door_rr_ok")
 wheel = None
 for obj in list(bpy.context.scene.objects):
     base = obj.name.split(".")[0]
@@ -145,17 +148,23 @@ cam = bpy.data.objects.new("cam", cam_data)
 scene.collection.objects.link(cam)
 scene.camera = cam
 
+# (camera, target, rear door open, lens)
 VIEWS = {
-    "front34": (6.2, 6.4, 1.2),
-    "rear34": (-5.6, -7.0, 1.5),
-    "side": (8.6, -0.6, 0.6),
-    "back": (0.6, -8.2, 0.9),
-    "top": (4.0, -4.5, 6.0),
+    "front34": ((6.2, 6.4, 1.4), (0, -0.8, 0.5), False, 40),
+    "rear34": ((-5.6, -7.0, 1.7), (0, -0.8, 0.5), False, 40),
+    "side": ((8.6, -0.6, 0.8), (0, -0.8, 0.5), False, 40),
+    "back": ((0.6, -8.2, 1.0), (0, -0.8, 0.5), False, 40),
+    "open": ((2.6, -7.2, 1.2), (0.2, -2.4, 0.6), True, 40),
+    "inside": ((-0.45, -0.75, 1.45), (0.35, -2.9, 0.7), True, 18),
 }
-target = Vector((0, -0.8, 0.35))
-for name, pos in VIEWS.items():
+door = next((o for o in scene.objects if o.name.split(".")[0] == "door_rr_dummy"), None)
+for name, (pos, aim, open_door, lens) in VIEWS.items():
+    if door:  # GTA swings a right-hand door to +z (counter-clockwise from above)
+        door.rotation_mode = "XYZ"
+        door.rotation_euler = (0, 0, math.radians(72) if open_door else 0)
+    cam_data.lens = lens
     cam.location = Vector(pos)
-    cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
+    cam.rotation_euler = (Vector(aim) - cam.location).to_track_quat("-Z", "Y").to_euler()
     scene.render.filepath = str(out / f"camper_{name}.png")
     bpy.ops.render.render(write_still=True)
 print("rendered", list(VIEWS))

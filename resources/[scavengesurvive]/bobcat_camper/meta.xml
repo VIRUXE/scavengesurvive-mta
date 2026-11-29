@@ -1,7 +1,9 @@
 <meta>
-    <info author="scavengesurvive-mta" name="bobcat_camper" type="script" description="Addon Bobcat Camper mesh on a requested model id"/>
+    <info author="scavengesurvive-mta" name="bobcat_camper" type="script" description="Addon Bobcat Camper mesh on a requested model id, and its rear door's blocker"/>
     <min_mta_version server="1.6.0" client="1.6.0-9.21695"/>
     <script src="client.lua" type="client"/>
     <file src="files/bobcat_camper.txd"/>
     <file src="files/bobcat_camper.dff"/>
+    <file src="files/bobcat_camper_door.dff"/>
+    <file src="files/bobcat_camper_door.col"/>
 </meta>

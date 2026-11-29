@@ -50,7 +50,7 @@ STRIPE = (1.66, 1.92)  # the Journey's three-band stripe, round the body under t
 STRIPE_TILE = 0.6  # metres of stripe per repeat of journey92stripe32
 CURTAIN_TILE = 0.6  # metres per repeat of the curtains and the wallpaper (journey92wall32)
 FLOOR_TILE = 0.5  # metres per repeat of the room's floor (journey92floor32)
-WELL = (0.86, -0.29)  # the part in the bed between the arches: half-width, bottom (on the bed floor)
+WELL = (0.82, -0.29)  # the room's half-width in the bed (inside the bed sides, 0.84) and the bottom of the part there
 # The room is the bed's width between the arches (WELL[0]) up to the ledges at FLOOR, the camper's above them and
 # behind the bed. The rear door: its doorway in the rear wall (x0, x1, z0, z1), the leaf hinged on its outer edge
 # (x1) as the truck's rear-right door (door_rr: GTA swings it out about z), so it opens out to the right. Its hinge is
@@ -59,12 +59,15 @@ DOOR = (0.02, 0.80, IN_FLOOR, 1.75)
 DOOR_WINDOW = (0.18, 0.58, 1.20, 1.50)  # the door's window, x and z in the truck's frame
 SIDE_WINDOW = (-2.25, -1.43, 1.05, 1.50)  # each side's window: y0, y1, z0, z1
 REAR_WINDOW = (-0.86, -0.42, 1.20, 1.50)  # the rear wall's, left of the door: x0, x1, z0, z1
-STEP = (BACK - 0.40, BACK - 0.16, -0.62)  # the step hung under the bumper at the door: y0, y1, its top (road -0.95)
+STEP = (BACK - 0.30, BACK - 0.02, -0.64)  # the step hung under the bumper at the door: y0, y1, its top (road -0.95)
 GLASS_ALPHA = 96  # the camper's windows are the truck's glass, a little clearer: the room shows through
 # The Journey's textures the camper borrows; they go into its TXD from journey.txd
-JOURNEY_TEXTURES = ("journey92stripe32", "journey92wall32", "journey92floor32")
+JOURNEY_TEXTURES = ("journey92stripe32", "journey92wall32", "journey92floor32", "journey92upholstery32")
+DRAPE_TILE = 0.35  # metres per repeat of the room's curtains (journey92upholstery32, the Journey's plaid)
 CREAM, TRIM, UNDER, ROOFC = (226, 218, 196), (215, 217, 220), (170, 170, 170), (226, 218, 196)
-CURTAIN, CEILING = (255, 230, 200), (225, 220, 205)
+CURTAIN, CEILING, PANEL = (255, 230, 200), (235, 230, 215), (236, 226, 200)
+# the room's materials take the full ambient light: GTA lights a vehicle as if from outside, so its inside stays dark
+ROOM_AMBIENT = 1.0
 AMBER, RED = (255, 150, 20), (200, 16, 12)  # not the colours GTA swaps for the truck's own lights
 # The trim, the bumper, the underside and the lamps wear the game's own vehicle textures, each face stretched over a
 # rectangle (left, top, right, bottom in UV) of it: the rectangles tools/build_school_bus.py uses.
@@ -280,34 +283,57 @@ def pane(mesh, origin, u_axis, v_axis, out, hole, depth, mat, frame=True):
         framed(mesh, corner, u_axis, v_axis, out, u1 - u0, v1 - v0, [], mat["trim"], border=0.03)
 
 
+def drapes(mesh, origin, u_axis, v_axis, room, hole, mat):
+    """Curtains inside a glazed hole, hung off the wall at origin (room: the way into the room): a panel drawn back to
+    each side and a pelmet across the top, each seen from both sides (from the room and through the glass)."""
+    u0, v0, u1, v1 = hole
+    w = u1 - u0
+    off = 0.025
+
+    def at(u, v, d):
+        return tuple(origin[i] + u_axis[i] * u + v_axis[i] * v + room[i] * d for i in range(3))
+
+    back = tuple(-c for c in room)
+    for a, b, c, d, lift in ((u0 - 0.05, v0 - 0.04, u0 + 0.28 * w, v1 + 0.02, off),
+                             (u1 - 0.28 * w, v0 - 0.04, u1 + 0.05, v1 + 0.02, off),
+                             (u0 - 0.06, v1 - 0.03, u1 + 0.06, v1 + 0.07, off + 0.01)):
+        pts = [at(a, b, lift), at(c, b, lift), at(c, d, lift), at(a, d, lift)]
+        uvs = [((u - u0) / DRAPE_TILE, -v / DRAPE_TILE) for u, v in ((a, b), (c, b), (c, d), (a, d))]
+        mesh.face(pts, uvs, mat["drape"], room)
+        mesh.face(pts, uvs, mat["drape"], back)
+
+
 def wall_uv(p, a, b):
-    """The wallpaper (journey92wall32) on a wall, a and b the indices of the two axes it runs along."""
-    return (p[a] / CURTAIN_TILE, -p[b] / CURTAIN_TILE)
+    """The room's cream panelling on a wall, a and b the indices of the two axes it runs along: vehiclegrunge256's clean
+    band, as on the outside, barely dirtier towards the floor."""
+    return (0.4704 - 0.1816 * p[a], 0.26 + 0.05 * (ROOF - p[b]) / (ROOF - IN_FLOOR))
 
 
-def side_wall(mesh, mat):
-    """The right wall (x = W) in horizontal strips round its window; the stripe's strip takes the stripe texture."""
+def side_wall(mesh, mat, glazed=True):
+    """The right wall (x = W) in horizontal strips round its window (none for the far LOD); the stripe's strip takes
+    the stripe texture."""
     y0, y1, z0, z1 = SIDE_WINDOW
-    levels = sorted({z for _, z in OUTLINE} | set(STRIPE) | {z0, z1})
+    levels = sorted({z for _, z in OUTLINE} | set(STRIPE) | ({z0, z1} if glazed else set()))
     for za, zb in zip(levels, levels[1:]):
         (r0, f0), (r1, f1) = span(za + 1e-6), span(zb - 1e-6)
         name, uv = skin(za, zb)
         bounds: list = [None, None]  # the strip's ends follow the outline; the window's sides are straight cuts
-        if z0 <= za and zb <= z1:
+        if glazed and z0 <= za and zb <= z1:
             bounds[1:1] = [y0, y1]
         for left, right in zip(bounds[::2], bounds[1::2]):
             a0, a1 = (r0, r1) if left is None else (left, left)
             b0, b1 = (f0, f1) if right is None else (right, right)
             pts = [(W, a0, za), (W, b0, za), (W, b1, zb), (W, a1, zb)]
             mesh.face(pts, [uv(p[1], p[2]) for p in pts], mat[name], (1, 0, 0), "side")
-    pane(mesh, (W, 0.0, 0.0), (0, 1, 0), (0, 0, 1), (1, 0, 0), (y0, z0, y1, z1), WALL, mat)
+    if glazed:
+        pane(mesh, (W, 0.0, 0.0), (0, 1, 0), (0, 0, 1), (1, 0, 0), (y0, z0, y1, z1), WALL, mat)
 
 
-def shell(mat):
+def shell(mat, glazed=True):
     """The right half (x from 0 to W) of the shell: the side wall and the faces round the outline but the rear wall's,
     which has the door in it (rear_wall). Over the room the bed-side underside only runs over the ledge."""
     mesh = Mesh()
-    side_wall(mesh, mat)
+    side_wall(mesh, mat, glazed)
     for p, q, n in edges():
         if p[0] == q[0] == BACK:
             continue  # the rear wall
@@ -358,6 +384,7 @@ def liner(mat):
           lambda u, v: (floor, lambda p: (p[0] / FLOOR_TILE, p[1] / FLOOR_TILE)))
     holed(mesh, (0, back, top), (1, 0, 0), (0, 1, 0), (0, 0, -1), inner, front - back, [],
           lambda u, v: (ceiling, lambda p: (0, 0)))
+    drapes(mesh, (inner, 0, 0), (0, 1, 0), (0, 0, 1), (-1, 0, 0), (y0, z0, y1, z1), mat)
     return mesh
 
 
@@ -383,6 +410,7 @@ def rear_wall(mat):
     reveal(mesh, (0, BACK, 0), *rear, (x0, dz0, x1, dz1), WALL, mat["trim"], bottom=mat["floor"])
     framed(mesh, (x0, BACK, dz0), *rear, x1 - x0, dz1 - dz0, [], mat["trim"], border=0.035, depth=0.015)
     pane(mesh, (0, BACK, 0), *rear, (wx0, wz0, wx1, wz1), WALL, mat)
+    drapes(mesh, (0, BACK + WALL, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0), (wx0, wz0, wx1, wz1), mat)
     return mesh
 
 
@@ -537,9 +565,9 @@ def front_and_back(mat):
     mesh.box((-1.00, BACK - 0.16, LOW - 0.12), (-0.84, BACK - 0.13, LOW - 0.03), mat["tail_l"])
     mesh.box((0.84, BACK - 0.16, LOW - 0.12), (1.00, BACK - 0.13, LOW - 0.03), mat["tail_r"])
     sx0, sx1 = DOOR[0] + 0.05, DOOR[1] - 0.05
-    mesh.box((sx0, STEP[0], STEP[2] - 0.03), (sx1, STEP[1], STEP[2]), mat["trim"])
-    for x in (sx0, sx1 - 0.03):
-        mesh.box((x, STEP[0] + 0.05, STEP[2]), (x + 0.03, STEP[0] + 0.08, LOW - 0.13), mat["bumper"])
+    mesh.box((sx0, STEP[0], STEP[2] - 0.03), (sx1, STEP[1], STEP[2]), mat["trim"])  # the tread
+    for x in (sx0, sx1 - 0.025):  # its hangers, plates from the tread's back half up to the bumper's underside
+        mesh.box((x, BACK - 0.13, STEP[2] - 0.03), (x + 0.025, STEP[1], LOW - 0.13), mat["bumper"])
     # a roof hatch, a vent stack and the bunk's roof vent
     mesh.box((-0.25, -1.95, ROOF), (0.25, -1.45, ROOF + 0.025), mat["trim"])
     mesh.box((-0.22, -1.92, ROOF + 0.025), (0.22, -1.48, ROOF + 0.09), mat["roof"])
@@ -562,8 +590,8 @@ def camper(mat):
 
 
 def outline_lod(mat):
-    """The camper for the far LOD: the shell only, its rear wall whole."""
-    half = shell(mat)
+    """The camper for the far LOD: the shell only, its walls whole."""
+    half = shell(mat, glazed=False)
     whole = Mesh()
     whole.extend(half)
     whole.extend(half.mirrored())
@@ -625,9 +653,11 @@ def materials(dff, geo, matte, shiny, paint, glass):
     paint and window materials: the camper is painted and glazed the way the truck is."""
     out = {}
 
-    def add(name, like, rgb, texture=None, alpha=255):
+    def add(name, like, rgb, texture=None, alpha=255, ambient=None):
         m = copy.deepcopy(like)
         m.color = dff.RGBA(*rgb, alpha)
+        if ambient is not None:
+            m.surface_properties = m.surface_properties._replace(ambient=ambient)
         if texture:
             tex = copy.deepcopy(like.textures[0])
             tex.name = texture
@@ -640,9 +670,10 @@ def materials(dff, geo, matte, shiny, paint, glass):
     add("paint", paint, CREAM, "vehiclegrunge256")
     add("stripe", paint, (255, 255, 255), "journey92stripe32")
     add("curtain", matte, CURTAIN, "journey92wall32")
-    add("wall", matte, (255, 255, 255), "journey92wall32")
-    add("floor", matte, (255, 255, 255), "journey92floor32")
-    add("ceiling", matte, CEILING)
+    add("wall", matte, PANEL, "vehiclegrunge256", ambient=ROOM_AMBIENT)
+    add("floor", matte, (255, 255, 255), "journey92floor32", ambient=ROOM_AMBIENT)
+    add("ceiling", matte, CEILING, ambient=ROOM_AMBIENT)
+    add("drape", matte, (255, 255, 255), "journey92upholstery32", ambient=ROOM_AMBIENT)
     add("trim", shiny, TRIM, GAME_TEXTURES["trim"][0])
     add("bumper", shiny, (255, 255, 255), GAME_TEXTURES["bumper"][0])
     add("roof", paint, ROOFC, "vehiclegrunge256")
@@ -721,6 +752,32 @@ def build_txd(img_path, index, read_img_entry):
     return merge_txd([journey, read_img_entry(img_path, index["bobcat.txd"])])
 
 
+def write_blocker(dff, col, camper_dff, template, surface):
+    """The door leaf as an object of its own, files/bobcat_camper_door.dff and .col: a vehicle's door has no collision,
+    so the client hangs this one, unseen, in the doorway while the door is shut. Its origin is the hinge."""
+    model = dff.dff()
+    model.load_file(str(camper_dff))
+    clump = model.clumps[0]
+    drop_frames(clump, {f.name for f in clump.frame_list if f.name != "door_rr_ok"})
+    clump.frame_list[0].position = dff.Vector(0, 0, 0)
+    clump.collisions = []
+    for geo in clump.geometry_list:
+        geo.extensions.pop("mat_split", None)
+    model.write_file(str(FILES / "bobcat_camper_door.dff"), model.rw_version)
+    x0, x1, z0, z1 = DOOR
+    lo, hi = (-(x1 - x0), -0.012, 0.0), (0.0, WALL, z1 - z0)
+    shape = copy.deepcopy(template)
+    shape.model_name, shape.model_id = "bobcat_camper_door", 0
+    shape.spheres, shape.mesh_verts, shape.mesh_faces, shape.face_groups, shape.lines = [], [], [], [], []
+    shape.shadow_verts, shape.shadow_faces = [], []
+    shape.boxes = [col.TBox(lo, hi, surface)]
+    centre = tuple((a + b) / 2 for a, b in zip(lo, hi))
+    reach = math.sqrt(sum((b - a) ** 2 for a, b in zip(lo, hi))) / 2
+    shape.bounds = col.TBounds(reach, centre, lo, hi) if shape.bounds._fields[0] == "radius" else col.TBounds(
+        lo, hi, centre, reach)
+    (FILES / "bobcat_camper_door.col").write_bytes(col.coll(shape).write_memory())
+
+
 def build(gta: Path, dragonff: Path) -> None:
     sys.path[:0] = [str(dragonff)]
     from gtaLib import col, dff
@@ -732,8 +789,9 @@ def build(gta: Path, dragonff: Path) -> None:
     model = dff.dff()
     model.load_memory(read_img_entry(img, index["bobcat.dff"]))
     clump = model.clumps[0]
-    # no damaged panels, and no tailgate: the camper's lower rear stands where it was
-    drop_frames(clump, {f.name for f in clump.frame_list if f.name and (f.name.endswith("_dam") or f.name == "boot_ok")})
+    # no damaged panels, no tailgate (the camper's lower rear stands where it was) and no extras (the bed's: in the room)
+    drop_frames(clump, {f.name for f in clump.frame_list
+                        if f.name and (f.name.endswith("_dam") or f.name in ("boot_ok", "extra1", "extra2"))})
     for geo in clump.geometry_list:
         geo.extensions.pop("mat_split", None)
     frames = {f.name: i for i, f in enumerate(clump.frame_list)}
@@ -773,17 +831,40 @@ def build(gta: Path, dragonff: Path) -> None:
     radius = max(math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z) for v in vlo.vertices)
     vlo.bounding_sphere = dff.Sphere(0, 0, 0, radius)
 
-    # collision: the stock model plus the camper's body and bunk
+    # the rear door: the truck's rear-right door (door_rr_dummy, its leaf door_rr_ok), hinged at the doorway's outer
+    # edge; the leaf is its own geometry with the chassis's materials
+    hinge = dff.Vector(DOOR[1], BACK, DOOR[2])
+    dummy = copy.deepcopy(clump.frame_list[frames["door_rf_dummy"]])
+    dummy.name, dummy.position, dummy.parent = "door_rr_dummy", hinge, frames["chassis_dummy"]
+    leaf_frame = copy.deepcopy(clump.frame_list[frames["door_rf_ok"]])
+    leaf_frame.name, leaf_frame.parent = "door_rr_ok", len(clump.frame_list)
+    clump.frame_list += [dummy, leaf_frame]
+    leaf_geo = copy.deepcopy(geometry_of("door_rf_ok"))
+    leaf_geo.extensions = {}
+    leaf_geo.vertices, leaf_geo.normals, leaf_geo.triangles, leaf_geo.prelit_colors = [], [], [], []
+    leaf_geo.uv_layers = [[] for _ in leaf_geo.uv_layers]
+    leaf_geo.materials = copy.deepcopy(chassis.materials)
+    leaf = door_leaf(mat)
+    map_game_textures(leaf, mat)
+    borrowed_uvs(chassis, leaf, [(mat["glass"], glass)])
+    append(dff, leaf_geo, leaf, flip)
+    radius = max(math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z) for v in leaf_geo.vertices)
+    leaf_geo.bounding_sphere = dff.Sphere(0, 0, 0, radius)
+    atomic = copy.deepcopy(next(a for a in clump.atomic_list if a.frame == frames["door_rf_ok"]))
+    atomic.frame, atomic.geometry = len(clump.frame_list) - 1, len(clump.geometry_list)
+    clump.geometry_list.append(leaf_geo)
+    clump.atomic_list.append(atomic)
+
+    # collision: the stock model less the bed's spheres (the room is there now) plus the camper's hollow shell
     shapes = col.coll()
     shapes.load_memory(clump.collisions[0].data)
     body = shapes.models[0]
-    body.spheres = [sp for sp in body.spheres if sp.center[1] > TAIL + 0.3]  # the tailgate's, now inside the camper
+    body.spheres = [sp for sp in body.spheres if sp.center[1] > CAB]
     surface = body.spheres[0].surface
-    body.boxes.append(col.TBox((-W, BACK, FLOOR), (W, CAB, ROOF), surface))
-    body.boxes.append(col.TBox((-W, BACK, LOW), (W, TAIL, FLOOR), surface))
-    body.boxes.append(col.TBox((-W, CAB, BUNK), (W, 0.98, ROOF), surface))
+    for lo, hi in collision_boxes():
+        body.boxes.append(col.TBox(lo, hi, surface))
     lo, hi = body.bounds.min, body.bounds.max
-    lo = (min(lo[0], -W), min(lo[1], BACK - 0.2), lo[2])
+    lo = (min(lo[0], -W), min(lo[1], STEP[0]), lo[2])
     hi = (max(hi[0], W), hi[1], max(hi[2], ROOF + 0.09))
     centre = tuple((a + b) / 2 for a, b in zip(lo, hi))
     reach = math.sqrt(sum((b - a) ** 2 for a, b in zip(lo, hi))) / 2
@@ -797,11 +878,13 @@ def build(gta: Path, dragonff: Path) -> None:
     model.write_file(str(out), model.rw_version)
     txd = build_txd(img, index, read_img_entry)
     (FILES / "bobcat_camper.txd").write_bytes(txd)
+    write_blocker(dff, col, out, body, surface)
 
     check = dff.dff()
     check.load_file(str(out))
     names = [f.name for f in check.clumps[0].frame_list]
     assert not [n for n in names if n and (n.endswith("_dam") or len(n) > 23)], names
+    assert "door_rr_dummy" in names and "door_rr_ok" in names, names
     print(f"{out.relative_to(ROOT)}: {out.stat().st_size} bytes, chassis {len(chassis.vertices)} vertices / "
           f"{len(chassis.triangles)} triangles; bobcat_camper.txd {len(txd)} bytes")
 
