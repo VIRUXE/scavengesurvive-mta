@@ -62,7 +62,7 @@ sampler Sampler0 = sampler_state
     Texture = (gTexture0);
 };
 
-#ifdef DIRT_DETAIL
+#if defined(DIRT_DETAIL) || defined(CLIFF_DETAIL)
 texture DirtDetail;
 sampler DirtSampler = sampler_state
 {
@@ -128,6 +128,15 @@ float4 psLit(float4 diffuse : COLOR0, float2 uv : TEXCOORD0, float3 wp : TEXCOOR
     // neutral grey (x1) at a distance. Only literals the shader already has: one more and ps_2_a runs out of constant
     // registers, and ps_3_0 gets no texture coordinates from GTA's fixed-function vertex stage (flat ground).
     surface.rgb *= tex2D(DirtSampler, wp.xy * 0.5).g + 0.5;
+#elif defined(CLIFF_DETAIL)
+    // Steep faces have stretched UVs. Keep the painted strata in those UVs, and blend
+    // metre-scale grain across three world-space planes using the geometric normal.
+    float3 weights = abs(cross(ddx(wp), ddy(wp)));
+    weights /= max(weights.x + weights.y + weights.z, 0.0001);
+    float3 grain = float3(tex2D(DirtSampler, wp.yz * 0.5).g,
+                          tex2D(DirtSampler, wp.xz * 0.5).g,
+                          tex2D(DirtSampler, wp.xy * 0.5).g);
+    surface.rgb *= dot(weights, grain) + 0.5;
 #endif
     return surface * float4(seen(light, diffuse), diffuse.a);
 }

@@ -18,6 +18,8 @@ The whole of San Andreas is open: three cities, the countryside between them and
 | **Bone County** | The desert in the north centre: Fort Carson, the Hunter Quarry, El Castillo del Diablo, Verdant Meadows and the Restricted Area ([Area 69](Area-69)) |
 | **Tierra Robada** | The north-west: Bayside, El Quebrados and the ranch country along the bay |
 
+On the desert cliffs in Tierra Robada and Bone County, you can make out fine cracks in the pale rock and individual layers in the reddish ledges up close.
+
 ## Where the loot is
 
 Every zone has a fixed set of loot points and may hold 2 items per point, so the cities are far richer than the countryside: Los Santos has about 4,000 loot points, San Fierro 3,200, Las Venturas 2,000, Red County 650, Bone County 550, Flint County 500 and Tierra Robada 180. How and when they fill is on [Loot & Respawn](Loot-and-Respawn).

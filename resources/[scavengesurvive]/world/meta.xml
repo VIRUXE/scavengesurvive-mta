@@ -8,7 +8,7 @@
     <script src="client/features.lua" type="client"/>
     <script src="client/buttons.lua" type="client"/>
     <script src="client/trees.lua" type="client"/>
-    <script src="client/fort_carson.lua" type="client"/>
+    <script src="client/textures.lua" type="client"/>
     <script src="client/weather.lua" type="client"/>
     <script src="client/blackout.lua" type="client"/>
     <script src="client/sounds.lua" type="client"/>
@@ -16,6 +16,8 @@
     <file src="client/blackout.fx"/>
     <file src="files/dirt_detail.dds"/>
     <file src="files/fort_carson_strip.txd"/>
+    <file src="files/des_yelrock.txd"/>
+    <file src="files/des_redrockmid.txd"/>
     <file src="shared/logic/features.lua"/>
     <file src="shared/logic/buttons.lua"/>
     <file src="shared/logic/doors.lua"/>
