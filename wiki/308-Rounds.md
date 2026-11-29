@@ -27,7 +27,7 @@
 | World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 0.4 % |
 | Vehicle trunks, glovebox | Nowhere yet | 2.3 % |
 | Vehicle trunks, military | The trunks of 6 vehicle types (Barracks, Hunter, Hydra, Launch, Patriot and 1 more) | 0.4 % |
-| Vehicle trunks, civilian | The trunks of 134 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 129 more) | 0.2 % |
+| Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 0.2 % |
 | Supply drop "Military Weapons" | 36 drop points; also the weapon caches (186 in San Fierro) | 4.0 % |
 
 ## Crafting

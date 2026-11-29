@@ -41,11 +41,11 @@ Some masks keep out the gas of the [Toxic Cloud](Toxic-Cloud):
 | Mask | Keeps out | Wears |
 |:--|:--|:--|
 | Bandana | 15 % | never |
-| [Dust Mask](Dust-Mask) | 50 % | Disposable: used up by about 5 minutes of thick gas. |
-| [Half Respirator](Half-Respirator) | 85 % | Takes a [Filter](Filter), good for about 15 minutes of thick gas. |
-| [Gas Mask](Gas-Mask) | 97 % | Takes a [Filter](Filter), good for about 20 minutes of thick gas. |
+| [Dust Mask](Dust-Mask) | 40 % | Disposable: used up by about a minute and a half of thick gas, or 2 hours of wear. |
+| [Half Respirator](Half-Respirator) | 65 % | Takes a [Filter](Filter), good for about 3 and a half minutes of thick gas, or 3 hours of wear. |
+| [Gas Mask](Gas-Mask) | 80 % | Takes a [Filter](Filter), good for about 5 minutes of thick gas, or 4 hours of wear. |
 
-The better a mask protects, the harder it is to breathe through: it shortens your sprints, and you hear yourself breathing. The filters, the wear and the breathing are explained under [Toxic Cloud](Toxic-Cloud).
+No mask makes you immune: poison still builds behind the best of them, only slower. A mask and its filter also age for as long as they are worn, gas or no gas, so take the mask off in clean air. The better a mask protects, the harder it is to breathe through: it shortens your sprints, and you hear yourself breathing. The filters, the wear and the breathing are explained under [Toxic Cloud](Toxic-Cloud).
 
 The Hockey, Zorro, Pussy and Devil masks only change your look. No mask hides your name in chat or changes the damage you take, and none filters tear gas.
 

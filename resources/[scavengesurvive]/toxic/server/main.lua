@@ -1,4 +1,4 @@
--- The toxic cloud (server half): one cloud at a time forms off a map edge every few hours and drifts across the
+-- The toxic cloud (server half): one cloud at a time forms off a map edge about once an hour and drifts across the
 -- map. Its place is a function of its plan and its age (shared/logic/cloud.lua), so clients are told the plan once
 -- and draw it themselves; the server keeps the map strips over it and ends it when it has left the map.
 -- A restart of this resource ends the cloud in the air: nothing of it is saved.
@@ -33,7 +33,7 @@ local function age()
 end
 
 local function scheduleNext()
-    local wait = setting("toxic.interval_s", 10800) + math.random() * setting("toxic.jitter_s", 3600)
+    local wait = setting("toxic.interval_s", 2700) + math.random() * setting("toxic.jitter_s", 900)
     nextAt = getTickCount() + wait * 1000
 end
 
@@ -69,7 +69,7 @@ local function begin(x, y, why)
     if active then
         return false, "a cloud is already in the air"
     end
-    local radius, speed = setting("toxic.radius_m", 500), setting("toxic.speed_ms", 8)
+    local radius, speed = setting("toxic.radius_m", 650), setting("toxic.speed_ms", 7)
     local seed = math.random(1, 2 ^ 30)
     local cloud
     if tonumber(x) and tonumber(y) then

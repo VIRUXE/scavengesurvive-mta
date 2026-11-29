@@ -1,14 +1,14 @@
 # Nuvem tóxica
 
-De poucas em poucas horas forma-se um banco de gás venenoso fora de uma das margens do mapa, que o atravessa à deriva. Vê-lo chegar. O que fazes a seguir é contigo: sair do caminho, subir acima dele, pôr uma máscara ou fechar-te num sítio estanque.
+Cerca de uma vez por hora forma-se um banco de gás venenoso fora de uma das margens do mapa, que o atravessa à deriva. Vê-lo chegar. O que fazes a seguir é contigo: sair do caminho, subir acima dele, pôr uma máscara ou fechar-te num sítio estanque.
 
 <!-- shot:toxic-cloud-horizon -->
 
 ## A nuvem {#the-cloud}
 
-- Cerca de um quilómetro de largura, verde-amarelada, assente no chão como uma parede. Vê-se a quilómetros de distância, e os montes e os edifícios tapam-na como a qualquer outra coisa.
-- Desloca-se em linha reta a passo de corrida (8 m/s) e leva cerca de 17 minutos a atravessar o mapa. Passa por cima de um mesmo ponto em dois minutos, no máximo.
-- Forma-se uma nova a cada três a quatro horas. Não há aviso.
+- Cerca de 1,3 quilómetros de largura, verde-amarelada, assente no chão como uma parede. Vê-se a quilómetros de distância, e os montes e os edifícios tapam-na como a qualquer outra coisa.
+- Desloca-se em linha reta a passo de corrida (7 m/s) e leva cerca de 20 minutos a atravessar o mapa. Passa por cima de um mesmo ponto em três minutos, no máximo.
+- Forma-se uma nova 45 a 60 minutos depois de a anterior ter saído do mapa. Não há aviso.
 - O mapa (`F11`) e o radar mostram onde está, como uma mancha verde-amarelada.
 - O gás é pesado. Tem a força toda até 110 m acima do nível do mar e desaparece aos 150 m, por isso uma montanha ou um telhado alto ficam acima dele. A orla é mais fina do que o meio.
 
@@ -30,19 +30,22 @@ Ao ar limpo desce 1 % a cada dez segundos, por isso uma dose completa leva cerca
 
 ## Máscaras {#masks}
 
-Uma máscara posta na cara ([Máscaras](Masks)) deixa parte do gás de fora.
+Uma máscara posta na cara ([Máscaras](Masks)) deixa parte do gás de fora. Nenhuma o deixa todo de fora: uma máscara dá-te tempo dentro da nuvem, não te torna imune.
 
-| Máscara | Deixa de fora | Desgaste |
-|:--|:--|:--|
-| Lenço de cabeça | 15 % | nunca |
-| [Máscara de pó](Dust-Mask) | 50 % | Descartável: cerca de 5 minutos de gás denso, depois desfaz-se. |
-| [Respirador de meia face](Half-Respirator) | 85 % | O filtro dura cerca de 15 minutos de gás denso. |
-| [Máscara de gás](Gas-Mask) | 97 % | O filtro dura cerca de 20 minutos de gás denso. |
+| Máscara | Deixa de fora | Em gás denso | Só posta na cara |
+|:--|:--|:--|:--|
+| Lenço de cabeça | 15 % | nunca se gasta | nunca se gasta |
+| [Máscara de pó](Dust-Mask) | 40 % | Descartável: cerca de um minuto e meio, depois desfaz-se. | Dura cerca de 2 horas. |
+| [Respirador de meia face](Half-Respirator) | 65 % | O filtro dura cerca de 3 minutos e meio. | O filtro dura cerca de 3 horas. |
+| [Máscara de gás](Gas-Mask) | 80 % | O filtro dura cerca de 5 minutos. | O filtro dura cerca de 4 horas. |
 
-- Uma máscara só se gasta enquanto respiras gás através dela, mais depressa com gás mais denso. O que resta aparece a seguir ao nome: `Máscara de gás (filtro 63%)`.
+- Mesmo no meio da nuvem com um filtro novo, o veneno continua a subir: cerca de 1 % a cada dez segundos com uma máscara de gás, 1 % a cada quatro segundos com um respirador de meia face. Uma passagem da nuvem deixa quem leva máscara de gás perto de tossir e quem leva respirador perto de perder saúde.
+- Uma máscara gasta-se mais depressa enquanto respiras gás através dela, e mais ainda com gás mais denso: uma passagem pelo meio da nuvem leva mais de metade de um filtro de máscara de gás e quase todo o de um respirador. Leva um [Filtro](Filter) de reserva.
+- Também envelhece devagar enquanto a tiveres na cara, com gás ou sem ele. Tira-a ao ar limpo e põe-na quando vires a nuvem a chegar.
+- O que resta aparece a seguir ao nome: `Máscara de gás (filtro 63%)`.
 - Com o filtro gasto, um respirador ou uma máscara de gás só deixa de fora 10 % e custa mais a respirar. Pega num [Filtro](Filter) e usa-o com a máscara posta para colocar um novo; o velho é deitado fora.
-- As vedações da própria máscara também se gastam, muito mais devagar (cerca de dez filtros). Uma máscara com menos de metade da vedação deixa passar gás.
-- Uma máscara que encontres já foi usada: o filtro e a vedação estão algures entre meio gastos e novos.
+- As vedações da própria máscara também se gastam, só com gás e muito mais devagar (cerca de dez filtros). Uma máscara com menos de metade da vedação deixa passar gás.
+- Uma máscara que encontres já foi usada: o filtro está algures entre quase gasto e quase cheio, a vedação entre meio gasta e nova.
 
 ### Respirar {#breathing}
 
@@ -86,7 +89,7 @@ A cabina de um veículo conta como uma divisão pequena:
 
 Duas barras juntam-se à sede, à fome, ao colete e à saúde, por cima delas:
 
-- **Proteção** (amarela), enquanto tiveres uma máscara posta ou houver uma nuvem no mapa. Está tão cheia quanto estás protegido nesse momento, máscara e abrigo juntos, por isso podes pôr à prova uma divisão ou um carro antes de a nuvem chegar. Pisca a vermelho enquanto estiveres a respirar gás.
+- **Proteção** (amarela), enquanto tiveres uma máscara posta ou houver uma nuvem no mapa. Está tão cheia quanto estás protegido nesse momento, máscara e abrigo juntos, por isso podes pôr à prova uma divisão ou um carro antes de a nuvem chegar. Pisca a vermelho enquanto estiveres a respirar gás com menos proteção do que a de uma máscara de gás em bom estado.
 - **Veneno** (roxa), enquanto tiveres algum. Enche à medida que o veneno se acumula e esvazia à medida que passa, treme enquanto estás a apanhar mais, e pisca a vermelho a partir de 40 %, quando começa a tirar saúde.
 
 ## Resistência ao veneno {#poison-resistance}
