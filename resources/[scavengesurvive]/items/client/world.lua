@@ -479,10 +479,7 @@ return function(ctx)
         -- Crowbar reaches that end. Sample inside their transformed bounds; every sample still needs an
         -- unobstructed ray.
         local t = itemType(e.uname)
-        local looseLarge = not e.defence
-            and t
-            and (t.size or 0) >= 9
-            and (raised or t.category == "safebox")
+        local looseLarge = not e.defence and t and (t.size or 0) >= 9 and (raised or t.category == "safebox")
         local skewedPanel = e.defence and tool == "Crowbar"
         if not ok and own and (looseLarge or skewedPanel) then
             local ax, ay, az, bx, by, bz = models.bounds(own)
