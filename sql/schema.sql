@@ -197,6 +197,26 @@ CREATE TABLE IF NOT EXISTS `felled_trees` (
   KEY `idx_felled_trees_regrow` (`regrow_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
+CREATE TABLE IF NOT EXISTS `game_log` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `at` datetime(3) NOT NULL,
+  `level` varchar(5) NOT NULL,
+  `resource` varchar(32) NOT NULL,
+  `kind` varchar(64) NOT NULL,
+  `account_id` int(11) DEFAULT NULL,
+  `character_id` int(11) DEFAULT NULL,
+  `vehicle_id` int(11) DEFAULT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `data` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`data`)),
+  PRIMARY KEY (`id`),
+  KEY `ix_game_log_kind` (`kind`,`at`),
+  KEY `ix_game_log_character` (`character_id`,`at`),
+  KEY `ix_game_log_account` (`account_id`,`at`),
+  KEY `ix_game_log_vehicle` (`vehicle_id`,`at`),
+  KEY `ix_game_log_item` (`item_id`,`at`),
+  KEY `ix_game_log_at` (`at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
 CREATE TABLE IF NOT EXISTS `item_ground_snap` (
   `item_id` int(11) NOT NULL,
   `z` float NOT NULL,
@@ -391,6 +411,22 @@ CREATE TABLE IF NOT EXISTS `vehicle_events` (
   PRIMARY KEY (`id`),
   KEY `ix_vehicle_events_vehicle` (`vehicle_id`,`at`),
   KEY `ix_vehicle_events_character` (`character_id`,`at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `vehicle_removals` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `vehicle_id` int(11) DEFAULT NULL,
+  `type_uname` varchar(32) DEFAULT NULL,
+  `reason` varchar(16) NOT NULL,
+  `actor` varchar(24) DEFAULT NULL,
+  `x` float DEFAULT NULL,
+  `y` float DEFAULT NULL,
+  `z` float DEFAULT NULL,
+  `count` int(11) NOT NULL DEFAULT 1,
+  `at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `ix_vehicle_removals_vehicle` (`vehicle_id`,`at`),
+  KEY `ix_vehicle_removals_at` (`at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `vehicle_spawn_poses` (
@@ -1817,6 +1853,25 @@ BEGIN
     COMMIT;
     SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('item_id', CAST(v_item AS SIGNED)) AS payload;
   END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `game_log_write`(IN p_rows LONGTEXT)
+BEGIN
+  INSERT INTO game_log (at, level, resource, kind, account_id, character_id, vehicle_id, item_id, data)
+  SELECT FROM_UNIXTIME(jt.ms / 1000), jt.level, jt.resource, jt.kind, jt.account_id, jt.character_id,
+         jt.vehicle_id, jt.item_id, jt.data
+  FROM JSON_TABLE(p_rows, '$[*]' COLUMNS (
+    ms BIGINT PATH '$.ms',
+    level VARCHAR(5) PATH '$.level',
+    resource VARCHAR(32) PATH '$.resource',
+    kind VARCHAR(64) PATH '$.kind',
+    account_id INT PATH '$.account_id' NULL ON EMPTY,
+    character_id INT PATH '$.character_id' NULL ON EMPTY,
+    vehicle_id INT PATH '$.vehicle_id' NULL ON EMPTY,
+    item_id INT PATH '$.item_id' NULL ON EMPTY,
+    data LONGTEXT FORMAT JSON PATH '$.data'
+  )) jt;
+  SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('n', CAST(ROW_COUNT() AS SIGNED)) AS payload;
 END//
 
 CREATE OR REPLACE PROCEDURE `gas_bottle_mount`(IN p_vehicle_id INT, IN p_item_id INT, IN p_slot VARCHAR(1), IN p_char_id INT)
@@ -3261,6 +3316,10 @@ END//
 CREATE OR REPLACE TRIGGER items_world_pos_update AFTER UPDATE ON items FOR EACH ROW
 BEGIN
   IF NEW.x IS NULL THEN
+CREATE OR REPLACE EVENT `game_log_prune` ON SCHEDULE EVERY 1 HOUR STARTS '2026-11-29 19:00:01' ON COMPLETION NOT PRESERVE ENABLE DO BEGIN
+  DELETE FROM game_log WHERE at < NOW() - INTERVAL 90 DAY LIMIT 50000;
+END//
+
     IF OLD.x IS NOT NULL THEN
       DELETE FROM world_items_pos WHERE item_id = NEW.id;
     END IF;
