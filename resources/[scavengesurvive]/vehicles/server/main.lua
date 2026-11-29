@@ -141,6 +141,7 @@ local INSERT_VEHICLE = "INSERT INTO vehicles (spawn_id, type_uname, model, x, y,
 -- tilted to it, for both headings a point can face. key spawn id * 4096 + model * 2 + flip -> { x, y, z, rx, ry, rz }
 -- in "ZXY" order. A point or type without one spawns at the point's own height, level, as upstream.
 local poses = {}
+local spawnGeometry = assert(loadstring(exports.lib:getModule("geom"), "=lib/geom.lua"))()
 local function poseKey(spawnId, model, flip)
     return spawnId * 4096 + (model - 400) * 2 + flip
 end
@@ -731,6 +732,17 @@ local function spawnAt(s, chance, cb)
     local pose = poses[poseKey(s.id, t.model, flip)] or poses[poseKey(s.id, t.model, 1 - flip)]
     if pose then
         row.x, row.y, row.z, row.rx, row.ry, row.rz = pose[1], pose[2], pose[3], pose[4], pose[5], pose[6]
+    end
+    if t.water then
+        -- Boat category alone does not establish that the resolved pose floats.
+        local waterZ = spawnGeometry.water(row.x, row.y)
+        if not waterZ or math.abs(row.z - waterZ) > 2.5 then
+            return false
+        end
+        local groundZ = spawnGeometry.below(row.x, row.y, waterZ, 2.5, 2)
+        if groundZ and groundZ >= waterZ - 0.15 then
+            return false
+        end
     end
     row.battery, row.battery_capacity = battery.spawnBattery(math.random)
     if row.battery == nil then
