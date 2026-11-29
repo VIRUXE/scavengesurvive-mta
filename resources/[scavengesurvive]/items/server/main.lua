@@ -207,6 +207,7 @@ hands = loadFile("server/hands.lua")({
     isPlayerCuffed = isPlayerCuffed,
     setPlayerCuffed = setPlayerCuffed,
     clientItem = small.clientItem,
+    tornBagModel = small.tornBagModel,
 })
 
 -- a sealed box (a bin bag the world filled) is torn open and spills what it holds on the ground
