@@ -22,6 +22,19 @@ return function(ctx)
             end
             ctx.sayLang(r, "BUGREPORTSU")
             ctx.msgStaff(1, " >  %s#FFFF00 reported bug %s", ctx.name(r), reason)
+            if getResourceFromName("discordchat") then
+                pcall(function()
+                    exports.discordchat:sendStaffLog(
+                        string.format(
+                            ":beetle: **Bug #%d** from **%s** · <t:%d:F>\n%s",
+                            insertId,
+                            ctx.name(r),
+                            getRealTime().timestamp,
+                            params[3]
+                        )
+                    )
+                end)
+            end
         end, p)
     end
 
