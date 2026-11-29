@@ -3,6 +3,7 @@
 -- Per ped model, in the frames gear attaches to (torso: Spine1, head: Head; metres):
 -- { top (98th percentile up the bone), front-back lo, hi, side lo, hi }. apparel.lua fits worn items with it.
 return {
+    [0] = { torso = { 0.383, -0.104, 0.185, -0.192, 0.198 }, head = { 0.159, -0.076, 0.115, -0.080, 0.083 } }, -- player (vest, head)
     [1] = { torso = { 0.334, -0.125, 0.177, -0.227, 0.234 }, head = { 0.166, -0.081, 0.114, -0.077, 0.076 } }, -- truth
     [2] = { torso = { 0.353, -0.155, 0.160, -0.215, 0.231 }, head = { 0.184, -0.085, 0.135, -0.098, 0.098 } }, -- maccer
     [3] = { torso = { 0.371, -0.090, 0.159, -0.191, 0.205 }, head = { 0.173, -0.069, 0.138, -0.086, 0.083 } }, -- cdeput
