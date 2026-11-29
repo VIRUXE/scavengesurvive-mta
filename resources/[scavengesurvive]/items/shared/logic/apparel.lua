@@ -202,8 +202,14 @@ local BORROW = {
     Torso = { from = "Armour" },
 }
 
--- Rows that replace upstream's for one skin: OVERRIDES[uname][skin].
-local OVERRIDES = {}
+-- Rows that replace upstream's for one skin: OVERRIDES[uname][skin]. SpecialArmour rows are stored before its own
+-- model correction in attachConfig (ry + 90, scale { sz * 1.54, sy * 1.93, sx * 1.61 }).
+local OVERRIDES = {
+    SpecialArmour = {
+        -- sbmyri's torso measures wide (arms out), so the fitted vest ballooned past his sides (studio, 2026-11-29)
+        [185] = { 0.079, 0.014, 0.007, 0.0, 0.0, 4.4, 1.042, 0.992, 1.156 },
+    },
+}
 
 -- A cut hat sits where it was cut from: the head bone's origin, unrotated, unscaled. Heads differ in size and
 -- height per skin, so CUT_HAT_FIT holds one row per tuned skin, { x, y, z, rx, ry, rz, sx, sy, sz }, shared by every
