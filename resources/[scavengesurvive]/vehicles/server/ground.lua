@@ -17,6 +17,12 @@
 -- reports that point and vehicle_flush would keep it, with left_spawn still 0 because the jump is under the
 -- leave radius. The vehicle is put back on the pose create() stored. Driving, a hand push and a rope tow
 -- rewrite that pose first, so where a player left it stays, and an unused car stays on its stall.
+--
+-- Past ±3000 the floor is streamed objects (the ocean rigs; createBuilding refuses those coordinates). A new
+-- syncer whose objects have not loaded has no deck, and a helicopter falls through it, empty or with someone
+-- in it (getting in used to drop the freeze and the park pose followed the slide). The deck it was left on,
+-- above the water, is kept until it climbs away or flies clear. An empty one is frozen there. A drop under
+-- that deck, occupied or not, is put back. A jump out of one that is still moving does not move the deck.
 return function(ctx)
     local geom = ctx.geom
     local SCAN_MS = 10000
@@ -34,6 +40,14 @@ return function(ctx)
     local PARK_SNAP = 8 -- metres of XY; the same distance create() uses when a stored row is already on a node
     local DRIVE_GRACE_MS = 3000 -- after someone gets out, the car is still braking; that stop is not a snap
     local SNAP_LOG_MS = 60000 -- a client that snaps again every second must not flood the log
+    local OCEAN = 3000 -- createBuilding's limit; beyond it the world is objects a late syncer may not have yet
+    local FALL = 3 -- metres under a settled pose that is a missing floor, not the suspension settling
+    local STILL = 0.0004 -- getElementVelocity is metres per 1/50 s; this is 1 m/s, a parked vehicle
+    local DECK_MIN_Z = 2 -- a rest under this is the sea; it must not become the deck a restart "saves"
+    local DECK_R = 45 -- metres of XY that still count as the same rig
+    local DECK_DROP = 8 -- metres under the deck that is a fall through it, not a lower platform
+    local DECK_CLIMB = 20 -- metres over the deck that is a real takeoff
+    local DECK_MS = 200 -- the 1 s park pass is too slow once the freeze is released and the syncer has no floor
 
     local verified = setmetatable({}, { __mode = "k" }) -- vehicle -> { x, y, z } of its last "ok"
     local sizes = {} -- type uname -> size class
@@ -124,37 +138,80 @@ return function(ctx)
     -- The road-node reset. Not part of the geom scan: it does not need the world, and a minute's flush must not
     -- win the race. `rest` is the last place the server accepted. A player moving the vehicle (in it, pushing
     -- it, towing it) rewrites `rest`; an empty vehicle that jumps further than PARK_SNAP is put back.
+    local function still(v)
+        local vx, vy, vz = getElementVelocity(v)
+        return vx * vx + vy * vy + vz * vz < STILL
+    end
+
+    local function ocean(x, y)
+        return math.abs(x) > OCEAN or math.abs(y) > OCEAN
+    end
+
+    -- A pose loaded from a row has no `still` and was parked. One written while someone moves the vehicle records
+    -- whether it was actually sitting still, so a jump out of a flying helicopter is not pinned in the air.
     local function acceptRest(v, i, x, y, z)
         local rx, ry, rz = getElementRotation(v, "ZXY")
-        i.rest = { x = x, y = y, z = z, rx = rx, ry = ry, rz = rz }
+        i.rest = { x = x, y = y, z = z, rx = rx, ry = ry, rz = rz, still = still(v) }
     end
 
     local function held(v)
         return getElementData(v, "vehicles.pushedBy") or ctx.isTowed(v) or ctx.isRoped(v)
     end
 
-    local function restorePark(v, i, x, y, z)
-        if not i.rest or i.transient or i.sunk then
-            return
-        end
-        local now = getTickCount()
-        if not empty(v) then
-            i.drivenUntil = now + DRIVE_GRACE_MS
-            acceptRest(v, i, x, y, z)
-            return
-        end
-        if held(v) or (i.drivenUntil and now < i.drivenUntil) then
-            acceptRest(v, i, x, y, z)
+    -- The deck the helicopter was left on. Only a settled pose counts: `still == false` is a bail-out in flight.
+    local function anchored(r)
+        return r.still ~= false and ocean(r.x, r.y)
+    end
+
+    local function rememberDeck(v, i)
+        if getVehicleType(v) ~= "Helicopter" then
             return
         end
         local r = i.rest
-        local dx, dy = x - r.x, y - r.y
-        if dx * dx + dy * dy <= PARK_SNAP * PARK_SNAP then
-            -- an unused car stays on the stall it was given; a used one may settle or be nudged a short way
-            if (i.touched or i.leftSpawn) and dx * dx + dy * dy > 0.01 then
-                acceptRest(v, i, x, y, z)
-            end
+        if not r or r.z <= DECK_MIN_Z or not anchored(r) then
             return
+        end
+        i.deck = { x = r.x, y = r.y, z = r.z, rx = r.rx, ry = r.ry, rz = r.rz }
+    end
+
+    local function throughDeck(d, x, y, z)
+        local dx, dy = x - d.x, y - d.y
+        return dx * dx + dy * dy <= DECK_R * DECK_R and z < d.z - DECK_DROP
+    end
+
+    -- Clear the deck only once they have actually left it. A drop in place is the missing floor.
+    local function departed(d, x, y, z)
+        if z > d.z + DECK_CLIMB then
+            return true
+        end
+        local dx, dy = x - d.x, y - d.y
+        return dx * dx + dy * dy > DECK_R * DECK_R and z >= d.z - FALL
+    end
+
+    local function releaseOcean(v, i)
+        if i.oceanHold and isElementFrozen(v) then
+            setElementFrozen(v, false)
+        end
+        i.oceanHold = nil
+    end
+
+    local function holdOcean(v, i)
+        if getVehicleType(v) ~= "Helicopter" or not anchored(i.rest) then
+            return
+        end
+        if not isElementFrozen(v) then
+            setElementVelocity(v, 0, 0, 0)
+            setElementAngularVelocity(v, 0, 0, 0)
+            setElementFrozen(v, true)
+        end
+        i.oceanHold = true
+        rememberDeck(v, i)
+    end
+
+    local function putBack(v, i, x, y, z, reason, pose)
+        local r = pose or i.rest
+        if pose then
+            i.rest = { x = r.x, y = r.y, z = r.z, rx = r.rx, ry = r.ry, rz = r.rz, still = true }
         end
         setElementVelocity(v, 0, 0, 0)
         setElementAngularVelocity(v, 0, 0, 0)
@@ -162,6 +219,10 @@ return function(ctx)
         setElementRotation(v, r.rx or 0, r.ry or 0, r.rz or 0, "ZXY")
         verified[v] = { x = r.x, y = r.y, z = r.z }
         triggerEvent("vehicleRescued", v)
+        if empty(v) then
+            holdOcean(v, i)
+        end
+        local now = getTickCount()
         if not i.snapLogged or now - i.snapLogged >= SNAP_LOG_MS then
             i.snapLogged = now
             ctx.log.event(
@@ -173,12 +234,100 @@ return function(ctx)
                     to_x = r.x,
                     to_y = r.y,
                     to_z = r.z,
-                    reason = "road_snap",
+                    reason = reason,
                 }),
                 "warn"
             )
         end
     end
+
+    local function restorePark(v, i, x, y, z)
+        if not i.rest or i.transient or i.sunk then
+            return
+        end
+        local now = getTickCount()
+        if not empty(v) then
+            releaseOcean(v, i)
+            i.drivenUntil = now + DRIVE_GRACE_MS
+            local d = i.deck
+            if d then
+                if throughDeck(d, x, y, z) then
+                    putBack(v, i, x, y, z, "deck_fall", d)
+                    return
+                end
+                if departed(d, x, y, z) then
+                    i.deck = nil
+                    acceptRest(v, i, x, y, z)
+                end
+                return
+            end
+            acceptRest(v, i, x, y, z)
+            return
+        end
+        local r = i.rest
+        -- A missing deck drops the vehicle almost in place. Adopting that as the new pose is how the Cargobob
+        -- walked off the west rig into the sea (2026-11-28). Put it back, and do not follow the slide down.
+        if i.deck and throughDeck(i.deck, x, y, z) then
+            putBack(v, i, x, y, z, "deck_fall", i.deck)
+            return
+        end
+        if anchored(r) and z < r.z - FALL then
+            putBack(v, i, x, y, z, "ocean_fall")
+            return
+        end
+        if held(v) or (i.drivenUntil and now < i.drivenUntil) then
+            if not (anchored(r) and z < r.z - 0.5) then
+                acceptRest(v, i, x, y, z)
+            end
+            return
+        end
+        local dx, dy = x - r.x, y - r.y
+        if dx * dx + dy * dy > PARK_SNAP * PARK_SNAP then
+            putBack(v, i, x, y, z, "road_snap")
+            return
+        end
+        if anchored(r) and getVehicleType(v) == "Helicopter" and still(v) then
+            holdOcean(v, i)
+        end
+        -- an unused car stays on the stall it was given; a used one may settle or be nudged a short way
+        if (i.touched or i.leftSpawn) and dx * dx + dy * dy > 0.01 then
+            if anchored(r) and z < r.z - 0.5 then
+                return
+            end
+            acceptRest(v, i, x, y, z)
+        end
+    end
+
+    -- Freeze at the moment the last person steps out, not a second later when the next client is already simulating it.
+    -- The exiting player can still be listed as an occupant while this runs, so they do not count.
+    addEventHandler("onVehicleExit", resourceRoot, function(player)
+        local i = ctx.info[source]
+        if not i or not i.rest or getVehicleType(source) ~= "Helicopter" then
+            return
+        end
+        for _, ped in pairs(getVehicleOccupants(source) or {}) do
+            if ped ~= player then
+                return
+            end
+        end
+        local x, y, z = getElementPosition(source)
+        if not ocean(x, y) or not still(source) then
+            return
+        end
+        -- Settling in the sea must not replace the rig the helicopter just fell off.
+        if z <= DECK_MIN_Z and i.deck then
+            return
+        end
+        acceptRest(source, i, x, y, z)
+        holdOcean(source, i)
+    end)
+
+    addEventHandler("onVehicleEnter", resourceRoot, function()
+        local i = ctx.info[source]
+        if i then
+            releaseOcean(source, i)
+        end
+    end)
 
     setTimer(function()
         for v, i in pairs(ctx.info) do
@@ -188,4 +337,28 @@ return function(ctx)
             end
         end
     end, 1000, 0)
+
+    -- Occupied, the freeze is off so they can fly, and the syncer can drop the helicopter in one tick.
+    setTimer(function()
+        for v, i in pairs(ctx.info) do
+            local d = i.deck
+            if d and isElement(v) and getElementInterior(v) == 0 and getElementDimension(v) == 0 then
+                local x, y, z = getElementPosition(v)
+                if throughDeck(d, x, y, z) then
+                    putBack(v, i, x, y, z, "deck_fall", d)
+                elseif not empty(v) and departed(d, x, y, z) then
+                    i.deck = nil
+                end
+            end
+        end
+    end, DECK_MS, 0)
+
+    for v, i in pairs(ctx.info) do
+        if isElement(v) then
+            rememberDeck(v, i)
+            if empty(v) then
+                holdOcean(v, i)
+            end
+        end
+    end
 end
