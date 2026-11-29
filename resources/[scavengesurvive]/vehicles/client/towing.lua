@@ -327,12 +327,6 @@ function towingActions(heldUname)
                 }
                 added = true
             end
-            -- Opening the tow menu consumes the shared enter key. Offer the rear
-            -- choices at the hitch, clear of the doors and the cabin approach.
-            local matrix = getElementMatrix(vehicle)
-            local _, _, pz = getElementPosition(localPlayer)
-            local hx, hy, hz = vlogic.toWorld(matrix, hitchOffset(vehicle))
-            rear = rear and getDistanceBetweenPoints3D(px, py, pz, hx, hy, hz) <= 2
             local roped = ropes[vehicle] ~= nil
             if rear and roped then
                 add("untie_rope", lang.text("Untie rope"), "vehicleTowActionRequested", "untie_rope")
