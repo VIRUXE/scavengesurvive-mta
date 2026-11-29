@@ -388,12 +388,17 @@ function isBodyPart(uname)
     return bodyparts.isPart(uname)
 end
 
+-- the body-part slots table of a vehicle: its type's when that has its own (bodyparts.key), else its model's
+local function partsKey(vehicle)
+    return bodyparts.key(baseModel(vehicle), getElementData(vehicle, "vehicles.type"))
+end
+
 -- A held part can be fitted only at its own empty slot, within the same reach as the server action.
 function canInstallBodyPart(vehicle, uname)
     if not isElement(vehicle) then
         return false
     end
-    local slot = bodyparts.slotFor(uname, baseModel(vehicle))
+    local slot = bodyparts.slotFor(uname, partsKey(vehicle))
     if not slot then
         return false
     end
@@ -413,7 +418,7 @@ end
 -- export: the body-part slot of `vehicle` nearest the local player within reach, its condition
 -- ("good" | "bad" | "missing") and whether it is only fitted loose; nil when the model has no slots or none is in reach
 function bodyPartSlot(vehicle)
-    if not isElement(vehicle) or not bodyparts.MODELS[baseModel(vehicle)] then
+    if not isElement(vehicle) or not bodyparts.MODELS[partsKey(vehicle)] then
         return nil
     end
     local px, py, pz = getElementPosition(localPlayer)
@@ -421,7 +426,7 @@ function bodyPartSlot(vehicle)
     local dx, dy, dz = px - m[4][1], py - m[4][2], pz - m[4][3]
     local lx = dx * m[1][1] + dy * m[1][2] + dz * m[1][3]
     local ly = dx * m[2][1] + dy * m[2][2] + dz * m[2][3]
-    local slot = bodyparts.nearestSlot(baseModel(vehicle), lx, ly)
+    local slot = bodyparts.nearestSlot(partsKey(vehicle), lx, ly)
     if not slot then
         return nil
     end

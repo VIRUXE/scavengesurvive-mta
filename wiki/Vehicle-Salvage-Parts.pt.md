@@ -9,7 +9,7 @@ A carroçaria de todos os carros e camiões desmonta-se. O capot, a mala ou o ta
 ## As peças {#the-parts}
 Cada peça existe em dois itens, *intacta* e *danificada*, feitos dos painéis inteiros e amolgados do próprio veículo. Uma peça intacta está inteira ou só amolgada; uma danificada está partida e pendurada, com os vidros estilhaçados nas portas. Um veículo tem os encaixes que a sua carroçaria tem: um sedan tem mala e quatro portas, uma pick-up um taipal e duas portas, a cabine de um camião só capot, duas portas e para-choques dianteiro.
 
-As peças pertencem ao seu veículo: um capot de Sentinel só serve num Sentinel. Os veículos com a mesma carroçaria partilham um conjunto: os carros da Polícia de Los Santos e de San Fierro, e o Rancher e o Ranger. As variantes de um veículo (o Sabre e o Scimitar, o Linerunner e o Truckfort) também partilham o seu.
+As peças pertencem ao seu veículo: um capot de Sentinel só serve num Sentinel. Os veículos com a mesma carroçaria partilham um conjunto: os carros da Polícia de Los Santos e de San Fierro, e o Rancher e o Ranger. As variantes de um veículo (o Sabre e o Scimitar, o Linerunner e o Truckfort) também partilham o seu. A Bobcat Camper usa as peças da Bobcat mas não tem taipal: a célula campista está no lugar dele.
 
 <!-- table:salvage -->
 | Conjunto | Serve em | Peças | Peso de saque (intacta / danificada) |
@@ -19,7 +19,7 @@ As peças pertencem ao seu veículo: um capot de Sentinel só serve num Sentinel
 | Barracks | Barracks | Capot, Porta esquerda, Porta direita, Para-choques dianteiro, Para-choques traseiro | 0,005 / 0,01 |
 | Blista Compact | Blista Compact | Capot, Mala, Porta esquerda, Porta direita, Para-choques dianteiro, Para-choques traseiro | 0,032 / 0,064 |
 | Bloodring Banger | Bloodring Banger | Capot, Mala, Para-choques dianteiro, Para-choques traseiro | 0,005 / 0,01 |
-| Bobcat | Bobcat | Taipal traseiro, Porta esquerda, Porta direita, Capot, Para-choques dianteiro, Para-choques traseiro | 0,036 / 0,072 |
+| Bobcat | Bobcat, Bobcat Camper (sem Taipal traseiro) | Taipal traseiro, Porta esquerda, Porta direita, Capot, Para-choques dianteiro, Para-choques traseiro | 0,036 / 0,072 |
 | Boxville | Boxville | Capot, Porta esquerda, Porta direita, Porta traseira esquerda, Porta traseira direita, Para-choques dianteiro, Para-choques traseiro | 0,022 / 0,045 |
 | Clover | Clover | Capot, Mala, Porta esquerda, Porta direita, Para-choques dianteiro, Para-choques traseiro | 0,035 / 0,071 |
 | Comet | Comet | Capot, Mala, Porta esquerda, Porta direita, Para-choques dianteiro, Para-choques traseiro | 0,005 / 0,01 |
@@ -49,7 +49,7 @@ As peças pertencem ao seu veículo: um capot de Sentinel só serve num Sentinel
 | Tampa | Tampa | Capot, Mala, Porta esquerda, Porta direita, Para-choques dianteiro, Para-choques traseiro | 0,03 / 0,06 |
 | Walton | Walton | Capot, Taipal traseiro, Porta esquerda, Porta direita, Para-choques dianteiro, Para-choques traseiro | 0,019 / 0,038 |
 | Yankee | Yankee | Capot, Mala, Porta esquerda, Porta direita, Para-choques dianteiro, Para-choques traseiro | 0,019 / 0,038 |
-| Yosemite | Yosemite | Capot, Taipal traseiro, Porta esquerda, Porta direita, Para-choques dianteiro, Para-choques traseiro | 0,033 / 0,066 |
+| Yosemite | Yosemite, Yosemite Dually | Capot, Taipal traseiro, Porta esquerda, Porta direita, Para-choques dianteiro, Para-choques traseiro | 0,033 / 0,066 |
 <!-- /table:salvage -->
 
 O peso de saque é por peça na tabela de saque industrial. A parte de cada veículo segue a frequência com que aparece, por isso as peças dos carros comuns aparecem muitas vezes e as dos camiões raros poucas, as danificadas duas vezes mais do que as intactas. As peças também aparecem nas malas dos veículos, a cerca de um terço disso.

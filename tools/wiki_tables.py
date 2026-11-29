@@ -843,11 +843,18 @@ def table_vehicles(d):
 def table_salvage(d):
     """One row per set of salvage parts: the vehicles it fits, its parts, its loot weight per part."""
     src = BODYPARTS.read_text(encoding="utf8")
+    # vehicle types with a base model's parts less some slots (bodyparts.lua TYPE_PARTS)
+    lacks = {u: re.findall(r"(\w+) = true", without)
+             for u, without in re.findall(r"(\w+) = \{ model = \d+, without = \{([^}]*)\} \}", src)}
     fits = defaultdict(set)
     for model, prefix in re.findall(r'\[(\d+)\] = \{\s*prefix = "(\w+)"', src):
-        for v in d.vehicles.values():
+        for u, v in d.vehicles.items():
             if int(v["model"]) == int(model):
-                fits[prefix].add(v["name"])
+                name = v["name"]
+                if lacks.get(u):
+                    slots = [re.sub(r"(?<=[a-z])(?=[A-Z])", " ", s) for s in lacks[u]]
+                    name += " " + t("(no %s)") % ", ".join(d.names.get(s, s) for s in slots)
+                fits[prefix].add(name)
     sets = defaultdict(list)
     for u, it in d.base.items.items():
         if it.get("partName"):

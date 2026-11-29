@@ -23,7 +23,7 @@
 | World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 1.1 % |
 | World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 0.3 % |
 | Vehicle trunks, police | The trunks of 9 vehicle types (Enforcer, FBI Rancher, FBI Truck, HPV1000, Police Car and 4 more) | 1.8 % |
-| Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 0.2 % |
+| Vehicle trunks, civilian | The trunks of 134 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 129 more) | 0.2 % |
 | Supply drop "Food and Medical" | 36 drop points | 2.4 % |
 
 ## Crafting

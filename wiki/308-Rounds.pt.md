@@ -27,7 +27,7 @@
 | Saque do mundo, militar | 106 pontos de aparecimento: 56 em Bone County, 32 em San Fierro, 18 em Las Venturas | 0,4 % |
 | Malas de veículos, porta-luvas | Ainda em lado nenhum | 2,3 % |
 | Malas de veículos, militar | As malas de 6 tipos de veículo (Barracks, Hunter, Hydra, Launch, Patriot e mais 1) | 0,4 % |
-| Malas de veículos, civil | As malas de 133 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 128) | 0,2 % |
+| Malas de veículos, civil | As malas de 134 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 129) | 0,2 % |
 | Entrega de abastecimentos "Armas militares" | 36 pontos de entrega; também os esconderijos de armas (186 em San Fierro) | 4,0 % |
 
 ## Fabrico

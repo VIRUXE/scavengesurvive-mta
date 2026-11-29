@@ -10,7 +10,7 @@ Every car and truck's body comes apart. Its hood, trunk or tailgate, doors and b
 
 Every part comes as two items, *Good* and *Bad*, made from the vehicle's own intact and damaged panels. A Good part is intact or only dented; a Bad one hangs broken, with the glass smashed on the doors. A vehicle has the slots its body has: a sedan has a trunk and four doors, a pickup a tailgate and two doors, a truck cab only a hood, two doors and a front bumper.
 
-Parts belong to their vehicle: a Sentinel hood fits only a Sentinel. Vehicles with the same body share one set: the Los Santos and San Fierro Police Cars, and the Rancher and the Ranger. Variants of one vehicle (the Sabre and the Scimitar, the Linerunner and the Truckfort) share theirs too.
+Parts belong to their vehicle: a Sentinel hood fits only a Sentinel. Vehicles with the same body share one set: the Los Santos and San Fierro Police Cars, and the Rancher and the Ranger. Variants of one vehicle (the Sabre and the Scimitar, the Linerunner and the Truckfort) share theirs too. The Bobcat Camper takes the Bobcat's parts but has no tailgate: the camper stands where it was.
 
 <!-- table:salvage -->
 | Part set | Fits | Parts | Loot weight (Good / Bad) |
@@ -20,7 +20,7 @@ Parts belong to their vehicle: a Sentinel hood fits only a Sentinel. Vehicles wi
 | Barracks | Barracks | Hood, Left Door, Right Door, Front Bumper, Rear Bumper | 0.005 / 0.01 |
 | Blista Compact | Blista Compact | Hood, Trunk, Left Door, Right Door, Front Bumper, Rear Bumper | 0.032 / 0.064 |
 | Bloodring Banger | Bloodring Banger | Hood, Trunk, Front Bumper, Rear Bumper | 0.005 / 0.01 |
-| Bobcat | Bobcat | Tailgate, Left Door, Right Door, Hood, Front Bumper, Rear Bumper | 0.036 / 0.072 |
+| Bobcat | Bobcat, Bobcat Camper (no Tailgate) | Tailgate, Left Door, Right Door, Hood, Front Bumper, Rear Bumper | 0.036 / 0.072 |
 | Boxville | Boxville | Hood, Left Door, Right Door, Rear Left Door, Rear Right Door, Front Bumper, Rear Bumper | 0.022 / 0.045 |
 | Clover | Clover | Hood, Trunk, Left Door, Right Door, Front Bumper, Rear Bumper | 0.035 / 0.071 |
 | Comet | Comet | Hood, Trunk, Left Door, Right Door, Front Bumper, Rear Bumper | 0.005 / 0.01 |
@@ -50,7 +50,7 @@ Parts belong to their vehicle: a Sentinel hood fits only a Sentinel. Vehicles wi
 | Tampa | Tampa | Hood, Trunk, Left Door, Right Door, Front Bumper, Rear Bumper | 0.03 / 0.06 |
 | Walton | Walton | Hood, Tailgate, Left Door, Right Door, Front Bumper, Rear Bumper | 0.019 / 0.038 |
 | Yankee | Yankee | Hood, Trunk, Left Door, Right Door, Front Bumper, Rear Bumper | 0.019 / 0.038 |
-| Yosemite | Yosemite | Hood, Tailgate, Left Door, Right Door, Front Bumper, Rear Bumper | 0.033 / 0.066 |
+| Yosemite | Yosemite, Yosemite Dually | Hood, Tailgate, Left Door, Right Door, Front Bumper, Rear Bumper | 0.033 / 0.066 |
 <!-- /table:salvage -->
 
 The loot weight is per part in the industrial loot table. Each vehicle's share follows how often it spawns, so parts of common cars turn up often and parts of rare trucks seldom, the Bad ones twice as often as the Good. Parts also turn up in vehicle trunks, at about a third of that.

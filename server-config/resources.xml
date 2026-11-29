@@ -23,6 +23,7 @@
     <resource src="airstream_trailer" startup="1" protected="0"/>
     <resource src="school_bus" startup="1" protected="0"/>
     <resource src="yosemite_dually" startup="1" protected="0"/>
+    <resource src="bobcat_camper" startup="1" protected="0"/>
     <resource src="marquis_cabin" startup="1" protected="0"/>
     <resource src="vehicles" startup="1" protected="0"/>
     <resource src="stove" startup="1" protected="0"/>

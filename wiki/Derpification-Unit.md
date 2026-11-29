@@ -15,7 +15,7 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | <0.1 % |
+| Vehicle trunks, civilian | The trunks of 134 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 129 more) | <0.1 % |
 
 ## Crafting
 

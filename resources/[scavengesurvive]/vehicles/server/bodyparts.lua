@@ -97,12 +97,17 @@ return function(ctx)
         end
     end
 
+    -- the slots table of a vehicle: its type's when that has its own (bodyparts.key), else its model's
+    local function partsKey(vehicle)
+        return bp.key(getElementModel(vehicle), getElementData(vehicle, "vehicles.type"))
+    end
+
     -- the vehicle is one a player may work on: a parked, unlocked car of a model with slots (the engine may be running)
     local function workable(player, vehicle)
         if not isElement(player) or not isElement(vehicle) or not ctx.info[vehicle] then
             return false
         end
-        if not bp.MODELS[getElementModel(vehicle)] or isVehicleBlown(vehicle) or isPedDead(player) then
+        if not bp.MODELS[partsKey(vehicle)] or isVehicleBlown(vehicle) or isPedDead(player) then
             return false
         end
         if getPedOccupiedVehicle(player) or ctx.info[vehicle].locked > 0 then
@@ -199,7 +204,7 @@ return function(ctx)
     -- the held part belongs on this vehicle, its slot is empty and the player stands at it: the tap fits it
     -- (anything else at the rear is a part for the trunk)
     function M.fits(player, vehicle, held)
-        local slot = bp.slotFor(held.uname, getElementModel(vehicle))
+        local slot = bp.slotFor(held.uname, partsKey(vehicle))
         return slot ~= nil
             and workable(player, vehicle)
             and atSlot(player, vehicle, slot)
@@ -212,7 +217,7 @@ return function(ctx)
             return
         end
         local modelId = getElementModel(vehicle)
-        local slot, good = bp.slotFor(held.uname, modelId)
+        local slot, good = bp.slotFor(held.uname, partsKey(vehicle))
         if not slot or not workable(player, vehicle) or not atSlot(player, vehicle, slot) then
             return ctx.toast(player, "PART_NOT_HERE")
         end
@@ -301,13 +306,13 @@ return function(ctx)
         local function commit(action, cid)
             local inf = ctx.info[vehicle]
             local good = bp.condition(slot, state(vehicle, slot)) == "good"
-            local uname = bp.uname(modelId, slot, good)
+            local uname = bp.uname(partsKey(vehicle), slot, good)
             local dx, dy = bp.dropPoint(slot)
             local x, y = ctx.toWorld(getElementMatrix(vehicle), dx, dy, 0)
             local _, _, vz = getElementPosition(vehicle)
             local _, _, rz = getElementRotation(vehicle)
             local int, dim = getElementInterior(vehicle), getElementDimension(vehicle)
-            local z = vz - bp.MODELS[modelId].groundDrop
+            local z = vz - bp.MODELS[partsKey(vehicle)].groundDrop
             local args = { inf.id, cid, modelId, slot.path, slot.missing, uname, snapshotJson(vehicle) }
             for _, v in ipairs({ x, y, z, rz, int, dim }) do
                 args[#args + 1] = v
@@ -365,7 +370,7 @@ return function(ctx)
         end
         local modelId = getElementModel(vehicle)
         local lx, ly = localPoint(player, vehicle)
-        local slot = lx and bp.nearestSlot(modelId, lx, ly)
+        local slot = lx and bp.nearestSlot(partsKey(vehicle), lx, ly)
         if not slot then
             return ctx.toast(player, "PART_NOT_HERE")
         end
@@ -400,7 +405,7 @@ return function(ctx)
     -- Once a second. A slot gone since the last look was knocked off by a crash and drops a Bad item; a loose part is
     -- shaken off by driving and drops as it was, flung ahead; both are written with the vehicle's damage.
     function M.scan(vehicle, inf)
-        local def = bp.MODELS[getElementModel(vehicle)]
+        local def = bp.MODELS[partsKey(vehicle)]
         if not def or isVehicleBlown(vehicle) or M.busy(vehicle) then
             return
         end
@@ -444,13 +449,12 @@ return function(ctx)
         if #lost == 0 then
             return
         end
-        local modelId = getElementModel(vehicle)
         local _, _, rz = getElementRotation(vehicle)
         local int, dim = getElementInterior(vehicle), getElementDimension(vehicle)
         local rows = {}
         for _, entry in ipairs(lost) do
             local x, y, z = landing(vehicle, def, entry.slot)
-            local u = bp.uname(modelId, entry.slot, entry.good)
+            local u = bp.uname(partsKey(vehicle), entry.slot, entry.good)
             rows[#rows + 1] = { u = u, x = x, y = y, z = z, rz = rz, int = int, dim = dim }
         end
         inf.damage = M.snapshot(vehicle)
