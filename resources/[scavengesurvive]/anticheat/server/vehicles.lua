@@ -46,6 +46,11 @@ return function(ctx)
 
     local function checkJump(vehicle, now)
         local x, y, z = getElementPosition(vehicle)
+        -- A frozen vehicle is server-owned (the ocean-rig hold). Its position changes are not a player teleport.
+        if isElementFrozen(vehicle) then
+            samples[vehicle] = { x, y, z, now }
+            return
+        end
         local prev = samples[vehicle]
         samples[vehicle] = { x, y, z, now }
         if not prev or isVehicleBlown(vehicle) then
