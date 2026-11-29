@@ -39,11 +39,11 @@ Algumas máscaras deixam de fora o gás da [Nuvem tóxica](Toxic-Cloud):
 | Máscara | Deixa de fora | Desgaste |
 |:--|:--|:--|
 | Lenço de cabeça | 15 % | nunca |
-| [Máscara de pó](Dust-Mask) | 50 % | Descartável: gasta-se com cerca de 5 minutos de gás denso. |
-| [Respirador de meia face](Half-Respirator) | 85 % | Leva um [Filtro](Filter), que dá para cerca de 15 minutos de gás denso. |
-| [Máscara de gás](Gas-Mask) | 97 % | Leva um [Filtro](Filter), que dá para cerca de 20 minutos de gás denso. |
+| [Máscara de pó](Dust-Mask) | 40 % | Descartável: gasta-se com cerca de um minuto e meio de gás denso, ou 2 horas de uso. |
+| [Respirador de meia face](Half-Respirator) | 65 % | Leva um [Filtro](Filter), que dá para cerca de 3 minutos e meio de gás denso, ou 3 horas de uso. |
+| [Máscara de gás](Gas-Mask) | 80 % | Leva um [Filtro](Filter), que dá para cerca de 5 minutos de gás denso, ou 4 horas de uso. |
 
-Quanto melhor uma máscara protege, mais custa respirar através dela: encurta as tuas corridas, e ouves-te a respirar. Os filtros, o desgaste e a respiração estão explicados em [Nuvem tóxica](Toxic-Cloud).
+Nenhuma máscara te torna imune: o veneno continua a subir por trás da melhor delas, só mais devagar. Uma máscara e o seu filtro também envelhecem enquanto estiverem postos, com gás ou sem ele, por isso tira a máscara ao ar limpo. Quanto melhor uma máscara protege, mais custa respirar através dela: encurta as tuas corridas, e ouves-te a respirar. Os filtros, o desgaste e a respiração estão explicados em [Nuvem tóxica](Toxic-Cloud).
 
 As máscaras de hóquei, do Zorro, de gatinha e de diabo só mudam o teu aspeto. Nenhuma máscara esconde o teu nome no chat nem altera o dano que sofres, e nenhuma filtra gás lacrimogéneo.
 

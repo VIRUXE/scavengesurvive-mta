@@ -15,8 +15,8 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 1.7 % |
-| Vehicle trunks, industrial | The trunks of 39 vehicle types (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A and 34 more) | 2.0 % |
+| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 1.8 % |
+| Vehicle trunks, industrial | The trunks of 39 vehicle types (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A and 34 more) | 2.2 % |
 | Supply drop "Industrial Supplies" | 36 drop points | 7.9 % |
 
 ## Crafting

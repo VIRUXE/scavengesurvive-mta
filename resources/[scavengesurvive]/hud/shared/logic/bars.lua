@@ -101,9 +101,9 @@ function bars.needColour(bar, value, nowMs)
 end
 
 -- r, g, b, a of the protection bar: red on and off twice a second while gas is being breathed in and the
--- protection does not keep nearly all of it out, its own colour otherwise. breathing = the gas strength around the
--- player, 0..1.
-bars.GAS_FELT, bars.PROTECTED = 0.02, 0.95
+-- protection is under what a sound Gas Mask gives (PROTECTED), its own colour otherwise. breathing = the gas
+-- strength around the player, 0..1.
+bars.GAS_FELT, bars.PROTECTED = 0.02, 0.75
 
 function bars.protectionColour(bar, total, breathing, nowMs)
     if bars.exposed(total, breathing) and nowMs % 500 < 250 then

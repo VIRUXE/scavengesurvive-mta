@@ -1,14 +1,14 @@
 # Toxic Cloud
 
-Every few hours a bank of poison gas forms off one edge of the map and drifts across it. You see it coming. What you do next is up to you: get out of its way, get above it, put a mask on, or shut yourself in somewhere airtight.
+About once an hour a bank of poison gas forms off one edge of the map and drifts across it. You see it coming. What you do next is up to you: get out of its way, get above it, put a mask on, or shut yourself in somewhere airtight.
 
 <!-- shot:toxic-cloud-horizon -->
 
 ## The cloud
 
-- About one kilometre across, yellow-green, standing on the ground like a wall. It is visible from kilometres away, and hills and buildings hide it like anything else.
-- It moves in a straight line at a jogging pace (8 m/s) and takes about 17 minutes to cross the map. It passes over any one spot in two minutes at most.
-- A new one forms every three to four hours. There is no announcement.
+- About 1.3 kilometres across, yellow-green, standing on the ground like a wall. It is visible from kilometres away, and hills and buildings hide it like anything else.
+- It moves in a straight line at a jogging pace (7 m/s) and takes about 20 minutes to cross the map. It passes over any one spot in three minutes at most.
+- A new one forms 45 to 60 minutes after the last one has left the map. There is no announcement.
 - The map (`F11`) and the radar show where it is as a yellow-green patch.
 - The gas is heavy. It is at full strength up to 110 m above sea level and gone by 150 m, so a mountain or a tall roof stands clear of it. The rim is thinner than the middle.
 
@@ -30,19 +30,22 @@ In clean air it drops by 1 % every ten seconds, so a full dose takes about 17 mi
 
 ## Masks
 
-A mask worn on the face ([Masks](Masks)) keeps part of the gas out.
+A mask worn on the face ([Masks](Masks)) keeps part of the gas out. None keeps all of it out: a mask buys you time in the cloud, it does not make you immune.
 
-| Mask | Keeps out | Wears |
-|:--|:--|:--|
-| Bandana | 15 % | never |
-| [Dust Mask](Dust-Mask) | 50 % | Disposable: about 5 minutes of thick gas, then it falls apart. |
-| [Half Respirator](Half-Respirator) | 85 % | Its filter lasts about 15 minutes of thick gas. |
-| [Gas Mask](Gas-Mask) | 97 % | Its filter lasts about 20 minutes of thick gas. |
+| Mask | Keeps out | In thick gas | Simply worn |
+|:--|:--|:--|:--|
+| Bandana | 15 % | never wears | never wears |
+| [Dust Mask](Dust-Mask) | 40 % | Disposable: about a minute and a half, then it falls apart. | Lasts about 2 hours. |
+| [Half Respirator](Half-Respirator) | 65 % | Its filter lasts about 3 and a half minutes. | Its filter lasts about 3 hours. |
+| [Gas Mask](Gas-Mask) | 80 % | Its filter lasts about 5 minutes. | Its filter lasts about 4 hours. |
 
-- A mask only wears while you breathe gas through it, faster in thicker gas. What is left shows after its name: `Gas Mask (filter 63%)`.
+- Even in the middle of the cloud with a fresh filter, poison still builds: about 1 % every ten seconds in a Gas Mask, 1 % every four seconds in a Half Respirator. One pass of the cloud leaves a Gas Mask wearer close to coughing and a Half Respirator wearer close to losing health.
+- A mask wears fastest while you breathe gas through it, faster in thicker gas: one pass through the middle of the cloud takes more than half a Gas Mask filter and most of a Half Respirator's. Carry a spare [Filter](Filter).
+- It also ages slowly for as long as it is on your face, gas or no gas. Take it off in clean air and put it on when you see the cloud coming.
+- What is left shows after its name: `Gas Mask (filter 63%)`.
 - With a spent filter a respirator or gas mask keeps out only 10 %, and is harder to breathe through. Hold a [Filter](Filter) and use it while you wear the mask to fit a fresh one; the old one is thrown away.
-- The mask's own seals wear too, far more slowly (about ten filters). A mask with less than half its seal leaks.
-- A mask you find has been used: its filter and seal are somewhere between part worn and new.
+- The mask's own seals wear too, only in gas and far more slowly (about ten filters). A mask with less than half its seal leaks.
+- A mask you find has been used: its filter is somewhere between nearly spent and most of the way full, its seal between part worn and new.
 
 ### Breathing
 
@@ -86,7 +89,7 @@ A vehicle's cabin counts like a small room:
 
 Two bars join thirst, hunger, armour and health, on top of them:
 
-- **Protection** (yellow), while you wear a mask or a cloud is on the map. It is as full as you are protected right now, mask and shelter together, so you can check a room or a car before the cloud arrives. It flashes red while you are breathing gas in.
+- **Protection** (yellow), while you wear a mask or a cloud is on the map. It is as full as you are protected right now, mask and shelter together, so you can check a room or a car before the cloud arrives. It flashes red while you are breathing gas with less protection than a sound Gas Mask gives.
 - **Poison** (purple), while you have any. It fills as the poison builds and empties as it clears, flickers while you are taking more in, and flashes red from 40 %, where it starts to cost health.
 
 ## Poison Resistance
