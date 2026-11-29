@@ -72,7 +72,12 @@ local function outside(v, x, y, z)
     return math.max(ox, oy, oz), lx, ly, minX, minY, maxX, maxY
 end
 
+-- As the server's updateWheelFreeze: aircraft report four flat tyres (no wheels) and are never frozen for it.
 local function allFlat(v)
+    local vehicleType = getVehicleType(v)
+    if vehicleType == "Plane" or vehicleType == "Helicopter" then
+        return false
+    end
     local a, b, c, d = getVehicleWheelStates(v)
     return a == 2 and b == 2 and c == 2 and d == 2
 end
