@@ -18,6 +18,7 @@ local masksLogic = loadFile("shared/logic/masks.lua")
 local gogglesLogic = loadFile("shared/logic/goggles.lua")
 local skins = loadFile("shared/logic/skins.lua")
 apparel.skins = skins
+apparel.bodies = loadFile("shared/logic/bodies.lua")
 local clothes = loadFile("shared/logic/clothes.lua")
 local cooking = loadFile("shared/logic/cooking.lua")
 local liquids = loadFile("shared/logic/liquids.lua")

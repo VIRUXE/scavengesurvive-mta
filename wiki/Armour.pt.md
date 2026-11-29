@@ -9,6 +9,8 @@ O colete tem uma textura de tecido cinzento-escuro mais nítida, com a trama vis
 
 Segura o Colete e prime `F`, escolhe `Vestir` nele no [inventário](Inventory), ou clica no quadrado vazio `TORSO` enquanto o seguras. Clica no quadrado para o tirar outra vez; vestir uma segunda peça troca a primeira. Os outros jogadores veem o colete na tua personagem. Cai no chão com tudo o resto quando morres ou usas `/dropall`.
 
+O colete tem o tamanho da skin que o veste: o tronco de cada skin é medido a partir do seu modelo, por isso uma mulher magra veste um colete mais estreito e mais fino do que um homem pesado, à mesma altura abaixo dos ombros.
+
 ## Colete especial {#special-armour}
 
 ![Colete especial](images/items/1242_bodyarmour.png)
