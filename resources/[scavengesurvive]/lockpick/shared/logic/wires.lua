@@ -163,14 +163,17 @@ function M.pull(loom, state, wire)
     return "restored"
 end
 
--- what a hand of this skill is shown: the wires' true colours from Intermediate, dead ends marked from Experienced
-function M.shown(loom, skill)
+-- what a hand of this skill is shown: the wires' true colours from Intermediate, dead ends marked from Experienced.
+-- Putting the wiring back, the wires twisted together are named: whoever hotwired it found out which is which.
+function M.shown(loom, skill, restoring)
     skill = tonumber(skill) or 0
     local wires = {}
     for wire = 1, loom.count do
+        local role = loom.role[wire]
         wires[wire] = {
             colour = skill >= 0.2 and loom.colour[wire] or 0,
-            dead = skill >= 0.33 and loom.role[wire] == "dead" or false,
+            dead = skill >= 0.33 and role == "dead" or false,
+            role = restoring and PULL[role] and role or false,
         }
     end
     return wires

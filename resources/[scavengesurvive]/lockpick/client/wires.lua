@@ -58,6 +58,9 @@ local END_Y = 262
 local SPREAD = 300
 
 local session = nil
+-- lang:begin
+local ROLES = { battery = "battery", ignition = "ignition", starter = "starter", relay = "relay" }
+-- lang:end
 
 local function sound(name, volume)
     local s = playSound("files/" .. name .. ".wav")
@@ -98,7 +101,7 @@ local function endAt(wire)
     local x, y = canvas.x(c, endX(wire), "center"), canvas.y(c, END_Y)
     if session.joined[wire] then
         local lx = canvas.x(c, LOOM.x, "center")
-        x = lx + (x - lx) * 0.25
+        x = lx + (x - lx) * (session.mode == "restore" and 0.6 or 0.25)
         y = y - canvas.len(c, 26)
     end
     return x, y
@@ -161,6 +164,20 @@ addEventHandler("onClientRender", root, function()
         dxDrawLine(lx, ly, ex, ey, tocolor(rgb[1], rgb[2], rgb[3], alpha), thick)
         -- the stripped copper end
         dxDrawLine(ex, ey, ex, ey + canvas.len(c, 9), tocolor(200, 120, 60, alpha), thick * 0.7)
+        if shown.role and session.joined[wire] and ROLES[shown.role] then
+            dxDrawText(
+                strings().text(ROLES[shown.role]),
+                ex - 60,
+                ey + canvas.len(c, 12),
+                ex + 60,
+                ey + canvas.len(c, 26),
+                tocolor(235, 235, 235, 230),
+                canvas.len(c, 1) * 0.55,
+                "default-bold",
+                "center",
+                "top"
+            )
+        end
         if wire == hover or wire == session.picked then
             dxDrawCircle(ex, ey + canvas.len(c, 5), canvas.len(c, 9), 0, 360, tocolor(255, 255, 255, 60))
         end
@@ -170,7 +187,7 @@ addEventHandler("onClientRender", root, function()
     end
     local l = strings()
     label(
-        session.mode == "restore" and l.text("Pull the twisted wires apart, one at a time, in the right order")
+        session.mode == "restore" and l.text("Pull the twisted wires apart: starter first, battery last")
             or l.text("Click one bare end, then another, to touch them together"),
         300
     )

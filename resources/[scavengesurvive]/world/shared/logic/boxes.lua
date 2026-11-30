@@ -203,6 +203,29 @@ M.FILLS = {
 -- the fills whose box comes sealed (item_create_many `s`): the first player to open it tears it open and what it
 -- holds spills on the ground around it (items/server/spill.lua)
 M.SEALED = { trash = true }
+-- the fills whose box may come with a lock on it (item_create_many `s` = LOCK_BASE + tier, the lockpick resource's
+-- tumbler tiers): a Lock Pick Kit opens it, a Crowbar forces one of tier CROWBAR_TIER or less
+M.LOCKED = { weapons = { chance = 0.6, tier = 4 }, crate = { chance = 0.15, tier = 2 } }
+M.LOCK_BASE = 10
+M.CROWBAR_TIER = 2
+
+-- the tier of the lock a container's `sealed` value stands for, or nil
+function M.lockTier(sealed)
+    sealed = tonumber(sealed) or 0
+    return sealed >= M.LOCK_BASE and sealed - M.LOCK_BASE or nil
+end
+
+-- the `s` a box of this fill spawns with: 1 sealed, LOCK_BASE + tier locked, nil open. random() is 0..1.
+function M.sealFor(fill, hasContents, random)
+    if M.SEALED[fill] then
+        return 1
+    end
+    local lock = M.LOCKED[fill]
+    if lock and hasContents and random() < lock.chance then
+        return M.LOCK_BASE + lock.tier
+    end
+    return nil
+end
 
 -- min-max rolls of FILLS[fill] that fit `capacity` together, or {} for an unknown fill; sizeOf(uname) is the item
 -- size, rng(a, b) an integer in [a, b]

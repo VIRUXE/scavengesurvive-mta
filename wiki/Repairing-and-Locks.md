@@ -62,7 +62,8 @@ Nothing on screen shows where a pin sets: you pick by ear and by how the pin mov
 
 | Lock | Pins | Notes |
 |:--|:--|:--|
-| Factory lock (plain lock) | 3 | Forgiving |
+| Factory lock (plain lock) | 3 | Forgiving. The wrench tells you *Too loose*, *Holding* or *Too tight* |
+| Padlock of a Lock and Chain, keyed or combination | 4 | Also tells you how the wrench sits. The chain comes off for the ride; its key or code still works |
 | Locksmith Kit lock | 5 | Tighter, one spool pin |
 
 A picked lock is left as its key leaves it: open and whole. Keys cut for it still fit, and it can be locked again. Each success teaches [Lockpicking](Skills); a pick that snaps takes a third of the kit with it, and a kit lasts about a hundred pins set.
@@ -79,7 +80,7 @@ It is loud: every blow carries about 60 m. Every slip wears the Screwdriver's ti
 
 - A forced **door lock** leaves the vehicle open for good. It cannot be locked with a key or from inside, and a Locksmith Kit cannot give it a new lock.
 - The **trunk** has its own lock. Forced, the trunk opens and stays open to anyone, while the doors stay locked.
-- A keypad door and a Lock and Chain give a Screwdriver nothing to turn. An armoured door cannot be reached.
+- A keypad door and a Lock and Chain give a Screwdriver nothing to turn (a Lock Pick Kit opens the chain's padlock; only the Electronic one opens a keypad door). An armoured door cannot be reached.
 
 ### Ignition and hotwiring
 

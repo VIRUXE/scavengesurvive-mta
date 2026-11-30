@@ -60,7 +60,8 @@ Nada no ecrã mostra onde um pino prende: abre-se de ouvido e pela maneira como 
 
 | Fechadura | Pinos | Notas |
 |:--|:--|:--|
-| Fechadura de fábrica (simples) | 3 | Tolerante |
+| Fechadura de fábrica (simples) | 3 | Tolerante. A chave de tensão diz-te *Frouxa demais*, *A segurar* ou *Apertada demais* |
+| Cadeado de uma Corrente com cadeado, de chave ou de código | 4 | Também diz como está a tensão. A corrente sai para a viagem; a chave ou o código continuam a servir |
 | Fechadura de Kit de serralheiro | 5 | Mais apertada, um pino de carretel |
 
 Uma fechadura aberta com gazuas fica como a chave a deixa: aberta e inteira. As chaves feitas para ela continuam a servir e pode voltar a ser trancada. Cada êxito ensina [Arrombamento](Skills); uma gazua que parte leva um terço do kit, e um kit dá para prender cerca de cem pinos.
@@ -77,7 +78,7 @@ Faz barulho: cada pancada ouve-se a uns 60 m. Cada resvalo gasta a ponta da Chav
 
 - Uma **fechadura de porta** forçada deixa o veículo aberto de vez. Não se tranca com chave nem por dentro, e um Kit de serralheiro não lhe pode dar fechadura nova.
 - A **mala** tem a sua própria fechadura. Forçada, a mala abre e fica aberta para qualquer um, e as portas continuam trancadas.
-- Uma porta com teclado e uma Corrente com cadeado não dão nada a uma Chave de fendas para rodar. A uma porta blindada não se chega.
+- Uma porta com teclado e uma Corrente com cadeado não dão nada a uma Chave de fendas para rodar (um Kit de gazuas abre o cadeado da corrente; só o eletrónico abre uma porta com teclado). A uma porta blindada não se chega.
 
 ### Ignição e ligação direta {#ignition}
 
