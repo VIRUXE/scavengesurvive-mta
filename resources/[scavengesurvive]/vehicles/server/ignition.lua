@@ -261,6 +261,9 @@ return function(ctx)
             local uname = held and held.uname
             local what, code = ign.turn(inf.ignition, has, uname)
             if what == "start" then
+                if has then
+                    ctx.alarm.stop(vehicle) -- its own key in the barrel quiets the alarm; a forced start does not
+                end
                 return crank()
             end
             if uname == "LocksmithKit" then

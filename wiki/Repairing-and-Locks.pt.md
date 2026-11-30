@@ -115,6 +115,19 @@ Os fios de um veículo são sempre os mesmos. Com [Ligação direta](Skills) em 
 
 **Repor a cablagem.** Num veículo com ligação direta, mantém `Y` com uma Chave de fendas na mão e escolhe *Repor a cablagem*: separa os fios torcidos pela ordem certa (motor de arranque primeiro, bateria por último; fora de ordem faz curto-circuito). A ignição fica outra vez inteira e a chave funciona.
 
+### Alarmes {#car-alarms}
+
+Alguns veículos saíram de fábrica com alarme, e ele continua a funcionar enquanto a bateria estiver ligada e com carga. Carros e carrinhas antigos, motas, moto-quatro e barcos não têm; cerca de um quarto dos camiões e carrinhas tem, quatro carros comuns em cada dez, e nove desportivos em cada dez. Quais são fica fixo por veículo: um carro que ficou calado uma vez fica sempre.
+
+| O que fizeste | Probabilidade de disparar |
+|:--|:--|
+| Uma gazua partiu-se na fechadura | 35% |
+| Fechadura de porta, mala ou ignição forçada com uma Chave de fendas | 60% |
+| Um curto-circuito na ligação direta | 15% cada |
+| Tocar no fio do imobilizador (desportivos) | sempre |
+
+A sirene ouve-se a uns 150 m e as luzes piscam durante 25 segundos. Só a chave do próprio veículo o cala antes, na porta ou na ignição; um arranque forçado ou por ligação direta deixa-o a tocar.
+
 ### Serralharia {#locksmithing}
 ![Kit de serralheiro](images/items/20257_locksmith_kit.png) ![Chave](images/items/11746_doorkey1.png) ![Cadeado e corrente](images/items/20260_lock_chain.png) ![Cadeado de combinação](images/items/20261_combo_padlock.png)
 

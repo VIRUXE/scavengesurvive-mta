@@ -1,9 +1,9 @@
 -- Car alarms. Not every vehicle was built with one: none of the old cars, pickups, bikes and boats, some of the
 -- trucks and ordinary cars, nearly every sports car (shared/logic/ignition.lua CLASSES). Whether a given vehicle has
 -- one is fixed by its id. A fitted alarm may go off when a pick snaps in a lock, a lock or the ignition is forced, a
--- hotwire shorts or the immobiliser wire is touched. It needs a connected battery with charge, rings for RING_MS and
--- stops at once when the engine starts or the vehicle's own key works its lock. Clients sound it and flash the
--- lights from the element data "vehicles.alarm" (client/alarm.lua).
+-- hotwire shorts or the immobiliser wire is touched. It needs a connected battery with charge, rings for RING_MS
+-- and stops at once when the vehicle's own key works its lock or starts its engine (a forced start leaves it
+-- ringing). Clients sound it and flash the lights from the element data "vehicles.alarm" (client/alarm.lua).
 -- ctx = { ign, info, log, vehicleLine, batteryLevel, batteryConnected } built by server/main.lua.
 return function(ctx)
     local ign, info, log, vehicleLine = ctx.ign, ctx.info, ctx.log, ctx.vehicleLine

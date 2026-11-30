@@ -117,6 +117,19 @@ A vehicle's wires are the same wires every time. With [Hotwiring](Skills) at Int
 
 **Putting the wiring back.** In a hotwired vehicle, hold `Y` with a Screwdriver in hand and choose *Put the wiring back*: pull the twisted wires apart in the right order (starter first, battery last; out of turn it shorts). The ignition is whole again and a key works.
 
+### Car alarms
+
+Some vehicles were built with an alarm, and it still works while the battery is connected and has charge. Old cars and pickups, motorbikes, quads and boats have none; about a quarter of trucks and vans do, four ordinary cars in ten, and nine sports cars in ten. Which ones is fixed per vehicle, so a car that stayed quiet once always will.
+
+| What you did | Chance it goes off |
+|:--|:--|
+| A pick snapped in the lock | 35% |
+| A door, trunk or ignition lock forced with a Screwdriver | 60% |
+| A short while hotwiring | 15% each |
+| The immobiliser wire touched (sports cars) | always |
+
+The siren carries about 150 m and the lights flash for 25 seconds. Only the vehicle's own key quiets it early, at the door or in the ignition; a forced or hotwired start leaves it ringing.
+
 ### Locksmithing
 
 ![Locksmith Kit](images/items/20257_locksmith_kit.png) ![Key](images/items/11746_doorkey1.png) ![Lock and Chain](images/items/20260_lock_chain.png) ![Combination Padlock](images/items/20261_combo_padlock.png)
