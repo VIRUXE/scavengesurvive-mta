@@ -847,7 +847,10 @@ return function(ctx)
         if all and #all > 0 then
             for _, u in ipairs(all) do
                 local t = itemType(u)
-                if t and t.defence then
+                -- a defence, or a crate of a kind that may come locked (world/shared/logic/boxes.lua LOCKED):
+                -- the Crowbar forces its hasp
+                local fill = t and t.category == "safebox" and t.categoryData and t.categoryData.fill
+                if t and (t.defence or fill == "crate" or fill == "weapons") then
                     list[#list + 1] = u
                 end
             end
@@ -1000,7 +1003,12 @@ return function(ctx)
             -- anything else found that far off was not found at all (the Crowbar then tries what it takes apart)
             if row and not recessed and c.queryRadius > c.radius then
                 local px, py, pz = getElementPosition(c.player)
-                if getDistanceBetweenPoints3D(px, py, pz, row.x, row.y, row.z) > c.radius then
+                -- (a crate at the player's feet lies about a metre under the point the player is measured from: it
+                -- counts as found when the ordinary reach test finds it, or a Crowbar never met a locked crate)
+                if
+                    getDistanceBetweenPoints3D(px, py, pz, row.x, row.y, row.z) > c.radius
+                    and not world.inPickupReach(c.player, row, c.radius, rowType, false)
+                then
                     row, rowType = nil, nil
                 end
             end
@@ -1126,6 +1134,23 @@ return function(ctx)
             end
 
             if curHeld then
+                -- a crate with a lock on it is forced open, not taken apart (containers.lua boxLock)
+                local boxType = itemType(row.uname)
+                if boxType and boxType.category == "safebox" and containers then
+                    return db.one(
+                        "SELECT sealed FROM containers WHERE owner_item_id = ? LIMIT 1",
+                        { row.id },
+                        function(box)
+                            if not isElement(c.player) then
+                                return
+                            end
+                            if box and (tonumber(box.sealed) or 0) >= 10 then
+                                return containers.openWorldContainer(c.player, row)
+                            end
+                            runCrafting("deconstruct", c.player, nil, c.targetId)
+                        end
+                    )
+                end
                 return tryTransferFromWorld(c.player, c.charId, curHeld, curType, row)
             end
             M.pickup(c.player, c.charId, row)
