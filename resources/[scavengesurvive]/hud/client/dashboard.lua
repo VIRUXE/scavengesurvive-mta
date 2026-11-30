@@ -1,6 +1,8 @@
 -- The driver's dashboard, bottom centre (rules in hud/shared/logic/dashboard.lua). Each class of vehicle has a
 -- design of its own in client/dashboards/<name>.lua (logic.design picks it): the car's analog cluster, a sports
--- cluster, a motorbike's pods, a boat's console and the panels of a helicopter and a plane. This file is what they
+-- cluster, a classic's strip speedometer, a 4x4's cluster with its inclinometers, a heavy truck's panel, a plant
+-- machine's plate, a tank's, a motorbike's pods, a scooter's and a quad's single pod, a boat's console, a
+-- hovercraft's, and the panels of a helicopter, a plane and a jet. This file is what they
 -- share: the vehicle's state, the key's performances and sounds, the eased needles and a kit of drawing parts
 -- (dials, needles, lamps, the ignition barrel, an artificial horizon, a heading tape).
 -- A design is `function(kit) return { top = <canvas y of its top edge>, draw = function(f) end } end`; f is the
@@ -10,7 +12,23 @@ return function(ctx)
     local canvas, c, logic = ctx.canvas, ctx.c, ctx.logic
     local M = {}
 
-    local DESIGNS = { "standard", "sports", "motorbike", "boat", "helicopter", "plane" }
+    local DESIGNS = {
+        "standard",
+        "sports",
+        "classic",
+        "offroad",
+        "truck",
+        "plant",
+        "tank",
+        "motorbike",
+        "scooter",
+        "quad",
+        "boat",
+        "hovercraft",
+        "helicopter",
+        "plane",
+        "jet",
+    }
 
     -- the ignition switch: a chrome barrel on its own plate, the key turning through its positions
     local IGN_R, IGN_TICK_R = 8.5, 14.5
@@ -712,6 +730,39 @@ return function(ctx)
         return name and designs[name] or nil
     end
 
+        -- a rev counter's markings and needle on a dial already drawn: 0 .. top (in the dial's own unit), a number
+        -- every `major` with a tick halfway between, the red band from the redline
+        local function revs(cx, cy, r, sweep, top, major, f, col, red, ly)
+            local size = r / 21
+            arc(cx, cy, sweep, logic.REDLINE, 1, r - 1.6 * size, red, 1.8 * size)
+            local steps = top / major * 2
+            for i = 0, steps do
+                local frac = i / steps
+                local tc = frac >= logic.REDLINE and red or col
+                if i % 2 == 0 then
+                    tick(cx, cy, sweep, frac, r - 0.8, r - 4 * size, tc, 0.8)
+                    local lx, lyy = polar(cx, cy, sweep, frac, r - 7.6 * size)
+                    text(tostring(i / 2 * major), lx, lyy, tc, ly)
+                else
+                    tick(cx, cy, sweep, frac, r - 0.8, r - 2.6 * size, tc, 0.5)
+                end
+            end
+            needleAt(cx, cy, sweep, f.rpmShare, r - 2, 3.5 * size, 1.1 * size, f.powered)
+            hub(cx, cy, 2.4 * size)
+        end
+
+        -- an arc of `n` separate segments at radius r, from `from` to `to` degrees clockwise from straight up,
+        -- segment i drawn in colourOf(i): an LCD bar graph bent round a dial
+        local function segments(cx, cy, r, from, to, n, colourOf, width)
+            local step = (to - from) / n
+            for i = 1, n do
+                local ax, ay = at(cx, cy, from + (i - 1) * step + step * 0.14, r)
+                local bx, by = at(cx, cy, from + i * step - step * 0.14, r)
+                stroke(ax, ay, bx, by, colourOf(i), width)
+            end
+        end
+
+        L.revs, L.segments = revs, segments
     -- canvas y of the top edge of vt's dashboard, nil when it has none (a bicycle, a trailer)
     function M.top(vt)
         local design = designOf(vt)
