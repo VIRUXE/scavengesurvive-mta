@@ -65,7 +65,7 @@
 - [Starter Motor](Starter-Motor) (the tool, kept)
 - [Advanced Keypad](Advanced-Keypad) (the tool, kept)
 - [Locator](Locator) (the tool, kept)
-- [Electronic Lockpick](Electronic-Lockpick) (the tool, kept)
+- [Electronic Lock Pick Kit](Electronic-Lock-Pick-Kit) (the tool, kept)
 
 ## Scrap
 

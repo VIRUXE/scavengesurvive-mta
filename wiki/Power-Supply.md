@@ -34,7 +34,7 @@ Not found as loot.
 - [Motor](Motor) (1 used up)
 - [Advanced Keypad](Advanced-Keypad) (1 used up)
 - [Locator](Locator) (1 used up)
-- [Electronic Lockpick](Electronic-Lockpick) (1 used up)
+- [Electronic Lock Pick Kit](Electronic-Lock-Pick-Kit) (1 used up)
 
 ## Scrap
 

@@ -39,6 +39,16 @@ do
     vlogic = assert(loadstring(src, "=vehicles/vehicle.lua"))()
 end
 
+-- locks and the ignition: pick/bust (a door or trunk lock), ign (shared/logic/ignition.lua), ignition
+-- (server/ignition.lua), startEngine. One table: this file is at Lua's limit of 200 locals.
+local lockwork = {}
+do
+    local f = fileOpen("shared/logic/ignition.lua", true)
+    local src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    lockwork.ign = assert(loadstring(src, "=vehicles/ignition.lua"))()
+end
+
 local wheels
 do
     local f = fileOpen("shared/logic/wheels.lua", true)
@@ -123,7 +133,7 @@ local USED_TICK_MS = 300000
 local GLOVEBOX_LOOT = "vehicle_glovebox" -- loot table of a fresh vehicle's glovebox (small items only)
 
 local SELECT_VEHICLES = "SELECT v.id, v.spawn_id, v.type_uname, v.model, v.x, v.y, v.z, v.rx, v.ry, v.rz, v.colors, "
-    .. "v.health, v.fuel, v.locked, v.handbrake, v.damage, v.carmour, v.gas_bottles, v.key_code, v.keypad_code, "
+    .. "v.health, v.fuel, v.locked, v.lock_grade, v.trunk_grade, v.ignition, v.handbrake, v.damage, v.carmour, v.gas_bottles, v.key_code, v.keypad_code, "
     .. "v.trailer_id, v.towbar, v.rope_tow_id, v.left_spawn, "
     .. "v.battery, v.battery_since, v.battery_state, v.battery_capacity, v.starter, "
     .. "v.starter_state, v.sunk, v.last_used_at, "
@@ -195,7 +205,7 @@ local UPSERT_BUDGET = "INSERT INTO world_budget (category, zone, cap, remainder,
 -- a lock fitted (a cut key or a lock and chain: key_code; a combination chain or a walk-in door keypad: keypad_code)
 -- is someone's and never retired.
 local DELETE_ABANDONED = "DELETE FROM vehicles WHERE left_spawn = 1 AND sunk = 0 "
-    .. "AND COALESCE(key_code, 0) = 0 AND keypad_code IS NULL "
+    .. "AND lock_grade <> 3 AND keypad_code IS NULL "
     .. "AND COALESCE(last_used_at, updated_at) < DATE_SUB(NOW(), INTERVAL ? DAY) "
     .. "RETURNING id, type_uname, x, y, z"
 
@@ -565,6 +575,11 @@ local function create(row, fresh)
         locked = lockState,
         handbrake = brake,
         keyCode = row.key_code and tonumber(row.key_code) or nil,
+        lockGrade = tonumber(row.lock_grade) or vlogic.GRADE_FACTORY, -- 0 once a Screwdriver has forced the lock
+        trunkGrade = tonumber(row.trunk_grade) or vlogic.GRADE_FACTORY, -- 0: the trunk's own lock forced, it opens
+        -- 0 intact, 1 hotwired, 2 forced. A vehicle just spawned comes from a row made here, with no column yet:
+        -- its ignition is whole (the column's default)
+        ignition = tonumber(row.ignition) or (fresh and lockwork.ign.INTACT or lockwork.ign.HOTWIRED),
         keypad = row.keypad_code or nil, -- a walk-in door's keypad: "" installed, no code yet; "1234" its code
         trailerId = row.trailer_id and tonumber(row.trailer_id) or nil,
         containerId = cid,
@@ -655,6 +670,10 @@ local function create(row, fresh)
                         info[v].gloveboxId = insertId
                         if fresh then
                             exports.loot:stockVehicleContainer(insertId, GLOVEBOX_LOOT, math.random(0, 2))
+                            if lockwork.ignition then
+                                -- a vehicle put there by hand (staff, the tutorial) has no spawn point: its key is always in
+                                lockwork.ignition.stockKey(v, info[v], insertId, not row.spawn_id)
+                            end
                         end
                     end
                 end
@@ -1427,6 +1446,81 @@ net.handler("accessoryToggleRequested", function(player)
 end, { rate = 3 })
 
 -- Engine toggle (driver Y key)
+-- Cranks the engine once the ignition has let it (the key carried, the wires twisted, the barrel picked or forced):
+-- the battery, the fuel, the engine's health and the starter motor decide the rest.
+lockwork.startEngine = function(player, v, inf)
+    if not isElement(v) or info[v] ~= inf or getVehicleEngineState(v) then
+        return
+    end
+    local vt = exports.data:vehicleType(inf.uname)
+    local hp = getElementHealth(v)
+    -- the battery first: without one, with a loose one, or with a flat one, the starter never turns
+    if inf.bay then
+        if inf.batteryState == bay.LOOSE then
+            engineCranked(player, v, "NO_BATTERY")
+            return toast(player, "TIGHTEN_BATTERY")
+        end
+        local started, why = battery.canStart(batteryLevel(inf))
+        if not started then
+            engineCranked(player, v, why)
+            -- a flat battery is already shown by the dashboard volt meter: no toast for it
+            if why ~= "BATTERY_FLAT" then
+                toast(player, why)
+            end
+            return
+        end
+        -- the starter draws current on every turn, whether or not the engine catches
+        inf.battery, inf.batterySince = battery.crankDrain(batteryLevel(inf), inf.batteryCapacity), unixNow()
+        publishBattery(v, inf)
+    end
+    local ok, err = vlogic.canStartEngine(hp, inf.fuel, vt and vt.noEngine, vt and vt.maxFuel)
+    if not ok then
+        engineCranked(player, v, err)
+        if err == "DAMAGED" then
+            toast(player, "ENGINE_BROKEN")
+        elseif err == "NO_FUEL" then
+            toast(player, "NO_FUEL")
+        end
+        return
+    end
+    if inf.bay and inf.starterState ~= bay.NONE then
+        -- a loose motor is in the bay but not bolted; an empty slot clicks the same as a dead one
+        if inf.starterState == bay.LOOSE then
+            engineCranked(player, v, "STARTER_BAD")
+            return toast(player, "TIGHTEN_STARTER")
+        end
+        if inf.starterState == bay.MISSING then
+            engineCranked(player, v, "STARTER_BAD")
+            return toast(player, "STARTER_BAD")
+        end
+        -- every start wears the starter motor; once its life is spent it only clicks
+        local cranked, left, bad = starter.crank(inf.starter)
+        if not cranked then
+            engineCranked(player, v, bad)
+            return toast(player, bad)
+        end
+        inf.starter = left
+        db.exec("UPDATE vehicles SET starter = ? WHERE id = ?", { left, inf.id })
+        if left == 0 then
+            log.event("vehicle.starterFailed", vehicleLine(v, { player = player }))
+        end
+    end
+    setVehicleEngineState(v, true)
+    engineCranked(player, v, false)
+    if lockwork.alarm then
+        lockwork.alarm.stop(v) -- a running engine silences the alarm
+    end
+end
+
+-- a twist of hotwired wires that only sparks: the battery pays for it
+lockwork.sparkDrain = function(v, inf)
+    if inf.bay and inf.battery then
+        inf.battery = math.max(0, batteryLevel(inf) - lockwork.ign.SPARK_DRAIN)
+        inf.batterySince = unixNow()
+        publishBattery(v, inf)
+    end
+end
+
 net.handler("engineToggleRequested", function(player)
     local v = getPedOccupiedVehicle(player)
     if not v or getVehicleController(v) ~= player then
@@ -1436,64 +1530,13 @@ net.handler("engineToggleRequested", function(player)
     if not inf then
         return
     end
-    local vt = exports.data:vehicleType(inf.uname)
-    local hp = getElementHealth(v)
     local curr = getVehicleEngineState(v)
     if not curr then
         setAcc(v, inf, true) -- cranking goes through ACC: a start that fails leaves the key there
-        -- the battery first: without one, with a loose one, or with a flat one, the starter never turns
-        if inf.bay then
-            if inf.batteryState == bay.LOOSE then
-                engineCranked(player, v, "NO_BATTERY")
-                return toast(player, "TIGHTEN_BATTERY")
-            end
-            local started, why = battery.canStart(batteryLevel(inf))
-            if not started then
-                engineCranked(player, v, why)
-                -- a flat battery is already shown by the dashboard volt meter: no toast for it
-                if why ~= "BATTERY_FLAT" then
-                    toast(player, why)
-                end
-                return
-            end
-            -- the starter draws current on every turn, whether or not the engine catches
-            inf.battery, inf.batterySince = battery.crankDrain(batteryLevel(inf), inf.batteryCapacity), unixNow()
-            publishBattery(v, inf)
-        end
-        local ok, err = vlogic.canStartEngine(hp, inf.fuel, vt and vt.noEngine, vt and vt.maxFuel)
-        if not ok then
-            engineCranked(player, v, err)
-            if err == "DAMAGED" then
-                toast(player, "ENGINE_BROKEN")
-            elseif err == "NO_FUEL" then
-                toast(player, "NO_FUEL")
-            end
-            return
-        end
-        if inf.bay and inf.starterState ~= bay.NONE then
-            -- a loose motor is in the bay but not bolted; an empty slot clicks the same as a dead one
-            if inf.starterState == bay.LOOSE then
-                engineCranked(player, v, "STARTER_BAD")
-                return toast(player, "TIGHTEN_STARTER")
-            end
-            if inf.starterState == bay.MISSING then
-                engineCranked(player, v, "STARTER_BAD")
-                return toast(player, "STARTER_BAD")
-            end
-            -- every start wears the starter motor; once its life is spent it only clicks
-            local cranked, left, bad = starter.crank(inf.starter)
-            if not cranked then
-                engineCranked(player, v, bad)
-                return toast(player, bad)
-            end
-            inf.starter = left
-            db.exec("UPDATE vehicles SET starter = ? WHERE id = ?", { left, inf.id })
-            if left == 0 then
-                log.event("vehicle.starterFailed", vehicleLine(v, { player = player }))
-            end
-        end
-        setVehicleEngineState(v, true)
-        engineCranked(player, v, false)
+        -- the ignition first: no key, no hotwire, no crank (server/ignition.lua)
+        lockwork.ignition.gate(player, v, inf, function()
+            lockwork.startEngine(player, v, inf)
+        end)
     else
         setVehicleEngineState(v, false)
         setAcc(v, inf, false) -- the engine switched off by hand takes the key fully off
@@ -1564,12 +1607,15 @@ net.handler("lockToggleRequested", function(player)
     if inf.locked == vlogic.LOCK_OPEN and hasMissingDoor(v) then
         return toast(player, "LOCKNODOORS")
     end
+    if inf.locked == vlogic.LOCK_OPEN and inf.lockGrade == vlogic.GRADE_BUSTED then
+        return toast(player, "LOCKBUSTED")
+    end
     if inf.locked > 0 then
         inf.locked = vlogic.LOCK_OPEN
         setVehicleLocked(v, false)
         toast(player, "UNLOCKED")
     else
-        inf.locked = inf.keyCode and vlogic.LOCK_EXTERNAL or vlogic.LOCK_DEFAULT
+        inf.locked = inf.lockGrade == vlogic.GRADE_KIT and vlogic.LOCK_EXTERNAL or vlogic.LOCK_DEFAULT
         setVehicleLocked(v, true)
         toast(player, "LOCKED")
     end
@@ -2098,7 +2144,7 @@ end
 -- A Keypad on a walk-in door (the towable Airstream): installed by a hold at the door, the owner then sets a 4 digit
 -- code on the same keypad UI as a defence's (building client). The door stays locked; the right code opens it (it
 -- locks again once it is shut), anyone inside opens it freely. A Lock Breaker takes the keypad out with the lock.
-local BREAK_LOCK_SQL = "UPDATE vehicles SET locked = 0, key_code = NULL, keypad_code = NULL WHERE id = ?"
+local BREAK_LOCK_SQL = "UPDATE vehicles SET locked = 0, lock_grade = 1, key_code = ?, keypad_code = NULL WHERE id = ?"
 local KEYPAD_HOLD_MS = 6000
 local KEYPAD_COOLDOWN_MS = 2000
 -- via: what took it off ("broken" by a Lock Breaker, "staff" from the vehicle manager)
@@ -2108,12 +2154,14 @@ local function breakDoorLock(vehicle, player, via)
         return
     end
     vinf.locked = vlogic.LOCK_OPEN
-    vinf.keyCode = nil
+    -- the fitted lock is gone and with it every key cut for it: the vehicle is back on a factory code nobody holds
+    vinf.keyCode = math.random(100000, 999999)
+    vinf.lockGrade = vlogic.GRADE_FACTORY
     setVehicleLocked(vehicle, false)
     setElementData(vehicle, "vehicles.locked", 0, "broadcast", "deny")
     vinf.keypad = nil
     removeElementData(vehicle, "vehicles.combinationLock")
-    db.exec(BREAK_LOCK_SQL, { vinf.id })
+    db.exec(BREAK_LOCK_SQL, { vinf.keyCode, vinf.id })
     log.event("vehicle.lockToggled", vehicleLine(vehicle, { player = player, locked = 0, via = via or "broken" }))
 end
 
@@ -2816,6 +2864,143 @@ end, { rate = 3 })
 
 -- Roadside interaction: repair, locksmith, lock-breaking, trunk container, refuelling, headlights, wheels.
 -- capX/capY/capZ are the fuel cap the client aimed at, or capX = "trunk_open" from the interaction list.
+-- Picking a lock (the lockpick resource plays it out): a Manual or Electronic Lock Pick Kit at the driver's door, a
+-- walk-in door or the trunk. The lock is the same lock every time, until it is keyed anew. Picked, it is left as its
+-- key leaves it: open, whole, the key still fitting.
+do
+    local picking = {} -- lock key -> { vehicle, keyCode, keypad } while someone works on it
+    local PICK_REFUSED = { BUSY = "LOCKPICKBUSY", FLAT = "LOCKPICKFLAT", WALL = "LOCKPICKREACH" }
+
+    local function lockpickRunning()
+        local res = getResourceFromName("lockpick")
+        return res and getResourceState(res) == "running"
+    end
+
+    local function startLockPick(player, vehicle, held, title)
+        local inf = info[vehicle]
+        local keypad = inf.keypad or ""
+        local ok, err = vlogic.canPickLock(inf.locked, held.uname, keypad ~= "")
+        if not ok then
+            if err ~= "NOT_LOCKED" then
+                toast(player, err)
+            end
+            return
+        end
+        if activeActions[player] or not lockpickRunning() then
+            return
+        end
+        local vt = exports.data:vehicleType(inf.uname)
+        local doorless = vlogic.isDoorless(getElementModel(vehicle), vt and vt.notLockable)
+        local key = "veh:" .. tostring(inf.id)
+        local x, y, z = getElementPosition(vehicle)
+        local started, code = exports.lockpick:startSession(player, {
+            lockKey = key,
+            tier = vlogic.lockTier(inf.locked, doorless),
+            seed = tostring(inf.keyCode or 0) .. ":" .. keypad,
+            title = title,
+            element = vehicle,
+            x = x,
+            y = y,
+            z = z + 0.3,
+        })
+        if not started then
+            if PICK_REFUSED[code] then
+                toast(player, PICK_REFUSED[code])
+            end
+            return
+        end
+        picking[key] = { vehicle = vehicle, keyCode = inf.keyCode, keypad = keypad }
+    end
+
+    addEvent("lockpickSessionEnded", false)
+    addEventHandler("lockpickSessionEnded", root, function(key, result)
+        local work = picking[key]
+        if not work then
+            return
+        end
+        picking[key] = nil
+        local player, vehicle = source, work.vehicle
+        local inf = isElement(vehicle) and info[vehicle]
+        if inf and (result == "snapped" or result == "forced") then
+            lockwork.alarm.trip(vehicle, result, player)
+        end
+        if result == "forced" and inf and inf.locked ~= vlogic.LOCK_OPEN then
+            if work.part == "trunk" then
+                inf.trunkGrade = vlogic.GRADE_BUSTED
+                db.exec("UPDATE vehicles SET trunk_grade = 0 WHERE id = ?", { inf.id })
+            else
+                inf.locked = vlogic.LOCK_OPEN
+                inf.lockGrade = vlogic.GRADE_BUSTED
+                setVehicleLocked(vehicle, false)
+                setElementData(vehicle, "vehicles.locked", 0, "broadcast", "deny")
+                db.exec("UPDATE vehicles SET locked = 0, lock_grade = 0 WHERE id = ?", { inf.id })
+            end
+            markUsed(vehicle)
+            log.event("vehicle.lockBusted", vehicleLine(vehicle, { player = player, part = work.part or "door" }))
+            return toast(player, work.part == "trunk" and "TRUNKBUSTDONE" or "LOCKBUSTDONE")
+        end
+        -- the lock may have been opened, keyed anew or taken off while the pick was in it
+        if
+            result ~= "opened"
+            or not inf
+            or inf.locked == vlogic.LOCK_OPEN
+            or inf.keyCode ~= work.keyCode
+            or (inf.keypad or "") ~= work.keypad
+        then
+            return
+        end
+        local spec = walkInOf(vehicle)
+        if work.keypad ~= "" and spec then
+            -- a keypad door opens as the right code opens it: it locks again once it is shut
+            setVehicleDoorOpenRatio(vehicle, spec.door, 1, 600)
+        else
+            inf.locked = vlogic.LOCK_OPEN
+            setVehicleLocked(vehicle, false)
+            setElementData(vehicle, "vehicles.locked", 0, "broadcast", "deny")
+            db.exec("UPDATE vehicles SET locked = 0 WHERE id = ?", { inf.id })
+        end
+        markUsed(vehicle)
+        log.event("vehicle.lockToggled", vehicleLine(vehicle, { player = player, locked = inf.locked, via = "picked" }))
+        toast(player, "UNLOCKED")
+    end)
+
+    -- Forcing a lock: a Screwdriver driven into it and twisted (the lockpick resource plays it out). Loud, and the end of
+    -- that lock. The door lock forced, the doors open and never lock again: not by a key, from inside or with a new
+    -- Locksmith Kit. The trunk's lock is its own: forced, the trunk opens and the doors stay locked.
+    local function startLockBust(player, vehicle, held, label, part)
+        local inf = info[vehicle]
+        local vt = exports.data:vehicleType(inf.uname)
+        local doorless = vlogic.isDoorless(getElementModel(vehicle), vt and vt.notLockable)
+        local ok, err = vlogic.canBustLock(inf.locked, held.uname, (inf.keypad or "") ~= "", doorless)
+        if not ok then
+            return toast(player, err)
+        end
+        if activeActions[player] or not lockpickRunning() then
+            return
+        end
+        local key = "veh:" .. tostring(inf.id)
+        local x, y, z = getElementPosition(vehicle)
+        local started, code = exports.lockpick:startForce(player, {
+            lockKey = key,
+            level = vlogic.bustLevel(inf.locked),
+            title = label,
+            element = vehicle,
+            x = x,
+            y = y,
+            z = z + 0.3,
+        })
+        if not started then
+            if PICK_REFUSED[code] then
+                toast(player, PICK_REFUSED[code])
+            end
+            return
+        end
+        picking[key] = { vehicle = vehicle, keyCode = inf.keyCode, keypad = inf.keypad or "", part = part }
+    end
+
+    lockwork.pick, lockwork.bust = startLockPick, startLockBust
+end
+
 net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, capZ)
     if not isElement(vehicle) or not info[vehicle] or isPedDead(player) then
         return
@@ -3058,7 +3243,7 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
         return startEngineRepair(player, vehicle, held)
     end
 
-    -- Case 2: Driver-side interactions (Key, LocksmithKit, LockBreaker, Crowbar)
+    -- Case 2: Driver-side interactions (Key, LocksmithKit, a Lock Pick Kit, a Screwdriver on a locked door)
     if atLock then
         if uname == "Key" then
             if inf.locked == vlogic.LOCK_OPEN and hasMissingDoor(vehicle) then
@@ -3068,12 +3253,16 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
             if not ok then
                 return toast(player, err)
             end
+            if inf.locked == vlogic.LOCK_OPEN and inf.lockGrade == vlogic.GRADE_BUSTED then
+                return toast(player, "LOCKBUSTED")
+            end
+            lockwork.alarm.stop(vehicle) -- its own key quiets it
             if inf.locked > 0 then
                 inf.locked = vlogic.LOCK_OPEN
                 setVehicleLocked(vehicle, false)
                 toast(player, "UNLOCKED")
             else
-                inf.locked = vlogic.LOCK_EXTERNAL
+                inf.locked = inf.lockGrade == vlogic.GRADE_KIT and vlogic.LOCK_EXTERNAL or vlogic.LOCK_DEFAULT
                 setVehicleLocked(vehicle, true)
                 shutWalkInDoor(vehicle)
                 toast(player, "LOCKED")
@@ -3090,9 +3279,22 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
                 return toast(player, "LOCKNODOORS")
             end
             local doorless = vlogic.isDoorless(getElementModel(vehicle), vt and vt.notLockable)
-            local fitted = (inf.keyCode or 0) ~= 0 and inf.keyCode or ((inf.keypad or "") ~= "" and 1 or 0)
+            -- every vehicle has a key code now (its ignition's): a lock is fitted when a kit or a chain put it there.
+            -- A Locksmith Kit cuts a new key over an old one; only a keypad or a chain already on stops it.
+            local kitFitted = inf.lockGrade == vlogic.GRADE_KIT and (inf.keyCode or 0) ~= 0
+            local fitted = (inf.keypad or "") ~= "" and 1 or 0
+            if uname ~= "LocksmithKit" and kitFitted then
+                fitted = inf.keyCode
+            end
             local ready = uname == "ComboLockChain" and vlogic.lockCombo(held.data) or vlogic.lockCode(held.data)
-            local ok, err = vlogic.canCraftKey(inf.locked, uname, doorless, fitted, ready)
+            local ok, err = vlogic.canCraftKey(
+                uname == "LocksmithKit" and 0 or inf.locked,
+                uname,
+                doorless,
+                fitted,
+                ready,
+                inf.lockGrade
+            )
             if not ok then
                 return toast(player, err)
             end
@@ -3126,7 +3328,8 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
                     return toast(p, "LOCKNODOORS")
                 end
                 -- another player may have keyed the vehicle during the hold
-                if (vinf.keyCode or 0) ~= 0 or (vinf.keypad or "") ~= "" or vinf.locked == vlogic.LOCK_EXTERNAL then
+                local kitNow = vinf.lockGrade == vlogic.GRADE_KIT and (vinf.keyCode or 0) ~= 0
+                if (vinf.keypad or "") ~= "" or (cur.uname ~= "LocksmithKit" and kitNow) then
                     return toast(p, "LOCKALREADY")
                 end
                 -- a Lock and Chain is used up and locks the vehicle to its padlock: a Combination one's code becomes
@@ -3179,10 +3382,14 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
                         if vi then
                             vi.locked = vlogic.LOCK_EXTERNAL
                             vi.keyCode = chainCode
+                            vi.lockGrade = vlogic.GRADE_KIT
                             setVehicleLocked(veh, true)
                             shutWalkInDoor(veh)
                             setElementData(veh, "vehicles.locked", 1, "broadcast", "deny")
-                            db.exec("UPDATE vehicles SET locked = 1, key_code = ? WHERE id = ?", { chainCode, vi.id })
+                            db.exec(
+                                "UPDATE vehicles SET locked = 1, lock_grade = 3, key_code = ? WHERE id = ?",
+                                { chainCode, vi.id }
+                            )
                             local line =
                                 vehicleLine(veh, { player = p, locked = 1, via = "lockchain", item_id = kitId })
                             log.event("vehicle.lockToggled", line)
@@ -3231,10 +3438,14 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
                     if vi then
                         vi.locked = vlogic.LOCK_EXTERNAL
                         vi.keyCode = code
+                        vi.lockGrade = vlogic.GRADE_KIT
                         setVehicleLocked(c.v, true)
                         shutWalkInDoor(c.v)
                         setElementData(c.v, "vehicles.locked", 1, "broadcast", "deny")
-                        db.exec("UPDATE vehicles SET locked = 1, key_code = ? WHERE id = ?", { code, vi.id })
+                        db.exec(
+                            "UPDATE vehicles SET locked = 1, lock_grade = 3, key_code = ? WHERE id = ?",
+                            { code, vi.id }
+                        )
                         local line =
                             vehicleLine(c.v, { player = c.p, locked = 1, via = "locksmith", item_id = newKeyId })
                         log.event("vehicle.lockToggled", line)
@@ -3281,30 +3492,17 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
             return
         end
 
-        if uname == "Crowbar" or uname == "LockBreaker" then
+        if vlogic.PICK_TOOLS[uname] then
             if carmourSrv.armoured(vehicle) then
                 return toast(player, "DOORARMOURED")
             end
-            local ok, err = vlogic.canBreakLock(inf.locked, uname)
-            if not ok then
-                return toast(player, err)
+            return lockwork.pick(player, vehicle, held, lang.textFor(player, "Picking the door lock"))
+        end
+        if uname == "Screwdriver" and inf.locked > 0 then
+            if carmourSrv.armoured(vehicle) then
+                return toast(player, "DOORARMOURED")
             end
-            cancelHoldAction(player)
-            setPedAnimation(player, "POLICE", "DOOR_KICK", -1, true, false, false, false)
-            triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "Breaking lock"), 3000)
-            local timer = setTimer(function(p, veh)
-                activeActions[p] = nil
-                if not isElement(p) or not isElement(veh) then
-                    return
-                end
-                setPedAnimation(p, nil)
-                if info[veh] then
-                    breakDoorLock(veh, p)
-                    toast(p, "LOCKBROKEN")
-                end
-            end, 3000, 1, player, vehicle)
-            activeActions[player] = { actionType = "lockbreak", vehicle = vehicle, timer = timer }
-            return
+            return lockwork.bust(player, vehicle, held, lang.textFor(player, "Forcing the door lock"), "door")
         end
     end
 
@@ -3319,38 +3517,15 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
         if getPedOccupiedVehicle(player) or not vlogic.facingVehicle(px, py, prz, vx, vy) then
             return
         end
-        if (uname == "Crowbar" or uname == "LockBreaker") and inf.locked > 0 then
-            local ok, err = vlogic.canBreakLock(inf.locked, uname)
-            if not ok then
-                return toast(player, err)
-            end
-            cancelHoldAction(player)
-            setPedAnimation(player, "POLICE", "DOOR_KICK", -1, true, false, false, false)
-            triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "Breaking trunk"), 3000)
-            local timer = setTimer(function(p, veh)
-                activeActions[p] = nil
-                if not isElement(p) or not isElement(veh) then
-                    return
-                end
-                setPedAnimation(p, nil)
-                local vinf = info[veh]
-                if vinf then
-                    vinf.locked = vlogic.LOCK_OPEN
-                    vinf.keyCode = nil
-                    setVehicleLocked(veh, false)
-                    setElementData(veh, "vehicles.locked", 0, "broadcast", "deny")
-                    vinf.keypad = nil
-                    removeElementData(veh, "vehicles.combinationLock")
-                    db.exec(BREAK_LOCK_SQL, { vinf.id })
-                    log.event("vehicle.lockToggled", vehicleLine(veh, { player = p, locked = 0, via = "broken" }))
-                    toast(p, "LOCKBROKEN")
-                end
-            end, 3000, 1, player, vehicle)
-            activeActions[player] = { actionType = "lockbreak", vehicle = vehicle, timer = timer }
-            return
+        if vlogic.PICK_TOOLS[uname] and inf.locked > 0 and inf.trunkGrade ~= vlogic.GRADE_BUSTED then
+            return lockwork.pick(player, vehicle, held, lang.textFor(player, "Picking the trunk lock"))
+        end
+        local trunkShut = inf.locked > 0 and inf.trunkGrade ~= vlogic.GRADE_BUSTED
+        if uname == "Screwdriver" and trunkShut then
+            return lockwork.bust(player, vehicle, held, lang.textFor(player, "Forcing the trunk lock"), "trunk")
         end
 
-        if inf.locked > 0 then
+        if trunkShut then
             return toast(player, "TRUNKLOCKED")
         end
         if not inf.containerId then
@@ -4183,6 +4358,38 @@ do
     ctx.log, ctx.vehicleLine = log, vehicleLine
     ctx.cancel, ctx.toLocal, ctx.toWorld, ctx.toast = cancelHoldAction, toLocal, toWorld, toast
     bodySrv = assert(loadstring(src, "=vehicles/bodyparts.lua"))()(ctx)
+end
+
+do
+    local f = fileOpen("server/alarm.lua", true)
+    local src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    lockwork.alarm = assert(loadstring(src, "=vehicles/alarm_server.lua"))()({
+        ign = lockwork.ign,
+        info = info,
+        log = log,
+        vehicleLine = vehicleLine,
+        batteryLevel = batteryLevel,
+        batteryConnected = batteryConnected,
+    })
+    f = fileOpen("server/ignition.lua", true)
+    src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    lockwork.ignition = assert(loadstring(src, "=vehicles/ignition_server.lua"))()({
+        ign = lockwork.ign,
+        vlogic = vlogic,
+        alarm = lockwork.alarm,
+        db = db,
+        net = net,
+        log = log,
+        lang = lang,
+        info = info,
+        toast = toast,
+        vehicleLine = vehicleLine,
+        engineCranked = engineCranked,
+        startEngine = lockwork.startEngine,
+        sparkDrain = lockwork.sparkDrain,
+    })
 end
 
 do

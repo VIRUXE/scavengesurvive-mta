@@ -1,0 +1,30 @@
+<meta>
+    <info author="scavengesurvive-mta" type="script" name="lockpick" description="Picking locks: the pin tumbler a kit works on, kept on the server, felt and heard on the client" version="0.1.0"/>
+    <min_mta_version server="1.6.0" client="1.6.0-9.21695"/>
+    <download_priority_group>90</download_priority_group>
+    <include resource="lib"/>
+    <include resource="ui"/>
+    <include resource="items"/>
+    <script src="shared/events.lua" type="shared"/>
+    <script src="server/main.lua" type="server"/>
+    <script src="client/main.lua" type="client"/>
+    <script src="client/force.lua" type="client"/>
+    <script src="client/wires.lua" type="client"/>
+    <file src="shared/logic/force.lua"/>
+    <file src="files/click.wav"/>
+    <file src="files/false.wav"/>
+    <file src="files/set.wav"/>
+    <file src="files/overset.wav"/>
+    <file src="files/drop.wav"/>
+    <file src="files/creak.wav"/>
+    <file src="files/snap.wav"/>
+    <file src="files/open.wav"/>
+    <export function="startSession" type="server"/>
+    <export function="startForce" type="server"/>
+    <export function="startWires" type="server"/>
+    <export function="cancelSession" type="server"/>
+    <export function="isPicking" type="server"/>
+    <export function="isWalled" type="server"/>
+    <export function="describeLock" type="server"/>
+    <export function="isOpen" type="client"/>
+</meta>

@@ -26,7 +26,7 @@ Not found as loot.
 **Used in**
 
 - [Hack Interface](Hack-Interface) (1 used up)
-- [Electronic Lockpick](Electronic-Lockpick) (1 used up)
+- [Electronic Lock Pick Kit](Electronic-Lock-Pick-Kit) (1 used up)
 
 ## Scrap
 

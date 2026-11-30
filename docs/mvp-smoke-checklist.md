@@ -135,7 +135,7 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
     - **Defences, Keypads and Plot Poles**:
       - Defences (`LargeFrame`, `Door`, `MetalGate`): Press **F** on an unlocked door/gate to swing it open (+90 deg rotation) with 5-second auto-latch closing.
       - Keypad security: Hold `Keypad` item and press **F** on defence: installs keypad and opens 12-key Keypad UI to set 4-digit code. Interacting with locked defence opens Keypad UI: enter 4-digit code with mouse/numpad, press `>` (Enter); correct code grants access and swings door open for 5 seconds; wrong code plays error sound.
-      - `LockBreaker` & `HackDevice`: Hold `LockBreaker` on locked door -> 10s break action removes lock. Hold `HackDevice` on keypad -> 8s bypass timer swings door open.
+      - `LockBreaker` & `HackDevice`: `LockpickKit` or `LockBreaker` at a locked door -> the pin tumbler minigame; opened, the lock is left whole and its key still fits. `Screwdriver` -> the forcing minigame; the lock never works again. Hold `HackDevice` on keypad -> 8s bypass timer swings door open.
       - `PlotPole`: Placing `PlotPole` creates 20m claimed territory colshape: entering displays `PLOTPOLEENT` action text; leaving displays `PLOTPOLEEXT`.
       - Tweaking (#133, step 36): building a defence or constructing an item on the ground opens the tweak pad.
 22. **Staff & Ops** (#41, #42, #43, #44). Give A level 4 (`UPDATE accounts SET admin_level = 4 WHERE name = 'A'`,

@@ -308,7 +308,6 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/19632_firewood1.png) | [Fogueira](Campfire) | 5 |
 | ![](images/items/20270_power_supply.png) | [Fonte de alimentação](Power-Supply) | 1 |
 | ![](images/items/19908_a51building2grgdoor.png) | [Garage Door](Garage-Door) | 14 |
-| ![](images/items/20281_lockpick.png) | [Gazua eletrónica](Electronic-Lockpick) | 2 |
 | ![](images/items/20204_generator.png) | [Gerador](Generator) | 8 |
 | ![](images/items/19554_beanie1.png) | [Gorro](Beanie) | 1 |
 | ![](images/items/19066_santahat3.png) | [Gorro de Natal](Christmas-Hat) | 1 |
@@ -322,6 +321,8 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/19273_keypadnondynamic.png) | [Interface de dados](Data-Interface) | 1 |
 | ![](images/items/20279_hack_device.png) | [Interface de hacking](Hack-Interface) | 1 |
 | ![](images/items/19998_cutscenelighterfl.png) | [Isqueiro](Lighter) | 1 |
+| ![](images/items/20281_lockpick.png) | [Kit de gazuas eletrónico](Electronic-Lock-Pick-Kit) | 2 |
+|  | [Kit de gazuas manual](Manual-Lock-Pick-Kit) | 2 |
 | ![](images/items/20257_locksmith_kit.png) | [Kit de serralheiro](Locksmith-Kit) | 3 |
 | ![](images/items/20296_medkit.png) | [Kit médico](Medkit) | 1 |
 | ![](images/items/18641_flashlight1.png) | [Lanterna](Flashlight) | 2 |

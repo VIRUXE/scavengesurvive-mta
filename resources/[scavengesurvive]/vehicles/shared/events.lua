@@ -57,3 +57,7 @@ addEvent("customModelsChanged", false) -- fired by the model resources on every 
 addEvent("vehiclePushStarted", true) -- the push was allowed (source: the vehicle); args: top speed m/s, +1/-1
 addEvent("vehiclePushStopped", true) -- the push is over (source: the player)
 addEvent("vehicleSpotsChanged", true) -- vehicle spawn points around a dev-level staff member on duty (server/overlay.lua)
+-- the ignition (server/ignition.lua, client/ignition.lua)
+addEvent("ignitionWorkRequested", true) -- client to server: the choice made ("wires", "bust", "start", "restore")
+addEvent("ignitionChoiceAsked", true) -- server to client: the options, on the vehicle
+addEvent("uiListActionSelected", false) -- local, from the ui kit
