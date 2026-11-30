@@ -505,6 +505,7 @@ CREATE TABLE IF NOT EXISTS `vehicles` (
   `health` float NOT NULL DEFAULT 1000,
   `fuel` float NOT NULL DEFAULT 0,
   `locked` tinyint(1) NOT NULL DEFAULT 0,
+  `handbrake` tinyint(1) DEFAULT NULL,
   `key_code` int(11) DEFAULT NULL,
   `keypad_code` char(4) DEFAULT NULL,
   `trailer_id` int(11) DEFAULT NULL,

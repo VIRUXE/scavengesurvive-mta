@@ -14,6 +14,8 @@ return function(kit)
     local TELL_Y = Y + 35
     local TELL_X = { MID - 16, MID, MID + 16 }
     local TELLTALES = { "chk", "fuel", "lgt" }
+    local QUAD_X = { MID - 24, MID - 8, MID + 8, MID + 24 } -- a quad has a handbrake as well
+    local QUAD_TELLTALES = { "chk", "fuel", "lgt", "hbk" }
     local BRIGHT = tocolor(196, 196, 204, 255) -- polished pod rims
 
     -- the bracket: a plate between the pods, the pods' housings standing proud of it
@@ -92,7 +94,11 @@ return function(kit)
         drawSpeedo(f)
         drawTacho(f)
         drawFuel(f)
-        L.telltales(f, TELLTALES, TELL_X, TELL_Y)
+        if f.vt and f.vt.uname == "Quad" then
+            L.telltales(f, QUAD_TELLTALES, QUAD_X, TELL_Y)
+        else
+            L.telltales(f, TELLTALES, TELL_X, TELL_Y)
+        end
         L.ignition(f, X - 20, Y + H - 17.5)
     end
 

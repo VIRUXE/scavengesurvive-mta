@@ -26,6 +26,7 @@ Left to right under the small gauges, each a symbol as on a real dashboard. A la
 | fuel pump | amber | the tank is at 15 % or less; red at 5 % or less or empty |
 | headlamp | green | the headlights are on |
 | door | green / red | always lit: green when the doors are unlocked, red when they are locked |
+| handbrake | red | the handbrake is set ([Vehicles](Vehicles#the-handbrake)); flashes if the vehicle moves with it on. Cars, trucks and quads only |
 
 The thresholds are the ones that matter when you drive: under 450 health the engine can cut out at speed, at 300 or less it will not start, under 10 % the battery will not turn it over. See [Vehicles](Vehicles), [Fuel](Fuel) and [Car Batteries & Starters](Car-Batteries-and-Starters).
 
@@ -58,7 +59,7 @@ When the engine dies under you, the rev needle drops, the engine lamp lights for
 
 Each has the ignition switch at its left end and lights up with the key like the car's.
 
-- **Motorbikes**: two chrome pods on a bracket. The speedometer with its digital readout in the large one, the rev counter in the small one, and between them the fuel level as a row of eight LCD bars (the last bar turns red and blinks at 15 % or less) over three lamps: engine, fuel and headlamp. A bike has no door lamp and no voltmeter.
+- **Motorbikes**: two chrome pods on a bracket. The speedometer with its digital readout in the large one, the rev counter in the small one, and between them the fuel level as a row of eight LCD bars (the last bar turns red and blinks at 15 % or less) over three lamps: engine, fuel and headlamp. A bike has no door lamp and no voltmeter; a quad adds the handbrake lamp as a fourth.
 - **Boats**: a navy helm console with a brass rim and white-faced dials. The log on the left reads **knots**, its scale following the boat's top speed; the rev counter is on the right. Between them a compass strip slides under a fixed red line (`N`, `E`, `S`, `W` and the tens of degrees between: `3` is 30 degrees), over the fuel gauge and the engine, fuel and headlamp lamps.
 - **Helicopters**: a flat panel. A compass strip runs over five instruments: airspeed in knots (0 to 120, green in the normal range), the artificial horizon (blue sky over brown ground, tilting against your bank and sinking as the nose rises), the altimeter in feet above sea level (the long hand turns once per 1,000 ft, the short one once per 10,000 ft, with the figure in digits), vertical speed in thousands of feet a minute (level at nine o'clock, up for a climb), and rotor speed in percent with a green band from 90 to 110. On the right the fuel gauge sits over a panel of captions: `ENG`, `FUEL`, `LTS` and `DOOR` light like the car's lamps, and `ROTOR` flashes red while the engine runs and the rotor turns under 80 %, too slowly to fly.
 - **Planes**: the same panel with airspeed to 180 knots, the horizon, the altimeter, a directional gyro (the compass card turns under a fixed aircraft) and vertical speed. On the right the fuel gauge and an engine rev gauge, which rises on the throttle, sit over the captions; `GEAR` is green while the undercarriage is down and dark with it up.

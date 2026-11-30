@@ -483,6 +483,43 @@ addCommandHandler("vehiclespots", function()
     vShown = not vShown
     outputChatBox(" >  Vehicle spawn points " .. (vShown and "shown" or "hidden"), 255, 255, 0)
 end)
+-- The driver's handbrake: a tap of the handbrake key (Space) at a standstill sets or releases it for good (the state
+-- is the vehicle's, server/main.lua); held, or at speed, it is GTA's own handbrake as ever. While one is set the
+-- driver's wheels stay locked, so driving off with it on drags.
+local HANDBRAKE_TAP_MS = 300
+local HANDBRAKE_STILL = 2.5 / 50
+local handbrakeDownAt = nil
+local function drivenVehicle()
+    local v = getPedOccupiedVehicle(localPlayer)
+    return v and getVehicleController(v) == localPlayer and v or nil
+end
+bindKey("handbrake", "down", function()
+    handbrakeDownAt = getTickCount()
+end)
+bindKey("handbrake", "up", function()
+    local at = handbrakeDownAt
+    handbrakeDownAt = nil
+    local v = drivenVehicle()
+    if not v or not at or getTickCount() - at > HANDBRAKE_TAP_MS or not getElementData(v, "vehicles.id") then
+        return
+    end
+    local vx, vy = getElementVelocity(v)
+    if vx * vx + vy * vy <= HANDBRAKE_STILL * HANDBRAKE_STILL then
+        triggerServerEvent("handbrakeToggleRequested", localPlayer)
+    end
+end)
+local brakeForced = false
+addEventHandler("onClientPreRender", root, function()
+    local v = drivenVehicle()
+    local want = v ~= nil and getElementData(v, "vehicles.handbrake") == 1
+    if want then
+        setPedControlState(localPlayer, "handbrake", true) -- every frame: a release of the key would clear it
+    elseif brakeForced then
+        setPedControlState(localPlayer, "handbrake", false)
+    end
+    brakeForced = want
+end)
+
 
 local function vStateText(s)
     if s.state == "ready" then

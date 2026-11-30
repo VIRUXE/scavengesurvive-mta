@@ -99,7 +99,7 @@ M.BUTTON_LABELS = {
 --   supports = { [capability] = true },   -- eat, drink, openbag, wearbag, special, holster, reload, unload, give,
 --                                         -- removebag, uncuff, trunk, repair, engine, lights, doors, radio
 -- }
--- keys = { interact, putaway, drop, inventory, reload, engine, lights, doors, radio, hitch, glovebox, bay,
+-- keys = { interact, putaway, drop, inventory, reload, engine, lights, doors, handbrake, radio, hitch, glovebox, bay,
 -- goggles } (display
 -- names; bay is the engine key, E: bonnet, cowl and the engine's parts)
 -- Returns { { key = "F", text = "Open Trunk" }, ... } in upstream order.
@@ -128,6 +128,9 @@ function M.lines(ctx, keys)
         add("engine", tr("Toggle engine"), "engine")
         add("lights", tr("Toggle lights"), "lights")
         add("doors", tr("Toggle locks"), "doors")
+        if ctx.handbrake then
+            add("handbrake", tr("(Tap) Handbrake"), "handbrake")
+        end
         add("radio", ctx.held and ctx.held.isWeapon and tr("(Hold) Open radio") or tr("Open radio"), "radio")
         -- not an upstream line: its trailer key (KEY_ACTION, vehicle/trailer.pwn) went unlisted
         if ctx.hitch then
