@@ -126,6 +126,7 @@ return {
     playerZoneLeft = false,
     mapsBuilt = false,
     lockToggleRequested = true,
+    handbrakeToggleRequested = true,
     holdActionCancelRequested = true,
     vehicleHoldStopped = true,
     lugnutsStarted = true,

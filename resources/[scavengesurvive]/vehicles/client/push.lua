@@ -146,6 +146,53 @@ local function holdParked()
     end
 end
 
+-- The handbrake. GTA lets an empty car creep down a slope it was left on, and a restart of this resource sets it
+-- off again: a Journey parked on a hillside ended up at the water (2026-11-30). The client that syncs an empty
+-- road vehicle standing on its wheels acts on it ten times a second, by the state the driver left it in
+-- (vehicles.handbrake, server/main.lua):
+-- - never touched (false): what speed it has is taken away while that is under CREEP; one rammed or rolling faster
+--   keeps going until it has slowed to that;
+-- - set (1): it holds against anything slower than BRAKED, and slows what is faster at once; a vehicle on a rope or
+--   a tow truck's hook is dragged, slowed but not stopped, as locked wheels would;
+-- - released (0): GTA's own physics, it rolls.
+-- Never while it is pushed or afloat.
+local CREEP = 1.0 * UNIT
+local BRAKED = 3.0 * UNIT
+local BRAKE_DRAG, TOW_DRAG = 0.8, 0.93 -- the share of its speed a sliding / a towed vehicle keeps per tick
+local HANDBRAKE_TYPES = { Automobile = true, ["Monster Truck"] = true, Quad = true, Trailer = true }
+setTimer(function()
+    for _, v in ipairs(getElementsByType("vehicle", root, true)) do
+        if
+            HANDBRAKE_TYPES[getVehicleType(v)]
+            and isElementSyncer(v)
+            and not held[v]
+            and not isElementFrozen(v)
+            and isEmpty(v)
+            and isVehicleOnGround(v)
+            and not getElementData(v, "vehicles.pushedBy")
+            and not isElementAttached(v)
+            and not afloat(v)
+        then
+            local brake = getElementData(v, "vehicles.handbrake")
+            local towed = getVehicleTowingVehicle(v) or isRopeTowed(v)
+            local vx, vy, vz = getElementVelocity(v)
+            local flat = vx * vx + vy * vy
+            if brake == 1 then
+                if towed or flat >= BRAKED * BRAKED then
+                    local k = towed and TOW_DRAG or BRAKE_DRAG
+                    setElementVelocity(v, vx * k, vy * k, vz)
+                elseif flat > 0 then
+                    setElementVelocity(v, 0, 0, vz)
+                    setElementAngularVelocity(v, 0, 0, 0)
+                end
+            elseif brake ~= 0 and not towed and flat > 0 and flat < CREEP * CREEP and math.abs(vz) < CREEP then
+                setElementVelocity(v, 0, 0, vz)
+                setElementAngularVelocity(v, 0, 0, 0)
+            end
+        end
+    end
+end, 100, 0)
+
 local function endPush(tell)
     if not push then
         return
@@ -326,14 +373,18 @@ function pushActions(heldUname)
                 local vehicleType = exports.data:vehicleType(getElementData(v, "vehicles.type"))
                 local name = vehicleType and lang.text(vehicleType.name) or getVehicleName(v)
                 local id = "vehicle:" .. tostring(getElementData(v, "vehicles.id")) .. ":"
-                if canPush then
-                    actions[#actions + 1] = {
-                        id = id .. "push",
-                        label = lang.text("Push") .. " · " .. name,
-                        event = "vehiclePushRequested",
-                        target = v,
-                    }
-                end
+                -- one too heavy for this character's Strength is still listed: choosing it says why (the server's
+                -- PUSH_TOO_HEAVY toast) where a missing entry read as a bug
+                actions[#actions + 1] = {
+                    id = id .. "push",
+                    label = lang.text("Push")
+                        .. " · "
+                        .. name
+                        .. (canPush and "" or " · " .. lang.text("too heavy"))
+                        .. (getElementData(v, "vehicles.handbrake") == 1 and " · " .. lang.text("handbrake on") or ""),
+                    event = "vehiclePushRequested",
+                    target = v,
+                }
                 -- at the rear the interact key alone would have opened the trunk: it joins the list (as with towing)
                 if vlogic.isRear(angle) and getElementData(v, "vehicles.containerId") then
                     actions[#actions + 1] = {

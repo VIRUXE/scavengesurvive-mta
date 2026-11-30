@@ -90,6 +90,7 @@ local SUPPORTS = {
     engine = true, -- Y in the driver seat (engineToggleRequested)
     lights = true, -- N (lightsToggleRequested)
     doors = true, -- 2 (lockToggleRequested)
+    handbrake = true, -- Space tapped at a standstill (handbrakeToggleRequested)
     trunk = true, -- F at a vehicle's rear (nearTrunkHint)
 }
 
@@ -189,6 +190,7 @@ local function refreshKeys()
         engine = "Y",
         lights = "N",
         doors = controlKey("sub_mission", "2", "2"),
+        handbrake = controlKey("handbrake", "space", "space"),
         radio = "R",
         hitch = controlKey("vehicle_secondary_fire", "lctrl", "lctrl"),
     }
@@ -796,6 +798,13 @@ local function combinationLockHint(held)
 end
 
 local function drawKeyActions(driver)
+-- the driver's vehicle has a handbrake to set: a car, truck or quad
+local function handbrakeFitted()
+    local vehicle = getPedOccupiedVehicle(localPlayer)
+    local kind = vehicle and getVehicleType(vehicle)
+    return kind == "Automobile" or kind == "Monster Truck" or kind == "Quad"
+end
+
     local held = state.held
     local isCalibreWep = held and held.category == "weapon" and held.calibre ~= nil and not held.liquid or false
     local itemDist = not held and exports.items:nearestItemDistance() or false
@@ -822,6 +831,7 @@ local function drawKeyActions(driver)
         knockedOut = getElementData(localPlayer, "character.knockedOut") == true,
         driver = driver,
         hitch = driver and state.hitch or false,
+        handbrake = driver and handbrakeFitted(),
         glovebox = vehicleHasFrontGlovebox(),
         held = held and { uname = held.uname, category = held.category, isWeapon = isCalibreWep },
         crowbarTarget = crowbarName,

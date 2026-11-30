@@ -162,6 +162,8 @@ return function(ctx)
         PART_SLOT_TAKEN = "There is a part there already. Take it off with a Ratchet first",
         PART_MISSING = "There is no part left there to take off",
         PART_WRENCH = "Hold a Ratchet to take a body part off",
+        PUSH_TOO_HEAVY = "Too heavy to push. A higher Strength skill moves heavier vehicles.",
+        PUSH_HANDBRAKE = "The handbrake is on. Get in and release it first.",
         PART_REMOVED = "Body part taken off",
         PART_INSTALLED = "Body part fitted loosely, tighten it with a Ratchet or it will shake off",
         PART_SECURED = "Body part tightened",

@@ -27,6 +27,7 @@ M.LAMPS = {
     { key = "chk", label = "CHK", colour = AMBER },
     { key = "lgt", label = "LGT", colour = GREEN },
     { key = "dor", label = "DOR", colour = GREEN },
+    { key = "hbk", label = "BRK", colour = RED },
 }
 M.RED = RED
 -- the low-fuel lamp: the pump tell-tale in the middle of the row
@@ -196,7 +197,7 @@ function M.lit(mode, now)
 end
 
 -- The lamps for a vehicle state: s = { bay, battery (percent, nil: none fitted), alternator (false: bad), engine,
--- lights, health, fuel, maxFuel, locked }. Returns key -> { mode, colour (nil: the lamp's own) }.
+-- lights, health, fuel, maxFuel, locked, handbrake, kmh }. Returns key -> { mode, colour (nil: the lamp's own) }.
 function M.lamps(s)
     local out = { fuel = { mode = "off" } }
     for _, lamp in ipairs(M.LAMPS) do
@@ -228,6 +229,11 @@ function M.lamps(s)
     end
     if s.lights then
         out.lgt.mode = "on"
+    end
+    -- BRK is the handbrake the driver set (vehicles.handbrake): steady at a standstill, flashing while the vehicle
+    -- moves with it on
+    if s.handbrake then
+        out.hbk.mode = (s.kmh or 0) > 3 and "fast" or "on"
     end
     -- DOR is the door lock: lit green while the doors are open to anyone, red while they are locked
     out.dor = { mode = "on", colour = s.locked and RED or GREEN }

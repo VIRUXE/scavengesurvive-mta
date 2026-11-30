@@ -123,7 +123,7 @@ local USED_TICK_MS = 300000
 local GLOVEBOX_LOOT = "vehicle_glovebox" -- loot table of a fresh vehicle's glovebox (small items only)
 
 local SELECT_VEHICLES = "SELECT v.id, v.spawn_id, v.type_uname, v.model, v.x, v.y, v.z, v.rx, v.ry, v.rz, v.colors, "
-    .. "v.health, v.fuel, v.locked, v.damage, v.carmour, v.gas_bottles, v.key_code, v.keypad_code, "
+    .. "v.health, v.fuel, v.locked, v.handbrake, v.damage, v.carmour, v.gas_bottles, v.key_code, v.keypad_code, "
     .. "v.trailer_id, v.towbar, v.rope_tow_id, v.left_spawn, "
     .. "v.battery, v.battery_since, v.battery_state, v.battery_capacity, v.starter, "
     .. "v.starter_state, v.sunk, v.last_used_at, "
@@ -544,6 +544,9 @@ local function create(row, fresh)
     setElementData(v, "vehicles.type", row.type_uname, "broadcast", "deny")
     setElementData(v, "vehicles.fuel", tonumber(row.fuel) or 0, "broadcast", "deny")
     setElementData(v, "vehicles.locked", lockState, "broadcast", "deny")
+    -- the driver's handbrake: false never set (the clients' automatic hold), 1 set, 0 released
+    local brake = row.handbrake ~= nil and row.handbrake ~= false and tonumber(row.handbrake) or nil
+    setElementData(v, "vehicles.handbrake", brake or false, "broadcast", "deny")
 
     local lockType = exports.data:vehicleType(row.type_uname)
     if row.keypad_code and row.keypad_code ~= "" and not (lockType and lockType.door) then
@@ -560,6 +563,7 @@ local function create(row, fresh)
         uname = row.type_uname,
         fuel = tonumber(row.fuel) or 0,
         locked = lockState,
+        handbrake = brake,
         keyCode = row.key_code and tonumber(row.key_code) or nil,
         keypad = row.keypad_code or nil, -- a walk-in door's keypad: "" installed, no code yet; "1234" its code
         trailerId = row.trailer_id and tonumber(row.trailer_id) or nil,
@@ -1572,6 +1576,27 @@ net.handler("lockToggleRequested", function(player)
     setElementData(v, "vehicles.locked", inf.locked, "broadcast", "deny")
     db.exec("UPDATE vehicles SET locked = ? WHERE id = ?", { inf.locked, inf.id })
     log.event("vehicle.lockToggled", vehicleLine(v, { player = player, locked = inf.locked, via = "inside" }))
+end, { rate = 3 })
+
+-- Handbrake toggle (the driver's tap of the handbrake key at a standstill): set holds the vehicle, released lets it
+-- roll as GTA has it; one nobody ever touched keeps the clients' automatic hold (client/push.lua)
+local HANDBRAKE_TYPES = { Automobile = true, ["Monster Truck"] = true, Quad = true }
+local HANDBRAKE_STILL = 2.5 / 50 -- the push rules' standstill, GTA velocity units
+net.handler("handbrakeToggleRequested", function(player)
+    local v = getPedOccupiedVehicle(player)
+    local inf = v and info[v]
+    if not inf or getVehicleController(v) ~= player or not HANDBRAKE_TYPES[getVehicleType(v)] then
+        return
+    end
+    local vx, vy = getElementVelocity(v)
+    if vx * vx + vy * vy > HANDBRAKE_STILL * HANDBRAKE_STILL then
+        return
+    end
+    inf.handbrake = inf.handbrake == 1 and 0 or 1
+    setElementData(v, "vehicles.handbrake", inf.handbrake, "broadcast", "deny")
+    db.exec("UPDATE vehicles SET handbrake = ? WHERE id = ?", { inf.handbrake, inf.id })
+    toast(player, inf.handbrake == 1 and lang.textFor(player, "Handbrake on") or lang.textFor(player, "Handbrake off"))
+    log.event("vehicle.handbrakeToggled", vehicleLine(v, { player = player, handbrake = inf.handbrake }))
 end, { rate = 3 })
 
 -- Trailers (upstream vehicle/trailer.pwn): the driver of a vehicle with a hitch toggles it with upstream's KEY_ACTION

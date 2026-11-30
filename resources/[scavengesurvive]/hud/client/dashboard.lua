@@ -136,6 +136,7 @@ return function(ctx)
             acc = getElementData(vehicle, "vehicles.acc") == true,
             lights = getVehicleOverrideLights(vehicle) == 2,
             locked = (tonumber(getElementData(vehicle, "vehicles.locked")) or 0) ~= 0,
+            handbrake = getElementData(vehicle, "vehicles.handbrake") == 1,
             health = getElementHealth(vehicle),
             fuel = tonumber(getElementData(vehicle, "vehicles.fuel")) or 0,
             maxFuel = vt and vt.maxFuel or 0,
@@ -375,7 +376,38 @@ return function(ctx)
             rect(cx + 1.8, cy - 4.4, 1.8, t, col)
         end
 
-        local ICONS = { bat = batteryIcon, chk = engineIcon, lgt = lightIcon, dor = doorIcon, fuel = fuelIcon }
+        -- the parking brake symbol: a ring with an exclamation mark in it, a bracket of an arc either side
+        local function brakeIcon(cx, cy, col)
+            local function arc(r, from, to)
+                local steps = 5
+                for i = 0, steps - 1 do
+                    local a1 = math.rad(from + (to - from) * i / steps)
+                    local a2 = math.rad(from + (to - from) * (i + 1) / steps)
+                    stroke(
+                        cx + math.cos(a1) * r,
+                        cy + math.sin(a1) * r,
+                        cx + math.cos(a2) * r,
+                        cy + math.sin(a2) * r,
+                        col,
+                        0.8
+                    )
+                end
+            end
+            arc(3.2, 0, 360)
+            arc(5.6, 130, 230)
+            arc(5.6, -50, 50)
+            rect(cx - 0.4, cy - 1.8, 0.8, 2.2, col)
+            rect(cx - 0.4, cy + 0.9, 0.8, 0.8, col)
+        end
+
+        local ICONS = {
+            bat = batteryIcon,
+            chk = engineIcon,
+            lgt = lightIcon,
+            dor = doorIcon,
+            fuel = fuelIcon,
+            hbk = brakeIcon,
+        }
 
         -- whether lamp `key` shows lit in frame f and in which colour, a performance's shot laid over its state
         local function lampShows(f, key)
