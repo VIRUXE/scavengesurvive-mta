@@ -116,6 +116,8 @@ return function(ctx)
         IGN_SPARK = "The wires spark. Twist them again",
         IGN_BUSTDONE = "Ignition forced. Any Screwdriver starts it now, and no key ever will",
         IGN_HOTWIRED = "Hotwired. Twist the wires to start it from now on",
+        IGN_CUTTING = "Cutting a key to the ignition barrel...",
+        KEY_CRAFTED_HOTWIRED = "Key cut. It will not start the engine until the wiring is put back",
         IGN_RESTORED = "The wiring is back as it was. A key works again",
         IGN_FUSED = "A fuse blew in this loom. Give it a few minutes",
         IGN_NEED_COVER = "You need a Screwdriver in hand to pry the column cover off",

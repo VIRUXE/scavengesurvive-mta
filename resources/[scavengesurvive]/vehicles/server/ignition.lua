@@ -115,6 +115,76 @@ return function(ctx)
         return true
     end
 
+    -- A Locksmith Kit at the barrel, from the driver's seat: three seconds, the kit becomes one new key for the whole
+    -- vehicle, and every key cut before stops fitting. A hotwired ignition stays hotwired (the key will not start it
+    -- until the wiring is put back); a door lock that was forced stays forced.
+    local CUT_MS = 3000
+    local cutting = {} -- player -> timer
+    local function cutKey(player, vehicle, inf, held)
+        local ok, err = ign.canRekey(inf.lockGrade, inf.ignition, true)
+        if not ok then
+            return toast(player, err)
+        end
+        if cutting[player] and isTimer(cutting[player]) then
+            return
+        end
+        toast(player, "IGN_CUTTING")
+        cutting[player] = setTimer(function()
+            cutting[player] = nil
+            local cur = isElement(player) and exports.items:getHeld(player)
+            local cid = cur and exports.character:getCharacterId(player)
+            if not cid or cur.id ~= held.id or not isElement(vehicle) or info[vehicle] ~= inf then
+                return
+            end
+            if getPedOccupiedVehicle(player) ~= vehicle or getVehicleController(vehicle) ~= player then
+                return
+            end
+            local vt = exports.data:vehicleType(inf.uname)
+            local code = math.random(100000, 999999)
+            local keyData = { code = code, model = vt and vt.model or getElementModel(vehicle) }
+            -- the kit goes and the key arrives in one transaction, as at the door (server/main.lua)
+            db.call("item_replace_held", { cid, cur.id, "Key", toJSON(keyData) }, function(res)
+                if not res or not res.ok then
+                    log.event(
+                        "vehicle.keyCut",
+                        vehicleLine(vehicle, { player = player, via = "barrel", ok = false, code = res and res.code }),
+                        "warn"
+                    )
+                    return toast(player, res and res.code or "DB_ERROR")
+                end
+                local keyId = res.payload.item_id
+                log.event(
+                    "item.destroyed",
+                    { player = player, item_id = cur.id, uname = cur.uname, reason = "used", ok = true }
+                )
+                log.event(
+                    "item.created",
+                    { player = player, item_id = keyId, uname = "Key", source = "locksmith", ok = true }
+                )
+                triggerEvent("itemDestroyed", resourceRoot, cur.id)
+                triggerEvent("itemCreated", resourceRoot, keyId)
+                if isElement(vehicle) and info[vehicle] == inf then
+                    inf.keyCode = code
+                    if inf.lockGrade ~= vlogic.GRADE_BUSTED then
+                        inf.lockGrade = vlogic.GRADE_KIT
+                    end
+                    db.exec(
+                        "UPDATE vehicles SET key_code = ?, lock_grade = ? WHERE id = ?",
+                        { code, inf.lockGrade, inf.id }
+                    )
+                    log.event(
+                        "vehicle.keyCut",
+                        vehicleLine(vehicle, { player = player, via = "barrel", item_id = keyId })
+                    )
+                end
+                if isElement(player) then
+                    exports.items:setHeld(player, { id = keyId, uname = "Key", hp = 5, data = keyData })
+                    toast(player, inf.ignition == ign.HOTWIRED and "KEY_CRAFTED_HOTWIRED" or "KEY_CRAFTED")
+                end
+            end)
+        end, CUT_MS, 1)
+    end
+
     -- What the hands can do at an ignition that will not turn, by what they hold: nil when nothing, one piece of
     -- work to begin at once, or a list for the driver to choose from.
     local function workFor(vehicle, inf, uname)
@@ -192,6 +262,9 @@ return function(ctx)
             local what, code = ign.turn(inf.ignition, has, uname)
             if what == "start" then
                 return crank()
+            end
+            if uname == "LocksmithKit" then
+                return cutKey(player, vehicle, inf, held)
             end
             local work = workFor(vehicle, inf, uname)
             if type(work) == "table" then
