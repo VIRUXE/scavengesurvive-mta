@@ -40,7 +40,8 @@ end
 
 -- Which dashboard a vehicle type's driver sees (hud/client/dashboards/<name>.lua), nil for none: a vehicle with no
 -- engine or no tank (a bicycle, a trailer) has no instruments. A type names its own with `dash` (a sports car:
--- dash = "sports"), else its category decides. Trucks share the car's cluster until they have one of their own.
+-- dash = "sports"; likewise "classic", "offroad", "truck", "plant", "tank", "scooter", "quad", "hovercraft" and
+-- "jet"), else its category decides: an ordinary car, van or pickup has the standard cluster.
 M.DESIGN_BY_CATEGORY = {
     car = "standard",
     truck = "standard",
@@ -49,11 +50,36 @@ M.DESIGN_BY_CATEGORY = {
     helicopter = "helicopter",
     plane = "plane",
 }
+-- The types (data's unames) that have a design of their own instead of their category's. The list lives here, not
+-- as a `dash` field in data: data is included by most resources, so restarting it restarts them all.
+local OWN_DESIGN = {
+    sports = "Infernus Cheetah Turismo Banshee Bullet SuperGT Comet ZR350 Jester Elegy Sultan Uranus Flash "
+        .. "Euros Alpha Phoenix Buffalo Hotring HotringA HotringB",
+    truck = "Linerunner Truckfort Roadpain Flatbed Yankee Dumper Packer Barracks DFT30 CementTruck "
+        .. "Trashmaster Petrol Bus Coach SchoolBus Firetruck FiretruckLA Benson Mule Securicar Enforcer "
+        .. "TowTruck Boxville BoxBurg Duneride",
+    plant = "Tractor Combine Dozer Forklift Mower Sweeper Tug Baggage Caddy Kart Steamroll",
+    classic = "Hermes Hustler Broadway Hotknife Tornado Voodoo Oceanic Glendale GlendaleBeater Savanna "
+        .. "Blade Remington Buccaneer Slamvan Walton",
+    offroad = "Mesa Patriot Sandking Rancher RancherLure FbiRancher Ranger Bandito BfInject Monster "
+        .. "MonsterA MonsterB Huntley Landstalker",
+    tank = "Rhino APC30 SWAT",
+    jet = "Hydra Shamal AT400 Andromada",
+    scooter = "Faggio Pizzaboy",
+    quad = "Quad",
+    hovercraft = "Vortex",
+}
+M.DESIGN_BY_TYPE = {}
+for design, unames in pairs(OWN_DESIGN) do
+    for uname in unames:gmatch("%S+") do
+        M.DESIGN_BY_TYPE[uname] = design
+    end
+end
 function M.design(vt)
     if not vt or vt.noEngine or (vt.maxFuel or 0) <= 0 then
         return nil
     end
-    return vt.dash or M.DESIGN_BY_CATEGORY[vt.category]
+    return vt.dash or M.DESIGN_BY_TYPE[vt.uname] or M.DESIGN_BY_CATEGORY[vt.category]
 end
 
 -- Marine and flight units: knots from km/h, feet from metres, feet per minute from an element's z velocity.
@@ -97,6 +123,14 @@ function M.propShare(engine, throttle, brake)
         return 0
     end
     return throttle and 0.88 or brake and 0.22 or 0.45
+end
+
+-- A jet engine's thrust as a share of its gauge: idling, opened up on the throttle, pulled back on the brake.
+function M.thrustShare(engine, throttle, brake)
+    if not engine then
+        return 0
+    end
+    return throttle and 1 or brake and 0.15 or 0.3
 end
 
 -- The speedometer's full scale for a handling top speed: rounded up to a step, never under 120 or over 320.
