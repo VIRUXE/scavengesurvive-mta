@@ -81,6 +81,7 @@
     <export function="tryGasMount" type="client"/>
     <export function="nearbyFuelCap" type="client"/>
     <export function="tryRefuel" type="client"/>
+    <export function="tripVehicleAlarm" type="server"/>
     <export function="nearbyWeldTarget" type="client"/>
     <export function="isAttachable" type="client"/>
     <export function="beginAttach" type="client"/>

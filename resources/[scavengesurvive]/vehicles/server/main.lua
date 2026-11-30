@@ -1507,9 +1507,12 @@ lockwork.startEngine = function(player, v, inf)
     end
     setVehicleEngineState(v, true)
     engineCranked(player, v, false)
-    if lockwork.alarm then
-        lockwork.alarm.stop(v) -- a running engine silences the alarm
-    end
+end
+
+-- Staff and live checks: sets a vehicle's alarm off, whatever its odds (false when it has none fitted, has no
+-- current, or is ringing already).
+function tripVehicleAlarm(vehicle)
+    return isElement(vehicle) and info[vehicle] and lockwork.alarm.trip(vehicle, "immobiliser") or false
 end
 
 -- a twist of hotwired wires that only sparks: the battery pays for it
