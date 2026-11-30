@@ -446,7 +446,8 @@ function startSession(player, spec)
     return true
 end
 
--- Forcing a lock with a Screwdriver (shared/logic/force.lua). spec: { lockKey, level (1..4), title, element, x, y, z }.
+-- Forcing a lock with a Screwdriver (shared/logic/force.lua).
+-- spec: { lockKey, level (1..4), title, element, x, y, z, tool (uname, "Screwdriver" unless given) }.
 -- Ends through lockpickSessionEnded like a pick, the result "forced", "spent" (the tip gave out first), "cancelled"
 -- or "invalid". Returns true, or false and BUSY, NO_TOOL, WALL.
 function startForce(player, spec)
@@ -462,7 +463,8 @@ function startForce(player, spec)
         end
     end
     local held = exports.items:getHeld(player)
-    if not held or held.uname ~= "Screwdriver" or isPedDead(player) then
+    -- spec.tool: what forces this lock (a Crowbar on a crate's hasp); a Screwdriver unless said
+    if not held or held.uname ~= (spec.tool or "Screwdriver") or isPedDead(player) then
         return false, "NO_TOOL"
     end
     local x, y, z = getElementPosition(player)
@@ -661,7 +663,7 @@ function startWires(player, spec)
         player,
         tostring(spec.title or ""),
         spec.mode,
-        wires.shown(loom, exports.character:getSkill(player, "Hotwiring")),
+        wires.shown(loom, exports.character:getSkill(player, "Hotwiring"), spec.mode == "restore"),
         joined,
         wires.FUSES
     )

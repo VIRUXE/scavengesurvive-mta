@@ -2879,7 +2879,11 @@ do
     local function startLockPick(player, vehicle, held, title)
         local inf = info[vehicle]
         local keypad = inf.keypad or ""
-        local ok, err = vlogic.canPickLock(inf.locked, held.uname, keypad ~= "")
+        local vt = exports.data:vehicleType(inf.uname)
+        -- an electronic keypad sits on a walk-in door and only yields to the Electronic kit; a doorless vehicle's
+        -- code is its chain's combination padlock, which is a mechanical lock like any other
+        local electronic = keypad ~= "" and vt and vt.door == true
+        local ok, err = vlogic.canPickLock(inf.locked, held.uname, electronic)
         if not ok then
             if err ~= "NOT_LOCKED" then
                 toast(player, err)
@@ -2889,7 +2893,6 @@ do
         if activeActions[player] or not lockpickRunning() then
             return
         end
-        local vt = exports.data:vehicleType(inf.uname)
         local doorless = vlogic.isDoorless(getElementModel(vehicle), vt and vt.notLockable)
         local key = "veh:" .. tostring(inf.id)
         local x, y, z = getElementPosition(vehicle)

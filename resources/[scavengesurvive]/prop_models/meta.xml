@@ -146,6 +146,9 @@
     <file src="files/lock_chain.col"/>
     <file src="files/lock_chain.dff"/>
     <file src="files/lock_chain.txd"/>
+    <file src="files/manual_lockpick_kit.col"/>
+    <file src="files/manual_lockpick_kit.dff"/>
+    <file src="files/manual_lockpick_kit.txd"/>
     <file src="files/lockpick.col"/>
     <file src="files/lockpick.dff"/>
     <file src="files/lockpick.txd"/>
