@@ -52,7 +52,6 @@ return {
     defenceBuildRequested = true,
     keypadSubmitted = true,
     keypadInstallRequested = true,
-    lockBreakRequested = true,
     deviceHackRequested = true,
     itemTweakRequested = true,
     itemTweakStarted = true,
