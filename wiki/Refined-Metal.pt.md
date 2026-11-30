@@ -29,7 +29,8 @@ Não aparece como saque.
 - [Large Frame](Large-Frame) (4 gastos)
 - [Painel metálico](Metal-Panel-MetalFrame) (4 gastos)
 - [Cilindro de gás](Gas-Cylinder) (2 gastos)
-- [Gazua eletrónica](Electronic-Lockpick) (2 gastos)
+- [Kit de gazuas eletrónico](Electronic-Lock-Pick-Kit) (2 gastos)
+- [Kit de gazuas manual](Manual-Lock-Pick-Kit) (1 gastos)
 
 ## Sucata
 

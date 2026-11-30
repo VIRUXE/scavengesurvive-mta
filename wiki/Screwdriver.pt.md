@@ -65,7 +65,7 @@
 - [Motor de arranque](Starter-Motor) (a ferramenta, fica)
 - [Teclado numérico avançado](Advanced-Keypad) (a ferramenta, fica)
 - [Localizador](Locator) (a ferramenta, fica)
-- [Gazua eletrónica](Electronic-Lockpick) (a ferramenta, fica)
+- [Kit de gazuas eletrónico](Electronic-Lock-Pick-Kit) (a ferramenta, fica)
 
 ## Sucata
 

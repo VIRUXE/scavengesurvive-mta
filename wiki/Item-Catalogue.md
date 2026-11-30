@@ -271,7 +271,7 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/20310_dust_mask.png) | [Dust Mask](Dust-Mask) | 1 |
 | ![](images/items/1654_dynamite.png) | [Dynamite](Dynamite) | 2 |
 | ![](images/items/19345_easter_egg05.png) | [Easter Egg](Easter-Egg) | 3 |
-| ![](images/items/20281_lockpick.png) | [Electronic Lockpick](Electronic-Lockpick) | 2 |
+| ![](images/items/20281_lockpick.png) | [Electronic Lock Pick Kit](Electronic-Lock-Pick-Kit) | 2 |
 | ![](images/items/344_molotov.png) | [Empty Molotov](Empty-Molotov) | 1 |
 | ![](images/items/20309_cord_coil.png) | [Extension Cord](Extension-Cord) | 3 |
 | ![](images/items/20312_filter_cartridge.png) | [Filter](Filter) | 1 |
@@ -327,6 +327,7 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/2967_mobile1993a.png) | [Locator](Locator) | 1 |
 | ![](images/items/20260_lock_chain.png) | [Lock and Chain](Lock-and-Chain) | 1 |
 | ![](images/items/20257_locksmith_kit.png) | [Locksmith Kit](Locksmith-Kit) | 3 |
+|  | [Manual Lock Pick Kit](Manual-Lock-Pick-Kit) | 2 |
 | ![](images/items/20296_medkit.png) | [Medkit](Medkit) | 1 |
 | ![](images/items/18553_count_ammundoor.png) | [Metal Door](Metal-Door) | 9 |
 | ![](images/items/3025_target_frame.png) | [Metal Frame](Metal-Frame) | 14 |

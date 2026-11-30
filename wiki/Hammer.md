@@ -33,6 +33,7 @@
 - [Workbench](Workbench) (the tool, kept)
 - [Metal Panel](Metal-Panel-MetalFrame) (the tool, kept)
 - [Gas Cylinder](Gas-Cylinder) (the tool, kept)
+- [Manual Lock Pick Kit](Manual-Lock-Pick-Kit) (the tool, kept)
 
 ## Scrap
 

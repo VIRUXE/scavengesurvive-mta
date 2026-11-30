@@ -135,6 +135,8 @@ local WORKBENCH = {
     { "MetalFrame", "Hammer", { RefinedMetal = 4 } },
     { "Canister", "Hammer", { MetalFrame = 1, RefinedMetal = 2 } },
     { "LockBreaker", "Screwdriver", { LocksmithKit = 1, FluxCap = 1, RefinedMetal = 2, PowerSupply = 1 } },
+    -- port recipe: picks and a tension wrench filed out of one bar (the lockpick resource)
+    { "LockpickKit", "Hammer", { RefinedMetal = 1 } },
 }
 for _, w in ipairs(WORKBENCH) do
     local r = { name = w[1], kind = "workbench", tool = w[2], ingredients = ingredientRows(w[3]) }

@@ -53,6 +53,7 @@ return function(ctx)
         ComboLockChain = true,
         Crowbar = true,
         LockBreaker = true,
+        LockpickKit = true,
         Headlight = true,
         Battery = true,
         StarterMotor = true,
@@ -61,7 +62,9 @@ return function(ctx)
         Rope = true,
     }
 
-    local LOCK_TOOLS = { Key = true, LocksmithKit = true, WheelLock = true, Crowbar = true, LockBreaker = true }
+    local LOCK_TOOLS = { Key = true, LocksmithKit = true, WheelLock = true, LockBreaker = true, LockpickKit = true }
+    LOCK_TOOLS.Screwdriver = true
+    local PICK_KITS = { LockpickKit = true, LockBreaker = true }
     LOCK_TOOLS.ComboLockChain = true
     LOCK_TOOLS.Keypad, LOCK_TOOLS.AdvancedKeypad = true, true
 
@@ -607,7 +610,13 @@ return function(ctx)
             if isFront and ENGINE_TOOLS[uname] and exports.vehicles:hasBatteryBay(nearVeh) then
                 return
             end
-            if (uname and VEHICLE_TOOLS[uname]) or isPart or isRear then
+            -- a Lock Pick Kit has nothing to do at an open door: the key gets in as with empty hands
+            -- nor has a Screwdriver at the side of an unlocked vehicle (its repair is at the engine): the driver gets
+            -- in with it, for the ignition
+            local idleKit = (PICK_KITS[uname] or (uname == "Screwdriver" and not isFront))
+                and not isRear
+                and (tonumber(getElementData(nearVeh, "vehicles.locked")) or 0) == 0
+            if ((uname and VEHICLE_TOOLS[uname]) and not idleKit) or isPart or isRear then
                 blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
                 return triggerServerEvent("vehicleInteractRequested", localPlayer, nearVeh)
             end

@@ -33,6 +33,7 @@
 - [Bancada de trabalho](Workbench) (a ferramenta, fica)
 - [Painel metálico](Metal-Panel-MetalFrame) (a ferramenta, fica)
 - [Cilindro de gás](Gas-Cylinder) (a ferramenta, fica)
+- [Kit de gazuas manual](Manual-Lock-Pick-Kit) (a ferramenta, fica)
 
 ## Sucata
 
