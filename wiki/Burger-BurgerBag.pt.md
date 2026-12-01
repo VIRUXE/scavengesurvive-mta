@@ -14,7 +14,7 @@ Outros itens chamados Hambúrguer: [Hambúrguer (`Burger`)](Burger-Burger), [Ham
 | Pontos de vida | 2 |
 | Dentadas | 4 |
 | Comida por dentada | 17,5 |
-| Pode ser cozinhada | sim |
+| Pode ser cozinhada | não |
 | Infeta se crua | não |
 
 ## Onde encontrar

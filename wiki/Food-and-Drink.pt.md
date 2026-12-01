@@ -11,17 +11,17 @@ Segura a comida nas mãos e prime a tecla de interagir (`F`), ou escolhe `Usar` 
 | Comida | Dentadas | Comida por dentada | Pode ser cozinhada | Infeta se crua |
 |:--|--:|--:|:--|:--|
 | Carne | 8 | 18,12 | sim | sim |
-| Piza | 6 | 18,5 | sim | não |
-| Piza | 6 | 18,3 | sim | não |
+| Piza | 6 | 18,5 | não | não |
+| Piza | 6 | 18,3 | não | não |
 | Carne | 6 | 16,7 | sim | sim |
-| Caixa de piza | 6 | 16,5 | sim | não |
-| Cachorro-quente | 4 | 18 | sim | sim |
-| Hambúrguer | 4 | 17,5 | sim | não |
-| Hambúrguer | 4 | 16,25 | sim | sim |
-| Hambúrguer | 4 | 16,25 | sim | não |
-| Pão de forma | 10 | 6,32 | sim | não |
+| Caixa de piza | 6 | 16,5 | não | não |
+| Cachorro-quente | 4 | 18 | não | não |
+| Hambúrguer | 4 | 17,5 | não | não |
+| Hambúrguer | 4 | 16,25 | não | não |
+| Hambúrguer | 4 | 16,25 | não | não |
+| Pão de forma | 10 | 6,32 | não | não |
 | Douradinhos | 10 | 6,3 | sim | não |
-| Taco mexicano | 4 | 13,75 | sim | não |
+| Taco mexicano | 4 | 13,75 | não | não |
 | Gelado | 12 | 4,1 | não | não |
 | Gelados de pau | 12 | 3,9 | não | não |
 | Fiambre | 6 | 6,12 | sim | sim |
@@ -45,9 +45,9 @@ Segura a comida nas mãos e prime a tecla de interagir (`F`), ou escolhe `Usar` 
 | Cereais | 6 | 2,2 | não | não |
 | Cereais | 6 | 2,2 | não | não |
 | Rebuçados de fruta | 4 | 3 | não | não |
-| Pão | 5 | 2,34 | sim | não |
-| Tomate | 3 | 3 | sim | não |
-| Fatia de bolo | 1 | 2,5 | sim | não |
+| Pão | 5 | 2,34 | não | não |
+| Tomate | 3 | 3 | não | não |
+| Fatia de bolo | 1 | 2,5 | não | não |
 <!-- /table:food -->
 
 ![Hambúrguer](images/items/2703_cj_burg_1.png) ![Cachorro-quente](images/items/19346_hotdog01.png) ![Carne](images/items/2804_cj_meat_1.png)
@@ -69,6 +69,8 @@ Alguma comida também mexe na sede:
 
 ### Comida crua e cozinhada {#raw-and-cooked-food}
 A comida que pode ser cozinhada tem `(Crua)` ou `(Cozinhada)` no nome.
+
+Só os ingredientes crus precisam do lume: carne, peixe, fiambre, bife, carne embrulhada e douradinhos congelados. A comida já feita (hambúrgueres, pão, cachorros, pizza, tacos, fatias de bolo, tomates) já vem cozinhada, por isso come-se por inteiro, nunca infeta e não tem etiqueta.
 
 - Comer comida crua dá apenas **70 %** do seu valor alimentar.
 - A comida marcada com "Infects when raw" na tabela acima também te dá uma [infeção alimentar](Infection).
