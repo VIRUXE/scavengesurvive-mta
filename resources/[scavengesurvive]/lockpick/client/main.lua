@@ -53,6 +53,7 @@ local PIN_W = 13
 local LIFT = 3.1 -- canvas units a notch raises a pin
 local FACE = { x = 148, y = 232, r = 26 }
 local GAUGE = { x = 470, y = 156, w = 9, h = 138 }
+local GAUGE_ROUND_X = 528 -- beside the round lock, which is wider than the flat one
 
 local COL = {
     shade = tocolor(0, 0, 0, 150),
@@ -76,6 +77,8 @@ local COL = {
 }
 
 local session = nil
+-- the lock in the round (client/scene.lua); without its models the lock is drawn flat, as before
+local scene = loadFile("client/scene.lua", "=lockpick/scene.lua")
 
 -- lang:begin
 local GRIP = { low = "Too loose", ok = "Holding", high = "Too tight" }
@@ -110,6 +113,9 @@ end
 
 local function send(kind, value)
     session.seq = session.seq + 1
+    if session.preview then
+        return session.seq -- a look at the screen with no lock behind it
+    end
     triggerServerEvent("lockpickActed", localPlayer, session.seq, kind, value)
     return session.seq
 end
@@ -122,6 +128,9 @@ local function close()
     guiSetInputMode("allow_binds")
     for _, control in ipairs(CONTROLS) do
         toggleControl(control, true)
+    end
+    if scene then
+        scene.close()
     end
     session = nil
 end
@@ -264,8 +273,55 @@ local function drawFace()
     dxDrawLine(sx - dx * r * 0.7, sy - dy * r * 0.7, sx + dx * r * 0.7, sy + dy * r * 0.7, COL.keyway, canvas.len(c, 5))
 end
 
+-- how high a pin stands in the round lock, in notches: lifted, set, jammed, or at rest
+local SET_NOTCH, JAM_NOTCH = 6, 9
+local function roundLift(index, now)
+    if session.set[index] then
+        return SET_NOTCH
+    elseif session.jam[index] then
+        return JAM_NOTCH
+    end
+    return shownNotch(index, now)
+end
+
+-- the lock in the round: the objects moved to this frame's state, and a small mark over each pin that has one
+local function drawRound(now)
+    local lift = {}
+    for index = 1, session.pins do
+        lift[index] = roundLift(index, now)
+    end
+    scene.update({
+        lift = lift,
+        selected = session.selected,
+        tension = session.tension / session.maxTension,
+        turn = #session.setOrder * 3 + (session.falseSet and 5 or 0) + session.turn,
+        shake = session.creak > 0 and math.sin(now / 23) * math.min(1.6, session.creak * 0.6) or 0,
+    })
+    scene.render()
+    local size = canvas.len(c, 3)
+    for index = 1, session.pins do
+        local colour = nil
+        if session.set[index] then
+            colour = COL.pinSet
+        elseif session.jam[index] then
+            colour = COL.pinJam
+        elseif session.falseAt == index and session.tint then
+            colour = COL.pinFalse
+        elseif session.hint == index then
+            colour = COL.pinHint
+        end
+        local x, y = scene.pinOnScreen(index, lift[index])
+        if colour and x then
+            dxDrawRectangle(x - size, y - size * 3.4, size * 2, size * 2, colour)
+        end
+    end
+end
+
 local function drawGauge(now)
     local g = GAUGE
+    if session.round then
+        g = { x = GAUGE_ROUND_X, y = GAUGE.y, w = GAUGE.w, h = GAUGE.h }
+    end
     local wobble = session.creak > 0 and math.sin(now / 19) * 0.8 or 0
     draw.box(g.x - 1, g.y - 1, g.w + 2, g.h + 2, tocolor(0, 0, 0, 230), "center")
     draw.box(g.x, g.y, g.w, g.h, tocolor(46, 46, 50, 255), "center")
@@ -282,7 +338,7 @@ local function drawTexts()
     draw.text({
         text = session.title,
         x = 320,
-        y = 112,
+        y = session.round and 22 or 112,
         font = 2,
         lx = 0.32,
         ly = 1.5,
@@ -293,7 +349,7 @@ local function drawTexts()
     draw.text({
         text = l.format("%d / %d pins set", #session.setOrder, session.pins),
         x = 320,
-        y = 130,
+        y = session.round and 40 or 130,
         lx = 0.24,
         ly = 1.1,
         colour = COL.dim,
@@ -302,7 +358,7 @@ local function drawTexts()
     })
     draw.text({
         text = l.text("Tension"),
-        x = GAUGE.x + GAUGE.w / 2,
+        x = (session.round and GAUGE_ROUND_X or GAUGE.x) + GAUGE.w / 2,
         y = GAUGE.y + GAUGE.h + 4,
         lx = 0.2,
         ly = 0.95,
@@ -314,7 +370,7 @@ local function drawTexts()
     if session.grip and GRIP[session.grip] then
         draw.text({
             text = l.text(GRIP[session.grip]),
-            x = GAUGE.x + GAUGE.w / 2,
+            x = (session.round and GAUGE_ROUND_X or GAUGE.x) + GAUGE.w / 2,
             y = GAUGE.y + GAUGE.h + 14,
             lx = 0.2,
             ly = 0.95,
@@ -368,14 +424,14 @@ local function drawTexts()
         draw.text({
             text = l.text("Picks"),
             x = 190,
-            y = 304,
+            y = session.round and 364 or 304,
             lx = 0.2,
             ly = 0.95,
             colour = COL.dim,
             outline = 1,
             anchor = "center",
         })
-        draw.progressBar(222, 307, 60, 4, 1 - session.wear, 200, 200, 205, 235, "center")
+        draw.progressBar(222, session.round and 367 or 307, 60, 4, 1 - session.wear, 200, 200, 205, 235, "center")
     end
 end
 
@@ -391,7 +447,8 @@ addEventHandler("onClientRender", root, function()
         local px = cx * c.sw
         local best, bestDistance = session.selected, nil
         for index = 1, session.pins do
-            local distance = math.abs(px - canvas.x(c, pinX(index), "center"))
+            local sx = session.round and scene.pinOnScreen(index, 0) or canvas.x(c, pinX(index), "center")
+            local distance = math.abs(px - (sx or -9999))
             if not bestDistance or distance < bestDistance then
                 best, bestDistance = index, distance
             end
@@ -411,9 +468,13 @@ addEventHandler("onClientRender", root, function()
     if session.turn > 0 then
         session.turn = math.max(0, session.turn - 0.6)
     end
-    dxDrawRectangle(0, 0, c.sw, c.sh, COL.shade)
-    drawLock(now)
-    drawFace()
+    if session.round then
+        drawRound(now)
+    else
+        dxDrawRectangle(0, 0, c.sw, c.sh, COL.shade)
+        drawLock(now)
+        drawFace()
+    end
     drawGauge(now)
     drawTexts()
     if isPedDead(localPlayer) then
@@ -494,6 +555,7 @@ addEventHandler("lockpickStarted", localPlayer, function(title, tool, state)
         z = z,
         inVehicle = getPedOccupiedVehicle(localPlayer) and true or false,
     }
+    session.round = scene ~= nil and scene.open(session.pins) or false
     showCursor(true)
     guiSetInputMode("no_binds")
     for _, control in ipairs(CONTROLS) do
@@ -619,8 +681,69 @@ addEventHandler("lockpickNoiseMade", root, function(x, y, z, name, reach)
     end
 end)
 
+-- export, for live checks: the picking screen with `pins` pins and no lock behind it (Escape closes it).
+-- state: any of tension, set = { pin, ... }, jam = { pin, ... }, lift = { pin, notch }
+function preview(pins, state)
+    close()
+    if not kit() then
+        return false
+    end
+    state = type(state) == "table" and state or {}
+    local x, y, z = getElementPosition(localPlayer)
+    session = {
+        preview = true,
+        title = "PREVIEW",
+        pins = math.max(3, math.min(7, tonumber(pins) or 5)),
+        tension = tonumber(state.tension) or 5,
+        maxTension = 12,
+        assisted = false,
+        tint = true,
+        hint = false,
+        wear = 0.2,
+        grip = "ok",
+        noteUntil = 0,
+        set = {},
+        setOrder = {},
+        jam = {},
+        falling = {},
+        selected = 1,
+        seq = 0,
+        creak = 0,
+        turn = 0,
+        x = x,
+        y = y,
+        z = z,
+        inVehicle = true,
+    }
+    for _, pin in ipairs(state.set or {}) do
+        session.set[pin] = true
+        session.setOrder[#session.setOrder + 1] = pin
+    end
+    for _, pin in ipairs(state.jam or {}) do
+        session.jam[pin] = true
+    end
+    if type(state.lift) == "table" then
+        session.selected = state.lift[1]
+        session.lifting = { pin = state.lift[1], notch = state.lift[2] or 4, stepMs = 999999, sentAt = 0, stuck = true }
+    end
+    session.round = scene ~= nil and scene.open(session.pins) or false
+    showCursor(true)
+    return session.round
+end
+
 function isOpen()
     return session ~= nil
 end
 
-addEventHandler("onClientResourceStop", resourceRoot, close)
+addEventHandler("onClientResourceStart", resourceRoot, function()
+    if scene and not scene.load() then
+        scene = nil
+    end
+end)
+
+addEventHandler("onClientResourceStop", resourceRoot, function()
+    close()
+    if scene then
+        scene.unload()
+    end
+end)
