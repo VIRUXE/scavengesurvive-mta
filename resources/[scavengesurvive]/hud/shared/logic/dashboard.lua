@@ -301,14 +301,313 @@ function M.volts(s)
     return M.VOLTS_LOW + (12.7 - M.VOLTS_LOW) * (level - M.BATTERY_FLAT) / (100 - M.BATTERY_FLAT)
 end
 
--- The needle with the engine running: the share of the current gear's speed band (handling maxVelocity split
--- evenly over numberOfGears), a rev bump on the throttle standing still. gear 0 is reverse.
-function M.rpm(kmh, gear, maxKmh, gears, throttle)
-    local band = math.max(1, (maxKmh or 160) / math.max(1, gears or 5))
-    local g = math.max(1, gear or 1)
-    local frac = math.max(0, math.min(1, ((kmh or 0) - (g - 1) * band) / band))
-    if (kmh or 0) < 5 and throttle then
-        frac = math.max(frac, 0.35)
+-- The rev counter follows the engine the driver hears, which is not the gearbox. GTA's player engine sound
+-- (gta-reversed, CAEVehicleAudioEntity::ProcessPlayerVehicleEngine) plays one recorded pull through the revs while
+-- the throttle is down, and every time that recording ends it "changes up" and plays it again a little slower: the
+-- changes come by time on the throttle, at whatever speed the car has reached by then, and there are at most as
+-- many pulls as the vehicle has gears before it settles into a steady cruise note. Lifting off drops to an
+-- overrun note that follows the speed; back on the throttle within a second it picks the pull up part-way.
+-- ACCEL_SECONDS: the length of that recording by vehicle model (sound 0 of the model's player engine bank in
+-- audio/SFX/GENRL), grouped by length. PULL_SPEED: how fast it is played in each audio gear, from 0.
+M.ACCEL_DEFAULT = 3.2
+M.PULL_SPEED = { [0] = 1.4, 1.22, 1.13, 1.075, 1.0, 0.925 }
+M.MAX_AUDIO_GEAR = 5
+-- By ear the changes come quicker than the recording's length gives (a player counted 6 where this showed 4,
+-- 2026-11-30): the share of that length a pull takes.
+M.PULL_TIME = 0.67
+M.RESUME_MS = 1000 -- off the throttle this long, the next pull starts from the bottom
+M.RESUME_MAX = 0.8 -- the furthest into the pull a resumed one starts
+M.CRUISE_HOLD_MS = 2000 -- after a pull starts from a cruise, or a cruise from a pull, no change back this long
+local ACCEL_GROUPS = {
+    [0.6] = {
+        485,
+        530,
+        574,
+        583,
+    },
+    [1.4] = {
+        448,
+        462,
+    },
+    [1.43] = {
+        571,
+        572,
+    },
+    [1.77] = {
+        468,
+        471,
+    },
+    [2.43] = {
+        521,
+        568,
+    },
+    [2.53] = {
+        503,
+        555,
+        603,
+    },
+    [2.67] = {
+        523,
+        586,
+    },
+    [2.69] = {
+        419,
+        496,
+        517,
+        533,
+        559,
+        565,
+        566,
+        589,
+    },
+    [2.76] = {
+        408,
+        427,
+        433,
+        455,
+        528,
+        573,
+        601,
+    },
+    [2.77] = {
+        424,
+        434,
+        535,
+        545,
+    },
+    [2.79] = {
+        461,
+        522,
+        581,
+    },
+    [2.81] = {
+        478,
+        486,
+        531,
+    },
+    [2.89] = {
+        444,
+        504,
+        556,
+        557,
+    },
+    [2.92] = {
+        466,
+        467,
+        541,
+        576,
+        604,
+    },
+    [2.95] = {
+        532,
+    },
+    [3.01] = {
+        463,
+    },
+    [3.05] = {
+        400,
+        470,
+        489,
+        490,
+        495,
+        505,
+        579,
+        599,
+    },
+    [3.13] = {
+        412,
+        439,
+        475,
+        518,
+        536,
+        542,
+        567,
+    },
+    [3.22] = {
+        404,
+        410,
+        418,
+        421,
+        422,
+        442,
+        479,
+        491,
+        492,
+        543,
+        549,
+        605,
+    },
+    [3.34] = {
+        438,
+        526,
+        529,
+        540,
+        546,
+        550,
+        554,
+        600,
+    },
+    [3.4] = {
+        423,
+        440,
+        456,
+        483,
+        498,
+        588,
+    },
+    [3.5] = {
+        401,
+        436,
+        458,
+        477,
+        500,
+        516,
+        527,
+        547,
+        551,
+        558,
+        562,
+        587,
+    },
+    [3.52] = {
+        402,
+        411,
+        494,
+        502,
+        602,
+    },
+    [3.59] = {
+        415,
+        429,
+        451,
+        480,
+        506,
+    },
+    [3.65] = {
+        431,
+        437,
+        578,
+    },
+    [3.72] = {
+        474,
+        534,
+        575,
+    },
+    [3.93] = {
+        405,
+        409,
+        420,
+        426,
+        445,
+        507,
+        560,
+        561,
+        580,
+        585,
+        596,
+        597,
+        598,
+    },
+    [4.9] = {
+        413,
+        414,
+        416,
+        428,
+        459,
+        482,
+        508,
+        525,
+        552,
+        582,
+        609,
+    },
+    [4.91] = {
+        403,
+        406,
+        407,
+        432,
+        443,
+        499,
+        514,
+        515,
+        524,
+        544,
+    },
+}
+local accelSeconds = {}
+for seconds, models in pairs(ACCEL_GROUPS) do
+    for _, model in ipairs(models) do
+        accelSeconds[model] = seconds
+    end
+end
+
+function M.accelSeconds(model)
+    return accelSeconds[model] or M.ACCEL_DEFAULT
+end
+
+-- A new engine-sound state: idling.
+function M.revState()
+    return { mode = "idle", gear = 0, pos = 0, offMs = M.RESUME_MS, offPos = 0, holdMs = 0 }
+end
+
+-- One step of the engine-sound state `st`. inp: throttle (accelerating forwards), kmh, rising (the speed went up
+-- since the last step), climbing (going uphill steeply: vertical over total speed above 0.2), realGear, gears,
+-- model. The modes: "idle", "pull" (pos 0..1 through the recording, in audio gear st.gear), "cruise", "off".
+function M.revStep(st, dtMs, inp)
+    local gears = math.max(1, inp.gears or 5)
+    local real = math.max(1, inp.realGear or 1)
+    st.holdMs = math.max(0, st.holdMs - dtMs)
+    if not inp.throttle then
+        if st.mode == "pull" then
+            st.offPos, st.offMs = st.pos, 0
+        elseif st.mode == "cruise" then
+            st.offPos, st.offMs = 0, M.RESUME_MS
+        end
+        st.offMs = math.min(M.RESUME_MS, st.offMs + dtMs)
+        st.mode = (inp.kmh or 0) < 5 and "idle" or "off"
+        return st
+    end
+    local function pull()
+        st.gear = math.min(real, st.gear, gears - 1)
+        st.pos = math.min(M.RESUME_MAX, st.offPos * (1 - st.offMs / M.RESUME_MS))
+        st.offPos, st.offMs = 0, M.RESUME_MS
+        st.mode = "pull"
+    end
+    if st.mode == "idle" or st.mode == "off" then
+        pull()
+    elseif st.mode == "cruise" then
+        return st
+    end
+    local length = M.accelSeconds(inp.model) * 1000 * M.PULL_TIME / (M.PULL_SPEED[st.gear] or 1)
+    st.pos = st.pos + dtMs / length
+    if st.pos >= 1 then
+        local was = st.gear
+        st.gear = math.min(M.MAX_AUDIO_GEAR, st.gear + 1)
+        -- By ear there are as many pulls as the engine sound has gears (MAX_AUDIO_GEAR + 1: a player counted 6,
+        -- 2026-11-30), whatever the gearbox is doing; after the last one it cruises until the throttle is lifted.
+        if was < M.MAX_AUDIO_GEAR then
+            st.pos = 0
+        else
+            st.pos, st.mode = 0, "cruise"
+        end
+    end
+    return st
+end
+
+-- The needle for an engine-sound state: a pull climbs from PULL_LOW of the scale to its top, starting a little
+-- higher in each gear; the cruise note sits at CRUISE; the overrun follows the speed down to idle.
+M.PULL_LOW, M.PULL_GEAR_STEP, M.CRUISE = 0.3, 0.04, 0.6
+function M.rpm(st, kmh, maxKmh)
+    local frac
+    if st.mode == "pull" then
+        local low = M.PULL_LOW + M.PULL_GEAR_STEP * st.gear
+        frac = low + (1 - low) * math.min(1, st.pos)
+    elseif st.mode == "cruise" then
+        frac = M.CRUISE
+    elseif st.mode == "off" then
+        frac = 0.15 + 0.45 * math.max(0, math.min(1, (kmh or 0) / math.max(1, maxKmh or 160)))
+    else
+        frac = 0
     end
     return M.IDLE_RPM + frac * (M.MAX_RPM * M.SHIFT - M.IDLE_RPM)
 end
