@@ -84,6 +84,18 @@ return {
         },
     },
     {
+        model = 16051,
+        dff = "des_westsaloon_01",
+        door = "des_westsaloon_01_door",
+        hinges = {
+            { -0.610, 1.624, -3.128, 90.0 },
+            { -0.610, 3.466, -3.128, 270.0 },
+        },
+        placements = {
+            { -386.430, 2208.406, 44.562, 190.5 },
+        },
+    },
+    {
         model = 16280,
         dff = "des_farmhouse1",
         door = "des_farmhouse1_door",

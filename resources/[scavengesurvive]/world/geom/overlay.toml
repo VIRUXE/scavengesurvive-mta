@@ -1193,6 +1193,9 @@ id = 3304
 path = "../../house_shell/files/des_bighus01.col"
 id = 3305
 [[col]]
+path = "../../house_shell/files/des_westsaloon_01.col"
+id = 16051
+[[col]]
 path = "../../house_shell/files/des_farmhouse1.col"
 id = 16280
 [[col]]

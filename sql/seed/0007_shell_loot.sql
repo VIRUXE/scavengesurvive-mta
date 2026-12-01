@@ -545,6 +545,15 @@ INSERT INTO loot_spawns (x,y,z,table_name,weight,size,interior,dimension,zone,po
 (75.466,1157.664,19.989,'world_civilian',60.0,2,0,0,'bc',POINT(75.466, 1157.664)),
 (71.466,1157.664,19.989,'world_civilian',60.0,2,0,0,'bc',POINT(71.466, 1157.664)),
 (67.516,1157.664,19.989,'world_civilian',60.0,2,0,0,'bc',POINT(67.516, 1157.664)),
-(92.106,1183.264,17.589,'world_civilian',60.0,2,0,0,'bc',POINT(92.106, 1183.264));
+(92.106,1183.264,17.589,'world_civilian',60.0,2,0,0,'bc',POINT(92.106, 1183.264)),
+(-387.394,2202.634,41.452,'world_civilian',60.0,2,0,0,'bc',POINT(-387.394, 2202.634)),
+(-391.346,2207.495,41.452,'world_civilian',60.0,2,0,0,'bc',POINT(-391.346, 2207.495)),
+(-394.459,2202.341,41.452,'world_survivor',60.0,2,0,0,'bc',POINT(-394.459, 2202.341)),
+(-398.251,2204.69,41.452,'world_civilian',60.0,2,0,0,'bc',POINT(-398.251, 2204.69)),
+(-398.411,2207.202,41.452,'world_civilian',60.0,2,0,0,'bc',POINT(-398.411, 2207.202)),
+(-387.449,2205.675,44.182,'world_civilian',60.0,2,0,0,'bc',POINT(-387.449, 2205.675)),
+(-388.764,2202.888,44.182,'world_civilian',60.0,2,0,0,'bc',POINT(-388.764, 2202.888)),
+(-393.167,2203.598,44.182,'world_civilian',60.0,2,0,0,'bc',POINT(-393.167, 2203.598)),
+(-398.061,2204.216,44.182,'world_survivor',60.0,2,0,0,'bc',POINT(-398.061, 2204.216));
 
 INSERT IGNORE INTO loot_spawn_state (spawn_id, next_roll_at) SELECT id, NOW() FROM loot_spawns;
