@@ -1134,6 +1134,23 @@ return function(ctx)
             end
 
             if curUname == "Crowbar" then
+                -- a crate with a lock on it is forced open, not taken apart (containers.lua boxLock)
+                local boxType = itemType(row.uname)
+                if boxType and boxType.category == "safebox" and containers then
+                    return db.one(
+                        "SELECT sealed FROM containers WHERE owner_item_id = ? LIMIT 1",
+                        { row.id },
+                        function(box)
+                            if not isElement(c.player) then
+                                return
+                            end
+                            if box and (tonumber(box.sealed) or 0) >= 10 then
+                                return containers.openWorldContainer(c.player, row)
+                            end
+                            runCrafting("deconstruct", c.player, nil, c.targetId)
+                        end
+                    )
+                end
                 return runCrafting("deconstruct", c.player, nil, c.targetId)
             end
 
@@ -1197,23 +1214,6 @@ return function(ctx)
             end
 
             if curHeld then
-                -- a crate with a lock on it is forced open, not taken apart (containers.lua boxLock)
-                local boxType = itemType(row.uname)
-                if boxType and boxType.category == "safebox" and containers then
-                    return db.one(
-                        "SELECT sealed FROM containers WHERE owner_item_id = ? LIMIT 1",
-                        { row.id },
-                        function(box)
-                            if not isElement(c.player) then
-                                return
-                            end
-                            if box and (tonumber(box.sealed) or 0) >= 10 then
-                                return containers.openWorldContainer(c.player, row)
-                            end
-                            runCrafting("deconstruct", c.player, nil, c.targetId)
-                        end
-                    )
-                end
                 return tryTransferFromWorld(c.player, c.charId, curHeld, curType, row)
             end
             M.pickup(c.player, c.charId, row)
