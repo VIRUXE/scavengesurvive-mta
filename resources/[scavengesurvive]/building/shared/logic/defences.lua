@@ -91,15 +91,18 @@ function M.pivotOffset(def, rx, ry, rz)
 end
 
 -- The row a lying item becomes when built: the vertical pose is raised by zOffset, and the pose's rz is added to the
--- heading together with the type's rest rotz, so the client draws the object at (rx, ry, rz) as stored. The hinge
--- stays where the lying item's origin was (upstream), so a re-pivoted door's row moves by its rotated pivot.
--- def = type.defence, restRz = type.rotz; returns x, y, z, rz and the state to store as data.defence.
-function M.build(def, pose, x, y, z, rz, restRz)
+-- item's heading, so the client draws the object at (rx, ry, rz) as stored. The type's rest rotz is not part of it
+-- (upstream ConvertItemToDefenceItem adds the pose's rz to the item's own rz, which never held the rest rotation):
+-- adding it stood a Rusty Corrugated Metal sheet and a Door, the two types with a rest rotz, a quarter turn off
+-- the way they lay. The hinge stays where the lying item's origin was (upstream), so a re-pivoted door's row moves
+-- by its rotated pivot.
+-- def = type.defence; returns x, y, z, rz and the state to store as data.defence.
+function M.build(def, pose, x, y, z, rz)
     local rot = def[pose]
     if pose == "vertical" then
         z = z + (def.zOffset or 0)
     end
-    rz = ((rz or 0) + (restRz or 0) + rot[3]) % 360
+    rz = ((rz or 0) + rot[3]) % 360
     local dx, dy, dz = M.pivotOffset(def, rot[1], rot[2], rz)
     return x + dx, y + dy, z + dz, rz, { active = true, pose = pose, rx = rot[1], ry = rot[2] }
 end
@@ -111,14 +114,14 @@ local function poseRotation(def, state)
 end
 
 -- the reverse of build: the lying item's x, y, z and heading (its origin back on the hinge)
-function M.unbuild(def, state, x, y, z, rz, restRz)
+function M.unbuild(def, state, x, y, z, rz)
     local rx, ry = poseRotation(def, state)
     local dx, dy, dz = M.pivotOffset(def, rx, ry, rz)
     x, y, z = x - dx, y - dy, z - dz
     if state.pose == "vertical" then
         z = z - (def.zOffset or 0)
     end
-    return x, y, z, ((rz or 0) - (restRz or 0) - def[state.pose][3]) % 360
+    return x, y, z, ((rz or 0) - def[state.pose][3]) % 360
 end
 
 -- Toggling a built defence between vertical and horizontal poses (upstream MoveDefence / motor movement), about the
