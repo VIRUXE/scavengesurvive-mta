@@ -661,3 +661,37 @@ function interactionActions(heldUname)
     end)
     return actions
 end
+
+-- A helicopter left with its engine off kept its rotor turning over, and with it the engine's noise, heard by
+-- everyone near it however long it had stood locked. GTA only winds a rotor down while someone sits in the
+-- helicopter, so an empty one that is switched off is wound down here, a step every quarter second. The engine
+-- noise outlasts even a stopped rotor: once it has stopped, the helicopter is streamed out and back in (a
+-- moment in another dimension, on this client only), which starts its sound over, silent.
+local ROTOR_STEP = 0.02
+local RESTREAM_MS = 300
+local noisy = {} -- helicopter -> true once it was seen running here, until it has been silenced
+setTimer(function()
+    for _, v in ipairs(getElementsByType("vehicle", root, true)) do
+        if getVehicleType(v) == "Helicopter" then
+            local speed = getVehicleRotorSpeed(v) or 0
+            if getVehicleEngineState(v) or getVehicleController(v) then
+                noisy[v] = true
+            elseif speed > 0 then
+                noisy[v] = true
+                setVehicleRotorSpeed(v, math.max(0, speed - ROTOR_STEP))
+            elseif noisy[v] and not next(getVehicleOccupants(v)) then
+                noisy[v] = nil
+                local dim = getElementDimension(v)
+                setElementDimension(v, dim + 1)
+                setTimer(function()
+                    if isElement(v) then
+                        setElementDimension(v, dim)
+                    end
+                end, RESTREAM_MS, 1)
+            end
+        end
+    end
+end, 250, 0)
+addEventHandler("onClientElementDestroy", root, function()
+    noisy[source] = nil
+end)
