@@ -535,6 +535,11 @@ return function(ctx)
             blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
             return
         end
+        -- a pour that missed its aim (not facing the cap, or looking past it) must not board the vehicle instead:
+        -- the server then says where to stand
+        if uname == "GasCan" and exports.vehicles:nearFuelCap() then
+            blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
+        end
         if nearVeh and nearDist <= 5.5 then
             local px, py = getElementPosition(localPlayer)
             local vx, vy = getElementPosition(nearVeh)

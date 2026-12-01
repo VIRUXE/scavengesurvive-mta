@@ -192,6 +192,30 @@ function nearbyFuelCap()
     return false
 end
 
+-- export: true while the local player stands on foot within NEAR_CAP of a vehicle's fuel cap, facing it or not:
+-- a press with a Petrol Can there is a pour that missed its aim, never a wish to get in (the HUD keeps GTA's
+-- enter task from walking the player round the vehicle)
+local NEAR_CAP = 2.5
+function nearFuelCap()
+    if getPedOccupiedVehicle(localPlayer) or isPedDead(localPlayer) then
+        return false
+    end
+    local px, py, pz = getElementPosition(localPlayer)
+    for _, v in ipairs(getElementsByType("vehicle", root, true)) do
+        local vx, vy, vz = getElementPosition(v)
+        if
+            getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz) < 9
+            and getElementDimension(v) == getElementDimension(localPlayer)
+        then
+            local cx, cy, cz = fuelCapWorld(v)
+            if getDistanceBetweenPoints3D(px, py, pz, cx, cy, cz) <= NEAR_CAP then
+                return true
+            end
+        end
+    end
+    return false
+end
+
 -- export: the interact key with a Petrol Can in hand: at a fuel cap it asks to pour; true when it asked
 function tryRefuel()
     local v = nearbyFuelCap()
