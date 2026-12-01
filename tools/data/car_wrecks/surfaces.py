@@ -4,6 +4,12 @@ Use face_uv from Blender. Build the dictionary with system Python, Pillow and Nu
 Dimensions in REGIONS are image pixels; gutter texels extend the last surface colour.
 The two flanks and the upper panels are unique to each car. Small mechanical parts
 reuse the unpainted trim sheet. The radiator, dash and lenses accept part-local bounds.
+
+The paint itself is neutral grey: world/client/blackout.fx colours it per wreck from
+the paint mask written beside the atlas (wreck_paint.dds, one channel per car's body
+and per car's odd panel, PAINT_CHANNELS) and the palette (wreck_palette.png, a column
+per row of PAINTS, a row per channel), so no two wrecks need wear the same colour.
+A client that cannot run that shader shows the cars in grey primer.
 """
 
 from __future__ import annotations
@@ -16,6 +22,27 @@ import sys
 SIZE = 1024
 GUTTER = 4
 TEXTURE = "wreck_finish"
+# mask channel of each car's body paint and of its one panel from another car (blackout.fx Paint0..Paint3)
+PAINT_CHANNELS = {3593: (0, 1), 3594: (2, 3)}
+# faded car paints
+COLOURS = {
+    "teal": (69, 115, 115), "red": (133, 71, 61), "cream": (168, 158, 128), "mustard": (158, 128, 56),
+    "sky": (92, 120, 153), "olive": (87, 102, 69), "brown": (102, 74, 54), "white": (179, 179, 173),
+    "navy": (51, 64, 92), "orange": (161, 97, 51), "black": (51, 51, 51), "silver": (107, 112, 117),
+}
+# one column of the palette each: the convertible's body and its odd door, the wagon's body and its odd door and
+# tailgate. A car mostly wears one colour.
+PAINTS = [
+    ("teal", "teal", "red", "red"), ("cream", "cream", "sky", "sky"), ("red", "red", "white", "mustard"),
+    ("olive", "olive", "brown", "brown"), ("navy", "cream", "orange", "orange"), ("mustard", "mustard", "teal", "teal"),
+    ("white", "white", "silver", "silver"), ("black", "black", "cream", "olive"), ("orange", "orange", "navy", "navy"),
+    ("sky", "white", "black", "black"), ("silver", "silver", "olive", "olive"), ("brown", "brown", "mustard", "red"),
+    ("red", "red", "cream", "cream"), ("teal", "teal", "silver", "navy"), ("cream", "brown", "teal", "teal"),
+    ("navy", "navy", "white", "white"),
+]
+# the odd panel, as (face, first and last fraction of the car's length): the convertible's right door, the wagon's
+# left front door and its tailgate
+ODD_PANELS = {3593: {"right": (0.40, 0.62)}, 3594: {"left": (0.47, 0.62), "rear": (0.0, 1.0)}}
 REGIONS = {}
 for model, row in ((3593, 0), (3594, 512)):
     REGIONS[model, "top"] = (0, row, 704, 256)
@@ -96,11 +123,11 @@ def painted(rng, model, face, width, height):
     streak = noise(rng, width, height, 2, 45)
     is_top = face == "top"
     blue = model == 3593
-    pigment = np.array((68, 116, 115) if blue else (133, 72, 61))
+    pigment = np.array((128, 128, 128))
     # Oxidation chalks the upward facing panels. On the flanks water sits in
     # the folded sill, with a broader impact/scorch patch at one fender.
     chalk = (.25 + .17 * wide + .12 * islands) * (1.28 if is_top else 1 - .52 * v)
-    chalk_color = np.array((165, 164, 139) if blue else (175, 139, 119))
+    chalk_color = np.array((176, 175, 170))
     paint = blend(pigment, chalk_color, chalk)
     paint += (4 * chips + 2.2 * grit + (0 if is_top else 5) * streak)[..., None]
     field = .65 * wide + .64 * islands + .34 * chips + .08 * grit
@@ -115,7 +142,7 @@ def painted(rng, model, face, width, height):
             # An intermittent two-line coach stripe on surviving upper door skins.
             y = v * height
             stripe = (abs(y - height * .52) < 1.1) | (abs(y - height * .52 - 3) < .7)
-            paint = blend(paint, (177, 164, 126) if blue else (175, 136, 102),
+            paint = blend(paint, (182, 178, 166),
                           stripe * np.clip(.72 - .9 * islands - .3 * grit, 0, 1))
     primer = np.array((155, 142, 115)) + (7 * chips + 5 * grit)[..., None]
     scale = np.array((92, 65, 48)) + ((15 * islands + 8 * chips + 5 * grit)[..., None]
@@ -124,6 +151,8 @@ def painted(rng, model, face, width, height):
     paint = blend(paint, primer, (field - .35) * 7)
     paint = blend(paint, scale, (field - .49) * 14)
     paint = blend(paint, metal, (field - 1.04) * 4)
+    # What is left of the paint takes the wreck's colour; chalked paint takes less of it.
+    cover = (1 - np.clip((field - .35) * 7, 0, 1)) * (1 - .45 * np.clip(chalk, 0, 1))
     # Localised fire discoloration follows the driver's quarter on the lowrider,
     # and the engine compartment and cowl on the wagon.
     if face in ("left", "right", "top"):
@@ -131,6 +160,7 @@ def painted(rng, model, face, width, height):
         char = np.exp(-((u - center) / (.13 if blue else .21)) ** 2)
         char *= (.28 + .19 * wide + .19 * islands) * (1 if is_top else 1 - .32 * v)
         paint = blend(paint, (54, 53, 48), char)
+        cover = cover * (1 - np.clip(char, 0, 1))
     pixels = Image.fromarray(np.uint8(np.clip(paint, 0, 255)))
     draw = ImageDraw.Draw(pixels, "RGBA")
     # Small groups of parallel scrapes reveal the bright substrate in the centre
@@ -144,7 +174,13 @@ def painted(rng, model, face, width, height):
             pos = yy + step * int(rng.integers(1, 3))
             draw.line((xx, pos, xx + dx, pos + dy), fill=(58, 51, 44, 98))
             draw.line((xx + 2, pos + 1, xx + dx // 2, pos + dy // 2 + 1), fill=(195, 185, 159, 106))
-    return np.asarray(pixels)
+    body, odd = PAINT_CHANNELS[model]
+    mask = np.zeros((height, width, 4), dtype=np.float32)
+    span = ODD_PANELS[model].get(face)
+    panel = (u >= span[0]) & (u <= span[1]) if span else np.zeros_like(u, dtype=bool)
+    mask[..., body] = cover * ~panel
+    mask[..., odd] = cover * panel
+    return np.asarray(pixels), np.uint8(np.clip(mask * 255, 0, 255))
 
 
 def mechanical(rng, name, width, height):
@@ -207,7 +243,7 @@ def mechanical(rng, name, width, height):
     return np.asarray(pixels)
 
 
-def build(png, txd):
+def build(png, txd, mask=None, palette=None):
     import numpy as np
     from PIL import Image
     from tools.make_vending import write_txd
@@ -215,13 +251,28 @@ def build(png, txd):
 
     rng = np.random.default_rng(35933594)
     atlas = Image.new("RGB", (SIZE, SIZE))
+    paint = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    pad = ((GUTTER, GUTTER), (GUTTER, GUTTER), (0, 0))
     for key, (x, y, width, height) in REGIONS.items():
         w, h = width - GUTTER * 2, height - GUTTER * 2
-        region = painted(rng, *key, w, h) if isinstance(key, tuple) else mechanical(rng, key, w, h)
-        dilated = np.pad(region, ((GUTTER, GUTTER), (GUTTER, GUTTER), (0, 0)), "edge")
-        atlas.paste(Image.fromarray(dilated), (x, y))
+        if isinstance(key, tuple):
+            region, cover = painted(rng, *key, w, h)
+            paint.paste(Image.fromarray(np.pad(cover, pad, "edge"), "RGBA"), (x, y))
+        else:
+            region = mechanical(rng, key, w, h)
+        atlas.paste(Image.fromarray(np.pad(region, pad, "edge")), (x, y))
     atlas.save(png)
     write_txd(txd, [native_dxt1(TEXTURE, atlas)])
+    if mask is not None:
+        from tools.vehicle_wheel_hd import dds_bytes
+
+        mask.write_bytes(dds_bytes(paint, "DXT5"))
+    if palette is not None:
+        swatches = Image.new("RGB", (len(PAINTS), 4))
+        for column, row in enumerate(PAINTS):
+            for channel, name in enumerate(row):
+                swatches.putpixel((column, channel), COLOURS[name])
+        swatches.save(palette)
 
 
 if __name__ == "__main__":
@@ -229,5 +280,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--png", required=True, type=Path)
     parser.add_argument("--txd", required=True, type=Path)
+    parser.add_argument("--mask", type=Path)
+    parser.add_argument("--palette", type=Path)
     args = parser.parse_args()
-    build(args.png, args.txd)
+    build(args.png, args.txd, args.mask, args.palette)

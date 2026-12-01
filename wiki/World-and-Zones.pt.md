@@ -19,7 +19,7 @@ Todo o San Andreas está aberto: três cidades, o campo entre elas e o deserto a
 
 Nas escarpas de Tierra Robada e Bone County, vistas de perto, distinguem-se as pequenas fissuras na rocha clara e as camadas de rocha avermelhada.
 
-Nas barricadas e nas pilhas de sucata encontram-se dois tipos de carro desmantelado. Um é um lowrider verde-azulado, com a pintura desbotada e o habitáculo a descoberto. O outro é uma carrinha vermelho-escura com o tejadilho amolgado e as janelas sem vidro.
+Nas barricadas e nas pilhas de sucata encontram-se dois tipos de carro desmantelado: um lowrider descapotável com o habitáculo a descoberto e uma carrinha com o tejadilho amolgado e as janelas sem vidro. Cada carcaça tem uma de doze pinturas desbotadas, escolhida pelo sítio onde está, e de vez em quando uma porta ou a tampa da mala de um carro de outra cor. Os montes de quatro são feitos dos mesmos dois carros.
 
 ## Onde está o saque {#where-the-loot-is}
 Cada zona tem um conjunto fixo de pontos de saque e pode ter 2 itens por ponto, por isso as cidades são muito mais ricas do que o campo: Los Santos tem cerca de 4000 pontos de saque, San Fierro 3200, Las Venturas 2000, Red County 650, Bone County 550, Flint County 500 e Tierra Robada 180. Como e quando se enchem está em [Saque e reaparecimento](Loot-and-Respawn).

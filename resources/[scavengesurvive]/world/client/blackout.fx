@@ -26,6 +26,13 @@
 // Night vision lifts whatever light there is to at least NIGHT_SEEN of the surface's own shade (lit windows no
 // brighter than the wall, GTA then multiplies the frame by green); thermal paints every building and object cold
 // blue whatever the hour, so the living, which GTA lights red, stand out as the only heat.
+//
+// WRECK_PAINT (the junk car wrecks' wreck_finish atlas, tools/build_car_wrecks.py): the atlas carries its paint in
+// neutral grey, PaintMask says how much of each texel is paint, a channel per car's body and per car's odd panel, and
+// PaintPalette holds the colours: a column per combination, a row per channel (grey 0.5 times twice the colour is the
+// colour). The column comes from where the wreck stands (its world matrix), so one shader paints every wreck and
+// every client sees the same car in the same paint. To stay inside ps_2_a's constant registers that variant does
+// without the fourth light and the second room.
 texture gTexture0 < string textureState = "0,Texture"; >;
 float4x4 gViewInverse : VIEWINVERSE;
 float Cap = 1;
@@ -40,15 +47,21 @@ float4 Light1Col = float4(0, 0, 0, 0);
 float4 Light2Pos = float4(0, 0, 0, 0);
 float4 Light2Dir = float4(0, 0, 0, 0);
 float4 Light2Col = float4(0, 0, 0, 0);
+#ifdef WRECK_PAINT
+float4x4 gWorld : WORLD;
+#else
 float4 Light3Pos = float4(0, 0, 0, 0);
 float4 Light3Dir = float4(0, 0, 0, 0);
 float4 Light3Col = float4(0, 0, 0, 0);
+#endif
 float4 Room0Min = float4(0, 0, -10000, 0);
 float4 Room0Max = float4(0, 0, -10000, 0);
 float4 Room0Col = float4(0, 0, 0, 0);
+#ifndef WRECK_PAINT
 float4 Room1Min = float4(0, 0, -10000, 0);
 float4 Room1Max = float4(0, 0, -10000, 0);
 float4 Room1Col = float4(0, 0, 0, 0);
+#endif
 
 static const float GLOW = 4.0; // metres round the lamp lit whichever way they lie
 static const float MAX_LIGHT = 1.6;
@@ -61,6 +74,29 @@ sampler Sampler0 = sampler_state
 {
     Texture = (gTexture0);
 };
+
+#ifdef WRECK_PAINT
+texture PaintMask;
+sampler PaintSampler = sampler_state
+{
+    Texture = (PaintMask);
+    AddressU = Clamp;
+    AddressV = Clamp;
+    MinFilter = Linear;
+    MagFilter = Linear;
+    MipFilter = Linear;
+};
+texture PaintPalette;
+sampler PaletteSampler = sampler_state
+{
+    Texture = (PaintPalette);
+    AddressU = Wrap;
+    AddressV = Clamp;
+    MinFilter = Point;
+    MagFilter = Point;
+    MipFilter = None;
+};
+#endif
 
 #if defined(DIRT_DETAIL) || defined(CLIFF_DETAIL)
 texture DirtDetail;
@@ -115,12 +151,19 @@ float3 spot(float4 pos, float4 dir, float4 col, float3 wp)
 
 float4 psLit(float4 diffuse : COLOR0, float2 uv : TEXCOORD0, float3 wp : TEXCOORD1) : COLOR0
 {
+#ifdef WRECK_PAINT
+    float3 added = spot(Light0Pos, Light0Dir, Light0Col, wp) + spot(Light1Pos, Light1Dir, Light1Col, wp)
+        + spot(Light2Pos, Light2Dir, Light2Col, wp);
+    float room = inside(Room0Min, Room0Max, wp);
+    added += Room0Col.rgb * Room0Min.w * room;
+#else
     float3 added = spot(Light0Pos, Light0Dir, Light0Col, wp) + spot(Light1Pos, Light1Dir, Light1Col, wp)
         + spot(Light2Pos, Light2Dir, Light2Col, wp) + spot(Light3Pos, Light3Dir, Light3Col, wp);
     float in0 = inside(Room0Min, Room0Max, wp);
     float in1 = inside(Room1Min, Room1Max, wp);
     float room = saturate(in0 + in1);
     added += Room0Col.rgb * Room0Min.w * in0 + Room1Col.rgb * Room1Min.w * in1;
+#endif
     float3 light = min(cappedAt(diffuse, lerp(Cap, 1, room)) + added * Gain, MAX_LIGHT);
     float4 surface = tex2D(Sampler0, uv);
 #ifdef DIRT_DETAIL
@@ -137,6 +180,14 @@ float4 psLit(float4 diffuse : COLOR0, float2 uv : TEXCOORD0, float3 wp : TEXCOOR
                           tex2D(DirtSampler, wp.xz * 0.5).g,
                           tex2D(DirtSampler, wp.xy * 0.5).g);
     surface.rgb *= dot(weights, grain) + 0.5;
+#elif defined(WRECK_PAINT)
+    float4 paint = tex2D(PaintSampler, uv);
+    float column = dot(gWorld[3].xyz, float3(0.731, 0.413, 0.297));
+    float3 colour = paint.r * tex2D(PaletteSampler, float2(column, 0.125)).rgb
+        + paint.g * tex2D(PaletteSampler, float2(column, 0.375)).rgb
+        + paint.b * tex2D(PaletteSampler, float2(column, 0.625)).rgb
+        + paint.a * tex2D(PaletteSampler, float2(column, 0.875)).rgb;
+    surface.rgb = surface.rgb * saturate(1 - paint.r - paint.g - paint.b - paint.a) + surface.rgb * colour * 2;
 #endif
     return surface * float4(seen(light, diffuse), diffuse.a);
 }

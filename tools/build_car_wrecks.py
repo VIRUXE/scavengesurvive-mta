@@ -1,10 +1,12 @@
-"""Rebuild the two static wrecks from a local PC San Andreas gta3.img.
+"""Rebuild the two static wrecks and the scrap pile from a local PC San Andreas install.
 
     python -m tools.build_car_wrecks --gta D:/Games/gtasa --scout C:/dev/gta/sa/tools/gta-scout
 
-System Python paints the shared DXT1 atlas. Blender 5.3 with DragonFF builds both
-meshes, matches the stock DFF bounds, then reads back the staged DFFs and TXD.
-Only the verified render assets are installed. GTA keeps ownership of both COLs.
+System Python paints the shared DXT1 atlas and its paint mask. Blender 5.3 with DragonFF
+builds both meshes, matches the stock DFF bounds, then reads back the staged DFFs and TXD.
+The pile (13591 kickcar28, four la_fuckcar1 shells) is the two new wrecks laid where GTA
+put those shells (tools/data/car_wrecks/pile.py). Only the verified render assets are
+installed. GTA keeps ownership of the COLs.
 """
 import argparse
 import shutil
@@ -92,7 +94,8 @@ def blender_build(gta, scout, stage):
     import DragonFF
     from DragonFF.ops import dff_importer, txd_importer
     from DragonFF.ops.dff_exporter import export_dff
-    from tools.data.car_wrecks import roadster, wagon
+    from mathutils import Matrix
+    from tools.data.car_wrecks import pile, roadster, wagon
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     DragonFF.register()
@@ -117,7 +120,36 @@ def blender_build(gta, scout, stage):
                         mass_export=False, preserve_positions=True, preserve_rotations=True,
                         directory=str(stage), version=0x36003, export_coll=False, coll_ext_type=0,
                         apply_coll_trans=True, from_outliner=False, file_name=str(stage / f"wreck_{model}.dff")))
-        bpy.data.objects.remove(obj, do_unlink=True)
+        obj.name = f"single_{model}"
+
+    # The pile: wagon, convertible, wagon, convertible on the four stock placements. Those are given in
+    # la_fuckcar1's coordinates, so the lower convertible is first set down on that shell's floor.
+    parts = []
+    for i, placement in enumerate(pile.layout(gta)):
+        model = (3594, 3593)[i % 2]
+        part = bpy.data.objects[f"single_{model}"].copy()
+        part.data = part.data.copy()
+        bpy.context.scene.collection.objects.link(part)
+        drop = Matrix.Translation((0, 0, envelopes[3594][0][2] - envelopes[model][0][2]))
+        part.data.transform(Matrix(placement.tolist()) @ drop)
+        parts.append(part)
+    for model in envelopes:
+        bpy.data.objects.remove(bpy.data.objects[f"single_{model}"], do_unlink=True)
+    bpy.ops.object.select_all(action="DESELECT")
+    for part in parts:
+        part.select_set(True)
+    bpy.context.view_layer.objects.active = parts[0]
+    bpy.ops.object.join()
+    heap = bpy.context.view_layer.objects.active
+    heap.name = "wreck_13591"
+    heap.dff.day_cols = True
+    heap.dff.night_cols = True
+    heap.dff.export_normals = True
+    export_dff(dict(selected=True, export_frame_names=True, exclude_geo_faces=False,
+                    mass_export=False, preserve_positions=True, preserve_rotations=True,
+                    directory=str(stage), version=0x36003, export_coll=False, coll_ext_type=0,
+                    apply_coll_trans=True, from_outliner=False, file_name=str(stage / "wreck_13591.dff")))
+    envelopes[13591] = None  # its cars are not stretched to the heap's box: the stock placements carry them
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     imgs = txd_importer.import_txd(dict(file_name=str(stage / "car_wrecks.txd"),
@@ -132,13 +164,14 @@ def blender_build(gta, scout, stage):
                                      import_normals=True, materials_naming="DEFAULT", hide_damage_parts=False))
         obj, = (o for o in set(bpy.data.objects)-before if o.type == "MESH")
         measured = bounds(obj.matrix_world @ v.co for v in obj.data.vertices)
-        delta = max(abs(a-b) for old,new in zip(envelope,measured) for a,b in zip(old,new))
-        assert delta < .00001, (name, envelope, measured)
+        stock = envelope or pile.bounds(gta)
+        delta = max(abs(a-b) for old,new in zip(stock,measured) for a,b in zip(old,new))
+        assert delta < (.00001 if envelope else .35), (name, stock, measured)
         mat, = obj.data.materials
         tex, = [n for n in mat.node_tree.nodes if n.type == "TEX_IMAGE"]
         assert tex.image == imgs[surfaces.TEXTURE][0] and tuple(tex.image.size) == (1024,1024)
         tris = sum(len(p.vertices)-2 for p in obj.data.polygons)
-        assert 1500 <= tris <= 4000, (name, tris)
+        assert 1500 <= tris <= (4000 if envelope else 14000), (name, tris)
         print(f"{name}: {tris} triangles, one bound atlas, {measured}, max delta {delta:.8f}", flush=True)
 
 
@@ -155,12 +188,14 @@ def main():
         parser.error("Blender was not found; supply --blender")
     with tempfile.TemporaryDirectory(prefix="wreck_build_") as tmp:
         stage = Path(tmp)
-        surfaces.build(stage / (surfaces.TEXTURE + ".png"), stage / "car_wrecks.txd")
+        surfaces.build(stage / (surfaces.TEXTURE + ".png"), stage / "car_wrecks.txd", stage / "wreck_paint.dds",
+                       stage / "wreck_palette.png")
         subprocess.run([str(blender), "-b", "--factory-startup", "--python-exit-code", "1",
                         "--python", str(Path(__file__).resolve()), "--", str(args.gta.resolve()),
                         str(args.scout.resolve()), str(stage)], check=True)
         FILES.mkdir(parents=True, exist_ok=True)
-        for filename in ("wreck_3593.dff", "wreck_3594.dff", "car_wrecks.txd"):
+        for filename in ("wreck_3593.dff", "wreck_3594.dff", "wreck_13591.dff", "car_wrecks.txd", "wreck_paint.dds",
+                         "wreck_palette.png"):
             shutil.copyfile(stage / filename, FILES / filename)
 
 
