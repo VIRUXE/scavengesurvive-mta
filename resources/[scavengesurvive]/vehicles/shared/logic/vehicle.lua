@@ -203,7 +203,10 @@ function M.maxReachDistance(size)
     return REACH[size] or REACH.medium
 end
 
--- Upstream: fuel -= ((fuelcons / 100) * (((speed / 60) / 60) / 10) + 0.0001) per tick (1s)
+-- Upstream: fuel -= ((fuelcons / 100) * (((speed / 60) / 60) / 10) + 0.0001) per tick, and its tick is
+-- PlayerUpdateFast's 100 ms (the / 10 turns a second's distance into a tick's): ten of them a second. That makes
+-- fuelcons litres per 100 km plus 3.6 l an hour for a running engine; taken once a second it burnt a tenth of that.
+M.FUEL_TICKS_PER_SECOND = 10
 function M.fuelDrain(fuel, consumptionRate, speedKmh, dtSeconds)
     if (fuel or 0) <= 0 then
         return 0
@@ -212,7 +215,7 @@ function M.fuelDrain(fuel, consumptionRate, speedKmh, dtSeconds)
     local rate = consumptionRate or 15
     local speed = speedKmh or 0
     local speedDrain = (rate / 100) * (speed / 36000)
-    local drain = (speedDrain + 0.0001) * dt
+    local drain = (speedDrain + 0.0001) * M.FUEL_TICKS_PER_SECOND * dt
     return math.max(0, (fuel or 0) - drain)
 end
 
