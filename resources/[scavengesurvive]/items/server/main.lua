@@ -848,7 +848,9 @@ function clearHeld(player)
     if not isElement(player) then
         return false
     end
-    hands.clearHeld(player)
+    -- setHeld(nil), not hands.clearHeld: only it tells the owner's client that the hands are empty. Without it
+    -- the client went on holding a Tow Bar the server had fitted, and F did nothing until the hands changed again.
+    hands.setHeld(player, nil)
     return true
 end
 
