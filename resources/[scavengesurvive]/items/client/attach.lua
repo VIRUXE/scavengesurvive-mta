@@ -143,12 +143,14 @@ return function(ctx)
         -- An unloaded firearm ("items.ammo" false) is no GTA weapon at all, so its item model is held instead.
         -- An empty Chainsaw or Flamer is the same (upstream still attaches the item; it only GivePlayerWeapon
         -- once the ammo type is valid and the mag is above 0). Fuel is published as items.ammo "GasCan".
+        -- A spray can used up (Spray Paint, Extinguisher) is the same; one with charge left publishes "Spray".
         local cd = t and t.category == "weapon" and t.categoryData
         if cd and (cd.baseWeapon or 0) > 0 then
             if loaded[player] == nil then
                 loaded[player] = getElementData(player, "items.ammo") or false
             end
-            local unloaded = not loaded[player] and (cd.liquid or cd.calibre ~= nil)
+            local spray = cd.calibre == nil and (cd.baseWeapon == 41 or cd.baseWeapon == 42)
+            local unloaded = not loaded[player] and (cd.liquid or cd.calibre ~= nil or spray)
             if not unloaded then
                 return nil
             end

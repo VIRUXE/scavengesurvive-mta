@@ -197,6 +197,10 @@ return function(ctx)
             if item and ammo and ammo.isLiquidWeapon(itemType(item.uname)) then
                 loaded = ammo.fuelUnits(item.data) > 0 and "GasCan" or false
             end
+            -- a spray can with charge left; used up, the item model is held instead
+            if item and ammo and ammo.isSprayWeapon(itemType(item.uname)) then
+                loaded = ammo.sprayUnits(itemType(item.uname), item.data) > 0 and "Spray" or false
+            end
             setElementData(player, "items.ammo", loaded, "broadcast", "deny")
         end
     end
@@ -526,6 +530,39 @@ return function(ctx)
         end
         syncHeldData(source, item, nextData)
     end)
+
+    -- Spray Paint and the Extinguisher send no shots (onPlayerWeaponFire is for bullets), so the charge GTA has
+    -- left in the can is read once a second into data.mag. GTA takes the weapon away at 0 and then stops syncing
+    -- its count, so a can no longer in the hand with under SPRAY_DREGS left counts as used up: the item model is
+    -- held from then on and picking it up again never refills it.
+    local SPRAY_SLOT, SPRAY_DREGS = 9, 15
+    setTimer(function()
+        if not ammo then
+            return
+        end
+        for player, item in pairs(state.held) do
+            local t = isElement(player) and itemType(item.uname)
+            if t and ammo.isSprayWeapon(t) and not isPedDead(player) then
+                local had = ammo.sprayUnits(t, item.data)
+                if had > 0 then
+                    local inSlot = getPedWeapon(player, SPRAY_SLOT) == baseWeapon(t)
+                    local left = inSlot and math.min(had, getPedTotalAmmo(player, SPRAY_SLOT) or had) or 0
+                    local inHand = inSlot and getPedWeaponSlot(player) == SPRAY_SLOT
+                    if not inHand and not getPedOccupiedVehicle(player) and (not inSlot or left < SPRAY_DREGS) then
+                        left = 0
+                    elseif not inHand then
+                        left = had
+                    end
+                    if left <= 0 then
+                        syncHeldData(player, item, { mag = 0 })
+                    elseif left < had then
+                        item.data = { mag = left }
+                        M.queueData(item)
+                    end
+                end
+            end
+        end
+    end, 1000, 0)
 
     -- A liquid weapon's petrol burnt by work rather than the trigger (a Chainsaw felling a tree, world/server/
     -- trees.lua), the way a shot burns it above. Returns the units left, or false when no liquid weapon is in hand.

@@ -35,6 +35,25 @@ function Ammo.isLiquidWeapon(def)
     return def.categoryData.liquid ~= nil
 end
 
+-- Spray Paint and the Extinguisher (GTA's spray weapons): a can's charge, data.mag counting what is left of magSize.
+-- Nothing refills one; emptied, it is no GTA weapon any more and the item model is held instead.
+function Ammo.isSprayWeapon(def)
+    if type(def) ~= "table" or def.category ~= "weapon" or type(def.categoryData) ~= "table" then
+        return false
+    end
+    local cd = def.categoryData
+    return cd.calibre == nil and cd.liquid == nil and (cd.baseWeapon == 41 or cd.baseWeapon == 42)
+end
+
+-- what is left in a spray weapon: data.mag, or magSize while it was never used
+function Ammo.sprayUnits(def, data)
+    local mag = type(data) == "table" and tonumber(data.mag)
+    if not mag then
+        mag = tonumber(def.categoryData.magSize) or 0
+    end
+    return math.max(0, math.floor(mag))
+end
+
 function Ammo.fuelUnits(data)
     if type(data) ~= "table" then
         return 0
@@ -341,6 +360,9 @@ function Ammo.displayName(def, data, resolveItemType, resolveCalibreName, defaul
         local per = Ammo.FUEL_UNITS_PER_LITRE
         local liquid = tr(def.categoryData.liquid)
         return string.format("%s (%s %.1f/%.2f)", def.name, liquid, units / per, Ammo.fuelCapacity(def) / per)
+    end
+    if Ammo.isSprayWeapon(def) and Ammo.sprayUnits(def, data) <= 0 then
+        return string.format("%s (%s)", def.name, tr("Empty"))
     end
     if Ammo.isAmmoItem(def) then
         local cal = def.categoryData.calibre
