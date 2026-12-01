@@ -142,6 +142,23 @@ return function(ctx)
         return x, y, z, getElementInterior(player), getElementDimension(player)
     end
 
+    -- Where the character is saved: seated in a road vehicle, the spot beside its door on the seat's side, not
+    -- the seat. A character kicked or cut off at the wheel came back standing inside the body and could not
+    -- move (2026-11-30). Boats and aircraft keep the seat's place: beside them is water or air.
+    local BESIDE = { Automobile = 1.9, ["Monster Truck"] = 2.4, Quad = 1.2, Bike = 1.0, BMX = 1.0 }
+    local function savedPlaceOf(player)
+        local x, y, z, int, dim = placeOf(player)
+        local vehicle = getPedOccupiedVehicle(player)
+        local side = vehicle and BESIDE[getVehicleType(vehicle)]
+        if not side or type(getElementData(player, "character.realPosition")) == "table" then
+            return x, y, z, int, dim
+        end
+        local m = getElementMatrix(vehicle)
+        local seat = getPedOccupiedVehicleSeat(player) or 0
+        local k = (seat % 2 == 0) and -side or side -- seats 0 and 2 are on the left
+        return m[4][1] + m[1][1] * k, m[4][2] + m[1][2] * k, z + 0.3, int, dim
+    end
+
     -- Trail for the staff dashboard: a point every TRAIL_MS when the character moved TRAIL_MIN metres (or changed
     -- interior/dimension, vehicle or seat), buffered per player and sent with the next flush as
     -- { msAgo, x, y, z, int, dim, vehicleModel, seat }. Seat -1 means on foot.
@@ -203,7 +220,7 @@ return function(ctx)
         if st.dead then
             return
         end
-        local x, y, z, int, dim = placeOf(player)
+        local x, y, z, int, dim = savedPlaceOf(player)
         local _, _, rz = getElementRotation(player)
         local sql = "UPDATE characters SET hp = ?, food = ?, thirst = ?, bleed = ?, x = ?, y = ?, z = ?, rz = ?,"
             .. " interior = ?, dimension = ?, skills = ?, infection = ?, drugs = ?, wounds = ?, toxic = ?,"
@@ -236,7 +253,7 @@ return function(ctx)
         local rows = {}
         for player, st in pairs(state.byPlayer) do
             if isElement(player) and (st.dirty or force) and st.hp > 0 and not st.dead then
-                local x, y, z, int, dim = placeOf(player)
+                local x, y, z, int, dim = savedPlaceOf(player)
                 local _, _, rz = getElementRotation(player)
                 local own = st.dutyKeep or st -- on staff duty: the character's own hp and bleed, not the duty ones
                 local row = {

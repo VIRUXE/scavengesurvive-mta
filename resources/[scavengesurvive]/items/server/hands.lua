@@ -197,6 +197,10 @@ return function(ctx)
             if item and ammo and ammo.isLiquidWeapon(itemType(item.uname)) then
                 loaded = ammo.fuelUnits(item.data) > 0 and "GasCan" or false
             end
+            -- a spray can with charge left; used up, the item model is held instead
+            if item and ammo and ammo.isSprayWeapon(itemType(item.uname)) then
+                loaded = ammo.sprayUnits(itemType(item.uname), item.data) > 0 and "Spray" or false
+            end
             setElementData(player, "items.ammo", loaded, "broadcast", "deny")
         end
     end
@@ -527,6 +531,39 @@ return function(ctx)
         syncHeldData(source, item, nextData)
     end)
 
+    -- Spray Paint and the Extinguisher send no shots (onPlayerWeaponFire is for bullets), so the charge GTA has
+    -- left in the can is read once a second into data.mag. GTA takes the weapon away at 0 and then stops syncing
+    -- its count, so a can no longer in the hand with under SPRAY_DREGS left counts as used up: the item model is
+    -- held from then on and picking it up again never refills it.
+    local SPRAY_SLOT, SPRAY_DREGS = 9, 15
+    setTimer(function()
+        if not ammo then
+            return
+        end
+        for player, item in pairs(state.held) do
+            local t = isElement(player) and itemType(item.uname)
+            if t and ammo.isSprayWeapon(t) and not isPedDead(player) then
+                local had = ammo.sprayUnits(t, item.data)
+                if had > 0 then
+                    local inSlot = getPedWeapon(player, SPRAY_SLOT) == baseWeapon(t)
+                    local left = inSlot and math.min(had, getPedTotalAmmo(player, SPRAY_SLOT) or had) or 0
+                    local inHand = inSlot and getPedWeaponSlot(player) == SPRAY_SLOT
+                    if not inHand and not getPedOccupiedVehicle(player) and (not inSlot or left < SPRAY_DREGS) then
+                        left = 0
+                    elseif not inHand then
+                        left = had
+                    end
+                    if left <= 0 then
+                        syncHeldData(player, item, { mag = 0 })
+                    elseif left < had then
+                        item.data = { mag = left }
+                        M.queueData(item)
+                    end
+                end
+            end
+        end
+    end, 1000, 0)
+
     -- A liquid weapon's petrol burnt by work rather than the trigger (a Chainsaw felling a tree, world/server/
     -- trees.lua), the way a shot burns it above. Returns the units left, or false when no liquid weapon is in hand.
     function M.burnFuel(player, units)
@@ -847,11 +884,37 @@ return function(ctx)
         if all and #all > 0 then
             for _, u in ipairs(all) do
                 local t = itemType(u)
-                if t and t.defence then
+                -- a defence, or a crate of a kind that may come locked (world/shared/logic/boxes.lua LOCKED):
+                -- the Crowbar forces its hasp
+                local fill = t and t.category == "safebox" and t.categoryData and t.categoryData.fill
+                if t and (t.defence or fill == "crate" or fill == "weapons") then
                     list[#list + 1] = u
                 end
             end
             defenceTargets = list
+        end
+        return list
+    end
+
+    -- the defences plus every box: a Motor or a Keypad in hand still opens a box to be put away in it
+    local fittingTargets = nil
+    local function getFittingTargets()
+        if fittingTargets and #fittingTargets > 0 then
+            return fittingTargets
+        end
+        local list = {}
+        for _, u in ipairs(getDefenceTargets()) do
+            list[#list + 1] = u
+        end
+        local all = #list > 0 and exports.data:itemTypes() or {}
+        for _, u in ipairs(all) do
+            local t = itemType(u)
+            if t and t.category == "safebox" and not t.defence then
+                list[#list + 1] = u
+            end
+        end
+        if #list > 0 then
+            fittingTargets = list
         end
         return list
     end
@@ -861,8 +924,11 @@ return function(ctx)
         if ammo and ammo.isLiquidWeapon(itemType(uname)) then
             return { "GasCan" } -- F with a liquid weapon in hand reaches a Petrol Can lying near
         end
-        if uname == "Motor" or uname == "Keypad" or uname == "AdvancedKeypad" or uname == "Crowbar" then
+        if uname == "Crowbar" then
             return getDefenceTargets()
+        end
+        if uname == "Motor" or uname == "Keypad" or uname == "AdvancedKeypad" then
+            return getFittingTargets()
         end
         return withSmallTargets(uname, TARGETS[uname])
     end
@@ -1000,7 +1066,12 @@ return function(ctx)
             -- anything else found that far off was not found at all (the Crowbar then tries what it takes apart)
             if row and not recessed and c.queryRadius > c.radius then
                 local px, py, pz = getElementPosition(c.player)
-                if getDistanceBetweenPoints3D(px, py, pz, row.x, row.y, row.z) > c.radius then
+                -- (a crate at the player's feet lies about a metre under the point the player is measured from: it
+                -- counts as found when the ordinary reach test finds it, or a Crowbar never met a locked crate)
+                if
+                    getDistanceBetweenPoints3D(px, py, pz, row.x, row.y, row.z) > c.radius
+                    and not world.inPickupReach(c.player, row, c.radius, rowType, false)
+                then
                     row, rowType = nil, nil
                 end
             end
@@ -1063,6 +1134,23 @@ return function(ctx)
             end
 
             if curUname == "Crowbar" then
+                -- a crate with a lock on it is forced open, not taken apart (containers.lua boxLock)
+                local boxType = itemType(row.uname)
+                if boxType and boxType.category == "safebox" and containers then
+                    return db.one(
+                        "SELECT sealed FROM containers WHERE owner_item_id = ? LIMIT 1",
+                        { row.id },
+                        function(box)
+                            if not isElement(c.player) then
+                                return
+                            end
+                            if box and (tonumber(box.sealed) or 0) >= 10 then
+                                return containers.openWorldContainer(c.player, row)
+                            end
+                            runCrafting("deconstruct", c.player, nil, c.targetId)
+                        end
+                    )
+                end
                 return runCrafting("deconstruct", c.player, nil, c.targetId)
             end
 

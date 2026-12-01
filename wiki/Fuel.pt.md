@@ -25,6 +25,9 @@ Para encheres um jerricã: fica a menos de 2 m de uma bomba, segura o jerricã n
 
 Se o depósito já estiver cheio és avisado; um jerricã vazio é recusado. Um depósito cheio consegue-se com vários jerricãs, já que cada vez que manténs só passam no máximo 10 litros.
 
+## Quanto gasta {#how-fast-it-burns}
+Um motor a trabalhar gasta o consumo do veículo pela distância percorrida (cerca de 12 a 16 litros por 100 km num carro, mais nos camiões e muito mais nas aeronaves), mais cerca de 3,6 litros por hora só por estar ligado, a andar ou parado. Desliga o motor quando estacionas.
+
 ## Dicas {#tips}
 - Os veículos pequenos e as motas gastam pouco combustível; os camiões e as aeronaves têm depósitos grandes mas gastam muito. Vê a tabela de [Veículos](Vehicles) antes de escolheres um.
 - Leva um jerricã sobresselente na mochila ou na mala.

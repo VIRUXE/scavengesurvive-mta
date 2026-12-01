@@ -20,6 +20,7 @@
     <resource src="attachedit" startup="1" protected="0"/>
     <resource src="loot" startup="1" protected="0"/>
     <resource src="dumpsters" startup="1" protected="0"/>
+    <resource src="lockpick" startup="1" protected="0"/>
     <resource src="airstream_trailer" startup="1" protected="0"/>
     <resource src="school_bus" startup="1" protected="0"/>
     <resource src="yosemite_dually" startup="1" protected="0"/>

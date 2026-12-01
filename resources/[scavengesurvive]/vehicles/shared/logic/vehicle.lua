@@ -203,7 +203,10 @@ function M.maxReachDistance(size)
     return REACH[size] or REACH.medium
 end
 
--- Upstream: fuel -= ((fuelcons / 100) * (((speed / 60) / 60) / 10) + 0.0001) per tick (1s)
+-- Upstream: fuel -= ((fuelcons / 100) * (((speed / 60) / 60) / 10) + 0.0001) per tick, and its tick is
+-- PlayerUpdateFast's 100 ms (the / 10 turns a second's distance into a tick's): ten of them a second. That makes
+-- fuelcons litres per 100 km plus 3.6 l an hour for a running engine; taken once a second it burnt a tenth of that.
+M.FUEL_TICKS_PER_SECOND = 10
 function M.fuelDrain(fuel, consumptionRate, speedKmh, dtSeconds)
     if (fuel or 0) <= 0 then
         return 0
@@ -212,7 +215,7 @@ function M.fuelDrain(fuel, consumptionRate, speedKmh, dtSeconds)
     local rate = consumptionRate or 15
     local speed = speedKmh or 0
     local speedDrain = (rate / 100) * (speed / 36000)
-    local drain = (speedDrain + 0.0001) * dt
+    local drain = (speedDrain + 0.0001) * M.FUEL_TICKS_PER_SECOND * dt
     return math.max(0, (fuel or 0) - drain)
 end
 
@@ -273,19 +276,54 @@ function M.repairTipKey(health)
     return tool and REPAIR_TIP_KEYS[tool]
 end
 
-function M.canBreakLock(lockState, itemUname)
+-- What is left of a door lock (vehicles.lock_grade): forced with a Screwdriver it never locks or takes a key again.
+M.GRADE_BUSTED = 0
+M.GRADE_FACTORY = 1
+M.GRADE_KIT = 3
+M.PICK_TOOLS = { LockpickKit = true, LockBreaker = true }
+
+-- The tumbler a lock is (lockpick/shared/logic/tumbler.lua TIERS): the factory lock, a padlock on a chain, a
+-- Locksmith Kit's lock.
+function M.lockTier(lockState, doorless)
+    if doorless then
+        return 2
+    end
+    return lockState == M.LOCK_EXTERNAL and 3 or 1
+end
+
+-- A Manual or Electronic Lock Pick Kit opens a lock and leaves it whole; a keypad only yields to the Electronic one.
+function M.canPickLock(lockState, itemUname, hasKeypad)
+    if not M.PICK_TOOLS[itemUname] then
+        return false, "NEED_TOOL"
+    end
     if lockState == M.LOCK_OPEN then
         return false, "NOT_LOCKED"
     end
-    if itemUname == "Crowbar" then
-        if lockState == M.LOCK_EXTERNAL then
-            return false, "LOCKBREAKNO"
-        end
-        return true
-    elseif itemUname == "LockBreaker" then
-        return true
+    if hasKeypad and itemUname ~= "LockBreaker" then
+        return false, "LOCKPICKKEYPAD"
     end
-    return false, "NEED_TOOL"
+    return true
+end
+
+-- A Screwdriver forces a door lock or the trunk's, each on its own, and that is the end of that lock. A keypad and a chain's padlock have nothing
+-- for it to turn.
+function M.canBustLock(lockState, itemUname, hasKeypad, doorless)
+    if itemUname ~= "Screwdriver" then
+        return false, "NEED_TOOL"
+    end
+    if lockState == M.LOCK_OPEN then
+        return false, "NOT_LOCKED"
+    end
+    if hasKeypad or doorless then
+        return false, "LOCKBUSTNO"
+    end
+    return true
+end
+
+-- how stubborn a lock is to a Screwdriver (lockpick/shared/logic/force.lua levels): a Locksmith Kit's lock more
+-- than the factory one
+function M.bustLevel(lockState)
+    return lockState == M.LOCK_EXTERNAL and 3 or 1
 end
 
 -- GTA SA models with no doors (RC toys left out), checked against gta3.img (no door_*_ok atomic in the dff): bicycles,
@@ -576,7 +614,7 @@ end
 -- upstream locksmith.pwn: the Locksmith Kit refuses doorless vehicles; the Lock and Chain (WheelLock) is the lock
 -- for them, and the port keeps it to them (upstream let it lock cars too). Upstream cut the Lock and Chain with the
 -- kit; here its padlock is keyed before it goes on the chain, so a lock without a code has no key to open it.
-function M.canCraftKey(lockState, itemUname, doorless, currentKeyCode, lockCut)
+function M.canCraftKey(lockState, itemUname, doorless, currentKeyCode, lockCut, lockGrade)
     if itemUname == "LocksmithKit" then
         if doorless then
             return false, "LOCKNODOORS"
@@ -590,6 +628,9 @@ function M.canCraftKey(lockState, itemUname, doorless, currentKeyCode, lockCut)
         end
     else
         return false, "NEED_TOOL"
+    end
+    if lockGrade == M.GRADE_BUSTED then
+        return false, "LOCKBUSTED"
     end
     if (currentKeyCode or 0) ~= 0 or lockState == M.LOCK_EXTERNAL then
         return false, "LOCKALREADY"
@@ -612,10 +653,14 @@ function M.canUseKey(keyData, vehicleKeyCode)
 end
 
 -- The hitch a vehicle tows with: its type's own (trailerHitch, "small" or "large"), else the "small" one a fitted Tow
--- Bar gives it (vehicles.towbar), else nil.
+-- Bar gives it (vehicles.towbar), else nil. A type with a hitch of its own that also takes a Tow Bar (towbarFits:
+-- the Yosemite Dually, a pickup with a fifth wheel) has "both" with one fitted.
 function M.hitchOf(vehicleType, towbar)
     if not vehicleType then
         return nil
+    end
+    if towbar and vehicleType.trailerHitch and vehicleType.trailerHitch ~= "small" then
+        return "both"
     end
     return vehicleType.trailerHitch or (towbar and "small") or nil
 end
@@ -631,9 +676,9 @@ function M.hitchTrailers(vehicleType, towbar)
 end
 
 -- A Tow Bar fits the rear of a wheeled car or truck that came without a hitch (no bikes, boats or aircraft, no
--- trailers, and no type that hitches already).
+-- trailers, and no type that hitches already, unless its type says so: towbarFits).
 function M.canFitTowbar(vehicleType)
-    if not vehicleType or vehicleType.trailerHitch or vehicleType.trailer then
+    if not vehicleType or vehicleType.trailer or (vehicleType.trailerHitch and not vehicleType.towbarFits) then
         return false
     end
     return vehicleType.category == "car" or vehicleType.category == "truck"
@@ -656,7 +701,7 @@ function M.canAttachTrailer(hitch, trailerType, distance, maxDist, only)
             return false
         end
     end
-    if hitch ~= trailerType.size then
+    if hitch ~= "both" and hitch ~= trailerType.size then
         return false
     end
     if distance and maxDist and distance > maxDist then

@@ -29,7 +29,8 @@ Not found as loot.
 - [Large Frame](Large-Frame) (4 used up)
 - [Metal Panel](Metal-Panel-MetalFrame) (4 used up)
 - [Gas Cylinder](Gas-Cylinder) (2 used up)
-- [Electronic Lockpick](Electronic-Lockpick) (2 used up)
+- [Electronic Lock Pick Kit](Electronic-Lock-Pick-Kit) (2 used up)
+- [Manual Lock Pick Kit](Manual-Lock-Pick-Kit) (1 used up)
 
 ## Scrap
 
@@ -37,4 +38,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Constructing](Constructing), [Defences](Defences), [FAQ](FAQ), [Furniture](Furniture), [Machines](Machines), [Trees & Wood](Trees-and-Wood), [Workbench](Workbench)
+[Constructing](Constructing), [Defences](Defences), [FAQ](FAQ), [Furniture](Furniture), [Machines](Machines), [Repairing & Locks](Repairing-and-Locks), [Trees & Wood](Trees-and-Wood), [Workbench](Workbench)

@@ -192,6 +192,30 @@ function nearbyFuelCap()
     return false
 end
 
+-- export: true while the local player stands on foot within NEAR_CAP of a vehicle's fuel cap, facing it or not:
+-- a press with a Petrol Can there is a pour that missed its aim, never a wish to get in (the HUD keeps GTA's
+-- enter task from walking the player round the vehicle)
+local NEAR_CAP = 2.5
+function nearFuelCap()
+    if getPedOccupiedVehicle(localPlayer) or isPedDead(localPlayer) then
+        return false
+    end
+    local px, py, pz = getElementPosition(localPlayer)
+    for _, v in ipairs(getElementsByType("vehicle", root, true)) do
+        local vx, vy, vz = getElementPosition(v)
+        if
+            getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz) < 9
+            and getElementDimension(v) == getElementDimension(localPlayer)
+        then
+            local cx, cy, cz = fuelCapWorld(v)
+            if getDistanceBetweenPoints3D(px, py, pz, cx, cy, cz) <= NEAR_CAP then
+                return true
+            end
+        end
+    end
+    return false
+end
+
 -- export: the interact key with a Petrol Can in hand: at a fuel cap it asks to pour; true when it asked
 function tryRefuel()
     local v = nearbyFuelCap()
@@ -254,16 +278,12 @@ local function walkInDoor(vehicle)
     return doorTypes[uname]
 end
 
--- export: whether a Crowbar has anything to do at this vehicle (server vehicleInteractRequested): a lock it can break
--- (not the key lock, LOCKBREAKNO) or an armour panel within reach to pry off. An unlocked vehicle has none, so the
--- hud's F leaves it for a built defence in reach.
+-- export: whether a Crowbar has anything to do at this vehicle (server vehicleInteractRequested): an armour panel
+-- within reach to pry off. It no longer forces a lock (a Screwdriver does), so the hud's F leaves any other vehicle
+-- for a built defence in reach.
 function crowbarWork(vehicle)
     if not isElement(vehicle) then
         return false
-    end
-    local locked = tonumber(getElementData(vehicle, "vehicles.locked")) or 0
-    if locked ~= vlogic.LOCK_OPEN and vlogic.canBreakLock(locked, "Crowbar") then
-        return true
     end
     return carmourPanelInReach(vehicle) == true
 end
@@ -459,6 +479,43 @@ end
 addCommandHandler("lock", requestLockToggle)
 bindKey("sub_mission", "down", requestLockToggle)
 
+-- The driver's handbrake: a tap of the handbrake key (Space) at a standstill sets or releases it for good (the state
+-- is the vehicle's, server/main.lua); held, or at speed, it is GTA's own handbrake as ever. While one is set the
+-- driver's wheels stay locked, so driving off with it on drags.
+local HANDBRAKE_TAP_MS = 300
+local HANDBRAKE_STILL = 2.5 / 50
+local handbrakeDownAt = nil
+local function drivenVehicle()
+    local v = getPedOccupiedVehicle(localPlayer)
+    return v and getVehicleController(v) == localPlayer and v or nil
+end
+bindKey("handbrake", "down", function()
+    handbrakeDownAt = getTickCount()
+end)
+bindKey("handbrake", "up", function()
+    local at = handbrakeDownAt
+    handbrakeDownAt = nil
+    local v = drivenVehicle()
+    if not v or not at or getTickCount() - at > HANDBRAKE_TAP_MS or not getElementData(v, "vehicles.id") then
+        return
+    end
+    local vx, vy = getElementVelocity(v)
+    if vx * vx + vy * vy <= HANDBRAKE_STILL * HANDBRAKE_STILL then
+        triggerServerEvent("handbrakeToggleRequested", localPlayer)
+    end
+end)
+local brakeForced = false
+addEventHandler("onClientPreRender", root, function()
+    local v = drivenVehicle()
+    local want = v ~= nil and getElementData(v, "vehicles.handbrake") == 1
+    if want then
+        setPedControlState(localPlayer, "handbrake", true) -- every frame: a release of the key would clear it
+    elseif brakeForced then
+        setPedControlState(localPlayer, "handbrake", false)
+    end
+    brakeForced = want
+end)
+
 -- Duty vehicle-spawn overlay: the spawn points the server pushes to developer-level staff on duty
 -- (server/overlay.lua). A beam per point in 250 m coloured by state, a label within 60 m. /vehiclespots toggles it.
 local vSpots, vShown, vHinted = {}, true, false
@@ -628,3 +685,37 @@ function interactionActions(heldUname)
     end)
     return actions
 end
+
+-- A helicopter left with its engine off kept its rotor turning over, and with it the engine's noise, heard by
+-- everyone near it however long it had stood locked. GTA only winds a rotor down while someone sits in the
+-- helicopter, so an empty one that is switched off is wound down here, a step every quarter second. The engine
+-- noise outlasts even a stopped rotor: once it has stopped, the helicopter is streamed out and back in (a
+-- moment in another dimension, on this client only), which starts its sound over, silent.
+local ROTOR_STEP = 0.02
+local RESTREAM_MS = 300
+local noisy = {} -- helicopter -> true once it was seen running here, until it has been silenced
+setTimer(function()
+    for _, v in ipairs(getElementsByType("vehicle", root, true)) do
+        if getVehicleType(v) == "Helicopter" then
+            local speed = getVehicleRotorSpeed(v) or 0
+            if getVehicleEngineState(v) or getVehicleController(v) then
+                noisy[v] = true
+            elseif speed > 0 then
+                noisy[v] = true
+                setVehicleRotorSpeed(v, math.max(0, speed - ROTOR_STEP))
+            elseif noisy[v] and not next(getVehicleOccupants(v)) then
+                noisy[v] = nil
+                local dim = getElementDimension(v)
+                setElementDimension(v, dim + 1)
+                setTimer(function()
+                    if isElement(v) then
+                        setElementDimension(v, dim)
+                    end
+                end, RESTREAM_MS, 1)
+            end
+        end
+    end
+end, 250, 0)
+addEventHandler("onClientElementDestroy", root, function()
+    noisy[source] = nil
+end)

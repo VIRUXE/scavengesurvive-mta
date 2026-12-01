@@ -22,6 +22,14 @@ Storage comes in two kinds: **bags**, which you wear on your back, and **contain
 - The **Locker** stands as tall as you and is solid. It opens only from its door side: stand in front of it facing it, no more than 60 degrees off either way, or you are told *Open the locker from the front, facing its door*. Everyone sees its door open while someone has it open.
 - The Cupboard and Gun Case are [furniture](Furniture), not boxes: each displays one item, put in and taken out with `F`. Desks and tables hold items on top. See [Furniture](Furniture).
 
+### Locked crates
+
+Some of the map's crates come with a lock on them: about six Weapon Crates in ten, and one ordinary crate in seven. A locked crate says so when you try to open it.
+
+- A [Lock Pick Kit](Repairing-and-Locks) held at the crate picks the lock, the same way a vehicle's is picked. An ordinary crate's lock is a simple 4-pin one; a Weapon Crate's has 6 pins and two spool pins.
+- A **Crowbar** forces the hasp of an ordinary crate, with the same two-part job a Screwdriver does on a car lock, and as loudly. A Weapon Crate's lock is too much for it.
+- Opened once, the crate stays open for everyone.
+
 ## Sizes
 
 "Slots" is what the container holds, "Item size" is what it takes up while you carry or store it.

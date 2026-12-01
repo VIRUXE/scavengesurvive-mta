@@ -29,7 +29,8 @@ Não aparece como saque.
 - [Large Frame](Large-Frame) (4 gastos)
 - [Painel metálico](Metal-Panel-MetalFrame) (4 gastos)
 - [Cilindro de gás](Gas-Cylinder) (2 gastos)
-- [Gazua eletrónica](Electronic-Lockpick) (2 gastos)
+- [Kit de gazuas eletrónico](Electronic-Lock-Pick-Kit) (2 gastos)
+- [Kit de gazuas manual](Manual-Lock-Pick-Kit) (1 gastos)
 
 ## Sucata
 
@@ -37,4 +38,4 @@ Não dá sucata: uma Máquina de sucata destrói-o, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Construção](Constructing), [Defesas](Defences), [Perguntas frequentes](FAQ), [Mobiliário](Furniture), [Máquinas](Machines), [Árvores e madeira](Trees-and-Wood), [Bancada de trabalho](Workbench)
+[Construção](Constructing), [Defesas](Defences), [Perguntas frequentes](FAQ), [Mobiliário](Furniture), [Máquinas](Machines), [Reparações e fechaduras](Repairing-and-Locks), [Árvores e madeira](Trees-and-Wood), [Bancada de trabalho](Workbench)

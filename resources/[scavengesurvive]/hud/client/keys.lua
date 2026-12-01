@@ -53,6 +53,7 @@ return function(ctx)
         ComboLockChain = true,
         Crowbar = true,
         LockBreaker = true,
+        LockpickKit = true,
         Headlight = true,
         Battery = true,
         StarterMotor = true,
@@ -61,7 +62,9 @@ return function(ctx)
         Rope = true,
     }
 
-    local LOCK_TOOLS = { Key = true, LocksmithKit = true, WheelLock = true, Crowbar = true, LockBreaker = true }
+    local LOCK_TOOLS = { Key = true, LocksmithKit = true, WheelLock = true, LockBreaker = true, LockpickKit = true }
+    LOCK_TOOLS.Screwdriver = true
+    local PICK_KITS = { LockpickKit = true, LockBreaker = true }
     LOCK_TOOLS.ComboLockChain = true
     LOCK_TOOLS.Keypad, LOCK_TOOLS.AdvancedKeypad = true, true
 
@@ -92,6 +95,18 @@ return function(ctx)
     end
 
     ctx.getNearbyVehicle = getNearbyVehicle
+
+    -- where the player stands around a vehicle: the angle from its nose (0 ahead, 180 behind) and the distance
+    local function bearingFrom(veh)
+        local px, py, pz = getElementPosition(localPlayer)
+        local vx, vy, vz = getElementPosition(veh)
+        local _, _, vrz = getElementRotation(veh)
+        local rad = math.rad(vrz or 0)
+        local dx, dy = px - vx, py - vy
+        local localX = dx * math.cos(rad) + dy * math.sin(rad)
+        local localY = -dx * math.sin(rad) + dy * math.cos(rad)
+        return (math.deg(math.atan2(localX, localY)) + 360) % 360, getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz)
+    end
 
     -- the tweak pad (building): while an item is being nudged into place the interact key does nothing, and
     -- dropping, putting away or opening the inventory finishes the tweak first (upstream item-tweak.pwn's hooks)
@@ -466,6 +481,13 @@ return function(ctx)
         -- a Crowbar in hand skips the machine: the plain pickup below deconstructs it (server/hands.lua)
         local crowbar = (ctx.getHeld() or {}).uname == "Crowbar"
         local machineId = not bagId and not inspectId and not crowbar and exports.items:nearbyMachine() or false
+        -- with something in hand a box or a Workbench cannot be lifted, so the key is not timed: the press goes
+        -- straight to it and stays held for the server's own hold (a tool building at a Workbench was cancelled by
+        -- the tap's release, or met "hands full" from the 500 ms lift)
+        if bagId and bagCategory ~= "bag" and ctx.getHeld() then
+            blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
+            return requestWorldInteraction(bagId)
+        end
         if bagId or inspectId or machineId then
             blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
             if isTimer(interactHoldTimer) then
@@ -517,6 +539,17 @@ return function(ctx)
             return requestWorldInteraction()
         end
         local nearVeh, nearDist = getNearbyVehicle()
+        -- between a vehicle and the trailer it tows the trailer's middle can be the nearer one: standing at the
+        -- towing vehicle's rear and not at the trailer's own, the press is for that vehicle's trunk
+        local tower = nearVeh and getVehicleTowingVehicle(nearVeh)
+        if tower and isElement(tower) then
+            local towerAngle, towerDist = bearingFrom(tower)
+            local trailerAngle = bearingFrom(nearVeh)
+            local atTrailerRear = trailerAngle > 155 and trailerAngle < 205
+            if towerDist <= 5.5 and towerAngle > 155 and towerAngle < 205 and not atTrailerRear then
+                nearVeh, nearDist = tower, towerDist
+            end
+        end
         local held = ctx.getHeld()
         local uname = held and held.uname
         -- a lock tool or key at a walk-in door (the towable Airstream's) is for that trailer, not a truck beside it
@@ -531,6 +564,11 @@ return function(ctx)
         if uname == "GasCan" and exports.vehicles:tryRefuel() then
             blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
             return
+        end
+        -- a pour that missed its aim (not facing the cap, or looking past it) must not board the vehicle instead:
+        -- the server then says where to stand
+        if uname == "GasCan" and exports.vehicles:nearFuelCap() then
+            blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
         end
         if nearVeh and nearDist <= 5.5 then
             local px, py = getElementPosition(localPlayer)
@@ -607,7 +645,13 @@ return function(ctx)
             if isFront and ENGINE_TOOLS[uname] and exports.vehicles:hasBatteryBay(nearVeh) then
                 return
             end
-            if (uname and VEHICLE_TOOLS[uname]) or isPart or isRear then
+            -- a Lock Pick Kit has nothing to do at an open door: the key gets in as with empty hands
+            -- nor has a Screwdriver at the side of an unlocked vehicle (its repair is at the engine): the driver gets
+            -- in with it, for the ignition
+            local idleKit = (PICK_KITS[uname] or (uname == "Screwdriver" and not isFront))
+                and not isRear
+                and (tonumber(getElementData(nearVeh, "vehicles.locked")) or 0) == 0
+            if ((uname and VEHICLE_TOOLS[uname]) and not idleKit) or isPart or isRear then
                 blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
                 return triggerServerEvent("vehicleInteractRequested", localPlayer, nearVeh)
             end

@@ -43,7 +43,7 @@ Logo a seguir a construíres uma defesa (e depois da maior parte dos itens const
 Numa defesa, a seta amarela mostra a sua frente: o lado a partir do qual um Pé de cabra não a consegue desmontar e não se pode instalar um Motor nem um Teclado numérico. Uma Fogueira e um Poste de terreno não abrem painel.
 
 ## Desmontar uma defesa {#taking-one-down}
-Segura um **Pé de cabra** e mantém `F` na defesa durante 10 segundos. Tens de estar atrás dela, do lado de dentro: pela frente és avisado de que só podes remover uma defesa pelo interior. A defesa volta a ser um item normal (e qualquer motor ou teclado nela perde-se).
+Segura um **Pé de cabra** e mantém `F` na defesa durante 10 segundos. Tens de estar atrás dela, do lado de dentro: pela frente és avisado de que só podes remover uma defesa pelo interior. Uma defesa nunca se desmonta através de uma parede: com uma entre ti e ela és avisado de que há uma parede no caminho, seja quem for que a construiu. Dois painéis deitados no mesmo sítio podem ser levantados um a um. A defesa volta a ser um item normal (e qualquer motor ou teclado nela perde-se).
 
 ## Portas e portões {#doors-and-gates}
 Algumas defesas podem receber um **Motor**. Atrás da defesa, segura o Motor e mantém `F` cerca de 6 segundos: o Motor é gasto e a defesa passa a alternar entre as suas duas posições (de pé e deitada) sempre que alguém prime `F` nela. Mexe-se cerca de 1,5 segundos depois e espera enquanto alguém estiver a menos de 4 m. Sem Motor, premir `F` numa defesa construída não faz nada.

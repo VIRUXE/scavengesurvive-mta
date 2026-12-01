@@ -29,6 +29,7 @@ addEvent("fishCastRequested", true) -- handled by items (#141)
 addEvent("fishCancelRequested", true) -- handled by items (#141)
 addEvent("machineMenuRequested", true) -- handled by items (#145)
 addEvent("machineHoldReleased", true) -- handled by items (#145)
+addEvent("hotwireTipRequested", true) -- the dashboard: the player's first time driving a hotwired vehicle
 
 -- server to client / client-local
 addEvent("vehicleBayMenuShown", true)
@@ -46,3 +47,4 @@ addEvent("trailerHitchHintChanged", true) -- sent by vehicles
 addEvent("lightsFlickered", true) -- sent by vehicles: lights asked for on a dead battery
 addEvent("engineCranked", true) -- sent by vehicles: the driver turned the key, with the reason it did not start
 addEvent("engineStalled", true) -- sent by vehicles: the engine died under the driver
+addEvent("ignitionKeyKnown", true) -- sent by vehicles to the driver: whether they carry the vehicle's key

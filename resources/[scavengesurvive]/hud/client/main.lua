@@ -93,6 +93,7 @@ local SUPPORTS = {
     engine = true, -- Y in the driver seat (engineToggleRequested)
     lights = true, -- N (lightsToggleRequested)
     doors = true, -- 2 (lockToggleRequested)
+    handbrake = true, -- Space tapped at a standstill (handbrakeToggleRequested)
     trunk = true, -- F at a vehicle's rear (nearTrunkHint)
 }
 
@@ -192,6 +193,7 @@ local function refreshKeys()
         engine = "Y",
         lights = "N",
         doors = controlKey("sub_mission", "2", "2"),
+        handbrake = controlKey("handbrake", "space", "space"),
         radio = "R",
         hitch = controlKey("vehicle_secondary_fire", "lctrl", "lctrl"),
     }
@@ -248,6 +250,8 @@ local SKILL_NAMES = {
     Endurance = "Endurance",
     Fishing = "Fishing",
     Forestry = "Forestry",
+    Hotwiring = "Hotwiring",
+    Lockpicking = "Lockpicking",
     Medical = "Medical",
     PoisonResistance = "Poison Resistance",
     Repair = "Repair",
@@ -550,6 +554,7 @@ local function lookedAtVehicle(maxDistance)
         true,
         false,
         false,
+        false,
         localPlayer
     )
     if hit and isElement(element) and getElementType(element) == "vehicle" then
@@ -798,6 +803,13 @@ local function combinationLockHint(held)
     end
 end
 
+-- the driver's vehicle has a handbrake to set: a car, truck or quad
+local function handbrakeFitted()
+    local vehicle = getPedOccupiedVehicle(localPlayer)
+    local kind = vehicle and getVehicleType(vehicle)
+    return kind == "Automobile" or kind == "Monster Truck" or kind == "Quad"
+end
+
 local function drawKeyActions(driver)
     local held = state.held
     local isCalibreWep = held and held.category == "weapon" and held.calibre ~= nil and not held.liquid or false
@@ -824,6 +836,7 @@ local function drawKeyActions(driver)
         uiOpen = uiListIsOpen(),
         knockedOut = getElementData(localPlayer, "character.knockedOut") == true,
         driver = driver,
+        handbrake = driver and handbrakeFitted(),
         hitch = driver and state.hitch or false,
         glovebox = vehicleHasFrontGlovebox(),
         held = held and { uname = held.uname, category = held.category, isWeapon = isCalibreWep },
@@ -1025,9 +1038,12 @@ end
 -- export: dev preview of the driver's dashboard (client/dashboard.lua), e.g. over rcon
 -- `clua <player> exports.hud:dashboardPreview({ battery = 18 })` (a low battery's slow flash) or
 -- `exports.hud:dashboardPreview(nil, "crank", "DAMAGED")` (the starter grinding); `{ design = "sports" }` shows
--- another class's dashboard in the vehicle driven; false clears the overrides
-function dashboardPreview(overrides, kind, code)
-    return dashboard.preview(overrides, kind, code)
+-- another class's dashboard in the vehicle driven; false clears the overrides. The ignition's four looks are
+-- `{ ignition = 0, hasKey = true }` (key), `{ ignition = 0, hasKey = false }` (empty keyway), `{ ignition = 1 }`
+-- (hotwired) and `{ ignition = 2 }` (forced); `how` is the way it is turned ("key", "twist", "screwdriver",
+-- "pick", "nokey"): `exports.hud:dashboardPreview({ ignition = 1 }, "crank", "SPARK", "twist")`
+function dashboardPreview(overrides, kind, code, how)
+    return dashboard.preview(overrides, kind, code, how)
 end
 
 -- export: hide everything this resource draws, stock components included; false brings the usual set back

@@ -11,6 +11,9 @@
     <script src="client/model.lua" type="client"/>
     <script src="client/main.lua" type="client"/>
     <script src="client/lugnuts.lua" type="client"/>
+    <script src="client/ignition.lua" type="client"/>
+    <script src="client/alarm.lua" type="client"/>
+    <file src="files/car_alarm.wav"/>
     <script src="client/cowl.lua" type="client"/>
     <script src="server/overheat.lua" type="server"/>
     <script src="client/overheat.lua" type="client"/>
@@ -21,6 +24,7 @@
     <script src="client/push.lua" type="client"/>
     <file src="shared/logic/vehicle.lua"/>
     <file src="shared/logic/lugnuts.lua"/>
+    <file src="shared/logic/ignition.lua"/>
     <file src="shared/logic/wheels.lua"/>
     <file src="files/lugnut.dff"/>
     <file src="files/lugnut.txd"/>
@@ -77,6 +81,8 @@
     <export function="tryGasMount" type="client"/>
     <export function="nearbyFuelCap" type="client"/>
     <export function="tryRefuel" type="client"/>
+    <export function="nearFuelCap" type="client"/>
+    <export function="tripVehicleAlarm" type="server"/>
     <export function="nearbyWeldTarget" type="client"/>
     <export function="isAttachable" type="client"/>
     <export function="beginAttach" type="client"/>

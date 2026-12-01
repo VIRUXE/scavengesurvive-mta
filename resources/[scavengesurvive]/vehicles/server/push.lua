@@ -88,9 +88,16 @@ return function(ctx)
         then
             return refuse(player, vehicle, "CANNOT_PUSH")
         end
+        if getElementData(vehicle, "vehicles.handbrake") == 1 then
+            triggerClientEvent(player, "toastShown", player, "PUSH_HANDBRAKE")
+            return refuse(player, vehicle, "HANDBRAKE")
+        end
         local handling = getVehicleHandling(vehicle)
         local skill = exports.character:getSkill(player, plogic.SKILL)
         if not plogic.canPushMass(handling and handling.mass, skill) then
+            if isElement(player) then
+                triggerClientEvent(player, "toastShown", player, "PUSH_TOO_HEAVY")
+            end
             return refuse(player, vehicle, "TOO_HEAVY")
         end
         local px, py, pz = getElementPosition(player)
