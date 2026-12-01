@@ -9,7 +9,12 @@
 --   under   nothing under it but a surface over it: it is put back on that topmost surface, unless water lies within
 --           WATER metres of it (a boat or a sinking car under a bridge must not be lifted onto the bridge; GTA's water
 --           areas run on under the land along the coasts, so a car under the coastal ground has water far above it)
---   anything else (mid-air, open sky over deep water) is left alone.
+--   hanging an empty aeroplane or helicopter with nothing within BELOW metres under it, land further down, no
+--           water there and no client simulating it (the pilot bailed out and left: with no syncer it hung there
+--           until someone came near, then fell on them, 2026-11-30). Seen so on two scans running, it has
+--           crashed: it is set down on the ground under it as a wreck (ctx.wreckHealth: it will not start until
+--           it is repaired). Past ±3000 (the rigs) it is left alone.
+--   anything else (open sky over deep water) is left alone.
 -- Main world only. While the server's world is not ready (lib geom.lua) nothing is tested.
 --
 -- Separately, once a second: GTA puts an empty vehicle that fell through the world on the nearest car path
@@ -108,6 +113,50 @@ return function(ctx)
         )
     end
 
+    local hanging = setmetatable({}, { __mode = "k" }) -- aircraft -> { x, y, z } where the last scan saw it hang
+    local AIRCRAFT = { Plane = true, Helicopter = true }
+
+    local function crash(v, x, y, z)
+        if
+            not AIRCRAFT[getVehicleType(v)]
+            or getElementSyncer(v)
+            or isElementFrozen(v)
+            or math.abs(x) > OCEAN
+            or math.abs(y) > OCEAN
+            or geom.water(x, y)
+        then
+            hanging[v] = nil
+            return
+        end
+        local surface = geom.below(x, y, z, 0, TOP)
+        if not surface or z - surface <= BELOW then
+            hanging[v] = nil
+            return
+        end
+        if not near(hanging[v], x, y, z) then
+            hanging[v] = { x = x, y = y, z = z }
+            return
+        end
+        hanging[v] = nil
+        local _, _, rz = getElementRotation(v)
+        setElementVelocity(v, 0, 0, 0)
+        setElementAngularVelocity(v, 0, 0, 0)
+        setElementPosition(v, x, y, surface + LIFT)
+        setElementRotation(v, 0, 0, rz)
+        setElementHealth(v, math.min(getElementHealth(v), ctx.wreckHealth))
+        setVehicleEngineState(v, false)
+        local i = ctx.info[v]
+        if i and i.rest then
+            i.rest = { x = x, y = y, z = surface + LIFT, rx = 0, ry = 0, rz = rz, still = true }
+        end
+        triggerEvent("vehicleRescued", v)
+        ctx.log.event(
+            "vehicle.rescued",
+            ctx.vehicleLine(v, { from_z = z, to_z = surface + LIFT, reason = "crashed" }),
+            "warn"
+        )
+    end
+
     local function scan()
         if not geom.ready() then
             return
@@ -127,6 +176,8 @@ return function(ctx)
                         verified[v] = nil
                         ctx.setSunk(v, false)
                         rescue(v, x, y, z, surface)
+                    elseif what == "unknown" then
+                        crash(v, x, y, z)
                     end
                 end
             end
