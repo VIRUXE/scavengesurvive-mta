@@ -36,6 +36,8 @@ A vehicle is in one of three states:
 
 A locked vehicle cannot be entered and its trunk will not open.
 
+A lock only covers what is still there. A car or truck that has lost a side door (knocked off in a crash or taken off with a Ratchet, see [Vehicle Salvage Parts](Vehicle-Salvage-Parts)) can still be locked and stays locked, but the gap is fair game: anyone can get in through it, and drag out whoever sits in the seat by it. The other doors and the bonnet stay locked. In the same way, a vehicle whose trunk lid or tailgate has come off has its trunk open to anyone. A trunk that never had a lid (a bus's side lockers, the Infernus's front trunk, the back of a box van or a fire truck's lockers) stays behind the lock. Once every door and the trunk lid are gone there is nothing left to lock, and the lock is refused. Putting a part back on closes the gap.
+
 ### Breaking in
 
 Stand at the driver's door (or the rear for the trunk) and press `F` with the tool in your hands. A 3 second bar runs, then the lock is broken: the vehicle is unlocked, any key made for it stops working, and a keypad on it is removed.

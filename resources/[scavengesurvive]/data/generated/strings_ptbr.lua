@@ -1086,6 +1086,7 @@ return {
     ["There is no bottle on that mount"] = "Não há botijão nesse suporte",
     ["There is no part left there to take off"] = "Não sobrou peça ali para retirar",
     ["There is not enough fuel. Machine requires %.1f per item."] = "Combustível insuficiente. A máquina precisa de %.1f por item.",
+    ["There is nothing left to lock on this vehicle"] = "Não sobrou nada para trancar neste veículo",
     ["There's bits everywhere, probably suffered a chainsaw to the torso."] = "Tem pedaços por todo lado, provavelmente levou uma motosserra no tronco.",
     ["Thermal Vision"] = "Visão térmica",
     ["Thermite Mix I"] = "Mistura de termita I",
