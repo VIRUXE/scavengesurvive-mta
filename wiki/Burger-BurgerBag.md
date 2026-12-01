@@ -14,7 +14,7 @@ Other items called Burger: [Burger (`Burger`)](Burger-Burger), [Burger (`BurgerB
 | Hit points | 2 |
 | Bites | 4 |
 | Food per bite | 17.5 |
-| Can be cooked | yes |
+| Can be cooked | no |
 | Infects when raw | no |
 
 ## Where to find it
