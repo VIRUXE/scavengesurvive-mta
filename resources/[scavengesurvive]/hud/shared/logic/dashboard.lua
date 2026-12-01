@@ -222,6 +222,135 @@ function M.keyStep(angle, target, dtMs)
     return angle + (target > angle and rate or -rate)
 end
 
+-- The ignition lock's own state (vehicles' element data vehicles.ignition; absent on a vehicle with no lock).
+M.IGN_INTACT, M.IGN_HOTWIRED, M.IGN_FORCED = 0, 1, 2
+
+-- What the barrel shows: "key" (the key in it: also every vehicle with no ignition lock), "empty" (an intact lock
+-- and no key carried, or not yet known), "wires" (hotwired: the key is no use any more) or "forced".
+function M.ignitionLook(ignition, hasKey)
+    if type(ignition) ~= "number" then
+        return "key"
+    elseif ignition == M.IGN_HOTWIRED then
+        return "wires"
+    elseif ignition == M.IGN_FORCED then
+        return "forced"
+    end
+    return hasKey and "key" or "empty"
+end
+
+-- How the ignition was turned (engineCranked's `how`) plays at the barrel, on the crank's own clock:
+--   "twist"        the two bare ends swing together over TWIST_MS and spark as they touch; only then does the
+--                  crank's performance (lamps, needle, sound) begin, so it is delayed by leadMs. They stay
+--                  together while the starter turns and spring apart after it; on SPARK they part at once
+--   "nokey"        the barrel is tried and will not turn: it shakes for JIGGLE_MS
+--   "screwdriver"  the blade sits in the forced slot while the starter turns ("pick": the picks in the keyway)
+M.TWIST_MS, M.SPARK_MS, M.JIGGLE_MS = 320, 170, 450
+M.SPARK_HOLD_MS = 230 -- how long the ends stay touching when they only spark
+M.SPRING_MS = 600 -- the ends swinging back to rest
+M.TOOL_OUT_MS = 250 -- the tool stays in the slot this long after the starter stops
+M.JIGGLE_DEG = 7
+M.SPARK_SOUND = "ign_spark"
+
+function M.leadMs(how)
+    return how == "twist" and M.TWIST_MS or 0
+end
+
+-- The barrel's act at `elapsed` ms since the key was turned: { join (the two ends: 0 apart .. 1 touching, under 0
+-- flung wider), spark (ms since the ends touched while they spark, else nil), flash (0..1), jiggle (degrees),
+-- tool ("screwdriver" | "pick" | nil) }, or nil when it is over or `how` has none.
+function M.ignitionAct(how, code, elapsed)
+    local spec = M.CRANKS[code or "OK"] or M.CRANKS.OK
+    if how == "twist" then
+        local sparked = code == "SPARK"
+        local release = M.TWIST_MS + (sparked and M.SPARK_HOLD_MS or (spec.ms or 0))
+        if elapsed > release + M.SPRING_MS then
+            return nil
+        end
+        local out = {}
+        if elapsed < M.TWIST_MS then
+            local u = elapsed / M.TWIST_MS
+            out.join = u * u * (3 - 2 * u)
+        elseif elapsed < release then
+            out.join = 1
+        else
+            local u = elapsed - release
+            out.join = math.exp(-u / 150) * math.cos(u / 48)
+        end
+        -- a wire that only sparks arcs twice as long, stuttering
+        local since, long = elapsed - M.TWIST_MS, M.SPARK_MS * (sparked and 1.4 or 1)
+        if since >= 0 and since < long then
+            out.spark = since
+            out.flash = 1 - since / long
+            if sparked and math.floor(since / 45) % 2 == 1 then
+                out.flash = out.flash * 0.35
+            end
+        end
+        return out
+    elseif how == "nokey" then
+        if elapsed > M.JIGGLE_MS then
+            return nil
+        end
+        return { jiggle = M.JIGGLE_DEG * math.sin(elapsed / 26) * (1 - elapsed / M.JIGGLE_MS) }
+    elseif how == "screwdriver" or how == "pick" then
+        if elapsed > (spec.ms or 0) + M.TOOL_OUT_MS then
+            return nil
+        end
+        return { tool = how }
+    end
+    return nil
+end
+
+-- The loose wires under a hotwired barrel: four insulation colours picked from `seed` (the vehicle's id), the same
+-- on every visit. The first is always red (the battery feed), no two alike.
+M.WIRE_COLOURS = {
+    { 196, 36, 30 }, -- red
+    { 226, 190, 40 }, -- yellow
+    { 40, 140, 64 }, -- green
+    { 44, 92, 190 }, -- blue
+    { 224, 220, 208 }, -- white
+    { 120, 74, 40 }, -- brown
+    { 226, 120, 30 }, -- orange
+    { 64, 64, 70 }, -- black
+    { 140, 70, 160 }, -- violet
+}
+M.WIRES = 4
+function M.wireColours(seed)
+    local n = math.floor(math.abs(tonumber(seed) or 0)) % 100003
+    local pool, out = {}, { M.WIRE_COLOURS[1] }
+    for i = 2, #M.WIRE_COLOURS do
+        pool[#pool + 1] = M.WIRE_COLOURS[i]
+    end
+    while #out < M.WIRES do
+        n = (n * 7919 + 104729) % 100003
+        out[#out + 1] = table.remove(pool, n % #pool + 1)
+    end
+    return out
+end
+
+-- The wires swing with the vehicle: a damped spring pushed against the sideways acceleration (m/s2, to the
+-- driver's right positive). st = { x, v } in the dashboard's units of sideways travel at the wire's end; `hz` is
+-- the wire's own swing rate, so wires of different lengths do not move as one.
+M.SWAY_MAX, M.SWAY_GAIN, M.SWAY_DAMPING = 4, 0.55, 0.22
+function M.swayState()
+    return { x = 0, v = 0 }
+end
+
+function M.swayStep(st, accel, dtMs, hz)
+    local w = 2 * math.pi * (hz or 1.6)
+    local push = -math.max(-12, math.min(12, accel or 0)) * M.SWAY_GAIN * w * w
+    local left = math.max(0, math.min(100, dtMs or 0)) / 1000
+    while left > 0 do
+        local dt = math.min(left, 0.01)
+        left = left - dt
+        st.v = st.v + (push - w * w * st.x - 2 * M.SWAY_DAMPING * w * st.v) * dt
+        st.x = st.x + st.v * dt
+    end
+    if st.x > M.SWAY_MAX or st.x < -M.SWAY_MAX then
+        st.x, st.v = math.max(-M.SWAY_MAX, math.min(M.SWAY_MAX, st.x)), 0
+    end
+    return st
+end
+
 -- mode -> lit at tick `now`: "off" | "on" | "slow" | "fast"
 function M.lit(mode, now)
     if mode == "on" then

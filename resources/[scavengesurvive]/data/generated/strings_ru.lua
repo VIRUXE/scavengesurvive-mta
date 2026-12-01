@@ -525,6 +525,7 @@ return {
     ["Hooked up to the Welder"] = "Подключено к Сварочному аппарату",
     Hotdog = "Хот-дог",
     ["Hotwired. Twist the wires to start it from now on"] = "Заведено без ключа. Теперь скручивайте провода, чтобы завести",
+    ["Hotwired: hold Y to twist the wires"] = "Заведено без ключа: удерживайте Y, чтобы скрутить провода",
     ["Hotwiring"] = "Запуск без ключа",
     ["Hotwiring the ignition"] = "Замыкание проводов",
     ["Hunger: %d%%"] = "Голод: %d%%",

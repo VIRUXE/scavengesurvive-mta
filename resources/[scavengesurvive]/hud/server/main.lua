@@ -1,6 +1,13 @@
 -- The HUD draws nothing until it knows the character's stats and hand, and the server pushes both only on change:
 -- a (re)started hud client asks for them here and gets the current values back.
 local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
+local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
+
+-- lang:begin
+local HOTWIRE_TIP = "Hotwired: hold Y to twist the wires"
+local TIP_FOOTER = "Type /tooltips to toggle these messages"
+-- lang:end
+local HOTWIRE_TIP_MS = 12000
 
 net.handler("hudStateRequested", function(player)
     local stats = exports.character:getStats(player)
@@ -13,6 +20,18 @@ net.handler("hudStateRequested", function(player)
     local freq, mode = exports.chat:getRadio(player)
     triggerClientEvent(player, "chatRadioChanged", player, freq, mode)
 end)
+
+-- The dashboard (client/dashboard.lua) asks once, the first time its player drives a hotwired vehicle: the wires
+-- hanging under the barrel are new to them. ui's showTip leaves out players with /tooltips off.
+net.handler("hotwireTipRequested", function(player)
+    local vehicle = getPedOccupiedVehicle(player)
+    if not vehicle or getVehicleOccupant(vehicle, 0) ~= player then
+        return
+    end
+    if getElementData(vehicle, "vehicles.ignition") == 1 then
+        exports.ui:showTip(player, lang.textFor(player, HOTWIRE_TIP), lang.textFor(player, TIP_FOOTER), HOTWIRE_TIP_MS)
+    end
+end, { rate = 3 })
 
 -- TEMP (2026-11-27): client script errors relayed by client/main.lua, to find why the HUD dies at join for some
 addEventHandler("hudClientErrorReported", root, function(message, file, line)

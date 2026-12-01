@@ -10,6 +10,7 @@ One file per way the key can turn, cut to the same beats as the dashboard's perf
     crank_grind   wrecked engine: a starter that binds, uneven, in 170 ms phases (a third of them labouring)
     crank_steady  empty tank: an even crank that never catches
     engine_stall  the engine dies: a shudder that slows and falls in pitch, ends in a clunk
+    ign_spark     hotwired wires touching: a snap and a short crackle of arcing (played as the crank's sound begins)
 
 No sample libraries: everything is oscillators and filtered noise from a fixed seed, so a run rewrites identical files.
 Run from the repo root:  python -m tools.make_ignition_sounds [--out DIR]
@@ -168,6 +169,20 @@ def engine_stall(rng):
     return out
 
 
+def ign_spark(rng):
+    n = len(axis(0.2))
+    t = np.arange(n) / SR
+    # the arc: bright noise chopped at mains-buzz rate, dying away in a few crackles
+    crackle = noise(rng, n, 1800, 9000) * (rng.random(n) > 0.55)
+    gate = (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 120 * t))) * np.exp(-t / 0.045)
+    out = 0.9 * crackle * gate
+    hit(out, 0.0, rng, [(3100, 0.003, 0.9), (5200, 0.002, 0.5), (240, 0.012, 0.5)], grit=0.8, grit_tau=0.004)  # the snap
+    hit(out, 0.062, rng, [(3600, 0.002, 0.4)], grit=0.5, grit_tau=0.003)
+    hit(out, 0.118, rng, [(4100, 0.002, 0.25)], grit=0.3, grit_tau=0.002)
+    return out
+
+
+# new sounds go at the end: each one's seed is its place in this table
 SOUNDS = {
     "acc_on": acc_on,
     "crank_start": crank_start,
@@ -176,6 +191,7 @@ SOUNDS = {
     "crank_grind": crank_grind,
     "crank_steady": crank_steady,
     "engine_stall": engine_stall,
+    "ign_spark": ign_spark,
 }
 
 
