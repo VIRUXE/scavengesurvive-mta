@@ -527,11 +527,11 @@ function M.canCraftKey(lockState, itemUname, doorless, currentKeyCode, lockCut, 
     else
         return false, "NEED_TOOL"
     end
-    if (currentKeyCode or 0) ~= 0 or lockState == M.LOCK_EXTERNAL then
-        return false, "LOCKALREADY"
-    end
     if lockGrade == M.GRADE_BUSTED then
         return false, "LOCKBUSTED"
+    end
+    if (currentKeyCode or 0) ~= 0 or lockState == M.LOCK_EXTERNAL then
+        return false, "LOCKALREADY"
     end
     return true
 end
