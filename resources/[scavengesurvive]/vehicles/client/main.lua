@@ -479,30 +479,6 @@ end
 addCommandHandler("lock", requestLockToggle)
 bindKey("sub_mission", "down", requestLockToggle)
 
--- Duty vehicle-spawn overlay: the spawn points the server pushes to developer-level staff on duty
--- (server/overlay.lua). A beam per point in 250 m coloured by state, a label within 60 m. /vehiclespots toggles it.
-local vSpots, vShown, vHinted = {}, true, false
-local vAlive, vCap = nil, nil
-local V_COLOURS = {
-    ready = { 80, 255, 80 },
-    cooldown = { 255, 170, 40 },
-    occupied = { 80, 220, 255 },
-    disabled = { 255, 70, 70 },
-}
-
-addEventHandler("vehicleSpotsChanged", root, function(list, alive, cap)
-    vSpots = type(list) == "table" and list or {}
-    vAlive, vCap = alive, cap
-    if #vSpots > 0 and not vHinted then
-        vHinted = true
-        outputChatBox(" >  Vehicle spawn points shown while on duty. /vehiclespots hides them.", 255, 255, 0)
-    end
-end)
-
-addCommandHandler("vehiclespots", function()
-    vShown = not vShown
-    outputChatBox(" >  Vehicle spawn points " .. (vShown and "shown" or "hidden"), 255, 255, 0)
-end)
 -- The driver's handbrake: a tap of the handbrake key (Space) at a standstill sets or releases it for good (the state
 -- is the vehicle's, server/main.lua); held, or at speed, it is GTA's own handbrake as ever. While one is set the
 -- driver's wheels stay locked, so driving off with it on drags.
@@ -540,6 +516,30 @@ addEventHandler("onClientPreRender", root, function()
     brakeForced = want
 end)
 
+-- Duty vehicle-spawn overlay: the spawn points the server pushes to developer-level staff on duty
+-- (server/overlay.lua). A beam per point in 250 m coloured by state, a label within 60 m. /vehiclespots toggles it.
+local vSpots, vShown, vHinted = {}, true, false
+local vAlive, vCap = nil, nil
+local V_COLOURS = {
+    ready = { 80, 255, 80 },
+    cooldown = { 255, 170, 40 },
+    occupied = { 80, 220, 255 },
+    disabled = { 255, 70, 70 },
+}
+
+addEventHandler("vehicleSpotsChanged", root, function(list, alive, cap)
+    vSpots = type(list) == "table" and list or {}
+    vAlive, vCap = alive, cap
+    if #vSpots > 0 and not vHinted then
+        vHinted = true
+        outputChatBox(" >  Vehicle spawn points shown while on duty. /vehiclespots hides them.", 255, 255, 0)
+    end
+end)
+
+addCommandHandler("vehiclespots", function()
+    vShown = not vShown
+    outputChatBox(" >  Vehicle spawn points " .. (vShown and "shown" or "hidden"), 255, 255, 0)
+end)
 
 local function vStateText(s)
     if s.state == "ready" then

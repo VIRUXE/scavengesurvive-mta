@@ -551,6 +551,7 @@ local function lookedAtVehicle(maxDistance)
         true,
         false,
         false,
+        false,
         localPlayer
     )
     if hit and isElement(element) and getElementType(element) == "vehicle" then
@@ -799,7 +800,6 @@ local function combinationLockHint(held)
     end
 end
 
-local function drawKeyActions(driver)
 -- the driver's vehicle has a handbrake to set: a car, truck or quad
 local function handbrakeFitted()
     local vehicle = getPedOccupiedVehicle(localPlayer)
@@ -807,6 +807,7 @@ local function handbrakeFitted()
     return kind == "Automobile" or kind == "Monster Truck" or kind == "Quad"
 end
 
+local function drawKeyActions(driver)
     local held = state.held
     local isCalibreWep = held and held.category == "weapon" and held.calibre ~= nil and not held.liquid or false
     local itemDist = not held and exports.items:nearestItemDistance() or false
@@ -832,8 +833,8 @@ end
         uiOpen = uiListIsOpen(),
         knockedOut = getElementData(localPlayer, "character.knockedOut") == true,
         driver = driver,
-        hitch = driver and state.hitch or false,
         handbrake = driver and handbrakeFitted(),
+        hitch = driver and state.hitch or false,
         glovebox = vehicleHasFrontGlovebox(),
         held = held and { uname = held.uname, category = held.category, isWeapon = isCalibreWep },
         crowbarTarget = crowbarName,
