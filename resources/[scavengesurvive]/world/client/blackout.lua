@@ -335,6 +335,30 @@ local function applyTerrainDetail(detail, macros, names)
     terrainShaders[#terrainShaders + 1] = variant
 end
 
+-- The junk car wrecks (models 3593, 3594 and the pile 13591, client/textures.lua) come in grey paint; a variant of
+-- the shader colours each from where it stands (client/blackout.fx WRECK_PAINT). The mask and the palette are made
+-- by tools/build_car_wrecks.py. Without the variant the wrecks stay grey.
+local function applyWreckPaint()
+    local mask = dxCreateTexture("files/wreck_paint.dds", "dxt5", true, "clamp")
+    local palette = dxCreateTexture("files/wreck_palette.png", "argb", false, "wrap")
+    local variant, technique
+    if mask and palette then
+        variant, technique = dxCreateShader("client/blackout.fx", { WRECK_PAINT = "1" }, -9, 0, false, "world,object")
+    end
+    if technique ~= "lit" then
+        for _, element in ipairs({ mask, palette, variant }) do
+            if element then
+                destroyElement(element)
+            end
+        end
+        return
+    end
+    dxSetShaderValue(variant, "PaintMask", mask)
+    dxSetShaderValue(variant, "PaintPalette", palette)
+    engineApplyShaderToWorldTexture(variant, "wreck_finish")
+    terrainShaders[#terrainShaders + 1] = variant
+end
+
 addEventHandler("onClientResourceStart", resourceRoot, function()
     -- lowest priority, so an item's tint or a screen's render target on a single object still wins
     shader = dxCreateShader("client/blackout.fx", -10, 0, false, "world,object")
@@ -353,6 +377,7 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
                 destroyElement(detail)
             end
         end
+        applyWreckPaint()
         setTimer(updateCap, 1000, 0)
         setTimer(updateLights, 250, 0)
         -- a change of interior or dimension changes which rooms count

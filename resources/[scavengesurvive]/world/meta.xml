@@ -21,6 +21,9 @@
     <file src="files/car_wrecks.txd"/>
     <file src="files/wreck_3593.dff"/>
     <file src="files/wreck_3594.dff"/>
+    <file src="files/wreck_13591.dff"/>
+    <file src="files/wreck_paint.dds"/>
+    <file src="files/wreck_palette.png"/>
     <file src="shared/logic/features.lua"/>
     <file src="shared/logic/buttons.lua"/>
     <file src="shared/logic/doors.lua"/>

@@ -10,9 +10,10 @@ local loaded = {}
 local wrecks = {}
 
 local function loadWrecks()
-    -- Both stock models use the lafuckar dictionary and keep GTA's collision.
+    -- The two single wrecks share the lafuckar dictionary, the pile of four (13591) sits in the stadium's; all
+    -- three keep GTA's collision. Their grey paint is coloured per wreck by client/blackout.lua.
     local txd = engineLoadTXD("files/car_wrecks.txd", false)
-    if not txd or not engineImportTXD(txd, 3593) then
+    if not txd or not engineImportTXD(txd, 3593) or not engineImportTXD(txd, 13591) then
         if txd then
             destroyElement(txd)
         end
@@ -20,7 +21,7 @@ local function loadWrecks()
         return
     end
     loaded[#loaded + 1] = txd
-    for _, model in ipairs({ 3593, 3594 }) do
+    for _, model in ipairs({ 3593, 3594, 13591 }) do
         local mesh = engineLoadDFF("files/wreck_" .. model .. ".dff")
         if mesh and engineReplaceModel(mesh, model) then
             wrecks[model] = mesh
