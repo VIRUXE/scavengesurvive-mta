@@ -333,9 +333,11 @@ end
 
 -- The dashboard's performances (hud/client/dashboard.lua): the key turned (code false: it started, else why not) or
 -- the engine died under the driver (NO_FUEL, DAMAGED, STALL, BATTERY_FLAT, NO_BATTERY).
-local function engineCranked(player, v, code)
+-- code: false when it started, else why not. how: what turned it ("key", "twist", "screwdriver", "pick", "nokey"),
+-- false for a vehicle with no ignition lock: the dashboard draws the ignition by it (hud/client/dashboard.lua)
+local function engineCranked(player, v, code, how)
     if isElement(player) then
-        triggerClientEvent(player, "engineCranked", v, code or false)
+        triggerClientEvent(player, "engineCranked", v, code or false, how or false)
     end
 end
 
@@ -655,6 +657,12 @@ local function create(row, fresh)
                 end
             end
         )
+    end
+
+    -- every client draws the ignition by it (hud dashboard): 0 intact, 1 hotwired, 2 forced; none on a vehicle with
+    -- no ignition lock (a pushbike, an aircraft, a trailer)
+    if lockwork.ign.needsKey(vt) then
+        setElementData(v, "vehicles.ignition", info[v].ignition, "broadcast", "deny")
     end
 
     -- a cab has a glovebox (vehicle types: glovebox = its size) reached from the front seats; its row is made like the
@@ -1448,7 +1456,7 @@ end, { rate = 3 })
 -- Engine toggle (driver Y key)
 -- Cranks the engine once the ignition has let it (the key carried, the wires twisted, the barrel picked or forced):
 -- the battery, the fuel, the engine's health and the starter motor decide the rest.
-lockwork.startEngine = function(player, v, inf)
+lockwork.startEngine = function(player, v, inf, how)
     if not isElement(v) or info[v] ~= inf or getVehicleEngineState(v) then
         return
     end
@@ -1457,12 +1465,12 @@ lockwork.startEngine = function(player, v, inf)
     -- the battery first: without one, with a loose one, or with a flat one, the starter never turns
     if inf.bay then
         if inf.batteryState == bay.LOOSE then
-            engineCranked(player, v, "NO_BATTERY")
+            engineCranked(player, v, "NO_BATTERY", how)
             return toast(player, "TIGHTEN_BATTERY")
         end
         local started, why = battery.canStart(batteryLevel(inf))
         if not started then
-            engineCranked(player, v, why)
+            engineCranked(player, v, why, how)
             -- a flat battery is already shown by the dashboard volt meter: no toast for it
             if why ~= "BATTERY_FLAT" then
                 toast(player, why)
@@ -1475,7 +1483,7 @@ lockwork.startEngine = function(player, v, inf)
     end
     local ok, err = vlogic.canStartEngine(hp, inf.fuel, vt and vt.noEngine, vt and vt.maxFuel)
     if not ok then
-        engineCranked(player, v, err)
+        engineCranked(player, v, err, how)
         if err == "DAMAGED" then
             toast(player, "ENGINE_BROKEN")
         elseif err == "NO_FUEL" then
@@ -1486,17 +1494,17 @@ lockwork.startEngine = function(player, v, inf)
     if inf.bay and inf.starterState ~= bay.NONE then
         -- a loose motor is in the bay but not bolted; an empty slot clicks the same as a dead one
         if inf.starterState == bay.LOOSE then
-            engineCranked(player, v, "STARTER_BAD")
+            engineCranked(player, v, "STARTER_BAD", how)
             return toast(player, "TIGHTEN_STARTER")
         end
         if inf.starterState == bay.MISSING then
-            engineCranked(player, v, "STARTER_BAD")
+            engineCranked(player, v, "STARTER_BAD", how)
             return toast(player, "STARTER_BAD")
         end
         -- every start wears the starter motor; once its life is spent it only clicks
         local cranked, left, bad = starter.crank(inf.starter)
         if not cranked then
-            engineCranked(player, v, bad)
+            engineCranked(player, v, bad, how)
             return toast(player, bad)
         end
         inf.starter = left
@@ -1506,7 +1514,7 @@ lockwork.startEngine = function(player, v, inf)
         end
     end
     setVehicleEngineState(v, true)
-    engineCranked(player, v, false)
+    engineCranked(player, v, false, how)
 end
 
 -- Staff and live checks: sets a vehicle's alarm off, whatever its odds (false when it has none fitted, has no
@@ -1537,8 +1545,8 @@ net.handler("engineToggleRequested", function(player)
     if not curr then
         setAcc(v, inf, true) -- cranking goes through ACC: a start that fails leaves the key there
         -- the ignition first: no key, no hotwire, no crank (server/ignition.lua)
-        lockwork.ignition.gate(player, v, inf, function()
-            lockwork.startEngine(player, v, inf)
+        lockwork.ignition.gate(player, v, inf, function(how)
+            lockwork.startEngine(player, v, inf, how)
         end)
     else
         setVehicleEngineState(v, false)

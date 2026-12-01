@@ -61,3 +61,4 @@ addEvent("vehicleSpotsChanged", true) -- vehicle spawn points around a dev-level
 addEvent("ignitionWorkRequested", true) -- client to server: the choice made ("wires", "bust", "start", "restore")
 addEvent("ignitionChoiceAsked", true) -- server to client: the options, on the vehicle
 addEvent("uiListActionSelected", false) -- local, from the ui kit
+addEvent("ignitionKeyKnown", true) -- server to the driver, on the vehicle: whether they carry its key (hud dashboard)

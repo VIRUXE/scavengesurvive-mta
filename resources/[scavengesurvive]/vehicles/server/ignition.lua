@@ -179,6 +179,7 @@ return function(ctx)
                 end
                 if isElement(player) then
                     exports.items:setHeld(player, { id = keyId, uname = "Key", hp = 5, data = keyData })
+                    triggerClientEvent(player, "ignitionKeyKnown", vehicle, inf.ignition ~= ign.HOTWIRED)
                     toast(player, inf.ignition == ign.HOTWIRED and "KEY_CRAFTED_HOTWIRED" or "KEY_CRAFTED")
                 end
             end)
@@ -208,10 +209,10 @@ return function(ctx)
     -- hotwired: the wires are twisted together on every start, and do not always catch
     local function twist(player, vehicle, inf, crank)
         if math.random() < ign.twistChance(exports.character:getSkill(player, "Hotwiring")) then
-            return crank()
+            return crank("twist")
         end
         ctx.sparkDrain(vehicle, inf)
-        ctx.engineCranked(player, vehicle, "SPARK")
+        ctx.engineCranked(player, vehicle, "SPARK", "twist")
         toast(player, "IGN_SPARK")
     end
 
@@ -234,8 +235,8 @@ return function(ctx)
             return
         end
         if choice == "start" then
-            return twist(player, vehicle, inf, function()
-                ctx.startEngine(player, vehicle, inf)
+            return twist(player, vehicle, inf, function(how)
+                ctx.startEngine(player, vehicle, inf, how)
             end)
         end
         beginWork(player, vehicle, inf, choice)
@@ -257,14 +258,16 @@ return function(ctx)
             if not stillDriving(player, vehicle, inf) then
                 return
             end
+            triggerClientEvent(player, "ignitionKeyKnown", vehicle, has)
             local held = exports.items:getHeld(player)
             local uname = held and held.uname
             local what, code = ign.turn(inf.ignition, has, uname)
             if what == "start" then
                 if has then
                     ctx.alarm.stop(vehicle) -- its own key in the barrel quiets the alarm; a forced start does not
+                    return crank("key")
                 end
-                return crank()
+                return crank("screwdriver")
             end
             if uname == "LocksmithKit" then
                 return cutKey(player, vehicle, inf, held)
@@ -278,13 +281,27 @@ return function(ctx)
             if what == "twist" then
                 return twist(player, vehicle, inf, crank)
             end
-            ctx.engineCranked(player, vehicle, "NO_KEY")
+            ctx.engineCranked(player, vehicle, "NO_KEY", "nokey")
             if work and beginWork(player, vehicle, inf, work) then
                 return
             end
             toast(player, code)
         end)
     end
+
+    -- the dashboard draws the key in the barrel only when the driver carries it (hud/client/dashboard.lua)
+    addEventHandler("onVehicleEnter", root, function(player, seat)
+        local inf = info[source]
+        if seat ~= 0 or not inf or not ign.needsKey(exports.data:vehicleType(inf.uname)) then
+            return
+        end
+        local vehicle = source
+        hasKey(player, inf, function(has)
+            if isElement(player) and getPedOccupiedVehicle(player) == vehicle then
+                triggerClientEvent(player, "ignitionKeyKnown", vehicle, has)
+            end
+        end)
+    end)
 
     addEventHandler("lockpickSessionEnded", root, function(key, result, extra)
         local work = working[key]
@@ -320,15 +337,15 @@ return function(ctx)
             setIgnition(ign.BUSTED)
             log.event("vehicle.ignitionBusted", vehicleLine(vehicle, { player = player }))
             toast(player, "IGN_BUSTDONE")
-            return ctx.startEngine(player, vehicle, inf)
+            return ctx.startEngine(player, vehicle, inf, "screwdriver")
         elseif result == "opened" and work.what == "pick" then
             log.event("vehicle.ignitionPicked", vehicleLine(vehicle, { player = player }))
-            return ctx.startEngine(player, vehicle, inf)
+            return ctx.startEngine(player, vehicle, inf, "pick")
         elseif result == "hotwired" and work.what == "wires" then
             setIgnition(ign.HOTWIRED)
             log.event("vehicle.hotwired", vehicleLine(vehicle, { player = player }))
             toast(player, "IGN_HOTWIRED")
-            return ctx.startEngine(player, vehicle, inf)
+            return ctx.startEngine(player, vehicle, inf, "twist")
         elseif result == "restored" and work.what == "restore" then
             setIgnition(ign.INTACT)
             log.event("vehicle.wiringRestored", vehicleLine(vehicle, { player = player }))
