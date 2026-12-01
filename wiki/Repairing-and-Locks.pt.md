@@ -34,6 +34,8 @@ Um veículo está num de três estados:
 
 Um veículo trancado não pode ser aberto e a sua mala não abre.
 
+Uma fechadura só protege o que ainda lá está. Um carro ou camião que perdeu uma porta lateral (arrancada num acidente ou tirada com uma Catraca, ver [Peças de desmantelamento](Vehicle-Salvage-Parts)) pode ser trancado na mesma e continua trancado, mas o buraco fica aberto a quem quiser: qualquer pessoa entra por ali e pode arrancar quem estiver sentado nesse lugar. As outras portas e o capot continuam trancados. Da mesma forma, um veículo que perdeu a tampa da mala ou o taipal tem a mala aberta a qualquer pessoa. Uma mala que nunca teve tampa (os cacifos laterais de um autocarro, a mala da frente do Infernus, a traseira de uma carrinha de caixa ou os cacifos de um camião de bombeiros) continua protegida pela fechadura. Quando já não há portas nem tampa da mala, não sobra nada para trancar e a fechadura é recusada. Pôr uma peça no lugar fecha o buraco.
+
 ### Arrombar {#breaking-in}
 Põe-te à porta do condutor (ou atrás, para a mala) e prime `F` com a ferramenta nas mãos. Corre uma barra de 3 segundos e depois a fechadura parte-se: o veículo fica destrancado, qualquer chave feita para ele deixa de funcionar e um teclado numérico que tenha é removido.
 

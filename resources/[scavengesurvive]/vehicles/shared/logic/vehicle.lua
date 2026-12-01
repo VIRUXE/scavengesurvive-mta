@@ -451,6 +451,108 @@ function M.sideDoors(model)
     return SIDE_DOORS[model] or ALL_SIDE_DOORS
 end
 
+-- The models with a boot lid (MTA door 1), read from gta3.img (the boot_ok atomic in each dff, 2026-12-01). Only on
+-- these does a missing lid open the trunk; others keep their trunk behind the lock (a bus's side lockers, the
+-- Infernus's frunk, a box van's back doors).
+local BOOT_LIDS = {
+    [400] = true, -- Landstal
+    [401] = true, -- Bravura
+    [402] = true, -- Buffalo
+    [404] = true, -- Peren
+    [405] = true, -- Sentinel
+    [409] = true, -- Stretch
+    [410] = true, -- Manana
+    [412] = true, -- Voodoo
+    [414] = true, -- Mule
+    [415] = true, -- Cheetah
+    [418] = true, -- Moonbeam
+    [419] = true, -- Esperanto
+    [420] = true, -- Taxi
+    [421] = true, -- Washing
+    [422] = true, -- Bobcat
+    [426] = true, -- Premier
+    [429] = true, -- Banshee
+    [434] = true, -- Hotknife
+    [436] = true, -- Previon
+    [438] = true, -- Cabbie
+    [439] = true, -- Stallion
+    [442] = true, -- Romero
+    [445] = true, -- Admiral
+    [456] = true, -- Yankee
+    [458] = true, -- Solair
+    [466] = true, -- Glendale
+    [467] = true, -- Oceanic
+    [470] = true, -- Patriot
+    [474] = true, -- Hermes
+    [475] = true, -- Sabre
+    [478] = true, -- Walton
+    [479] = true, -- Regina
+    [480] = true, -- Comet
+    [483] = true, -- Camper
+    [489] = true, -- Rancher
+    [490] = true, -- Fbiranch
+    [491] = true, -- Virgo
+    [492] = true, -- Greenwoo
+    [495] = true, -- Sandking
+    [496] = true, -- Blista Compact
+    [499] = true, -- Benson
+    [500] = true, -- Mesa
+    [504] = true, -- Bloodra
+    [505] = true, -- Rancher Lure
+    [506] = true, -- Super GT
+    [507] = true, -- Elegant
+    [516] = true, -- Nebula
+    [517] = true, -- Majestic
+    [518] = true, -- Buccaneer
+    [526] = true, -- Fortune
+    [527] = true, -- Cadrona
+    [529] = true, -- Willard
+    [533] = true, -- Feltzer
+    [534] = true, -- Remington
+    [536] = true, -- Blade
+    [540] = true, -- Vincent
+    [541] = true, -- Bullet
+    [542] = true, -- Clover
+    [543] = true, -- Sadler
+    [545] = true, -- Hustler
+    [546] = true, -- Intruder
+    [547] = true, -- Primo
+    [549] = true, -- Tampa
+    [550] = true, -- Sunrise
+    [551] = true, -- Merit
+    [552] = true, -- Utility
+    [554] = true, -- Yosemite
+    [555] = true, -- Windsor
+    [558] = true, -- Uranus
+    [559] = true, -- Jester
+    [560] = true, -- Sultan
+    [561] = true, -- Stratum
+    [562] = true, -- Elegy
+    [565] = true, -- Flash
+    [566] = true, -- Tahoma
+    [567] = true, -- Savanna
+    [575] = true, -- Broadway
+    [576] = true, -- Tornado
+    [579] = true, -- Huntley
+    [580] = true, -- Stafford
+    [587] = true, -- Euros
+    [588] = true, -- Hotdog
+    [589] = true, -- Club
+    [596] = true, -- Police_La
+    [597] = true, -- Police_Sf
+    [598] = true, -- Police_Vg
+    [599] = true, -- Ranger
+    [600] = true, -- Picador
+    [602] = true, -- Alpha
+    [603] = true, -- Phoenix
+    [604] = true, -- Glendale
+    [605] = true, -- Sadler Damaged
+}
+
+function M.hasBootLid(model)
+    return BOOT_LIDS[model] == true
+end
+
 -- a vehicle type flagged not lockable upstream, or a doorless model
 function M.isDoorless(model, notLockable)
     return notLockable == true or M.DOORLESS_MODELS[model] == true

@@ -376,34 +376,46 @@ local function updateWheelFreeze(v)
     end
 end
 
--- Missing passenger doors leave the cabin unsecured (bonnet and boot are separate). Only the doors the model has count.
-local function hasMissingDoor(vehicle)
-    for _, door in ipairs(vlogic.sideDoors(getElementModel(vehicle))) do
-        if getVehicleDoorState(vehicle, door) == 4 then
-            return true
+-- A locked vehicle stays locked when it loses a door, but the gap is an opening the lock does not cover: whoever gets
+-- in through it (or drags the driver out through it) is let in, as GTA's own lock does. `door` is
+-- onVehicleStartEnter's (0 front left, 1 front right, 2 rear left, 3 rear right, MTA door states 2 to 5). Only the
+-- doors the model has count, and a doorless vehicle (a chained bike) has no gap whatever its door states say.
+local function enteringThroughMissingDoor(vehicle, door)
+    local state = tonumber(door) and door + 2
+    local model = getElementModel(vehicle)
+    local vt = info[vehicle] and exports.data:vehicleType(info[vehicle].uname)
+    if not state or vlogic.isDoorless(model, vt and vt.notLockable) then
+        return false
+    end
+    for _, d in ipairs(vlogic.sideDoors(model)) do
+        if d == state then
+            return getVehicleDoorState(vehicle, d) == 4
         end
     end
     return false
 end
 
--- Keep native locks, replicated state and persistence in sync when a door is lost.
-local function unlockMissingDoors(vehicle)
-    local inf = info[vehicle]
-    if inf and inf.locked > 0 and hasMissingDoor(vehicle) then
-        inf.locked = vlogic.LOCK_OPEN
-        setVehicleLocked(vehicle, false)
-        setElementData(vehicle, "vehicles.locked", inf.locked, "broadcast", "deny")
-        db.exec("UPDATE vehicles SET locked = 0 WHERE id = ?", { inf.id })
-    end
+-- The boot lid the model has has come off (MTA door 1): its trunk lies open to anyone, locked or not. A trunk with no
+-- lid in the model (a bus's side lockers, the Infernus's frunk, a box van's back) stays behind the lock.
+local function bootLidGone(vehicle)
+    return vlogic.hasBootLid(getElementModel(vehicle)) and getVehicleDoorState(vehicle, 1) == 4
 end
 
-setTimer(function()
-    for vehicle in pairs(info) do
-        if isElement(vehicle) then
-            unlockMissingDoors(vehicle)
+-- Something a lock still closes: a side door the model has, or a trunk whose lid (if the model has one) is on. A
+-- doorless vehicle's lock is its chain, so it always has one.
+local function hasLockable(vehicle, inf)
+    local model = getElementModel(vehicle)
+    local vt = inf and exports.data:vehicleType(inf.uname)
+    if vlogic.isDoorless(model, vt and vt.notLockable) then
+        return true
+    end
+    for _, d in ipairs(vlogic.sideDoors(model)) do
+        if getVehicleDoorState(vehicle, d) ~= 4 then
+            return true
         end
     end
-end, 250, 0)
+    return vt ~= nil and (vt.trunkSize or 0) > 0 and not bootLidGone(vehicle)
+end
 
 local function applyDamage(v, d)
     if type(d) ~= "table" then
@@ -534,11 +546,6 @@ local function create(row, fresh)
     setVehicleLocked(v, lockState > 0)
     if row.damage and row.damage ~= "" and row.damage ~= false then
         applyDamage(v, fromJSON(row.damage))
-    end
-    if lockState > 0 and hasMissingDoor(v) then
-        lockState = vlogic.LOCK_OPEN
-        setVehicleLocked(v, false)
-        db.exec("UPDATE vehicles SET locked = 0 WHERE id = ?", { row.id })
     end
     setElementData(v, "vehicles.id", row.id, "broadcast", "deny")
     setElementData(v, "vehicles.type", row.type_uname, "broadcast", "deny")
@@ -1365,12 +1372,11 @@ end, { rate = 3 })
 -- the spot (OnPlayerEnterVehicle); the port refuses instead so nothing is left behind by accident (#120).
 local openCombinationLock -- (player, vehicle) the code prompt of a combination-chained vehicle, set with the keypads
 
-addEventHandler("onVehicleStartEnter", root, function(player)
+addEventHandler("onVehicleStartEnter", root, function(player, _, jacked, door)
     if activeActions[player] then
         cancelEvent()
         return
     end
-    unlockMissingDoors(source)
     -- staff on duty are out of the game: their character's hands are hidden and touch nothing, so what it carries
     -- does not count
     local held = getElementData(player, "staff.duty") ~= true and exports.items:getHeld(player)
@@ -1381,6 +1387,19 @@ addEventHandler("onVehicleStartEnter", root, function(player)
     end
     local inf = info[source]
     if inf and inf.locked and inf.locked > 0 then
+        if enteringThroughMissingDoor(source, door) then
+            log.event(
+                "vehicle.lockBypassed",
+                vehicleLine(source, {
+                    player = player,
+                    target = isElement(jacked) and jacked or nil,
+                    door = door,
+                    locked = inf.locked,
+                    via = "missingDoor",
+                })
+            )
+            return
+        end
         cancelEvent()
         local vt = exports.data:vehicleType(inf.uname)
         if (inf.keypad or "") ~= "" and not (vt and vt.door) then
@@ -1557,8 +1576,8 @@ net.handler("lockToggleRequested", function(player)
     if not inf then
         return
     end
-    if inf.locked == vlogic.LOCK_OPEN and hasMissingDoor(v) then
-        return toast(player, "LOCKNODOORS")
+    if inf.locked == vlogic.LOCK_OPEN and not hasLockable(v, inf) then
+        return toast(player, lang.textFor(player, "There is nothing left to lock on this vehicle"))
     end
     if inf.locked > 0 then
         inf.locked = vlogic.LOCK_OPEN
@@ -2124,9 +2143,6 @@ net.handler("vehicleKeypadSetupSubmitted", function(player, vehicle, code)
     local digits = tostring(code or ""):match("^%d%d?%d?%d?$")
     if not digits or digits == "" then
         return
-    end
-    if hasMissingDoor(vehicle) then
-        return toast(player, "LOCKNODOORS")
     end
     inf.keypad = string.format("%04d", tonumber(digits))
     inf.locked = vlogic.LOCK_EXTERNAL
@@ -3036,8 +3052,8 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
     -- Case 2: Driver-side interactions (Key, LocksmithKit, LockBreaker, Crowbar)
     if atLock then
         if uname == "Key" then
-            if inf.locked == vlogic.LOCK_OPEN and hasMissingDoor(vehicle) then
-                return toast(player, "LOCKNODOORS")
+            if inf.locked == vlogic.LOCK_OPEN and not hasLockable(vehicle, inf) then
+                return toast(player, lang.textFor(player, "There is nothing left to lock on this vehicle"))
             end
             local ok, err = vlogic.canUseKey(held.data, inf.keyCode)
             if not ok then
@@ -3061,8 +3077,8 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
         end
 
         if uname == "LocksmithKit" or uname == "WheelLock" or uname == "ComboLockChain" then
-            if hasMissingDoor(vehicle) then
-                return toast(player, "LOCKNODOORS")
+            if not hasLockable(vehicle, inf) then
+                return toast(player, lang.textFor(player, "There is nothing left to lock on this vehicle"))
             end
             local doorless = vlogic.isDoorless(getElementModel(vehicle), vt and vt.notLockable)
             local fitted = (inf.keyCode or 0) ~= 0 and inf.keyCode or ((inf.keypad or "") ~= "" and 1 or 0)
@@ -3096,9 +3112,6 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
                 local vinf = info[veh]
                 if not vinf then
                     return
-                end
-                if hasMissingDoor(veh) then
-                    return toast(p, "LOCKNODOORS")
                 end
                 -- another player may have keyed the vehicle during the hold
                 if (vinf.keyCode or 0) ~= 0 or (vinf.keypad or "") ~= "" or vinf.locked == vlogic.LOCK_EXTERNAL then
@@ -3294,7 +3307,8 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
         if getPedOccupiedVehicle(player) or not vlogic.facingVehicle(px, py, prz, vx, vy) then
             return
         end
-        if (uname == "Crowbar" or uname == "LockBreaker") and inf.locked > 0 then
+        local lidGone = bootLidGone(vehicle)
+        if (uname == "Crowbar" or uname == "LockBreaker") and inf.locked > 0 and not lidGone then
             local ok, err = vlogic.canBreakLock(inf.locked, uname)
             if not ok then
                 return toast(player, err)
@@ -3325,16 +3339,22 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
             return
         end
 
-        if inf.locked > 0 then
+        if inf.locked > 0 and not lidGone then
             return toast(player, "TRUNKLOCKED")
         end
         if not inf.containerId then
             return toast(player, "NO_TRUNK")
         end
+        if inf.locked > 0 then
+            log.event(
+                "vehicle.lockBypassed",
+                vehicleLine(vehicle, { player = player, locked = inf.locked, via = "missingBootLid" })
+            )
+        end
         -- the trunk stays open once opened, like the bonnet: empty hands shut an open one (unless someone is still
         -- looking in it), and a carried Wheel only goes into one already open
         local trunkOpen = getVehicleDoorOpenRatio(vehicle, 1) > 0.5
-        if wheels.isWheel(uname) and not trunkOpen then
+        if wheels.isWheel(uname) and not trunkOpen and not lidGone then
             return toast(player, "TRUNK_SHUT")
         end
         -- the interaction list's "Open trunk" entry (capX == "trunk_open") only ever opens: on an open lid it brings
