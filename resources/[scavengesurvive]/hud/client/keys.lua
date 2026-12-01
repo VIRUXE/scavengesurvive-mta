@@ -481,6 +481,13 @@ return function(ctx)
         -- a Crowbar in hand skips the machine: the plain pickup below deconstructs it (server/hands.lua)
         local crowbar = (ctx.getHeld() or {}).uname == "Crowbar"
         local machineId = not bagId and not inspectId and not crowbar and exports.items:nearbyMachine() or false
+        -- with something in hand a box or a Workbench cannot be lifted, so the key is not timed: the press goes
+        -- straight to it and stays held for the server's own hold (a tool building at a Workbench was cancelled by
+        -- the tap's release, or met "hands full" from the 500 ms lift)
+        if bagId and bagCategory ~= "bag" and ctx.getHeld() then
+            blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
+            return requestWorldInteraction(bagId)
+        end
         if bagId or inspectId or machineId then
             blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
             if isTimer(interactHoldTimer) then
