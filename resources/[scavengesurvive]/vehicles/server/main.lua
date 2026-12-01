@@ -4437,6 +4437,7 @@ do
         log = log,
         vehicleLine = vehicleLine,
         setSunk = setSunk,
+        wreckHealth = vlogic.HEALTH_MIN,
         isTowed = function(v)
             return towSrv.towed(v)
         end,
