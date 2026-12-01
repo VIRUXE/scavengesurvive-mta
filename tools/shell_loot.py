@@ -1,6 +1,7 @@
 """Loot points inside the enterable trailers (house_shell models 3167-3175), the log cabin row (17067) and the houses
 (house_shell/houses.lua: des_bighus01-03, 3305-3303, the farmhouse des_farmhouse1, 16280, the desert
-concrete house conhoos2, 3241, and the Fort Carson motel des_nmot_02, 16673).
+concrete house conhoos2, 3241, the Fort Carson motel des_nmot_02, 16673, and the Las Brujas saloon
+des_westsaloon_01, 16051).
 
 Rooms come from tools/shell_rooms.json (written by Shell.export(): [x0, x1, y0, y1, floor z, ceiling z] per room, in
 the model's frame). A point is (x, y, room index); its z is the room's floor + FLOOR_LIFT, so it follows the model.
@@ -67,6 +68,8 @@ HOUSES = {
     3305: ("des_bighus01", [(-2.5, -2.0, 0), (1.0, -0.2, 0), (4.75, -1.8, 1), (8.2, -2.0, 2), (6.5, 8.0, 3), (2.6, 8.6, 3)]),
     # bedroom, living room, kitchen (the door leaf swings into the living room's west end, x < -1.8)
     3241: ("conhoos2", [(-1.4, -4.6, 0), (1.4, -3.3, 0), (1.4, -0.5, 1), (-0.8, 0.3, 1), (-1.3, 2.3, 2), (1.4, 3.4, 2), (-1.2, 4.8, 2)]),
+    # the saloon: the bar room (clear of the two leaves' swing and the stair), the front room upstairs, the loft
+    16051: ("des_westsaloon_01", [(2.0, 5.5, 0), (5.0, 0.0, 0), (9.0, 4.5, 0), (12.3, 1.5, 0), (12.0, -1.0, 0), (1.5, 2.5, 1), (3.3, 5.0, 1), (7.5, 3.5, 2), (12.2, 2.0, 2)]),
     # living room, kitchen, bedroom (with the annex), back room
     16280: ("des_farmhouse1", [(-4.3, -4.5, 0), (-7.3, -1.8, 0), (-4.3, 2.0, 1), (-6.8, 0.0, 1), (-10.6, -7.0, 2), (-10.7, -2.2, 2), (-10.7, 0.0, 3)]),
     # the motel: one point at the back of each room (west block ground and upper, north block ground and upper), the office
