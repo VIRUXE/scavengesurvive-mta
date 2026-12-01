@@ -12,7 +12,7 @@
 | Pontos de vida | 1 |
 | Dentadas | 3 |
 | Comida por dentada | 3 |
-| Pode ser cozinhada | sim |
+| Pode ser cozinhada | não |
 | Infeta se crua | não |
 
 ## Onde encontrar

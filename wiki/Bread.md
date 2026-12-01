@@ -12,7 +12,7 @@
 | Hit points | 1 |
 | Bites | 5 |
 | Food per bite | 2.34 |
-| Can be cooked | yes |
+| Can be cooked | no |
 | Infects when raw | no |
 
 ## Where to find it
