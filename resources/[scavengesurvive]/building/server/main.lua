@@ -485,7 +485,7 @@ end
 -- Makes a lying item a built defence (upstream ConvertItemToDefenceItem): the pose's rotation and height, no despawn
 -- timer, no longer a loot spawn's item; done(x, y, z, rz, data) once the row is written
 local function activateDefence(row, t, pose, done, player)
-    local x, y, z, rz, st = defences.build(t.defence, pose, row.x, row.y, row.z, row.rz, t.rotz)
+    local x, y, z, rz, st = defences.build(t.defence, pose, row.x, row.y, row.z, row.rz)
     st = setGroundTilt(st, x, y, z, row.interior, row.dimension)
     if tweak.blocked(player, row, touchesDefence(row, t.model, st, x, y, z, rz), "ITEMTWKBLOC") then
         return
@@ -690,7 +690,7 @@ function removeDefence(player, itemId)
                 end
             end, 3000, 1)
             pending.finish = function(x, y, z)
-                local _, _, _, rz = defences.unbuild(t.defence, curSt, cur.x, cur.y, cur.z, cur.rz, t.rotz)
+                local _, _, _, rz = defences.unbuild(t.defence, curSt, cur.x, cur.y, cur.z, cur.rz)
                 curData.defence = nil
                 curData.keypad = nil
                 curData.passcode = nil
