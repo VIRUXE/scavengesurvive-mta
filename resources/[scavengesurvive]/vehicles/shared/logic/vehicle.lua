@@ -548,10 +548,14 @@ function M.canUseKey(keyData, vehicleKeyCode)
 end
 
 -- The hitch a vehicle tows with: its type's own (trailerHitch, "small" or "large"), else the "small" one a fitted Tow
--- Bar gives it (vehicles.towbar), else nil.
+-- Bar gives it (vehicles.towbar), else nil. A type with a hitch of its own that also takes a Tow Bar (towbarFits:
+-- the Yosemite Dually, a pickup with a fifth wheel) has "both" with one fitted.
 function M.hitchOf(vehicleType, towbar)
     if not vehicleType then
         return nil
+    end
+    if towbar and vehicleType.trailerHitch and vehicleType.trailerHitch ~= "small" then
+        return "both"
     end
     return vehicleType.trailerHitch or (towbar and "small") or nil
 end
@@ -567,9 +571,9 @@ function M.hitchTrailers(vehicleType, towbar)
 end
 
 -- A Tow Bar fits the rear of a wheeled car or truck that came without a hitch (no bikes, boats or aircraft, no
--- trailers, and no type that hitches already).
+-- trailers, and no type that hitches already, unless its type says so: towbarFits).
 function M.canFitTowbar(vehicleType)
-    if not vehicleType or vehicleType.trailerHitch or vehicleType.trailer then
+    if not vehicleType or vehicleType.trailer or (vehicleType.trailerHitch and not vehicleType.towbarFits) then
         return false
     end
     return vehicleType.category == "car" or vehicleType.category == "truck"
@@ -592,7 +596,7 @@ function M.canAttachTrailer(hitch, trailerType, distance, maxDist, only)
             return false
         end
     end
-    if hitch ~= trailerType.size then
+    if hitch ~= "both" and hitch ~= trailerType.size then
         return false
     end
     if distance and maxDist and distance > maxDist then

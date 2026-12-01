@@ -30,6 +30,22 @@ local function isDually(vehicle)
     return isElement(vehicle) and getElementData(vehicle, "vehicles.type") == TYPE
 end
 
+-- Only the large trailers ride over the bed. A small one (the Trailer, the Airstream) hangs on the Tow Bar at the
+-- rear, where GTA holds a coupling anyway: lifted onto the gooseneck it was thrown over (2026-11-30).
+local sizes = {} -- vehicle type uname -> its size class, false when unknown
+
+local function gooseneck(trailer)
+    local uname = getElementData(trailer, "vehicles.type")
+    if not uname then
+        return false
+    end
+    if sizes[uname] == nil then
+        local vt = exports.data:vehicleType(uname)
+        sizes[uname] = type(vt) == "table" and vt.size or false
+    end
+    return sizes[uname] == "large"
+end
+
 local function neckOf(trailer)
     local model = getElementModel(trailer)
     if plain[model] then
@@ -56,6 +72,9 @@ local function setNeck(trailer, on)
         return
     end
     local model = getElementModel(trailer)
+    if on and not gooseneck(trailer) then
+        on = false
+    end
     if on then
         local twin = neckOf(trailer)
         if not twin then
