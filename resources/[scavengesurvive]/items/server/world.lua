@@ -149,7 +149,9 @@ return function(ctx)
     -- Recheck the player's current position after the query. Map collision supplies an independent
     -- wall check where available. Built defences and visible edges of large models use the client geometry.
     -- A surface within SINK_ALLOW of the origin is the ground the item is clipped into; a higher surface is a floor.
-    local SINK_ALLOW = 0.25
+    -- A large item (a door, a panel: size 9 and up) dropped against a bank or a tunnel's sloping side has its
+    -- middle up to SINK_ALLOW_LARGE under that slope while most of it lies in the open.
+    local SINK_ALLOW, SINK_ALLOW_LARGE = 0.25, 0.75
     function M.inPickupReach(player, row, radius, itemType, recessed)
         local int, dim = getElementInterior(player), getElementDimension(player)
         if int ~= (row.interior or 0) or dim ~= (row.dimension or 0) then
@@ -171,7 +173,8 @@ return function(ctx)
         local skin = false
         if not verticalClear then
             local _, _, hz = geom.ray(x, y, low, x, y, high)
-            skin = hz ~= nil and hz <= row.z + SINK_ALLOW
+            local large = itemType and (itemType.size or 0) >= 9
+            skin = hz ~= nil and hz <= row.z + (large and SINK_ALLOW_LARGE or SINK_ALLOW)
         end
         if not verticalClear and not skin then
             return false
