@@ -50,7 +50,7 @@ Um saco minúsculo: tamanho 1, **6 espaços**, usado às costas como qualquer sa
 Uma morte deixa um **Tronco** (tamanho 6, levado nas duas mãos) onde o jogador caiu: toca `F` para ler quem era, mantém `F` para o carregar, ou corta dele uma Carne crua com uma Faca de combate. Ver [Morte](Death#the-body).
 
 ## Máquina fotográfica, tinta em spray e extintor {#camera-spray-paint-and-extinguisher}
-Nas tuas mãos, estes são a máquina fotográfica do próprio GTA (24 fotografias, sem rolo para a recarregar; o zoom é útil para fazer reconhecimento), a lata de spray e o extintor (100 cargas cada). Pulverizar um jogador não lhe faz nada. Ver [Armas de fogo](Firearms) para a linha da Máquina fotográfica.
+Nas tuas mãos, estes são a máquina fotográfica do próprio GTA (24 fotografias, sem rolo para a recarregar; o zoom é útil para fazer reconhecimento), a lata de spray e o extintor (100 cargas cada). Uma lata guarda a carga que lhe resta e nada a recarrega: gasta, aparece como Vazia e fica na mão como item. Pulverizar um jogador não lhe faz nada. Ver [Armas de fogo](Firearms) para a linha da Máquina fotográfica.
 
 ## Gorro de Natal {#christmas-hat}
 Um chapéu como qualquer outro; ver [Roupa e chapéus](Clothes-and-Hats).

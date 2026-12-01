@@ -38,4 +38,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Constructing](Constructing), [Defences](Defences), [FAQ](FAQ), [Furniture](Furniture), [Machines](Machines), [Trees & Wood](Trees-and-Wood), [Workbench](Workbench)
+[Constructing](Constructing), [Defences](Defences), [FAQ](FAQ), [Furniture](Furniture), [Machines](Machines), [Repairing & Locks](Repairing-and-Locks), [Trees & Wood](Trees-and-Wood), [Workbench](Workbench)

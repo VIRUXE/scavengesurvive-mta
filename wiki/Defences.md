@@ -46,7 +46,7 @@ On a defence the yellow arrow shows its front: the side from which a Crowbar can
 
 ## Taking one down
 
-Hold a **Crowbar** and hold `F` on the defence for 10 seconds. You must stand at its back, the inside: from the front you are told that you can only remove a defence from the inside. The defence goes back to a normal item (and any motor or keypad on it is gone).
+Hold a **Crowbar** and hold `F` on the defence for 10 seconds. You must stand at its back, the inside: from the front you are told that you can only remove a defence from the inside. A defence is never taken down through a wall: with one between you and it you are told a wall is in the way, whoever built it. Two panels laid flat on the same spot can each be pried up. The defence goes back to a normal item (and any motor or keypad on it is gone).
 
 ## Doors and gates
 
