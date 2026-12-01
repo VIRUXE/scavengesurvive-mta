@@ -324,6 +324,33 @@ local function staffOnDuty(player)
     return res and getResourceState(res) == "running" and exports.staff:isOnDuty(player) == true
 end
 
+-- Nothing is done to a defence through a wall (user decision 2026-11-30): no takedown, no Motor or Keypad fitted, no
+-- keypad used. A Crowbar reaches a panel sunk a little behind a surface (items' client check), which also let it
+-- work through a whole wall from the room behind the panel's back. A wall here is a surface seen from both ends
+-- of the line from the player's chest to the panel, WALL_THICK or more apart (a house wall's two faces are 15 cm
+-- apart); a panel sunk into one face, or behind a window's single collision plane, is not behind a wall. Main
+-- world only, and never when the server's world is not loaded.
+local WALL_THICK = 0.08
+local function behindWall(player, row)
+    if (row.interior or 0) ~= 0 or (row.dimension or 0) ~= 0 or not geom.ready() then
+        return false
+    end
+    local px, py, pz = getElementPosition(player)
+    local sz = pz + 0.5
+    for _, height in ipairs({ 0.15, 0.6 }) do
+        local tz = row.z + height
+        local ax, ay, az = geom.ray(px, py, sz, row.x, row.y, tz)
+        if not ax then
+            return false
+        end
+        local bx, by, bz = geom.ray(row.x, row.y, tz, px, py, sz)
+        if not bx or getDistanceBetweenPoints3D(ax, ay, az, bx, by, bz) < WALL_THICK then
+            return false
+        end
+    end
+    return true
+end
+
 local function handleDefenceInteract(player, row)
     local cid = charId(player)
     if not cid then
@@ -337,6 +364,10 @@ local function handleDefenceInteract(player, row)
     local t = exports.data:itemType(row.type_uname or row.uname)
     if not (t and t.defence) then
         return
+    end
+
+    if behindWall(player, row) then
+        return toast(player, "ITEM_WALL_BLOCKED")
     end
 
     local held = exports.items:getHeld(player)
@@ -625,6 +656,15 @@ function removeDefence(player, itemId)
         end
         if not defences.isBehind(t.defence, row.rz, row.x, row.y, px, py, st.pose) then
             return toast(c.player, "DEFENCE_FRONT")
+        end
+        -- nothing is taken down through a wall, whoever built it (user decision 2026-11-30)
+        if behindWall(c.player, row) then
+            log.event(
+                "building.removed",
+                defenceLine(row, { player = c.player, ok = false, code = "ITEM_WALL_BLOCKED" }),
+                "warn"
+            )
+            return toast(c.player, "ITEM_WALL_BLOCKED")
         end
         local ms = exports.character:skillTimeModifier(c.player, defences.REMOVE_MS, "Construction")
         local label = lang.formatFor(c.player, "Removing %s", lang.itemName(t.uname, c.player))
