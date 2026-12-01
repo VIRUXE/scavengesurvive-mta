@@ -1,4 +1,4 @@
--- luacheck: read globals engineRestreamWorld
+-- luacheck: read globals engineRestreamWorld engineRestoreModel engineSetModelLODDistance engineResetModelLODDistance
 -- One model per stock dictionary that uses these replacements.
 -- GTA shares the imported texture with every model using that dictionary.
 local dictionaries = {
@@ -7,6 +7,32 @@ local dictionaries = {
     { "des_redrockmid", { 11522, 11532, 16172, 16097, 16109, 16175, 16192 } }, -- nw, sw, ne, n, se1, vegas join, cen
 }
 local loaded = {}
+local wrecks = {}
+
+local function loadWrecks()
+    -- Both stock models use the lafuckar dictionary and keep GTA's collision.
+    local txd = engineLoadTXD("files/car_wrecks.txd", false)
+    if not txd or not engineImportTXD(txd, 3593) then
+        if txd then
+            destroyElement(txd)
+        end
+        outputDebugString("world: failed to import car_wrecks", 2)
+        return
+    end
+    loaded[#loaded + 1] = txd
+    for _, model in ipairs({ 3593, 3594 }) do
+        local mesh = engineLoadDFF("files/wreck_" .. model .. ".dff")
+        if mesh and engineReplaceModel(mesh, model) then
+            wrecks[model] = mesh
+            engineSetModelLODDistance(model, 350, true) -- the map distance exceeds the regular LOD limit
+        else
+            if mesh then
+                destroyElement(mesh)
+            end
+            outputDebugString("world: failed to replace wreck " .. model, 2)
+        end
+    end
+end
 
 addEventHandler("onClientResourceStart", resourceRoot, function()
     for _, dictionary in ipairs(dictionaries) do
@@ -23,12 +49,18 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
             outputDebugString("world: failed to load " .. name, 2)
         end
     end
+    loadWrecks()
     if #loaded > 0 then
         engineRestreamWorld()
     end
 end)
 
 addEventHandler("onClientResourceStop", resourceRoot, function()
+    for model, mesh in pairs(wrecks) do
+        engineRestoreModel(model)
+        engineResetModelLODDistance(model)
+        destroyElement(mesh)
+    end
     for _, txd in ipairs(loaded) do
         destroyElement(txd)
     end

@@ -18,6 +18,9 @@
     <file src="files/fort_carson_strip.txd"/>
     <file src="files/des_yelrock.txd"/>
     <file src="files/des_redrockmid.txd"/>
+    <file src="files/car_wrecks.txd"/>
+    <file src="files/wreck_3593.dff"/>
+    <file src="files/wreck_3594.dff"/>
     <file src="shared/logic/features.lua"/>
     <file src="shared/logic/buttons.lua"/>
     <file src="shared/logic/doors.lua"/>
