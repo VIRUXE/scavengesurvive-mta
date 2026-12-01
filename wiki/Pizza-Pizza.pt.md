@@ -14,7 +14,7 @@ Outros itens chamados Piza: [Piza (`PizzaOnly`)](Pizza-PizzaOnly).
 | Pontos de vida | 2 |
 | Dentadas | 6 |
 | Comida por dentada | 18,3 |
-| Pode ser cozinhada | sim |
+| Pode ser cozinhada | não |
 | Infeta se crua | não |
 
 ## Onde encontrar

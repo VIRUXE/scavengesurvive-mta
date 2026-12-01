@@ -12,17 +12,17 @@ Hold food in your hands and press the interact key (`F`), or choose `Use` on it 
 | Food | Bites | Food per bite | Can be cooked | Infects when raw |
 |:--|--:|--:|:--|:--|
 | Meat | 8 | 18.12 | yes | yes |
-| Pizza | 6 | 18.5 | yes | no |
-| Pizza | 6 | 18.3 | yes | no |
+| Pizza | 6 | 18.5 | no | no |
+| Pizza | 6 | 18.3 | no | no |
 | Meat | 6 | 16.7 | yes | yes |
-| Pizza Box | 6 | 16.5 | yes | no |
-| Hotdog | 4 | 18 | yes | yes |
-| Burger | 4 | 17.5 | yes | no |
-| Burger | 4 | 16.25 | yes | yes |
-| Burger | 4 | 16.25 | yes | no |
-| Loaf of Bread | 10 | 6.32 | yes | no |
+| Pizza Box | 6 | 16.5 | no | no |
+| Hotdog | 4 | 18 | no | no |
+| Burger | 4 | 17.5 | no | no |
+| Burger | 4 | 16.25 | no | no |
+| Burger | 4 | 16.25 | no | no |
+| Loaf of Bread | 10 | 6.32 | no | no |
 | Fishy Fingers | 10 | 6.3 | yes | no |
-| Taco | 4 | 13.75 | yes | no |
+| Taco | 4 | 13.75 | no | no |
 | Ice Cream | 12 | 4.1 | no | no |
 | Ice Cream Bars | 12 | 3.9 | no | no |
 | Ham | 6 | 6.12 | yes | yes |
@@ -46,9 +46,9 @@ Hold food in your hands and press the interact key (`F`), or choose `Use` on it 
 | Cereal | 6 | 2.2 | no | no |
 | Cereal | 6 | 2.2 | no | no |
 | Fruit Candy | 4 | 3 | no | no |
-| Bread | 5 | 2.34 | yes | no |
-| Tomato | 3 | 3 | yes | no |
-| Cake Slice | 1 | 2.5 | yes | no |
+| Bread | 5 | 2.34 | no | no |
+| Tomato | 3 | 3 | no | no |
+| Cake Slice | 1 | 2.5 | no | no |
 <!-- /table:food -->
 
 ![Burger](images/items/2703_cj_burg_1.png) ![Hotdog](images/items/19346_hotdog01.png) ![Meat](images/items/2804_cj_meat_1.png)
@@ -72,6 +72,8 @@ Some food also moves thirst:
 ### Raw and cooked food
 
 Food that can be cooked is labelled `(Uncooked)` or `(Cooked)` in its name.
+
+Only raw ingredients need the fire: meat, fish, ham, steak, wrapped meat and frozen fish fingers. Ready-made food (burgers, bread, hotdogs, pizza, tacos, cake slices, tomatoes) is already cooked in real life, so it is eaten at full value, never infects and is never labelled.
 
 - Eating uncooked food gives only **70 %** of its food value.
 - Foods marked "Infects when raw" above also give you a [food infection](Infection).

@@ -14,7 +14,7 @@ Other items called Pizza: [Pizza (`Pizza`)](Pizza-Pizza).
 | Hit points | 3 |
 | Bites | 6 |
 | Food per bite | 18.5 |
-| Can be cooked | yes |
+| Can be cooked | no |
 | Infects when raw | no |
 
 ## Where to find it
