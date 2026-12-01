@@ -96,6 +96,18 @@ return function(ctx)
 
     ctx.getNearbyVehicle = getNearbyVehicle
 
+    -- where the player stands around a vehicle: the angle from its nose (0 ahead, 180 behind) and the distance
+    local function bearingFrom(veh)
+        local px, py, pz = getElementPosition(localPlayer)
+        local vx, vy, vz = getElementPosition(veh)
+        local _, _, vrz = getElementRotation(veh)
+        local rad = math.rad(vrz or 0)
+        local dx, dy = px - vx, py - vy
+        local localX = dx * math.cos(rad) + dy * math.sin(rad)
+        local localY = -dx * math.sin(rad) + dy * math.cos(rad)
+        return (math.deg(math.atan2(localX, localY)) + 360) % 360, getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz)
+    end
+
     -- the tweak pad (building): while an item is being nudged into place the interact key does nothing, and
     -- dropping, putting away or opening the inventory finishes the tweak first (upstream item-tweak.pwn's hooks)
     local function tweaking()
@@ -520,6 +532,17 @@ return function(ctx)
             return requestWorldInteraction()
         end
         local nearVeh, nearDist = getNearbyVehicle()
+        -- between a vehicle and the trailer it tows the trailer's middle can be the nearer one: standing at the
+        -- towing vehicle's rear and not at the trailer's own, the press is for that vehicle's trunk
+        local tower = nearVeh and getVehicleTowingVehicle(nearVeh)
+        if tower and isElement(tower) then
+            local towerAngle, towerDist = bearingFrom(tower)
+            local trailerAngle = bearingFrom(nearVeh)
+            local atTrailerRear = trailerAngle > 155 and trailerAngle < 205
+            if towerDist <= 5.5 and towerAngle > 155 and towerAngle < 205 and not atTrailerRear then
+                nearVeh, nearDist = tower, towerDist
+            end
+        end
         local held = ctx.getHeld()
         local uname = held and held.uname
         -- a lock tool or key at a walk-in door (the towable Airstream's) is for that trailer, not a truck beside it
