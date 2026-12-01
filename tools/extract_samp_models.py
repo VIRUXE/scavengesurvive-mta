@@ -82,14 +82,15 @@ def read_img_entry(path: Path, entry: tuple[int, int]) -> bytes:
         return f.read(entry[1])
 
 
-def parse_ide(text: str) -> dict[int, tuple[str, str, int]]:
-    """Object definition lines (objs): id -> (dff, txd, draw distance)."""
+def parse_ide(text: str) -> dict[int, tuple[str, str, int, int]]:
+    """Object definition lines (objs): id -> (dff, txd, draw distance, IDE flags)."""
     out = {}
     for line in text.splitlines():
         parts = [p.strip() for p in line.split(",")]
         # 5 fields = static object; animated objects carry an extra name field and are not items
         if len(parts) == 5 and parts[0].isdigit() and parts[3].replace(".", "", 1).isdigit():
-            out[int(parts[0])] = (parts[1], parts[2], int(float(parts[3])))
+            flags = int(parts[4]) if parts[4].isdigit() else 0
+            out[int(parts[0])] = (parts[1], parts[2], int(float(parts[3])), flags)
     return out
 
 
@@ -192,7 +193,7 @@ def plan(ide, used, samp_index, owners, vanilla_indexes, samp_cols=None, loose_t
         if model not in ide:
             problems.append(f"{model}: not in samp.ide")
             continue
-        dff, txd, dist = ide[model]
+        dff, txd, dist, flags = ide[model]
         dff_l, txd_l = dff.lower(), txd.lower()
         if dff_l + ".dff" not in samp_index:
             problems.append(f"{model}: {dff}.dff not in SAMP.img")
@@ -201,6 +202,9 @@ def plan(ide, used, samp_index, owners, vanilla_indexes, samp_cols=None, loose_t
             problems.append(f"{model}: {dff}.col not in SAMPCOL.img")
             continue
         e = {"dff": dff_l, "dist": dist, "src": {"dff": ("samp", dff_l + ".dff"), "col": ("col", dff_l + ".col")}}
+        if flags:
+            # drawn as SA-MP draws it: double-sided walls, glass drawn last (samp_models/client/main.lua applies them)
+            e["ideFlags"] = flags
         if model in RETEXTURED:
             e["txd"] = RETEXTURED[model]
         elif txd_l + ".txd" in samp_index:
@@ -234,6 +238,8 @@ def render_manifest(entries) -> str:
         if "txdModel" in e:
             fields.append(f"txdModel = {e['txdModel']}")
         fields.append(f"dist = {e['dist']}")
+        if e.get("ideFlags"):
+            fields.append(f"ideFlags = {e['ideFlags']}")
         lines.append(f"    [{model}] = {{ {', '.join(fields)} }},")
     lines.append("}")
     return "\n".join(lines) + "\n"

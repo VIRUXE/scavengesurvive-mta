@@ -38,6 +38,12 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
         local manifest = loader.loadLuaFile(name .. ".lua", "=samp_models/" .. name .. ".lua")
         for sampModel, e in pairs(manifest) do
             local id, err = ldr.loadModel(e)
+            if id and e.ideFlags then
+                -- drawn as SAMP.ide has it: an allocated id starts without its flags, which left walls meant to be
+                -- double-sided (a building's outer shell seen from its rooms) invisible from behind and glass
+                -- meant to be drawn last hiding whatever stood behind it
+                engineSetModelFlags(id, e.ideFlags, true)
+            end
             if id then
                 ids[sampModel] = id
                 count = count + 1
