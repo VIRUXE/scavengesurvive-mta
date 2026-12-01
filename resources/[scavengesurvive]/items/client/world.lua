@@ -367,7 +367,9 @@ return function(ctx)
     local REACH_CACHE_MS = 250
     local REACH_RAY_STEPS = 6 -- items and held objects a ray may pass through before it counts as blocked
     local SINK_ALLOW = 0.25 -- a surface this close to the origin is the ground the item is clipped into, not a floor
+    local SINK_ALLOW_LARGE = 0.75 -- the same for a loose door or panel (size 9 up) lying against a slope
     local PANEL_SUNK, PANEL_SUNK_Z = 0.45, 0.8 -- how far behind a wall a Crowbar still reaches a built defence
+    local PANEL_STACKED = 0.3 -- another built defence this close to the aim lies on the panel, not in front of it
     local F = false
 
     -- a ray from the chest to a point; items and carried objects are passed through, anything else blocks it, and
@@ -447,7 +449,9 @@ return function(ctx)
         local raised = false
         if not ok then
             local blocked, hz, el = rayCast(e.x, e.y, low, e.x, e.y, high, own)
-            local skin = blocked and hz ~= nil and hz <= e.z + SINK_ALLOW and not (el and defenceElements[el])
+            local et = itemType(e.uname)
+            local sink = (not e.defence and et and (et.size or 0) >= 9) and SINK_ALLOW_LARGE or SINK_ALLOW
+            local skin = blocked and hz ~= nil and hz <= e.z + sink and not (el and defenceElements[el])
             raised = not blocked or skin
             ok = raised and rayClear(sx, sy, sz, e.x, e.y, high, own)
         end
@@ -468,7 +472,15 @@ return function(ctx)
                     and not (el and defenceElements[el])
                     and (hx - aim[1]) ^ 2 + (hy - aim[2]) ^ 2 <= PANEL_SUNK * PANEL_SUNK
                     and math.abs(hz - aim[3]) <= PANEL_SUNK_Z
-                if not blocked or sunk then
+                -- Two panels laid flat on one spot (or built as one double sheet) each cover the other's
+                -- middle: a defence hit within PANEL_STACKED of the aim is lying on the panel, so the Crowbar
+                -- still gets under it; one further off is a wall of its own and blocks.
+                local stacked = blocked
+                    and hx ~= nil
+                    and el
+                    and defenceElements[el]
+                    and getDistanceBetweenPoints3D(hx, hy, hz, aim[1], aim[2], aim[3]) <= PANEL_STACKED
+                if not blocked or sunk or stacked then
                     ok = true
                     break
                 end
@@ -572,7 +584,16 @@ return function(ctx)
         local own = isElement(e.obj) and e.obj or nil
         local sx, sy, sz = getElementPosition(localPlayer)
         local kz = sz - 0.5
-        local ok = not own or rayClear(sx, sy, kz, e.x, e.y, math.max(kz, e.z + 0.15), own)
+        -- a large item lying sunk into a slope (reachable's SINK_ALLOW_LARGE) is walked up to over that slope
+        local top = e.z
+        local t = itemType(e.uname)
+        if own and t and (t.size or 0) >= 9 then
+            local blocked, hz, el = rayCast(e.x, e.y, e.z + 0.05, e.x, e.y, e.z + 0.6, own)
+            if blocked and hz and hz <= e.z + SINK_ALLOW_LARGE and not (el and defenceElements[el]) then
+                top = hz
+            end
+        end
+        local ok = not own or rayClear(sx, sy, kz, e.x, e.y, math.max(kz, top + 0.15), own)
         if not ok then
             ok = true
             local ax, ay, az, bx, by, bz = models.bounds(own)

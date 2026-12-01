@@ -150,6 +150,7 @@ M.SCRAP = {
     ToolBox = 8,
     MetalFrame = 16,
     LockBreaker = 1,
+    LockpickKit = 1,
     ControlBox = 2,
     Computer = 2,
     TallFrame = 8,

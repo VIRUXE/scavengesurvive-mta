@@ -26,7 +26,7 @@ Not found as loot.
 **Used in**
 
 - [Key](Key) (1 kept)
-- [Electronic Lockpick](Electronic-Lockpick) (1 used up)
+- [Electronic Lock Pick Kit](Electronic-Lock-Pick-Kit) (1 used up)
 
 ## Scrap
 

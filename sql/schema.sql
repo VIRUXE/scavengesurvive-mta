@@ -505,6 +505,10 @@ CREATE TABLE IF NOT EXISTS `vehicles` (
   `health` float NOT NULL DEFAULT 1000,
   `fuel` float NOT NULL DEFAULT 0,
   `locked` tinyint(1) NOT NULL DEFAULT 0,
+  `lock_grade` tinyint(4) NOT NULL DEFAULT 1,
+  `trunk_grade` tinyint(4) NOT NULL DEFAULT 1,
+  `ignition` tinyint(4) NOT NULL DEFAULT 0,
+  `handbrake` tinyint(1) DEFAULT NULL,
   `key_code` int(11) DEFAULT NULL,
   `keypad_code` char(4) DEFAULT NULL,
   `trailer_id` int(11) DEFAULT NULL,
@@ -2159,8 +2163,9 @@ BEGIN
         JOIN item_types t ON t.uname = j.u;
       SET v_rows = ROW_COUNT();
       SET v_inside = v_inside + v_rows;
-      IF v_sealed = 1 AND v_rows > 0 THEN
-        UPDATE containers SET sealed = 1 WHERE id = v_cont;
+      -- 1: a bin bag tied shut (torn open, it spills); 10 + tier: a box with a lock on it (the lockpick resource)
+      IF v_sealed >= 1 AND v_rows > 0 THEN
+        UPDATE containers SET sealed = v_sealed WHERE id = v_cont;
       END IF;
     END IF;
   END LOOP;

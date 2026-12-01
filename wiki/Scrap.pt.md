@@ -97,10 +97,11 @@ A tabela lista as peças de Sucata que cada item rende. Muitos itens valem 1; as
 | [Fonte de alimentação](Power-Supply) | 1 |
 | [Frigideira](Frying-Pan) | 1 |
 | [Garfo](Fork) | 1 |
-| [Gazua eletrónica](Electronic-Lockpick) | 1 |
 | [Interface de dados](Data-Interface) | 1 |
 | [Interface de hacking](Hack-Interface) | 1 |
 | [Isqueiro](Lighter) | 1 |
+| [Kit de gazuas eletrónico](Electronic-Lock-Pick-Kit) | 1 |
+| [Kit de gazuas manual](Manual-Lock-Pick-Kit) | 1 |
 | [Lanterna](Flashlight) | 1 |
 | [Localizador](Locator) | 1 |
 | [Marreta](Sledgehammer) | 1 |

@@ -2655,6 +2655,64 @@ def build_filter_cartridge(ctx):
     return [((0.0, 0.0, hz), (hx, hy, hz))]
 
 
+MANUAL_KIT_TEXTURES = [
+    ("cj_bathroom.txd", "CJ_CANVAS"),
+    ("cj_barb.txd", "ab_leather_strips"),
+    ("hubprops2_sfse.txd", "Alumox64b"),
+]
+
+
+def build_manual_lockpick_kit(ctx):
+    """A partially unrolled canvas tool wrap with leather retainers and six tools."""
+    from mathutils import Vector
+
+    box = ctx["box"]
+    canvas = (0.33, 0.32, 0.26, 1.0)
+    leather = (0.64, 0.51, 0.40, 1.0)
+    steel = (0.68, 0.68, 0.65, 1.0)
+    # Pair the inner and outer edges explicitly so the spiral ends can be quadded.
+    edges = [((-0.045, 0.0), (-0.045, 0.0015))]
+    for i in range(17):
+        angle = -math.pi / 2 + i * math.tau / 13
+        radius = 0.012 - i * 0.00044
+        edges.append(tuple((0.032 + r * math.cos(angle), 0.01275 + r * math.sin(angle))
+                           for r in (radius + 0.00075, radius - 0.00075)))
+    bm, paint = ctx["bm"], ctx["paint"]
+    rings = [[bm.verts.new((x, y, z)) for x, (y, z) in
+              ((-0.09, outer), (0.09, outer), (0.09, inner), (-0.09, inner))]
+             for outer, inner in edges]
+    night = tuple(c * 0.3 for c in canvas[:3]) + (1.0,)
+    run = 0.0
+    for i, (a, b) in enumerate(zip(rings, rings[1:])):
+        end = run + math.dist(edges[i][0], edges[i + 1][0]) / 0.09
+        for k in range(4):
+            j = (k + 1) % 4
+            face = bm.faces.new((a[k], a[j], b[j], b[k]))
+            paint(face, ((0, run), (2, run), (2, end), (0, end)), canvas, night, 0)
+        run = end
+    for ring in (rings[0], rings[-1]):
+        paint(bm.faces.new(ring), ((0, 0), (2, 0), (2, 0.02), (0, 0.02)), canvas, night, 0)
+    box((0, -0.0426, 0.0013), (0.179, 0.004, 0.0022), 1, leather)
+    box((0, -0.015, 0.0014), (0.166, 0.009, 0.0022), 1, leather)
+
+    for i, x in enumerate((-0.067, -0.041, -0.015, 0.011, 0.037, 0.067)):
+        tip = 0.030 - (i % 3) * 0.003
+        if i < 5:
+            box((x, -0.023, 0.0033), (0.0075, 0.034, 0.0032), 1, leather)
+            lift = (0.005, 0.007, 0.003, 0.006, 0.004)[i]
+            shape = [(-0.008, 0.0024), (tip - 0.007, 0.0026), (tip, lift),
+                     (tip - 0.001, lift + 0.0015), (tip - 0.009, 0.0042), (-0.008, 0.0044)]
+            _prism(ctx, shape, x - 0.00085, x + 0.00085, 2, steel)
+        else:
+            shape = [(-0.038, 0.002), (0.024, 0.002), (0.024, 0.012),
+                     (0.022, 0.012), (0.022, 0.004), (-0.038, 0.004)]
+            _prism(ctx, shape, x - 0.0015, x + 0.0015, 2, steel)
+        loop = [Vector((x + dx, -0.015, z)) for dx, z in
+                ((-0.006, 0.002), (-0.004, 0.0057), (0.004, 0.0057), (0.006, 0.002))]
+        _sweep(ctx, loop, 0.0011, 4, 1, leather)
+    return [((0, 0, 0.0125), (0.09, 0.045, 0.0125))]
+
+
 PROPS_TABLE = [
     {"name": "ls_hatch", "id": 20201, "dist": 150, "source": "zombtest1.txd", "textures": ["pave_manhole1"], "build": build_ls_hatch},
     {"name": "welder", "id": 20202, "dist": 100, "source": "dynbarrels.txd", "textures": ["redmetal", "yellowmetal", "alumplat64"], "build": build_welder},
@@ -2698,6 +2756,7 @@ PROPS_TABLE = [
     {"name": "doctor_bag", "id": 20297, "dist": 50, "sources": DOCBAG_TEXTURES, "build": build_doctor_bag},
     {"name": "bandage", "id": 20298, "dist": 30, "sources": BANDAGE_TEXTURES[:1], "build": build_bandage},
     {"name": "dirty_bandage", "id": 20299, "dist": 30, "sources": BANDAGE_TEXTURES, "build": build_dirty_bandage},
+    {"name": "manual_lockpick_kit", "id": 20326, "dist": 30, "sources": MANUAL_KIT_TEXTURES, "build": build_manual_lockpick_kit},
     {"name": "flood_light", "id": 20300, "dist": 120, "sources": FLOOD_TEXTURES, "build": build_flood_light},
     {"name": "shutter_chain", "id": 20306, "dist": 80, "sources": HOIST_TEXTURES, "build": build_shutter_chain},
     {"name": "mains_box", "id": 20307, "dist": 80, "sources": MAINS_TEXTURES, "build": build_mains_box},

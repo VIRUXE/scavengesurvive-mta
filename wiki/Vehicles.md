@@ -66,11 +66,21 @@ The Airstream is a walk-in caravan with a door and a lock, room for cargo that r
 
 The Bobcat Camper is a Bobcat carrying an old slide-in camper you can walk into: a room tall enough to stand in, a rear door with a lock, and room for cargo that rides along while it is driven. It is rare (spawn chance 8) and has no trunk and no tailgate. It is described on [Houses & Trailers](Houses-and-Trailers#the-bobcat-camper).
 
+An aeroplane or helicopter left empty high in the air over land, with no player near enough to see it, does not hang there: within about twenty seconds it comes down where it was as a wreck that will not start until it is repaired. Over water and around the ocean rigs it is left alone.
+
 ## Pushing
 
-Running or walking into a parked vehicle does not move it, unless it is afloat: a boat or seaplane on the water still drifts when you shove it from the shore or swim into it. To move one without driving it, stand at its front or rear with empty hands and pick `Push` from the interaction list (`F`), then walk into it: you put both hands on it and it rolls straight along its length, forwards from the rear or backwards from the front, while you keep walking. You can push only an empty car, quad, trailer or light plane that nobody else is pushing, and only up to a weight your [Strength](Skills) allows: 3000 kg untrained, rising evenly to 10,000 kg at full Strength (6500 kg at 0.5), so heavy trucks need a strong player; bikes, boats and helicopters do not move by hand. `Stop pushing` in the same list, walking off its end or round its side, jumping, aiming or someone getting in ends it.
+Running or walking into a parked vehicle does not move it, unless it is afloat: a boat or seaplane on the water still drifts when you shove it from the shore or swim into it. To move one without driving it, stand at its front or rear with empty hands and pick `Push` from the interaction list (`F`), then walk into it: you put both hands on it and it rolls straight along its length, forwards from the rear or backwards from the front, while you keep walking. You can push only an empty car, quad, trailer or light plane that nobody else is pushing, and only up to a weight your [Strength](Skills) allows: 3000 kg untrained, rising evenly to 10,000 kg at full Strength (6500 kg at 0.5), so heavy trucks need a strong player (one too heavy for you is listed as `Push · … · too heavy`, and picking it says so); bikes, boats and helicopters do not move by hand. `Stop pushing` in the same list, walking off its end or round its side, jumping, aiming or someone getting in ends it. An empty car, quad or trailer left on a slope holds as if its handbrake were on (see [The handbrake](#the-handbrake)); hit hard enough it still rolls, and stops again once it has slowed to walking pace.
 
 The speed is `(0.8 + Strength) x (0.4 + 0.6 x health / 100)` metres a second, times a weight factor of `√(1400 / mass)` kept between 0.35 and 1.3: an untrained player in full health moves a 1400 kg car at 0.8 m/s, a Master at 1.8 m/s, and a badly hurt one at under half that. A push that moved the vehicle at least 3 m trains [Strength](Skills), a full gain from 15 m on.
+
+## The handbrake {#the-handbrake}
+
+As the driver of a car, truck or quad, tap the handbrake key (`Space`, GTA's own control) while the vehicle stands still to set or release its handbrake; a toast says which, and holding the key or tapping it at speed is GTA's ordinary handbrake as ever. The state belongs to the vehicle: it stays when you get out and is saved with it, and the red `BRK` lamp on the [dashboard](Drivers-Dashboard) shows it while it is set (flashing if you drive off with it on, when the locked rear wheels drag). Like every lamp it is lit only while the dashboard has power (key in ACC or engine running); with the key out the toast is how you know.
+
+- **Set**: the vehicle does not roll, whoever syncs it, and holds against anything slower than a jog; hit harder it slides and stops quickly. A hand push is refused (`Push` is listed with `handbrake on`), and a rope or tow truck still pulls it, but it drags.
+- **Released**: the vehicle rolls freely down a slope, as GTA has it.
+- **Never touched**: a vehicle nobody has set or released keeps the automatic hold of an empty vehicle left on its wheels, so it does not creep.
 
 ## Overheating
 

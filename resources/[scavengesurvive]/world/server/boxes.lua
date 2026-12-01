@@ -42,7 +42,8 @@ return function(ctx)
                 local holds = t and t.category == "safebox" and t.categoryData
                 if holds then -- a bin bag comes with its rubbish, a carton with junk
                     e.c = logic.fill(holds.fill, holds.size, sizeOf, math.random)
-                    e.s = logic.SEALED[holds.fill] and 1 or nil -- a bin bag is tied shut: torn open, it spills
+                    -- a bin bag is tied shut (torn open, it spills); a crate may have a lock on it
+                    e.s = logic.sealFor(holds.fill, #e.c > 0, math.random)
                 end
                 list[#list + 1] = e
             end

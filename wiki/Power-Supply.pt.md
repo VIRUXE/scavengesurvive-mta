@@ -34,7 +34,7 @@ Não aparece como saque.
 - [Motor](Motor) (1 gastos)
 - [Teclado numérico avançado](Advanced-Keypad) (1 gastos)
 - [Localizador](Locator) (1 gastos)
-- [Gazua eletrónica](Electronic-Lockpick) (1 gastos)
+- [Kit de gazuas eletrónico](Electronic-Lock-Pick-Kit) (1 gastos)
 
 ## Sucata
 

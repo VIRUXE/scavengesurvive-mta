@@ -751,6 +751,54 @@ return function(ctx)
     end)
 
     -- opts (server/machines.lua): kind, size, title and machine (its kind) for a container the type does not describe
+    -- Locked boxes (the lockpick resource plays the lock out; the result comes back on lockpickSessionEnded).
+    local boxWork = {} -- lock key -> container id
+    local CROWBAR_TIER = 2
+    local function boxLock(player, itemRow, cRow, tier, pos)
+        local res = getResourceFromName("lockpick")
+        local held = state.held[player]
+        local uname = held and held.uname
+        if not res or getResourceState(res) ~= "running" or not pos then
+            return toast(player, "CONTAINERLOCKED")
+        end
+        local key = "box:" .. tostring(itemRow.id)
+        local spec = { lockKey = key, seed = cRow.id, x = pos.x, y = pos.y, z = pos.z + 0.3 }
+        local started, code
+        if uname == "LockpickKit" or uname == "LockBreaker" then
+            spec.tier, spec.title = tier, lang.textFor(player, "Picking the lock")
+            started, code = exports.lockpick:startSession(player, spec)
+        elseif uname == "Crowbar" and tier <= CROWBAR_TIER then
+            spec.level, spec.tool, spec.title = tier, "Crowbar", lang.textFor(player, "Forcing the hasp")
+            started, code = exports.lockpick:startForce(player, spec)
+        else
+            return toast(player, tier <= CROWBAR_TIER and "CONTAINERLOCKED" or "CONTAINERLOCKEDHARD")
+        end
+        if started then
+            boxWork[key] = cRow.id
+        elseif code == "BUSY" then
+            toast(player, "LOCKPICKBUSY")
+        elseif code == "FLAT" then
+            toast(player, "LOCKPICKFLAT")
+        elseif code == "WALL" then
+            toast(player, "LOCKPICKREACH")
+        end
+    end
+
+    addEvent("lockpickSessionEnded", false)
+    addEventHandler("lockpickSessionEnded", root, function(key, result)
+        local containerId = boxWork[key]
+        if not containerId then
+            return
+        end
+        boxWork[key] = nil
+        if result ~= "opened" and result ~= "forced" then
+            return
+        end
+        db.exec("UPDATE containers SET sealed = 0 WHERE id = ? AND sealed >= 10", { containerId })
+        log.event("container.lockOpened", { player = source, container_id = containerId, via = result })
+        toast(source, "CONTAINERUNLOCKED")
+    end)
+
     function M.openWorldContainer(player, itemRow, opts)
         if not isElement(player) or not itemRow or isBadInteract(player) then
             return
@@ -796,6 +844,12 @@ return function(ctx)
                 end
                 -- a sealed box (a bin bag as the world left it) is torn open where it lies and spills what it
                 -- holds (server/spill.lua); one carried has to be put down first
+                -- a box with a lock on it (world boxes: sealed = 10 + tier): a Lock Pick Kit picks it, a Crowbar forces
+                -- a simple one, and anything else is told so. Opened once, it stays open.
+                local lockTier = cRow and (tonumber(cRow.sealed) or 0) >= 10 and tonumber(cRow.sealed) - 10
+                if lockTier then
+                    return boxLock(c.player, c.itemRow, cRow, lockTier, c.pos)
+                end
                 if cRow and tonumber(cRow.sealed) == 1 and ctx.spill then
                     if not c.pos then
                         return toast(c.player, "BAGSEALED")

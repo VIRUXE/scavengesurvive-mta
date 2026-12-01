@@ -15,8 +15,8 @@ return function(kit)
     local SMALL_R, SMALL_CY, SMALL_SWEEP = 12, Y + 27, 55
     local FUEL_CX, VOLT_CX = 302, 338
     local TELL_Y = Y + 40
-    local TELL_X = { 287, 303.5, 320, 336.5, 353 }
-    local TELLTALES = { "bat", "chk", "fuel", "lgt", "dor" } -- the tell-tale row, left to right
+    local TELL_X = { 283, 297, 311, 325, 339, 353 }
+    local TELLTALES = { "bat", "chk", "fuel", "lgt", "dor", "hbk" } -- the tell-tale row, left to right
 
     -- the binnacle: a stadium-shaped hood with a lighter rim and a bright lip along its top edge
     local function drawHood()

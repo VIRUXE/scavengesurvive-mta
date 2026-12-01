@@ -28,6 +28,10 @@ To fill a can: stand within 2 m of a pump, hold the can in your hands and use th
 
 If the tank is already full you are told so; an empty can is refused. A full tank can be reached with several cans, since one hold moves at most 10 litres.
 
+## How fast it burns
+
+A running engine burns its vehicle's consumption for the distance driven (around 12 to 16 litres per 100 km for a car, more for trucks and far more for aircraft), plus about 3.6 litres an hour just for running, moving or not. Switch the engine off when you park.
+
 ## Tips
 
 - Small vehicles and bikes use little fuel; trucks and aircraft have big tanks but burn a lot. Check the table on [Vehicles](Vehicles) before you pick one.

@@ -37,13 +37,26 @@ local function posedBounds(object, rx, ry, rz)
     return cx, cy, cz - height / 2, width, depth, height
 end
 
--- Each rectangle is free space on the floor or on a previously placed prop.
-local function placeCargo(spaces, prop, random)
-    local best, scale
+-- Each rectangle is free space on the floor or on a previously placed prop. The lowest space the prop fits well
+-- enough (FIT_OK of its size) wins, so the load spreads over the floor before it piles up; nothing is put where
+-- its top would stand more than STACK_MAX over the floor while a lower space is left (a full bed of boxes and
+-- panels stood a tower over the cab, 2026-11-30).
+local FIT_OK, STACK_MAX = 0.6, 0.9
+local function placeCargo(spaces, prop, random, floor)
+    local best, scale, bestOk
     for i, area in ipairs(spaces) do
         local fit = math.min(1, area.w / prop.w, area.d / prop.d)
-        if not best or fit > scale or (fit == scale and area.z < spaces[best].z) then
-            best, scale = i, fit
+        local ok = fit >= FIT_OK and area.z + prop.height * fit <= floor + STACK_MAX
+        local better
+        if not best then
+            better = true
+        elseif ok ~= bestOk then
+            better = ok
+        else
+            better = area.z < spaces[best].z or (area.z == spaces[best].z and fit > scale)
+        end
+        if better then
+            best, scale, bestOk = i, fit, ok
         end
     end
     local area = table.remove(spaces, best)
@@ -97,6 +110,13 @@ local function draw(vehicle)
             local rx, ry = t and t.rotx or 0, t and t.roty or 0
             local rz = (t and t.rotz or 0) + random() * 360
             local cx, cy, bottom, w, d, height = posedBounds(object, rx, ry, rz)
+            -- a panel or a door whose rest pose stands it on edge is laid flat in the bed
+            if height > math.max(w, d) then
+                local fx, fy, fb, fw, fd, fh = posedBounds(object, rx + 90, ry, rz)
+                if fh < height then
+                    rx, cx, cy, bottom, w, d, height = rx + 90, fx, fy, fb, fw, fd, fh
+                end
+            end
             cargo[#cargo + 1] = {
                 object = object,
                 rx = rx,
@@ -121,7 +141,7 @@ local function draw(vehicle)
     end)
     local spaces = { { x = -bed.width / 2, y = bed.rear, w = bed.width, d = bed.depth, z = bed.floor } }
     for _, prop in ipairs(cargo) do
-        local x, y, z, scale = placeCargo(spaces, prop, random)
+        local x, y, z, scale = placeCargo(spaces, prop, random, bed.floor)
         setObjectScale(prop.object, scale)
         attachElements(
             prop.object,

@@ -78,7 +78,7 @@ The table lists the pieces of Scrap Metal each item yields. Many items are worth
 | [Crowbar](Crowbar) | 1 |
 | [Data Interface](Data-Interface) | 1 |
 | [Derpification Unit](Derpification-Unit) | 1 |
-| [Electronic Lockpick](Electronic-Lockpick) | 1 |
+| [Electronic Lock Pick Kit](Electronic-Lock-Pick-Kit) | 1 |
 | [Fishing Rod](Fishing-Rod) | 1 |
 | [Flare Gun](Flare-Gun) | 1 |
 | [Flashlight](Flashlight) | 1 |
@@ -105,6 +105,7 @@ The table lists the pieces of Scrap Metal each item yields. Many items are worth
 | [Lighter](Lighter) | 1 |
 | [Locator](Locator) | 1 |
 | [Lock and Chain](Lock-and-Chain) | 1 |
+| [Manual Lock Pick Kit](Manual-Lock-Pick-Kit) | 1 |
 | [Mobile Phone](Mobile-Phone) | 1 |
 | [Motion Sensor](Motion-Sensor) | 1 |
 | [Motor](Motor) | 1 |

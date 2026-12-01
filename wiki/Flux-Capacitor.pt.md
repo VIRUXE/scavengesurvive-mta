@@ -26,7 +26,7 @@ Não aparece como saque.
 **Usado em**
 
 - [Interface de hacking](Hack-Interface) (1 gastos)
-- [Gazua eletrónica](Electronic-Lockpick) (1 gastos)
+- [Kit de gazuas eletrónico](Electronic-Lock-Pick-Kit) (1 gastos)
 
 ## Sucata
 

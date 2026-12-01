@@ -13,8 +13,8 @@ return function(kit)
     local TACHO_CX, TACHO_R, TACHO_SWEEP, TACHO_TOP = 320, 25, 135, 9
     local FUEL_CX, VOLT_CX, SMALL_CY, SMALL_R = 368, 398, Y + 22, 11
     local TELL_Y = Y + 43
-    local TELL_X = { 355, 368.5, 382, 395.5, 409 }
-    local TELLTALES = { "bat", "chk", "fuel", "lgt", "dor" }
+    local TELL_X = { 351, 363, 375, 387, 399, 411 }
+    local TELLTALES = { "bat", "chk", "fuel", "lgt", "dor", "hbk" }
     local CARBON = tocolor(10, 10, 12, 252)
     local LIP = tocolor(200, 30, 24, 255)
     local RING = tocolor(170, 34, 28, 255) -- the tachometer's red bezel

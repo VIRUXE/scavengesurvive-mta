@@ -157,7 +157,7 @@ def house_shell_models() -> dict[int, str]:
     from tools.extract_samp_models import parse_ide  # noqa: PLC0415
 
     out = {}
-    for model, (dff, _txd, _dist) in parse_ide(SAMP_IDE.read_text(encoding="latin1")).items():
+    for model, (dff, _txd, _dist, _flags) in parse_ide(SAMP_IDE.read_text(encoding="latin1")).items():
         m = re.fullmatch(r"(ls|lv|sf)house\d", dff.lower())
         if m:
             out[model] = m.group(1)

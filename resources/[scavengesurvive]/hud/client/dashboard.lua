@@ -1,6 +1,8 @@
 -- The driver's dashboard, bottom centre (rules in hud/shared/logic/dashboard.lua). Each class of vehicle has a
 -- design of its own in client/dashboards/<name>.lua (logic.design picks it): the car's analog cluster, a sports
--- cluster, a motorbike's pods, a boat's console and the panels of a helicopter and a plane. This file is what they
+-- cluster, a classic's strip speedometer, a 4x4's cluster with its inclinometers, a heavy truck's panel, a plant
+-- machine's plate, a tank's, a motorbike's pods, a scooter's and a quad's single pod, a boat's console, a
+-- hovercraft's, and the panels of a helicopter, a plane and a jet. This file is what they
 -- share: the vehicle's state, the key's performances and sounds, the eased needles and a kit of drawing parts
 -- (dials, needles, lamps, the ignition barrel, an artificial horizon, a heading tape).
 -- A design is `function(kit) return { top = <canvas y of its top edge>, draw = function(f) end } end`; f is the
@@ -10,7 +12,23 @@ return function(ctx)
     local canvas, c, logic = ctx.canvas, ctx.c, ctx.logic
     local M = {}
 
-    local DESIGNS = { "standard", "sports", "motorbike", "boat", "helicopter", "plane" }
+    local DESIGNS = {
+        "standard",
+        "sports",
+        "classic",
+        "offroad",
+        "truck",
+        "plant",
+        "tank",
+        "motorbike",
+        "scooter",
+        "quad",
+        "boat",
+        "hovercraft",
+        "helicopter",
+        "plane",
+        "jet",
+    }
 
     -- the ignition switch: a chrome barrel on its own plate, the key turning through its positions
     local IGN_R, IGN_TICK_R = 8.5, 14.5
@@ -40,6 +58,34 @@ return function(ctx)
     local KEY_EDGE = tocolor(110, 85, 30, 255)
     local KEY_SHINE = tocolor(255, 240, 190, 255)
     local SLOT = tocolor(0, 0, 0, 255)
+    -- the ignition without its key: bare copper wire ends, the spark between them, bright gouges in a forced
+    -- barrel, the steel and the handle of the tool turning it
+    local IGN = {
+        WIRE_EDGE = tocolor(12, 12, 14, 255),
+        COPPER = tocolor(214, 128, 62, 255),
+        COPPER_TIP = tocolor(255, 196, 120, 255),
+        SPARK_CORE = { 255, 250, 225 },
+        SPARK_HALO = { 150, 190, 255 },
+        SPARK_FLY = { 255, 200, 70 },
+        GOUGE = tocolor(206, 206, 212, 255),
+        STEEL = tocolor(176, 180, 188, 255),
+        STEEL_EDGE = tocolor(60, 62, 68, 255),
+        HANDLE = tocolor(190, 44, 34, 255),
+        HANDLE_EDGE = tocolor(84, 18, 14, 255),
+        HANDLE_SHINE = tocolor(240, 130, 110, 255),
+        -- the four wires, left to right: where each leaves the column (x from the barrel's centre), how far its
+        -- end hangs to the side and below, which way it swings to meet the other (the middle two are the ones
+        -- twisted together), and which of the two swing rates it follows
+        WIRES = {
+            { x = -4.6, dx = -2.4, len = 10, sway = 1 },
+            { x = -1.6, dx = -1.3, len = 11.3, sway = 2, join = -1 },
+            { x = 1.6, dx = 1.3, len = 10.8, sway = 1, join = 1 },
+            { x = 4.6, dx = 2.4, len = 9.2, sway = 2 },
+        },
+        MEET_Y = 16.4, -- under the barrel's centre: where the two ends touch
+        BARE = 2, -- length of a stripped end
+        SWAY_HZ = { 1.5, 1.95 },
+    }
 
     local LAMP = { fuel = logic.FUEL_LAMP }
     for _, lamp in ipairs(logic.LAMPS) do
@@ -50,6 +96,10 @@ return function(ctx)
     local preview = nil -- dashboardPreview overrides of the vehicle's state
     local needle, lastTick, lastVehicle, handling = 0, nil, nil, nil
     local keyAngle, keyVehicle = 0, nil -- the key's shown angle and the vehicle it was set for
+    local keyKnown = { vehicle = nil, has = false } -- vehicles' ignitionKeyKnown: the driver carries its key
+    local ignAct = nil -- how the ignition is being turned: { vehicle, how, code, start } (logic.ignitionAct)
+    -- the loose wires of the hotwired vehicle driven: their colours, the two swings, the velocity last frame
+    local wires = { vehicle = nil, colours = nil, sway = { logic.swayState(), logic.swayState() }, last = nil }
     local shown = { speed = 0, fuel = 0, volts = 0 } -- the eased needles of the speedometer and the small gauges
     local speedTop = 160
 
@@ -87,18 +137,42 @@ return function(ctx)
         performanceSound = nil
     end
 
-    local function perform(kind, vehicle, code)
+    -- how: the way the ignition was turned (engineCranked's second argument). Twisting hotwired wires together
+    -- comes first: the performance and its sound start logic.leadMs(how) late, on the spark
+    local function perform(kind, vehicle, code, how)
         if not isElement(vehicle) or vehicle ~= getPedOccupiedVehicle(localPlayer) then
             return
         end
-        performance = { kind = kind, code = code or nil, vehicle = vehicle, start = getTickCount() }
+        local lead = kind == "crank" and logic.leadMs(how) or 0
+        local p = { kind = kind, code = code or nil, vehicle = vehicle, start = getTickCount() + lead }
+        performance = p
+        ignAct = kind == "crank"
+                and how
+                and { vehicle = vehicle, how = how, code = code or nil, start = getTickCount() }
+            or nil
         cutSound()
-        local name = logic.soundFor(performance)
-        if name then
-            performanceSound = playSound("sounds/" .. name .. ".wav", false)
-            if performanceSound then
-                setSoundVolume(performanceSound, SOUND_VOLUME)
+        local function sound()
+            if performance ~= p or getPedOccupiedVehicle(localPlayer) ~= vehicle then
+                return -- another turn of the key, or the driver got out, during the lead-in
             end
+            if lead > 0 then
+                local spark = playSound("sounds/" .. logic.SPARK_SOUND .. ".wav", false)
+                if spark then
+                    setSoundVolume(spark, SOUND_VOLUME)
+                end
+            end
+            local name = logic.soundFor(p)
+            if name then
+                performanceSound = playSound("sounds/" .. name .. ".wav", false)
+                if performanceSound then
+                    setSoundVolume(performanceSound, SOUND_VOLUME)
+                end
+            end
+        end
+        if lead > 0 then
+            setTimer(sound, lead, 1)
+        else
+            sound()
         end
     end
 
@@ -106,8 +180,12 @@ return function(ctx)
     addEventHandler("onClientPlayerVehicleExit", localPlayer, cutSound)
 
     -- vehicles: the driver turned the key (code false: it started) or the engine died under them
-    addEventHandler("engineCranked", root, function(code)
-        perform("crank", source, code)
+    addEventHandler("engineCranked", root, function(code, how)
+        perform("crank", source, code, how)
+    end)
+    -- vehicles: whether the driver carries this vehicle's key, on getting in and on every turn of the ignition
+    addEventHandler("ignitionKeyKnown", root, function(has)
+        keyKnown.vehicle, keyKnown.has = source, has == true
     end)
     -- vehicles: the lights were asked for on a dead battery: a relay click (the dim flicker is the server's)
     addEventHandler("lightsFlickered", root, function()
@@ -136,6 +214,7 @@ return function(ctx)
             acc = getElementData(vehicle, "vehicles.acc") == true,
             lights = getVehicleOverrideLights(vehicle) == 2,
             locked = (tonumber(getElementData(vehicle, "vehicles.locked")) or 0) ~= 0,
+            handbrake = getElementData(vehicle, "vehicles.handbrake") == 1,
             health = getElementHealth(vehicle),
             fuel = tonumber(getElementData(vehicle, "vehicles.fuel")) or 0,
             maxFuel = vt and vt.maxFuel or 0,
@@ -146,8 +225,11 @@ return function(ctx)
             heading = heading,
             altitude = logic.feet(z),
             climb = logic.verticalFpm(vz),
-            rotor = kind == "Helicopter" and logic.rotorShare(getHelicopterRotorSpeed(vehicle)) or 0,
+            rotor = kind == "Helicopter" and logic.rotorShare(getVehicleRotorSpeed(vehicle)) or 0,
             gearDown = kind ~= "Plane" or getVehicleLandingGearDown(vehicle) ~= false,
+            -- the ignition lock: 0 intact, 1 hotwired, 2 forced, nil on a vehicle that has none
+            ignition = tonumber(getElementData(vehicle, "vehicles.ignition")),
+            hasKey = keyKnown.vehicle == vehicle and keyKnown.has,
         }
         for k, v in pairs(preview or {}) do
             s[k] = v
@@ -166,13 +248,93 @@ return function(ctx)
         return false
     end
 
-    local function targetRpm(vehicle, s)
-        if not s.engine then
-            return 0
+    -- The needle follows the engine sound, not the gearbox (shared/logic/dashboard.lua revStep): its state is
+    -- stepped here every frame from the throttle, the speed and the real gear.
+    local rev, revVehicle, lastKmh = logic.revState(), nil, 0
+    local revModel = nil -- the model its engine sound belongs to: the type's own, an addon mesh has another id
+
+    local function targetRpm(vehicle, s, dt)
+        if not s.engine or vehicle ~= revVehicle then
+            if vehicle ~= revVehicle then
+                local uname = getElementData(vehicle, "vehicles.type")
+                local vt = uname and exports.data:vehicleType(uname)
+                revModel = type(vt) == "table" and vt.model or getElementModel(vehicle)
+            end
+            rev, revVehicle, lastKmh = logic.revState(), vehicle, s.kmh or 0
+            if not s.engine then
+                return 0
+            end
         end
-        local throttle = getPedControlState(localPlayer, "accelerate")
         local gear = getVehicleCurrentGear(vehicle)
-        return logic.rpm(s.kmh, gear, handling and handling.maxVelocity, handling and handling.numberOfGears, throttle)
+        local vx, vy, vz = getElementVelocity(vehicle)
+        local speed = math.sqrt(vx * vx + vy * vy + vz * vz)
+        logic.revStep(rev, dt or 0, {
+            throttle = getPedControlState(localPlayer, "accelerate") and gear ~= 0,
+            kmh = s.kmh,
+            rising = (s.kmh or 0) > lastKmh,
+            climbing = speed > 0 and vz / speed > 0.2,
+            realGear = gear,
+            gears = handling and handling.numberOfGears,
+            model = revModel,
+        })
+        lastKmh = s.kmh or 0
+        return logic.rpm(rev, s.kmh, handling and handling.maxVelocity)
+    end
+
+    -- the first time this player drives a hotwired vehicle: the server shows the tip, if /tooltips is on
+    local HOTWIRE_TIP_FLAG = "@hotwire_tip_seen"
+    local hotwireTipDue = not fileExists(HOTWIRE_TIP_FLAG)
+    local function hotwireTip()
+        hotwireTipDue = false
+        local flag = fileCreate(HOTWIRE_TIP_FLAG)
+        if flag then
+            fileClose(flag)
+        end
+        triggerServerEvent("hotwireTipRequested", localPlayer)
+    end
+
+    -- What the ignition shows this frame (the `ign` of a design's frame): look ("key" | "empty" | "wires" |
+    -- "forced"), and from the way it is being turned: join (the two wire ends, 0 apart .. 1 touching), spark (ms
+    -- since they touched) with its flash 0..1, jiggle (degrees the barrel shakes), tool ("screwdriver" | "pick");
+    -- for the wires their colours, sway (the two swings) and buzz (the engine shaking them).
+    local function ignitionOf(vehicle, s, now, dt)
+        local out = { look = logic.ignitionLook(s.ignition, s.hasKey), join = 0, jiggle = 0, now = now }
+        local act = nil
+        if ignAct and ignAct.vehicle == vehicle then
+            act = logic.ignitionAct(ignAct.how, ignAct.code, now - ignAct.start)
+        end
+        if act then
+            out.join, out.jiggle = act.join or 0, act.jiggle or 0
+            out.spark, out.flash, out.tool, out.seed = act.spark, act.flash, act.tool, ignAct.start % 89
+        else
+            ignAct = nil
+        end
+        if out.look ~= "wires" then
+            wires.vehicle = nil
+            return out
+        end
+        local vx, vy, vz = getElementVelocity(vehicle)
+        if wires.vehicle ~= vehicle then
+            local seed = tonumber(getElementData(vehicle, "vehicles.id")) or getElementModel(vehicle)
+            wires.vehicle, wires.colours, wires.last = vehicle, logic.wireColours(seed), nil
+            wires.sway = { logic.swayState(), logic.swayState() }
+        end
+        -- sideways acceleration in m/s2 from the change in velocity (0.02 s units) along the vehicle's right
+        local accel, last = 0, wires.last
+        if last and dt > 0 then
+            local right = getElementMatrix(vehicle)[1]
+            local dv = (vx - last[1]) * right[1] + (vy - last[2]) * right[2] + (vz - last[3]) * right[3]
+            accel = dv * 50 / (dt / 1000)
+        end
+        wires.last = { vx, vy, vz }
+        for i, st in ipairs(wires.sway) do
+            logic.swayStep(st, s.sway or accel, dt, IGN.SWAY_HZ[i]) -- s.sway: dev preview, m/s2
+        end
+        out.colours, out.sway, out.buzz = wires.colours, wires.sway, s.engine
+        if hotwireTipDue and not preview then
+            hotwireTip()
+        end
+        return out
     end
 
     -- The drawing parts in a design's own units: a design is laid out about canvas x 320 at its natural size and
@@ -375,7 +537,38 @@ return function(ctx)
             rect(cx + 1.8, cy - 4.4, 1.8, t, col)
         end
 
-        local ICONS = { bat = batteryIcon, chk = engineIcon, lgt = lightIcon, dor = doorIcon, fuel = fuelIcon }
+        -- the parking brake symbol: a ring with an exclamation mark in it, a bracket of an arc either side
+        local function brakeIcon(cx, cy, col)
+            local function arc(r, from, to)
+                local steps = 5
+                for i = 0, steps - 1 do
+                    local a1 = math.rad(from + (to - from) * i / steps)
+                    local a2 = math.rad(from + (to - from) * (i + 1) / steps)
+                    stroke(
+                        cx + math.cos(a1) * r,
+                        cy + math.sin(a1) * r,
+                        cx + math.cos(a2) * r,
+                        cy + math.sin(a2) * r,
+                        col,
+                        0.8
+                    )
+                end
+            end
+            arc(3.2, 0, 360)
+            arc(5.6, 130, 230)
+            arc(5.6, -50, 50)
+            rect(cx - 0.4, cy - 1.8, 0.8, 2.2, col)
+            rect(cx - 0.4, cy + 0.9, 0.8, 0.8, col)
+        end
+
+        local ICONS = {
+            bat = batteryIcon,
+            chk = engineIcon,
+            lgt = lightIcon,
+            dor = doorIcon,
+            fuel = fuelIcon,
+            hbk = brakeIcon,
+        }
 
         -- whether lamp `key` shows lit in frame f and in which colour, a performance's shot laid over its state
         local function lampShows(f, key)
@@ -419,12 +612,170 @@ return function(ctx)
             text(label, x + w / 2, y + h / 2, on and rgba(rgb, 255) or P.UNLIT_LAMP, 0.36, 2)
         end
 
+        -- the bare keyway of a barrel with no key in it, turned to `deg`
+        local function keyway(cx, cy, deg)
+            local ax, ay = at(cx, cy, deg, IGN_R - 2.6)
+            local bx, by = at(cx, cy, deg + 180, IGN_R - 2.6)
+            stroke(ax, ay, bx, by, SLOT, 1.6)
+        end
+
+        -- a forced barrel's keyway: levered wide and bent out of line, the middle reamed out, bright gouges where
+        -- the blade slipped across the face and chips out of the chrome ring
+        local function forcedKeyway(cx, cy, deg)
+            local ax, ay = at(cx, cy, deg, IGN_R - 2.3)
+            local bx, by = at(cx, cy, deg + 196, IGN_R - 2.1)
+            -- each gouge runs from one point to another, both as { degrees round from the slot, distance out }:
+            -- slanting slips off to either side of the slot, not spokes
+            for _, g in ipairs({
+                { 150, 5, 68, 5.2 },
+                { 128, 4.2, 48, 5.6 },
+                { 338, 5, 262, 5 },
+                { 312, 4, 232, 5.6 },
+            }) do
+                local gx, gy = at(cx, cy, deg + g[1], g[2])
+                local hx, hy = at(cx, cy, deg + g[3], g[4])
+                stroke(gx, gy, hx, hy, IGN.GOUGE, 0.45)
+            end
+            for _, chip in ipairs({ 24, 171, 213 }) do
+                local px2, py2 = at(cx, cy, deg + chip, IGN_R - 0.6)
+                disc(px2, py2, 0.95, P.CHROME_DARK)
+            end
+            stroke(ax, ay, cx, cy, SLOT, 2.5)
+            stroke(cx, cy, bx, by, SLOT, 2.1)
+            disc(cx, cy, 1.9, SLOT)
+            local sx, sy = at(cx, cy, deg + 90, 1.5) -- a bright burr along one lip of the slot
+            local tx, ty = at(sx, sy, deg, IGN_R - 3.4)
+            stroke(sx, sy, tx, ty, IGN.GOUGE, 0.4)
+        end
+
+        -- the tool turning a barrel that has no key: a Screwdriver lying in the forced slot, its handle towards
+        -- the position it points at, or a lock pick and its tension wrench in the keyway
+        local function ignitionTool(tool, cx, cy, deg)
+            if tool == "pick" then
+                local wx, wy = at(cx, cy, deg, 10.5)
+                stroke(cx, cy, wx, wy, IGN.STEEL_EDGE, 1.3)
+                stroke(cx, cy, wx, wy, IGN.STEEL, 0.7)
+                local ex, ey = at(wx, wy, deg + 90, 2.6) -- the wrench's bent end, where the finger pushes
+                stroke(wx, wy, ex, ey, IGN.STEEL, 0.7)
+                local hx, hy = at(cx, cy, deg + 158, 5.5)
+                local kx, ky = at(cx, cy, deg + 158, 11.5)
+                stroke(cx, cy, hx, hy, IGN.STEEL, 0.6)
+                stroke(hx, hy, kx, ky, IGN.STEEL_EDGE, 1.9) -- the pick's handle
+                return
+            end
+            local tipX, tipY = at(cx, cy, deg + 180, IGN_R - 3)
+            local neckX, neckY = at(cx, cy, deg, 4.2)
+            local endX, endY = at(cx, cy, deg, 10.6)
+            stroke(tipX, tipY, neckX, neckY, IGN.STEEL_EDGE, 2)
+            stroke(tipX, tipY, neckX, neckY, IGN.STEEL, 1.2)
+            stroke(neckX, neckY, endX, endY, IGN.HANDLE_EDGE, 5.4)
+            disc(neckX, neckY, 2.7, IGN.HANDLE_EDGE)
+            disc(endX, endY, 2.7, IGN.HANDLE_EDGE)
+            stroke(neckX, neckY, endX, endY, IGN.HANDLE, 4.2)
+            disc(neckX, neckY, 2.1, IGN.HANDLE)
+            disc(endX, endY, 2.1, IGN.HANDLE)
+            for _, side in ipairs({ -1, 0.1 }) do -- the flutes of the grip
+                local ox, oy = at(0, 0, deg + 90, side)
+                stroke(
+                    neckX + ox,
+                    neckY + oy,
+                    endX + ox,
+                    endY + oy,
+                    side < 0 and IGN.HANDLE_SHINE or IGN.HANDLE_EDGE,
+                    0.5
+                )
+            end
+        end
+
+        -- a pseudo-random share 0 .. 1 for spark `i` of the act seeded `seed`: the same every frame
+        local function scatter(i, seed)
+            local v = math.sin(i * 12.9898 + seed * 78.233) * 43758.5453
+            return v - math.floor(v)
+        end
+
+        -- the loose wires of a hotwired ignition, drawn before the barrel so that they come out from behind it:
+        -- each hangs in a curve from the column to a stripped copper end, swinging with ign.sway; the middle two
+        -- swing together by ign.join. Returns where their ends meet.
+        local function looseWires(ign, cx, cy)
+            local top = cy + IGN_R - 3
+            local meetX, meetY = cx, cy + IGN.MEET_Y
+            for i, w in ipairs(IGN.WIRES) do
+                local sway = ign.sway[w.sway].x * (0.75 + w.len / 40)
+                if ign.buzz then
+                    sway = sway + 0.16 * math.sin(ign.now / 19 + i * 1.7) -- the running engine shakes them
+                end
+                local rootX = cx + w.x
+                local endX, endY = rootX + w.dx + sway, top + w.len - math.abs(sway) * 0.14
+                if w.join then
+                    endX = endX + (meetX - w.join * 1.5 - endX) * ign.join
+                    endY = endY + (meetY - 1.5 - endY) * ign.join
+                end
+                local bendX, bendY = rootX, top + w.len * 0.6 -- it leaves the column straight down, then bends
+                local rgb = ign.colours[i]
+                for pass = 1, 2 do
+                    local lastX, lastY = rootX, top
+                    for step = 1, 5 do
+                        local t = step / 5
+                        local a, b, d = (1 - t) * (1 - t), 2 * (1 - t) * t, t * t
+                        local x, y = a * rootX + b * bendX + d * endX, a * top + b * bendY + d * endY
+                        stroke(
+                            lastX,
+                            lastY,
+                            x,
+                            y,
+                            pass == 1 and IGN.WIRE_EDGE or rgba(rgb, 255),
+                            pass == 1 and 2 or 1.3
+                        )
+                        lastX, lastY = x, y
+                    end
+                end
+                -- the stripped end carries on the way the wire points (the joining two turn in to touch)
+                local dirX, dirY = endX - bendX, endY - bendY
+                if w.join then
+                    dirX = dirX + (meetX - endX - dirX) * math.max(0, ign.join)
+                    dirY = dirY + (meetY - endY - dirY) * math.max(0, ign.join)
+                end
+                local n = math.max(0.001, math.sqrt(dirX * dirX + dirY * dirY))
+                local tipX, tipY = endX + dirX / n * IGN.BARE, endY + dirY / n * IGN.BARE
+                stroke(endX, endY, tipX, tipY, IGN.COPPER, 0.8)
+                disc(tipX, tipY, 0.45, IGN.COPPER_TIP)
+            end
+            return meetX, meetY
+        end
+
+        -- the spark where two wire ends touch: a white core in a blue halo, and bright flecks thrown off that
+        -- fall as they fade. ign.spark is ms since the touch, ign.flash its brightness 1 .. 0.
+        local function sparks(ign, x, y)
+            local flash, secs = ign.flash or 0, ign.spark / 1000
+            disc(x, y, 3.4 + 2.6 * flash, rgba(IGN.SPARK_HALO, 110 * flash))
+            disc(x, y, 1.6 + 1.6 * flash, rgba(IGN.SPARK_CORE, 255 * flash))
+            for ray = 0, 3 do -- the star of the arc itself
+                local reach = (2.6 + 3 * scatter(ray + 20, ign.seed)) * flash
+                local rx, ry = at(x, y, ray * 90 + 45 * scatter(ray + 30, ign.seed), reach)
+                stroke(x, y, rx, ry, rgba(IGN.SPARK_CORE, 255 * flash), 0.5)
+            end
+            for i = 1, 7 do
+                local deg = -150 + 300 * scatter(i, ign.seed) -- thrown up and to the sides, not into the column
+                local speed = 26 + 44 * scatter(i + 9, ign.seed)
+                local dx, dy = at(0, 0, deg, speed)
+                local fx, fy = x + dx * secs, y + dy * secs + 130 * secs * secs
+                local bx, by = fx - dx * 0.018, fy - (dy + 260 * secs) * 0.018
+                stroke(bx, by, fx, fy, rgba(IGN.SPARK_FLY, 255 * math.min(1, flash * 1.6)), 0.5)
+            end
+        end
+
         -- the ignition cylinder at (cx, cy): the three positions as ticks (the one the key is in lit, green for ACC
-        -- with the engine running), the key pointing at its angle
+        -- with the engine running), the key pointing at its angle. Without its key (f.ign.look, see ignitionOf) it
+        -- shows why: an empty keyway, the loose wires of a hotwired column under it, or a forced, gouged slot.
         local function ignition(f, cx, cy)
             local pos, angle, running = f.keyPos, f.keyAngle, f.s.engine
+            local ign = f.ign
             disc(cx, cy, IGN_TICK_R + 3, P.HOOD_RIM)
             disc(cx, cy, IGN_TICK_R + 2.4, P.HOOD)
+            local meetX, meetY
+            if ign.look == "wires" then
+                meetX, meetY = looseWires(ign, cx, cy)
+            end
             for _, name in ipairs(logic.KEY_ORDER) do
                 local a = math.rad(logic.KEY_ANGLES[name])
                 local lit = name == pos
@@ -438,6 +789,26 @@ return function(ctx)
             disc(cx, cy, IGN_R + 0.6, P.CHROME_DARK)
             disc(cx, cy, IGN_R, P.CHROME)
             disc(cx, cy, IGN_R - 1.4, P.CHROME_DARK)
+            if ign.look ~= "key" then
+                if ign.look == "wires" then
+                    keyway(cx, cy, logic.KEY_ANGLES.off) -- nothing turns the barrel any more
+                    if ign.spark then
+                        sparks(ign, meetX, meetY)
+                    end
+                    return
+                end
+                -- the slot turns with whatever turns it, and shakes when it is tried without a key
+                local deg = angle + ign.jiggle
+                if ign.look == "forced" then
+                    forcedKeyway(cx, cy, deg)
+                else
+                    keyway(cx, cy, deg)
+                end
+                if ign.tool then
+                    ignitionTool(ign.tool, cx, cy, deg)
+                end
+                return
+            end
             -- key out (OFF, once it has turned back there): the bare cylinder, its black keyway at the OFF angle
             local out = pos == "off" and math.abs(angle - logic.KEY_ANGLES.off) < 1
             if out then
@@ -656,6 +1027,39 @@ return function(ctx)
             stroke(cx, cy - r + 0.6, cx, cy - r + 3.4, rgba(f.powered and P.NEEDLE_LIT or P.NEEDLE_DARK, 255), 1)
         end
 
+        -- a rev counter's markings and needle on a dial already drawn: 0 .. top (in the dial's own unit), a number
+        -- every `major` with a tick halfway between, the red band from the redline
+        local function revs(cx, cy, r, sweep, top, major, f, col, red, ly)
+            local size = r / 21
+            arc(cx, cy, sweep, logic.REDLINE, 1, r - 1.6 * size, red, 1.8 * size)
+            local steps = top / major * 2
+            for i = 0, steps do
+                local frac = i / steps
+                local tc = frac >= logic.REDLINE and red or col
+                if i % 2 == 0 then
+                    tick(cx, cy, sweep, frac, r - 0.8, r - 4 * size, tc, 0.8)
+                    local lx, lyy = polar(cx, cy, sweep, frac, r - 7.6 * size)
+                    text(tostring(i / 2 * major), lx, lyy, tc, ly)
+                else
+                    tick(cx, cy, sweep, frac, r - 0.8, r - 2.6 * size, tc, 0.5)
+                end
+            end
+            needleAt(cx, cy, sweep, f.rpmShare, r - 2, 3.5 * size, 1.1 * size, f.powered)
+            hub(cx, cy, 2.4 * size)
+        end
+
+        -- an arc of `n` separate segments at radius r, from `from` to `to` degrees clockwise from straight up,
+        -- segment i drawn in colourOf(i): an LCD bar graph bent round a dial
+        local function segments(cx, cy, r, from, to, n, colourOf, width)
+            local step = (to - from) / n
+            for i = 1, n do
+                local ax, ay = at(cx, cy, from + (i - 1) * step + step * 0.14, r)
+                local bx, by = at(cx, cy, from + i * step - step * 0.14, r)
+                stroke(ax, ay, bx, by, colourOf(i), width)
+            end
+        end
+
+        L.revs, L.segments = revs, segments
         L.panel, L.airspeed, L.altimeter, L.climb, L.gyro = panel, airspeed, altimeter, climb, gyro
         L.text, L.rect, L.stroke, L.disc, L.frame = text, rect, stroke, disc, frame
         L.at, L.polar, L.tick, L.arc, L.hand, L.needleAt, L.hub, L.bezel, L.scale =
@@ -700,7 +1104,11 @@ return function(ctx)
         local powered = logic.powered(s)
         local shot = nil
         if performance and performance.vehicle == vehicle then
-            shot = logic.sample(performance, now - performance.start, math.random)
+            if now < performance.start then
+                shot = {} -- the lead-in of a hotwired start: the wires swing together, nothing else has begun
+            else
+                shot = logic.sample(performance, now - performance.start, math.random)
+            end
         end
         if not shot then
             performance = nil
@@ -717,7 +1125,7 @@ return function(ctx)
         elseif s.rpmShare then
             needle = s.rpmShare * logic.MAX_RPM -- dev preview
         else
-            needle = logic.needle(needle, targetRpm(vehicle, s), dt)
+            needle = logic.needle(needle, targetRpm(vehicle, s, dt), dt)
         end
         local volts = shot and shot.volts or logic.volts(s)
         shown.speed = ease(shown.speed, powered and s.kmh or 0, dt, 120)
@@ -751,6 +1159,7 @@ return function(ctx)
             lamps = logic.lamps(s),
             keyPos = pos,
             keyAngle = keyAngle,
+            ign = ignitionOf(vehicle, s, now, dt),
         })
     end
 
@@ -758,15 +1167,17 @@ return function(ctx)
     -- maxFuel, kmh, rpmShare, pitch, roll, heading, altitude, climb, rotor, gearDown, and design = the name of a
     -- design to show instead of the vehicle's own) replace the vehicle's own until cleared with false (nil keeps
     -- them); kind "crank" | "stall" with a code plays that performance on the vehicle driven, as if vehicles had
-    -- sent it
-    function M.preview(overrides, kind, code)
+    -- sent it. The ignition: ignition = 0 intact | 1 hotwired | 2 forced | false (no lock), hasKey = true | false,
+    -- sway = a sideways acceleration in m/s2 held on the hotwired wires; `how` is engineCranked's second argument
+    -- ("key" | "twist" | "screwdriver" | "pick" | "nokey"), e.g. ({ ignition = 1 }, "crank", "SPARK", "twist")
+    function M.preview(overrides, kind, code, how)
         if overrides == false then
             preview = nil
         elseif type(overrides) == "table" then
             preview = overrides
         end
         if kind == "crank" or kind == "stall" then
-            perform(kind, getPedOccupiedVehicle(localPlayer), code)
+            perform(kind, getPedOccupiedVehicle(localPlayer), code, how)
         end
         return true
     end

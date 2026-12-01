@@ -32,6 +32,7 @@ As teclas abaixo são as predefinidas. As teclas dos itens (`F`, `N`, `Y`, `H`, 
 | Motor ligado / desligado | `Y` | Só o condutor. Um toque com o motor desligado roda a chave para ACC (painel ligado) ou desliga-a; manter `Y` durante 0,3 s dá ao arranque; premi-la com o motor a trabalhar pára-o. O motor precisa de combustível, uma bateria carregada e um veículo que não esteja destruído, ver [Veículos](Vehicles). |
 | Luzes ligadas / desligadas | `N` | Qualquer lugar. |
 | Rádio | `R` | Abre o painel do [rádio](Radio). Se seguras uma arma de fogo recarregável, mantém `R` durante 600 ms (um toque recarrega). |
+| Travão de mão | `Espaço` (o controlo de travão de mão do GTA), com um toque | Condutor de um carro, camião ou moto-quatro, parado: puxa ou solta o travão de mão, vê [Veículos](Vehicles#the-handbrake). |
 | Trancar / destrancar portas | `2` (o controlo "sub mission" do GTA) ou `/lock` | De dentro do veículo, qualquer lugar. |
 | Engatar / desengatar um reboque | `LCtrl` / `Num 0` ("vehicle secondary fire" do GTA) | Condutor de um veículo com engate, quando a lista de teclas mostra `Hitch trailer` ou `Unhitch trailer`. |
 | Disparar a arma | Disparo do veículo | Condutor de um veículo armado; atenção à barra de calor, ver [Veículos](Vehicles). |

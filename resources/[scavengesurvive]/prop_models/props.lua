@@ -121,4 +121,5 @@ return {
     [20323] = { dff = "binbag_open", txd = "binbags", dist = 120 },
     [20324] = { dff = "rubbishbag_open", txd = "binbags", dist = 120 },
     [20325] = { dff = "trashbag_open", txd = "binbags", dist = 120 },
+    [20326] = { dff = "manual_lockpick_kit", txd = "manual_lockpick_kit", dist = 30 },
 }
