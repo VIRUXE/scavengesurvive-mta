@@ -176,8 +176,9 @@ M.CRANKS = {
     STARTER_BAD = { bulb = 700, crank = "dead", ms = 1300, sound = "crank_dead" },
     DAMAGED = { bulb = 700, crank = "grind", ms = 2200, steady = "chk", sound = "crank_grind" },
     NO_FUEL = { bulb = 700, crank = "steady", ms = 2200, steady = "fuel", sound = "crank_steady" },
-    -- the ignition will not turn to START: no key for it (vehicles/shared/logic/ignition.lua). Lamps only.
-    NO_KEY = { bulb = 700, ms = 700, sound = "acc_on" },
+    -- the barrel will not turn at all: no key for it (vehicles/shared/logic/ignition.lua). No lamps, no sound:
+    -- only the barrel's jiggle (ignitionAct)
+    NO_KEY = { ms = 500 },
     -- hotwired wires twisted together that only spark: the lamps dip, a click, nothing turns
     SPARK = { bulb = 400, crank = "click", ms = 700, flicker = true, sound = "crank_flat" },
 }
