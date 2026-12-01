@@ -11,6 +11,15 @@
     <script src="client/force.lua" type="client"/>
     <script src="client/wires.lua" type="client"/>
     <file src="shared/logic/force.lua"/>
+    <file src="client/scene.lua"/>
+    <file src="client/lit.fx"/>
+    <file src="files/lockpick.txd"/>
+    <file src="files/lock_body.dff"/>
+    <file src="files/lock_plug.dff"/>
+    <file src="files/lock_pin.dff"/>
+    <file src="files/lock_spring.dff"/>
+    <file src="files/pick.dff"/>
+    <file src="files/wrench.dff"/>
     <file src="files/click.wav"/>
     <file src="files/false.wav"/>
     <file src="files/set.wav"/>
@@ -27,4 +36,5 @@
     <export function="isWalled" type="server"/>
     <export function="describeLock" type="server"/>
     <export function="isOpen" type="client"/>
+    <export function="preview" type="client"/>
 </meta>
