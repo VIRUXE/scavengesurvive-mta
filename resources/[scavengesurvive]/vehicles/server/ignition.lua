@@ -212,6 +212,7 @@ return function(ctx)
             return crank("twist")
         end
         ctx.sparkDrain(vehicle, inf)
+        ctx.setAcc(vehicle, inf, true) -- the wires touched: the dash has current even though nothing cranked
         ctx.engineCranked(player, vehicle, "SPARK", "twist")
         toast(player, "IGN_SPARK")
     end
@@ -245,6 +246,25 @@ return function(ctx)
     addEventHandler("onPlayerQuit", root, function()
         pendingChoice[source] = nil
     end)
+
+    -- Whether the barrel turns at all for this driver, to ACC or further: cb(true) with the key carried, with the
+    -- wires hotwired, with a Screwdriver in a forced barrel, or on a vehicle with no ignition lock.
+    function M.turnable(player, vehicle, inf, cb)
+        if not ign.needsKey(exports.data:vehicleType(inf.uname)) or getElementDimension(vehicle) ~= 0 then
+            return cb(true)
+        end
+        hasKey(player, inf, function(has)
+            if not isElement(player) or not isElement(vehicle) or info[vehicle] ~= inf then
+                return
+            end
+            if getVehicleController(vehicle) ~= player or getVehicleEngineState(vehicle) then
+                return
+            end
+            triggerClientEvent(player, "ignitionKeyKnown", vehicle, has)
+            local held = exports.items:getHeld(player)
+            cb(ign.turn(inf.ignition, has, held and held.uname) ~= false)
+        end)
+    end
 
     -- The driver turned the key to START: crank() runs when the ignition lets it. A vehicle with no ignition lock
     -- (a pushbike, an aircraft) cranks at once.

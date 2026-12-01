@@ -1446,11 +1446,20 @@ net.handler("accessoryToggleRequested", function(player)
         return
     end
     local on = not inf.acc
-    setAcc(v, inf, on)
-    log.event("vehicle.accToggled", vehicleLine(v, { player = player, acc = on }))
-    if on then
-        engineCranked(player, v, "ACC")
+    if not on then
+        setAcc(v, inf, false)
+        return log.event("vehicle.accToggled", vehicleLine(v, { player = player, acc = false }))
     end
+    -- a barrel with no key in it does not turn at all, not even to ACC (server/ignition.lua)
+    lockwork.ignition.turnable(player, v, inf, function(can)
+        if not can then
+            engineCranked(player, v, "NO_KEY", "nokey")
+            return toast(player, "NO_KEY")
+        end
+        setAcc(v, inf, true)
+        log.event("vehicle.accToggled", vehicleLine(v, { player = player, acc = true }))
+        engineCranked(player, v, "ACC")
+    end)
 end, { rate = 3 })
 
 -- Engine toggle (driver Y key)
@@ -1460,6 +1469,7 @@ lockwork.startEngine = function(player, v, inf, how)
     if not isElement(v) or info[v] ~= inf or getVehicleEngineState(v) then
         return
     end
+    setAcc(v, inf, true) -- cranking goes through ACC: a start that fails past the ignition leaves the key there
     local vt = exports.data:vehicleType(inf.uname)
     local hp = getElementHealth(v)
     -- the battery first: without one, with a loose one, or with a flat one, the starter never turns
@@ -1543,8 +1553,7 @@ net.handler("engineToggleRequested", function(player)
     end
     local curr = getVehicleEngineState(v)
     if not curr then
-        setAcc(v, inf, true) -- cranking goes through ACC: a start that fails leaves the key there
-        -- the ignition first: no key, no hotwire, no crank (server/ignition.lua)
+        -- the ignition first: no key, no hotwire, no crank, and the barrel does not turn (server/ignition.lua)
         lockwork.ignition.gate(player, v, inf, function(how)
             lockwork.startEngine(player, v, inf, how)
         end)
@@ -4393,6 +4402,7 @@ do
         ign = lockwork.ign,
         vlogic = vlogic,
         alarm = lockwork.alarm,
+        setAcc = setAcc,
         db = db,
         net = net,
         log = log,
