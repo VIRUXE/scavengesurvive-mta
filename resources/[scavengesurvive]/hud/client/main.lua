@@ -57,6 +57,9 @@ local draw, c = ctx.draw, ctx.c
 local WHITE = tocolor(255, 255, 255, 255)
 local YELLOW = tocolor(0xE8, 0xE8, 0x90, 255) -- GTA's ~y~
 local BLACK = tocolor(0, 0, 0, 255)
+-- the website, top centre on every player's screen (and so in every screenshot and video they share)
+local SITE_URL = "scavengesurvive-reborn.com"
+local URL_COLOUR = tocolor(255, 255, 255, 150)
 -- Stock components upstream left visible (money is hidden here: SA-MP could not hide its eight zeros).
 local STOCK = {
     health = true,
@@ -977,6 +980,17 @@ addEventHandler("onClientRender", root, function()
     if state.brightness > 0 and not onDuty then
         dxDrawRectangle(0, 0, sw, sh, tocolor(0, 0, 0, state.brightness))
     end
+    draw.text({
+        text = SITE_URL,
+        x = 320,
+        y = 4,
+        font = 1,
+        lx = 0.25,
+        ly = 1.1,
+        colour = URL_COLOUR,
+        align = "center",
+        outline = 1,
+    })
     if not onDuty and not setting then
         drawToxic(drawNeeds())
     end
