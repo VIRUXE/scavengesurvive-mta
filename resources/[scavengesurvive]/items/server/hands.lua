@@ -896,13 +896,39 @@ return function(ctx)
         return list
     end
 
+    -- the defences plus every box: a Motor or a Keypad in hand still opens a box to be put away in it
+    local fittingTargets = nil
+    local function getFittingTargets()
+        if fittingTargets and #fittingTargets > 0 then
+            return fittingTargets
+        end
+        local list = {}
+        for _, u in ipairs(getDefenceTargets()) do
+            list[#list + 1] = u
+        end
+        local all = #list > 0 and exports.data:itemTypes() or {}
+        for _, u in ipairs(all) do
+            local t = itemType(u)
+            if t and t.category == "safebox" and not t.defence then
+                list[#list + 1] = u
+            end
+        end
+        if #list > 0 then
+            fittingTargets = list
+        end
+        return list
+    end
+
     -- Crowbar, Motor, Keypad and AdvancedKeypad reach defences (building resource)
     local function targetsFor(uname)
         if ammo and ammo.isLiquidWeapon(itemType(uname)) then
             return { "GasCan" } -- F with a liquid weapon in hand reaches a Petrol Can lying near
         end
-        if uname == "Motor" or uname == "Keypad" or uname == "AdvancedKeypad" or uname == "Crowbar" then
+        if uname == "Crowbar" then
             return getDefenceTargets()
+        end
+        if uname == "Motor" or uname == "Keypad" or uname == "AdvancedKeypad" then
+            return getFittingTargets()
         end
         return withSmallTargets(uname, TARGETS[uname])
     end
