@@ -525,6 +525,7 @@ return {
     ["Hooked up to the Welder"] = "Pieslēgts Metināšanas aparātam",
     Hotdog = "Hotdogs",
     ["Hotwired. Twist the wires to start it from now on"] = "Saslēgts bez atslēgas. Turpmāk savij vadus, lai iedarbinātu",
+    ["Hotwired: hold Y to twist the wires"] = "Saslēgts bez atslēgas: turi Y, lai savītu vadus",
     ["Hotwiring"] = "Saslēgšana bez atslēgas",
     ["Hotwiring the ignition"] = "Saslēdz vadus",
     ["Hunger: %d%%"] = "Izsalkums: %d%%",

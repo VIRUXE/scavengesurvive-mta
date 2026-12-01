@@ -47,6 +47,7 @@
     <file src="sounds/crank_grind.wav"/>
     <file src="sounds/crank_steady.wav"/>
     <file src="sounds/engine_stall.wav"/>
+    <file src="sounds/ign_spark.wav"/>
     <export function="setHidden" type="client"/>
     <export function="holdingReloadable" type="client"/>
     <export function="dashboardPreview" type="client"/>

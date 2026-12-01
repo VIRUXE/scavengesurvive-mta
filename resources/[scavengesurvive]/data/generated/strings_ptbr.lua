@@ -525,6 +525,7 @@ return {
     ["Hooked up to the Welder"] = "Ligado à Máquina de solda",
     Hotdog = "Cachorro-quente",
     ["Hotwired. Twist the wires to start it from now on"] = "Ligação direta feita. De agora em diante torça os fios para ligar",
+    ["Hotwired: hold Y to twist the wires"] = "Ligação direta: segure Y para torcer os fios",
     ["Hotwiring"] = "Ligação direta",
     ["Hotwiring the ignition"] = "Fazendo ligação direta",
     ["Hunger: %d%%"] = "Fome: %d%%",

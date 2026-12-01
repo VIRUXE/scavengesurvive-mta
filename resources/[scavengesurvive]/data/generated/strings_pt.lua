@@ -506,6 +506,7 @@ return {
     ["Hold {interact} on a bag or a box to pick it up with everything inside. A tap opens it."] = "Mantém {interact} numa mochila ou caixa para a apanhar com tudo lá dentro. Um toque abre-a.",
     ["Holding"] = "A segurar",
     ["Hotwired. Twist the wires to start it from now on"] = "Ligação direta feita. A partir de agora torce os fios para o ligar",
+    ["Hotwired: hold Y to twist the wires"] = "Ligação direta: mantém Y para torcer os fios",
     ["Hotwiring"] = "Ligação direta",
     ["Hotwiring the ignition"] = "A fazer ligação direta",
     ["How to make it:"] = "Como fazer:",

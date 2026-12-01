@@ -484,6 +484,7 @@ return {
     ["Handbrake off"] = "Frein à main desserré",
     ["Handbrake on"] = "Frein à main serré",
     ["Hotwired. Twist the wires to start it from now on"] = "Démarré aux fils. Désormais, torsadez les fils pour démarrer",
+    ["Hotwired: hold Y to twist the wires"] = "Démarré aux fils : maintenez Y pour torsader les fils",
     ["Hotwiring the ignition"] = "Démarrage aux fils",
     ["Ignition"] = "Contact",
     ["Ignition forced. Any Screwdriver starts it now, and no key ever will"] = "Contact forcé. N'importe quel Tournevis le démarre maintenant, et plus aucune clé",

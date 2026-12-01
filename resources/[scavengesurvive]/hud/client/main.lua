@@ -1024,9 +1024,12 @@ end
 -- export: dev preview of the driver's dashboard (client/dashboard.lua), e.g. over rcon
 -- `clua <player> exports.hud:dashboardPreview({ battery = 18 })` (a low battery's slow flash) or
 -- `exports.hud:dashboardPreview(nil, "crank", "DAMAGED")` (the starter grinding); `{ design = "sports" }` shows
--- another class's dashboard in the vehicle driven; false clears the overrides
-function dashboardPreview(overrides, kind, code)
-    return dashboard.preview(overrides, kind, code)
+-- another class's dashboard in the vehicle driven; false clears the overrides. The ignition's four looks are
+-- `{ ignition = 0, hasKey = true }` (key), `{ ignition = 0, hasKey = false }` (empty keyway), `{ ignition = 1 }`
+-- (hotwired) and `{ ignition = 2 }` (forced); `how` is the way it is turned ("key", "twist", "screwdriver",
+-- "pick", "nokey"): `exports.hud:dashboardPreview({ ignition = 1 }, "crank", "SPARK", "twist")`
+function dashboardPreview(overrides, kind, code, how)
+    return dashboard.preview(overrides, kind, code, how)
 end
 
 -- export: hide everything this resource draws, stock components included; false brings the usual set back
