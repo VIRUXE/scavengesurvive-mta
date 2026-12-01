@@ -9,7 +9,7 @@ What is described below is the cluster of an ordinary car, van or pickup. Other 
 ## The dials
 
 - **Speedometer** (left): km/h over a 240 degree scale, numbered every 20 km/h (every 40 on faster vehicles). The scale's end follows the vehicle's top speed, from 120 up to 320 km/h. A green digital readout under the needle shows the speed in figures.
-- **Rev counter** (right): 0 to 7 thousand rpm, red from about 6,000. The needle follows your speed within the current gear, climbing through each gear and dropping back at the shift; standing still with the throttle pressed it rises a little. It lags behind the engine and falls faster than it climbs. With the engine off it rests at zero.
+- **Rev counter** (right): 0 to 7 thousand rpm, red from about 6,000. The needle follows the engine you hear, not the gearbox: with the throttle down it climbs for a few seconds, drops back when the engine note changes up and climbs again, at whatever speed you have reached by then; once the note has run through the vehicle's gears it settles at a cruise. Lift off and it falls with your speed; back on the throttle within a second it picks up part-way. It lags behind the engine and falls faster than it climbs. With the engine off it rests at zero.
 - **Fuel gauge** (centre left): `E` to `F`, red at the bottom eighth. The needle settles over about a second, like a damped gauge.
 - **Voltmeter** (centre right): 8 to 16 V, red under 10.5 V. It shows 14.1 V while the engine runs and charges the battery. With the engine off it reads the battery's resting voltage, 11.6 V empty to 12.7 V full, and it sags while the starter turns. Vehicles without a battery (motorbikes, boats, the open vehicles without doors) read as if theirs were always full.
 

@@ -38,4 +38,4 @@ Não dá sucata: uma Máquina de sucata destrói-o, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Construção](Constructing), [Defesas](Defences), [Perguntas frequentes](FAQ), [Mobiliário](Furniture), [Máquinas](Machines), [Árvores e madeira](Trees-and-Wood), [Bancada de trabalho](Workbench)
+[Construção](Constructing), [Defesas](Defences), [Perguntas frequentes](FAQ), [Mobiliário](Furniture), [Máquinas](Machines), [Reparações e fechaduras](Repairing-and-Locks), [Árvores e madeira](Trees-and-Wood), [Bancada de trabalho](Workbench)
