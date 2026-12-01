@@ -165,7 +165,7 @@ return function(ctx)
             heading = heading,
             altitude = logic.feet(z),
             climb = logic.verticalFpm(vz),
-            rotor = kind == "Helicopter" and logic.rotorShare(getHelicopterRotorSpeed(vehicle)) or 0,
+            rotor = kind == "Helicopter" and logic.rotorShare(getVehicleRotorSpeed(vehicle)) or 0,
             gearDown = kind ~= "Plane" or getVehicleLandingGearDown(vehicle) ~= false,
         }
         for k, v in pairs(preview or {}) do
@@ -185,13 +185,37 @@ return function(ctx)
         return false
     end
 
-    local function targetRpm(vehicle, s)
-        if not s.engine then
-            return 0
+    -- The needle follows the engine sound, not the gearbox (shared/logic/dashboard.lua revStep): its state is
+    -- stepped here every frame from the throttle, the speed and the real gear.
+    local rev, revVehicle, lastKmh = logic.revState(), nil, 0
+    local revModel = nil -- the model its engine sound belongs to: the type's own, an addon mesh has another id
+
+    local function targetRpm(vehicle, s, dt)
+        if not s.engine or vehicle ~= revVehicle then
+            if vehicle ~= revVehicle then
+                local uname = getElementData(vehicle, "vehicles.type")
+                local vt = uname and exports.data:vehicleType(uname)
+                revModel = type(vt) == "table" and vt.model or getElementModel(vehicle)
+            end
+            rev, revVehicle, lastKmh = logic.revState(), vehicle, s.kmh or 0
+            if not s.engine then
+                return 0
+            end
         end
-        local throttle = getPedControlState(localPlayer, "accelerate")
         local gear = getVehicleCurrentGear(vehicle)
-        return logic.rpm(s.kmh, gear, handling and handling.maxVelocity, handling and handling.numberOfGears, throttle)
+        local vx, vy, vz = getElementVelocity(vehicle)
+        local speed = math.sqrt(vx * vx + vy * vy + vz * vz)
+        logic.revStep(rev, dt or 0, {
+            throttle = getPedControlState(localPlayer, "accelerate") and gear ~= 0,
+            kmh = s.kmh,
+            rising = (s.kmh or 0) > lastKmh,
+            climbing = speed > 0 and vz / speed > 0.2,
+            realGear = gear,
+            gears = handling and handling.numberOfGears,
+            model = revModel,
+        })
+        lastKmh = s.kmh or 0
+        return logic.rpm(rev, s.kmh, handling and handling.maxVelocity)
     end
 
     -- The drawing parts in a design's own units: a design is laid out about canvas x 320 at its natural size and
@@ -706,30 +730,6 @@ return function(ctx)
             stroke(cx, cy - r + 0.6, cx, cy - r + 3.4, rgba(f.powered and P.NEEDLE_LIT or P.NEEDLE_DARK, 255), 1)
         end
 
-        L.panel, L.airspeed, L.altimeter, L.climb, L.gyro = panel, airspeed, altimeter, climb, gyro
-        L.text, L.rect, L.stroke, L.disc, L.frame = text, rect, stroke, disc, frame
-        L.at, L.polar, L.tick, L.arc, L.hand, L.needleAt, L.hub, L.bezel, L.scale =
-            at, polar, tick, arc, hand, needleAt, hub, bezel, scale
-        L.lampShows, L.telltales, L.caption, L.ignition, L.horizon, L.tape, L.small =
-            lampShows, telltales, caption, ignition, horizon, tape, small
-        return L
-    end
-
-    local kit = { logic = logic, P = P, layout = layout, ink = ink, blend = blend, rgba = rgba, ease = ease }
-    local designs = {}
-    for _, name in ipairs(DESIGNS) do
-        designs[name] = ctx.load("client/dashboards/" .. name .. ".lua", "=hud/dashboards/" .. name .. ".lua")(kit)
-    end
-
-    -- the design a vehicle type's driver sees, or nil for none (the dev preview can force one)
-    local function designOf(vt)
-        local name = logic.design(vt)
-        if name and preview and preview.design then
-            name = preview.design
-        end
-        return name and designs[name] or nil
-    end
-
         -- a rev counter's markings and needle on a dial already drawn: 0 .. top (in the dial's own unit), a number
         -- every `major` with a tick halfway between, the red band from the redline
         local function revs(cx, cy, r, sweep, top, major, f, col, red, ly)
@@ -763,6 +763,30 @@ return function(ctx)
         end
 
         L.revs, L.segments = revs, segments
+        L.panel, L.airspeed, L.altimeter, L.climb, L.gyro = panel, airspeed, altimeter, climb, gyro
+        L.text, L.rect, L.stroke, L.disc, L.frame = text, rect, stroke, disc, frame
+        L.at, L.polar, L.tick, L.arc, L.hand, L.needleAt, L.hub, L.bezel, L.scale =
+            at, polar, tick, arc, hand, needleAt, hub, bezel, scale
+        L.lampShows, L.telltales, L.caption, L.ignition, L.horizon, L.tape, L.small =
+            lampShows, telltales, caption, ignition, horizon, tape, small
+        return L
+    end
+
+    local kit = { logic = logic, P = P, layout = layout, ink = ink, blend = blend, rgba = rgba, ease = ease }
+    local designs = {}
+    for _, name in ipairs(DESIGNS) do
+        designs[name] = ctx.load("client/dashboards/" .. name .. ".lua", "=hud/dashboards/" .. name .. ".lua")(kit)
+    end
+
+    -- the design a vehicle type's driver sees, or nil for none (the dev preview can force one)
+    local function designOf(vt)
+        local name = logic.design(vt)
+        if name and preview and preview.design then
+            name = preview.design
+        end
+        return name and designs[name] or nil
+    end
+
     -- canvas y of the top edge of vt's dashboard, nil when it has none (a bicycle, a trailer)
     function M.top(vt)
         local design = designOf(vt)
@@ -800,7 +824,7 @@ return function(ctx)
         elseif s.rpmShare then
             needle = s.rpmShare * logic.MAX_RPM -- dev preview
         else
-            needle = logic.needle(needle, targetRpm(vehicle, s), dt)
+            needle = logic.needle(needle, targetRpm(vehicle, s, dt), dt)
         end
         local volts = shot and shot.volts or logic.volts(s)
         shown.speed = ease(shown.speed, powered and s.kmh or 0, dt, 120)
