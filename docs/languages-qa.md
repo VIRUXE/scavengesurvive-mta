@@ -37,22 +37,22 @@ None: the converter replaced every `~x~`, `{C_*}`, `~k~` and `%P` token.
 
 Item type, ammo kind, calibre, liquid and seed kind names, and the item UI's labels, messages and format templates, are English in the data and the code; lib's `lang` module shows them in the player's language from the hand-edited `data/generated/strings_<code>.lua` tables. The English texts are collected from the item data and the code (`tr("…")`, `L("…")`, `lang.text/format("…")`, `lang.textFor/formatFor(player, "…")` and `-- lang:begin` … `-- lang:end` blocks). A text a language lacks shows in English; one whose placeholders differ from English is formatted in English. Texts kept identical to English are model names, brands, acronyms and the like.
 
-English has 1395 texts.
+English has 1396 texts.
 
 | Code | Language | Missing (shown in English) | Kept as in English | Placeholder mismatches | Not in English (stale) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `es` | Español | 50 | 40 | 1 | 10 |
-| `fr` | Français | 50 | 60 | 1 | 10 |
+| `es` | Español | 51 | 40 | 1 | 10 |
+| `fr` | Français | 51 | 60 | 1 | 10 |
 | `pt` | Português | 25 | 35 | 1 | 10 |
 | `ptbr` | Português do Brasil | 50 | 39 | 1 | 10 |
-| `ru` | Russian | 50 | 16 | 2 | 10 |
-| `ro` | Romanian | 50 | 44 | 2 | 10 |
-| `id` | Indonesian | 50 | 38 | 2 | 10 |
-| `bhs` | Bosanski-Hrvatski-Srpski | 50 | 35 | 2 | 10 |
-| `cs` | Čeština | 50 | 37 | 2 | 10 |
-| `lv` | Latviešu | 50 | 32 | 2 | 10 |
-| `ary` | Darija | 50 | 67 | 2 | 10 |
-| `sr` | Srpski | 10 | 41 | 0 | 0 |
+| `ru` | Russian | 51 | 16 | 2 | 10 |
+| `ro` | Romanian | 51 | 44 | 2 | 10 |
+| `id` | Indonesian | 51 | 38 | 2 | 10 |
+| `bhs` | Bosanski-Hrvatski-Srpski | 51 | 35 | 2 | 10 |
+| `cs` | Čeština | 51 | 37 | 2 | 10 |
+| `lv` | Latviešu | 51 | 32 | 2 | 10 |
+| `ary` | Darija | 51 | 67 | 2 | 10 |
+| `sr` | Srpski | 11 | 41 | 0 | 0 |
 
 - `es` lacks: `Special Armour`, `Dust Mask`, `Half Respirator`, `Filter`, `The lips are blue and the lungs burnt: they breathed poison gas.`, ` >  #AAAAAARecent global chat:`, `Poison Resistance`, `Goggles off`, `Goggles on`, `(Hold) Fit combination lock`, `Enter combination`, `Change goggles battery`, `Wear goggles`, `Saved combination: %s`, `Space: push the shackle down   R: save these digits as the code   Esc: done`, `Battery %d%%`, `Live explosive! Detonates within %d s. Move away.`, `Fuse still burning! Drop it and move away. Detonates within %d s.`, `Poison: %d%%`, `Your mask is used up and falls apart`, `Your mask's filter is spent`, `Fresh filter fitted`, `Wear a respirator or a gas mask to fit a filter`, `The goggles' battery is flat: use a Tool Battery from your hand to change it`, `Battery changed: the old one is in your hand`, `The battery in the goggles holds as much as this one`, `EYES`, `Grove Street`, `Ballas`, `Vagos`, `Mafia`, `Aztecas`, `Da Nang`, `Rifa`, `battery flat`, `battery`, `filter spent`, `filter`, `%s`, `Dead` …
 - `es` has placeholders unlike English in: `Turn the lights off ({dropitem}) when you park: with the engine off they drain the battery 12% an hour.`
@@ -87,4 +87,4 @@ English has 1395 texts.
 - `ary` lacks: `Special Armour`, `Dust Mask`, `Half Respirator`, `Filter`, `The lips are blue and the lungs burnt: they breathed poison gas.`, ` >  #AAAAAARecent global chat:`, `Poison Resistance`, `Goggles off`, `Goggles on`, `(Hold) Fit combination lock`, `Enter combination`, `Change goggles battery`, `Wear goggles`, `Saved combination: %s`, `Space: push the shackle down   R: save these digits as the code   Esc: done`, `Battery %d%%`, `Live explosive! Detonates within %d s. Move away.`, `Fuse still burning! Drop it and move away. Detonates within %d s.`, `Poison: %d%%`, `Your mask is used up and falls apart`, `Your mask's filter is spent`, `Fresh filter fitted`, `Wear a respirator or a gas mask to fit a filter`, `The goggles' battery is flat: use a Tool Battery from your hand to change it`, `Battery changed: the old one is in your hand`, `The battery in the goggles holds as much as this one`, `EYES`, `Grove Street`, `Ballas`, `Vagos`, `Mafia`, `Aztecas`, `Da Nang`, `Rifa`, `battery flat`, `battery`, `filter spent`, `filter`, `%s`, `Dead` …
 - `ary` has placeholders unlike English in: `A car starts only with fuel, a battery at 10% or more and over 300 health.`, `Turn the lights off ({dropitem}) when you park: with the engine off they drain the battery 12% an hour.`
 - `ary` has texts no longer in English: `No skills yet`, `Recipe`, `Skills`, `Space: push the shackle down   R: make this the code   Esc: done`, `Tent`, `Tool: %s`, `[EBS]: SUPPLY DROP: #33CCFF"%s"#FFFF00 INCOMING AT: #FFAA00"%s"`, `missing`, `used up`, `you have it`
-- `sr` lacks: `Live explosive! Detonates within %d s. Move away.`, `Fuse still burning! Drop it and move away. Detonates within %d s.`, `Grove Street`, `Ballas`, `Vagos`, `Mafia`, `Aztecas`, `Da Nang`, `Rifa`, `Ping`
+- `sr` lacks: `Live explosive! Detonates within %d s. Move away.`, `Fuse still burning! Drop it and move away. Detonates within %d s.`, `Grove Street`, `Ballas`, `Vagos`, `Mafia`, `Aztecas`, `Da Nang`, `Rifa`, `Ping`, `There is nothing left to lock on this vehicle`
