@@ -84,7 +84,7 @@ Faz barulho: cada pancada ouve-se a uns 60 m. Cada resvalo gasta a ponta da Chav
 
 Todos os veículos com motor e fechadura de ignição têm chave: carros, camiões, carrinhas, motas, moto-quatro e barcos. Bicicletas, aeronaves e reboques não têm e ligam como antes. A chave que abre as portas é a que liga o motor, e basta trazê-la contigo, não precisa de estar na mão.
 
-Cerca de um em cada oito veículos acabados de aparecer que tenham porta-luvas traz a chave lá dentro. Os veículos que já existiam no mundo quando as ignições chegaram contam como tendo ligação direta.
+Cerca de um em cada oito veículos acabados de aparecer que tenham porta-luvas traz a chave lá dentro. Os veículos que os jogadores já tinham levado do sítio onde os encontraram quando as ignições chegaram contam como tendo ligação direta; todos os outros precisam da chave.
 
 Sem a chave, mantém a tecla do motor (`Y`) no lugar do condutor com uma ferramenta na mão:
 

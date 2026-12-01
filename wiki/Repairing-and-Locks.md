@@ -86,7 +86,7 @@ It is loud: every blow carries about 60 m. Every slip wears the Screwdriver's ti
 
 Every vehicle with an engine and an ignition lock has a key: cars, trucks, vans, motorbikes, quads and boats. Pushbikes, aircraft and trailers have none and start as before. The key that works the doors is the key that starts the engine, and it only has to be carried, not held.
 
-About one freshly spawned vehicle in eight with a glovebox has its key in it. Vehicles that were already in the world when ignitions arrived count as hotwired.
+About one freshly spawned vehicle in eight with a glovebox has its key in it. Vehicles that players had already driven away from where they were found when ignitions arrived count as hotwired; every other vehicle needs its key.
 
 Without the key, hold the engine key (`Y`) from the driver's seat with a tool in hand:
 
