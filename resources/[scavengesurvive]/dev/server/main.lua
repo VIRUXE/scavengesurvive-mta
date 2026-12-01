@@ -465,8 +465,28 @@ command("dbtest", function(p)
 end, true)
 
 -- Players in an aircraft or in a vehicle that is off the ground. Restarting character or vehicles throws them out
--- of it and puts it back without them flying (a Cargobob pilot died that way, 2026-11-29), so a restart or stop
--- waits until nobody is in the air unless the caller says `force`.
+-- of it and puts it back without them flying (a Cargobob pilot died that way, 2026-11-29), so a restart or stop of
+-- one of those two, or of a resource they include (MTA stops them with it), waits until nobody is in the air unless
+-- the caller says `force`. Any other resource (world, hud, maps, ...) leaves the pilot alone and restarts at once.
+-- Keep the list in step with the <include> lines of character/meta.xml, vehicles/meta.xml and those they name.
+local DROPS_PILOTS = {
+    character = true,
+    vehicles = true,
+    auth = true,
+    items = true,
+    lib = true,
+    data = true,
+    ui = true,
+    samp_models = true,
+    hat_models = true,
+    box_models = true,
+    skin_models = true,
+}
+
+local function dropsPilots(name)
+    return DROPS_PILOTS[name] == true
+end
+
 local function airborne()
     local names = {}
     for _, p in ipairs(getElementsByType("player")) do
@@ -486,7 +506,7 @@ command("rr", function(p, name, force)
     if not res then
         return say(p, "usage: /rr <resource> [force]")
     end
-    local flying = force ~= "force" and airborne() or {}
+    local flying = force ~= "force" and dropsPilots(name) and airborne() or {}
     if #flying > 0 then
         return say(p, "rr %s refused: %s in the air (add force to override)", name, table.concat(flying, ", "))
     end
@@ -628,7 +648,7 @@ function rcon(line)
     elseif RESOURCE_VERBS[verb] then
         local name, force = rest:match("^(%S+)%s*(%S*)$")
         local res = name and getResourceFromName(name)
-        local flying = verb ~= "start" and force ~= "force" and airborne() or {}
+        local flying = verb ~= "start" and force ~= "force" and name and dropsPilots(name) and airborne() or {}
         if not res then
             ok = false
             put("unknown resource '%s'", rest)
