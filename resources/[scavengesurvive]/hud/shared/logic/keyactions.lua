@@ -30,6 +30,24 @@ M.SPECIAL = {
     ThermalVision = "Wear goggles",
 }
 M.BODY_PART_VERB = "Install body part"
+-- The engine key's line in the driver's seat by the ignition (hud ignitionHint): nil is "Toggle engine"
+M.IGNITION = {
+    nokey = "No key",
+    pick = "(Hold) Pick the ignition",
+    tools = "(Hold) Hotwire or force",
+    twist = "(Hold) Twist the wires",
+    rewire = "(Hold) Twist or rewire",
+    forced = "Needs a Screwdriver",
+    turn = "(Hold) Turn the barrel",
+    cut = "(Hold) Cut a key",
+}
+-- The interact key at a locked vehicle's door or trunk with a tool in hand (hud lockWorkHint)
+M.LOCKWORK = {
+    pick = "Pick the lock",
+    force = "Force the lock",
+    picktrunk = "Pick the trunk lock",
+    forcetrunk = "Force the trunk lock",
+}
 M.GLOVEBOX_VERB = "Open glovebox" -- listed so tools/lang_qa collects it
 -- lang:end
 
@@ -71,6 +89,8 @@ M.BUTTON_LABELS = {
 --   nearFeature ("ladder" / "zipline" / "ladder_on" / "zipline_on" / "button:<label>" / "hold:<label>",
 --   the last on the engine-bay key), nearCrate ("supply" / "cache" / "lockup" / "dumpster"),
 --   nearDoor ("open" / "closed" / "locked": a walk-in vehicle door in reach, the towable Airstream's),
+--   ignition (a key of M.IGNITION: the engine line in the driver's seat; nil "Toggle engine"),
+--   lockWork (a key of M.LOCKWORK: a kit or Screwdriver at a locked vehicle's door or trunk),
 --   bodyPart ("(Hold) Remove Left Door" / "(Hold) Tighten Left Door", already in the reader's language: a Ratchet in
 --     hand at a vehicle body part that is still on),
 --   bayMenu ("(Hold) Engine menu", already in the reader's language: a Ratchet in hand at the open bonnet),
@@ -125,7 +145,7 @@ function M.lines(ctx, keys)
         add("goggles", ctx.goggles == "on" and tr("Goggles off") or tr("Goggles on"))
     end
     if ctx.driver then
-        add("engine", tr("Toggle engine"), "engine")
+        add("engine", M.IGNITION[ctx.ignition] and tr(M.IGNITION[ctx.ignition]) or tr("Toggle engine"), "engine")
         add("lights", tr("Toggle lights"), "lights")
         add("doors", tr("Toggle locks"), "doors")
         if ctx.handbrake then
@@ -275,9 +295,13 @@ function M.lines(ctx, keys)
             add("interact", tr("(Hold) Pick up"))
         end
     end
+    -- a Lock Pick Kit or a Screwdriver at a locked vehicle's door or trunk: the lock is worked, not the trunk opened
+    if M.LOCKWORK[ctx.lockWork] and not busyF then
+        add("interact", tr(M.LOCKWORK[ctx.lockWork]))
+    end
     -- the trunk at a vehicle's rear (hud nearTrunkHint, "open" / "shut"): empty hands shut an open one, anything
     -- else opens it (vehicles server Case 3)
-    if ctx.nearTrunk and not busyF then
+    if ctx.nearTrunk and not busyF and not ctx.lockWork then
         local close = ctx.nearTrunk == "open" and not ctx.held
         add("interact", close and tr("Close Trunk") or tr("Open Trunk"), "trunk")
     end

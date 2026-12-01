@@ -803,6 +803,69 @@ local function combinationLockHint(held)
     end
 end
 
+-- what vehicles last said about the driver's key (ignitionKeyKnown, on getting in and on every turn of the key)
+local keyKnown = { vehicle = nil, has = false }
+addEventHandler("ignitionKeyKnown", root, function(has)
+    keyKnown.vehicle, keyKnown.has = source, has == true
+end)
+
+-- the engine key's line in the driver's seat (keyactions M.IGNITION), nil for "Toggle engine": by the ignition
+-- (vehicles.ignition: 0 intact, 1 hotwired, 2 forced; none on a vehicle with no lock) and what is in hand
+local PICK_KITS = { LockpickKit = true, LockBreaker = true }
+local function ignitionHint(driver, held)
+    local vehicle = driver and getPedOccupiedVehicle(localPlayer)
+    local ign = vehicle and tonumber(getElementData(vehicle, "vehicles.ignition"))
+    if not ign or getVehicleEngineState(vehicle) then
+        return nil
+    end
+    local uname = held and held.uname
+    if uname == "LocksmithKit" and ign ~= 2 then
+        return "cut"
+    elseif ign == 1 then
+        return uname == "Screwdriver" and "rewire" or "twist"
+    elseif ign == 2 then
+        return uname == "Screwdriver" and "turn" or "forced"
+    elseif keyKnown.vehicle == vehicle and keyKnown.has then
+        return nil
+    elseif PICK_KITS[uname] then
+        return "pick"
+    elseif uname == "Screwdriver" then
+        return "tools"
+    end
+    return "nokey"
+end
+
+-- a Lock Pick Kit or a Screwdriver at the driver's door or the trunk of a locked vehicle (vehicles server Cases 2
+-- and 3): what F does there (keyactions M.LOCKWORK)
+local function lockWorkHint(held)
+    local uname = held and held.uname
+    if not (PICK_KITS[uname] or uname == "Screwdriver") or getPedOccupiedVehicle(localPlayer) then
+        return nil
+    end
+    local vlogic = vehicleLogic()
+    if not vlogic or not keysCtx.getNearbyVehicle then
+        return nil
+    end
+    local vehicle, distance = keysCtx.getNearbyVehicle()
+    if not vehicle or distance > 5.5 then
+        return nil
+    end
+    if (tonumber(getElementData(vehicle, "vehicles.locked")) or 0) == 0 then
+        return nil
+    end
+    local px, py = getElementPosition(localPlayer)
+    local vx, vy = getElementPosition(vehicle)
+    local _, _, vrz = getElementRotation(vehicle)
+    local angle = vlogic.angleToVehicle(px, py, vx, vy, vrz)
+    local verb = PICK_KITS[uname] and "pick" or "force"
+    if vlogic.isRear(angle) then
+        return verb .. "trunk"
+    elseif vlogic.isDriverSide(angle) then
+        return verb
+    end
+    return nil
+end
+
 -- the driver's vehicle has a handbrake to set: a car, truck or quad
 local function handbrakeFitted()
     local vehicle = getPedOccupiedVehicle(localPlayer)
@@ -837,6 +900,8 @@ local function drawKeyActions(driver)
         knockedOut = getElementData(localPlayer, "character.knockedOut") == true,
         driver = driver,
         handbrake = driver and handbrakeFitted(),
+        ignition = ignitionHint(driver, held),
+        lockWork = lockWorkHint(held),
         hitch = driver and state.hitch or false,
         glovebox = vehicleHasFrontGlovebox(),
         held = held and { uname = held.uname, category = held.category, isWeapon = isCalibreWep },
