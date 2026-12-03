@@ -87,7 +87,7 @@ return function(ctx)
         for _, veh in ipairs(getElementsByType("vehicle", root, true)) do
             local vx, vy, vz = getElementPosition(veh)
             local dist = getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz)
-            if dist < nearDist then
+            if dist < nearDist and not isElementLocal(veh) then
                 nearVeh, nearDist = veh, dist
             end
         end

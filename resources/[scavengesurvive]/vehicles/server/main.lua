@@ -2,6 +2,9 @@ local spatial = loadstring(exports.lib:getModule("spatial"), "=lib/spatial.lua")
 -- Loot vehicles: rolled once over the seeded vehicle_spawns points, persisted in MariaDB.
 -- Fuel drain, engine/lights toggle, door locks (0/1/2), roadside repair, refuelling,
 -- locksmith key crafting/usage, crowbar lock-breaking, trunk containers, and trailer hitching.
+-- luacheck: globals tripVehicleAlarm deleteVehicle getVehicleById spawnVehicle
+-- luacheck: globals spawnTransientVehicle destroyTransientVehicle getVehicleIgnitionState
+-- luacheck: read_globals isVehicleOnGround isElementInWater pickupBeds
 local db = loadstring(exports.lib:getModule("db"), "=lib/db.lua")()
 local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
 local util = loadstring(exports.lib:getModule("util"), "=lib/util.lua")()
@@ -133,7 +136,8 @@ local USED_TICK_MS = 300000
 local GLOVEBOX_LOOT = "vehicle_glovebox" -- loot table of a fresh vehicle's glovebox (small items only)
 
 local SELECT_VEHICLES = "SELECT v.id, v.spawn_id, v.type_uname, v.model, v.x, v.y, v.z, v.rx, v.ry, v.rz, v.colors, "
-    .. "v.health, v.fuel, v.locked, v.lock_grade, v.trunk_grade, v.ignition, v.handbrake, v.damage, v.carmour, v.gas_bottles, v.key_code, v.keypad_code, "
+    .. "v.health, v.fuel, v.locked, v.lock_grade, v.trunk_grade, v.ignition, v.handbrake, v.damage, "
+    .. "v.carmour, v.gas_bottles, v.key_code, v.keypad_code, "
     .. "v.trailer_id, v.towbar, v.rope_tow_id, v.left_spawn, "
     .. "v.battery, v.battery_since, v.battery_state, v.battery_capacity, v.starter, "
     .. "v.starter_state, v.sunk, v.last_used_at, "
@@ -607,6 +611,7 @@ local function create(row, fresh)
             rz = tonumber(row.rz) or 0,
         },
         touched = row.last_used_at ~= nil and row.last_used_at ~= false,
+        transient = row.transient == true,
         sunk = (tonumber(row.sunk) or 0) > 0,
         damage = row.damage and row.damage ~= "" and row.damage ~= false and fromJSON(row.damage) or {},
         usedTick = 0,
@@ -685,8 +690,8 @@ local function create(row, fresh)
                         info[v].gloveboxId = insertId
                         if fresh then
                             exports.loot:stockVehicleContainer(insertId, GLOVEBOX_LOOT, math.random(0, 2))
-                            if lockwork.ignition then
-                                -- a vehicle put there by hand (staff, the tutorial) has no spawn point: its key is always in
+                            if lockwork.ignition and not info[v].transient then
+                                -- a staff spawn has no spawn point: its key is always in
                                 lockwork.ignition.stockKey(v, info[v], insertId, not row.spawn_id)
                             end
                         end
@@ -919,7 +924,7 @@ local function refillTick()
         refilling = false
     end
     db.query(DELETE_ABANDONED, { setting("vehicles.abandon_days", 3) }, function(rows)
-        local removed = 0
+        local abandoned = 0
         for _, r in ipairs(rows or {}) do
             local id = tonumber(r.id)
             logRemoval("abandoned", id, r.type_uname, r.x, r.y, r.z)
@@ -932,7 +937,7 @@ local function refillTick()
                     end
                 end
             end
-            removed = removed + 1
+            abandoned = abandoned + 1
         end
         db.query(SELECT_BUDGET, {}, function(brows)
             local b = brows and brows[1]
@@ -943,13 +948,13 @@ local function refillTick()
                 util.log("vehicles", "info", "refill: budget created from the %d vehicles alive, cap %d", count(), cap)
                 return finish()
             end
-            local cap, alive = tonumber(b.cap) or 0, (tonumber(b.alive) or 0) - removed
+            local cap, alive = tonumber(b.cap) or 0, (tonumber(b.alive) or 0) - abandoned
             local rate, floor = setting("vehicles.refill_rate", 0.10), setting("vehicles.refill_floor", 0.02)
             local interval = setting("world.refill_interval_s", 300)
             local spawns, remainder = budget.refill(cap, alive, tonumber(b.remainder) or 0, rate, floor, interval)
             local function store(spawned)
                 db.exec(UPDATE_REMAINDER, { remainder })
-                log.event("vehicle.refillTicked", { cap = cap, alive = alive, removed = removed, spawned = spawned })
+                log.event("vehicle.refillTicked", { cap = cap, alive = alive, removed = abandoned, spawned = spawned })
                 finish()
             end
             if spawns <= 0 then
@@ -1919,10 +1924,12 @@ setTimer(function()
         if not isElement(trailer) then
             cargo[trailer] = nil
         elseif not towed and not c.hitched and getTickCount() - c.storedAt > CARGO_HITCH_MS then
-            cargo[trailer] = nil -- the hitch or the driver it was found for did not come (it never moved)
+            -- The hitch or driver this was stored for never arrived.
+            cargo[trailer] = nil
             publishCargo(trailer)
         elseif not towed and c.hitched and speed < CARGO_STILL then
-            endCargo(trailer) -- off the hitch, or left by its driver, and at rest: the cargo is stored where it ended up
+            -- Store the unhitched or abandoned cargo where it came to rest.
+            endCargo(trailer)
         else
             local x, y, z = getElementPosition(trailer)
             local _, _, rz = getElementRotation(trailer)
@@ -2348,9 +2355,6 @@ setTimer(function()
         end
     end
 end, 60000, 0)
-
--- getVehicleWheelStates order (front-left, rear-left, front-right, rear-right) -> upstream tyre repair message
-local TIRE_REPAIRED = { "TIREREPFL", "TIREREPBL", "TIREREPFR", "TIREREPBR" }
 
 -- Engine bay: the bonnet opens with a tap (Case 1c). Empty hands lift a loose battery or a loose starter
 -- motor (the two are independent), straight into the hands. A Battery or Starter Motor in hand goes
@@ -3003,8 +3007,8 @@ do
         toast(player, "UNLOCKED")
     end)
 
-    -- Forcing a lock: a Screwdriver driven into it and twisted (the lockpick resource plays it out). Loud, and the end of
-    -- that lock. The door lock forced, the doors open and never lock again: not by a key, from inside or with a new
+    -- The lockpick resource plays out driving a Screwdriver into a lock and twisting it. Forcing a lock is loud and
+    -- permanent. The door lock forced, the doors open and never lock again: not by a key, from inside or with a new
     -- Locksmith Kit. The trunk's lock is its own: forced, the trunk opens and the doors stay locked.
     local function startLockBust(player, vehicle, held, label, part)
         local inf = info[vehicle]
@@ -3067,7 +3071,6 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
     local atLock = atDoor or (not (walkIn and vt.trailer) and vlogic.isDriverSide(angle))
     local held = exports.items:getHeld(player)
     local uname = held and held.uname
-    local hp = getElementHealth(vehicle)
 
     -- Case F: a Petrol Can at the fuel cap, facing it (the client also had the player looking at it) pours into the
     -- tank; it comes before the trunk, as some caps sit at the rear
@@ -3724,6 +3727,9 @@ addEventHandler("onVehicleExplode", resourceRoot, function()
     if not i.leftSpawn then
         coolPoint(i.spawnId)
     end
+    if lockwork.ghosts then
+        lockwork.ghosts.record(source, "exploded")
+    end
     local wx, wy, wz = getElementPosition(source)
     setTimer(function(v, id)
         db.exec("DELETE FROM vehicles WHERE id = ?", { id })
@@ -3757,6 +3763,13 @@ local function setSunk(v, sunk, player)
         sunk and "vehicle.sunk" or "vehicle.surfaced",
         vehicleLine(v, { uname = i.uname, player = player, z = z })
     )
+    if lockwork.ghosts then
+        if sunk then
+            lockwork.ghosts.record(v, "sunk")
+        else
+            lockwork.ghosts.surfaced(v)
+        end
+    end
 end
 
 -- Staff removal of one vehicle (the only way a sunk one goes): row, trunk and element, as when a wreck is cleared.
@@ -4107,12 +4120,12 @@ function spawnTransientVehicle(spec)
             battery_since = params[10],
             starter = params[11],
             left_spawn = 1,
+            transient = true,
         }
         local v = create(row, true)
         if not v then
             return db.exec("DELETE FROM vehicles WHERE id = ?", { insertId })
         end
-        info[v].transient = true
         setElementDimension(v, tonumber(spec.dimension) or 0)
         log.event("vehicle.spawnedTransient", vehicleLine(v, { uname = t.uname, dim = spec.dimension }))
         local loot, tries = spec.loot, 0
@@ -4148,6 +4161,18 @@ function destroyTransientVehicle(vehicle)
     forget(vehicle)
     destroyElement(vehicle)
     return true
+end
+
+function getVehicleIgnitionState(vehicle)
+    local i = info[vehicle]
+    if not i then
+        return false
+    elseif i.ignition == lockwork.ign.HOTWIRED then
+        return "hotwired"
+    elseif i.ignition == lockwork.ign.BUSTED then
+        return "forced"
+    end
+    return "intact"
 end
 
 function getVehicleFuel(vehicle)
@@ -4368,15 +4393,15 @@ function respawnAll()
     if rolling then
         return false
     end
-    local removed = 0
+    local destroyed = 0
     for v in pairs(info) do
         if isElement(v) then
             destroyElement(v)
-            removed = removed + 1
+            destroyed = destroyed + 1
         end
     end
-    log.event("vehicle.removed", { reason = "staff", count = removed })
-    logRemoval("staff", nil, nil, nil, nil, nil, nil, removed)
+    log.event("vehicle.removed", { reason = "staff", count = destroyed })
+    logRemoval("staff", nil, nil, nil, nil, nil, nil, destroyed)
     info = {}
     -- the dev reset: every point is free again and the roll writes a fresh budget row
     db.exec("DELETE FROM vehicle_spawn_state", {})
@@ -4433,6 +4458,19 @@ do
         engineCranked = engineCranked,
         startEngine = lockwork.startEngine,
         sparkDrain = lockwork.sparkDrain,
+    })
+end
+
+-- ghosts of lost keyed vehicles (server/ghosts.lua)
+do
+    local f = fileOpen("server/ghosts.lua", true)
+    local src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    lockwork.ghosts = assert(loadstring(src, "=vehicles/ghosts_server.lua"))()({
+        db = db,
+        net = net,
+        log = log,
+        info = info,
     })
 end
 

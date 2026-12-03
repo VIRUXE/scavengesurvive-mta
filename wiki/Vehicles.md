@@ -82,6 +82,12 @@ As the driver of a car, truck or quad, tap the handbrake key (`Space`, GTA's own
 - **Released**: the vehicle rolls freely down a slope, as GTA has it.
 - **Never touched**: a vehicle nobody has set or released keeps the automatic hold of an empty vehicle left on its wheels, so it does not creep.
 
+## Lost vehicles {#lost-vehicles}
+
+When a vehicle that someone holds a [Key](Key) for blows up or sinks, a see-through ghost of it stays where it was lost. A label over it gives the vehicle's name and what happened: *Destroyed in an explosion 3 h ago*, or *Sunk 2 d ago* (a sunk one floats on the water above the wreck). The ghost cannot be touched, entered or used, and you walk straight through it.
+
+Only whoever carries the key sees it: in their inventory, in their hands or in a bag they wear (a key left in a box, a trunk or on the ground counts for nobody). They see it for one session: straight away if they are playing when it goes, otherwise at their next login. Dying and respawning in that session keeps it, and after the next login it is gone. A vehicle no key was ever cut for leaves no ghost. Staff on duty see every ghost of the last 30 days, with the last driver, the key holders and the players who were nearby.
+
 ## Overheating
 
 The Rhino's gun overheats. A red heat bar appears at the bottom of the screen while you drive it. With the engine running every shot adds 20 heat, and heat falls by 10 a second at all times. Above 32 the bar reads *Overheating!*; above 40 an explosion goes off on the vehicle and the heat starts again from zero, so fire in short bursts.

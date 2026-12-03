@@ -311,7 +311,8 @@ function towingActions(heldUname)
     for _, vehicle in ipairs(getElementsByType("vehicle", root, true)) do
         local vx, vy, vz = getElementPosition(vehicle)
         if
-            getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz) <= 5.5
+            not isElementLocal(vehicle)
+            and getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz) <= 5.5
             and getElementDimension(vehicle) == getElementDimension(localPlayer)
             and getPedContactElement(localPlayer) ~= vehicle
         then
