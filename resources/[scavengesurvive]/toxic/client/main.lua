@@ -18,6 +18,13 @@ end
 local cloudLogic = loadFile("shared/logic/cloud.lua")
 local enclosure = loadFile("shared/logic/enclosure.lua")
 
+-- world's client can start after this one (both download in the same group): until it runs, nowhere counts as
+-- sheltered, so a new player's first frames read the open air instead of erroring on the export
+local function sheltered()
+    local world = getResourceFromName("world")
+    return world and getResourceState(world) == "running" and exports.world:isSheltered() == true or false
+end
+
 local GAS = { 168, 186, 58 } -- the gas in daylight
 local FAR_PULL = 0.9 -- of the far clip distance: where a puff beyond it is drawn
 local SWAY = 18 -- metres a puff drifts around its place
@@ -109,7 +116,7 @@ end
 
 local function applyInside()
     -- under a roof the world resource holds the fog off (world/client/weather.lua): the outdoor look stays outside
-    if inside < 0.01 or exports.world:isSheltered() then
+    if inside < 0.01 or sheltered() then
         restoreWorld()
         return
     end
@@ -150,7 +157,7 @@ addEventHandler("onClientPreRender", root, function(dt)
     end
     applyInside()
     -- the haze on the screen: the cloud around the camera in the open, what has seeped in under a roof
-    local around = exports.world:isSheltered() and served or math.max(inside, served)
+    local around = sheltered() and served or math.max(inside, served)
     drawWisps(dt)
     haze = haze + (around - haze) * math.min(1, HAZE_EASE * dt / 1000)
     if haze < 0.002 and around == 0 then
@@ -321,7 +328,7 @@ function protection()
         mask = maskShare,
         shelter = shelterShare,
         left = mask and mask.left or false,
-        breathing = math.max(served, exports.world:isSheltered() and 0 or inside),
+        breathing = math.max(served, sheltered() and 0 or inside),
     }
 end
 
