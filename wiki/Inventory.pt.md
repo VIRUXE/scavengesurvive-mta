@@ -27,6 +27,8 @@ Seguras um item de cada vez. Prime `F` para pegar nas mãos no item mais próxim
 | `N` com as mãos vazias | Tirar um paraquedas vestido, ou então o teu saco vestido, para as mãos |
 | `Y` com as mãos vazias | Sacar a arma que tens no coldre |
 
+Ao largar ou plantar um item, o jogo verifica o espaço à volta do modelo. Se não houver um local livre por perto, o item fica nas tuas mãos. Ao saíres do servidor, o item também fica nas tuas mãos se o servidor não conseguir verificar um local livre.
+
 Se o item não couber nem no inventário nem no saco, manténs-o nas mãos e és avisado de que são precisas mais ranhuras.
 
 ## Itens grandes {#big-items}

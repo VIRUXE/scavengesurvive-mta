@@ -767,6 +767,7 @@ return {
     ["Oil Drum"] = "Бочка с маслом",
     Oilcan = "Маслёнка",
     ["No clear space nearby. Make room before removing this defence."] = "Рядом нет свободного места. Освободите место, прежде чем убирать эту защиту.",
+    ["No clear space to place this item."] = "Нет свободного места, чтобы положить этот предмет.",
     ["Only a door goes on the door"] = "На дверь можно повесить только дверь",
     ["Only a door goes on the trailer's door"] = "На дверной проём прицепа ставится только дверь",
     ["Only metal defences can be welded on"] = "Приварить можно только металлические укрепления",

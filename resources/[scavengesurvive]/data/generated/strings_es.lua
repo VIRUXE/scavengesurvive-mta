@@ -767,6 +767,7 @@ return {
     ["Oil Drum"] = "Bidón de aceite",
     Oilcan = "Aceitera",
     ["No clear space nearby. Make room before removing this defence."] = "No hay espacio libre cerca. Haz sitio antes de quitar esta defensa.",
+    ["No clear space to place this item."] = "No hay espacio libre para colocar este objeto.",
     ["Only a door goes on the door"] = "En la puerta solo va una puerta",
     ["Only a door goes on the trailer's door"] = "En la puerta del remolque solo va una puerta",
     ["Only metal defences can be welded on"] = "Solo se pueden soldar defensas de metal",

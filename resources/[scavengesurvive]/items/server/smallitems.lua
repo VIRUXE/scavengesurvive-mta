@@ -234,27 +234,6 @@ return function(ctx)
         end, { player = player, text = clean })
     end, { rate = 5 })
 
-    -- Dice ------------------------------------------------------------------------------------------------------
-
-    -- hands.dropHeld's hook: the dice roll DICE_THROW on from the drop point and land on a random face
-    function M.onDropped(_, item, x, y, _, rz)
-        if item.uname ~= "Dice" then
-            return
-        end
-        local face = small.rollDice()
-        local lx, ly = small.diceLanding(x, y, rz)
-        db.exec(
-            "UPDATE items SET x = ?, y = ?, rz = ?, data = ? WHERE id = ? AND x IS NOT NULL",
-            { lx, ly, math.random(0, 359), encode({ face = face }), item.id },
-            function(ok, c)
-                if ok then
-                    ctx.world.resendEverywhere(c.id)
-                end
-            end,
-            { id = item.id }
-        )
-    end
-
     -- Locator ---------------------------------------------------------------------------------------------------
 
     -- where an item is: in the world, in a hand or inventory (the player), in a world container (its item)

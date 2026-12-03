@@ -732,6 +732,7 @@ return {
     ["Oil Drum"] = "Butoi de ulei",
     Oilcan = "Bidon de ulei",
     ["No clear space nearby. Make room before removing this defence."] = "Nu e spațiu liber în apropiere. Fă loc înainte să scoți această apărare.",
+    ["No clear space to place this item."] = "Nu este loc liber pentru a pune acest obiect.",
     ["Only a door goes on the door"] = "Doar o ușă se pune pe ușă",
     ["Only a door goes on the trailer's door"] = "Doar o ușă se pune în locul ușii remorcii",
     ["Only metal defences can be welded on"] = "Se pot suda doar apărări metalice",

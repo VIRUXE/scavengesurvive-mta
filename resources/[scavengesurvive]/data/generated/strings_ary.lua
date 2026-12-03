@@ -706,6 +706,7 @@ return {
     ["Night Vision"] = "Ro2ya dyal Lil",
     ["No Generator within 15 metres of the inlet"] = "Ma kayn hta Groupe f 15 metro men lprise",
     ["No clear space nearby. Make room before removing this defence."] ="Ma kayn 7tta blasa khawya 9rib. Khwi lblasa 9bel ma t7eyyed had difa3.",
+    ["No clear space to place this item."] = "ما كايناش بلاصة خاوية باش تحط هاد الحاجة.",
     ["No fuel? Fill a Petrol Can at a petrol station pump, then pour it in at the side of the car."] = "Ma kaynch lisans? 3ammer Bidon dyal Lisans f pompe dyal station, mn ba3d khwih mn jnb tomobil.",
     ["No key"] = "Bla sarout",
     ["No one nearby saw your message."] = "7tta wa7ed 9rib ma chaf lmessage dyalek.",

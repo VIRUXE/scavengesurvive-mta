@@ -732,6 +732,7 @@ return {
     ["Oil Drum"] ="Bidão de óleo",
     Oilcan = "Almotolia",
     ["No clear space nearby. Make room before removing this defence."] = "Não há espaço livre por perto. Abre espaço antes de retirar esta defesa.",
+    ["No clear space to place this item."] = "Não há espaço livre para pousar este item.",
     ["Only a door goes on the door"] = "Na porta só vai uma porta",
     ["Only a door goes on the trailer's door"] = "Só uma porta pode ir na porta do reboque",
     ["Only metal defences can be welded on"] = "Só se podem soldar defesas metálicas",

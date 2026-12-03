@@ -221,22 +221,23 @@ return function(ctx)
             local done, err = hands.dropHeld(player, {
                 at = { x = rx, y = ry, z = rz, rz = rrz },
                 data = { site = siteId, gen = best.id },
+                onDropped = function()
+                    log.event("cord.plugged", {
+                        player = player,
+                        item_id = held.id,
+                        site_id = siteId,
+                        generator_id = best.id,
+                        metres = math.floor(bestD + 0.5),
+                        ok = true,
+                    })
+                    setPedAnimation(player, "BOMBER", "BOM_Plant_In", 450, false, false, true, false)
+                    say(player, CORD_TEXT.PLUGGED, math.floor(bestD + 0.5))
+                    evaluate()
+                end,
             })
             if not done then
                 return toast(player, err or "BUSY")
             end
-            log.event("cord.plugged", {
-                player = player,
-                item_id = held.id,
-                site_id = siteId,
-                generator_id = best.id,
-                metres = math.floor(bestD + 0.5),
-                ok = true,
-            })
-            setPedAnimation(player, "BOMBER", "BOM_Plant_In", 450, false, false, true, false)
-            say(player, CORD_TEXT.PLUGGED, math.floor(bestD + 0.5))
-            -- the drop lands once item_drop is done
-            setTimer(evaluate, 1000, 1)
         end)
     end, { rate = 3 })
 

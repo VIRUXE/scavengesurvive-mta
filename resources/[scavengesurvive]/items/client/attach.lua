@@ -513,8 +513,8 @@ return function(ctx)
     end
 
     -- the object of the item a player holds (vehicles: the Welder's torch rides on a carried Welder), or nil
-    function M.heldObject(player)
-        local a = tracked[player] and tracked[player].held
+    function M.heldObject(player, slot)
+        local a = tracked[player] and tracked[player][slot or "held"]
         return a and isElement(a.obj) and a.obj or nil, a and a.uname
     end
 

@@ -1,3 +1,4 @@
+-- luacheck: read globals getElementsWithinRange sageomGetModelBounds
 -- Hands and the worn bag: what a player carries is published as protected element data ("items.held" /
 -- "items.bag" = type uname or false; "items.ammo" = loaded ammoItem uname or false, or "GasCan" while a
 -- Chainsaw or Flamer still has fuel); every client draws its own bone-attached objects and bullet tracers
@@ -624,58 +625,69 @@ return function(ctx)
         if not ok then
             return toast(player, unloadedState)
         end
-        local x, y, z = getElementPosition(player)
-        local _, _, rz = getElementRotation(player)
-        local dx, dy = geometry.dropPosition(x, y, rz, 0.5)
-        local params = {
-            cid,
-            item.id,
-            ammo.encodeData(unloadedState),
-            spawned.uname,
-            ammo.encodeData(spawned.data),
-            dx,
-            dy,
-            z - 0.9,
-            rz,
-            getElementInterior(player),
-            getElementDimension(player),
-        }
-        dropPendingData(item.id)
-        db.call("weapon_unload", params, function(res, c)
-            logProc("weapon.unloaded", c.player, res, {
-                item_id = c.itemId,
-                uname = c.uname,
-                rounds = c.rounds,
-                ammo_uname = c.ammoUname,
-                ammo_item_id = res and res.ok and res.payload and res.payload.ammo_item_id or nil,
-                character_id = cid,
-            })
-            if not isElement(c.player) then
+        local function unload(_, _, dx, dy, z, rz)
+            if state.held[player] ~= item then
                 return
             end
-            if not res or not res.ok then
-                requeueHeld(c.player, c.itemId)
-                return toast(c.player, res and res.code or "DB_ERROR")
+            local valid, latest, tin = ammo.unload(t, item.data, defAmmoFor(t))
+            if not valid or tin.uname ~= spawned.uname then
+                return
             end
-            local cur = state.held[c.player]
-            if cur and cur.id == c.itemId then
-                syncHeldData(c.player, cur, c.unloadedState)
-            end
-            if setPedAnimation then
-                setPedAnimation(c.player, "COLT45", "colt45_reload", -1, false, false, false, false)
-            end
-            world.syncPlayer(c.player)
-            if res.payload and res.payload.ammo_item_id then
-                triggerEvent("itemCreated", resourceRoot, res.payload.ammo_item_id)
-            end
-        end, {
-            player = player,
-            itemId = item.id,
-            uname = item.uname,
-            rounds = spawned.data.rounds,
-            ammoUname = spawned.uname,
-            unloadedState = unloadedState,
-        })
+            unloadedState, spawned = latest, tin
+            local params = {
+                cid,
+                item.id,
+                ammo.encodeData(unloadedState),
+                spawned.uname,
+                ammo.encodeData(spawned.data),
+                dx,
+                dy,
+                z,
+                rz,
+                getElementInterior(player),
+                getElementDimension(player),
+            }
+            dropPendingData(item.id)
+            db.call("weapon_unload", params, function(res, c)
+                logProc("weapon.unloaded", c.player, res, {
+                    item_id = c.itemId,
+                    uname = c.uname,
+                    rounds = c.rounds,
+                    ammo_uname = c.ammoUname,
+                    ammo_item_id = res and res.ok and res.payload and res.payload.ammo_item_id or nil,
+                    character_id = cid,
+                })
+                if not isElement(c.player) then
+                    return
+                end
+                if not res or not res.ok then
+                    requeueHeld(c.player, c.itemId)
+                    return toast(c.player, res and res.code or "DB_ERROR")
+                end
+                local cur = state.held[c.player]
+                if cur and cur.id == c.itemId then
+                    syncHeldData(c.player, cur, c.unloadedState)
+                end
+                if setPedAnimation then
+                    setPedAnimation(c.player, "COLT45", "colt45_reload", -1, false, false, false, false)
+                end
+                world.syncPlayer(c.player)
+                if res.payload and res.payload.ammo_item_id then
+                    triggerEvent("itemCreated", resourceRoot, res.payload.ammo_item_id)
+                end
+            end, {
+                player = player,
+                itemId = item.id,
+                uname = item.uname,
+                rounds = spawned.data.rounds,
+                ammoUname = spawned.uname,
+                unloadedState = unloadedState,
+            })
+        end
+        local requested, err = M.requestPlacement(player, spawned.uname, { ahead = 0.5, level = true }, unload)
+        if not requested then
+            toast(player, err)
+        end
     end, { rate = 3 })
 
     -- a liquid weapon in hand and a Petrol Can on the ground: a litre a press into the weapon (weapon/interact.pwn)
@@ -1307,8 +1319,7 @@ return function(ctx)
     -- mirror), which can turn its heading a little. Built defences are walls, not a pile. The server's world has no
     -- built defences, so a ramp or floor built of them is the surface the client saw under its drop spot (surface =
     -- { z, nx, ny }), taken only when it lies above the server's ground and a built defence stands next to the spot.
-    -- Elsewhere, and for a type without rest data, it lies at feet height as before. cb(z, nx, ny, rz): rz only
-    -- when loot laid it.
+    -- Outside the server collision map the streamed floor and measured mesh give the resting height.
     local geom = assert(loadstring(exports.lib:getModule("geom"), "=lib/geom.lua"))()
     local LYING_REACH = 4.5 -- metres: the furthest two lying items' footprints reach towards each other
     local SURFACE_REACH = 5.0 -- metres: how near a built defence's origin must be for the client's surface to count
@@ -1317,20 +1328,24 @@ return function(ctx)
         .. " FROM world_items_pos p JOIN items i ON i.id = p.item_id"
         .. " WHERE ST_Contains(ST_GeomFromText(?), p.pos) AND IFNULL(i.interior, 0) = 0"
         .. " AND IFNULL(i.dimension, 0) = 0"
-    local function restOnGround(player, uname, x, y, z, rz, cb, surface)
+    local function restOnGround(player, uname, x, y, z, rz, cb, surface, ground, base, modelz)
+        local function useMeasuredGround()
+            local nz = math.sqrt(math.max(0.01, 1 - ground[2] ^ 2 - ground[3] ^ 2))
+            return cb(ground[1] + base / nz - modelz, ground[2], ground[3])
+        end
         local loot = getResourceFromName("loot")
         if
             getElementInterior(player) ~= 0
             or getElementDimension(player) ~= 0
-            or not (geom.ready() or surface)
+            or not geom.ready()
             or not loot
             or getResourceState(loot) ~= "running"
         then
-            return cb(z)
+            return useMeasuredGround()
         end
         local gz, snx, sny = geom.below(x, y, z, 1.0, 2.5) -- nil while the server's world is not ready
         if not gz and not surface then
-            return cb(z)
+            return useMeasuredGround()
         end
         local r = LYING_REACH
         local box = string.format(
@@ -1362,44 +1377,70 @@ return function(ctx)
                 gz, snx, sny = surface[1], surface[2], surface[3]
             end
             if not gz then
-                return cb(z)
+                return useMeasuredGround()
             end
             local lz, nx, ny, lrz = exports.loot:restPose(uname, x, y, gz, snx, sny, rz, lying, true)
             if not lz then
-                return cb(z)
+                return useMeasuredGround()
             end
             cb(lz, nx or nil, ny or nil, tonumber(lrz))
         end)
     end
 
-    -- opts (placing an item, server/smallitems.lua's shield): { ahead, below, turn, data }, spot = { x, y } (a free
-    -- spot clear of vehicles and items, chosen by the client), or at = { x, y, z, rz }
-    -- for a spot of the server's (on a table, server/furniture.lua); a plain drop lands 1 m ahead at the feet with
-    -- the player's heading, and clears a placed item's standing pose
-    function M.dropHeld(player, opts)
-        local cid, item = charId(player), state.held[player]
-        if not cid or (isIncapacitated and isIncapacitated(player)) then
-            return false, "INCAPACITATED"
+    -- The item and its placement intent stay together until the exact resting pose is confirmed.
+    local pendingDrops = {}
+    local nextDrop = 0
+    local recentDrops = {} -- final poses accepted since nearby clients last received the world-item list
+
+    local function search(player, p)
+        triggerClientEvent(
+            player,
+            "itemDropSpotRequested",
+            player,
+            false,
+            p.id,
+            p.shape,
+            p.opts.ahead or 1,
+            p.opts.turn or 0,
+            p.opts.below or false,
+            p.avoid
+        )
+    end
+
+    local function endSearch(pending)
+        if pendingDrops[pending.id] ~= pending then
+            return
         end
-        if not item then
-            return false, "NOT_HELD"
+        pendingDrops[pending.id] = nil
+        pending.item.placementPending = nil
+        if isTimer(pending.timer) then
+            killTimer(pending.timer)
         end
-        if item.dropping then -- its resting place is being worked out
-            return true
+    end
+
+    local function refuse(player, pending)
+        endSearch(pending)
+        if isElement(player) then
+            logProc("item.dropped", player, { ok = false, code = "ITEM_NO_DROP_SPACE" }, {
+                item_id = pending.item.id,
+                uname = pending.uname,
+                character_id = pending.cid,
+            })
+            toast(player, "ITEM_NO_DROP_SPACE")
         end
-        opts = opts or {}
-        local x, y, z = getElementPosition(player)
-        local _, _, rz = getElementRotation(player)
-        local dx, dy = geometry.dropPosition(x, y, rz, opts.ahead or 1.0)
-        local dz, drz = z - (opts.below or 0.9), (rz + (opts.turn or 0)) % 360
-        if opts.at then
-            dx, dy, dz, drz = opts.at.x, opts.at.y, opts.at.z, opts.at.rz % 360
-        elseif opts.spot then
-            -- the ped turns to face the free spot, and the item lies with that heading
-            dx, dy = opts.spot[1], opts.spot[2]
-            drz = (math.deg(math.atan2(x - dx, dy - y)) + (opts.turn or 0)) % 360
-            setElementRotation(player, 0, 0, drz, "default", true)
-        end
+    end
+
+    local function current(player, pending)
+        return isElement(player)
+            and state[pending.opts.slot or "held"][player] == pending.item
+            and charId(player) == pending.cid
+            and getElementDimension(player) == pending.dim
+            and getElementInterior(player) == pending.int
+            and (pending.opts.slot or not (isIncapacitated and isIncapacitated(player)))
+    end
+
+    local function commitDrop(player, pending, dx, dy, dz, drz, nx, ny)
+        local item, cid, opts = pending.item, pending.cid, pending.opts
         if opts.data then
             item.data = opts.data
         elseif type(item.data) == "table" and item.data.placed then
@@ -1412,101 +1453,13 @@ return function(ctx)
         end
         M.flushData(item.id)
         local int, dim = getElementInterior(player), getElementDimension(player)
-        local function drop(lz, nx, ny, lrz)
-            drz = lrz or drz
-            local params = { item.id, cid, dx, dy, lz, drz, int, dim, nx, ny, n = 10 }
-            db.call("item_drop", params, function(res, c)
-                item.dropping = nil
-                logProc("item.dropped", c.player, res, {
-                    item_id = c.itemId,
-                    uname = c.uname,
-                    x = math.floor(c.x),
-                    y = math.floor(c.y),
-                    z = math.floor(c.z),
-                    int = c.int,
-                    dim = c.dim,
-                    character_id = cid,
-                })
-                if res and res.ok then
-                    markLitter(c.itemId, c.uname, c.data)
-                end
-                if not isElement(c.player) then
-                    return
-                end
-                if not res or not res.ok then
-                    return toast(c.player, res and res.code or "DB_ERROR")
-                end
-                M.setHeld(c.player, nil)
-                M.dropAnim(c.player, c.uname)
-                if small then
-                    small.onDropped(c.player, { id = c.itemId, uname = c.uname }, c.x, c.y, c.z, c.rz) -- dice roll on
-                end
-                world.syncPlayer(c.player) -- the dropped item appears without waiting for the next tick
-                triggerEvent("itemMoved", c.player, c.itemId, "held", "world")
-            end, {
-                player = player,
-                itemId = item.id,
-                uname = item.uname,
-                data = item.data,
-                x = dx,
-                y = dy,
-                z = lz,
-                rz = drz,
-                int = int,
-                dim = dim,
-            })
-        end
-        if opts.at or opts.data then -- placed by the server (on a table) or standing (a shield): as asked
-            drop(dz)
-        else
-            item.dropping = true
-            restOnGround(player, item.uname, dx, dy, dz, drz, function(lz, nx, ny, lrz)
-                if not isElement(player) or state.held[player] ~= item then
-                    item.dropping = nil
-                    return
-                end
-                drop(lz, nx, ny, lrz)
-            end, opts.spot and opts.spot.surface)
-        end
-        return true
-    end
-
-    -- A player leaving with something in their hands: it falls where they stood (beside the vehicle when they sat in
-    -- one). The character id comes from the item (setHeld), as character has already forgotten the player by now.
-    local TUTORIAL_DIM_FIRST, TUTORIAL_DIM_LAST = 61000, 61999 -- tutorial_cleanup deletes what lies there anyway
-    function M.dropOnQuit(player)
-        local item = state.held[player]
-        local cid = item and item.cid
-        if not cid or not isElement(player) then
-            return false
-        end
-        local dim = getElementDimension(player)
-        if dim >= TUTORIAL_DIM_FIRST and dim <= TUTORIAL_DIM_LAST then
-            return false
-        end
-        local x, y, z = getElementPosition(player)
-        local _, _, rz = getElementRotation(player)
-        local dx, dy = geometry.dropPosition(x, y, rz, 1.0)
-        local veh = getPedOccupiedVehicle and getPedOccupiedVehicle(player)
-        if veh then
-            local vx, vy, vz = getElementPosition(veh)
-            local _, _, vrz = getElementRotation(veh)
-            dx, dy = geometry.dropPosition(vx, vy, vrz + 90, 2.5)
-            z = vz
-        end
-        local dz = z - 0.9
-        if item.data then
-            M.queueData(item)
-        end
-        M.flushData(item.id)
-        local int = getElementInterior(player)
-        db.call("item_drop", { item.id, cid, dx, dy, dz, rz, int, dim, nil, nil, n = 10 }, function(res, c)
-            log.event("item.dropped", {
+        item.dropping = true
+        local params = { item.id, cid, dx, dy, dz, drz, int, dim, nx, ny, n = 10 }
+        db.call("item_drop", params, function(res, c)
+            item.dropping = nil
+            logProc("item.dropped", c.player, res, {
                 item_id = c.itemId,
                 uname = c.uname,
-                reason = "quit",
-                ok = res and res.ok or false,
-                code = res and res.code or "DB_ERROR",
                 x = math.floor(c.x),
                 y = math.floor(c.y),
                 z = math.floor(c.z),
@@ -1517,16 +1470,163 @@ return function(ctx)
             if res and res.ok then
                 markLitter(c.itemId, c.uname, c.data)
             end
+            if not isElement(c.player) then
+                return
+            end
+            if not res or not res.ok then
+                return toast(c.player, res and res.code or "DB_ERROR")
+            end
+            if state.held[c.player] == item then
+                M.setHeld(c.player, nil)
+            end
+            M.dropAnim(c.player, c.uname)
+            world.syncPlayer(c.player) -- the dropped item appears without waiting for the next tick
+            triggerEvent("itemMoved", c.player, c.itemId, "held", "world", opts.action, item.uname)
+            if opts.onDropped then
+                opts.onDropped()
+            end
         end, {
+            player = player,
             itemId = item.id,
             uname = item.uname,
             data = item.data,
             x = dx,
             y = dy,
             z = dz,
+            rz = drz,
             int = int,
             dim = dim,
         })
+    end
+
+    -- A player leaving with something in their hands: it falls where they stood (beside the vehicle when they sat in
+    -- one). The character id comes from the item (setHeld), as character has already forgotten the player by now.
+    function M.dropOnQuit(player)
+        local item = state.held[player]
+        local cid = item and item.cid
+        if not cid or not isElement(player) then
+            return false
+        end
+        local loot = getResourceFromName("loot")
+        if
+            getElementDimension(player) ~= 0
+            or getElementInterior(player) ~= 0
+            or not geom.ready()
+            or not loot
+            or getResourceState(loot) ~= "running"
+            or item.dropping
+        then
+            return false -- no client will be here to confirm a pose; keep the held row for login
+        end
+        local rest = exports.loot:restData(item.uname)
+        if not rest or type(sageomGetModelBounds) ~= "function" then
+            return false
+        end
+        local x, y, z = getElementPosition(player)
+        local _, _, rz = getElementRotation(player)
+        local veh = getPedOccupiedVehicle(player)
+        local ahead = 1
+        if veh then
+            local _, _, heading = getElementRotation(veh)
+            rz, ahead = heading + 90, 2.5
+        end
+        local obstacles = {}
+        for _, kind in ipairs({ "vehicle", "object", "ped", "player" }) do
+            for _, el in ipairs(getElementsWithinRange(x, y, z, 40, kind, 0, 0)) do
+                if el ~= player then
+                    local ox, oy, oz = getElementPosition(el)
+                    local radius = (kind == "player" or kind == "ped") and 1.5 or 40
+                    if kind == "vehicle" or kind == "object" then
+                        local x0, y0, z0, x1, y1, z1 = sageomGetModelBounds(getElementModel(el))
+                        if x0 then
+                            radius = math.sqrt(
+                                math.max(x0 * x0, x1 * x1) + math.max(y0 * y0, y1 * y1) + math.max(z0 * z0, z1 * z1)
+                            )
+                        end
+                    end
+                    obstacles[#obstacles + 1] = { ox, oy, oz, radius }
+                end
+            end
+        end
+        local modelz = (itemType(item.uname) or {}).modelz or 0
+        local function visible(tx, ty, tz)
+            return geom.clear(x, y, z + 0.5, tx, ty, tz) == true
+        end
+        local function occupied(tx, ty, tz, r)
+            for _, o in ipairs(obstacles) do
+                if (tx - o[1]) ^ 2 + (ty - o[2]) ^ 2 + (tz - o[3]) ^ 2 <= (r + o[4]) ^ 2 then
+                    return true
+                end
+            end
+            return false
+        end
+        if item.data then
+            M.queueData(item)
+        end
+        M.flushData(item.id)
+        local box = geometry.polygonWKT(x - 16, y - 16, x + 16, y + 16)
+        db.query(LYING_SQL, { box }, function(rows)
+            if not rows then
+                return
+            end
+            for _, row in ipairs(rows) do
+                local other = exports.loot:restData(row.type_uname)
+                -- A sphere around the origin covers every heading and tilt of a loose or built item.
+                local radius = other
+                        and math.sqrt(
+                            (math.abs(other[2]) + other[6] / 2) ^ 2
+                                + (math.abs(other[3]) + other[7] / 2) ^ 2
+                                + (math.abs(other[1]) + other[8]) ^ 2
+                        )
+                    or 12
+                obstacles[#obstacles + 1] = { tonumber(row.x), tonumber(row.y), tonumber(row.z), radius }
+            end
+            local dz, nx, ny
+            local dx, dy = geometry.freeSpot(x, y, rz, ahead, function(cx, cy)
+                local gz, snx, sny, nz = geom.below(cx, cy, z - 0.9, 1, 2.5)
+                if not nz or nz < 0.5 then
+                    return true
+                end
+                dz, nx, ny = gz + rest[1] / nz - modelz, snx, sny
+                return not geometry.placementClear(rest, cx, cy, dz + modelz, rz, nx, ny, visible, occupied)
+            end)
+            if not dx then
+                return logProc(
+                    "item.dropped",
+                    nil,
+                    { ok = false, code = "ITEM_NO_DROP_SPACE" },
+                    { item_id = item.id, uname = item.uname, reason = "quit", character_id = cid }
+                )
+            end
+            local int, dim = 0, 0
+            db.call("item_drop", { item.id, cid, dx, dy, dz, rz, int, dim, nx, ny, n = 10 }, function(res, c)
+                log.event("item.dropped", {
+                    item_id = c.itemId,
+                    uname = c.uname,
+                    reason = "quit",
+                    ok = res and res.ok or false,
+                    code = res and res.code or "DB_ERROR",
+                    x = math.floor(c.x),
+                    y = math.floor(c.y),
+                    z = math.floor(c.z),
+                    int = c.int,
+                    dim = c.dim,
+                    character_id = cid,
+                })
+                if res and res.ok then
+                    markLitter(c.itemId, c.uname, c.data)
+                end
+            end, {
+                itemId = item.id,
+                uname = item.uname,
+                data = item.data,
+                x = dx,
+                y = dy,
+                z = dz,
+                int = int,
+                dim = dim,
+            })
+        end)
         return true
     end
 
@@ -1616,130 +1716,241 @@ return function(ctx)
         if not cid or not item then
             return false
         end
-        local x, y, z = getElementPosition(player)
-        local _, _, rz = getElementRotation(player)
-        db.exec(
-            "UPDATE items SET holder_char_id = NULL, holder_kind = NULL, x = ?, y = ?, z = ?, rz = ?, "
-                .. "interior = ?, dimension = ? WHERE id = ? AND holder_char_id = ? AND holder_kind = ?",
-            { x, y, z - 0.9, rz, getElementInterior(player), getElementDimension(player), item.id, cid, slot },
-            function(ok, c)
-                log.event("item.dropped", {
-                    player = c.player,
-                    item_id = c.item.id,
-                    uname = c.item.uname,
-                    reason = "headgear_popped",
-                    slot = c.slot,
-                    ok = ok,
-                    code = ok and "OK" or "DB_ERROR",
-                    x = math.floor(c.x),
-                    y = math.floor(c.y),
-                    z = math.floor(c.z),
-                    character_id = cid,
-                })
-                if not ok or not isElement(c.player) then
-                    return
-                end
-                if state[c.slot][c.player] and state[c.slot][c.player].id == c.item.id then
-                    M.setGear(c.player, c.slot, nil)
-                end
-                world.syncPlayer(c.player)
-                triggerEvent("itemMoved", c.player, c.item.id, c.slot, "world")
-            end,
-            { player = player, slot = slot, item = item, x = x, y = y, z = z - 0.9 }
+        local function pop(_, _, x, y, z, rz, nx, ny)
+            db.exec(
+                "UPDATE items SET holder_char_id = NULL, holder_kind = NULL, x = ?, y = ?, z = ?, rz = ?, "
+                    .. "ground_nx = ?, ground_ny = ?, interior = ?, dimension = ? WHERE id = ? "
+                    .. "AND holder_char_id = ? AND holder_kind = ?",
+                { x, y, z, rz, nx, ny, getElementInterior(player), getElementDimension(player), item.id, cid, slot },
+                function(ok, c, affected)
+                    ok = ok and affected == 1
+                    log.event("item.dropped", {
+                        player = c.player,
+                        item_id = c.item.id,
+                        uname = c.item.uname,
+                        reason = "headgear_popped",
+                        slot = c.slot,
+                        ok = ok,
+                        code = ok and "OK" or "DB_ERROR",
+                        x = math.floor(c.x),
+                        y = math.floor(c.y),
+                        z = math.floor(c.z),
+                        character_id = cid,
+                    })
+                    if not ok or not isElement(c.player) then
+                        return
+                    end
+                    if state[c.slot][c.player] and state[c.slot][c.player].id == c.item.id then
+                        M.setGear(c.player, c.slot, nil)
+                    end
+                    world.syncPlayer(c.player)
+                    triggerEvent("itemMoved", c.player, c.item.id, c.slot, "world")
+                end,
+                { player = player, slot = slot, item = item, x = x, y = y, z = z }
+            )
+        end
+        return M.requestPlacement(player, item.uname, { slot = slot, ahead = 0.6 }, pop)
+    end
+
+    local function checkPose(player, pending, x, y, z, rz, nx, ny)
+        if pendingDrops[pending.id] ~= pending or not current(player, pending) then
+            return
+        end
+        -- The server owns the pose. The client can veto it, never move it on acknowledgement.
+        pending.pose = { x, y, z, rz, nx or 0, ny or 0 }
+        triggerClientEvent(
+            player,
+            "itemDropPoseRequested",
+            player,
+            pending.id,
+            #pending.avoid,
+            pending.shape,
+            pending.pose
         )
+    end
+
+    function M.requestPlacement(player, uname, opts, commit)
+        local item, cid = state[opts.slot or "held"][player], charId(player)
+        if not item or not cid or (not opts.slot and isIncapacitated and isIncapacitated(player)) then
+            return false, "NOT_HELD"
+        end
+        if item.dropping or item.placementPending then
+            return false, "BUSY"
+        end
+        nextDrop = nextDrop + 1
+        local loot = getResourceFromName("loot")
+        local rest = loot and getResourceState(loot) == "running" and exports.loot:restData(uname)
+        local pending = {
+            id = nextDrop,
+            player = player,
+            avoid = {},
+            item = item,
+            uname = uname,
+            cid = cid,
+            opts = opts,
+            commit = commit,
+            dim = getElementDimension(player),
+            int = getElementInterior(player),
+            shape = {
+                uname = uname,
+                slot = opts.slot,
+                rest = rest or false,
+                standing = opts.data and opts.data.placed == 1,
+                face = opts.data and opts.data.face,
+            },
+        }
+        pendingDrops[pending.id] = pending
+        item.placementPending = true
+        pending.timer = setTimer(function()
+            if pendingDrops[pending.id] == pending then
+                refuse(player, pending)
+            end
+        end, 3500, 1)
+        if opts.at then
+            local at = opts.at
+            checkPose(player, pending, at.x, at.y, at.z, at.rz)
+        else
+            search(player, pending)
+        end
         return true
     end
 
-    -- The server has no bounding boxes, so the client picks the first spot clear of vehicles and other world items
-    -- (client/main.lua) and answers. In the main world the server checks the pick against walls in its own world
-    -- (lib geom.lua) and, when it is behind one or no answer comes within a second, takes the first freeSpot ring spot
-    -- no wall hides; elsewhere no answer drops at the default spot.
-    local dropSpotPending = {}
-
-    local function mainWorld(player)
-        return getElementInterior(player) == 0 and getElementDimension(player) == 0
-    end
-
-    -- false only when the server's world sees a wall in the way
-    local function reachable(player, x, y)
-        if not mainWorld(player) then
-            return true
+    function M.dropHeld(player, opts)
+        local item = state.held[player]
+        if not item then
+            return false, "NOT_HELD"
         end
-        -- as the client's dropSpotReachable: chest to the spot at ground height, low or a little higher
-        local px, py, pz = getElementPosition(player)
-        local sz, gz = pz + 0.5, pz - 0.9
-        return geom.clear(px, py, sz, x, y, gz + 0.15) ~= false or geom.clear(px, py, sz, x, y, gz + 0.6) ~= false
-    end
-
-    local function serverSpot(player)
-        if not mainWorld(player) or not geom.ready() then
-            return nil
+        opts = opts or {}
+        if item.uname == "Dice" then
+            opts.ahead, opts.data = 1 + ctx.small.DICE_THROW, { face = ctx.small.rollDice() }
         end
-        local px, py = getElementPosition(player)
-        local _, _, rz = getElementRotation(player)
-        local cx, cy = geometry.freeSpot(px, py, rz, 1.0, function(sx, sy)
-            return not reachable(player, sx, sy)
-        end)
-        return cx and { cx, cy } or nil
+        return M.requestPlacement(player, item.uname, opts, commitDrop)
     end
 
-    local function dropAt(player, spot)
-        local ok, err = M.dropHeld(player, spot and { spot = spot } or nil)
-        if not ok and err and isElement(player) then
+    function M.requestDrop(player)
+        local ok, err = M.dropHeld(player)
+        if not ok then
             toast(player, err)
         end
     end
-
-    -- the drop key, and the inventory's Drop once the row is in the hand (containers.lua)
-    function M.requestDrop(player)
-        if dropSpotPending[player] then
-            return
-        end
-        dropSpotPending[player] = setTimer(function()
-            dropSpotPending[player] = nil
-            if isElement(player) then
-                dropAt(player, serverSpot(player))
-            end
-        end, 1000, 1)
-        triggerClientEvent(player, "itemDropSpotRequested", player)
-    end
-
     net.handler("itemDropRequested", M.requestDrop, { rate = 5 })
 
-    -- a finite number within [lo, hi]
     local function within(v, lo, hi)
-        return type(v) == "number" and v == v and v >= lo and v <= hi
+        return type(v) == "number" and v >= lo and v <= hi
     end
 
-    net.handler("itemDropSpotChosen", function(player, x, y, sz, snx, sny)
-        local timer = dropSpotPending[player]
-        if not timer then
+    net.handler("itemDropSpotChosen", function(player, id, x, y, gz, nx, ny, defence, base)
+        local p = pendingDrops[id]
+        if not p or p.player ~= player or p.resolving or p.pose or not current(player, p) then
             return
         end
-        killTimer(timer)
-        dropSpotPending[player] = nil
-        -- only one of the spots the client may pick (geometry.freeSpot), never one of its own choosing
         local px, py, pz = getElementPosition(player)
-        local _, _, rz = getElementRotation(player)
-        local spot
-        if type(x) == "number" and type(y) == "number" and x == x and y == y then
-            if geometry.isDropSpot(px, py, rz, 1.0, x, y, 0.35, 10) and reachable(player, x, y) then
-                spot = { x, y }
-                -- the built ramp or floor the client saw under it: from 2.5 m under the feet to a ramp's rise
-                -- over the metre ahead, never higher (restOnGround also wants a built defence next to it)
-                local feet = pz - 0.9
-                if within(sz, feet - 2.5, feet + 0.8) and within(snx, -1, 1) and within(sny, -1, 1) then
-                    spot.surface = { sz, snx, sny }
-                end
+        local _, _, heading = getElementRotation(player)
+        local opts, feet = p.opts, pz - 0.9
+        if
+            not within(x, px - 4, px + 4)
+            or not within(y, py - 4, py + 4)
+            or not geometry.isDropSpot(px, py, heading, opts.ahead or 1, x, y, 0.35, 10)
+            or not within(gz, feet - 2.5, feet + 1)
+            or not within(nx, -1, 1)
+            or not within(ny, -1, 1)
+            or nx * nx + ny * ny > 1.001
+            or not within(base, -8, 8)
+        then
+            -- A player walking while the client searched answers for where they stood: ask again from here.
+            p.respots = (p.respots or 0) + 1
+            if x and p.respots <= 2 then
+                return search(player, p)
+            end
+            return refuse(player, p)
+        end
+        p.resolving = true
+        local rz = (math.deg(math.atan2(px - x, y - py)) + (opts.turn or 0)) % 360
+        local ground = { gz, nx, ny }
+        local offset = p.shape.rest and p.shape.rest[1] or base
+        local modelz = (itemType(p.uname) or {}).modelz or 0
+        local function pose(z, snx, sny, srz)
+            -- weapon_unload stores a level tin. Validate the rotation the row actually gets.
+            if opts.level then
+                snx, sny = 0, 0
+            end
+            checkPose(player, p, x, y, z, srz or rz, snx, sny)
+        end
+        if opts.below then
+            pose(gz + 0.9 - opts.below)
+        else
+            restOnGround(player, p.uname, x, y, feet, rz, pose, defence and ground, ground, offset, modelz)
+        end
+    end, { rate = 24 })
+
+    net.handler("itemDropPoseChecked", function(player, id, attempt, clear)
+        local p = pendingDrops[id]
+        if not p or p.player ~= player or attempt ~= #p.avoid or not p.pose then
+            return
+        end
+        local px, py, pz = getElementPosition(player)
+        local x, y, z, rz, nx, ny = unpack(p.pose)
+        local function visible(tx, ty, tz)
+            return geom.clear(px, py, pz + 0.5, tx, ty, tz) == true
+        end
+        local staticClear = true
+        if p.int == 0 and p.dim == 0 and geom.ready() then
+            local rest = p.shape.rest
+            if rest and not p.shape.standing and not p.shape.face then
+                staticClear = geometry.placementClear(
+                    rest,
+                    x,
+                    y,
+                    z + ((itemType(p.uname) or {}).modelz or 0),
+                    rz,
+                    nx,
+                    ny,
+                    visible
+                )
+            else
+                staticClear = visible(x, y, z + 0.08)
             end
         end
-        dropAt(player, spot or serverSpot(player))
-    end, { rate = 5 })
+        if not current(player, p) or getDistanceBetweenPoints3D(px, py, pz, x, y, z) > (p.opts.at and 6 or 5) then
+            return refuse(player, p)
+        end
+        local r = p.shape.rest
+        local radius = r
+                and math.sqrt(
+                    (math.abs(r[2]) + r[6] / 2) ^ 2 + (math.abs(r[3]) + r[7] / 2) ^ 2 + (math.abs(r[1]) + r[8]) ^ 2
+                )
+            or 1
+        local now = getTickCount()
+        for key, other in pairs(recentDrops) do
+            if now - other.at > 2500 then
+                recentDrops[key] = nil
+            elseif
+                other.item ~= p.item.id
+                and p.dim == other.dim
+                and p.int == other.int
+                and (x - other.x) ^ 2 + (y - other.y) ^ 2 + (z - other.z) ^ 2 < (radius + other.radius) ^ 2
+            then
+                staticClear = false
+            end
+        end
+        if clear ~= true or not staticClear then
+            if not p.opts.at and #p.avoid < 4 then
+                p.avoid[#p.avoid + 1] = { x, y }
+                p.pose, p.resolving = nil, nil
+                return search(player, p)
+            end
+            return refuse(player, p)
+        end
+        recentDrops[id] = { item = p.item.id, x = x, y = y, z = z, radius = radius, int = p.int, dim = p.dim, at = now }
+        endSearch(p)
+        p.commit(player, p, x, y, z, rz, nx, ny)
+    end, { rate = 24 })
 
     addEventHandler("onPlayerQuit", root, function()
-        if dropSpotPending[source] then
-            killTimer(dropSpotPending[source])
-            dropSpotPending[source] = nil
+        for _, p in pairs(pendingDrops) do
+            if p.player == source then
+                endSearch(p)
+            end
         end
     end)
 

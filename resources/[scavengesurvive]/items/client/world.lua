@@ -1,3 +1,4 @@
+-- luacheck: read globals getElementCollisionsEnabled
 -- World items as client-side objects with a name label, from the server's per-player sync deltas.
 -- ctx = { models, ammo, tent, clothes, geometry, cooking } from client/main.lua. A pitched TentPack is six objects
 -- (shared/logic/tent.lua) placed with upstream's SA-MP rotations as they are: SA-MP's CreateObject and MTA's
@@ -373,8 +374,8 @@ return function(ctx)
     local F = false
 
     -- a ray from the chest to a point; items and carried objects are passed through, anything else blocks it, and
-    -- so does a built defence other than the target's own model (ign): a motor that moved it aside moved it off the ray.
-    -- blocked, the blocking surface's z, that element, and the surface's x and y. Steps that run out count as
+    -- so does a built defence other than the target model (ign). A motor can move it off the ray.
+    -- Returns the blocking surface and its position. Steps that run out count as
     -- blocked with no surface.
     local function rayCast(sx, sy, sz, tx, ty, tz, ign)
         local own = ign
@@ -1335,38 +1336,41 @@ return function(ctx)
     -- A campfire or barbecue within reach of the local player (the hud's "Cook" hint), nil when none.
     local M = {}
 
-    -- true when no wall or map object lies between the player's chest and a drop spot at ground height z (items and
-    -- carried objects do not count, as for a pickup)
-    function M.dropSpotReachable(x, y, z)
-        local sx, sy, sz = getElementPosition(localPlayer)
-        sz = sz + 0.5
-        return rayClear(sx, sy, sz, x, y, z + 0.15) or rayClear(sx, sy, sz, x, y, z + 0.6)
-    end
-
-    -- The surface straight below a drop spot at ground height z (from 1 m over it to 2.5 m under it) when it is a
-    -- built defence (a ramp or floor): hz, nx, ny and its object, else nil. The server's world has no built
-    -- defences, so without this an item dropped on a ramp lands on the terrain under it. Loose items and carried
-    -- objects are passed through: the server lays the item on those itself.
-    function M.defenceSurfaceBelow(x, y, z)
-        local sz, ez = z + 1.0, z - 2.5
-        local ign
+    -- Ordinary map collision and built floors can support a drop. Loose items are handled by restPose.
+    function M.dropSurface(x, y, feet)
+        local top, bottom, ignore = feet + 1, feet - 2.5, nil
         for _ = 1, REACH_RAY_STEPS do
-            if sz <= ez then
-                return nil
+            if top <= bottom then
+                return
             end
-            local hit, _, _, hz, el, nx, ny = processLineOfSight(x, y, sz, x, y, ez, true, F, F, true, F, F, F, F, ign)
+            local hit, _, _, hz, el, nx, ny, nz = processLineOfSight(
+                x,
+                y,
+                top,
+                x,
+                y,
+                bottom,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                ignore
+            )
             if not hit then
-                return nil
+                return
             end
-            if el and defenceElements[el] then
-                return hz, nx or 0, ny or 0, el
+            if not el or defenceElements[el] or not (itemElements[el] or getElementAttachedTo(el)) then
+                if nz and nz >= 0.5 then
+                    return hz, nx, ny, el and defenceElements[el] and el
+                end
+                return
             end
-            if not (el and (itemElements[el] or getElementAttachedTo(el))) then
-                return nil
-            end
-            sz, ign = hz - 0.05, el
+            top, ignore = hz - 0.02, el
         end
-        return nil
     end
 
     -- the snack machines this client draws whose glass still holds: { { id, x, y, z, rz, int, dim } }

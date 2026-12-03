@@ -57,6 +57,7 @@
     <file src="client/models.lua"/>
     <file src="client/preview.lua"/>
     <file src="client/world.lua"/>
+    <file src="client/placement.lua"/>
     <file src="client/replace.fx"/>
     <file src="client/tint.fx"/>
     <file src="client/attach.lua"/>

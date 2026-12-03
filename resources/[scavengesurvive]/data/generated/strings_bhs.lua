@@ -685,6 +685,7 @@ return {
     ["Oil Drum"] ="Bure za ulje",
     Oilcan = "Kanta za ulje",
     ["No clear space nearby. Make room before removing this defence."] = "Nema slobodnog prostora u blizini. Napravi mjesta prije uklanjanja ove odbrane.",
+    ["No clear space to place this item."] = "Nema slobodnog prostora za ovaj predmet.",
     ["Only a door goes on the door"] = "Na vratni okvir ide samo vrata",
     ["Only a door goes on the trailer's door"] = "Na vrata prikolice idu samo vrata",
     ["Only metal defences can be welded on"] = "Mogu se zavariti samo metalne obrane",
