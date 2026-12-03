@@ -73,4 +73,4 @@ Vale 1 [Sucata](Scrap-Metal) numa Máquina de sucata, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Construção](Constructing), [Defesas](Defences), [Explosivos](Explosives), [Mobiliário](Furniture), [Teclados numéricos](Keypads), [Máquinas](Machines), [Armas corpo a corpo](Melee-Weapons), [Reparações e fechaduras](Repairing-and-Locks), [Ferramentas](Tools), [Árvores e madeira](Trees-and-Wood), [Bancada de trabalho](Workbench)
+[Construção](Constructing), [Contentores e sacos](Containers-and-Bags), [Defesas](Defences), [Painel do condutor](Drivers-Dashboard), [Explosivos](Explosives), [Mobiliário](Furniture), [Primeiros passos](Getting-Started), [Teclados numéricos](Keypads), [Máquinas](Machines), [Armas corpo a corpo](Melee-Weapons), [Reparações e fechaduras](Repairing-and-Locks), [Ferramentas](Tools), [Árvores e madeira](Trees-and-Wood), [Bancada de trabalho](Workbench)

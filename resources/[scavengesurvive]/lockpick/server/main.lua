@@ -196,7 +196,8 @@ wearBlade = function(session, result)
     local total = (tonumber(data.busts) or 0) + cost
     if total >= force.WEAR_MAX then
         exports.items:destroyItem(held.id, player, nil, "lock.bladeSpent")
-        toast(player, "SCREWDRIVERSPENT")
+        -- after the owner's own line ("Ignition forced", "Lock forced"), which would replace it at once
+        setTimer(toast, 3000, 1, player, "SCREWDRIVERSPENT")
         return
     end
     local nextData = {}
@@ -270,7 +271,9 @@ local function finish(player, result, code)
     end
     if session.kind == "force" then
         if isElement(player) then
-            wearBlade(session, result)
+            if not session.spec.keepBlade then
+                wearBlade(session, result)
+            end
             setPedAnimation(player, nil)
             triggerClientEvent(player, "lockpickEnded", player, result, code)
             triggerEvent("lockpickSessionEnded", player, session.spec.lockKey, result, {
@@ -447,7 +450,7 @@ function startSession(player, spec)
 end
 
 -- Forcing a lock with a Screwdriver (shared/logic/force.lua).
--- spec: { lockKey, level (1..4), title, element, x, y, z, tool (uname, "Screwdriver" unless given) }.
+-- spec: { lockKey, level (1..4), title, element, x, y, z, tool (uname, "Screwdriver" unless given), keepBlade }.
 -- Ends through lockpickSessionEnded like a pick, the result "forced", "spent" (the tip gave out first), "cancelled"
 -- or "invalid". Returns true, or false and BUSY, NO_TOOL, WALL.
 function startForce(player, spec)
