@@ -31,6 +31,7 @@ addEvent("weldCylinderHookRequested", true)
 addEvent("vehicleTowActionRequested", true) -- the list's "Remove tow bar" / "Untie rope" (server/towing.lua)
 addEvent("vehiclePushRequested", true) -- the list's "Push" at a vehicle's front or rear (server/push.lua)
 addEvent("vehiclePushEnded", true) -- "Stop pushing", or the pusher walked off
+addEvent("vehicleGhostsRequested", true) -- client/ghosts.lua started: send this player's ghosts (server/ghosts.lua)
 
 -- server to client / client-local
 addEvent("vehicleHoldStarted", true)
@@ -56,6 +57,7 @@ addEvent("vehicleRopeTieStarted", true) -- a Rope is tied to this hitch, its oth
 addEvent("customModelsChanged", false) -- fired by the model resources on every client (the tow bar's model)
 addEvent("vehiclePushStarted", true) -- the push was allowed (source: the vehicle); args: top speed m/s, +1/-1
 addEvent("vehiclePushStopped", true) -- the push is over (source: the player)
+addEvent("vehicleGhostsChanged", true) -- the lost-vehicle ghosts this player sees (server/ghosts.lua)
 addEvent("vehicleSpotsChanged", true) -- vehicle spawn points around a dev-level staff member on duty (server/overlay.lua)
 -- the ignition (server/ignition.lua, client/ignition.lua)
 addEvent("ignitionWorkRequested", true) -- client to server: the choice made ("wires", "bust", "start", "restore")

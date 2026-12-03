@@ -589,7 +589,11 @@ local function openBonnetVehicle()
     local px, py, pz = getElementPosition(localPlayer)
     local best, bestDist = nil, 5.5
     for _, veh in ipairs(getElementsByType("vehicle", root, true)) do
-        if getPedContactElement(localPlayer) ~= veh and exports.vehicles:hasBatteryBay(veh) then
+        if
+            not isElementLocal(veh)
+            and getPedContactElement(localPlayer) ~= veh
+            and exports.vehicles:hasBatteryBay(veh)
+        then
             local vx, vy, vz = getElementPosition(veh)
             local dist = getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz)
             if dist < bestDist then
@@ -678,7 +682,7 @@ local function nearBonnetHint(held)
     for _, veh in ipairs(getElementsByType("vehicle", root, true)) do
         local vx, vy, vz = getElementPosition(veh)
         local dist = getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz)
-        if dist < nearDist then
+        if dist < nearDist and not isElementLocal(veh) then
             nearVeh, nearDist = veh, dist
         end
     end
@@ -720,7 +724,11 @@ local function nearTrunkHint()
     for _, veh in ipairs(getElementsByType("vehicle", root, true)) do
         local vx, vy, vz = getElementPosition(veh)
         local dist = getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz)
-        if dist <= nearestDist and getElementDimension(veh) == getElementDimension(localPlayer) then
+        if
+            dist <= nearestDist
+            and getElementDimension(veh) == getElementDimension(localPlayer)
+            and not isElementLocal(veh)
+        then
             nearest, nearestDist = veh, dist
         end
     end

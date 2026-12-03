@@ -74,6 +74,12 @@ Como condutor de um carro, camião ou moto-quatro, dá um toque na tecla do trav
 - **Solto**: o veículo rola livremente por uma ladeira, como o GTA o faz.
 - **Nunca mexido**: um veículo em que ninguém mexeu mantém a retenção automática de um veículo vazio assente nas rodas, por isso não desliza.
 
+## Veículos perdidos {#lost-vehicles}
+
+Quando um veículo de que alguém tem a [Chave](Key) explode ou se afunda, fica um fantasma transparente dele no sítio onde se perdeu. Uma etiqueta por cima mostra o nome do veículo e o que aconteceu: *Destruído numa explosão há 3 h*, ou *Afundado há 2 d* (um afundado flutua na água por cima dos destroços). O fantasma não se pode tocar, conduzir nem usar, e passa-se através dele.
+
+Só o vê quem traz a chave: no inventário, nas mãos ou num saco que tenha vestido (uma chave deixada numa caixa, numa bagageira ou no chão não conta para ninguém). Vê-o durante uma sessão: logo, se estiver a jogar quando o veículo se perde, ou senão na próxima entrada. Morrer e reaparecer nessa sessão mantém-no, e depois da entrada seguinte desaparece. Um veículo para o qual nunca se fez uma chave não deixa fantasma. A staff de serviço vê todos os fantasmas dos últimos 30 dias, com o último condutor, quem tem a chave e os jogadores que estavam por perto.
+
 ## Sobreaquecimento {#overheating}
 A arma do Rhino sobreaquece. Uma barra de calor vermelha aparece na parte de baixo do ecrã enquanto o conduzes. Com o motor a trabalhar, cada tiro acrescenta 20 de calor, e o calor desce 10 por segundo em qualquer altura. Acima de 32 a barra diz *Overheating!*; acima de 40 uma explosão rebenta no veículo e o calor recomeça do zero, por isso dispara em rajadas curtas.
 

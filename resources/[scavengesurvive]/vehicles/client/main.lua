@@ -1,5 +1,8 @@
 -- Client-side vehicles: hold-action progress bars, cancel checks, the trailer hitch, walk-in doors and the /lock
 -- command.
+-- luacheck: globals getVehicleFuelCapPosition nearbyFuelCap nearFuelCap tryRefuel
+-- luacheck: read_globals getVehicleModelDummyPosition getVehicleEngineState
+-- luacheck: read_globals engineCoverFixed engineReachable engineCoverKind
 local vlogic
 do
     local f = fileOpen("shared/logic/vehicle.lua", true)
@@ -31,7 +34,7 @@ local REFUEL_ASK_WINDOW_MS = 1500
 -- A hold-action that one press of the interact key started goes on only while that key stays down: letting go cancels
 -- it, so a long job (taking a defence down, pouring petrol) can be stopped half done. An action that did not come
 -- from a fresh press (a menu pick, the body-part hold that waited out its own 500 ms) keeps its old rules. The key's
--- last press is noted from the key event; a start arriving later than HOLD_PRESS_WINDOW_MS after it was not this press's.
+-- last press is noted from the key event. A start arriving after HOLD_PRESS_WINDOW_MS did not come from that press.
 local HOLD_PRESS_WINDOW_MS = 450
 local lastInteractPress = -math.huge
 
@@ -151,6 +154,14 @@ local function fuelCapWorld(vehicle)
     return cx, cy, cz, off
 end
 
+function getVehicleFuelCapPosition(vehicle)
+    if not isElement(vehicle) or getElementType(vehicle) ~= "vehicle" then
+        return false
+    end
+    local x, y, z = fuelCapWorld(vehicle)
+    return x, y, z
+end
+
 -- The local player stands at vehicle's fuel cap, faces it and looks at it (hold: the looser limits while pouring).
 local function aimsAtFuelCap(vehicle, hold)
     if not isElement(vehicle) or getPedOccupiedVehicle(localPlayer) or isPedDead(localPlayer) then
@@ -182,7 +193,8 @@ function nearbyFuelCap()
     for _, v in ipairs(getElementsByType("vehicle", root, true)) do
         local vx, vy, vz = getElementPosition(v)
         if
-            getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz) < 9
+            not isElementLocal(v)
+            and getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz) < 9
             and getElementDimension(v) == getElementDimension(localPlayer)
             and aimsAtFuelCap(v, false)
         then
@@ -204,7 +216,8 @@ function nearFuelCap()
     for _, v in ipairs(getElementsByType("vehicle", root, true)) do
         local vx, vy, vz = getElementPosition(v)
         if
-            getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz) < 9
+            not isElementLocal(v)
+            and getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz) < 9
             and getElementDimension(v) == getElementDimension(localPlayer)
         then
             local cx, cy, cz = fuelCapWorld(v)
@@ -296,7 +309,7 @@ function nearbyTrailerDoor()
     end
     local px, py, pz = getElementPosition(localPlayer)
     for _, v in ipairs(getElementsByType("vehicle", root, true)) do
-        local spec = walkInDoor(v)
+        local spec = not isElementLocal(v) and walkInDoor(v)
         if spec then
             local hx, hy, hz
             if spec ~= true and spec.reach then

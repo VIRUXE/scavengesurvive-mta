@@ -413,6 +413,40 @@ CREATE TABLE IF NOT EXISTS `vehicle_events` (
   KEY `ix_vehicle_events_character` (`character_id`,`at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
+CREATE TABLE IF NOT EXISTS `vehicle_ghost_viewers` (
+  `ghost_id` int(11) NOT NULL,
+  `character_id` int(11) NOT NULL,
+  `shown_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`ghost_id`,`character_id`),
+  KEY `ix_vehicle_ghost_viewers_char` (`character_id`,`shown_at`),
+  CONSTRAINT `fk_vehicle_ghost_viewers_ghost` FOREIGN KEY (`ghost_id`) REFERENCES `vehicle_ghosts` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `vehicle_ghosts` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `vehicle_id` int(11) NOT NULL,
+  `type_uname` varchar(32) DEFAULT NULL,
+  `model` smallint(6) NOT NULL,
+  `x` float NOT NULL,
+  `y` float NOT NULL,
+  `z` float NOT NULL,
+  `rx` float NOT NULL DEFAULT 0,
+  `ry` float NOT NULL DEFAULT 0,
+  `rz` float NOT NULL DEFAULT 0,
+  `interior` tinyint(4) NOT NULL DEFAULT 0,
+  `dimension` int(11) NOT NULL DEFAULT 0,
+  `colors` varchar(255) DEFAULT NULL,
+  `key_code` int(11) DEFAULT NULL,
+  `reason` enum('exploded','sunk') NOT NULL,
+  `last_driver` varchar(64) DEFAULT NULL,
+  `nearby` text DEFAULT NULL,
+  `holders` text DEFAULT NULL,
+  `at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `ix_vehicle_ghosts_at` (`at`),
+  KEY `ix_vehicle_ghosts_vehicle` (`vehicle_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
 CREATE TABLE IF NOT EXISTS `vehicle_removals` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `vehicle_id` int(11) DEFAULT NULL,
@@ -2982,6 +3016,32 @@ BEGIN
   SET v_n = ROW_COUNT();
   COMMIT;
   SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('updated', CAST(v_n AS SIGNED)) AS payload;
+END//
+
+CREATE OR REPLACE PROCEDURE `vehicle_ghost_add`(
+  IN p_vehicle_id INT, IN p_type_uname VARCHAR(32), IN p_model SMALLINT,
+  IN p_x FLOAT, IN p_y FLOAT, IN p_z FLOAT, IN p_rx FLOAT, IN p_ry FLOAT, IN p_rz FLOAT,
+  IN p_interior TINYINT, IN p_dimension INT, IN p_colors VARCHAR(255), IN p_key_code INT,
+  IN p_reason VARCHAR(16), IN p_last_driver VARCHAR(64), IN p_nearby TEXT, IN p_holders TEXT,
+  IN p_viewers LONGTEXT)
+BEGIN
+  -- A lost keyed vehicle's ghost and who sees it, in one go. p_viewers: JSON array of {"char": id, "online": 0|1};
+  -- an online viewer is shown it in this session (shown_at now), an offline one at their next login (NULL).
+  DECLARE v_id INT;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  INSERT INTO vehicle_ghosts (vehicle_id, type_uname, model, x, y, z, rx, ry, rz, interior, dimension, colors,
+    key_code, reason, last_driver, nearby, holders)
+  VALUES (p_vehicle_id, p_type_uname, p_model, p_x, p_y, p_z, p_rx, p_ry, p_rz, p_interior, p_dimension, p_colors,
+    p_key_code, p_reason, p_last_driver, p_nearby, p_holders);
+  SET v_id = LAST_INSERT_ID();
+  INSERT IGNORE INTO vehicle_ghost_viewers (ghost_id, character_id, shown_at)
+    SELECT v_id, j.char_id, IF(j.online = 1, NOW(), NULL)
+    FROM JSON_TABLE(IFNULL(p_viewers, '[]'), '$[*]' COLUMNS (char_id INT PATH '$.char', online INT PATH '$.online')) j
+    WHERE j.char_id IS NOT NULL;
+  COMMIT;
+  SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('ghost_id', CAST(v_id AS SIGNED)) AS payload;
 END//
 
 CREATE OR REPLACE PROCEDURE `vehicle_parts_detached`(IN p_vehicle INT, IN p_damage LONGTEXT, IN p_items JSON)

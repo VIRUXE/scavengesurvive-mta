@@ -22,6 +22,7 @@
     <script src="client/pickup_bed.lua" type="client"/>
     <script src="client/tailgate.lua" type="client"/>
     <script src="client/push.lua" type="client"/>
+    <script src="client/ghosts.lua" type="client"/>
     <file src="shared/logic/vehicle.lua"/>
     <file src="shared/logic/lugnuts.lua"/>
     <file src="shared/logic/ignition.lua"/>
@@ -50,6 +51,7 @@
     <export function="getVehicleById" type="server"/>
     <export function="fillToCap" type="server"/>
     <export function="getVehicleFuel" type="server"/>
+    <export function="getVehicleIgnitionState" type="server"/>
     <export function="setVehicleFuel" type="server"/>
     <export function="flattenVehicleBattery" type="server"/>
     <export function="getVehicleLockState" type="server"/>
@@ -80,6 +82,7 @@
     <export function="tryTrailerDoor" type="client"/>
     <export function="tryGasMount" type="client"/>
     <export function="nearbyFuelCap" type="client"/>
+    <export function="getVehicleFuelCapPosition" type="client"/>
     <export function="tryRefuel" type="client"/>
     <export function="nearFuelCap" type="client"/>
     <export function="tripVehicleAlarm" type="server"/>

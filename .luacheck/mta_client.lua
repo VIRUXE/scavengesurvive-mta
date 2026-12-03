@@ -4,7 +4,7 @@ return { read_globals = {
     "dxDrawImage", "dxDrawImageSection", "dxDrawLine", "dxDrawLine3D", "dxDrawCircle", "dxGetTextWidth",
     "dxGetFontHeight", "dxGetTextSize", "dxCreateFont", "dxCreateRenderTarget", "dxSetRenderTarget",
     "dxSetBlendMode", "dxCreateTexture", "dxGetMaterialSize", "getScreenFromWorldPosition", "isLineOfSightClear",
-    "processLineOfSight", "getGroundPosition", "isElementStreamedIn", "guiCreateWindow", "guiCreateEdit",
+    "processLineOfSight", "getGroundPosition", "isElementStreamedIn", "isElementLocal", "guiCreateWindow", "guiCreateEdit",
     "guiCreateButton", "guiCreateLabel", "guiEditSetMasked", "guiGetText", "guiSetText", "guiSetVisible",
     "guiGetVisible", "guiSetInputMode", "guiSetInputEnabled", "guiWindowSetMovable", "guiWindowSetSizable",
     "guiSetProperty", "guiSetFont", "guiBringToFront", "guiSetEnabled", "addCommandHandler", "isChatBoxInputActive",
