@@ -325,6 +325,53 @@ addEventHandler("onPlayerJoin", root, function()
     checkBan(source)
 end)
 
+-- Download time: from onPlayerJoin until every running resource has started on that client (onPlayerResourceStart
+-- fires for server-only resources too, checked 2026-12-02). Kept on the player for the Discord join line and logged as
+-- session.loaded.
+local LOAD_KEY = "auth.loadS"
+local started = {} -- player -> { [resource] = true } until the download finished
+local function loadFinished(player)
+    for _, res in ipairs(getResources()) do
+        if not started[player][res] and getResourceState(res) == "running" then
+            return false
+        end
+    end
+    return true
+end
+
+addEventHandler("onPlayerJoin", root, function()
+    setElementData(source, LOAD_KEY, false, "local", "deny")
+    started[source] = {}
+end)
+
+addEventHandler("onPlayerResourceStart", root, function(res)
+    local mine = started[source]
+    if not mine then
+        return
+    end
+    mine[res] = true
+    if not loadFinished(source) then
+        return
+    end
+    started[source] = nil
+    local joined = joinedAt[source]
+    if joined then
+        local secs = math.floor((getTickCount() - joined) / 1000)
+        setElementData(source, LOAD_KEY, secs, "local", "deny")
+        log.event("session.loaded", { player = source, load_s = secs })
+    end
+end)
+
+addEventHandler("onPlayerQuit", root, function()
+    if started[source] and joinedAt[source] then
+        log.event("session.loadAbandoned", {
+            player = source,
+            after_s = math.floor((getTickCount() - joinedAt[source]) / 1000),
+        })
+    end
+    started[source] = nil
+end)
+
 -- An English text of shared/logic/email.lua in the dialog language: lang.textFor reads the session's language,
 -- which only exists after admit.
 local function trFor(player)
@@ -383,8 +430,8 @@ local function offerLanguage(player)
     triggerClientEvent(player, "authLanguageOffered", player, exports.data:languages())
 end
 
--- The join line (chat, Discord) waits for the language: it is only known once the account loads or the player
--- picks one. Once per connection.
+-- The join line (chat, Discord) waits until the player is admitted (login or registration passed). Once per
+-- connection.
 local function announceJoin(player, code)
     if getElementData(player, ANNOUNCED_KEY) == true then
         return
@@ -429,7 +476,6 @@ function prompt(player)
             return offerLanguage(player)
         end
         promptLang[player] = chosenLang[player] or row.lang
-        announceJoin(player, promptLang[player])
         if access.autoLoginAllowed(autoIpLogin, row, getPlayerIP(player), getPlayerSerial(player)) then
             pending[player] = true
             return accounts.loginTrusted(player, row, function(ok, code, account)
@@ -508,6 +554,7 @@ local function admit(player, account, isNew, method)
         is_new = isNew == true,
         msg = account.name .. " authenticated as account " .. account.id,
     })
+    announceJoin(player, account.lang or promptLang[player] or "en")
     triggerEvent("playerAuthenticated", player, account.id)
     finishReauth(player)
 end
