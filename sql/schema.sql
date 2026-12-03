@@ -567,9 +567,9 @@ CREATE TABLE IF NOT EXISTS `vehicles` (
   KEY `ix_vehicles_spawn` (`spawn_id`),
   KEY `fk_vehicles_trailer` (`trailer_id`),
   KEY `fk_vehicles_rope_tow` (`rope_tow_id`),
-  CONSTRAINT `fk_vehicles_rope_tow` FOREIGN KEY (`rope_tow_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_vehicles_spawn` FOREIGN KEY (`spawn_id`) REFERENCES `vehicle_spawns` (`id`) ON DELETE SET NULL,
-  CONSTRAINT `fk_vehicles_trailer` FOREIGN KEY (`trailer_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL
+  CONSTRAINT `fk_vehicles_trailer` FOREIGN KEY (`trailer_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_vehicles_rope_tow` FOREIGN KEY (`rope_tow_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `weapon_cache_points` (
@@ -1894,23 +1894,7 @@ BEGIN
 END//
 
 CREATE OR REPLACE PROCEDURE `game_log_write`(IN p_rows LONGTEXT)
-BEGIN
-  INSERT INTO game_log (at, level, resource, kind, account_id, character_id, vehicle_id, item_id, data)
-  SELECT FROM_UNIXTIME(jt.ms / 1000), jt.level, jt.resource, jt.kind, jt.account_id, jt.character_id,
-         jt.vehicle_id, jt.item_id, jt.data
-  FROM JSON_TABLE(p_rows, '$[*]' COLUMNS (
-    ms BIGINT PATH '$.ms',
-    level VARCHAR(5) PATH '$.level',
-    resource VARCHAR(32) PATH '$.resource',
-    kind VARCHAR(64) PATH '$.kind',
-    account_id INT PATH '$.account_id' NULL ON EMPTY,
-    character_id INT PATH '$.character_id' NULL ON EMPTY,
-    vehicle_id INT PATH '$.vehicle_id' NULL ON EMPTY,
-    item_id INT PATH '$.item_id' NULL ON EMPTY,
-    data LONGTEXT FORMAT JSON PATH '$.data'
-  )) jt;
-  SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('n', CAST(ROW_COUNT() AS SIGNED)) AS payload;
-END//
+BEGIN INSERT INTO game_log (at, level, resource, kind, account_id, character_id, vehicle_id, item_id, data) SELECT FROM_UNIXTIME(jt.ms / 1000), jt.level, jt.resource, jt.kind, jt.account_id, jt.character_id, jt.vehicle_id, jt.item_id, jt.data FROM JSON_TABLE(p_rows, '$[*]' COLUMNS (ms BIGINT PATH '$.ms', level VARCHAR(5) PATH '$.level', resource VARCHAR(32) PATH '$.resource', kind VARCHAR(64) PATH '$.kind', account_id INT PATH '$.account_id' NULL ON EMPTY, character_id INT PATH '$.character_id' NULL ON EMPTY, vehicle_id INT PATH '$.vehicle_id' NULL ON EMPTY, item_id INT PATH '$.item_id' NULL ON EMPTY, data LONGTEXT FORMAT JSON PATH '$.data')) jt; SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('n', CAST(ROW_COUNT() AS SIGNED)) AS payload; END//
 
 CREATE OR REPLACE PROCEDURE `gas_bottle_mount`(IN p_vehicle_id INT, IN p_item_id INT, IN p_slot VARCHAR(1), IN p_char_id INT)
 BEGIN
@@ -2764,9 +2748,14 @@ BEGIN
   END IF;
 END//
 
--- Recorder chunks (replay/server/recorder.lua): p_rows is toJSON's "[[{id, ago, n, data}, ...]]"; "ago" is the age of the
--- chunk's first sample in milliseconds, so the game server and the database need no shared clock. The data is the
--- chunk's JSON text, stored compressed.
+CREATE OR REPLACE PROCEDURE `replay_chunks`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3))
+BEGIN
+  SELECT CAST(UNIX_TIMESTAMP(t0) * 1000 AS SIGNED) AS t0_ms, n, CAST(UNCOMPRESS(data) AS CHAR) AS data
+  FROM replay_chunk
+  WHERE char_id = p_char_id AND t0 >= p_from - INTERVAL 40 SECOND AND t0 <= p_to
+  ORDER BY t0;
+END//
+
 CREATE OR REPLACE PROCEDURE `replay_chunk_save`(IN p_rows JSON)
 BEGIN
   DECLARE v_n INT DEFAULT 0;
@@ -2783,19 +2772,23 @@ BEGIN
   SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('saved', CAST(v_n AS SIGNED)) AS payload;
 END//
 
--- Recorder chunks of one character that overlap [p_from, p_to]: t0 as unix milliseconds, n, the JSON text
-CREATE OR REPLACE PROCEDURE `replay_chunks`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3))
+CREATE OR REPLACE PROCEDURE `replay_events`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3),
+  IN p_radius FLOAT, IN p_limit INT)
 BEGIN
-  SELECT CAST(UNIX_TIMESTAMP(t0) * 1000 AS SIGNED) AS t0_ms, n, CAST(UNCOMPRESS(data) AS CHAR) AS data
-  FROM replay_chunk
-  WHERE char_id = p_char_id AND t0 >= p_from - INTERVAL 40 SECOND AND t0 <= p_to
-  ORDER BY t0;
+  CALL replay_trail_cells(p_char_id, p_from, p_to, p_radius, 1);
+  SELECT e.id, CAST(UNIX_TIMESTAMP(e.at) * 1000 AS SIGNED) AS t_ms, e.kind, e.char_id, e.other_char_id, e.account_id,
+    e.item_id, e.vehicle_id, e.x, e.y, e.z, e.interior, e.dimension, CAST(e.data AS CHAR) AS data
+  FROM replay_event e
+  WHERE e.at >= p_from AND e.at <= p_to
+    AND (e.char_id = p_char_id OR e.other_char_id = p_char_id
+      OR (e.x IS NOT NULL AND e.kind NOT LIKE 'chat.%' AND e.kind NOT LIKE 'session.%' AND EXISTS (
+        SELECT 1 FROM replay_cells c
+        WHERE c.cx = FLOOR(e.x / p_radius) AND c.cy = FLOOR(e.y / p_radius) AND c.tb = FLOOR(UNIX_TIMESTAMP(e.at) / 10))))
+  ORDER BY e.at, e.id
+  LIMIT p_limit;
+  DROP TEMPORARY TABLE IF EXISTS replay_cells;
 END//
 
--- Events for replay (replay/server/events.lua mirrors the game log into it, tools/replay_import_log.py backfills it):
--- p_rows is "[[{ago | at, kind, char, other, account, item, vehicle, x, y, z, int, dim, sig, data}, ...]]". "at" is
--- an absolute 'YYYY-MM-DD HH:MM:SS' (the importer), "ago" milliseconds before now (the live mirror). "sig" is the first
--- 16 hex digits of the md5 of the log line, so the same line arriving twice is kept once.
 CREATE OR REPLACE PROCEDURE `replay_event_save`(IN p_rows JSON)
 BEGIN
   DECLARE v_n INT DEFAULT 0;
@@ -2817,28 +2810,6 @@ BEGIN
   SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('saved', CAST(v_n AS SIGNED)) AS payload;
 END//
 
--- Events in [p_from, p_to]: everything the character did or had done to it, and what other characters did near the
--- character's trail at that moment (within about p_radius metres and 10 s), at most p_limit rows, oldest first
-CREATE OR REPLACE PROCEDURE `replay_events`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3),
-  IN p_radius FLOAT, IN p_limit INT)
-BEGIN
-  CALL replay_trail_cells(p_char_id, p_from, p_to, p_radius, 1);
-  SELECT e.id, CAST(UNIX_TIMESTAMP(e.at) * 1000 AS SIGNED) AS t_ms, e.kind, e.char_id, e.other_char_id, e.account_id,
-    e.item_id, e.vehicle_id, e.x, e.y, e.z, e.interior, e.dimension, CAST(e.data AS CHAR) AS data
-  FROM replay_event e
-  WHERE e.at >= p_from AND e.at <= p_to
-    AND (e.char_id = p_char_id OR e.other_char_id = p_char_id
-      OR (e.x IS NOT NULL AND e.kind NOT LIKE 'chat.%' AND e.kind NOT LIKE 'session.%' AND EXISTS (
-        SELECT 1 FROM replay_cells c
-        WHERE c.cx = FLOOR(e.x / p_radius) AND c.cy = FLOOR(e.y / p_radius) AND c.tb = FLOOR(UNIX_TIMESTAMP(e.at) / 10))))
-  ORDER BY e.at, e.id
-  LIMIT p_limit;
-  DROP TEMPORARY TABLE IF EXISTS replay_cells;
-END//
-
--- Other characters whose 2 s trail was near the character's (about p_radius metres, 10 s) during [p_from, p_to]:
--- id, name, skin, account level and id, how many trail points, first and last such moment (unix ms). Busiest first,
--- at most 24.
 CREATE OR REPLACE PROCEDURE `replay_nearby`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3), IN p_radius FLOAT)
 BEGIN
   CALL replay_trail_cells(p_char_id, p_from, p_to, p_radius, 1);
@@ -2855,7 +2826,6 @@ BEGIN
   DROP TEMPORARY TABLE IF EXISTS replay_cells;
 END//
 
--- The 2 s trail (character_track) of one character in [p_from, p_to], unix milliseconds
 CREATE OR REPLACE PROCEDURE `replay_track`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3))
 BEGIN
   SELECT CAST(UNIX_TIMESTAMP(at) * 1000 AS SIGNED) AS t_ms, x, y, z, interior, dimension, vehicle, vehicle_seat
@@ -2864,10 +2834,6 @@ BEGIN
   ORDER BY at;
 END//
 
--- The 2 s trail of a character as a set of grid cells: every trail point puts its own cell and the eight around it
--- (cells are p_radius metres wide) into the memory table `p_table`, with its time in 10 s buckets (and the bucket on
--- either side) when p_timed. A thing counts as near the trail when its own cell (and bucket) is in the table, which
--- is an index lookup instead of a distance test per pair: the pair tests took seconds on a 20 minute range.
 CREATE OR REPLACE PROCEDURE `replay_trail_cells`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3),
   IN p_radius FLOAT, IN p_timed TINYINT)
 BEGIN
@@ -2883,10 +2849,6 @@ BEGIN
     WHERE s.char_id = p_char_id AND s.at BETWEEN p_from - INTERVAL 10 SECOND AND p_to + INTERVAL 10 SECOND;
 END//
 
--- Positioned world rows of items (ground items, defences, tents, anything with a place and no holder) that existed at
--- some moment of [p_from, p_to] near the character's trail (the cell grid of replay_trail_cells, any time): one row
--- per version, from the system-versioned history of `items` (kept 14 days by ev_item_history). t_on_ms / t_off_ms
--- are unix milliseconds; t_off_ms is NULL for a row still current.
 CREATE OR REPLACE PROCEDURE `replay_world`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3),
   IN p_radius FLOAT, IN p_limit INT)
 BEGIN
@@ -3381,10 +3343,6 @@ END//
 CREATE OR REPLACE TRIGGER items_world_pos_update AFTER UPDATE ON items FOR EACH ROW
 BEGIN
   IF NEW.x IS NULL THEN
-CREATE OR REPLACE EVENT `game_log_prune` ON SCHEDULE EVERY 1 HOUR STARTS '2026-11-29 19:00:01' ON COMPLETION NOT PRESERVE ENABLE DO BEGIN
-  DELETE FROM game_log WHERE at < NOW() - INTERVAL 90 DAY LIMIT 50000;
-END//
-
     IF OLD.x IS NOT NULL THEN
       DELETE FROM world_items_pos WHERE item_id = NEW.id;
     END IF;
@@ -3406,5 +3364,7 @@ CREATE OR REPLACE EVENT `ev_replay_purge` ON SCHEDULE EVERY 1 DAY STARTS '2026-1
   DELETE FROM replay_chunk WHERE t0 < NOW() - INTERVAL 14 DAY;
   DELETE FROM replay_event WHERE at < NOW() - INTERVAL 30 DAY;
 END//
+
+CREATE OR REPLACE EVENT `game_log_prune` ON SCHEDULE EVERY 1 HOUR STARTS '2026-11-29 19:05:10' ON COMPLETION NOT PRESERVE ENABLE DO DELETE FROM game_log WHERE at < NOW() - INTERVAL 90 DAY LIMIT 50000//
 
 DELIMITER ;
