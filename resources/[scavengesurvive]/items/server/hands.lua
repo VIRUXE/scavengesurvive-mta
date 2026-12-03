@@ -1780,6 +1780,18 @@ return function(ctx)
         nextDrop = nextDrop + 1
         local loot = getResourceFromName("loot")
         local rest = loot and getResourceState(loot) == "running" and exports.loot:restData(uname)
+        if rest and not opts.at and not opts.below then
+            -- The item lies with its depth along the line to the player: a long one (a gate, a workbench) set 1 m
+            -- ahead reached back past the player into whatever stood behind them. Its near edge stays in front.
+            local reach = rest[7] / 2 + math.abs(rest[3]) + 0.35
+            if reach > (opts.ahead or 1) then
+                local copy = {}
+                for k, v in pairs(opts) do
+                    copy[k] = v
+                end
+                copy.ahead, opts = reach, copy
+            end
+        end
         local pending = {
             id = nextDrop,
             player = player,
