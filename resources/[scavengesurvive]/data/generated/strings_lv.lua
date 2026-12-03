@@ -740,6 +740,7 @@ return {
     ["Night Vision"] = "Nakts redze",
     ["No Generator within 15 metres of the inlet"] = "15 metru attālumā no ievada nav ģeneratora",
     ["No clear space nearby. Make room before removing this defence."] ="Apkārt nav brīvas vietas. Atbrīvo vietu, pirms noņem šo aizsargbarjeru.",
+    ["No clear space to place this item."] = "Nav brīvas vietas, kur nolikt šo priekšmetu.",
     ["No fuel? Fill a Petrol Can at a petrol station pump, then pour it in at the side of the car."] = "Nav degvielas? Piepildi Benzīna kannu pie degvielas uzpildes stacijas sūkņa, tad ielej to bākā auto sānos.",
     ["No key"] = "Bez atslēgas",
     ["No key. With a Lock Pick Kit or a Screwdriver in hand, hold the engine key to work on the ignition"] = "Nav atslēgas. Ar atslēdznieka komplektu vai Skrūvgriezi rokā turi dzinēja taustiņu, lai strādātu pie aizdedzes",

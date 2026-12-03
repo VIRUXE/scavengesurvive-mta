@@ -188,6 +188,7 @@ hands = loadFile("server/hands.lua")({
     net = net,
     state = state,
     geometry = geometry,
+    small = small,
     ammo = ammo,
     liquids = liquids,
     apparel = apparel,
@@ -783,9 +784,9 @@ function forgetWorldItem(itemId)
     end
 end
 
-function dropHeld(player)
+function dropHeld(player, action)
     if hands and hands.dropHeld then
-        return hands.dropHeld(player)
+        return hands.dropHeld(player, { action = action })
     end
     return false
 end

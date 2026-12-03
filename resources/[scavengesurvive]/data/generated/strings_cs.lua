@@ -732,6 +732,7 @@ return {
     ["Oil Drum"] = "Sud od oleje",
     Oilcan = "Olejnička",
     ["No clear space nearby. Make room before removing this defence."] = "Poblíž není volné místo. Než tuto obranu odstraníš, udělej místo.",
+    ["No clear space to place this item."] = "Pro položení tohoto předmětu tu není volné místo.",
     ["Only whoever built this frame can open or close its roof"] = "Střechu tohoto rámu může otevřít nebo zavřít jen ten, kdo ho postavil",
     ["Open or close the roof from below it"] = "Střechu otevírej nebo zavírej zespodu",
     ["Picking the door lock"] = "Otevírání zámku dveří",

@@ -1,3 +1,4 @@
+-- luacheck: globals pickupCandidates canCarryWorldItem
 -- Client entry: the item model resolver is shared by the world objects and the bone attachments; the inventory
 -- list is UI only. The modules are read from the downloaded files in the order the <script> lines used to have.
 local function loadModule(path)
@@ -247,67 +248,13 @@ addEventHandler("treatmentStopped", localPlayer, function()
     end
 end)
 
--- A drop: the server has no bounding boxes, so it asks here for the first spot around the player that no vehicle's
--- box and no other world item's box (each plus a margin) holds and no wall hides, and drops there
--- (server/hands.lua, itemDropSpotChosen)
-local function insideElement(el, px, py, pz, margin)
-    local box = getElementType(el) == "object" and models.bounds or getElementBoundingBox
-    local minX, minY, minZ, maxX, maxY, maxZ = box(el)
-    if not minX then
-        return false
-    end
-    local ex, ey, ez = getElementPosition(el)
-    local ox, oy, oz = px - ex, py - ey, pz - ez
-    local m = getElementMatrix(el)
-    local lx = ox * m[1][1] + oy * m[1][2] + oz * m[1][3]
-    local ly = ox * m[2][1] + oy * m[2][2] + oz * m[2][3]
-    local lz = ox * m[3][1] + oy * m[3][2] + oz * m[3][3]
-    return geometry.insideBox(lx, ly, lz, minX, minY, minZ, maxX, maxY, maxZ, margin)
-end
-
-addEventHandler("itemDropSpotRequested", localPlayer, function(removalId)
-    local x, y, z = getElementPosition(localPlayer)
-    local _, _, rz = getElementRotation(localPlayer)
-    local dz = z - 0.9
-    local vehicles = {}
-    for _, veh in ipairs(getElementsByType("vehicle", root, true)) do
-        local vx, vy, vz = getElementPosition(veh)
-        if (vx - x) ^ 2 + (vy - y) ^ 2 + (vz - z) ^ 2 <= 225 then
-            vehicles[#vehicles + 1] = veh
-        end
-    end
-    local items = world.itemObjectsNear(x, y, dz, 5)
-    -- a spot over a built ramp or floor lies on it: that defence's box (a ramp's covers the whole wedge) does not
-    -- block it, and the spot is tested at the surface's height, which the server's world does not have
-    local surface
-    local function blocked(cx, cy)
-        local sz, snx, sny, floor = world.defenceSurfaceBelow(cx, cy, dz)
-        local gz = sz or dz
-        for _, veh in ipairs(vehicles) do
-            if insideElement(veh, cx, cy, gz, 0.3) then
-                return true
-            end
-        end
-        for _, obj in ipairs(items) do
-            if obj ~= floor and insideElement(obj, cx, cy, gz, 0.2) then
-                return true
-            end
-        end
-        if not world.dropSpotReachable(cx, cy, gz) then
-            return true
-        end
-        surface = sz and { sz, snx, sny } or nil
-        return false
-    end
-    local cx, cy = geometry.freeSpot(x, y, rz, 1.0, blocked)
-    if removalId then
-        triggerServerEvent("defenceRemovalSpotChosen", localPlayer, removalId, cx, cy)
-    elseif cx and surface then
-        triggerServerEvent("itemDropSpotChosen", localPlayer, cx, cy, surface[1], surface[2], surface[3])
-    else
-        triggerServerEvent("itemDropSpotChosen", localPlayer, cx, cy)
-    end
-end)
+loadModule("client/placement.lua")({
+    world = world,
+    geometry = geometry,
+    models = models,
+    attach = attach,
+    small = small,
+})
 
 -- Actions exposed to the HUD interaction chooser.
 -- uname: what the player holds (the hud passes it); a Hammer's entries build a defence lying unbuilt

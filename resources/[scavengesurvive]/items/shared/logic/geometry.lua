@@ -137,6 +137,64 @@ function geometry.insideBox(lx, ly, lz, minX, minY, minZ, maxX, maxY, maxZ, marg
         and lz <= maxZ + margin
 end
 
+-- Probe the mesh's rest bounds in its final yaw and slope. Check reach to the lower and upper
+-- corners as well as the centre. The client also sweeps rows of overlapping spheres through
+-- the volume. The low probes sit 3 to 6 cm above the underside: the pose the server lays an item
+-- in can tilt a few millimetres away from the floor the client measured, and a probe right at the
+-- underside then grazes the floor and refuses every spot for a thin item (a flashlight, a mask).
+function geometry.placementClear(rest, x, y, z, rz, nx, ny, visible, occupied, overlaps)
+    local r = math.rad(rz)
+    local m = geometry.tilt({
+        { math.cos(r), math.sin(r), 0 },
+        { -math.sin(r), math.cos(r), 0 },
+        { 0, 0, 1 },
+        { x, y, z },
+    }, nx, ny)
+    local function point(lx, ly, lz)
+        return x + lx * m[1][1] + ly * m[2][1] + lz * m[3][1],
+            y + lx * m[1][2] + ly * m[2][2] + lz * m[3][2],
+            z + lx * m[1][3] + ly * m[2][3] + lz * m[3][3]
+    end
+    local cx, cy, w, d, h = rest[2], rest[3], rest[6], rest[7], rest[8]
+    local bottom = -rest[1] + math.min(0.06, math.max(0.03, h * 0.5))
+    if overlaps then
+        local mx, my, mz = point(cx, cy, -rest[1] + h / 2)
+        if overlaps(mx, my, mz, m, w / 2, d / 2, h / 2) then
+            return false
+        end
+    end
+    h = math.max(-rest[1] + h, bottom + 0.02) - bottom
+    if not visible(point(cx, cy, bottom + h / 2)) then
+        return false
+    end
+    for _, side in ipairs({ -0.5, 0.5 }) do
+        for _, edge in ipairs({ -0.5, 0.5 }) do
+            local lx, ly = cx + side * w, cy + edge * d
+            if not visible(point(lx, ly, bottom)) or not visible(point(lx, ly, bottom + h)) then
+                return false
+            end
+        end
+    end
+    if occupied then
+        local cols, rows = math.max(1, math.ceil(w / 0.3)), math.max(1, math.ceil(d / 0.3))
+        local radius = math.max(0.035, math.sqrt((w / cols) ^ 2 + (d / rows) ^ 2) * 0.65)
+        local layers = math.max(1, math.ceil(h / radius))
+        for i = 1, cols do
+            for j = 1, rows do
+                local lx, ly = cx + ((i - 0.5) / cols - 0.5) * w, cy + ((j - 0.5) / rows - 0.5) * d
+                for k = 1, layers do
+                    local lz = bottom + radius + (k - 1) * math.max(0, h - 2 * radius) / math.max(1, layers - 1)
+                    local wx, wy, wz = point(lx, ly, lz)
+                    if occupied(wx, wy, wz, radius) then
+                        return false
+                    end
+                end
+            end
+        end
+    end
+    return true
+end
+
 -- The drop spots around (x, y), in the order they are tried: the heading first, then 30 degrees to either side in
 -- turn, at the asked distance and then farther out
 geometry.DROP_SCALES = { 1, 1.6, 2.2 }

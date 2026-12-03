@@ -216,6 +216,7 @@ return function(ctx)
         DEFENCE_REMOVED = "Defence removed",
         DEFENCE_NO_DROP_SPACE = "No clear space nearby. Make room before removing this defence.",
         DEFENCE_CHANGED = "The defence changed while you worked on it. Try again.",
+        ITEM_NO_DROP_SPACE = "No clear space to place this item.",
         ITEM_WALL_BLOCKED = "Blocked by a wall. Move around to reach the item.",
         DEFENCE_FRONT = "You can only remove a defence from the inside",
         DEFENCE_NOT_OWNER = "Only whoever built this frame can open or close its roof",
@@ -398,9 +399,8 @@ return function(ctx)
         return string.format("[%02d]%s", t and t.size or 1, name)
     end
 
-    -- Use acts on an item that is not in hand only for these (server/use.lua, the `fromHand == false` paths): food is
-    -- eaten, Clothes change, a Note is read, a Locator traces, a HerpDerp is played. Everything else (drinks, treatments,
-    -- tools, explosives, the phone) needs to be Equipped first and is used with the interact key, so it gets no Use row.
+    -- Only these types and food handle Use from the inventory (server/use.lua).
+    -- Other items are equipped and used with the interact key.
     local INVENTORY_USABLE = { Clothes = true, Note = true, Locator = true, HerpDerp = true, ComboPadlock = true }
     local function usableFromInventory(uname, t)
         return INVENTORY_USABLE[uname] == true or (t ~= nil and t.category == "food")

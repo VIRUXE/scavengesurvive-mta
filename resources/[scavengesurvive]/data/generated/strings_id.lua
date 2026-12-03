@@ -732,6 +732,7 @@ return {
     ["Oil Drum"] = "Drum Minyak",
     Oilcan = "Kaleng Oli",
     ["No clear space nearby. Make room before removing this defence."] = "Tidak ada ruang kosong di dekat sini. Kosongkan tempat sebelum melepas pertahanan ini.",
+    ["No clear space to place this item."] = "Tidak ada ruang kosong untuk meletakkan barang ini.",
     ["Only a door goes on the door"] = "Hanya pintu yang bisa dipasang di pintu",
     ["Only a door goes on the trailer's door"] = "Hanya pintu yang bisa dipasang di pintu trailer",
     ["Only metal defences can be welded on"] = "Hanya pertahanan logam yang bisa dilas",

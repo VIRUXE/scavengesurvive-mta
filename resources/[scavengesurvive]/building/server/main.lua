@@ -592,7 +592,7 @@ end
 addEventHandler("onPlayerQuit", root, function()
     clearRemovalSpot(source)
 end)
-net.handler("defenceRemovalSpotChosen", function(player, id, x, y)
+net.handler("defenceRemovalSpotChosen", function(player, id, x, y, z, nx, ny)
     local pending = clearRemovalSpot(player)
     if not pending or id ~= pending.id then
         return
@@ -603,6 +603,13 @@ net.handler("defenceRemovalSpotChosen", function(player, id, x, y)
         or type(y) ~= "number"
         or x ~= x
         or y ~= y
+        or type(z) ~= "number"
+        or not (z >= pz - 4 and z <= pz + 2)
+        or type(nx) ~= "number"
+        or type(ny) ~= "number"
+        or nx ~= nx
+        or ny ~= ny
+        or nx * nx + ny * ny > 1.001
         or (x - px) ^ 2 + (y - py) ^ 2 < 0.4
         or (x - px) ^ 2 + (y - py) ^ 2 > 6.6
     then
@@ -628,7 +635,7 @@ net.handler("defenceRemovalSpotChosen", function(player, id, x, y)
     then
         return toast(player, "DEFENCE_NO_DROP_SPACE")
     end
-    pending.finish(x, y, pz - 0.9)
+    pending.finish(x, y, z, nx, ny)
 end, { rate = 5 })
 
 function removeDefence(player, itemId)
@@ -689,18 +696,18 @@ function removeDefence(player, itemId)
                     end
                 end
             end, 3000, 1)
-            pending.finish = function(x, y, z)
-                local _, _, _, rz = defences.unbuild(t.defence, curSt, cur.x, cur.y, cur.z, cur.rz)
+            local _, _, _, rz = defences.unbuild(t.defence, curSt, cur.x, cur.y, cur.z, cur.rz)
+            pending.finish = function(x, y, z, nx, ny)
                 curData.defence = nil
                 curData.keypad = nil
                 curData.passcode = nil
                 -- Compare the original row so a concurrent move/removal cannot overwrite a newer state. x, y, z are
                 -- 32-bit FLOAT columns: an exact = never matches the value read back, so they compare within 1 cm.
                 db.exec(
-                    "UPDATE items SET x = ?, y = ?, z = ?, rz = ?, data = ? WHERE id = ? "
+                    "UPDATE items SET x = ?, y = ?, z = ?, rz = ?, ground_nx = ?, ground_ny = ?, data = ? WHERE id = ? "
                         .. "AND ABS(x - ?) < 0.01 AND ABS(y - ?) < 0.01 AND ABS(z - ?) < 0.01 AND data = ? "
                         .. "AND holder_char_id IS NULL AND container_id IS NULL",
-                    { x, y, z, rz, encodeData(curData), cur.id, cur.x, cur.y, cur.z, cur.data },
+                    { x, y, z, rz, nx, ny, encodeData(curData), cur.id, cur.x, cur.y, cur.z, cur.data },
                     function(ok, _, affected)
                         if not ok or affected ~= 1 then
                             if isElement(pl) then
@@ -727,7 +734,14 @@ function removeDefence(player, itemId)
                     end
                 )
             end
-            triggerClientEvent(pl, "itemDropSpotRequested", pl, cur.id)
+            triggerClientEvent(
+                pl,
+                "itemDropSpotRequested",
+                pl,
+                cur.id,
+                false,
+                { uname = cur.type_uname, rest = exports.loot:restData(cur.type_uname), rz = rz }
+            )
         end, distance)
     end, { player = player })
 end
