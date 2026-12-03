@@ -38,10 +38,15 @@ local HINTS = {
     TYRES_HUB = "The wheel is off. Pick up a spare Wheel and put it down beside the hub with [N]. Then hold the %s and press [F].",
     TYRES_PLACE = "Stand beside the empty hub and press [N] to put the wheel on the ground.",
     TYRES_FIT = "Press [F] beside the empty hub. Click a nut and hold the mouse button until it is on. Do all 6.",
-    FUEL_POUR = "Stand at the front or side of the truck and press [F]. Stay still while it fills.",
+    FUEL_POUR = "Stand on the left, just behind the driver's door and ahead of the rear wheel. Face and look at the fuel cap. Hold [F] and stay still.",
     START_ENTER = "Get in the truck: stand by the driver's door and press [F].",
     START_EMPTY = "Put down what you hold with [N]. Then get in the truck: stand by the driver's door and press [F].",
-    START_KEY = "Tap [Y] to turn the key. Then hold [Y] until the engine starts.",
+    START_EXIT_TOOL = "Get out with [F] and get the %s.",
+    START_EXIT_SEAT = "Get out with [F], then get in from the driver's side.",
+    START_INTACT = "There is no key. Hold [Y] and choose to hotwire or force the ignition barrel.",
+    START_FORCED = "Hold [Y] with the %s in hand to start the engine.",
+    START_TWIST = "Hold [Y] to twist the wires. Try again if they only spark.",
+    START_TWIST_MENU = "Hold [Y] and choose '%s'. Try again if the wires only spark.",
     DRIVE = "Hold [W] to drive forward.",
 }
 -- a tip for the toast the game just showed, when a newcomer is likely to need more than the toast says
@@ -228,9 +233,13 @@ local function shownHint()
 end
 
 local function hintText()
-    local fmt = HINTS[shownHint()]
+    local key = shownHint()
+    local fmt = HINTS[key]
     if not fmt then
         return ""
+    end
+    if key == "START_TWIST_MENU" then
+        return lang.format(fmt, lang.text("Twist the wires to start"))
     end
     return tool and lang.format(fmt, lang.itemName(tool)) or lang.text(fmt)
 end
@@ -410,9 +419,11 @@ local function targetFor()
     if not v then
         return
     end
-    if stage <= 2 or stage == 4 then
+    if stage <= 2 then
         local x, y, z = atComponent(v, "bonnet_dummy", 0, 2.4, 0.6)
         return x, y, z
+    elseif hint == "FUEL_POUR" then
+        return exports.vehicles:getVehicleFuelCapPosition(v)
     elseif stage == 3 and hint ~= "TYRES_ENGINE_OFF" then
         -- a hub stands empty and no spare lies at it yet: the arrow shows where a spare is
         if shownHint() == "TYRES_HUB" and not spareAtHub then
@@ -424,7 +435,7 @@ local function targetFor()
         return nearestWheel(v, function(state)
             return state ~= 0
         end)
-    elseif stage == 5 and hint ~= "START_KEY" then
+    elseif hint == "START_ENTER" or hint == "START_EMPTY" or hint == "START_EXIT_SEAT" then
         return atComponent(v, "door_lf_dummy", -1.2, 0.4, 0.4)
     end
 end

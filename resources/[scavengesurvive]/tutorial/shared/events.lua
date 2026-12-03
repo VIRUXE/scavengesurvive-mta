@@ -10,9 +10,11 @@ addEvent("vehicleTransientSpawned", false)
 
 -- client to server (handlers registered with net.handler)
 addEvent("tutorialStateRequested", true) -- the client script started: is this player in the tutorial?
+addEvent("tutorialRoomReady", true) -- client streamed the room and hit its floor
 
 -- server to client / client-local
 addEvent("tutorialCompleted", true)
+addEvent("tutorialRoomPrepare", true)
 addEvent("tutorialStarted", true)
 addEvent("tutorialEnded", true)
 addEvent("tutorialStepChanged", true) -- the step the player is on: index, hint key, the item the hint names

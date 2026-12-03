@@ -76,9 +76,12 @@ return function(ctx)
             -- a burst tyre comes off as the flat twin of the vehicle's wheel style
             local model = getElementModel(vehicle)
             local uname = wheels.itemFor(model, tires[wheel] == 1, getVehicleType(vehicle) == "Automobile")
+            local int, dim = getElementInterior(player), getElementDimension(player)
+            local room = getElementData(player, "tutorial.room")
+            local floor = type(room) == "table" and int == 0 and dim == room.dim and room.z or z - 0.8
             db.exec(
                 "INSERT INTO items (type_uname, x, y, z, rz, interior, dimension) VALUES (?, ?, ?, ?, 0, ?, ?)",
-                { uname, x, y, z - 0.8, getElementInterior(player), getElementDimension(player) },
+                { uname, x, y, floor, int, dim },
                 function(ok, _, _, id)
                     if ok and isElement(vehicle) then
                         fitted()
