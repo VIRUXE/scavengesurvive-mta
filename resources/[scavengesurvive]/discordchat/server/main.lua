@@ -136,6 +136,11 @@ addEventHandler("playerJoinAnnounced", root, function(code)
     local langName = exports.data:languageName(code)
     for _, channel in ipairs({ getJoinPartChannel(), getInGameChatChannel() }) do
         local payload = logic.joinPayload(name, channel, langName)
+        -- seconds from connect to every client resource running (auth's auth.loadS); absent if still loading
+        local loadS = getElementData(source, "auth.loadS")
+        if payload and type(loadS) == "number" then
+            payload.load = loadS
+        end
         if payload then
             call(res, "send", "player.join", payload)
         end
@@ -145,6 +150,10 @@ end)
 addEventHandler("onPlayerQuit", root, function(quitType, reason, responsible)
     local res = bridge()
     if not res then
+        return
+    end
+    -- never announced as joined (left the login dialog, failed login): no leave line either; bans still post
+    if quitType ~= "Banned" and getElementData(source, "auth.joinAnnounced") ~= true then
         return
     end
     local respName = false
