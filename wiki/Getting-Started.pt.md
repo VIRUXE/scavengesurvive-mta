@@ -7,6 +7,15 @@ Liga-te com o nickname que queres manter: a tua conta *é* o teu nickname (1 a 2
 
 ![Janela de registo](images/auth-dialog-register.jpg)
 
+### A sala do tutorial {#the-tutorial-room}
+
+Uma conta nova começa numa sala de treino privada, em cinzento-claro, com ferramentas, rodas suplentes, um Jerricã de gasolina e um Bobcat avariado. Segue a lista de tarefas e a seta no ecrã para o reparar e conduzir.
+
+- **Abastecer.** Com o Jerricã na mão, fica do lado esquerdo do Bobcat, logo atrás da porta do condutor e à frente da roda traseira. Vira-te para o tampão assinalado e olha para ele. Mantém `F` premido sem te mexeres.
+- **Ligar o motor.** Apanha a Chave de fendas, entra no lugar do condutor com `F` e mantém `Y` premido. Escolhe fazer uma ligação direta ou forçar o canhão da ignição e segue as instruções do minijogo. Se conseguires, o motor tenta arrancar. Para voltar a ligar com o canhão forçado, mantém `Y` premido com a Chave de fendas na mão. Se fizeste uma ligação direta, mantém `Y` premido para torcer os fios e tenta de novo se só fizerem faísca. Se ainda tens a Chave de fendas na mão, escolhe **Torcer os fios para ligar** no menu.
+
+Conduz para a frente com `W` para concluir e escreve `/tutorial` para sair. Vê [Reparações e fechaduras](Repairing-and-Locks) para os controlos e minijogos que vais usar noutros veículos.
+
 ## 2. Acordas numa praia {#2-you-wake-up-on-a-beach}
 A tua personagem aparece num de 14 pontos à beira da água, com roupa aleatória. A tua primeiríssima personagem tem 90 de vida, 80 de fome e uma **Faca de combate** nas mãos; cada personagem que crias depois de uma morte começa com 100 de vida, 40 de fome e uma **Ligadura antisséptica** em vez disso. Não há mochila, nem mapa, nem mais nada: tens apenas o que encontrares. Vê [Morte](Death).
 

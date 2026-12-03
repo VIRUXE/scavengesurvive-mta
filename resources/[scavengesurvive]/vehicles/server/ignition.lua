@@ -89,6 +89,7 @@ return function(ctx)
             started, code = exports.lockpick:startSession(player, spec)
         elseif what == "bust" then
             spec.level, spec.title = class.bust, lang.textFor(player, "Forcing the ignition")
+            spec.keepBlade = inf.transient -- the tutorial kit has only one Screwdriver
             started, code = exports.lockpick:startForce(player, spec)
         elseif what == "wires" or what == "restore" then
             spec.wires, spec.decoys, spec.alarm = class.wires, class.decoys, className == "sports"
@@ -250,7 +251,10 @@ return function(ctx)
     -- Whether the barrel turns at all for this driver, to ACC or further: cb(true) with the key carried, with the
     -- wires hotwired, with a Screwdriver in a forced barrel, or on a vehicle with no ignition lock.
     function M.turnable(player, vehicle, inf, cb)
-        if not ign.needsKey(exports.data:vehicleType(inf.uname)) or getElementDimension(vehicle) ~= 0 then
+        if
+            not ign.needsKey(exports.data:vehicleType(inf.uname))
+            or (getElementDimension(vehicle) ~= 0 and not inf.transient)
+        then
             return cb(true)
         end
         hasKey(player, inf, function(has)
@@ -270,8 +274,8 @@ return function(ctx)
     -- (a pushbike, an aircraft) cranks at once.
     function M.gate(player, vehicle, inf, crank)
         local vt = exports.data:vehicleType(inf.uname)
-        -- the tutorial's vehicle stands in a private dimension: its lesson is the battery and the fuel, not the key
-        if not ign.needsKey(vt) or getElementDimension(vehicle) ~= 0 then
+        -- The tutorial's transient Bobcat uses the ignition even in a private dimension.
+        if not ign.needsKey(vt) or (getElementDimension(vehicle) ~= 0 and not inf.transient) then
             return crank()
         end
         hasKey(player, inf, function(has)

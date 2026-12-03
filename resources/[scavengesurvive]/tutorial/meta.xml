@@ -12,7 +12,12 @@
     <script src="shared/events.lua" type="shared"/>
     <script src="server/main.lua" type="server"/>
     <script src="client/main.lua" type="client"/>
+    <script src="client/room.lua" type="client"/>
     <file src="shared/logic/tutorial.lua"/>
+    <file src="files/tutorial_room.col"/>
+    <file src="files/tutorial_room.txd"/>
+    <file src="files/tutorial_room.dff"/>
     <export function="isInTutorial" type="server"/>
     <export function="checklistShown" type="client"/>
+    <export function="isRoomSheltered" type="client"/>
 </meta>

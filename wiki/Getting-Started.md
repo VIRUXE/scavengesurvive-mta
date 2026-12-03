@@ -8,6 +8,15 @@ Connect with the nickname you want to keep: your account *is* your nickname (1 t
 
 ![Register dialog](images/auth-dialog-register.jpg)
 
+### The tutorial room
+
+A new account starts in a private, light-grey training room with tools, spare wheels, a Petrol Can and a damaged Bobcat. Follow the on-screen checklist and arrow to repair and drive it.
+
+- **Refuel.** With the Petrol Can in hand, stand on the Bobcat's left side just behind the driver's door and ahead of the rear wheel. Face and look at the marked fuel cap, then hold `F` and stay still.
+- **Start the engine.** Pick up the Screwdriver, get into the driver's seat with `F`, then hold `Y`. Choose to hotwire the Bobcat or force its ignition barrel and follow the minigame prompts. Either success cranks the engine. To start again, hold `Y` with the Screwdriver in a forced barrel. For a hotwired Bobcat, hold `Y` to twist the wires and retry if they only spark. If you're still holding the Screwdriver, choose **Twist the wires to start** from the menu.
+
+Drive forward with `W` to finish, then type `/tutorial` to leave. See [Repairing & Locks](Repairing-and-Locks) for the controls and minigames you'll use on other vehicles.
+
 ## 2. You wake up on a beach
 
 Your character spawns at one of 14 spots at the water's edge, in random clothes. Your very first character has 90 health, 80 hunger and a **Combat Knife** in its hands; every character you make after a death starts with 100 health, 40 hunger and an **Antiseptic Bandage** instead. There is no bag, no map and nothing else: all you have is what you find. See [Death](Death).

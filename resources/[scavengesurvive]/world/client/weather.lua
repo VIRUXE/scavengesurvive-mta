@@ -37,6 +37,11 @@ local function underRoof()
     if getElementInterior(localPlayer) ~= 0 then
         return false -- the game keeps the weather out of its own interiors
     end
+    -- The tutorial floor plan is wider than the rays used to detect ordinary enclosed buildings.
+    local tutorial = getResourceFromName("tutorial")
+    if tutorial and getResourceState(tutorial) == "running" and exports.tutorial:isRoomSheltered() then
+        return true
+    end
     local x, y, z = getCameraMatrix()
     if not blocked(x, y, z, 0, 0, ROOF) then
         return false

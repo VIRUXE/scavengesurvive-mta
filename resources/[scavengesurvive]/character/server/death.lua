@@ -57,6 +57,13 @@ return function(ctx)
     local function groundSpots(player, x, y, z, int, dim, measure, cb)
         answer(player, nil)
         local spots = drop.spots(x, y)
+        local room = isElement(player) and getElementData(player, "tutorial.room")
+        if type(room) == "table" and int == 0 and dim == room.dim then
+            drop.pullIn(spots, x, y, function(px, py)
+                return px <= room.minX or px >= room.maxX or py <= room.minY or py >= room.maxY
+            end)
+            return cb(drop.settle(spots, nil, room.z + drop.FLOOR_OFFSET))
+        end
         if int == 0 and dim == 0 and geom.ready() then
             drop.pullIn(spots, x, y, walled(x, y, z))
             local hits = {}
