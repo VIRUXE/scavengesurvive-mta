@@ -10,7 +10,7 @@ Cars, trucks, bikes, boats and a few aircraft are scattered around the map. They
 
 `Y` starts or stops the engine (driver only), `N` switches the lights, `R` opens the [radio](Radio), `/lock` or GTA's sub-mission control locks the doors from inside, and the vehicle secondary fire key (`LCtrl` / `Num 0`) hitches a trailer; all of them follow your bindings, see [Controls](Controls). You cannot get in while carrying a bulky item (a wheel, a panel, a box) or while you are busy repairing or refuelling.
 
-The engine will not start with an empty tank, with a flat or missing battery (below), or when the vehicle is badly broken (health under 300). Below 450 health the engine can cut out while you drive faster than 30 km/h, more often the worse the damage. With the engine running the tank slowly drains, quicker at speed and at each type's own consumption; an empty tank stops the engine. When you get in as the driver a tip tells you how broken the vehicle is and which tool repairs it.
+The engine will not start with an empty tank, with a flat or missing battery (below), or when the vehicle is badly broken (health under 300). Below 450 health the engine can cut out while you drive faster than 30 km/h, more often the worse the damage. A helicopter or plane in the air never stalls from damage: it smokes but keeps flying, and only once it is down on the ground or water does the damage cut its engine. With the engine running the tank slowly drains, quicker at speed and at each type's own consumption; an empty tank stops the engine. When you get in as the driver a tip tells you how broken the vehicle is and which tool repairs it.
 
 Four pages go deeper: [Driver's Dashboard](Drivers-Dashboard) for the warning lamps, rev counter and voltmeter the driver sees, [Car Batteries & Starters](Car-Batteries-and-Starters) for what keeps the engine turning over, [Vehicle Salvage Parts](Vehicle-Salvage-Parts) for the doors, hood, trunk and bumpers that come off every car and go back on, and [Trailers & Towing](Trailers-and-Towing) for the hitch and the Airstream.
 
@@ -90,7 +90,7 @@ Only whoever carries the key sees it: in their inventory, in their hands or in a
 
 ## Overheating
 
-The Rhino's gun overheats. A red heat bar appears at the bottom of the screen while you drive it. With the engine running every shot adds 20 heat, and heat falls by 10 a second at all times. Above 32 the bar reads *Overheating!*; above 40 an explosion goes off on the vehicle and the heat starts again from zero, so fire in short bursts.
+The guns of the Rhino and the Hunter overheat. A red heat bar appears at the bottom of the screen while you drive one. With the engine running every main shot (the Rhino's cannon, the Hunter's rockets) adds 20 heat, holding the Hunter's machine gun adds 10 a second, and otherwise heat falls by 10 a second. Above 32 the bar reads *Overheating!*; above 40 an explosion goes off on the vehicle and the heat starts again from zero, so fire in short bursts.
 
 ## All vehicles
 

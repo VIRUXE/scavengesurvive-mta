@@ -9,6 +9,8 @@ do
     overheat = assert(loadstring(src, "=vehicles/overheat.lua"))()
 end
 
+local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
+
 local drivers = {} -- player -> { vehicle, heat, sent, gun, timer }
 
 local function send(player, d)
@@ -59,6 +61,14 @@ local function tick(player)
     if overheat.isOver(d.heat) then
         local x, y, z = getElementPosition(v)
         createExplosion(x, y, z, overheat.EXPLOSION_TYPE, player)
+        log.event("vehicle.overheated", {
+            player = player,
+            vehicle_id = getElementData(v, "vehicles.id"),
+            model = getElementModel(v),
+            x = x,
+            y = y,
+            z = z,
+        })
         d.heat = 0.0
     end
     send(player, d)
