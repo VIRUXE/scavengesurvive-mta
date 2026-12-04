@@ -80,6 +80,7 @@ local movement = loadFile("server/movement.lua")(ctx)
 local vehicles = loadFile("server/vehicles.lua")(ctx)
 local accuracy = loadFile("server/accuracy.lua")(ctx)
 loadFile("server/network.lua")(ctx, loadFile("shared/logic/netstatus.lua"), log)
+loadFile("server/packetloss.lua")(loadFile("shared/logic/packetloss.lua"), log)
 
 addEventHandler("onPlayerJoin", root, function()
     pingSince[source] = getTickCount()
