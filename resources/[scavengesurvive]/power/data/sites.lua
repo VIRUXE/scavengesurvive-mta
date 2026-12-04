@@ -47,31 +47,32 @@ return {
         watts = 750,
     },
     {
-        -- LS airport: in front of the south row of hangars (arhang_LAS), facing north onto the taxiway
+        -- LS airport: at the front east corner of a south-row hangar (arhang_LAS), facing north onto the taxiway
         id = "pump_ls",
         name = "LS airport jet fuel pump",
         kind = "pump",
-        pump = { 1700.0, -2632.0, 12.55, 0 },
+        pump = { 1708.5, -2638.5, 12.55, 0 },
         interior = 0,
         dimension = 0,
         watts = 750,
     },
     {
-        -- LV airport: between the two north hangars (HANGAR1_08_LVS), facing south onto the apron
+        -- LV airport: at the front east corner of the west north hangar (HANGAR1_08_LVS), facing south onto the apron
         id = "pump_lv",
         name = "LV airport jet fuel pump",
         kind = "pump",
-        pump = { 1643.0, 1652.0, 9.82, 180 },
+        pump = { 1634.5, 1644.5, 9.82, 180 },
         interior = 0,
         dimension = 0,
         watts = 750,
     },
     {
-        -- Verdant Meadows: south of the fenced fuel yard (by_fuelfence), facing the strip
+        -- Verdant Meadows: on the apron's north edge between the fuel yard (by_fuelfence) and the helipad (by_helimarkings),
+        -- facing the helipad
         id = "pump_vm",
         name = "Verdant Meadows jet fuel pump",
         kind = "pump",
-        pump = { 372.0, 2582.0, 15.46, 180 },
+        pump = { 378.0, 2537.0, 15.55, 180 },
         interior = 0,
         dimension = 0,
         watts = 750,

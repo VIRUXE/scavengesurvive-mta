@@ -37,9 +37,9 @@ Jet fuel comes from the **jet fuel pumps** at the airfields, one at each:
 | Airfield | Where |
 |:--|:--|
 | San Fierro airport | Beside the three fuel tanks with hoses, on the apron by the hangar |
-| Los Santos airport | In front of the south hangars |
-| Las Venturas airport | On the apron between the two north hangars |
-| Verdant Meadows | At the fenced fuel yard next to the aircraft boneyard |
+| Los Santos airport | At the front corner of a hangar in the south row, facing the taxiway |
+| Las Venturas airport | At the front corner of the western of the two north hangars, facing the apron |
+| Verdant Meadows | On the edge of the apron, between the fenced fuel yard and the helipad |
 
 A pump needs power. On its back is a mains box with a lever: run an [Extension Cord](Extension-Cord) from a running [Generator](Generator) (within 15 m) into the box's socket, then pull the lever on. The pump's motor loads the Generator, so it burns more petrol while the lever is on.
 

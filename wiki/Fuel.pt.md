@@ -33,9 +33,9 @@ O combustível de aviação vem das **bombas de combustível de aviação** dos 
 | Aeródromo | Onde |
 |:--|:--|
 | Aeroporto de San Fierro | Ao lado dos três tanques de combustível com mangueiras, na placa junto ao hangar |
-| Aeroporto de Los Santos | À frente dos hangares do sul |
-| Aeroporto de Las Venturas | Na placa entre os dois hangares do norte |
-| Verdant Meadows | No parque de combustível vedado junto ao cemitério de aviões |
+| Aeroporto de Los Santos | Na esquina da frente de um hangar da fila sul, virada para a pista de rolagem |
+| Aeroporto de Las Venturas | Na esquina da frente do hangar oeste dos dois do norte, virada para a placa |
+| Verdant Meadows | Na borda da placa, entre o parque de combustível vedado e o heliponto |
 
 Uma bomba precisa de corrente. Nas costas tem uma caixa de eletricidade com uma alavanca: liga uma [Extensão elétrica](Extension-Cord) de um [Gerador](Generator) a trabalhar (a menos de 15 m) à tomada da caixa e puxa a alavanca. O motor da bomba carrega o Gerador, que gasta mais gasolina enquanto a alavanca está ligada.
 
