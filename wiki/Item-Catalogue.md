@@ -286,7 +286,7 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/20300_flood_light.png) | [Flood Light](Flood-Light) | 8 |
 | ![](images/items/20271_fluctuator.png) | [Fluctuator Unit](Fluctuator-Unit) | 1 |
 | ![](images/items/20278_flux_cap.png) | [Flux Capacitor](Flux-Capacitor) | 1 |
-| ![](images/items/328_gun_boxbig.png) | [Fuse Box](Fuse-Box) | 2 |
+| ![](images/items/20327_fusebox.png) | [Fuse Box](Fuse-Box) | 2 |
 | ![](images/items/19908_a51building2grgdoor.png) | [Garage Door](Garage-Door) | 14 |
 | ![](images/items/20003_hmogar_hat.png) | [Gardener's Hat](Gardeners-Hat) | 1 |
 | ![](images/items/20203_gas_bottle.png) | [Gas Bottle](Gas-Bottle) | 5 |

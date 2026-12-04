@@ -30,7 +30,7 @@ A Hack Interface does nothing here (it only works at [Area 69](Area-69)). Anyone
 A gate and a door guard the radio station on the summit of Mount Chiliad.
 
 - The gate's button (*Activate*) opens it, and it stays open until pressed again.
-- The door's keypad is dead: `F` at the door (*Use*) with empty hands only says *The keypad seems broken*. A **Fuse Box** lies a few metres away. Hold it and press `F` at the door: the fuse box is used up, the keypad has power, and from then on `F` at the door opens and closes it.
+- The door's keypad is dead: `F` at the door (*Use*) with empty hands only says *The keypad seems broken*. A **[Fuse Box](Fuse-Box)** lies a few metres away. Look for a beige metal box with a red main breaker and a high-voltage label. Hold it and press `F` at the door: the fuse box is used up, the keypad has power, and from then on `F` at the door opens and closes it.
 - Hold the **Battery** that lies there instead and the keypad shorts out: a shower of sparks, the keypad drops off its mount, and the door is dead until the server restarts.
 - Any other item in hand does nothing at the door.
 

@@ -560,7 +560,7 @@ INSERT INTO item_types (uname,name,model,size,max_hitpoints,category,category_da
 ('FruitCandy','Fruit Candy',20231,1,1,'food','{"biteValue": 3.0, "canCook": false, "canRawInfect": false, "destroyOnEnd": true, "maxBites": 4}'),
 ('FruitCrate','Fruit Crate',20407,4,5,'safebox','{"fill": "fruit", "size": 8}'),
 ('FryingPan','Frying Pan',19581,2,2,'weapon','{"animSet": "Blunt", "baseWeapon": 0, "bleed": 0.01, "knockout": 1.06, "melee": true}'),
-('Fusebox','Fuse Box',328,2,2,'generic',NULL),
+('Fusebox','Fuse Box',20327,2,2,'generic',NULL),
 ('GarageDoor','',19908,14,10,'generic',NULL),
 ('GardenerHat','Gardener''s Hat',20003,1,5,'generic',NULL),
 ('GasBottle','Gas Bottle',20203,5,3,'generic',NULL),

@@ -103,6 +103,9 @@ then runs itself in Blender (DragonFF) for each prop's dff and col.
                      a yellow lamp head on a black yoke, its face (the SF light tower's ws_floodlight reflector) toward +Y
                      and FLOOD_TILT degrees down; the light comes from FLOOD_LAMP along FLOOD_AIM. The Flood Light item.
 
+    fusebox 20327  a portable five-breaker consumer unit, 0.30 m wide, lying door up on four pierced mounting ears.
+                     A folded steel door and gasket surround the breaker opening; two cut cables leave the +Y end.
+
 Origin (except welder_torch, grinder, ratchet, tow_bar, mains_box, mains_lever, dust_mask and half_respirator): the centre of the base (x, y) with z = 0 at the lowest point; the front faces +Y.
 """
 from __future__ import annotations
@@ -2713,6 +2716,111 @@ def build_manual_lockpick_kit(ctx):
     return [((0, 0, 0.0125), (0.09, 0.045, 0.0125))]
 
 
+# Vanilla GTA Scout picks: enamel from the bridge fuse box, the substation warning plate, moulded black plastic,
+# oxidised aluminium, switch red and the service sticker at the foot of the gas station's fuse box.
+FUSEBOX_TEXTURES = [
+    ("ship_brijsfw.txd", "fusebox2_128"), ("industrialext.txd", "CJ_PANEL"),
+    ("ballys01.txd", "CJ_blackplastic"), ("hubprops2_sfse.txd", "Alumox64b"),
+    ("cj_airprt.txd", "CJ_red_COUNTER"), ("gazsfnlite.txd", "fusebox1_128"),
+]
+
+
+def build_fusebox(ctx):
+    """Wall contact at z=0, hinged service door up, cut cable stubs at +Y."""
+    bm, paint, box, tube = ctx["bm"], ctx["paint"], ctx["box"], _tube(ctx)
+    enamel, warning, black, zinc, red, sticker = range(6)
+    day = (0.90, 0.90, 0.90, 1.0)
+    night = (0.27, 0.27, 0.29, 1.0)
+
+    def ring(points, z):
+        return [bm.verts.new((x, y, z)) for x, y in points]
+
+    def rect(w, h, corner, z, y=0):
+        return ring(_rounded(w, h, corner, sides=1, cz=y), z)
+
+    def face(verts, material, planar=False):
+        # Project the door as a single sheet, continuous around its opening. The returns sample plain enamel.
+        uv = [(0.5 + v.co.x / 0.315, 0.5 + v.co.y / 0.230) for v in verts] if planar else [
+            (0.10, 0.25), (0.90, 0.25), (0.90, 0.65), (0.10, 0.65)]
+        paint(bm.faces.new(verts), uv, day, night, material)
+
+    def join(a, b, mat, planar=False):
+        for i in range(len(a)):
+            j = (i + 1) % len(a)
+            face([a[i], a[j], b[j], b[i]], mat, planar)
+
+    def decal(x, y, z, width, height, material, uv):
+        dx, dy = width / 2, height / 2
+        verts = ring([(x - dx, y - dy), (x + dx, y - dy), (x + dx, y + dy), (x - dx, y + dy)], z)
+        u0, v0, u1, v1 = uv
+        paint(bm.faces.new(verts), [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], day, night, material)
+
+    # The folded back pan, gasket and door share edges at each change of section. The door folds inward
+    # at the cutout to meet the dark insulating bed below the toggles.
+    back = rect(0.290, 0.204, 0.006, 0.004)
+    face(back, enamel, True)
+    outer = back
+    for w, h, r, z, mat in (
+        (0.302, 0.216, 0.008, 0.010, enamel), (0.302, 0.216, 0.008, 0.079, enamel),
+        (0.296, 0.210, 0.007, 0.083, enamel), (0.287, 0.201, 0.006, 0.083, zinc),
+        (0.287, 0.201, 0.006, 0.086, black), (0.296, 0.209, 0.007, 0.087, enamel),
+        (0.296, 0.209, 0.007, 0.093, enamel), (0.284, 0.197, 0.005, 0.099, enamel),
+    ):
+        edge = rect(w, h, r, z)
+        join(outer, edge, mat)
+        outer = edge
+    cutout = rect(0.215, 0.069, 0.004, 0.099, -0.024)
+    bed = rect(0.211, 0.065, 0.003, 0.091, -0.024)
+    join(outer, cutout, enamel, True)
+    join(cutout, bed, black)
+    face(bed, black, True)
+
+    # Five stepped breaker shoulders with separate paddles. The wide red main and one tripped branch
+    # break the repetition and make the operating positions legible at icon size.
+    for i, (x, width) in enumerate(((-0.075, 0.051), (-0.028, 0.036), (0.010, 0.036),
+                                    (0.048, 0.036), (0.086, 0.032))):
+        section = [(-0.054, 0.091), (0.006, 0.091), (0.006, 0.100), (-0.003, 0.104),
+                   (-0.014, 0.104), (-0.018, 0.108), (-0.038, 0.108), (-0.054, 0.100)]
+        _prism(ctx, section, x - width / 2, x + width / 2, zinc, day)
+        decal(x, -0.0085, 0.1045, width * 0.70, 0.010, sticker, (0.609, 0.878, 0.763, 0.988))
+        y = -0.028
+        sign = -1 if i == 3 else 1
+        paddle = [(y + sign * dy, z) for dy, z in (
+            (-0.010, 0.106), (0.009, 0.106), (0.013, 0.118), (0.011, 0.121), (0.001, 0.121))]
+        _prism(ctx, paddle, x - width * 0.39, x + width * 0.39, red if i == 0 else black, day)
+
+    # UV crops are on the visible face only. The warning is printed above the breakers, the service card below.
+    decal(0, 0.046, 0.0996, 0.088, 0.055, warning, CJ_PANEL_DANGER)
+    decal(0, -0.078, 0.0996, 0.084, 0.020, sticker, (0.306, 0.036, 0.686, 0.161))
+    for y in (-0.062, 0.062):
+        tube((-0.146, y - 0.016, 0.090), (-0.146, y + 0.016, 0.090), 0.006, 8, zinc, day, False)
+    box((0.136, -0.005, 0.100), (0.012, 0.035, 0.006), black, None)
+    box((0.136, -0.002, 0.104), (0.008, 0.022, 0.003), zinc, day)
+
+    # Four pressed mounting ears, flat on the ground. Bridge a chamfered outline to a round through-hole.
+    for x in (-0.106, 0.106):
+        for side in (-1, 1):
+            rim = _rounded(0.030, 0.038, 0.006, sides=1, cy=x, cz=side * 0.110)
+            angles = [math.radians(45 * i - 67.5) for i in range(8)]
+            bore = [(x + 0.0045 * math.cos(a), side * 0.118 + 0.0045 * math.sin(a)) for a in angles]
+            lo, hi = ring(rim, 0.0), ring(rim, 0.005)
+            hole_lo, hole_hi = ring(bore, 0.0), ring(bore, 0.005)
+            join(lo, hi, zinc)
+            join(hi, hole_hi, zinc, True)
+            join(hole_hi, hole_lo, zinc)
+            join(hole_lo, lo, zinc, True)
+
+    for x, dx, length in ((-0.074, -0.010, 0.035), (0.052, 0.007, 0.023)):
+        tube((x, 0.106, 0.047), (x, 0.119, 0.047), 0.014, 6, zinc, day, False)
+        tube((x, 0.118, 0.047), (x, 0.129, 0.047), 0.010, 8, black, day, False)
+        end = (x + dx, 0.129 + length, 0.051)
+        tube((x, 0.127, 0.047), end, 0.005, 8, black, day, False)
+        for offset, mat in ((-0.002, red), (0.002, zinc)):
+            tube((end[0] + offset, end[1] - 0.001, end[2]), (end[0] + 2 * offset, end[1] + 0.006, end[2] + offset),
+                 0.0016, 6, mat, day, False)
+    return [((0, 0, 0.050), (0.151, 0.108, 0.050)), ((0, -0.024, 0.1105), (0.106, 0.0345, 0.0105))]
+
+
 PROPS_TABLE = [
     {"name": "ls_hatch", "id": 20201, "dist": 150, "source": "zombtest1.txd", "textures": ["pave_manhole1"], "build": build_ls_hatch},
     {"name": "welder", "id": 20202, "dist": 100, "source": "dynbarrels.txd", "textures": ["redmetal", "yellowmetal", "alumplat64"], "build": build_welder},
@@ -2757,6 +2865,7 @@ PROPS_TABLE = [
     {"name": "bandage", "id": 20298, "dist": 30, "sources": BANDAGE_TEXTURES[:1], "build": build_bandage},
     {"name": "dirty_bandage", "id": 20299, "dist": 30, "sources": BANDAGE_TEXTURES, "build": build_dirty_bandage},
     {"name": "manual_lockpick_kit", "id": 20326, "dist": 30, "sources": MANUAL_KIT_TEXTURES, "build": build_manual_lockpick_kit},
+    {"name": "fusebox", "id": 20327, "dist": 50, "sources": FUSEBOX_TEXTURES, "build": build_fusebox},
     {"name": "flood_light", "id": 20300, "dist": 120, "sources": FLOOD_TEXTURES, "build": build_flood_light},
     {"name": "shutter_chain", "id": 20306, "dist": 80, "sources": HOIST_TEXTURES, "build": build_shutter_chain},
     {"name": "mains_box", "id": 20307, "dist": 80, "sources": MAINS_TEXTURES, "build": build_mains_box},
@@ -2817,7 +2926,7 @@ def render_meta(out_dir: Path) -> str:
     props_lua = out_dir / "props.lua"
     text = props_lua.read_text(encoding="ascii") if props_lua.is_file() else ""
     # A row may share another row's TXD (the stock wheels share stock_wheels.txd). Collision defaults to the dff name.
-    names = set()
+    names = {"special_armour.txd"}  # standalone vanilla-model repaint loaded by client/main.lua
     for dff in re.findall(r'dff = "([^"]+)"', text):
         names.add(f"{dff}.col")
         names.add(f"{dff}.dff")
@@ -2840,6 +2949,7 @@ def render_meta(out_dir: Path) -> str:
     lines += [f'    <file src="files/{name}"/>' for name in files]
     lines += [
         '    <export function="resolve" type="client"/>',
+        '    <export function="modelDff" type="server"/>',
         '</meta>',
     ]
     return "\n".join(lines) + "\n"
@@ -3002,13 +3112,16 @@ def main(argv=None) -> int:
 
     from tools.extract_ped_models import find_blender
     from tools.extract_samp_models import detect_gta, merge_txd, read_img_entry, read_img_index, trim_txd
+    from tools.stock_wheels import GTA_DIRS
 
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("names", nargs="*", help="props to build (default: all)")
-    ap.add_argument("--gta", type=Path, help="GTA:SA folder (default: from the registry)")
+    ap.add_argument("--gta", type=Path, help="GTA:SA folder (default: registry, then GTA_SA and local install paths)")
     ap.add_argument("--blender", help="blender.exe (default: BLENDER or the newest install)")
     args = ap.parse_args(argv)
     gta = args.gta or detect_gta()
+    if not gta:
+        gta = next((Path(p) for p in GTA_DIRS if p and (Path(p) / "models" / "gta3.img").is_file()), None)
     img = gta / "models" / "gta3.img" if gta else None
     if not img or not img.is_file():
         print("make_props: no GTA:SA models/gta3.img (pass --gta)", file=sys.stderr)
