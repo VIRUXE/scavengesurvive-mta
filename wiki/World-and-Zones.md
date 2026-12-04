@@ -18,7 +18,7 @@ The whole of San Andreas is open: three cities, the countryside between them and
 | **Bone County** | The desert in the north centre: Fort Carson, the Hunter Quarry, El Castillo del Diablo, Verdant Meadows and the Restricted Area ([Area 69](Area-69)) |
 | **Tierra Robada** | The north-west: Bayside, El Quebrados and the ranch country along the bay |
 
-On the desert cliffs in Tierra Robada and Bone County, you can make out fine cracks in the pale rock and individual layers in the reddish ledges up close.
+On the desert cliffs in Tierra Robada and Bone County, you can make out fine cracks in the pale rock and individual layers in the reddish ledges up close. The jet fuel tanks at the San Fierro airport now say what they hold in sharp stencil: *NO SMOKING, AVIATION JET A-1 FUEL*.
 
 Road barricades and scrapyard piles contain two kinds of stripped car: a lowrider convertible with an open cabin, and a station wagon with a crushed roof and empty window frames. Each wreck wears one of a dozen faded paints, picked by where it stands, and now and then a door or tailgate taken from a car of another colour. The heaps of four are made of the same two cars.
 

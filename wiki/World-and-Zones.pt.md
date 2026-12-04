@@ -17,7 +17,7 @@ Todo o San Andreas está aberto: três cidades, o campo entre elas e o deserto a
 | **Bone County** | O deserto no centro-norte: Fort Carson, a Hunter Quarry, El Castillo del Diablo, Verdant Meadows e a Área Restrita ([Área 69](Area-69)) |
 | **Tierra Robada** | O noroeste: Bayside, El Quebrados e a região de ranchos ao longo da baía |
 
-Nas escarpas de Tierra Robada e Bone County, vistas de perto, distinguem-se as pequenas fissuras na rocha clara e as camadas de rocha avermelhada.
+Nas escarpas de Tierra Robada e Bone County, vistas de perto, distinguem-se as pequenas fissuras na rocha clara e as camadas de rocha avermelhada. Os tanques de combustível de aviação do aeroporto de San Fierro mostram agora, em letras de stencil nítidas, o que guardam: *NO SMOKING, AVIATION JET A-1 FUEL*.
 
 Nas barricadas e nas pilhas de sucata encontram-se dois tipos de carro desmantelado: um lowrider descapotável com o habitáculo a descoberto e uma carrinha com o tejadilho amolgado e as janelas sem vidro. Cada carcaça tem uma de doze pinturas desbotadas, escolhida pelo sítio onde está, e de vez em quando uma porta ou a tampa da mala de um carro de outra cor. Os montes de quatro são feitos dos mesmos dois carros.
 
