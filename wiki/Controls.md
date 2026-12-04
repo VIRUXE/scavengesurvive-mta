@@ -44,7 +44,7 @@ The keys below are the defaults. The item keys (`F`, `N`, `Y`, `H`, `R`) are ord
 | Action | Key | Notes |
 |:--|:--|:--|
 | Sit | Hold crouch for 0.8 s while standing still | A short tap stays a normal crouch. |
-| Stand up | Crouch, sprint or jump | While sitting. |
+| Stand up | Crouch, sprint or jump | While sitting, or lying down after `/lay` ([Commands](Commands)). |
 | Hands up / surrender | Sprint + crouch | Press again to lower your hands. See [Surrender & Disarm](Surrender-and-Disarm). |
 | Aimshout | Aim + look behind | In a car: look behind + horn. Shouts your line, set with `/aimshout`. See [Aimshout](Aimshout). |
 
