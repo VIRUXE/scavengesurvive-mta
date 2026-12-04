@@ -607,10 +607,11 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
     - c. A Fire Lighter with no box near still builds a Campfire from three Wood Logs.
 50. **Weapon overheat** (#151, upstream `char/overheat.pwn`). One client, a Rhino (spawn chance 0.01: find one with
     `lua` over `getElementsByType("vehicle")` for model 432, or move a spawned vehicle's row to 432).
-    - a. Get in as the driver: an empty red bar sits low in the middle of the screen. Get out: it goes.
-    - b. Engine on, fire the cannon once: the bar jumps to half and drains over 2 s. Two shots close together:
-      `Overheating!` over the bar. Three within about a second: a small explosion goes off at the tank and the bar
-      starts empty. The Rhino is explosion-proof in GTA, so it survives (upstream's blast does the same).
+    - a. Get in as the driver: the dashboard has a `GUN` temperature gauge beside the fuel gauge and an `OVHT`
+      caption at the end of the row (an APC-30 has neither).
+    - b. Engine on, fire the cannon once: the needle jumps to half and sinks over 2 s. Two shots close together:
+      `OVHT` flashes red. Three within about a second: a small explosion goes off at the tank and the needle
+      starts from cold. The Rhino is explosion-proof in GTA, so it survives (upstream's blast does the same).
     - c. Engine off: firing adds nothing.
 51. **No item actions while unable** (#152, upstream `player/disallow-actions.pwn`). One client.
     - a. Put the hands up (#140). **F** at an item on the floor, the inventory key, a held item's use, a bag on the

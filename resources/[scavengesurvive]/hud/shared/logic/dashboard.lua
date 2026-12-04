@@ -33,6 +33,23 @@ M.RED = RED
 -- the low-fuel lamp: the pump tell-tale in the middle of the row
 M.FUEL_LAMP = { key = "fuel", colour = AMBER }
 
+-- Weapon heat on the armed vehicles (vehicles/shared/logic/overheat.lua: its MODELS and isWarning): their dashboards
+-- carry a weapon temperature gauge and an overheat caption that flashes over this share of the scale.
+M.ARMED_MODELS = { [432] = true, [425] = true, [520] = true } -- Rhino, Hunter, Hydra
+M.HEAT_WARN = 0.8
+
+-- the share of the gauge a heat of `heat` out of `max` reads, 0 .. 1
+function M.heatShare(heat, max)
+    if not heat or not max or max <= 0 then
+        return 0
+    end
+    return math.max(0, math.min(1, heat / max))
+end
+
+function M.heatWarning(share)
+    return (share or 0) > M.HEAT_WARN
+end
+
 -- Speed in km/h from an element velocity (the same scale the tachometer's gear bands use).
 function M.kmh(vx, vy, vz)
     return math.sqrt((vx or 0) ^ 2 + (vy or 0) ^ 2 + (vz or 0) ^ 2) * 180

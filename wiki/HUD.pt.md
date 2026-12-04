@@ -40,7 +40,7 @@ Enquanto conduzes, o nome do veículo fica no canto inferior direito. As portas,
 - **Dicas de ajuda**: texto verde à esquerda do centro com uma dica para o que estás a fazer, por vezes com uma linha azul por baixo. A dica ao entrar num veículo danificado fica 20 segundos. `/tooltips` liga e desliga-as, junto com as dicas no chat ([Chat](Chat)); a escolha fica guardada na tua conta.
 - **Aviso de competência**: `+Reparação` e semelhantes a verde em baixo durante 5 segundos depois de uma ação treinar uma [competência](Skills); enquanto conduzes, fica logo acima do painel de instrumentos.
 - **Barras de competências**: em baixo à direita, uma barra branca fina por [competência](Skills), com o nome à esquerda, preenchida até ao valor da competência; mostram-se as dez mais altas quando tens mais. Sobem enquanto conduzes para libertar o nome do veículo.
-- **Barra de calor**: uma barra vermelha com `Sobreaquecimento!` enquanto conduzes um veículo armado e disparas a sua arma, vê [Veículos](Vehicles).
+- **Temperatura das armas**: não tem barra própria; um veículo armado mostra-a como um indicador e uma legenda de aviso no [painel do condutor](Drivers-Dashboard#weapon-temperature).
 - **Escuridão**: o ecrã escurece cada vez mais abaixo de 40 de vida. Os analgésicos e a Adrenalina escondem-na, vê [Drogas](Drugs).
 - **Contagem da lista branca**: `Não está na lista branca / Tempo restante mm:ss` no topo do ecrã quando a lista branca do servidor é ligada e não estás nela, vê [Conta e início de sessão](Account-and-Login).
 - **Ecrã de morte**: vê [Morte](Death).

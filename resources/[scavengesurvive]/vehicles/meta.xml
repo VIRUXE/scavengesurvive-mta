@@ -19,7 +19,6 @@
     <script src="server/jetpumps.lua" type="server"/>
     <script src="client/jetpumps.lua" type="client"/>
     <file src="shared/logic/jet-pumps.lua"/>
-    <script src="client/overheat.lua" type="client"/>
     <script src="client/carmour.lua" type="client"/>
     <script src="client/towing.lua" type="client"/>
     <script src="client/pickup_bed.lua" type="client"/>

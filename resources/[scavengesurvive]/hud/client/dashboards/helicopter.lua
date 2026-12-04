@@ -1,13 +1,16 @@
 -- The helicopter's dashboard: a flat avionics panel. A heading tape over five instruments (airspeed in knots, the
 -- artificial horizon, the altimeter in feet, vertical speed in thousands of feet a minute, rotor speed in percent
 -- with its green band), and on the right the fuel gauge over an annunciator panel: ENG, FUEL, LTS, DOOR and a red
--- ROTOR caption while the rotor turns too slowly to fly.
+-- ROTOR caption while the rotor turns too slowly to fly. An armed one (the Hunter: f.s.heat) has a panel one
+-- caption wider, grown to the left so that its right edge stays clear of the skill bars: the weapons' temperature
+-- gauge beside the fuel gauge, and a WPN OVHT caption beside ROTOR that flashes red while they overheat.
 return function(kit)
     local logic, P, ink = kit.logic, kit.P, kit.ink
 
     local K, BOTTOM = 1.45, 474
     local X, Y, W, H = 206, 422, 228, 52
-    local L = kit.layout(K, BOTTOM, Y + H)
+    local ARMED_W = 18 -- the width an armed helicopter's panel gains: one more column of captions
+    local PLAIN, ARMED = kit.layout(K, BOTTOM, Y + H), kit.layout(K, BOTTOM, Y + H, -ARMED_W)
     local R, CY, PITCH = 14.5, Y + 32, 33
     local CX = { X + 19, X + 19 + PITCH, X + 19 + 2 * PITCH, X + 19 + 3 * PITCH, X + 19 + 4 * PITCH }
     local SIDE = X + 171 -- the right-hand column: fuel over the annunciators
@@ -15,7 +18,7 @@ return function(kit)
     local ARCS = { { 0.17, 0.8, P.GREEN }, { 0.8, 0.92, P.AMBER }, { 0.92, 1, P.RED } }
     local ROTOR_TOP = 120 -- percent
 
-    local function drawRotor(f)
+    local function drawRotor(L, f)
         local cx, cy, r = CX[5], CY, R
         local col = ink(f.glow)
         L.bezel(cx, cy, r)
@@ -29,29 +32,40 @@ return function(kit)
         L.hub(cx, cy, 1.8)
     end
 
-    local function caption(f, col, row, span, label, key)
+    local function caption(L, f, col, row, span, label, key)
         local on, rgb = L.lampShows(f, key)
         L.caption(SIDE + col * 18, Y + 31.5 + row * 8.5, 17 + (span - 1) * 18, 7.5, label, on, rgb, f.glow)
     end
 
     local function draw(f)
         local s = f.s
-        L.panel(X, Y, W, H)
+        local armed = s.heat ~= nil
+        local L = armed and ARMED or PLAIN
+        L.panel(X, Y, armed and W + ARMED_W or W, H)
         L.tape(X + 19 + 2 * PITCH, Y + 4, 96, 8.5, s.heading, f.glow, f.powered)
         L.airspeed(CX[1], CY, R, logic.knots(f.kmh), KNOTS_TOP, 20, ARCS, f)
         L.horizon(CX[2], CY, R, s.pitch, s.roll, f.glow)
         L.altimeter(CX[3], CY, R, s.altitude, f)
         L.climb(CX[4], CY, R, s.climb, f)
-        drawRotor(f)
-        L.small(SIDE + 26.5, Y + 19, 11, 55, f.shown.fuel, "E", "F", "FUEL", 0.125, f)
-        caption(f, 0, 0, 1, "ENG", "chk")
-        caption(f, 1, 0, 1, "FUEL", "fuel")
-        caption(f, 2, 0, 1, "LTS", "lgt")
-        caption(f, 0, 1, 1, "DOOR", "dor")
+        drawRotor(L, f)
+        caption(L, f, 0, 0, 1, "ENG", "chk")
+        caption(L, f, 1, 0, 1, "FUEL", "fuel")
+        caption(L, f, 2, 0, 1, "LTS", "lgt")
         -- the rotor turning too slowly to fly, with the engine running: red, flashing; lit in the bulb check
         local low = s.engine and s.rotor < logic.ROTOR_LOW and logic.lit("slow", f.now)
         local bulb = f.shot and f.shot.bulb
-        L.caption(SIDE + 18, Y + 40, 35, 7.5, "ROTOR", f.powered and (low or bulb) or false, P.RED, f.glow)
+        local rotor = f.powered and (low or bulb) or false
+        if armed then
+            L.small(SIDE + 17, Y + 19, 11, 55, f.shown.fuel, "E", "F", "FUEL", 0.125, f)
+            L.heat(SIDE + 53, Y + 19, 11, 55, f.shown.heat, "WPN", f)
+            caption(L, f, 3, 0, 1, "DOOR", "dor")
+            L.caption(SIDE, Y + 40, 35, 7.5, "ROTOR", rotor, P.RED, f.glow)
+            L.caption(SIDE + 36, Y + 40, 35, 7.5, "WPN OVHT", L.heatLamp(f), P.RED, f.glow)
+        else
+            L.small(SIDE + 26.5, Y + 19, 11, 55, f.shown.fuel, "E", "F", "FUEL", 0.125, f)
+            caption(L, f, 0, 1, 1, "DOOR", "dor")
+            L.caption(SIDE + 18, Y + 40, 35, 7.5, "ROTOR", rotor, P.RED, f.glow)
+        end
         L.ignition(f, X - 20, Y + H - 17.5)
     end
 
