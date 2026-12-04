@@ -4422,7 +4422,14 @@ function repairVehicle(vehicle, actor)
     if isVehicleBlown(vehicle) then
         return false, "WRECK"
     end
+    -- a wheel taken off stays hidden on every client until it is shown again, as fitting one does
+    local before = { getVehicleWheelStates(vehicle) }
     fixVehicle(vehicle)
+    for wheel = 1, 4 do
+        if before[wheel] == 2 then
+            triggerClientEvent(root, "vehicleWheelInstalled", vehicle, wheel)
+        end
+    end
     setElementHealth(vehicle, vlogic.HEALTH_MAX)
     updateWheelFreeze(vehicle)
     log.event("vehicle.repairedByStaff", vehicleLine(vehicle, { uname = i.uname, actor = actor }))
