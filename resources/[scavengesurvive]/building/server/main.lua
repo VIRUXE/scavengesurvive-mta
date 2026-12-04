@@ -36,8 +36,9 @@ local geom = assert(loadstring(exports.lib:getModule("geom"), "=lib/geom.lua"))(
 -- ground's normal goes into the built state as gnx / gny, which the items client tilts it by. The row's own
 -- ground_nx / ground_ny cannot carry it: the items_ground_reset trigger clears them whenever the row's z moves, which
 -- standing a defence up and every Motor toggle do. Main world only (the server's own world, lib geom.lua), only when
--- that ground is within reach of where the panel lies (not a built floor under it) and never past 45 degrees; a
--- standing defence keeps none.
+-- that ground is within reach of where the panel lies (not a built floor under it); a standing defence keeps none.
+-- A face steeper than 45 degrees is not ground a panel lies on but the edge of a wall, kerb or skirting the probe
+-- grazed (a sheet opened against a room's wall leaned at 45 degrees while the cap clamped that edge): it lies level.
 local TILT_MAX = math.sin(math.rad(45))
 local function setGroundTilt(st, x, y, z, int, dim)
     st.gnx, st.gny = nil, nil
@@ -48,9 +49,8 @@ local function setGroundTilt(st, x, y, z, int, dim)
     if not gz or math.abs(gz - z) > 0.6 or nx * nx + ny * ny < 0.0025 then
         return st
     end
-    local s = math.sqrt(nx * nx + ny * ny)
-    if s > TILT_MAX then
-        nx, ny = nx * TILT_MAX / s, ny * TILT_MAX / s
+    if nx * nx + ny * ny > TILT_MAX * TILT_MAX then
+        return st
     end
     st.gnx = math.floor(nx * 10000 + 0.5) / 10000
     st.gny = math.floor(ny * 10000 + 0.5) / 10000
