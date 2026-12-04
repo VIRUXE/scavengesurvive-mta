@@ -30,7 +30,7 @@ You hold one item at a time. Press `F` to pick up the nearest item within 2 m in
 | `N` with empty hands | Take off a worn parachute, otherwise your worn bag, into your hands |
 | `Y` with empty hands | Draw your holstered weapon |
 
-Dropping or planting a held item checks the space around its model. When there is no clear spot nearby, you keep the item in your hands. On disconnect, the server also keeps it there if it cannot verify a clear spot.
+Dropping or planting a held item checks the space around its model against walls, the ground and vehicles. Other items are no obstacle: a panel can be laid down touching or crossing one already built, so it can be built right beside it, as long as you can see the spot. A long item (a panel, a gate) goes 1 m ahead first, and only further out when that spot is blocked. When there is no clear spot nearby, you keep the item in your hands. On disconnect, the server also keeps it there if it cannot verify a clear spot.
 
 If the item fits in neither the inventory nor the bag you keep it in your hands and are told that extra slots are required.
 

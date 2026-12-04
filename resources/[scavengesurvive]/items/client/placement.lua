@@ -51,12 +51,8 @@ return function(ctx)
                 boxes[#boxes + 1] = { m = m, low = { x0, y0, z0 }, high = { x1, y1, z1 } }
             end
         end
-        for _, el in ipairs(world.itemObjectsNear(px, py, pz, 18)) do
-            -- Colliding structures have real surfaces (notably the empty space beneath a ramp).
-            if not getElementCollisionsEnabled(el) then
-                addBox(el, ctx.models.bounds)
-            end
-        end
+        -- Loose items lying about are no obstacle: a drop may touch or cross them (Kaija, 2026-12-04). Built
+        -- structures collide, so the sphere and line probes below still keep a drop out of them.
         for _, el in ipairs(getElementsByType("vehicle", root, true)) do
             local x, y, z = getElementPosition(el)
             -- Local vehicles (the ghosts of other players' cars) are only pictures.
@@ -118,6 +114,31 @@ return function(ctx)
         return visible, occupied, overlaps
     end
 
+    -- Other items are no obstacle either (Kaija, 2026-12-04): a sheet laid down may touch or cross a built wall,
+    -- floor or ramp, so it can be built right next to it. Their collision is off while the item's volume is probed
+    -- (no frame passes, nobody falls). The line from the player to the spot itself still stops at them: nothing is
+    -- put down through somebody's wall.
+    local function clearOfWorld(rest, x, y, z, rz, nx, ny, visible, occupied, overlaps)
+        if not visible(x, y, z + 0.1) then
+            return false
+        end
+        local px, py, pz = getElementPosition(localPlayer)
+        local solid = {}
+        for _, el in ipairs(world.itemObjectsNear(px, py, pz, 18)) do
+            if getElementCollisionsEnabled(el) then
+                solid[#solid + 1] = el
+                setElementCollisionsEnabled(el, false)
+            end
+        end
+        local ok, clear = pcall(geometry.placementClear, rest, x, y, z, rz, nx, ny, visible, occupied, overlaps)
+        for _, el in ipairs(solid) do
+            if isElement(el) then
+                setElementCollisionsEnabled(el, true)
+            end
+        end
+        return ok and clear
+    end
+
     addEventHandler("itemDropSpotRequested", localPlayer, function(removalId, id, shape, ahead, turn, below, avoid)
         local object = removalId and world.objectOf(removalId)
             or ctx.attach.heldObject(localPlayer, shape and shape.slot)
@@ -140,7 +161,7 @@ return function(ctx)
             local bearing = shape.rz or (math.deg(math.atan2(x - cx, cy - y)) + (turn or 0))
             local nz = math.sqrt(math.max(0.01, 1 - nx * nx - ny * ny))
             origin = below and gz + 0.9 - below or gz + rest[1] / nz - (t.modelz or 0)
-            return not geometry.placementClear(
+            return not clearOfWorld(
                 rest,
                 cx,
                 cy,
@@ -191,7 +212,7 @@ return function(ctx)
         local clear = t
             and rest
             and not isElementWaitingForGroundToLoad(localPlayer)
-            and geometry.placementClear(
+            and clearOfWorld(
                 rest,
                 pose[1],
                 pose[2],

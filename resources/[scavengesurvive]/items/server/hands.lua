@@ -1395,7 +1395,6 @@ return function(ctx)
     -- The item and its placement intent stay together until the exact resting pose is confirmed.
     local pendingDrops = {}
     local nextDrop = 0
-    local recentDrops = {} -- final poses accepted since nearby clients last received the world-item list
 
     local function search(player, p)
         triggerClientEvent(
@@ -1410,6 +1409,16 @@ return function(ctx)
             p.opts.below or false,
             p.avoid
         )
+    end
+
+    -- A long item's near spot is taken: search the same line again, far enough out to clear the player's back.
+    local function reachFurther(player, p)
+        local copy = {}
+        for k, v in pairs(p.opts) do
+            copy[k] = v
+        end
+        copy.ahead, p.opts, p.reach = p.reach, copy, nil
+        return search(player, p)
     end
 
     local function endSearch(pending)
@@ -1785,16 +1794,15 @@ return function(ctx)
         nextDrop = nextDrop + 1
         local loot = getResourceFromName("loot")
         local rest = loot and getResourceState(loot) == "running" and exports.loot:restData(uname)
+        -- The item lies with its depth along the line to the player: a long one (a gate, a workbench) set 1 m ahead
+        -- reaches back past the player into whatever stands behind them (the car it was unloaded from). If that spot
+        -- is refused, the next search sets it far enough out for its near edge to stay in front. The near spot is
+        -- tried first: a panel set 1.6 m ahead in a small room hits the far wall and is moved aside.
+        local reach
         if rest and not opts.at and not opts.below then
-            -- The item lies with its depth along the line to the player: a long one (a gate, a workbench) set 1 m
-            -- ahead reached back past the player into whatever stood behind them. Its near edge stays in front.
-            local reach = rest[7] / 2 + math.abs(rest[3]) + 0.35
-            if reach > (opts.ahead or 1) then
-                local copy = {}
-                for k, v in pairs(opts) do
-                    copy[k] = v
-                end
-                copy.ahead, opts = reach, copy
+            reach = rest[7] / 2 + math.abs(rest[3]) + 0.35
+            if reach <= (opts.ahead or 1) then
+                reach = nil
             end
         end
         local pending = {
@@ -1805,6 +1813,7 @@ return function(ctx)
             uname = uname,
             cid = cid,
             opts = opts,
+            reach = reach,
             commit = commit,
             dim = getElementDimension(player),
             int = getElementInterior(player),
@@ -1879,6 +1888,9 @@ return function(ctx)
             if x and p.respots <= 2 then
                 return search(player, p)
             end
+            if not x and p.reach then
+                return reachFurther(player, p)
+            end
             return refuse(player, p)
         end
         p.resolving = true
@@ -1931,26 +1943,11 @@ return function(ctx)
         if not current(player, p) or getDistanceBetweenPoints3D(px, py, pz, x, y, z) > (p.opts.at and 6 or 5) then
             return refuse(player, p)
         end
-        local r = p.shape.rest
-        local radius = r
-                and math.sqrt(
-                    (math.abs(r[2]) + r[6] / 2) ^ 2 + (math.abs(r[3]) + r[7] / 2) ^ 2 + (math.abs(r[1]) + r[8]) ^ 2
-                )
-            or 1
-        local now = getTickCount()
-        for key, other in pairs(recentDrops) do
-            if now - other.at > 2500 then
-                recentDrops[key] = nil
-            elseif
-                other.item ~= p.item.id
-                and p.dim == other.dim
-                and p.int == other.int
-                and (x - other.x) ^ 2 + (y - other.y) ^ 2 + (z - other.z) ^ 2 < (radius + other.radius) ^ 2
-            then
-                staticClear = false
-            end
-        end
         if clear ~= true or not staticClear then
+            if p.reach then
+                p.pose, p.resolving = nil, nil
+                return reachFurther(player, p)
+            end
             if not p.opts.at and #p.avoid < 4 then
                 p.avoid[#p.avoid + 1] = { x, y }
                 p.pose, p.resolving = nil, nil
@@ -1958,7 +1955,6 @@ return function(ctx)
             end
             return refuse(player, p)
         end
-        recentDrops[id] = { item = p.item.id, x = x, y = y, z = z, radius = radius, int = p.int, dim = p.dim, at = now }
         endSearch(p)
         p.commit(player, p, x, y, z, rz, nx, ny)
     end, { rate = 24 })
