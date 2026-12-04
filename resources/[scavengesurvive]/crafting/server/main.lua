@@ -87,6 +87,27 @@ local function rowCounts(rows)
     return out
 end
 
+-- a combine recipe's lock code, by hand or on a Workbench: the result takes the copyData ingredient's (srcData, that
+-- item's data), or the rekey ingredient and the result, a Key, both get a new one. Returns the code that refuses it
+-- (a keyed padlock needs its key cut; a combination one has its code, but goes on open), else nil, the result's data
+-- and the rekeyed ingredient's
+local function lockData(r, srcData)
+    if r.copyData then
+        local src = dataTable(srcData)
+        local code, combo = tonumber(src.code), src.combo and tostring(src.combo)
+        local refused = (r.copyData == "Padlock" and not code and "LOCKPADNOKEY")
+            or (r.copyData == "ComboPadlock" and (tonumber(src.shut) == 1 or src.shut == true) and "COMBOSHUT")
+        if refused then
+            return refused
+        end
+        return nil, code and { code = code } or { combo = combo or "0000" }
+    elseif r.rekey then
+        local code = math.random(100000, 999999)
+        return nil, { code = code }, { code = code }
+    end
+    return nil, r.result.data
+end
+
 -- a recipe whose result has data (the Lock and Chain's cut) refuses an ingredient of the result's type that already
 -- has it: cutting a cut lock would only burn the kit
 local function alreadyDone(r, a, b)
@@ -206,29 +227,19 @@ net.handler("combineRequested", function(player, invItemId)
             end
             -- a lock code: the result takes the named ingredient's (copyData), or the named kept ingredient and the
             -- result, a Key, both get a new one (rekey)
-            local resultData, kept, keptData = r.result.data, nil, nil
-            if r.copyData then
-                local src = dataTable((c.held.uname == r.copyData and c.held or row).data)
-                local code, combo = tonumber(src.code), src.combo and tostring(src.combo)
-                -- a keyed padlock needs its key cut; a combination one has its code, but goes on open
-                local refused = (r.copyData == "Padlock" and not code and "LOCKPADNOKEY")
-                    or (r.copyData == "ComboPadlock" and (tonumber(src.shut) == 1 or src.shut == true) and "COMBOSHUT")
-                if refused then
-                    logCraftRefused(c.player, refused, {
-                        recipe = r.name,
-                        mode = "combine",
-                        inputs = inputs,
-                        input_ids = { c.held.id, row.id },
-                        output_uname = r.result.uname,
-                    })
-                    return toast(c.player, refused)
-                end
-                resultData = code and { code = code } or { combo = combo or "0000" }
-            elseif r.rekey then
-                kept = c.held.uname == r.rekey and c.held or row
-                local code = math.random(100000, 999999)
-                resultData, keptData = { code = code }, { code = code }
+            local src = r.copyData and (c.held.uname == r.copyData and c.held or row)
+            local refused, resultData, keptData = lockData(r, src and src.data)
+            if refused then
+                logCraftRefused(c.player, refused, {
+                    recipe = r.name,
+                    mode = "combine",
+                    inputs = inputs,
+                    input_ids = { c.held.id, row.id },
+                    output_uname = r.result.uname,
+                })
+                return toast(c.player, refused)
             end
+            local kept = r.rekey and (c.held.uname == r.rekey and c.held or row) or nil
             local logFields = {
                 recipe = r.name,
                 mode = "combine",
@@ -588,6 +599,106 @@ local function tryDeconstruct(player, _cid, held, px, py, _pz, _rz, int, dim, ta
 end
 
 -- 4. Workbench Crafting: Craft from what lies in a Workbench's 16-slot container
+
+-- the first of a list of item rows that is of a type, or nil
+local function rowOfType(rows, uname)
+    for _, it in ipairs(rows) do
+        if it.type_uname == uname then
+            return it
+        end
+    end
+    return nil
+end
+
+-- a by-hand (combine) set laid in a Workbench, once the hold is done (rows: the bench's contents, that very set): the
+-- used-up parts go, the kept ones stay in the bench (a rekeyed Padlock with its new code), and the result lies on the
+-- bench with its lock code, in one craft_workbench_combine call
+local function benchCombine(player, recipe, wb, contId, rows, bx, by, bz, int, dim)
+    local byType = {}
+    for _, it in ipairs(rows) do
+        byType[it.type_uname] = byType[it.type_uname] or {}
+        table.insert(byType[it.type_uname], it)
+    end
+    local consumed, kept, names, ids, rekeyRow = {}, {}, {}, {}, nil
+    for _, ing in ipairs(recipe.ingredients) do
+        local list = byType[ing.uname] or {}
+        for i = 1, ing.count do
+            local it = list[i]
+            if it then
+                local id = string.format("%d", it.id)
+                names[#names + 1], ids[#ids + 1] = it.type_uname, id
+                if not ing.keep then
+                    consumed[#consumed + 1] = id
+                else
+                    kept[#kept + 1] = id
+                    if ing.uname == recipe.rekey then
+                        rekeyRow = it
+                    end
+                end
+            end
+        end
+    end
+    local fields = {
+        recipe = recipe.name,
+        mode = "workbench",
+        inputs = names,
+        input_ids = ids,
+        output_uname = recipe.result.uname,
+        workbench_id = wb.id,
+        rekeyed_id = rekeyRow and tonumber(rekeyRow.id) or nil,
+        x = math.floor(bx),
+        y = math.floor(by),
+        z = math.floor(bz + 0.95),
+        int = int,
+        dim = dim,
+    }
+    local src = recipe.copyData and rowOfType(rows, recipe.copyData)
+    local refused, resultData, keptData = lockData(recipe, src and src.data)
+    if refused then
+        logCraftRefused(player, refused, fields)
+        return toast(player, refused)
+    end
+    local rot = ((tonumber(wb.rz) or 0) - 95 + math.random() * 10) % 360
+    local args = {
+        contId,
+        "[" .. table.concat(consumed, ",") .. "]",
+        "[" .. table.concat(kept, ",") .. "]",
+        recipe.result.uname,
+        resultData and toJSON(resultData) or nil,
+        rekeyRow and tonumber(rekeyRow.id) or nil,
+        keptData and toJSON(keptData) or nil,
+        bx,
+        by,
+        bz + 0.95,
+        rot,
+        int,
+        dim,
+        n = 13,
+    }
+    db.call("craft_workbench_combine", args, function(res, c)
+        logCraft(c.player, res, fields)
+        if res and res.ok then
+            exports.items:refreshContainerViewers(contId) -- the bench shows what is left to whoever looks
+            if res.payload and tonumber(res.payload.item_id) then
+                triggerEvent("itemCreated", resourceRoot, tonumber(res.payload.item_id))
+            end
+        end
+        if not isElement(c.player) then
+            return
+        end
+        if res and res.ok then
+            exports.items:refreshPlayer(c.player)
+            exports.character:gainSkill(c.player, recipe.result.uname)
+            local combo = recipe.copyData == "ComboPadlock" and resultData and resultData.combo
+            toast(c.player, combo and ("COMBOCHAIN_MADE:" .. combo) or (recipe.rekey and "KEY_CRAFTED" or "CRAFTED"))
+        elseif res and res.code == "SET_CHANGED" then
+            return -- a part left the bench after the read: nothing is made, nothing is lost
+        else
+            toast(c.player, res and res.code or "DB_ERROR")
+        end
+    end, { player = player })
+end
+
 -- onMiss(player, why) runs when there is nothing to build (no bench, an empty one, or why == "recipe": contents no
 -- recipe takes); the default tells `items` through workbenchRecipeMissed, which opens the container as upstream does
 local function tryWorkbenchCraft(player, _cid, held, px, py, onMiss)
@@ -610,7 +721,7 @@ local function tryWorkbenchCraft(player, _cid, held, px, py, onMiss)
             return onMiss(c.player)
         end
         local contId = wb.cont_id
-        local contents = "SELECT id, type_uname FROM items WHERE container_id = ?"
+        local contents = "SELECT id, type_uname, data FROM items WHERE container_id = ?"
         db.query(contents, { contId }, function(cRows, c2)
             if not isElement(c2.player) then
                 return
@@ -621,7 +732,37 @@ local function tryWorkbenchCraft(player, _cid, held, px, py, onMiss)
             local toolUname = c2.held and c2.held.uname
             local recipe = craft.matchWorkbench(rowCounts(cRows), toolUname)[1]
             if not recipe then
+                -- a press that makes nothing says so, and the bench opens (upstream) for the set to be put right
+                local names, ids, has = {}, {}, {}
+                for i, it in ipairs(cRows) do
+                    names[i], ids[i], has[it.type_uname] = it.type_uname, string.format("%d", it.id), true
+                end
+                -- a padlock locked onto its chain is past re-keying
+                local code = (#cRows == 2 and has.WheelLock and has.LocksmithKit) and "LOCKCHNREKEY" or "NO_RECIPE"
+                logCraftRefused(c2.player, code, {
+                    mode = "workbench",
+                    workbench_id = wb.id,
+                    inputs = names,
+                    input_ids = ids,
+                    tool = toolUname,
+                })
+                toast(c2.player, code)
                 return onMiss(c2.player, "recipe")
+            end
+            -- a by-hand set the bench cannot make (an unkeyed padlock, a shut combination one) is refused before the
+            -- hold, as by hand
+            if recipe.kind == "combine" and recipe.copyData then
+                local src = rowOfType(cRows, recipe.copyData)
+                local refused = lockData(recipe, src and src.data)
+                if refused then
+                    logCraftRefused(c2.player, refused, {
+                        recipe = recipe.name,
+                        mode = "workbench",
+                        workbench_id = wb.id,
+                        output_uname = recipe.result.uname,
+                    })
+                    return toast(c2.player, refused)
+                end
             end
             cancelHold(c2.player)
             -- upstream workbench.pwn: 3.6 s per item on the bench, shortened by the skill of the result's uniqueid
@@ -652,6 +793,9 @@ local function tryWorkbenchCraft(player, _cid, held, px, py, onMiss)
                             output_uname = recipe.result.uname,
                         })
                         return
+                    end
+                    if recipe.kind == "combine" then
+                        return benchCombine(c3.player, recipe, wb, contId, now, bx, by, bz, int, dim)
                     end
                     -- upstream _wb_ClearWorkbench + _wb_CreateResult: the bench is emptied and the result lies on top
                     -- of it, z + 0.95, turned rz - 95 give or take 5 degrees; one craft_workbench call takes that
@@ -750,11 +894,7 @@ addCommandHandler("craft", function(player)
     if held and held.uname == "Crowbar" then
         return tryDeconstruct(player, cid, held, px, py, pz, rz, int, dim)
     end
-    tryWorkbenchCraft(player, cid, held, px, py, function(pl, why)
-        if why == "recipe" then
-            toast(pl, "NO_RECIPE")
-        end
-    end)
+    tryWorkbenchCraft(player, cid, held, px, py, function() end) -- a set no recipe takes says NO_RECIPE itself
     tryGroundCraft(player, cid, held, px, py, pz, rz, int, dim, true) -- the workbench path already said NO_RECIPE
 end)
 

@@ -37,4 +37,4 @@ Worth 1 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Car Batteries & Starters](Car-Batteries-and-Starters), [Code Hunt & Puzzles](Code-Hunt-and-Puzzles), [Combining](Combining), [Constructing](Constructing), [Controls](Controls), [Getting Started](Getting-Started), [HUD](HUD), [Inventory](Inventory), [Repairing & Locks](Repairing-and-Locks), [Workbench](Workbench), [World & Zones](World-and-Zones)
+[Car Batteries & Starters](Car-Batteries-and-Starters), [Code Hunt & Puzzles](Code-Hunt-and-Puzzles), [Combining](Combining), [Constructing](Constructing), [Controls](Controls), [Getting Started](Getting-Started), [HUD](HUD), [Inventory](Inventory), [Repairing & Locks](Repairing-and-Locks), [Vehicles](Vehicles), [Workbench](Workbench), [World & Zones](World-and-Zones)

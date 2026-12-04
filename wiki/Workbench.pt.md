@@ -9,13 +9,15 @@ Uma bancada de trabalho é uma mesa de trabalho com um contentor de 16 ranhuras.
 ## Usar uma bancada de trabalho {#using-a-workbench}
 1. Põe os ingredientes dentro da bancada (abre-se como uma caixa, ver [Contentores e sacos](Containers-and-Bags)). Ela tem de ter exatamente os ingredientes de uma receita e mais nada; qualquer item a mais faz com que nenhuma receita corresponda.
 2. Equipa a ferramenta que a receita pede ([Chave de fendas](Tools) ou [Martelo](Tools)).
-3. Põe-te junto à bancada e prime a tecla de interação (`F`), ou escreve `/craft`. Se o conteúdo não corresponder a nenhuma receita, a bancada limita-se a abrir.
+3. Põe-te junto à bancada e prime a tecla de interação (`F`), ou escreve `/craft`. Se o conteúdo não corresponder a nenhuma receita, és avisado disso e a bancada abre.
 4. Viras-te para a bancada e trabalhas durante 3,6 segundos por ingrediente (encurtado pela [competência](Skills)). Tirar um item da bancada enquanto trabalhas cancela o fabrico.
 5. Os ingredientes são gastos e o resultado fica em cima da bancada.
 
 <!-- shot:shot-crafting-window -->
 
 Fazer coisas treina a competência com o nome do resultado.
+
+As receitas de dois itens de [Combinar](Combining) também funcionam aqui, com qualquer ferramenta de construção na mão: os itens mantidos (uma Faca, um Kit de serralheiro, um Cadeado com chave nova) ficam na bancada e só o resultado fica em cima dela.
 
 ## Encontrar e construir uma {#finding-and-building-one}
 Onze bancadas de trabalho estão em sítios fixos, a maior parte no campo; se uma for desmontada ou levada, é reposta quando o servidor reinicia. A lista e o mapa estão em [Mundo e zonas](World-and-Zones#fixed-items). Podes construir a tua com um Martelo a partir de 2 Metal refinado e 4 Troncos de madeira, ver [Construção](Constructing) (os troncos vêm das [árvores](Trees-and-Wood)). Segura um Pé de cabra para desmontar uma.

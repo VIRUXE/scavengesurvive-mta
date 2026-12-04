@@ -1719,6 +1719,69 @@ BEGIN
   END IF;
 END//
 
+CREATE OR REPLACE PROCEDURE `craft_workbench_combine`(
+  IN p_container_id INT, IN p_consumed JSON, IN p_kept JSON, IN p_result_uname VARCHAR(32), IN p_result_data LONGTEXT,
+  IN p_rekey_id INT, IN p_rekey_data LONGTEXT,
+  IN p_x FLOAT, IN p_y FLOAT, IN p_z FLOAT, IN p_rz FLOAT, IN p_interior TINYINT, IN p_dimension INT)
+BEGIN
+  -- crafting/server/main.lua tryWorkbenchCraft: a by-hand (combine) recipe laid in a Workbench. The used-up parts
+  -- (p_consumed) go, the kept ones (p_kept) stay in the bench, p_rekey_id among them takes p_rekey_data (a padlock's
+  -- new lock code), and the result lies on the bench with p_result_data, in one transaction; a part taken out
+  -- meanwhile makes it SET_CHANGED and nothing is touched. What is left closes up in slot order.
+  DECLARE v_consumed INT DEFAULT 0;
+  DECLARE v_kept INT DEFAULT 0;
+  DECLARE v_rows INT DEFAULT 0;
+  DECLARE v_found INT DEFAULT 0;
+  DECLARE v_cat VARCHAR(16) DEFAULT NULL;
+  DECLARE v_bag_size INT DEFAULT NULL;
+  DECLARE v_hp SMALLINT DEFAULT 5;
+  DECLARE v_item INT DEFAULT NULL;
+  DECLARE v_cont INT DEFAULT NULL;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SELECT uname, category, container_size, max_hitpoints INTO p_result_uname, v_cat, v_bag_size, v_hp
+    FROM item_types WHERE uname = p_result_uname;
+  SET v_consumed = IFNULL(JSON_LENGTH(p_consumed), 0);
+  SET v_kept = IFNULL(JSON_LENGTH(p_kept), 0);
+  IF v_cat IS NULL THEN
+    SELECT 0 AS ok, 'UNKNOWN_TYPE' AS code, NULL AS payload;
+  ELSE
+    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+    START TRANSACTION;
+    IF NOT EXISTS (SELECT 1 FROM containers WHERE id = p_container_id FOR UPDATE) THEN
+      ROLLBACK;
+      SELECT 0 AS ok, 'CONTAINER_NOT_FOUND' AS code, NULL AS payload;
+    ELSE
+      -- joins on the id lists, not IN (subquery): the latter scans the whole items table
+      SELECT COUNT(*) INTO v_found FROM items i JOIN JSON_TABLE(IFNULL(p_kept, '[]'), '$[*]' COLUMNS (id INT PATH '$')) j
+        ON j.id = i.id WHERE i.container_id = p_container_id FOR UPDATE;
+      DELETE i FROM items i JOIN JSON_TABLE(IFNULL(p_consumed, '[]'), '$[*]' COLUMNS (id INT PATH '$')) j
+        ON j.id = i.id WHERE i.container_id = p_container_id;
+      SET v_rows = ROW_COUNT();
+      IF v_rows <> v_consumed OR v_found <> v_kept OR v_consumed + v_kept = 0 THEN
+        ROLLBACK;
+        SELECT 0 AS ok, 'SET_CHANGED' AS code, JSON_OBJECT('found', CAST(v_rows + v_found AS SIGNED),
+          'needed', CAST(v_consumed + v_kept AS SIGNED)) AS payload;
+      ELSE
+        SET @bench_slot := -1;
+        UPDATE items SET slot = (@bench_slot := @bench_slot + 1) WHERE container_id = p_container_id ORDER BY slot ASC;
+        IF p_rekey_id IS NOT NULL THEN
+          UPDATE items SET data = p_rekey_data WHERE id = p_rekey_id AND container_id = p_container_id;
+        END IF;
+        INSERT INTO items (type_uname, hitpoints, data, x, y, z, rz, interior, dimension)
+          VALUES (p_result_uname, v_hp, p_result_data, p_x, p_y, p_z, p_rz, p_interior, p_dimension);
+        SET v_item = LAST_INSERT_ID();
+        IF v_cat IN ('bag', 'safebox') THEN
+          INSERT INTO containers (kind, size, owner_item_id) VALUES (v_cat, IFNULL(v_bag_size, 8), v_item);
+          SET v_cont = LAST_INSERT_ID();
+        END IF;
+        COMMIT;
+        SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('item_id', CAST(v_item AS SIGNED), 'container_id', CAST(v_cont AS SIGNED),
+          'consumed', CAST(v_rows AS SIGNED)) AS payload;
+      END IF;
+    END IF;
+  END IF;
+END//
+
 CREATE OR REPLACE PROCEDURE `explosion_damage`(IN p_rows JSON)
 BEGIN
   DECLARE v_rows JSON;
