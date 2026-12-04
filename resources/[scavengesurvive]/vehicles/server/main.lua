@@ -353,8 +353,14 @@ local function engineCranked(player, v, code, how)
     end
 end
 
+local function airborneAircraft(v)
+    local kind = getVehicleType(v)
+    return (kind == "Helicopter" or kind == "Plane") and not isVehicleOnGround(v)
+end
+
 local function engineStalled(v, code)
     local driver = getVehicleController(v)
+    log.event("vehicle.engineStalled", vehicleLine(v, { player = driver or nil, code = code }))
     if driver then
         triggerClientEvent(driver, "engineStalled", v, code)
     end
@@ -1250,7 +1256,9 @@ local function tickSimulation()
                     if driver then
                         toast(driver, "NO_FUEL")
                     end
-                else
+                elseif not airborneAircraft(v) then
+                    -- a helicopter or plane in the air keeps its engine however broken it is: cutting it there
+                    -- drops it out of the sky (WinFast's Hunter, 2026-12-04); it stalls once it is down
                     local hp = getElementHealth(v)
                     if hp <= vlogic.HEALTH_CHUNK_1 then
                         setVehicleEngineState(v, false)

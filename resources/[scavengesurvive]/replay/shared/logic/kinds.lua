@@ -47,6 +47,12 @@ return {
     ["vehicle.exited"] = { label = "Got out of vehicle {vehicle_id}", color = "#a060e0", group = "vehicle" },
     ["vehicle.lockToggled"] = { label = "Locked/unlocked vehicle {vehicle_id}", color = "#a060e0", group = "vehicle" },
     ["vehicle.accToggled"] = { label = "Engine of vehicle {vehicle_id}", color = "#a060e0", group = "vehicle" },
+    ["vehicle.engineStalled"] = {
+        label = "Engine of vehicle {vehicle_id} stalled ({code})",
+        color = "#a060e0",
+        group = "vehicle",
+    },
+    ["vehicle.overheated"] = { label = "Gun of vehicle {vehicle_id} overheated", color = "#ff4000", group = "vehicle" },
     ["vehicle.pushed"] = { label = "Pushed vehicle {vehicle_id}", color = "#a060e0", group = "vehicle" },
     ["vehicle.exploded"] = { label = "Vehicle {vehicle_id} exploded", color = "#ff4000", group = "vehicle" },
     ["vehicle.removed"] = { label = "Vehicle {vehicle_id} removed ({reason})", color = "#d05050", group = "vehicle" },
