@@ -219,12 +219,13 @@ end
 -- windows (client/dialogs.lua) and sends the chosen row and action back as staffListActionSelected. onClose runs
 -- when the player closes the list (the right button on level 1, as upstream's "Back"), not when the server
 -- replaces or dismisses it.
-function ctx.openList(p, key, title, rows, buttons, handler, onClose)
+-- opts (optional): { filter = "text" } adds a search box over the list, pre-filled with the text.
+function ctx.openList(p, key, title, rows, buttons, handler, onClose, opts)
     if not isElement(p) or isConsole(p) then
         return ctx.say(p, " >  (dialogs need a connected player)")
     end
     state.lists[p] = { key = key, handler = handler, onClose = onClose }
-    triggerClientEvent(p, "staffListOpened", p, key, title, rows, buttons)
+    triggerClientEvent(p, "staffListOpened", p, key, title, rows, buttons, opts)
 end
 
 function ctx.closeList(p)
@@ -428,6 +429,7 @@ for _, name in ipairs({
     "bugs",
     "ghosts",
     "esp",
+    "places",
     "duty",
     "fields",
     "vehicles",
@@ -479,6 +481,7 @@ addEventHandler("onResourceStart", resourceRoot, function()
     db.settings(function(map)
         state.settings = map
     end)
+    modules.places.load()
     for _, p in ipairs(getElementsByType("player")) do
         if ctx.accountId(p) then
             state.authed[p] = true

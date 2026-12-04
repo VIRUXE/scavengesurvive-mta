@@ -17,6 +17,7 @@
     <file src="client/commands.lua"/>
     <file src="client/vehicles.lua"/>
     <file src="shared/logic/staff.lua"/>
+    <file src="shared/data/places.lua"/>
     <export function="getLevel" type="server"/>
     <export function="getMotd" type="server"/>
     <export function="isOnDuty" type="server"/>

@@ -38,8 +38,8 @@ ctx.panel = panel
 local commands = loadFile("client/commands.lua")(ctx)
 local vehicles = loadFile("client/vehicles.lua")(ctx)
 
-addEventHandler("staffListOpened", root, function(key, title, rows, buttons)
-    dialogs.listOpen(key, title, rows, buttons)
+addEventHandler("staffListOpened", root, function(key, title, rows, buttons, opts)
+    dialogs.listOpen(key, title, rows, buttons, opts)
 end)
 
 addEventHandler("staffListDismissed", root, function()
