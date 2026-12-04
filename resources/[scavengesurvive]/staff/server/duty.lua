@@ -328,10 +328,9 @@ return function(ctx)
 
     ctx.command({
         name = "gotopos",
-        aliases = { "tp" },
         level = 2,
         playerOnly = true,
-        usage = "/gotopos (or /tp) <x> <y> <z>",
+        usage = "/gotopos <x> <y> <z>",
         help = "Teleport to coordinates (with or without commas)",
         needsDb = false,
         fn = function(p, args, lvl)
@@ -356,6 +355,128 @@ return function(ctx)
                 ctx.say(p, " >  Teleported to %.1f, %.1f, %.1f", nums[1], nums[2], nums[3])
                 ctx.log(p, "gotopos", nil, nil, string.format("%.1f, %.1f, %.1f", nums[1], nums[2], nums[3]))
             end)
+        end,
+    })
+
+    -- /tp: named places (landmarks, game spots, places staff saved; server/places.lua) or coordinates
+    local function coords(place)
+        return string.format("%.1f, %.1f, %.1f", place.x, place.y, place.z)
+    end
+
+    local function goToPlace(p, place)
+        askVehicle(p, p, function(withVehicle)
+            if not isElement(p) then
+                return
+            end
+            remember(p, p)
+            teleport(p, place.x, place.y, place.z, place.interior, place.dimension, not withVehicle)
+            ctx.say(p, " >  Teleported to %s", place.name)
+            ctx.log(p, "tp", nil, nil, place.name .. " (" .. coords(place) .. ")")
+        end)
+    end
+
+    local openPlaces
+
+    -- a saved place goes by its creator or a level 4+ staff member
+    local function deletePlace(p, place, lvl)
+        if place.source ~= "saved" then
+            return ctx.say(p, " >  %s is not a saved place.", place.name)
+        end
+        if place.created_by ~= ctx.accountId(p) and lvl < 4 then
+            return ctx.say(p, " >  Only its creator or level 4 and above can delete %s.", place.name)
+        end
+        ctx.places.delete(place, function(ok)
+            if not ok then
+                return ctx.say(p, " >  Could not delete %s.", place.name)
+            end
+            ctx.say(p, " >  Deleted the saved place %s.", place.name)
+            ctx.log(p, "tpdel", nil, nil, place.name .. " (" .. coords(place) .. ")")
+            if isElement(p) then
+                openPlaces(p, "")
+            end
+        end)
+    end
+
+    function openPlaces(p, query)
+        ctx.openList(p, "tp", "Teleport", ctx.places.rows(), { "Go", "Close" }, function(rowId, actionId)
+            local lvl = ctx.level(p)
+            local place = ctx.places.byKey(rowId)
+            if not place or needsDuty(p, lvl) then
+                return
+            end
+            if actionId == "del" then
+                return deletePlace(p, place, lvl)
+            end
+            ctx.closeList(p)
+            goToPlace(p, place)
+        end, nil, { filter = query or "" })
+    end
+
+    ctx.command({
+        name = "tp",
+        level = 2,
+        playerOnly = true,
+        usage = "/tp [place | x y z | save <name> | del <name>]",
+        help = "Teleport to a named place (a list without arguments) or coordinates; save and delete places (on duty)",
+        needsDb = false,
+        fn = function(p, args, lvl)
+            if needsDuty(p, lvl) then
+                return
+            end
+            if #args == 0 then
+                return openPlaces(p, "")
+            end
+            local rest = table.concat(args, " ", 2)
+            if args[1]:lower() == "save" then
+                if not state.ready then
+                    return ctx.say(p, " >  The database is unavailable; try again shortly.")
+                end
+                return ctx.places.save(p, rest, function(ok, result)
+                    if not isElement(p) then
+                        return
+                    end
+                    if not ok then
+                        local why = {
+                            BAD_NAME = "Give a name of up to 32 characters that is not a number.",
+                            TAKEN = "A place with that name exists already.",
+                        }
+                        return ctx.say(p, " >  Could not save: %s", why[result] or "database error.")
+                    end
+                    ctx.say(p, " >  Saved %s at %s.", result.name, coords(result))
+                    ctx.log(p, "tpsave", nil, nil, result.name .. " (" .. coords(result) .. ")")
+                end)
+            end
+            if args[1]:lower() == "del" then
+                local place, code = ctx.places.find(rest)
+                if not place then
+                    return ctx.say(p, " >  %s saved place '%s'.", code == "AMBIGUOUS" and "More than one" or "No", rest)
+                end
+                return deletePlace(p, place, lvl)
+            end
+            local query = table.concat(args, " ")
+            if not query:find("[^%d%s,%.%-%+]") then
+                local nums = {}
+                for n in query:gmatch("[-+]?%d+%.?%d*") do
+                    nums[#nums + 1] = tonumber(n)
+                end
+                if #nums < 3 then
+                    return ctx.say(p, " >  Usage: /tp <x> <y> <z>")
+                end
+                return goToPlace(p, {
+                    name = string.format("%.1f, %.1f, %.1f", nums[1], nums[2], nums[3]),
+                    x = nums[1],
+                    y = nums[2],
+                    z = nums[3],
+                    interior = getElementInterior(p),
+                    dimension = getElementDimension(p),
+                })
+            end
+            local place, code = ctx.places.find(query)
+            if place then
+                return goToPlace(p, place)
+            end
+            ctx.say(p, " >  %s place matches '%s'.", code == "AMBIGUOUS" and "More than one" or "No", query)
+            openPlaces(p, query)
         end,
     })
 

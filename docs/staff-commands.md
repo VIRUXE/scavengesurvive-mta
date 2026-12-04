@@ -8,7 +8,7 @@ details); bans and warnings write theirs inside the `staff_ban` / `staff_warn` p
 | Level | Upstream name | Commands |
 | --- | --- | --- |
 | 1 | Game Master | `/a`, `/mute`, `/unmute`, `/warn`, `/kick`, `/idlekick`, `/announce` (upstream `/msg`), `/tell <player> <message>` (port-only, partial names), `/clearchat`, `/aliases`, `/serial`, `/history`, `/reports`, `/acmds` |
-| 2 | Moderator | `/duty`, `/goto`, `/get`, `/gotopos`, `/takeback`, `/freeze`, `/unfreeze`, `/ban`, `/unban`, `/banlist`, `/banned`, `/spec`, `/free`, `/nametags`, `/profile`, `/setmotd`, `/deletereports`, `/field`, `/gender`, `/replay` |
+| 2 | Moderator | `/duty`, `/goto`, `/get`, `/gotopos`, `/tp`, `/takeback`, `/freeze`, `/unfreeze`, `/ban`, `/unban`, `/banlist`, `/banned`, `/spec`, `/free`, `/nametags`, `/profile`, `/setmotd`, `/deletereports`, `/field`, `/gender`, `/replay` |
 | 3 | Administrator | `/di <radius>` (port-only: delete loose world items around you), `/whitelist`, `/ip`, `/setactive`, `/resetpassword`, `/adminlist`, `/heal [player]` (port-only: full hp, bleeding stopped, every wound and the wound infection removed, a knockout ended), `/hunger <0-100> [player]` and `/thirst <0-100> [player]` (port-only: set the food or thirst bar, 100 is full; lowering it on an on-duty player is refused), `/delveh [vehicle id]` (alias `/dv`, port-only: delete a vehicle and its trunk by id, the one you sit in or the nearest within 10 m; the only way a sunk vehicle goes), `/veh` alone (alias `/vehicle`: the vehicle manager window, see below), `/veh <name|model>` (spawn a vehicle in front of you) and `/veh <get|goto|enter|owner|delete|respawn|reset|lock|unlock|removekey|destroy> [vehicle id]` (upstream `/vehicle`; the vehicle by id, the one you sit in or the nearest within 10 m; every action but `owner` and `history` needs duty below Lead (spawning does not); `owner` shows the vehicle's state, `reset` is `respawn`, and respawn refuses while an off-duty player stands by it), plus the port's own `/veh <history|unlockall|eject|flip|repair|refuel|engine|freeze|starter|trunk|glovebox> [vehicle id]`, `/veh <health|fuel> <n> [vehicle id]`, `/veh battery <charge|flat> [vehicle id]` and `/veh colour <a> <b> [vehicle id]` (`/veh help` lists them) |
 | 4 | Lead | `/players`, `/setadmin`, `/restart`, `/sc [type]` (supply crate here), `/wc` (weapons cache here), `/toxic` (where the toxic cloud is), `/toxic here` (form one over you), `/toxic cross` (send one across the map), `/toxic stop` (end it) |
 | 5 | Developer | everything above, `/setskill <skill> <0-1> [player]`, `/knockout <ms> [player]` (0 wakes up); the debug toggles live in the `dev` resource (`/sethp`, `/setfood`, `/setbleed`, `/weather` (a window: weather, who, for how long), `/additem` (items with contents, e.g. a Petrol Can, open the picker to choose liquid and amount), `/spawnveh`, `/rr`, `/move`, `/fly`) |
@@ -74,8 +74,15 @@ renewals and lock removals also log their own `vehicle.*` event in the `vehicles
 - `/get` while you are in the air (flying on duty, a helicopter) puts the player, or the car they drive when it goes
   along, on the ground (or water) under you instead of dropping them from your height (port addition; main world only,
   needs the server's collision world).
-- `/goto`, `/get`, `/gotopos`, `/spec` need **duty** unless the actor is level 5. `/tp` is an alias of `/gotopos`
-  and `/bring` of `/get` (port additions).
+- `/goto`, `/get`, `/gotopos`, `/tp`, `/spec` need **duty** unless the actor is level 5. `/bring` is an alias of `/get`
+  (port addition).
+- `/tp` (port addition) goes to named places: `/tp` alone opens a list with a search box, `/tp <name>` matches a place by
+  exact name, prefix or substring (an ambiguous or unknown name opens the list with the text in the search box),
+  `/tp <x> <y> <z>` is `/gotopos`. Places come from three sources: landmarks (`staff/shared/data/places.lua`, edited by
+  hand), game spots read from other resources (power sites, puzzle fixtures, ladder bases, zipline starts) and places
+  staff saved with `/tp save <name>` (where you stand, shared by every staff member, table `staff_places`). `/tp del
+  <name>` (or Delete in the list) removes a saved place: its creator, or level 4 and above. Every jump is kept for
+  `/takeback` and logged as `tp`, `tpsave` or `tpdel` in `staff_actions`.
 - Bans record name, IP **and serial** (upstream had no serial field; ADR 0007). `auth` refuses a joining player whose
   name, IP or serial matches an active ban, prints the date / reason / unban lines and kicks after one second.
   Timed bans expire through the `ev_expire_bans` scheduler event and are also filtered by expiry in every query.
