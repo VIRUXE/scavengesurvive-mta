@@ -9,6 +9,7 @@
     <file src="modules/standins.lua"/>
     <file src="modules/lang.lua"/>
     <file src="modules/outline.lua"/>
+    <file src="modules/tube.lua"/>
     <export function="getModule" type="server"/>
     <export function="getModule" type="client"/>
     <settings>

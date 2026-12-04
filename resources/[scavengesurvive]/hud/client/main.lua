@@ -935,7 +935,9 @@ local function drawKeyActions(driver)
         installPart = installPartHint(held),
         tow = held and (held.uname == "TowBar" or held.uname == "Rope") and exports.vehicles:towHint(held.uname)
             or false,
-        atFuelCap = held and held.uname == "GasCan" and exports.vehicles:nearbyFuelCap(true) ~= false or false,
+        atFuelCap = (held and held.uname == "GasCan" and exports.vehicles:nearbyFuelCap(true) ~= false)
+            or (not held and exports.vehicles:jetNozzleCap() ~= false)
+            or false,
         cuffedNearby = not held and hasCuffedPlayerNearby() or false,
         hasHolster = getElementData(localPlayer, "items.holster") ~= false,
         goggles = getElementData(localPlayer, "items.eyes")

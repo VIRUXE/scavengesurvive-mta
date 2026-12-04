@@ -30,7 +30,22 @@ If the tank is already full you are told so; an empty can is refused. A full tan
 
 ## Jet fuel
 
-Turbine aircraft run on jet fuel and do not take petrol: the Leviathan, Hunter, Seasparrow, Maverick, News Chopper, Police Maverick, Raindance, Shamal, Hydra, AT-400 and Andromada. A Petrol Can at their fuel cap is refused with *This aircraft runs on jet fuel, not petrol.* Piston aircraft (Sparrow, Rustler, Skimmer, Beagle, Cropduster, Stuntplane, Nevada and Dodo) take petrol like any other vehicle. Where jet fuel comes from is coming in a later update; until then a turbine aircraft's tank is always full and never runs dry.
+Turbine aircraft run on jet fuel and do not take petrol: the Leviathan, Hunter, Seasparrow, Maverick, News Chopper, Police Maverick, Raindance, Shamal, Hydra, AT-400 and Andromada. A Petrol Can at their fuel cap is refused with *This aircraft runs on jet fuel, not petrol.* Piston aircraft (Sparrow, Rustler, Skimmer, Beagle, Cropduster, Stuntplane, Nevada and Dodo) take petrol like any other vehicle.
+
+Jet fuel comes from the **jet fuel pumps** at the airfields, one at each:
+
+| Airfield | Where |
+|:--|:--|
+| San Fierro airport | Beside the three fuel tanks with hoses, on the apron by the hangar |
+| Los Santos airport | In front of the south hangars |
+| Las Venturas airport | On the apron between the two north hangars |
+| Verdant Meadows | At the fenced fuel yard next to the aircraft boneyard |
+
+A pump needs power. On its back is a mains box with a lever: run an [Extension Cord](Extension-Cord) from a running [Generator](Generator) (within 15 m) into the box's socket, then pull the lever on. The pump's motor loads the Generator, so it burns more petrol while the lever is on.
+
+With empty hands, take the nozzle off the pump from the interaction menu. A hose pays out behind you up to 15 m; walk further and the nozzle goes back on the pump. At a turbine aircraft's fuel cap, hold the interact key to pump about 20 litres a second. Pumping stops when you let go, when the tank is full, when the pump runs dry or loses power (*The pump has no power*). A petrol vehicle refuses the nozzle. Hang the nozzle up from the interaction menu at the pump; getting in a vehicle or taking something in hand also puts it back.
+
+Each pump holds between 1,500 and 4,000 litres when the server starts, like the petrol pumps, and is not topped up until the next start. Turbine aircraft burn their tank like any other vehicle.
 
 ## How fast it burns
 

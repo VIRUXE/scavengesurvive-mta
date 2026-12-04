@@ -9,6 +9,9 @@
 --   cordPath x, y on the floor a plugged cord runs through from the Generator's side to the inlet's foot, so it goes
 --            round walls instead of through them (in order, the Generator end first)
 --   watts    what the lights draw from the generator
+-- A jet fuel pump at an airfield (kind = "pump", the vehicles resource's pumps) is a site too: its `pump` is the
+-- cabinet's x, y, z (the ground under it) and rz (its front, +Y, faces that way); the box is on the cabinet's back
+-- (shared/logic/mains.lua PUMP_BOX), there is no room and nothing lights, and `watts` is the pump's motor.
 return {
     {
         -- the car park under the three East LS project blocks (lae2_ground08): 30 x 61 m, two rows of four pillars,
@@ -31,5 +34,46 @@ return {
         watts = 464, -- four twin 58 W fluorescent fittings
         -- from the ramp in at the north corner of its mouth, then along the east wall to the box
         cordPath = { { 2351.4, -1269.6 } },
+    },
+    -- the four airfields' jet fuel pumps, placed with Ariane (2026-12-04): the front faces the apron
+    {
+        -- SF airport: north-east of the three hose tanks (apfuel2_SFSe), facing the apron to the east
+        id = "pump_sf",
+        name = "SF airport jet fuel pump",
+        kind = "pump",
+        pump = { -1140.0, -134.0, 13.15, 270 },
+        interior = 0,
+        dimension = 0,
+        watts = 750,
+    },
+    {
+        -- LS airport: in front of the south row of hangars (arhang_LAS), facing north onto the taxiway
+        id = "pump_ls",
+        name = "LS airport jet fuel pump",
+        kind = "pump",
+        pump = { 1700.0, -2632.0, 12.55, 0 },
+        interior = 0,
+        dimension = 0,
+        watts = 750,
+    },
+    {
+        -- LV airport: between the two north hangars (HANGAR1_08_LVS), facing south onto the apron
+        id = "pump_lv",
+        name = "LV airport jet fuel pump",
+        kind = "pump",
+        pump = { 1643.0, 1652.0, 9.82, 180 },
+        interior = 0,
+        dimension = 0,
+        watts = 750,
+    },
+    {
+        -- Verdant Meadows: south of the fenced fuel yard (by_fuelfence), facing the strip
+        id = "pump_vm",
+        name = "Verdant Meadows jet fuel pump",
+        kind = "pump",
+        pump = { 372.0, 2582.0, 15.46, 180 },
+        interior = 0,
+        dimension = 0,
+        watts = 750,
     },
 }

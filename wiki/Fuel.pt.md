@@ -26,7 +26,22 @@ Para encheres um jerricã: fica a menos de 2 m de uma bomba, segura o jerricã n
 Se o depósito já estiver cheio és avisado; um jerricã vazio é recusado. Um depósito cheio consegue-se com vários jerricãs, já que cada vez que manténs só passam no máximo 10 litros.
 
 ## Combustível de aviação {#jet-fuel}
-As aeronaves a turbina usam combustível de aviação e não levam gasolina: o Leviathan, o Hunter, o Seasparrow, o Maverick, o News Chopper, o Police Maverick, o Raindance, o Shamal, o Hydra, o AT-400 e o Andromada. Um Jerricã de gasolina no bocal do depósito delas é recusado com *Esta aeronave usa combustível de aviação, não gasolina.* As aeronaves a pistão (Sparrow, Rustler, Skimmer, Beagle, Cropduster, Stuntplane, Nevada e Dodo) levam gasolina como qualquer outro veículo. A origem do combustível de aviação chega numa atualização futura; até lá, o depósito de uma aeronave a turbina está sempre cheio e nunca se esgota.
+As aeronaves a turbina usam combustível de aviação e não levam gasolina: o Leviathan, o Hunter, o Seasparrow, o Maverick, o News Chopper, o Police Maverick, o Raindance, o Shamal, o Hydra, o AT-400 e o Andromada. Um Jerricã de gasolina no bocal do depósito delas é recusado com *Esta aeronave usa combustível de aviação, não gasolina.* As aeronaves a pistão (Sparrow, Rustler, Skimmer, Beagle, Cropduster, Stuntplane, Nevada e Dodo) levam gasolina como qualquer outro veículo.
+
+O combustível de aviação vem das **bombas de combustível de aviação** dos aeródromos, uma em cada:
+
+| Aeródromo | Onde |
+|:--|:--|
+| Aeroporto de San Fierro | Ao lado dos três tanques de combustível com mangueiras, na placa junto ao hangar |
+| Aeroporto de Los Santos | À frente dos hangares do sul |
+| Aeroporto de Las Venturas | Na placa entre os dois hangares do norte |
+| Verdant Meadows | No parque de combustível vedado junto ao cemitério de aviões |
+
+Uma bomba precisa de corrente. Nas costas tem uma caixa de eletricidade com uma alavanca: liga uma [Extensão elétrica](Extension-Cord) de um [Gerador](Generator) a trabalhar (a menos de 15 m) à tomada da caixa e puxa a alavanca. O motor da bomba carrega o Gerador, que gasta mais gasolina enquanto a alavanca está ligada.
+
+De mãos vazias, tira a pistola da bomba no menu de interação. Uma mangueira desenrola-se atrás de ti até 15 m; se fores mais longe, a pistola volta para a bomba. No bocal do depósito de uma aeronave a turbina, mantém a tecla de interagir para bombear cerca de 20 litros por segundo. A bombagem para quando largas a tecla, quando o depósito enche, quando a bomba se esgota ou fica sem corrente (*A bomba não tem corrente*). Um veículo a gasolina recusa a pistola. Pendura a pistola no menu de interação junto à bomba; entrar num veículo ou pegar em alguma coisa também a devolve.
+
+Cada bomba tem entre 1500 e 4000 litros quando o servidor arranca, tal como as bombas de gasolina, e só volta a encher no arranque seguinte. As aeronaves a turbina gastam o depósito como qualquer outro veículo.
 
 ## Quanto gasta {#how-fast-it-burns}
 Um motor a trabalhar gasta o consumo do veículo pela distância percorrida (cerca de 12 a 16 litros por 100 km num carro, mais nos camiões e muito mais nas aeronaves), mais cerca de 3,6 litros por hora só por estar ligado, a andar ou parado. Desliga o motor quando estacionas.

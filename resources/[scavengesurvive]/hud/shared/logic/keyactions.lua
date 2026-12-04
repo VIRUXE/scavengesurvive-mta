@@ -98,7 +98,7 @@ M.BUTTON_LABELS = {
 --     bonnet with its slot empty),
 --   installPart (a held body part is at its matching empty vehicle slot),
 --   tow ("fit" / "hitch" / "front": vehicles' towHint, a Tow Bar or Rope in hand at a vehicle, M.TOW),
---   atFuelCap (a Petrol Can in hand at a vehicle's fuel cap, facing it and looking at it),
+--   atFuelCap (a Petrol Can, or a jet fuel pump's nozzle, in hand at a vehicle's fuel cap, facing it and looking at it),
 --   goggles ("on" / "off": Night Vision or Thermal Vision goggles worn, switched on or not),
 --   flashlight ("on" / "off": a Flashlight in the hand on foot, switched on or not; a tap of the goggles' key is
 --     its own then and a hold the goggles'),

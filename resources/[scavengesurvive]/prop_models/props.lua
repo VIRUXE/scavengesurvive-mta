@@ -44,6 +44,8 @@ return {
     [20299] = { dff = "dirty_bandage", txd = "dirty_bandage", dist = 30 },
     [20326] = { dff = "manual_lockpick_kit", txd = "manual_lockpick_kit", dist = 30 },
     [20327] = { dff = "fusebox", txd = "fusebox", dist = 50 },
+    [20328] = { dff = "jet_pump", txd = "jet_pump", dist = 150 },
+    [20329] = { dff = "jet_nozzle", txd = "jet_nozzle", dist = 40 },
     [20300] = { dff = "flood_light", txd = "flood_light", dist = 120 },
     [20306] = { dff = "shutter_chain", txd = "shutter_chain", dist = 80 },
     [20307] = { dff = "mains_box", txd = "mains_box", dist = 80 },

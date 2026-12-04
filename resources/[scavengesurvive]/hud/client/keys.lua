@@ -392,6 +392,13 @@ return function(ctx)
         local heldNow = ctx.getHeld()
         local itemDist = not heldNow and exports.items:nearestItemDistance() or false
         local groundItemFirst = itemDist and itemDist <= PICKUP_REACH
+        -- an airfield pump's jet fuel nozzle in hand (vehicles client/jetpumps.lua): at a fuel cap the key pumps, and
+        -- nothing else is picked up or opened while the hand holds it (it is hung up at its pump, from the chooser)
+        if not heldNow and exports.vehicles:hasJetNozzle() then
+            blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
+            exports.vehicles:tryJetRefuel()
+            return
+        end
         -- attaching a defence to a trailer (vehicles carmour): F puts it where the ghost lies
         if not groundItemFirst and exports.vehicles:attachModeActive() then
             return exports.vehicles:confirmAttach()

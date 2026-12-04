@@ -16,6 +16,9 @@
     <file src="files/car_alarm.wav"/>
     <script src="client/cowl.lua" type="client"/>
     <script src="server/overheat.lua" type="server"/>
+    <script src="server/jetpumps.lua" type="server"/>
+    <script src="client/jetpumps.lua" type="client"/>
+    <file src="shared/logic/jet-pumps.lua"/>
     <script src="client/overheat.lua" type="client"/>
     <script src="client/carmour.lua" type="client"/>
     <script src="client/towing.lua" type="client"/>
@@ -51,6 +54,7 @@
     <export function="getVehicleById" type="server"/>
     <export function="fillToCap" type="server"/>
     <export function="getVehicleFuel" type="server"/>
+    <export function="getJetPumps" type="server"/>
     <export function="getVehicleIgnitionState" type="server"/>
     <export function="setVehicleFuel" type="server"/>
     <export function="flattenVehicleBattery" type="server"/>
@@ -84,6 +88,9 @@
     <export function="nearbyFuelCap" type="client"/>
     <export function="getVehicleFuelCapPosition" type="client"/>
     <export function="tryRefuel" type="client"/>
+    <export function="tryJetRefuel" type="client"/>
+    <export function="hasJetNozzle" type="client"/>
+    <export function="jetNozzleCap" type="client"/>
     <export function="nearFuelCap" type="client"/>
     <export function="tripVehicleAlarm" type="server"/>
     <export function="nearbyWeldTarget" type="client"/>

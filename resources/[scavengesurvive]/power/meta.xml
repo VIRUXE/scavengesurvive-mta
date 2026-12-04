@@ -11,6 +11,7 @@
     <file src="data/sites.lua"/>
     <export function="setFeed" type="server"/>
     <export function="isLeverOn" type="server"/>
+    <export function="isPowered" type="server"/>
     <export function="getSites" type="server"/>
     <export function="getState" type="server"/>
     <export function="inletOf" type="server"/>
@@ -18,5 +19,6 @@
     <export function="interactionActions" type="client"/>
     <export function="inletNear" type="client"/>
     <export function="litSites" type="client"/>
+    <export function="getSites" type="client"/>
     <export function="inletOf" type="client"/>
 </meta>

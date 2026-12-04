@@ -145,6 +145,12 @@
     <file src="files/io_unit.col"/>
     <file src="files/io_unit.dff"/>
     <file src="files/io_unit.txd"/>
+    <file src="files/jet_nozzle.col"/>
+    <file src="files/jet_nozzle.dff"/>
+    <file src="files/jet_nozzle.txd"/>
+    <file src="files/jet_pump.col"/>
+    <file src="files/jet_pump.dff"/>
+    <file src="files/jet_pump.txd"/>
     <file src="files/lock_chain.col"/>
     <file src="files/lock_chain.dff"/>
     <file src="files/lock_chain.txd"/>
