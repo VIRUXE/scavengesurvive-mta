@@ -13,7 +13,7 @@ local TIP_FOOTER = "Type /tooltips to toggle these messages"
 
 return function(ctx)
     local net, state, poses = ctx.net, ctx.state, ctx.poses
-    local posed = {} -- player -> "sitting" | "handsUp"
+    local posed = {} -- player -> "sitting" | "lying" | "handsUp"
     local sitTimers = {} -- player -> timer for the loop after PARKSIT_M_IN
     local shouts = {} -- player -> text
     local lastShout = {} -- player -> tick
@@ -49,6 +49,13 @@ return function(ctx)
             setPedAnimation(player, a[1], a[2], -1, false, false, false, false)
         elseif key == "handsUp" then
             setPedAnimation(player, a[1], a[2], -1, false, false, false, true)
+        elseif key == "lay" then
+            -- a custom IFP block does not sync from a server setPedAnimation: every client plays it from this
+            -- element data (client/poses.lua), also for players who stream in or join later
+            setElementData(player, poses.CUSTOM_POSE_KEY, key, "broadcast", "deny")
+        elseif key == "layOut" then
+            setElementData(player, poses.CUSTOM_POSE_KEY, false, "broadcast", "deny")
+            setPedAnimation(player, a[1], a[2], -1, false, false, false, false)
         else
             setPedAnimation(player)
         end
@@ -98,6 +105,9 @@ return function(ctx)
             if was == "handsUp" then
                 hold(player, false)
             end
+            if was == "lying" then
+                setElementData(player, poses.CUSTOM_POSE_KEY, false, "broadcast", "deny")
+            end
             if was then
                 logPose(player, was, nil, "cleared")
             end
@@ -139,6 +149,30 @@ return function(ctx)
     net.handler("handsUpRequested", function(player)
         request(player, "hands")
     end, { rate = 4 })
+
+    -- /lay lies down on the spot (a custom animation, files/poses.ifp); /lay again, crouch, sprint or jump gets up
+    addCommandHandler("lay", function(player)
+        if getElementType(player) == "player" then
+            request(player, "lay")
+        end
+    end)
+
+    -- /flipkick plays the flip kick once (files/poses.ifp, played in place). Like /lay it needs a free, still,
+    -- unposed character; every client plays it on that player itself, because a custom block never syncs from a
+    -- server setPedAnimation.
+    local moveUntil = {} -- player -> tick the current one-off move ends
+    addCommandHandler("flipkick", function(player)
+        if getElementType(player) ~= "player" or not able(player) or posed[player] or not still(player) then
+            return
+        end
+        local now = getTickCount()
+        if moveUntil[player] and now < moveUntil[player] then
+            return
+        end
+        moveUntil[player] = now + poses.FLIP_KICK_MS
+        log.event("character.movePlayed", { player = player, move = "flipKick" })
+        triggerClientEvent(root, "customMovePlayed", player, "flipKick")
+    end)
 
     net.handler("aimShoutRequested", function(player)
         local text = shouts[player]
@@ -183,6 +217,9 @@ return function(ctx)
         for player, p in pairs(posed) do
             if p == "handsUp" and isElement(player) then
                 hold(player, false)
+            elseif p == "lying" and isElement(player) then
+                setElementData(player, poses.CUSTOM_POSE_KEY, false, "broadcast", "deny")
+                setPedAnimation(player)
             end
         end
     end)
@@ -190,6 +227,7 @@ return function(ctx)
     addEventHandler("onPlayerQuit", root, function()
         stopSitTimer(source)
         posed[source] = nil
+        moveUntil[source] = nil
         shouts[source] = nil
         lastShout[source] = nil
     end)

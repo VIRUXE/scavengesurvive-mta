@@ -33,6 +33,7 @@ addEvent("skillGained", true)
 addEvent("characterNoticeShown", true)
 addEvent("drugSkyEnded", true)
 addEvent("poseChanged", true)
+addEvent("customMovePlayed", true) -- a one-off custom animation (/flipkick) every client plays on that player
 addEvent("bloodPoolDropped", true)
 addEvent("bloodPoolsSynced", true)
 addEvent("bloodPoolsCleared", true)

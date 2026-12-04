@@ -19,6 +19,8 @@ Vê [Conta e início de sessão](Account-and-Login).
 | `/craft` | Fabrica com o que seguras e com o que está por perto (bancada de trabalho ou chão), ou desmonta com um pé de cabra na mão. Vê [Bancada de trabalho](Workbench) e [Combinar](Combining). |
 | `/recipes` | Abre a lista de receitas: combinação, construção, bancada de trabalho, máquinas, culinária e recolha. O `/recipe` do bot do Discord mostra as mesmas páginas ([Discord](Discord)). |
 | `/dropall` | Larga tudo o que levas, vestes e guardas em ti à volta dos teus pés, com as mãos no ar, como uma [morte](Death) sem morrer. |
+| `/lay` | Deita-te de costas onde estás. `/lay` outra vez, agachar, correr ou saltar levanta-te. Só parado e sem outra pose. |
+| `/flipkick` | Faz um pontapé com mortal no sítio, visto por todos à volta. Só parado. |
 | `/aimshout [text]` | Define a frase que o teu [aimshout](Aimshout) grita; sem texto mostra como se usa. |
 | `/mstats` | Mostra as tuas estatísticas de viagem: distância e tempo por atividade, saltos e tempo inconsciente. Os contadores duram a sessão; vê [Competências](Skills). |
 | `/lock` | Tranca ou destranca o veículo em que estás, de qualquer lugar. Vê [Veículos](Vehicles). |

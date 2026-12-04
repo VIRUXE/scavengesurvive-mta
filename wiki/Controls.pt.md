@@ -41,7 +41,7 @@ As teclas abaixo são as predefinidas. As teclas dos itens (`F`, `N`, `Y`, `H`, 
 | Ação | Tecla | Notas |
 |:--|:--|:--|
 | Sentar | Manter agachar durante 0,8 s parado | Um toque curto continua a ser um agachamento normal. |
-| Levantar | Agachar, correr ou saltar | Enquanto estás sentado. |
+| Levantar | Agachar, correr ou saltar | Enquanto estás sentado, ou deitado depois de `/lay` ([Comandos](Commands)). |
 | Mãos no ar / render-se | Correr + agachar | Prime outra vez para baixar as mãos. Ver [Render-se e desarmar](Surrender-and-Disarm). |
 | Aimshout | Apontar + olhar para trás | Num carro: olhar para trás + buzina. Grita a tua frase, definida com `/aimshout`. Ver [Aimshout](Aimshout). |
 

@@ -22,6 +22,7 @@
     <file src="files/thirst_swallow2.wav"/>
     <file src="files/thirst_smack.wav"/>
     <file src="files/thirst_throat.wav"/>
+    <file src="files/poses.ifp"/>
     <file src="shared/logic/medical.lua"/>
     <file src="shared/logic/hunger.lua"/>
     <file src="shared/logic/wounds.lua"/>

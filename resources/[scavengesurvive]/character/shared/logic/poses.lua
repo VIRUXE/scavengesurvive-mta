@@ -15,19 +15,39 @@ M.ANIMS = {
     sitLoop = { "BEACH", "PARKSIT_M_LOOP" },
     sitOut = { "SUNBATHE", "PARKSIT_M_OUT" },
     handsUp = { "ROB_BANK", "SHP_HandsUp_Scr" },
+    -- custom block loaded by client/poses.lua from files/poses.ifp (animations/Female Laying Pose.fbx, Mixamo)
+    lay = { "ssr_poses", "lay_back" },
+    layOut = { "PED", "getup" },
+    -- one-off moves from the same block, played once on every client (/flipkick; animations/Flip Kick.fbx, Mixamo)
+    flipKick = { "ssr_poses", "flip_kick" },
 }
 
--- The pose a request leads to from the current one: "sit" sits a standing character, "stand" gets a sitting one
--- up, "hands" raises or lowers the hands. Returns the next pose (nil = none) and the animation key to play
--- (nil = nothing to do).
+M.FLIP_KICK_MS = 2800 -- flip_kick's length; a player cannot start another move or pose before it ends
+
+M.POSES_IFP = "files/poses.ifp"
+M.POSES_BLOCK = "ssr_poses"
+-- element data naming the ANIMS key of a custom pose a player holds (false = none); clients play it locally
+M.CUSTOM_POSE_KEY = "character.customPose"
+
+-- The pose a request leads to from the current one: "sit" sits a standing character, "stand" gets a sitting or
+-- lying one up, "lay" (/lay) lies a standing character down or gets a lying one up, "hands" raises or lowers the
+-- hands. Returns the next pose (nil = none) and the animation key to play (nil = nothing to do).
 function M.next(pose, action)
     if action == "sit" then
         if pose == nil then
             return "sitting", "sitIn"
         end
+    elseif action == "lay" then
+        if pose == nil then
+            return "lying", "lay"
+        elseif pose == "lying" then
+            return nil, "layOut"
+        end
     elseif action == "stand" then
         if pose == "sitting" then
             return nil, "sitOut"
+        elseif pose == "lying" then
+            return nil, "layOut"
         end
     elseif action == "hands" then
         if pose == "handsUp" then

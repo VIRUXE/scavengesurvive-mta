@@ -10,7 +10,7 @@ do
     fileClose(f)
     poses = assert(loadstring(src, "=character/poses.lua"))()
 end
-local pose = false -- what the server last confirmed: false, "sitting" or "handsUp"
+local pose = false -- what the server last confirmed: false, "sitting", "lying" or "handsUp"
 local crouchDownAt = nil
 local sitTimer = nil
 
@@ -89,7 +89,7 @@ local function onCrouch(_, press)
         if not free() or not isControlEnabled("crouch") then
             return
         end
-        if pose == "sitting" then
+        if pose == "sitting" or pose == "lying" then
             return triggerServerEvent("standRequested", localPlayer)
         end
         -- crouch alone lowers raised hands (walking is off while they are up, crouch is the way out)
@@ -119,7 +119,7 @@ local function onSprint()
     if not free() or not isControlEnabled("sprint") then
         return
     end
-    if pose == "sitting" then
+    if pose == "sitting" or pose == "lying" then
         return triggerServerEvent("standRequested", localPlayer)
     end
     if getPedControlState("crouch") and still() then
@@ -128,7 +128,7 @@ local function onSprint()
 end
 
 local function onJump()
-    if pose == "sitting" and free() then
+    if (pose == "sitting" or pose == "lying") and free() then
         triggerServerEvent("standRequested", localPlayer)
     end
 end
@@ -148,7 +148,44 @@ local function onShoutKey()
     end
 end
 
+-- Custom poses (/lay) come from files/poses.ifp. A server setPedAnimation on a custom block never reaches the
+-- clients, so the server names the pose in element data and every client plays it on that player itself: when it
+-- changes, when the player streams in, and for everyone already posed when this resource starts.
+local function playCustomPose(player)
+    local key = getElementData(player, poses.CUSTOM_POSE_KEY)
+    local a = key and poses.ANIMS[key]
+    if a and isElementStreamedIn(player) then
+        setPedAnimation(player, a[1], a[2], -1, true, false, false, true)
+    end
+end
+
+addEventHandler("onClientElementDataChange", root, function(key)
+    if key == poses.CUSTOM_POSE_KEY and getElementType(source) == "player" then
+        playCustomPose(source)
+    end
+end)
+
+-- one-off moves (/flipkick): played once, in place, and not replayed on a later stream-in
+addEventHandler("customMovePlayed", root, function(key)
+    local a = poses.ANIMS[key]
+    if a and isElement(source) and isElementStreamedIn(source) then
+        setPedAnimation(source, a[1], a[2], -1, false, false, false, false)
+    end
+end)
+
+addEventHandler("onClientElementStreamIn", root, function()
+    if getElementType(source) == "player" then
+        playCustomPose(source)
+    end
+end)
+
 addEventHandler("onClientResourceStart", resourceRoot, function()
+    if not engineLoadIFP(poses.POSES_IFP, poses.POSES_BLOCK) then
+        outputDebugString("character: failed to load " .. poses.POSES_IFP, 1)
+    end
+    for _, player in ipairs(getElementsByType("player", root, true)) do
+        playCustomPose(player)
+    end
     bindKey("crouch", "both", onCrouch)
     bindKey("sprint", "down", onSprint)
     bindKey("jump", "down", onJump)
