@@ -184,8 +184,9 @@ local function aimsAtFuelCap(vehicle, hold)
 end
 
 -- export: the vehicle whose fuel cap the local player stands at, faces and looks at, or false (the HUD's F line and
--- the interact key with a Petrol Can in hand)
-function nearbyFuelCap()
+-- the interact key with a Petrol Can in hand); petrolOnly skips a turbine aircraft (jet fuel, vlogic.fuelKind): the
+-- HUD does not offer its cap to a Petrol Can, while the interact key still asks so the server says why it refuses
+function nearbyFuelCap(petrolOnly)
     if getPedOccupiedVehicle(localPlayer) then
         return false
     end
@@ -196,6 +197,7 @@ function nearbyFuelCap()
             not isElementLocal(v)
             and getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz) < 9
             and getElementDimension(v) == getElementDimension(localPlayer)
+            and not (petrolOnly and vlogic.fuelKind(baseModel(v)) == "jet")
             and aimsAtFuelCap(v, false)
         then
             return v

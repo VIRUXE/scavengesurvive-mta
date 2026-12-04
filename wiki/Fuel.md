@@ -28,6 +28,10 @@ To fill a can: stand within 2 m of a pump, hold the can in your hands and use th
 
 If the tank is already full you are told so; an empty can is refused. A full tank can be reached with several cans, since one hold moves at most 10 litres.
 
+## Jet fuel
+
+Turbine aircraft run on jet fuel and do not take petrol: the Leviathan, Hunter, Seasparrow, Maverick, News Chopper, Police Maverick, Raindance, Shamal, Hydra, AT-400 and Andromada. A Petrol Can at their fuel cap is refused with *This aircraft runs on jet fuel, not petrol.* Piston aircraft (Sparrow, Rustler, Skimmer, Beagle, Cropduster, Stuntplane, Nevada and Dodo) take petrol like any other vehicle. Where jet fuel comes from is coming in a later update.
+
 ## How fast it burns
 
 A running engine burns its vehicle's consumption for the distance driven (around 12 to 16 litres per 100 km for a car, more for trucks and far more for aircraft), plus about 3.6 litres an hour just for running, moving or not. Switch the engine off when you park.

@@ -115,6 +115,29 @@ M.FUEL_CAP_REACH, M.FUEL_CAP_FACE_DEG, M.FUEL_CAP_LOOK_DEG = 1.4, 45, 35
 M.FUEL_CAP_HOLD_REACH, M.FUEL_CAP_HOLD_FACE_DEG, M.FUEL_CAP_HOLD_LOOK_DEG = 1.9, 70, 50
 M.FUEL_CAP_HEIGHT = 1.8 -- the cap is at most this far above or below the player's centre
 
+-- The fuel a vehicle's tank takes, by the model of its type: turbine aircraft burn jet fuel and refuse petrol (a
+-- Petrol Can at the cap); everything else, piston aircraft (Sparrow, Rustler, Skimmer, Beagle, Cropduster,
+-- Stuntplane, Nevada, Dodo) included, takes petrol. Where jet fuel comes from is still to be designed: a jet fuel
+-- item hooks in here, by asking fuelKind.
+M.FUEL_KIND_BY_MODEL = {
+    [417] = "jet", -- Leviathan
+    [425] = "jet", -- Hunter
+    [447] = "jet", -- Seasparrow
+    [487] = "jet", -- Maverick
+    [488] = "jet", -- News Chopper
+    [497] = "jet", -- Police Maverick
+    [519] = "jet", -- Shamal
+    [520] = "jet", -- Hydra
+    [563] = "jet", -- Raindance
+    [577] = "jet", -- AT-400
+    [592] = "jet", -- Andromada
+}
+
+-- "jet" or "petrol" for a vehicle model (the type's model, baseModel on a client).
+function M.fuelKind(model)
+    return M.FUEL_KIND_BY_MODEL[tonumber(model)] or "petrol"
+end
+
 -- Aircraft with an inaccessible model cap use a service point on the fuselage.
 function M.fixedFuelCapOffset(model)
     if model == 425 then
