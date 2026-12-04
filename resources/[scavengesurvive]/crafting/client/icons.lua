@@ -280,7 +280,7 @@ return {
     FruitCandy = "20231_snack_fruitcandy.png",
     FruitCrate = "20407_wbox_fruitcrate.png",
     FryingPan = "19581_marcosfryingpan1.png",
-    Fusebox = "328_gun_boxbig.png",
+    Fusebox = "20327_fusebox.png",
     GarageDoor = "19908_a51building2grgdoor.png",
     GardenerHat = "20003_hmogar_hat.png",
     GasBottle = "20203_gas_bottle.png",

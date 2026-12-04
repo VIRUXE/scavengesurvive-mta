@@ -27,7 +27,7 @@ Uma Interface de hacking não faz nada aqui (só funciona na [Área 69](Area-69)
 Um portão e uma porta guardam a estação de rádio no cume do Monte Chiliad.
 
 - O botão do portão (*Ativar*) abre-o, e fica aberto até ser premido outra vez.
-- O teclado da porta está morto: `F` na porta (*Use*) de mãos vazias só diz *The keypad seems broken*. Uma **Caixa de fusíveis** está a poucos metros. Segura-a e prime `F` na porta: a caixa de fusíveis gasta-se, o teclado fica com energia, e a partir daí `F` na porta abre-a e fecha-a.
+- O teclado da porta está morto: `F` na porta (*Use*) de mãos vazias só diz *The keypad seems broken*. A **[caixa de fusíveis](Fuse-Box)** está a poucos metros. Procura uma caixa de metal bege com um disjuntor geral vermelho e um aviso de alta tensão. Segura-a e prime `F` na porta: a caixa de fusíveis gasta-se, o teclado fica com energia, e a partir daí `F` na porta abre-a e fecha-a.
 - Se segurares antes a **Bateria** que lá está, o teclado entra em curto-circuito: uma chuva de faíscas, o teclado cai do suporte, e a porta fica morta até o servidor reiniciar.
 - Qualquer outro item na mão não faz nada na porta.
 

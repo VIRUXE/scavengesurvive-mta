@@ -311,6 +311,8 @@ def build_in_blender(jobs_file: Path, out_dir: Path, size: int):
         cam.data.ortho_scale = diag * 1.15
         cam.data.clip_start, cam.data.clip_end = 0.001, diag * 20
         direction = Vector((1.0, 1.0, 0.75) if job.get("vehicle") else (1.0, -1.0, 0.75)).normalized()
+        if job["model"] == 20327:  # Fuse Box: read the door and the cut cables behind its top edge
+            direction = Vector((0.42, -0.60, 1.45)).normalized()
         if is_hat and job["model"] not in upright_hats:
             direction = Vector((0.85, 1.3, 0.58)).normalized()
         cam.location = mid + direction * diag * 3

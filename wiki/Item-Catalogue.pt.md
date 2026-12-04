@@ -247,7 +247,7 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/20260_lock_chain.png) | [Cadeado e corrente](Lock-and-Chain) | 1 |
 | ![](images/items/19572_pisshbox1.png) | [Caixa Pissh](Pissh-Box) | 2 |
 | ![](images/items/1958_mxr_mix_body.png) | [Caixa de controlo](Control-Box) | 2 |
-| ![](images/items/328_gun_boxbig.png) | [Caixa de fusíveis](Fuse-Box) | 2 |
+| ![](images/items/20327_fusebox.png) | [Caixa de fusíveis](Fuse-Box) | 2 |
 | ![](images/items/18632_fishingrod.png) | [Cana de pesca](Fishing-Rod) | 6 |
 | ![](images/items/19514_swathgrey.png) | [Capacete SWAT](Swat-Helmet) | 1 |
 | ![](images/items/18645_motorcyclehelmet1.png) | [Capacete com chamas](Flamed-Helmet) | 1 |

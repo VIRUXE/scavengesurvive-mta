@@ -42,6 +42,8 @@ return {
     [20297] = { dff = "doctor_bag", txd = "doctor_bag", dist = 50 },
     [20298] = { dff = "bandage", txd = "bandage", dist = 30 },
     [20299] = { dff = "dirty_bandage", txd = "dirty_bandage", dist = 30 },
+    [20326] = { dff = "manual_lockpick_kit", txd = "manual_lockpick_kit", dist = 30 },
+    [20327] = { dff = "fusebox", txd = "fusebox", dist = 50 },
     [20300] = { dff = "flood_light", txd = "flood_light", dist = 120 },
     [20306] = { dff = "shutter_chain", txd = "shutter_chain", dist = 80 },
     [20307] = { dff = "mains_box", txd = "mains_box", dist = 80 },
@@ -121,5 +123,4 @@ return {
     [20323] = { dff = "binbag_open", txd = "binbags", dist = 120 },
     [20324] = { dff = "rubbishbag_open", txd = "binbags", dist = 120 },
     [20325] = { dff = "trashbag_open", txd = "binbags", dist = 120 },
-    [20326] = { dff = "manual_lockpick_kit", txd = "manual_lockpick_kit", dist = 30 },
 }
