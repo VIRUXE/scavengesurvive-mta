@@ -11,7 +11,7 @@ As ferramentas são itens que seguras para construir, desmontar e reparar coisas
 | Chave de bocas | 1 | Repara o motor de um veículo muito avariado (abaixo de 450 de vida): fica à frente e toca em `F`. Abre primeiro o capot. |
 | Catraca | 1 | Acaba a reparação do motor de um veículo ligeiramente avariado (800 a 989 de vida). Mantém `F` no capot aberto para um menu para reparar o motor, ou para apertar ou desapertar a bateria e o motor de arranque. Também aperta e retira [peças de carroçaria dos veículos](Vehicle-Salvage-Parts). |
 | Chave de rodas | 2 | Tira rodas e monta-as. Também é uma [arma corpo a corpo](Melee-Weapons) leve. |
-| Pé de cabra | 2 | Deita abaixo [defesas](Defences) (por trás, 10 s) e desmantela coisas construídas com peças do chão (25 s para a Bancada de trabalho e as máquinas). Arromba as fechaduras dos veículos. |
+| Pé de cabra | 2 | Deita abaixo [defesas](Defences) (por trás, 10 s) e desmantela coisas construídas com peças do chão (25 s para a Bancada de trabalho e as máquinas; uma Bancada de trabalho ou um Cacifo só vazios). Abre qualquer outra caixa como um item na mão, para ser lá guardado, e força o fecho de um caixote trancado. Arromba as fechaduras dos veículos. |
 | Marreta | 7 | Constrói um Cacifo e uma Large Frame a partir de peças no chão. Também é uma [arma corpo a corpo](Melee-Weapons) pesada. |
 | Isqueiro | 1 | Acende uma [fogueira](Campfire-and-BBQ) (feita com 3 Troncos de madeira), um grelhador e uma caixa de [Fogo de artifício](Fireworks). |
 | Localizador | 1 | Sincronizado com um Telemóvel com `F`; um segundo `F` mostra a distância ao telemóvel. Vê [Itens pequenos](Small-Items). |

@@ -908,7 +908,7 @@ return function(ctx)
         return list
     end
 
-    -- the defences plus every box: a Motor or a Keypad in hand still opens a box to be put away in it
+    -- the defences plus every box: a Motor, a Keypad or a Crowbar in hand still opens a box to be put away in it
     local fittingTargets = nil
     local function getFittingTargets()
         if fittingTargets and #fittingTargets > 0 then
@@ -931,15 +931,12 @@ return function(ctx)
         return list
     end
 
-    -- Crowbar, Motor, Keypad and AdvancedKeypad reach defences (building resource)
+    -- Crowbar, Motor, Keypad and AdvancedKeypad reach defences (building resource) and boxes
     local function targetsFor(uname)
         if ammo and ammo.isLiquidWeapon(itemType(uname)) then
             return { "GasCan" } -- F with a liquid weapon in hand reaches a Petrol Can lying near
         end
-        if uname == "Crowbar" then
-            return getDefenceTargets()
-        end
-        if uname == "Motor" or uname == "Keypad" or uname == "AdvancedKeypad" then
+        if uname == "Motor" or uname == "Keypad" or uname == "AdvancedKeypad" or uname == "Crowbar" then
             return getFittingTargets()
         end
         return withSmallTargets(uname, TARGETS[uname])
@@ -1145,25 +1142,32 @@ return function(ctx)
                 return
             end
 
+            -- A Crowbar takes apart what crafting's removal recipes list. A box (#15) goes on below like it does
+            -- for anything else in hand: it opens and the Crowbar can be put away in it, and a locked crate has its
+            -- hasp forced (containers.lua boxLock). A box the Crowbar also takes apart (a Locker, a Workbench) that
+            -- the HUD named to deconstruct (selection.deconstruct) is taken apart while empty and opens otherwise.
             if curUname == "Crowbar" then
-                -- a crate with a lock on it is forced open, not taken apart (containers.lua boxLock)
                 local boxType = itemType(row.uname)
-                if boxType and boxType.category == "safebox" and containers then
+                if not (boxType and boxType.category == "safebox") then
+                    return runCrafting("deconstruct", c.player, nil, c.targetId)
+                end
+                if c.deconstruct and c.targetId == tonumber(row.id) and containers then
                     return db.one(
-                        "SELECT sealed FROM containers WHERE owner_item_id = ? LIMIT 1",
+                        "SELECT k.sealed, (SELECT COUNT(*) FROM items i WHERE i.container_id = k.id) AS inside "
+                            .. "FROM containers k WHERE k.owner_item_id = ? LIMIT 1",
                         { row.id },
                         function(box)
-                            if not isElement(c.player) then
+                            if not isElement(c.player) or state.held[c.player] ~= curHeld then
                                 return
                             end
-                            if box and (tonumber(box.sealed) or 0) >= 10 then
-                                return containers.openWorldContainer(c.player, row)
+                            local locked = box and (tonumber(box.sealed) or 0) >= 10
+                            if not locked and (not box or (tonumber(box.inside) or 0) == 0) then
+                                return runCrafting("deconstruct", c.player, nil, c.targetId)
                             end
-                            runCrafting("deconstruct", c.player, nil, c.targetId)
+                            containers.openWorldContainer(c.player, row)
                         end
                     )
                 end
-                return runCrafting("deconstruct", c.player, nil, c.targetId)
             end
 
             -- Locator on a phone, a Stun Gun on a Tool Battery, a Petrol Can on an empty Molotov (smallitems.lua)
@@ -1240,6 +1244,7 @@ return function(ctx)
             radius = r,
             queryRadius = queryRadius,
             targetId = targetId,
+            deconstruct = selection.deconstruct == true, -- the HUD named the target to take apart (a Crowbar)
             blocked = selection.blocked == true,
             dutyOnly = dutyOnly,
             held = held,

@@ -894,12 +894,12 @@ local function drawKeyActions(driver)
         list[#list + 1] = action
     end
     -- a Crowbar's target is outlined and named on the F line (keys.lua crowbarFocus)
-    local crowbarName = false
+    local crowbarName, crowbarOpens = false, false
     if held and held.uname == "Crowbar" and keysCtx.crowbarFocus then
-        local id, obj, uname = keysCtx.crowbarFocus()
+        local id, obj, uname, opens = keysCtx.crowbarFocus()
         if id then
             outline.draw(obj)
-            crowbarName = lang.itemName(uname)
+            crowbarName, crowbarOpens = lang.itemName(uname), opens == true
         end
     end
     local lines = keyactions.lines({
@@ -914,6 +914,7 @@ local function drawKeyActions(driver)
         glovebox = vehicleHasFrontGlovebox(),
         held = held and { uname = held.uname, category = held.category, isWeapon = isCalibreWep },
         crowbarTarget = crowbarName,
+        crowbarOpens = crowbarOpens,
         nearPlayer = held and hasPlayerNearby() or false,
         nearFeature = nearFeature(),
         nearCrate = exports.loot:nearbyCrate() or exports.dumpsters:nearbyDumpster() or nil,
@@ -934,7 +935,7 @@ local function drawKeyActions(driver)
         installPart = installPartHint(held),
         tow = held and (held.uname == "TowBar" or held.uname == "Rope") and exports.vehicles:towHint(held.uname)
             or false,
-        atFuelCap = held and held.uname == "GasCan" and exports.vehicles:nearbyFuelCap() ~= false or false,
+        atFuelCap = held and held.uname == "GasCan" and exports.vehicles:nearbyFuelCap(true) ~= false or false,
         cuffedNearby = not held and hasCuffedPlayerNearby() or false,
         hasHolster = getElementData(localPlayer, "items.holster") ~= false,
         goggles = getElementData(localPlayer, "items.eyes")

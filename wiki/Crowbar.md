@@ -38,4 +38,4 @@ Worth 1 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Constructing](Constructing), [Defences](Defences), [Furniture](Furniture), [Getting Started](Getting-Started), [HUD](HUD), [Keypads](Keypads), [Machines](Machines), [Melee Weapons](Melee-Weapons), [Repairing & Locks](Repairing-and-Locks), [Skills](Skills), [Tools](Tools), [Trailers & Towing](Trailers-and-Towing), [Vehicle Armour](Vehicle-Armour), [Workbench](Workbench)
+[Constructing](Constructing), [Containers & Bags](Containers-and-Bags), [Defences](Defences), [Furniture](Furniture), [Getting Started](Getting-Started), [HUD](HUD), [Keypads](Keypads), [Machines](Machines), [Melee Weapons](Melee-Weapons), [Repairing & Locks](Repairing-and-Locks), [Skills](Skills), [Tools](Tools), [Trailers & Towing](Trailers-and-Towing), [Vehicle Armour](Vehicle-Armour), [Workbench](Workbench)
