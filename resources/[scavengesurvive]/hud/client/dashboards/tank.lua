@@ -1,7 +1,8 @@
 -- The armoured vehicle's dashboard (a vehicle type with dash = "tank"): an olive-drab plate riveted along its
 -- edges. The hull's heading on a tape across the top, as the driver sees little else through the slit; the
 -- speedometer on the left and the tachometer on the right, their print a pale service green; the fuel gauge between
--- them over a row of warning captions: ENG, FUEL, LTS, BATT and BRK.
+-- them over a row of warning captions: ENG, FUEL, LTS, BATT and BRK. An armed one (the Rhino: f.s.heat) has the
+-- gun's temperature gauge beside the fuel gauge and a sixth caption, OVHT, flashing red while the gun overheats.
 return function(kit)
     local logic, P, ink, rgba = kit.logic, kit.P, kit.ink, kit.rgba
 
@@ -11,6 +12,7 @@ return function(kit)
     local DIAL_R, DIAL_CY, SWEEP = 17, Y + 33, 120
     local SPEEDO_CX, TACHO_CX = X + 27, X + W - 27
     local FUEL_CY, FUEL_R = Y + 28, 11
+    local PAIR = 16 -- with the gun's gauge: how far the two small gauges sit either side of the middle
     local CAPTION_X, CAPTION_Y, CAPTION_W, CAPTION_H, CAPTION_PITCH = 275.5, Y + 40.5, 17, 7.5, 18
     local CAPTIONS = { { "ENG", "chk" }, { "FUEL", "fuel" }, { "LTS", "lgt" }, { "BATT", "bat" }, { "BRK", "hbk" } }
     local OLIVE, OLIVE_RIM = tocolor(54, 62, 36, 252), tocolor(30, 36, 20, 255)
@@ -60,11 +62,18 @@ return function(kit)
         L.tape(320, Y + 5.5, 104, 8.5, f.s.heading, f.glow, f.powered)
         drawSpeedo(f)
         drawTacho(f)
-        L.small(320, FUEL_CY, FUEL_R, 55, f.shown.fuel, "E", "F", "FUEL", 0.125, f)
+        local armed = f.s.heat ~= nil
+        local captionX = armed and CAPTION_X - CAPTION_PITCH / 2 or CAPTION_X
+        L.small(armed and 320 - PAIR or 320, FUEL_CY, FUEL_R, 55, f.shown.fuel, "E", "F", "FUEL", 0.125, f)
         for i, entry in ipairs(CAPTIONS) do
             local on, rgb = L.lampShows(f, entry[2])
-            local x = CAPTION_X + (i - 1) * CAPTION_PITCH
+            local x = captionX + (i - 1) * CAPTION_PITCH
             L.caption(x, CAPTION_Y, CAPTION_W, CAPTION_H, entry[1], on, rgb, f.glow)
+        end
+        if armed then
+            L.heat(320 + PAIR, FUEL_CY, FUEL_R, 55, f.shown.heat, "GUN", f)
+            local x = captionX + #CAPTIONS * CAPTION_PITCH
+            L.caption(x, CAPTION_Y, CAPTION_W, CAPTION_H, "OVHT", L.heatLamp(f), P.RED, f.glow)
         end
         L.ignition(f, X - 20, Y + H - 17.5)
     end

@@ -4,7 +4,9 @@
 -- machine's plate, a tank's, a motorbike's pods, a scooter's and a quad's single pod, a boat's console, a
 -- hovercraft's, and the panels of a helicopter, a plane and a jet. This file is what they
 -- share: the vehicle's state, the key's performances and sounds, the eased needles and a kit of drawing parts
--- (dials, needles, lamps, the ignition barrel, an artificial horizon, a heading tape).
+-- (dials, needles, lamps, the ignition barrel, an artificial horizon, a heading tape). The armed vehicles (the
+-- Rhino, the Hunter, the Hydra) read their weapon's heat here too: f.s.heat is its share of the scale, nil in a
+-- vehicle with no weapon, and their designs make room for a temperature gauge and an overheat caption.
 -- A design is `function(kit) return { top = <canvas y of its top edge>, draw = function(f) end } end`; f is the
 -- frame built in M.draw. The skill notice moves above `top` while a dashboard shows.
 -- ctx = { canvas, c, logic, load }.
@@ -100,7 +102,9 @@ return function(ctx)
     local ignAct = nil -- how the ignition is being turned: { vehicle, how, code, start } (logic.ignitionAct)
     -- the loose wires of the hotwired vehicle driven: their colours, the two swings, the velocity last frame
     local wires = { vehicle = nil, colours = nil, sway = { logic.swayState(), logic.swayState() }, last = nil }
-    local shown = { speed = 0, fuel = 0, volts = 0 } -- the eased needles of the speedometer and the small gauges
+    -- the eased needles of the speedometer and the small gauges
+    local shown = { speed = 0, fuel = 0, volts = 0, heat = 0 }
+    local weaponHeat = 0 -- vehicles' overheatChanged: the driver's weapon heat as a share of its maximum
     local speedTop = 160
 
     local function rgba(rgb, a)
@@ -200,6 +204,13 @@ return function(ctx)
     addEventHandler("engineStalled", root, function(code)
         perform("stall", source, code)
     end)
+    -- vehicles: the heat of the armed vehicle's weapon, whenever it changes while its driver sits in it
+    addEventHandler("overheatChanged", localPlayer, function(heat, max)
+        weaponHeat = logic.heatShare(heat, max)
+    end)
+    addEventHandler("overheatEnded", localPlayer, function()
+        weaponHeat = 0
+    end)
 
     local function stateOf(vehicle, vt)
         local kind = getVehicleType(vehicle)
@@ -230,6 +241,8 @@ return function(ctx)
             -- the ignition lock: 0 intact, 1 hotwired, 2 forced, nil on a vehicle that has none
             ignition = tonumber(getElementData(vehicle, "vehicles.ignition")),
             hasKey = keyKnown.vehicle == vehicle and keyKnown.has,
+            -- the weapon's heat as a share of what it stands, nil in a vehicle that has no weapon
+            heat = logic.ARMED_MODELS[vt and vt.model or getElementModel(vehicle)] and weaponHeat or nil,
         }
         for k, v in pairs(preview or {}) do
             s[k] = v
@@ -242,7 +255,7 @@ return function(ctx)
         if vehicle ~= lastVehicle then
             lastVehicle, handling, needle = vehicle, getVehicleHandling(vehicle), 0
             speedTop = logic.speedScale(handling and handling.maxVelocity)
-            shown.speed, shown.fuel, shown.volts = 0, 0, 0
+            shown.speed, shown.fuel, shown.volts, shown.heat = 0, 0, 0, 0
             return true
         end
         return false
@@ -338,12 +351,15 @@ return function(ctx)
     end
 
     -- The drawing parts in a design's own units: a design is laid out about canvas x 320 at its natural size and
-    -- drawn K times that, scaled about its bottom centre so that its edge `base` sits at canvas y `bottom`.
-    local function layout(K, bottom, base)
+    -- drawn K times that, scaled about its bottom centre so that its edge `base` sits at canvas y `bottom`;
+    -- `shift` moves it that many of its own units to the right (a design that grows on one side stays in place
+    -- on the other).
+    local function layout(K, bottom, base, shift)
         local L = {}
+        shift = shift or 0
 
         local function px(x)
-            return canvas.x(c, 320 + (x - 320) * K, "center")
+            return canvas.x(c, 320 + (x + shift - 320) * K, "center")
         end
 
         local function py(y)
@@ -915,6 +931,38 @@ return function(ctx)
             hub(cx, cy, 1.5)
         end
 
+        -- a weapon temperature gauge, the small gauge read the other way: cold at the left end, the scale red
+        -- from where the overheat warning starts up to the hot end
+        local function heat(cx, cy, r, sweep, frac, name, f)
+            local col, red = ink(f.glow), ink(f.glow, logic.RED)
+            local warn = logic.HEAT_WARN
+            arc(cx, cy, sweep, 0, warn, r, col, 0.6)
+            arc(cx, cy, sweep, warn, 1, r - 0.5, red, 1.6)
+            for i = 0, 5 do
+                local fr = i / 5
+                tick(cx, cy, sweep, fr, r, r - (i % 5 == 0 and 3 or 1.8), fr >= warn and red or col, 0.6)
+            end
+            local lx, ly = polar(cx, cy, sweep, 0, r)
+            text("C", lx - 0.6, ly + 4, col, 0.44, 2)
+            local hx, hy = polar(cx, cy, sweep, 1, r)
+            text("H", hx + 0.6, hy + 4, red, 0.44, 2)
+            text(name, cx, cy + 4.6, col, 0.36, 2)
+            needleAt(cx, cy, sweep, frac, r - 1.5, 2, 0.8, f.powered)
+            hub(cx, cy, 1.5)
+        end
+
+        -- whether the overheat caption shows lit: flashing fast while the weapon is over the warning mark, lit
+        -- in the bulb check
+        local function heatLamp(f)
+            if not f.powered or f.glow <= 0 then
+                return false
+            end
+            if f.shot and f.shot.bulb then
+                return true
+            end
+            return logic.heatWarning(f.s.heat) and logic.lit("fast", f.now)
+        end
+
         -- a flat instrument panel: a plate with a lighter rim, a bright top lip and a screw in each corner
         local function panel(x, y, w, h, plate, rim)
             rect(x - 1, y - 1, w + 2, h + 2, rim or P.HOOD_RIM)
@@ -1060,6 +1108,7 @@ return function(ctx)
         end
 
         L.revs, L.segments = revs, segments
+        L.heat, L.heatLamp = heat, heatLamp
         L.panel, L.airspeed, L.altimeter, L.climb, L.gyro = panel, airspeed, altimeter, climb, gyro
         L.text, L.rect, L.stroke, L.disc, L.frame = text, rect, stroke, disc, frame
         L.at, L.polar, L.tick, L.arc, L.hand, L.needleAt, L.hub, L.bezel, L.scale =
@@ -1131,6 +1180,7 @@ return function(ctx)
         shown.speed = ease(shown.speed, powered and s.kmh or 0, dt, 120)
         shown.fuel = ease(shown.fuel, powered and logic.fuelShare(s.fuel, s.maxFuel) or 0, dt, 350)
         shown.volts = ease(shown.volts, logic.voltShare(volts), dt, shot and 60 or 250)
+        shown.heat = ease(shown.heat, powered and s.heat or 0, dt, 180)
 
         local pos = logic.keyPosition(s, shot)
         local keyTarget = logic.KEY_ANGLES[pos]
@@ -1164,7 +1214,8 @@ return function(ctx)
     end
 
     -- dev preview: overrides (a table of state fields: battery, bay, engine, acc, lights, locked, health, fuel,
-    -- maxFuel, kmh, rpmShare, pitch, roll, heading, altitude, climb, rotor, gearDown, and design = the name of a
+    -- maxFuel, kmh, rpmShare, pitch, roll, heading, altitude, climb, rotor, gearDown, heat (the weapon's, 0 .. 1; only
+    -- an armed vehicle's dashboard shows it), and design = the name of a
     -- design to show instead of the vehicle's own) replace the vehicle's own until cleared with false (nil keeps
     -- them); kind "crank" | "stall" with a code plays that performance on the vehicle driven, as if vehicles had
     -- sent it. The ignition: ignition = 0 intact | 1 hotwired | 2 forced | false (no lock), hasKey = true | false,

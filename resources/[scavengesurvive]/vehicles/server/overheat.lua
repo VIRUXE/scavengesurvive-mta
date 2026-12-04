@@ -1,6 +1,7 @@
 -- Weapon overheat (#151, upstream char/overheat.pwn; rules in shared/logic/overheat.lua). The driver of a Rhino,
 -- Hunter or Hydra has the main weapon control bound while seated; a 100 ms timer cools or heats and sends the heat
--- to the driver's bar (overheatChanged) whenever it changes; over the maximum the vehicle's spot blows up.
+-- to the driver's dashboard (overheatChanged, drawn by hud) whenever it changes; over the maximum the vehicle's
+-- spot blows up.
 local overheat
 do
     local f = fileOpen("shared/logic/overheat.lua", true)

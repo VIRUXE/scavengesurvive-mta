@@ -90,7 +90,7 @@ Only whoever carries the key sees it: in their inventory, in their hands or in a
 
 ## Overheating
 
-The guns of the Rhino and the Hunter overheat. A red heat bar appears at the bottom of the screen while you drive one. With the engine running every main shot (the Rhino's cannon, the Hunter's rockets) adds 20 heat, holding the Hunter's machine gun adds 10 a second, and otherwise heat falls by 10 a second. Above 32 the bar reads *Overheating!*; above 40 an explosion goes off on the vehicle and the heat starts again from zero, so fire in short bursts.
+The weapons of the Rhino, the Hunter and the Hydra overheat. Their [dashboard](Drivers-Dashboard#weapon-temperature) carries a weapon temperature gauge and an overheat caption while you drive one. With the engine running every main shot (the Rhino's cannon, the Hunter's rockets, the Hydra's missiles) adds 20 heat, holding the Hunter's machine gun adds 10 a second, and otherwise heat falls by 10 a second. Above 32 (the red end of the gauge) the caption flashes red; above 40 an explosion goes off on the vehicle and the heat starts again from zero, so fire in short bursts.
 
 ## All vehicles
 

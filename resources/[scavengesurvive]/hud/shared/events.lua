@@ -47,4 +47,6 @@ addEvent("trailerHitchHintChanged", true) -- sent by vehicles
 addEvent("lightsFlickered", true) -- sent by vehicles: lights asked for on a dead battery
 addEvent("engineCranked", true) -- sent by vehicles: the driver turned the key, with the reason it did not start
 addEvent("engineStalled", true) -- sent by vehicles: the engine died under the driver
+addEvent("overheatChanged", true) -- sent by vehicles to an armed vehicle's driver: the weapon's heat and its maximum
+addEvent("overheatEnded", true) -- sent by vehicles: that driver left the seat
 addEvent("ignitionKeyKnown", true) -- sent by vehicles to the driver: whether they carry the vehicle's key
