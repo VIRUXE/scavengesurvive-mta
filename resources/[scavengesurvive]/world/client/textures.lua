@@ -5,6 +5,7 @@ local dictionaries = {
     { "fort_carson_strip", { 16068 } }, -- diner block and motel sign share des_stownmots1
     { "des_yelrock", { 11522, 11506, 11535, 16187 } }, -- des_nw, des_nw2, des_sw, des_ne
     { "des_redrockmid", { 11522, 11532, 16172, 16097, 16109, 16175, 16192 } }, -- nw, sw, ne, n, se1, vegas join, cen
+    { "airport_fuel", { 10811 } }, -- SF airport jet fuel tanks (airportbits_sfse), tools/airport_fuel_texture.py
 }
 local loaded = {}
 local wrecks = {}
