@@ -8,6 +8,7 @@ local room = logic.ROOM
 local model, object, dimension
 local ready, ending, prepareUntil, warned
 local lit = false
+local viewing = false -- the room is a spectator's copy (updateView below)
 local LIGHT = { AmbientColor = 120, AmbientObjColor = 145, DirectionalColor = 80 }
 
 local function lightRoom(on)
@@ -34,7 +35,7 @@ local function destroyRoom()
     if isElement(object) then
         destroyElement(object)
     end
-    object, dimension, prepareUntil, ready = nil, nil, nil, false
+    object, dimension, prepareUntil, ready, viewing = nil, nil, nil, false, false
 end
 
 function isRoomSheltered()
@@ -111,12 +112,52 @@ addEventHandler("tutorialEnded", localPlayer, function()
     end
 end)
 
+-- A client put in a tutorial dimension with no session of its own (a staff member spectating, parked in the target's
+-- dimension) builds a copy of the room to look at: it is created only on the tutorial player's client otherwise, and
+-- the spectator saw the Bobcat and kit floating in the sky. Never ready, so it shelters nobody.
+
+local function inTutorialDimension(dim)
+    return dim >= logic.DIMENSION_BASE and dim < logic.DIMENSION_BASE + logic.DIMENSION_COUNT
+end
+
+local function updateView(dim)
+    local want = inTutorialDimension(dim) and not getElementData(localPlayer, "tutorial.active")
+    if viewing and (not want or dim ~= dimension) then
+        destroyRoom()
+    end
+    if not want or viewing then
+        return
+    end
+    if not model then
+        model = loader.loadModel({ dff = "tutorial_room", txd = "tutorial_room", dist = 120 })
+        if not model then
+            loader.freeAll()
+            return
+        end
+    end
+    object = createObject(model, room.x, room.y, room.z)
+    if not object then
+        return
+    end
+    viewing, dimension = true, dim
+    setElementDimension(object, dim)
+    setElementFrozen(object, true)
+    setObjectBreakable(object, false)
+    setElementStreamable(object, false)
+    lightRoom(true)
+end
+
 addEventHandler("onClientElementDimensionChange", localPlayer, function(_, dim)
     if ending and dim ~= dimension then
         destroyRoom()
-    else
+    elseif not viewing then
         lightRoom(isRoomSheltered() == true)
     end
+    updateView(dim)
+end)
+
+addEventHandler("onClientResourceStart", resourceRoot, function()
+    updateView(getElementDimension(localPlayer))
 end)
 
 addEventHandler("onClientResourceStop", resourceRoot, function()
