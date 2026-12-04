@@ -3086,6 +3086,14 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
         and capLx
         and atFuelCap(player, vehicle, capLx, capLy, capLz, vlogic.FUEL_CAP_HOLD_REACH, vlogic.FUEL_CAP_FACE_DEG)
     then
+        -- a turbine aircraft burns jet fuel: the Petrol Can's petrol never goes in
+        if vlogic.fuelKind(vt and vt.model or getElementModel(vehicle)) == "jet" then
+            log.event(
+                "vehicle.refuelRefused",
+                vehicleLine(vehicle, { player = player, ok = false, code = "JET_FUEL_ONLY" })
+            )
+            return toast(player, lang.textFor(player, "This aircraft runs on jet fuel, not petrol."))
+        end
         local maxFuel = vt and vt.maxFuel or 60.0
         if inf.fuel >= maxFuel then
             return toast(player, "TANKFULL")

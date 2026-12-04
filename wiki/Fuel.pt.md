@@ -25,6 +25,9 @@ Para encheres um jerricã: fica a menos de 2 m de uma bomba, segura o jerricã n
 
 Se o depósito já estiver cheio és avisado; um jerricã vazio é recusado. Um depósito cheio consegue-se com vários jerricãs, já que cada vez que manténs só passam no máximo 10 litros.
 
+## Combustível de aviação {#jet-fuel}
+As aeronaves a turbina usam combustível de aviação e não levam gasolina: o Leviathan, o Hunter, o Seasparrow, o Maverick, o News Chopper, o Police Maverick, o Raindance, o Shamal, o Hydra, o AT-400 e o Andromada. Um Jerricã de gasolina no bocal do depósito delas é recusado com *Esta aeronave usa combustível de aviação, não gasolina.* As aeronaves a pistão (Sparrow, Rustler, Skimmer, Beagle, Cropduster, Stuntplane, Nevada e Dodo) levam gasolina como qualquer outro veículo. A origem do combustível de aviação chega numa atualização futura.
+
 ## Quanto gasta {#how-fast-it-burns}
 Um motor a trabalhar gasta o consumo do veículo pela distância percorrida (cerca de 12 a 16 litros por 100 km num carro, mais nos camiões e muito mais nas aeronaves), mais cerca de 3,6 litros por hora só por estar ligado, a andar ou parado. Desliga o motor quando estacionas.
 
