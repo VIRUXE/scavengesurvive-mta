@@ -1178,11 +1178,29 @@ local function flushAll()
     end)
 end
 
+-- Turbine aircraft burn jet fuel, which nothing makes yet (vlogic.fuelKind): until it exists their tank stays full
+-- and never drains, so a Petrol Can's refusal cannot ground them for good. Cached per type uname.
+local jetTypes = {}
+local function jetType(uname)
+    local cached = jetTypes[uname]
+    if cached == nil then
+        local vt = exports.data:vehicleType(uname)
+        cached = vt and (vt.maxFuel or 0) > 0 and vlogic.fuelKind(vt.model) == "jet" and vt.maxFuel or false
+        jetTypes[uname] = cached
+    end
+    return cached
+end
+
 -- 1-second simulation tick for fuel consumption and low-health stalls
 local function tickSimulation()
     for v, inf in pairs(info) do
         if isElement(v) then
             bodySrv.scan(v, inf) -- a body part a crash knocked off drops as an item
+            local jetMax = jetType(inf.uname)
+            if jetMax and (inf.fuel or 0) < jetMax then
+                inf.fuel = jetMax
+                setElementData(v, "vehicles.fuel", jetMax, "broadcast", "deny")
+            end
         end
         if isElement(v) and inf.bay and getVehicleOverrideLights(v) == 0 then
             -- override 0 is GTA's own: it lights the headlights at night by itself, battery or not. The headlights of a
@@ -1231,7 +1249,8 @@ local function tickSimulation()
             if vt and not vt.noEngine and (vt.maxFuel or 0) > 0 then
                 local vx, vy, vz = getElementVelocity(v)
                 local speedKmh = math.sqrt(vx * vx + vy * vy + vz * vz) * 150
-                local newFuel = vlogic.fuelDrain(inf.fuel, vt.fuelConsumption, speedKmh, 1.0)
+                local newFuel = jetType(inf.uname) and inf.fuel
+                    or vlogic.fuelDrain(inf.fuel, vt.fuelConsumption, speedKmh, 1.0)
                 inf.fuel = newFuel
                 setElementData(v, "vehicles.fuel", newFuel, "broadcast", "deny")
 
