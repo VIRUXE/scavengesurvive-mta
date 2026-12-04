@@ -30,7 +30,7 @@ If the tank is already full you are told so; an empty can is refused. A full tan
 
 ## Jet fuel
 
-Turbine aircraft run on jet fuel and do not take petrol: the Leviathan, Hunter, Seasparrow, Maverick, News Chopper, Police Maverick, Raindance, Shamal, Hydra, AT-400 and Andromada. A Petrol Can at their fuel cap is refused with *This aircraft runs on jet fuel, not petrol.* Piston aircraft (Sparrow, Rustler, Skimmer, Beagle, Cropduster, Stuntplane, Nevada and Dodo) take petrol like any other vehicle. Where jet fuel comes from is coming in a later update.
+Turbine aircraft run on jet fuel and do not take petrol: the Leviathan, Hunter, Seasparrow, Maverick, News Chopper, Police Maverick, Raindance, Shamal, Hydra, AT-400 and Andromada. A Petrol Can at their fuel cap is refused with *This aircraft runs on jet fuel, not petrol.* Piston aircraft (Sparrow, Rustler, Skimmer, Beagle, Cropduster, Stuntplane, Nevada and Dodo) take petrol like any other vehicle. Where jet fuel comes from is coming in a later update; until then a turbine aircraft's tank is always full and never runs dry.
 
 ## How fast it burns
 
