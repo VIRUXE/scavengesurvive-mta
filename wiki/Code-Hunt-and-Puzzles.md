@@ -52,6 +52,14 @@ The quarry door leads into a cave world of its own. It holds no loot points, but
 - At the far end of the metro tunnels a ladder (*Climb up the ladder*) comes out of a hatch in Ganton, Los Santos; the hatch is a *Climb down the ladder* button for the way back.
 - A door marked *Locked* in the metro tunnels never opens.
 
+## The abattoir in the sky
+
+High above the bay north-east of Easter Bay Airport floats a copy of the Sindacco abattoir: a sealed hall with a walkway between two railed pits full of junk, a ladder standing in each pit. Nothing outside shows it is there.
+
+- The way in is the guard booth at the foot of the airport's control tower, by the helipads: press `F` at its shut glass door (*Go inside*).
+- The way out is the door at the end of the walkway, between the barrels (*Leave*), which puts you back outside the booth.
+- As with the caves, you are held still for a second after each jump. Walls and roof are solid all round, so there is no other way in or out.
+
 ## Tips
 
 - The puzzle parts must be the ones from their own spot: a Fuse Box, Battery, Hard Drive or Key from elsewhere does not count. If one goes missing the world puts it back at the next server restart.
