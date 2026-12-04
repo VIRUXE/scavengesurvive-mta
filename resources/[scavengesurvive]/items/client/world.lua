@@ -1655,11 +1655,13 @@ return function(ctx)
         return best and math.sqrt(best) or false
     end
 
-    -- What a Crowbar's F works on: a built defence it reaches (flat, the server's 2 m pickup radius, no wall between)
-    -- or a constructed item it takes apart (crafting's removal recipes, its 2.5 m deconstruct radius) that the player
-    -- faces. The one the camera looks at wins, else the one nearest the view centre within CROWBAR_AIM_COS, else the
-    -- nearest. The hud outlines and names it and sends its id with the press, so the server works on that one.
-    -- Checked at most every CROWBAR_TARGET_MS: id, object, uname, or false.
+    -- What a Crowbar's F works on: a built defence it reaches (flat, the server's 2 m pickup radius, no wall between),
+    -- a constructed item it takes apart (crafting's removal recipes, its 2.5 m deconstruct radius) that the player
+    -- faces, or a box in reach (the 2 m of nearbyContainerItem), which opens for the Crowbar to be put away in it or a
+    -- locked crate's hasp to be forced (#15). The one the camera looks at wins, else the one nearest the view centre
+    -- within CROWBAR_AIM_COS, else the nearest. The hud outlines and names it and sends its id with the press, so the
+    -- server works on that one. Checked at most every CROWBAR_TARGET_MS: id, object, uname, opens (true for a box
+    -- the Crowbar does not take apart), or false.
     local CROWBAR_AIM_COS = 0.94
     local CROWBAR_PANEL_REACH = 2.0 -- chest to the nearest point of a built defence (nearestPanelPoint)
     local CROWBAR_TARGET_MS = 100
@@ -1679,6 +1681,11 @@ return function(ctx)
         end
         return deconstructSet[uname] == true
     end
+    -- a box that is no defence; one the Crowbar takes apart (a Locker, a Workbench) is its deconstruct target instead
+    local function isBox(uname)
+        local t = itemType(uname)
+        return t and t.category == "safebox" and not t.defence and not deconstructable(uname) or false
+    end
     function M.crowbarTarget()
         local now = getTickCount()
         if now - crowbarPick.at < CROWBAR_TARGET_MS then
@@ -1686,7 +1693,7 @@ return function(ctx)
             if not e then
                 return false
             end
-            return crowbarPick.id, isElement(e.obj) and e.obj or false, e.uname
+            return crowbarPick.id, isElement(e.obj) and e.obj or false, e.uname, crowbarPick.opens
         end
         crowbarPick = { at = now }
         local px, py, pz = getElementPosition(localPlayer)
@@ -1703,6 +1710,11 @@ return function(ctx)
                     cands[#cands + 1] = { id = id, e = e, dist = near * near }
                 elseif not built and flat <= 6.0 and deconstructable(e.uname) and inReach(id, e) then
                     cands[#cands + 1] = { id = id, e = e, dist = flat }
+                elseif not built and isBox(e.uname) then
+                    local dz = e.z - pz
+                    if flat + dz * dz <= 4 and inReach(id, e) then
+                        cands[#cands + 1] = { id = id, e = e, dist = flat, opens = true }
+                    end
                 end
             end
         end
@@ -1742,8 +1754,8 @@ return function(ctx)
                 end
             end
         end
-        crowbarPick.id = pick.id
-        return pick.id, isElement(pick.e.obj) and pick.e.obj or false, pick.e.uname
+        crowbarPick.id, crowbarPick.opens = pick.id, pick.opens == true
+        return pick.id, isElement(pick.e.obj) and pick.e.obj or false, pick.e.uname, crowbarPick.opens
     end
 
     -- the world object of a world item, or false (the hud and a hold outline it)

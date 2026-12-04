@@ -152,9 +152,11 @@ return function(ctx)
         end
     end)
 
-    local function requestWorldInteraction(targetId)
+    -- deconstruct: a Crowbar's target the HUD named to take apart (crowbarFocus), not a box it opens
+    local function requestWorldInteraction(targetId, deconstruct)
         local candidates, blocked = exports.items:pickupCandidates(targetId)
-        triggerServerEvent("itemPickupRequested", localPlayer, { candidates = candidates, blocked = blocked }, targetId)
+        local selection = { candidates = candidates, blocked = blocked, deconstruct = deconstruct == true }
+        triggerServerEvent("itemPickupRequested", localPlayer, selection, targetId)
     end
 
     local function requestWorldCarry(itemId)
@@ -232,14 +234,15 @@ return function(ctx)
         return facing(dx, dy) >= facing(vx, vy)
     end
 
-    -- What F with a Crowbar in hand works on: id, object, uname of the item, or false (nothing in reach, or a vehicle
-    -- beside takes the key). The HUD outlines and names it; the press sends its id so the server works on that one.
+    -- What F with a Crowbar in hand works on: id, object, uname of the item, opens (a box it opens, #15), or false
+    -- (nothing in reach, or a vehicle beside takes the key). The HUD outlines and names it; the press sends its id so
+    -- the server works on that one.
     local function crowbarFocus()
         local held = ctx.getHeld()
         if not held or held.uname ~= "Crowbar" then
             return false
         end
-        local id, obj, uname = exports.items:nearbyCrowbarTarget()
+        local id, obj, uname, opens = exports.items:nearbyCrowbarTarget()
         if not id then
             return false
         end
@@ -251,7 +254,7 @@ return function(ctx)
         if veh and not crowbarPrefersTarget(veh, obj) then
             return false
         end
-        return id, obj, uname
+        return id, obj, uname, opens == true
     end
     ctx.crowbarFocus = crowbarFocus
 
@@ -462,10 +465,10 @@ return function(ctx)
         end
         -- a Crowbar works on the item the HUD outlines (crowbarFocus), named by id so the server takes that one
         if heldNow and heldNow.uname == "Crowbar" then
-            local targetId = crowbarFocus()
+            local targetId, _, _, opens = crowbarFocus()
             if targetId then
                 blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
-                return requestWorldInteraction(targetId)
+                return requestWorldInteraction(targetId, not opens)
             end
         end
         -- a ground bag opens on a tap and is picked up on a 500 ms hold; a sign or a body lying there (empty hands)

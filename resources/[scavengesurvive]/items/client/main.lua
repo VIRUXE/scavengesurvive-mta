@@ -170,13 +170,14 @@ function nearbyMachine()
     return id or false, uname or false, running == true
 end
 
--- what a Crowbar's F works on (world.crowbarTarget): id, object (or false), uname; else false
+-- what a Crowbar's F works on (world.crowbarTarget): id, object (or false), uname, opens (a box it opens rather than
+-- takes apart); else false
 function nearbyCrowbarTarget()
-    local id, obj, uname = world.crowbarTarget()
+    local id, obj, uname, opens = world.crowbarTarget()
     if not id then
         return false
     end
-    return id, obj, uname
+    return id, obj, uname, opens == true
 end
 
 -- a world item's object, or false

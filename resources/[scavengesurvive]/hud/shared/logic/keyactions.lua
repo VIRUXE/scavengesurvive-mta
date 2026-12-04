@@ -105,6 +105,7 @@ M.BUTTON_LABELS = {
 --   held = false | { uname, category, isWeapon },
 --   crowbarTarget,                        -- the name of what F with a Crowbar works on, in the reader's
 --                                         -- language (hud outlines it): "Deconstruct · <name>"
+--   crowbarOpens,                         -- that target is a box the Crowbar opens (#15): "Open · <name>"
 --   nearCooker,                           -- uncooked food in hand next to a campfire or barbecue (#95): "Cook"
 --   nearMachine,                          -- the type of a machine in reach (#145): "Access machine" / "(Hold)
 --                                         -- Machine menu"; the Generator: "Start generator" (or "Stop generator"
@@ -330,7 +331,8 @@ function M.lines(ctx, keys)
         return out
     end
     if h.uname == "Crowbar" and ctx.crowbarTarget then
-        add("interact", tr(M.SPECIAL.Crowbar) .. " · " .. ctx.crowbarTarget, "special")
+        local verb = ctx.crowbarOpens and tr("Open") or tr(M.SPECIAL.Crowbar)
+        add("interact", verb .. " · " .. ctx.crowbarTarget, "special")
     elseif ctx.installPart then -- a vehicle body part held at the empty slot it fits (hud installPartHint)
         add("interact", tr(M.BODY_PART_VERB), "special")
     elseif h.uname == "ToolBattery" and ctx.goggles and not ctx.nearItem then

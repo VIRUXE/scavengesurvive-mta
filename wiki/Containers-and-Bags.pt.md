@@ -25,6 +25,7 @@ O armazenamento é de dois tipos: **mochilas e sacos**, que levas às costas, e 
 Alguns caixotes do mapa trazem fechadura: cerca de seis Caixotes de armas em cada dez, e um caixote comum em cada sete. Um caixote trancado diz-to quando o tentas abrir.
 
 - Um [Kit de gazuas](Repairing-and-Locks) na mão, junto ao caixote, abre a fechadura como se abre a de um veículo. A de um caixote comum é simples, de 4 pinos; a de um Caixote de armas tem 6 pinos e dois de carretel.
+- Com um Pé de cabra na mão, `F` numa caixa sem fechadura abre-a como com qualquer outro item, para o poderes guardar lá dentro (a linha do `F` diz `Abrir · <caixa>`).
 - Um **Pé de cabra** força o fecho de um caixote comum, com o mesmo trabalho em duas partes que uma Chave de fendas faz numa fechadura de carro, e com o mesmo barulho. A fechadura de um Caixote de armas é demais para ele.
 - Aberto uma vez, o caixote fica aberto para toda a gente.
 
