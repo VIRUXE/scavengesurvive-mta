@@ -28,7 +28,8 @@ end
 
 -- lang:begin
 local NOTES = {
-    padlockKey = "Gives the padlock a new lock and you its key. The kit is kept; an older key no longer fits.",
+    padlockKey = "Gives the padlock a new lock and you its key, in your inventory or on a Workbench. The kit is kept; "
+        .. "an older key no longer fits.",
     lockChain = "The padlock needs its key first. The lock locks a bike or other doorless vehicle, "
         .. "and the padlock's key opens it.",
     comboChain = "The padlock has to be open. Set a code you'll remember on it first: the lock locks a bike or "
@@ -37,6 +38,8 @@ local NOTES = {
 -- the numbered steps the /recipes window shows (M.steps)
 local STEPS = {
     combine = "Equip the %s, then choose Combine on the %s in your inventory.",
+    benchCombine = "Or put only the items above in a Workbench and, with a %s in hand, hold [F] at it for about %d "
+        .. "seconds; the result lies on the bench.",
     hold = "Hold the %s.",
     drop = "Drop the items above on the ground, close together.",
     holdF = "Stand next to them and hold [F] for about %d seconds.",
@@ -199,7 +202,10 @@ function M.steps(r)
     end
     if r.kind == "combine" and #r.ingredients == 2 then
         local held, other = M.combineOrder(r)
-        return { { fmt = STEPS.combine, args = { item(held), item(other) } } }
+        return {
+            { fmt = STEPS.combine, args = { item(held), item(other) } },
+            { fmt = STEPS.benchCombine, args = { item("Screwdriver"), seconds(M.workbenchTime(r)) } },
+        }
     elseif r.kind == "ground" then
         return {
             { fmt = STEPS.drop, args = {} },
@@ -261,11 +267,13 @@ function M.matchNeedsWorkbench(availableCounts, toolUname)
     return nil
 end
 
--- the workbench's contents must be exactly one set (upstream _craft_FindCraftset), and the held item its tool
+-- the workbench's contents must be exactly one set (upstream _craft_FindCraftset), and the held item its tool; a
+-- by-hand (combine) set laid in a bench is made there too, whatever tool is in hand (items only asks crafting with a
+-- construction tool held)
 function M.matchWorkbench(containerCounts, toolUname)
     local matches = {}
     for _, r in ipairs(M.RECIPES) do
-        if r.kind == "workbench" and r.tool == toolUname then
+        if (r.kind == "workbench" and r.tool == toolUname) or r.kind == "combine" then
             local need, exact = totals(r), true
             for uname, n in pairs(containerCounts) do
                 if need[uname] ~= n then

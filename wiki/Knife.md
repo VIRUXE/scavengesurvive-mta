@@ -28,4 +28,4 @@ Worth 1 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Gardening](Gardening)
+[Gardening](Gardening), [Workbench](Workbench)
