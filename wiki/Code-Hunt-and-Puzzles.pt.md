@@ -47,6 +47,13 @@ A porta da pedreira dá para um mundo de cavernas à parte. Não tem pontos de s
 - No extremo dos túneis do metro, uma escada (*Climb up the ladder*) sai de um alçapão em Ganton, Los Santos; o alçapão é um botão *Climb down the ladder* para o caminho de volta.
 - Uma porta marcada *Locked* nos túneis do metro nunca abre.
 
+## O matadouro no céu {#the-abattoir-in-the-sky}
+Bem alto, por cima da baía a nordeste do aeroporto de Easter Bay, paira uma cópia do matadouro Sindacco: um pavilhão fechado com um passadiço entre dois fossos com corrimão cheios de sucata, com uma escada de pé em cada fosso. Nada cá fora mostra que ele lá está.
+
+- Entra-se pela guarita ao pé da torre de controlo do aeroporto, junto aos helipontos: carrega `F` na porta de vidro fechada (*Entrar*).
+- Sai-se pela porta ao fundo do passadiço, entre os barris (*Leave*), que te põe de novo à porta da guarita.
+- Tal como nas cavernas, ficas imóvel durante um segundo depois de cada salto. As paredes e o teto são sólidos a toda a volta, por isso não há outra entrada nem saída.
+
 ## Dicas {#tips}
 - As peças dos puzzles têm de ser as do seu próprio sítio: uma Caixa de fusíveis, Bateria, Disco rígido ou Chave de outro lado não conta. Se uma desaparecer, o mundo repõe-na no próximo reinício do servidor.
 - Os [Teclados numéricos](Keypads) construídos pelos jogadores são outra coisa; os teclados daqui são fixos no mundo.
