@@ -99,7 +99,7 @@ local function lightOff(s, o)
         end
     end
     o.lights = nil
-    if worldRunning() then
+    if s.room and worldRunning() then
         exports.world:removeRoomLight("mains:" .. s.id)
     end
 end
@@ -110,7 +110,7 @@ local function tubeRooms()
     end
     local n = 0
     for _, s in ipairs(sites) do
-        if state[s.id] and state[s.id].lit and n < 2 then
+        if s.room and state[s.id] and state[s.id].lit and n < 2 then
             local r = s.room
             dxSetShaderValue(tube, "Room" .. n .. "Min", r[1], r[2], r[3], 1)
             dxSetShaderValue(tube, "Room" .. n .. "Max", r[4], r[5], r[6], 1)
@@ -133,6 +133,9 @@ end
 
 local function lightOn(s, o)
     lightOff(s, o)
+    if not s.room then -- a jet fuel pump's site powers the pump, nothing lights
+        return
+    end
     o.lights = {}
     for _, f in ipairs(s.fittings) do
         local l = createLight(0, f[1], f[2], f[3] - 0.6, PED_LIGHT_RADIUS, 220, 235, 255)
@@ -203,10 +206,11 @@ function interactionActions()
         return {}
     end
     local on = state[s.id] and state[s.id].lever
+    local label = on and lang.text("Switch the mains off") or lang.text("Switch the mains on")
     return {
         {
             id = "mains:" .. s.id,
-            label = on and lang.text("Switch the mains off") or lang.text("Switch the mains on"),
+            label = label,
             event = "mainsLeverPulled",
             target = s.id,
             element = objects[s.id] and objects[s.id].box or nil,
@@ -228,7 +232,12 @@ function inletNear(reach)
     return s.id, ix, iy, iz
 end
 
--- export (items): the sites lit now, site id -> true
+-- export (vehicles): the sites (data/sites.lua, a pump site's box worked out)
+function getSites()
+    return sites
+end
+
+-- export (items, vehicles): the sites lit (powered) now, site id -> true
 function litSites()
     local out = {}
     for id, st in pairs(state) do

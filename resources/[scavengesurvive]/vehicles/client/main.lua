@@ -1,6 +1,7 @@
 -- Client-side vehicles: hold-action progress bars, cancel checks, the trailer hitch, walk-in doors and the /lock
 -- command.
 -- luacheck: globals getVehicleFuelCapPosition nearbyFuelCap nearFuelCap tryRefuel
+-- luacheck: globals hasJetNozzle jetNozzleCap tryJetRefuel
 -- luacheck: read_globals getVehicleModelDummyPosition getVehicleEngineState
 -- luacheck: read_globals engineCoverFixed engineReachable engineCoverKind
 local vlogic
@@ -233,6 +234,33 @@ end
 
 -- export: the interact key with a Petrol Can in hand: at a fuel cap it asks to pour; true when it asked
 function tryRefuel()
+    local v = nearbyFuelCap()
+    if not v then
+        return false
+    end
+    local off = fuelCapOffset(v)
+    refuelAsked = { vehicle = v, tick = getTickCount() }
+    triggerServerEvent("vehicleInteractRequested", localPlayer, v, off[1], off[2], off[3])
+    return true
+end
+
+-- export: whether the local player holds an airfield pump's jet fuel nozzle (client/jetpumps.lua)
+function hasJetNozzle()
+    return getElementData(localPlayer, "vehicles.jetNozzle") and true or false
+end
+
+-- export: the vehicle whose fuel cap the local player stands at with the jet fuel nozzle in hand, or false (the HUD's
+-- F line)
+function jetNozzleCap()
+    return hasJetNozzle() and nearbyFuelCap() or false
+end
+
+-- export: the interact key with the jet fuel nozzle in hand: at a fuel cap it asks to pump (server Case J); true when
+-- it asked
+function tryJetRefuel()
+    if not hasJetNozzle() then
+        return false
+    end
     local v = nearbyFuelCap()
     if not v then
         return false
@@ -625,6 +653,9 @@ function interactionActions(heldUname)
         if not seen[entry.id] then -- both add the trunk at a rear
             actions[#actions + 1] = entry
         end
+    end
+    for _, entry in ipairs(jetPumpActions(heldUname)) do -- client/jetpumps.lua: take or hang up a jet fuel nozzle
+        actions[#actions + 1] = entry
     end
     if
         getPedOccupiedVehicle(localPlayer)

@@ -11,6 +11,9 @@ local REACH = 2.0 -- metres from the box a player works the lever from
 local PLUG_REACH = 2.5 -- metres from the inlet a player plugs a cord in from
 local CORD_LENGTH = 15.0 -- an Extension Cord: metres from the inlet to the Generator it feeds from
 local BOX_MODEL, LEVER_MODEL = 20307, 20308
+-- a jet fuel pump's site (kind "pump"): the box sits on the pump cabinet's back, in the pump's model space
+-- (tools/make_props.py JET_MAINS_BOX), turned to face out of the back (-Y)
+local PUMP_BOX = { -0.12, -0.25, 0.95 }
 
 -- a point in a box's model space turned into the world (the box only turns about Z)
 local function toWorld(box, v)
@@ -33,10 +36,15 @@ local function cordRest(site)
     return x, y, site.floor, (site.box[4] or 0) % 360
 end
 
--- the sites by id
+-- the sites by id; a pump site (kind "pump") gets its box and floor from its pump's place here
 local function index(sites)
     local byId = {}
     for _, s in ipairs(sites) do
+        if s.pump and not s.box then
+            local x, y, z = toWorld(s.pump, PUMP_BOX)
+            s.box = { x, y, z, ((s.pump[4] or 0) + 180) % 360 }
+            s.floor = s.floor or s.pump[3]
+        end
         byId[s.id] = s
     end
     return byId
@@ -59,6 +67,9 @@ end
 
 local function within(site, x, y, z)
     local r = site.room
+    if not r then
+        return false
+    end
     return x >= r[1] and x <= r[4] and y >= r[2] and y <= r[5] and z >= r[3] and z <= r[6]
 end
 

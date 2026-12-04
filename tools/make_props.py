@@ -106,7 +106,14 @@ then runs itself in Blender (DragonFF) for each prop's dff and col.
     fusebox 20327  a portable five-breaker consumer unit, 0.30 m wide, lying door up on four pierced mounting ears.
                      A folded steel door and gasket surround the breaker opening; two cut cables leave the +Y end.
 
-Origin (except welder_torch, grinder, ratchet, tow_bar, mains_box, mains_lever, dust_mask and half_respirator): the centre of the base (x, y) with z = 0 at the lowest point; the front faces +Y.
+    jet_pump 20328  an airfield jet fuel dispenser, 1.46 m: riveted aviation-paint cabinet on a plinth, the stencilled
+                     JET A-1 panel, a meter window and an emergency stop on +Y, a hose reel on +X paying out at
+                     JET_HOSE_OUT, a nozzle hook at JET_HOLSTER, the flat back (-Y) for the mains box (JET_MAINS_BOX).
+                     Two collision boxes. The vehicles resource's airfield pumps (vehicles/shared/logic/jet-pumps.lua).
+    jet_nozzle 20329  the pump's overwing nozzle, 0.40 m: pistol grip, lever in a guard, chrome spout bent down, the
+                     hose's swivel at JET_NOZZLE_HOSE. Origin at the grip's centre like welder_torch.
+
+Origin (except welder_torch, jet_nozzle, grinder, ratchet, tow_bar, mains_box, mains_lever, dust_mask and half_respirator): the centre of the base (x, y) with z = 0 at the lowest point; the front faces +Y.
 """
 from __future__ import annotations
 
@@ -2821,6 +2828,90 @@ def build_fusebox(ctx):
     return [((0, 0, 0.050), (0.151, 0.108, 0.050)), ((0, -0.024, 0.1105), (0.106, 0.0345, 0.0105))]
 
 
+# jet_pump.dff (ground-centred, front +Y): where the drawn hose leaves the reel's guide rollers, heading +Y and down;
+# where a hung-up jet_nozzle sits (its grip centre) and its rotation; the mains box's back on the cabinet's back (-Y)
+JET_HOSE_OUT = (0.52, 0.215, 0.43)
+JET_HOLSTER = (0.34, 0.30, 1.02)
+JET_HOLSTER_ROT = (-90.0, 0.0, 0.0)  # about X: the nozzle's spout pointing down into the boot, the grip on top
+JET_MAINS_BOX = (-0.12, -0.25, 0.95)  # mains_box origin, turned 180 degrees so its front faces -Y
+JET_NOZZLE_HOSE = (0.0, -0.13, -0.012)  # jet_nozzle.dff: the end of the swivel the hose screws onto
+# The cabinet wears the SF airport fuel tanks' own riveted aviation paint and their stencilled panel (airportbits_sfse),
+# so it reads as part of the same fuel farm; the rest are the stock black plastic, chrome, rubber, red and hazard yellow.
+JET_PUMP_TEXTURES = [("airportbits_sfse.txd", "ap_fuel2"), ("airportbits_sfse.txd", "ap_fuel3"), ("ballys01.txd", "CJ_blackplastic"), ("industrialext.txd", "cj_chromepipe"), ("cj_airprt.txd", "CJ_RUBBER"), ("cj_airprt.txd", "CJ_red_COUNTER"), ("helixbarrier.txd", "yellow")]
+JET_NOZZLE_TEXTURES = [("industrialext.txd", "cj_chromepipe"), ("ballys01.txd", "CJ_blackplastic"), ("cj_airprt.txd", "CJ_RUBBER"), ("cj_airprt.txd", "CJ_red_COUNTER")]
+
+
+def build_jet_pump(ctx):
+    """An airfield jet fuel dispenser, 1.46 m tall: a 0.80 x 0.50 m riveted steel cabinet on a plinth, a roof cap, the
+    stencilled JET A-1 panel and a dark meter window on its front (+Y) with a red emergency stop, a hose reel on its +X
+    side (the hose wound on it, guide rollers at JET_HOSE_OUT), a nozzle boot on the front by the reel (JET_HOLSTER);
+    the back (-Y) is flat for the mains box. Origin at the ground under the cabinet's centre."""
+    box, tube = ctx["box"], _tube(ctx)
+    paint, stencil, black, chrome, rubber, red, yellow = range(7)  # JET_PUMP_TEXTURES
+    white, dim, dark = (0.92, 0.92, 0.9, 1.0), (0.6, 0.6, 0.58, 1.0), (0.18, 0.18, 0.2, 1.0)
+    box((0.0, 0.0, 0.05), (0.92, 0.62, 0.10), black, dim)  # the plinth
+    box((0.0, 0.0, 0.10 + 0.04), (0.84, 0.54, 0.08), yellow, dim)  # a hazard kick band round the foot
+    box((0.0, 0.0, 0.18 + 0.60), (0.80, 0.50, 1.20), paint, white)  # the cabinet
+    box((0.0, 0.0, 1.38 + 0.025), (0.88, 0.58, 0.05), paint, dim)  # the roof cap, overhanging
+    box((0.0, 0.0, 1.43 + 0.015), (0.70, 0.40, 0.03), black, dim)  # a vent box on the roof
+    # the front: the stencilled NO SMOKING / AVIATION JET A FUEL plate (ap_fuel3's lettering, cropped, read from the
+    # front: its first corner on +X, the viewer's left), the meter's bezel and window, the emergency stop
+    box((-0.02, 0.252, 0.84), (0.52, 0.006, 0.20), black, dim)
+    f = ctx["bm"].faces.new([ctx["bm"].verts.new(v) for v in ((0.24, 0.256, 0.75), (-0.28, 0.256, 0.75), (-0.28, 0.256, 0.93), (0.24, 0.256, 0.93))])
+    ctx["paint"](f, [(0.22, 0.47), (0.97, 0.47), (0.97, 0.75), (0.22, 0.75)], white, (0.3, 0.3, 0.3, 1.0), stencil)
+    box((0.0, 0.254, 1.20), (0.42, 0.010, 0.22), black, dim)
+    box((0.0, 0.258, 1.20), (0.36, 0.004, 0.16), black, dark)
+    box((-0.12, 0.256, 1.10), (0.08, 0.006, 0.03), yellow, white)  # the litres and price labels under the window
+    box((0.12, 0.256, 1.10), (0.08, 0.006, 0.03), yellow, white)
+    box((-0.26, 0.254, 0.50), (0.10, 0.010, 0.10), yellow, white)
+    tube((-0.26, 0.259, 0.50), (-0.26, 0.285, 0.50), 0.03, 12, red, None, False)
+    # the boot a hung-up nozzle's spout sits in: a bracket off the front by the reel, a cup open upward
+    hx, hy, hz = JET_HOLSTER
+    box((hx, 0.275, hz - 0.16), (0.05, 0.05, 0.04), black, dim)
+    tube((hx, hy + 0.03, hz - 0.22), (hx, hy + 0.03, hz - 0.12), 0.03, 10, black, dim, False)
+    # the hose reel on the +X side: two side plates, the hose wound between them, a frame to the cabinet
+    cx, cz, wound = 0.52, 0.62, 0.17
+    for x in (0.42, 0.62):
+        tube((x - 0.008, 0.0, cz), (x + 0.008, 0.0, cz), 0.24, 16, chrome, dim, False)
+    tube((0.43, 0.0, cz), (0.61, 0.0, cz), wound, 16, rubber, (0.55, 0.55, 0.55, 1.0), False)
+    tube((0.40, 0.0, cz), (0.64, 0.0, cz), 0.03, 8, chrome, white, False)  # the axle
+    for y in (-0.16, 0.16):  # the frame's legs from the plinth, the arms to the axle
+        box((0.66, y, (0.10 + cz) / 2), (0.03, 0.03, cz - 0.10), black, dim)
+        box((0.53, y * 0.5, cz), (0.26, 0.02, 0.025), black, dim)
+    box((0.66, 0.0, 0.12), (0.04, 0.40, 0.04), black, dim)
+    # the guide rollers the hose pays out between, low on the reel's front
+    ox, oy, oz = JET_HOSE_OUT
+    box((ox, oy - 0.04, oz), (0.22, 0.05, 0.03), black, dim)
+    for z in (oz - 0.03, oz + 0.03):
+        tube((ox - 0.08, oy - 0.02, z), (ox + 0.08, oy - 0.02, z), 0.014, 8, chrome, white, False)
+    tube((ox, oy - 0.09, cz - wound + 0.02), (ox, oy, oz), 0.022, 8, rubber, (0.5, 0.5, 0.5, 1.0))  # off the drum
+    return [((0.0, 0.0, 0.73), (0.46, 0.31, 0.73)), ((0.53, 0.0, cz), (0.13, 0.24, 0.26))]
+
+
+def build_jet_nozzle(ctx):
+    """An overwing aviation refuelling nozzle, 0.40 m: a cast body with a pistol grip, a squeeze lever under it in a
+    guard, a chrome spout forward (+Y) bent down 25 degrees with a dust cap's red tether, and a swivel out of the back
+    (-Y) the hose screws onto (JET_NOZZLE_HOSE). Origin at the grip's centre (as welder_torch), the grip along Y."""
+    box, tube = ctx["box"], _tube(ctx)
+    chrome, black, rubber, red = range(4)
+    white, dim = (0.9, 0.9, 0.9, 1.0), (0.55, 0.55, 0.55, 1.0)
+    tube((0.0, -0.06, 0.0), (0.0, 0.05, 0.0), 0.02, 10, rubber, dim)  # the grip
+    box((0.0, 0.07, 0.025), (0.05, 0.08, 0.075), chrome, dim)  # the body
+    box((0.0, 0.0, -0.035), (0.01, 0.09, 0.012), chrome, white)  # the lever under the grip
+    for y in (-0.055, 0.045):  # the guard's two posts and bar
+        box((0.0, y, -0.03), (0.008, 0.008, 0.05), black, dim)
+    box((0.0, -0.005, -0.056), (0.008, 0.108, 0.008), black, dim)
+    a = math.radians(25)
+    s0 = (0.0, 0.11, 0.03)
+    s1 = (0.0, s0[1] + 0.20 * math.cos(a), s0[2] - 0.20 * math.sin(a))
+    tube(s0, s1, 0.016, 10, chrome, white)  # the spout
+    tube(s1, (0.0, s1[1] + 0.012 * math.cos(a), s1[2] - 0.012 * math.sin(a)), 0.019, 10, chrome, dim, False)
+    tube((0.0, 0.12, 0.02), (0.0, 0.17, -0.02), 0.003, 6, red, None, False)  # the dust cap's tether
+    tube((0.0, -0.06, 0.0), (0.0, -0.10, -0.006), 0.022, 10, chrome, white, False)  # the swivel
+    tube((0.0, -0.10, -0.006), JET_NOZZLE_HOSE, 0.024, 10, black, dim, False)
+    return [((0.0, 0.06, 0.0), (0.03, 0.18, 0.06))]
+
+
 PROPS_TABLE = [
     {"name": "ls_hatch", "id": 20201, "dist": 150, "source": "zombtest1.txd", "textures": ["pave_manhole1"], "build": build_ls_hatch},
     {"name": "welder", "id": 20202, "dist": 100, "source": "dynbarrels.txd", "textures": ["redmetal", "yellowmetal", "alumplat64"], "build": build_welder},
@@ -2866,6 +2957,8 @@ PROPS_TABLE = [
     {"name": "dirty_bandage", "id": 20299, "dist": 30, "sources": BANDAGE_TEXTURES, "build": build_dirty_bandage},
     {"name": "manual_lockpick_kit", "id": 20326, "dist": 30, "sources": MANUAL_KIT_TEXTURES, "build": build_manual_lockpick_kit},
     {"name": "fusebox", "id": 20327, "dist": 50, "sources": FUSEBOX_TEXTURES, "build": build_fusebox},
+    {"name": "jet_pump", "id": 20328, "dist": 150, "sources": JET_PUMP_TEXTURES, "build": build_jet_pump},
+    {"name": "jet_nozzle", "id": 20329, "dist": 40, "sources": JET_NOZZLE_TEXTURES, "build": build_jet_nozzle},
     {"name": "flood_light", "id": 20300, "dist": 120, "sources": FLOOD_TEXTURES, "build": build_flood_light},
     {"name": "shutter_chain", "id": 20306, "dist": 80, "sources": HOIST_TEXTURES, "build": build_shutter_chain},
     {"name": "mains_box", "id": 20307, "dist": 80, "sources": MAINS_TEXTURES, "build": build_mains_box},

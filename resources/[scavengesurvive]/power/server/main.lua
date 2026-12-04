@@ -64,6 +64,12 @@ function getState()
     return out
 end
 
+-- export (vehicles): whether the site is powered now, its lever on and a running Generator feeding it (a jet fuel
+-- pump's site: the pump works)
+function isPowered(siteId)
+    return isLit(siteId)
+end
+
 -- export (items): whether the site's lever is on, so its lights load the Generator
 function isLeverOn(siteId)
     return lever[siteId] == true

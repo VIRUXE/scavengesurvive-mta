@@ -18,6 +18,8 @@ addEvent("vehicleBayMenuRequested", true)
 addEvent("vehicleBayActionRequested", true)
 addEvent("vehiclePartRemoveRequested", true)
 addEvent("fuelPumpInteractRequested", true)
+addEvent("jetNozzleTakeRequested", true) -- a jet fuel pump's nozzle off the pump (server/jetpumps.lua); arg: site id
+addEvent("jetNozzleHangUpRequested", true) -- and back on it
 addEvent("holdActionCancelRequested", true)
 addEvent("trunkCloseRequested", true)
 addEvent("gloveboxOpenRequested", true)

@@ -84,6 +84,14 @@ do
     bay = assert(loadstring(src, "=vehicles/bay.lua"))()
 end
 
+local jetLogic
+do
+    local f = fileOpen("shared/logic/jet-pumps.lua", true)
+    local src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    jetLogic = assert(loadstring(src, "=vehicles/jet-pumps.lua"))()
+end
+
 local fuelPumps
 do
     local f = fileOpen("shared/logic/fuel-pumps.lua", true)
@@ -1178,29 +1186,11 @@ local function flushAll()
     end)
 end
 
--- Turbine aircraft burn jet fuel, which nothing makes yet (vlogic.fuelKind): until it exists their tank stays full
--- and never drains, so a Petrol Can's refusal cannot ground them for good. Cached per type uname.
-local jetTypes = {}
-local function jetType(uname)
-    local cached = jetTypes[uname]
-    if cached == nil then
-        local vt = exports.data:vehicleType(uname)
-        cached = vt and (vt.maxFuel or 0) > 0 and vlogic.fuelKind(vt.model) == "jet" and vt.maxFuel or false
-        jetTypes[uname] = cached
-    end
-    return cached
-end
-
 -- 1-second simulation tick for fuel consumption and low-health stalls
 local function tickSimulation()
     for v, inf in pairs(info) do
         if isElement(v) then
             bodySrv.scan(v, inf) -- a body part a crash knocked off drops as an item
-            local jetMax = jetType(inf.uname)
-            if jetMax and (inf.fuel or 0) < jetMax then
-                inf.fuel = jetMax
-                setElementData(v, "vehicles.fuel", jetMax, "broadcast", "deny")
-            end
         end
         if isElement(v) and inf.bay and getVehicleOverrideLights(v) == 0 then
             -- override 0 is GTA's own: it lights the headlights at night by itself, battery or not. The headlights of a
@@ -1249,8 +1239,7 @@ local function tickSimulation()
             if vt and not vt.noEngine and (vt.maxFuel or 0) > 0 then
                 local vx, vy, vz = getElementVelocity(v)
                 local speedKmh = math.sqrt(vx * vx + vy * vy + vz * vz) * 150
-                local newFuel = jetType(inf.uname) and inf.fuel
-                    or vlogic.fuelDrain(inf.fuel, vt.fuelConsumption, speedKmh, 1.0)
+                local newFuel = vlogic.fuelDrain(inf.fuel, vt.fuelConsumption, speedKmh, 1.0)
                 inf.fuel = newFuel
                 setElementData(v, "vehicles.fuel", newFuel, "broadcast", "deny")
 
@@ -1361,6 +1350,65 @@ local function refuelTick(player)
             act.canLeft = act.canLeft - step
         end
         if step > 0 and act.canLeft > 0 and vinf.fuel + act.poured < act.maxFuel then
+            return
+        end
+    end
+    cancelHoldAction(player)
+end
+
+-- Jet fuel from an airfield pump's nozzle (server/jetpumps.lua holds who has which nozzle and each pump's stock): it
+-- pours LITRES_PER_TICK a tick while the key is held at the cap, the pump powered and stocked. commitJetRefuel writes
+-- what has poured to the vehicle and takes it out of the pump's tank.
+local function commitJetRefuel(player, act)
+    local moved = act.poured
+    act.poured = 0
+    local veh = act.vehicle
+    local vinf = isElement(veh) and info[veh]
+    if moved <= 0 or not vinf then
+        return
+    end
+    moved = jetPumpDraw(act.pump, math.min(moved, act.maxFuel - vinf.fuel))
+    if moved <= 0 then
+        return
+    end
+    vinf.fuel = vinf.fuel + moved
+    setElementData(veh, "vehicles.fuel", vinf.fuel, "broadcast", "deny")
+    db.exec("UPDATE vehicles SET fuel = ? WHERE id = ?", { vinf.fuel, vinf.id })
+    if isElement(player) then
+        toast(player, "REFUELLED")
+    end
+    log.event(
+        "vehicle.jetRefuelled",
+        vehicleLine(veh, {
+            player = isElement(player) and player or nil,
+            litres = moved,
+            fuel = vinf.fuel,
+            site_id = act.pump,
+            stock = math.floor(jetPumpStock(act.pump)),
+        })
+    )
+end
+
+local function jetRefuelTick(player)
+    local act = activeActions[player]
+    if not act or act.actionType ~= "jetrefuel" then
+        return
+    end
+    local veh = act.vehicle
+    local vinf = isElement(veh) and info[veh]
+    local ok = vinf and isElement(player) and not isPedDead(player) and jetNozzleOf(player) == act.pump
+    if ok then
+        local cap = act.cap
+        ok = atFuelCap(player, veh, cap[1], cap[2], cap[3], vlogic.FUEL_CAP_HOLD_REACH, vlogic.FUEL_CAP_HOLD_FACE_DEG)
+    end
+    if ok and not jetPumpPowered(act.pump) then
+        ok = false
+        toast(player, lang.textFor(player, "The pump has no power"))
+    end
+    if ok then
+        local step = jetLogic.pourStep(act.maxFuel - vinf.fuel - act.poured, jetPumpStock(act.pump) - act.poured)
+        act.poured = act.poured + step
+        if step > 0 and vinf.fuel + act.poured < act.maxFuel and jetPumpStock(act.pump) - act.poured > 0 then
             return
         end
     end
@@ -3100,6 +3148,49 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
             capLx, capLy, capLz = fixedX, fixedY, fixedZ
         end
     end
+    -- Case J: the nozzle of an airfield's jet fuel pump at the fuel cap (server/jetpumps.lua) pumps jet fuel in while
+    -- the key is held, the pump powered and stocked; a petrol tank refuses it
+    local jetPump = not held and jetNozzleOf(player)
+    if
+        jetPump
+        and capLx
+        and atFuelCap(player, vehicle, capLx, capLy, capLz, vlogic.FUEL_CAP_HOLD_REACH, vlogic.FUEL_CAP_FACE_DEG)
+    then
+        local function refused(code, text)
+            log.event("vehicle.refuelRefused", vehicleLine(vehicle, { player = player, ok = false, code = code }))
+            return toast(player, text)
+        end
+        if vlogic.fuelKind(vt and vt.model or getElementModel(vehicle)) ~= "jet" then
+            return refused("PETROL_ONLY", lang.textFor(player, "This vehicle runs on petrol, not jet fuel."))
+        end
+        local maxFuel = vt and vt.maxFuel or 60.0
+        if inf.fuel >= maxFuel then
+            return toast(player, "TANKFULL")
+        end
+        if not jetPumpPowered(jetPump) then
+            return refused("PUMP_UNPOWERED", lang.textFor(player, "The pump has no power"))
+        end
+        if jetPumpStock(jetPump) <= 0 then
+            return refused("PUMP_EMPTY", "EMPTY")
+        end
+        cancelHoldAction(player)
+        setPedAnimation(player, "PED", "DRIVE_BOAT", -1, true, false, false, false)
+        local total = math.min(jetPumpStock(jetPump), maxFuel - inf.fuel)
+        local ms = math.max(500, math.ceil(total / jetLogic.LITRES_PER_TICK) * jetLogic.TICK_MS)
+        triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "Refuelling"), ms)
+        activeActions[player] = {
+            actionType = "jetrefuel",
+            vehicle = vehicle,
+            timer = setTimer(jetRefuelTick, jetLogic.TICK_MS, 0, player),
+            pump = jetPump,
+            maxFuel = maxFuel,
+            poured = 0,
+            cap = { capLx, capLy, capLz },
+            onCancel = commitJetRefuel,
+        }
+        return
+    end
+
     if
         uname == "GasCan"
         and capLx
