@@ -50,7 +50,7 @@ local function dress(vehicle)
     end
 end
 
--- the door leaf as a static object model: its collision box, its DFF to stand in for the shape (drawn unseen)
+-- the door leaf as a static object model: its collision box and its DFF, drawn with the alpha pass for its glazed pane
 local function requestDoor(txd)
     local id = engineRequestModel("object")
     if not id then
@@ -59,7 +59,7 @@ local function requestDoor(txd)
     local path = "files/" .. cabin.door.dff
     local c = engineLoadCOL(path .. ".col")
     local d = c and engineReplaceCOL(c, id) and engineImportTXD(txd, id) and engineLoadDFF(path .. ".dff")
-    if not d or not engineReplaceModel(d, id) then
+    if not d or not engineReplaceModel(d, id, true) then
         engineFreeModel(id)
         return nil
     end

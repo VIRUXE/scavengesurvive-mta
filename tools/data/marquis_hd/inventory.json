@@ -1,7 +1,7 @@
 {
   "dff_sha256": {
-    "marquis": "2f840b57c06bef302cf5e117364890c6797135a4c70b93b080591e7b58c67f41",
-    "marquis_door": "8f532d636557cdd17a9ba1cb78545bd663f4bc8c55ecea3c6328ab43661ef6aa"
+    "marquis": "db6c80b2498c9cb4cdc2eef1c9bceff2df68e3843884cc1d98f943c52fb8f50a",
+    "marquis_door": "a036bd80593846a8fdc3650f61256bb01aa6e700ec243c47892ffe2ea5412679"
   },
   "effect_textures": [
     "vehicleenvmap128",
@@ -18,44 +18,6 @@
     "uv_min_u_min_v_max_u_max_v"
   ],
   "materials": [
-    [
-      "marquis",
-      "extra1",
-      0,
-      96,
-      "marquis92interior128",
-      [
-        255,
-        0,
-        175,
-        255
-      ],
-      [
-        0.03624,
-        0.49973,
-        0.49723,
-        0.63246
-      ]
-    ],
-    [
-      "marquis",
-      "extra1",
-      1,
-      14,
-      "vehiclegeneric256",
-      [
-        255,
-        255,
-        255,
-        230
-      ],
-      [
-        0.63845,
-        0.96086,
-        0.6442,
-        0.96661
-      ]
-    ],
     [
       "marquis",
       "boat_vlo",
@@ -174,7 +136,7 @@
       "marquis",
       "boat",
       2,
-      373,
+      413,
       "vehiclegeneric256",
       [
         60,
@@ -250,7 +212,7 @@
       "marquis",
       "boat",
       6,
-      818,
+      806,
       "marquis92interior128",
       [
         255,
@@ -288,7 +250,7 @@
       "marquis",
       "boat",
       8,
-      50,
+      61,
       null,
       [
         0,
@@ -299,8 +261,8 @@
       [
         0.0,
         0.0,
-        0.0,
-        0.0
+        0.74768,
+        0.23968
       ]
     ],
     [
@@ -345,7 +307,7 @@
       "marquis",
       "boat",
       11,
-      232,
+      407,
       "bdup2_wood",
       [
         255,
@@ -357,14 +319,14 @@
         -1.05,
         -6.0,
         7.0,
-        0.46
+        0.5
       ]
     ],
     [
       "marquis",
       "boat",
       12,
-      22,
+      20,
       "strip_wood",
       [
         255,
@@ -383,7 +345,7 @@
       "marquis",
       "boat",
       13,
-      84,
+      96,
       "sf_ship_ceiling",
       [
         255,
@@ -515,65 +477,46 @@
     [
       "marquis",
       "cabin_door_ok",
-      8,
-      4,
-      null,
+      11,
+      80,
+      "bdup2_wood",
       [
-        0,
-        0,
-        0,
-        128
+        255,
+        255,
+        255,
+        255
       ],
       [
-        -0.68,
-        -0.554,
-        -0.12,
-        0.149
+        -0.22,
+        -0.55,
+        0.92,
+        0.55
       ]
     ],
     [
       "marquis",
       "cabin_door_ok",
-      11,
-      64,
-      "bdup2_wood",
-      [
-        255,
-        255,
-        255,
-        255
-      ],
-      [
-        -0.22,
-        -0.55,
-        0.92,
-        0.55
-      ]
-    ],
-    [
-      "marquis_door",
-      "marquis_door",
-      8,
+      16,
       4,
-      null,
+      "cabin_glass",
       [
-        0,
-        0,
-        0,
-        128
+        255,
+        255,
+        255,
+        255
       ],
       [
-        -0.68,
-        -0.554,
-        -0.12,
-        0.149
+        0.0,
+        0.0,
+        1.0,
+        1.0
       ]
     ],
     [
       "marquis_door",
       "marquis_door",
       11,
-      64,
+      80,
       "bdup2_wood",
       [
         255,
@@ -586,6 +529,25 @@
         -0.55,
         0.92,
         0.55
+      ]
+    ],
+    [
+      "marquis_door",
+      "marquis_door",
+      16,
+      4,
+      "cabin_glass",
+      [
+        255,
+        255,
+        255,
+        255
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0
       ]
     ]
   ]

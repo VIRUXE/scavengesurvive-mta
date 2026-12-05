@@ -12,6 +12,12 @@ from tools.vehicle_wheel_hd import dragon
 BUILD = Path(__file__).resolve().parent / "build"
 
 
+def native_png(name):
+    """The game's own pixels of a texture, or the painted ones of a texture the cabin adds (paint.py)."""
+    path = BUILD / "tex" / (name + ".png")
+    return path if path.exists() else ART / (name + ".png")
+
+
 def inventory():
     dff, _ = dragon()
     records, masks, hashes, effects = [], {}, {}, set()
@@ -41,7 +47,7 @@ def inventory():
                     if not name:
                         continue
                     if name not in masks:
-                        with Image.open(BUILD / "tex" / (name + ".png")) as source:
+                        with Image.open(native_png(name)) as source:
                             masks[name] = Image.new("L", source.size)
                     mask = masks[name]
                     draw = ImageDraw.Draw(mask)
@@ -60,7 +66,7 @@ def inventory():
     sheet = Image.new("RGB", (3*276, math.ceil(len(masks)/3)*292), "#20252b")
     draw = ImageDraw.Draw(sheet)
     for i, (name, mask) in enumerate(sorted(masks.items())):
-        with Image.open(BUILD / "tex" / (name + ".png")) as source:
+        with Image.open(native_png(name)) as source:
             rgba = source.convert("RGBA")
             im = Image.new("RGB", rgba.size, "#a1a4a7")
             im.paste(rgba, mask=rgba.getchannel("A"))

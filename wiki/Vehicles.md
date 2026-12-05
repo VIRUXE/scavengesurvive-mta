@@ -6,7 +6,7 @@
 
 Cars, trucks, bikes, boats and a few aircraft are scattered around the map. They are the fastest way to travel and their trunks carry a lot, but they need [fuel](Fuel), can be damaged and [repaired](Repairing-and-Locks), and may be locked.
 
-The Marquis sailing yacht has a walk-in cabin below the cockpit. On deck you can see the plank seams and hull lettering. Below deck, the mahogany joinery, striped berth mattress and four-ring galley stove have been repainted at four times their original width and height.
+The Marquis sailing yacht has a walk-in cabin below the cockpit, behind a door with a four-pane window. Its four deckhouse windows are real glass, so you can look out at the water from the saloon, which is lined with white painted boards over mahogany. On deck you can see the plank seams and hull lettering. Below deck, the mahogany joinery, striped berth mattress and four-ring galley stove have been repainted at four times their original width and height.
 
 The Hunter attack helicopter's armour, cockpit and rocket pods and its canopy frames have been repainted at four times their original width and height: you can see the panel seams, rivets and fasteners on the olive paint, the launch tubes in the rocket pods and the gauges in the cockpit.
 

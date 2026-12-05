@@ -49,16 +49,18 @@ def native(entry):
 def build(from_prep=False):
     entries = json.loads((ART / "provenance.json").read_text(encoding="utf-8"))["textures"]
     replacements = {entry["native"]: native(entry) for entry in entries}
+    # textures the cabin draws that no game dictionary holds (paint.py): appended after the originals
+    added = [replacements.pop(entry["native"]) for entry in entries if entry.get("new")]
     device = 2  # D3D9 device ID of the original merged dictionary
     if from_prep:
         vanilla = Path(__file__).resolve().parent / "build/vanilla"
         base = merge_txd([(vanilla / name).read_bytes() for name in ("marquis.txd", "cabin.txd")])
         _, device, originals = txd_natives(base)
-        textures = [replacements.pop(native_name(n), n) for n in originals]
+        textures = [replacements.pop(native_name(n), n) for n in originals] + added
         if replacements:
             raise ValueError(f"Repaints missing from the source TXD: {', '.join(replacements)}")
     else:
-        textures = list(replacements.values())
+        textures = list(replacements.values()) + added
     data = chunk(0x16, chunk(1, struct.pack("<HH", len(textures), device)) + b"".join(textures) + chunk(3, b""))
     TXD.write_bytes(data)
     print(f"{TXD.name}: {len(textures)} textures, {len(data):,} bytes")
