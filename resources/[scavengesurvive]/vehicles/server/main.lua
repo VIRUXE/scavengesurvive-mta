@@ -373,33 +373,65 @@ local function loadTypes()
     return spawn.index(list)
 end
 
-local wheelFreezeTimers = {}
-local function updateWheelFreeze(v)
-    if isTimer(wheelFreezeTimers[v]) then
-        killTimer(wheelFreezeTimers[v])
+-- A vehicle on four bare hubs is frozen once it has dropped onto them. Only a syncing client's physics drops it: frozen
+-- with no syncer (just created, or nobody near when the last wheel came off), it stayed at the height its wheels had
+-- held it at and floated there for good, the frozen pose being what every restart restored (2026-12-05, Rancher Lure
+-- #3434). So the freeze waits for a syncer and gives it two seconds to settle the vehicle first.
+local updateWheelFreeze = (function()
+    local wheelFreezeTimers = {}
+    local wheelFreezeWaiting = {} -- vehicle -> true: on four hubs, unfrozen until a client syncs it
+    local function allHubs(v)
+        local frontLeft, rearLeft, frontRight, rearRight = getVehicleWheelStates(v)
+        return frontLeft == 2 and rearLeft == 2 and frontRight == 2 and rearRight == 2
     end
-    wheelFreezeTimers[v] = nil
-    -- Restoring saved wheel states can run while the restart handoff puts an aircraft back in flight.
-    local vehicleType = getVehicleType(v)
-    if vehicleType == "Plane" or vehicleType == "Helicopter" then
-        return
-    end
-    local frontLeft, rearLeft, frontRight, rearRight = getVehicleWheelStates(v)
-    if frontLeft == 2 and rearLeft == 2 and frontRight == 2 and rearRight == 2 then
-        wheelFreezeTimers[v] = setTimer(function()
-            wheelFreezeTimers[v] = nil
-            if not isElement(v) then
+
+    local function update(v)
+        if isTimer(wheelFreezeTimers[v]) then
+            killTimer(wheelFreezeTimers[v])
+        end
+        wheelFreezeTimers[v] = nil
+        wheelFreezeWaiting[v] = nil
+        -- Restoring saved wheel states can run while the restart handoff puts an aircraft back in flight.
+        local vehicleType = getVehicleType(v)
+        if vehicleType == "Plane" or vehicleType == "Helicopter" then
+            return
+        end
+        if allHubs(v) then
+            if not getElementSyncer(v) then
+                setElementFrozen(v, false)
+                wheelFreezeWaiting[v] = true
                 return
             end
-            local fl, rl, fr, rr = getVehicleWheelStates(v)
-            if fl == 2 and rl == 2 and fr == 2 and rr == 2 then
-                setElementFrozen(v, true)
-            end
-        end, 2000, 1)
-    else
-        setElementFrozen(v, false)
+            wheelFreezeTimers[v] = setTimer(function()
+                wheelFreezeTimers[v] = nil
+                if not isElement(v) or not allHubs(v) then
+                    return
+                end
+                if getElementSyncer(v) then
+                    setElementFrozen(v, true)
+                else
+                    wheelFreezeWaiting[v] = true
+                end
+            end, 2000, 1)
+        else
+            setElementFrozen(v, false)
+        end
     end
-end
+
+    addEventHandler("onElementStartSync", resourceRoot, function()
+        if wheelFreezeWaiting[source] then
+            update(source)
+        end
+    end)
+
+    addEventHandler("onElementDestroy", resourceRoot, function()
+        if getElementType(source) == "vehicle" then
+            wheelFreezeWaiting[source] = nil
+        end
+    end)
+
+    return update
+end)()
 
 -- A locked vehicle stays locked when it loses a door, but the gap is an opening the lock does not cover: whoever gets
 -- in through it (or drags the driver out through it) is let in, as GTA's own lock does. `door` is
