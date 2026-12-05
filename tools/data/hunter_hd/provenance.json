@@ -1,0 +1,113 @@
+{
+  "tool": "ChatGPT image generation (chatgpt.com)",
+  "source_txd_sha256": "8ba50a0dbba0392dfa2e75023c814a76498c651d5cd27293d2afb4b49522c7ff",
+  "sheets": {
+    "body": {
+      "reference_size": [
+        1024,
+        1024
+      ],
+      "reference_sha256": "2cb192a5b146d38817edcc7bc47a9aee01601ee22287a8a84775ba0bfeb2e373",
+      "prompt": "Generate an image: repaint this exact registered GTA San Andreas vehicle texture atlas at high resolution. Square image, same framing: keep the solid vivid magenta border on every edge exactly where it is, and every panel, seam and rectangle in the same pixel position and size, because the 3D model's UV coordinates point at them. It is the armoured body atlas of a military attack helicopter (AH-64 style gunship): flat diffuse plates viewed straight-on. Keep the original dark olive-drab green paint, the darker recessed panels, the light raised panel edges, the round inspection hatch, the small striped vent grille, the tiny white square and the arrow marking in their exact places. Replace the blocky low-resolution blur with fine painted realism: matte military enamel, crisp panel lines, small flush rivets along the seams, access-panel fasteners, subtle wear, chipping on edges, exhaust and oil grime streaks, faint dust. Keep the original values, palette and contrast. No new objects, text, insignia, perspective, lighting direction, shadows, watermark or white border."
+    },
+    "detail": {
+      "reference_size": [
+        1024,
+        1024
+      ],
+      "reference_sha256": "8d9309f9b0660113d96f7a71fb3cfbc0e613bd894461e00d4581db4355ff1c44",
+      "prompt": "Generate an image: repaint this exact registered GTA San Andreas vehicle texture atlas at high resolution. Square image, same framing: keep the solid vivid magenta border on every edge exactly where it is, and every panel, seam and rectangle in the same pixel position and size, because the 3D model's UV coordinates point at them. It is the mechanical detail atlas of a military attack helicopter (cockpit interior, rocket pod face, engine and gun parts): flat diffuse plates viewed straight-on, greyscale gunmetal. Keep in their exact places: the round rocket pod face with its ring of dark launch tubes at the top left, the tall seat/cushion panel below it, the instrument panels with small square gauges and switches, the cross-hatched non-slip metal plates, the vertical ribbed strips, the small khaki-tan accent at the top, the dark recesses and the soft gradient panel at the bottom right. Replace the blocky low-resolution blur with fine painted realism: worn gunmetal and dark grey enamel, crisp edges, small screws and rivets, readable gauge bezels and toggle switches without any text, diamond-plate texture, light scuffs and grime. Keep the original values, palette and contrast. No new objects, text, logos, perspective, lighting direction, shadows, watermark or white border."
+    },
+    "frame": {
+      "reference_size": [
+        1024,
+        1024
+      ],
+      "reference_sha256": "dc10a458f623823f337b017a57953dd8331a2cd0b0a8ad8fae86e33a60e35247",
+      "prompt": "Generate an image: repaint this exact registered GTA San Andreas vehicle texture at high resolution. Square image, same framing: keep the solid vivid magenta border on every edge exactly where it is, and every frame, bar and rectangle in the same pixel position and size, because the 3D model's UV coordinates point at them. It is the canopy window-frame texture of a military attack helicopter: flat diffuse plates viewed straight-on. The four large flat mid-grey rectangles are cut-out glass holes: keep them exactly the same flat uniform grey, same edges, no detail inside. Repaint everything around them: the bevelled grey metal canopy frames with their light inner lip, the vertical strip of khaki-tan rubber seal/hinge segments, the white areas and the dark gaps. Replace the blocky low-resolution blur with fine painted realism: grey painted aluminium, crisp bevels, small screws along the frames, rubber gasket texture, light wear. Keep the original values, palette and contrast. No new objects, text, perspective, lighting direction, shadows, watermark or white border."
+    }
+  },
+  "textures": [
+    {
+      "native": "hunterbody8bit256a",
+      "original_size": [
+        256,
+        256
+      ],
+      "alpha": false,
+      "sheet": "body",
+      "reference_rect": [
+        16,
+        16,
+        1008,
+        1008
+      ],
+      "generated_size": [
+        1254,
+        1254
+      ],
+      "generated_sha256": "52bfdb80564ebc9c39c62bebb9f616d62300a419404d764e9d79796909caad3d",
+      "painted_rect": [
+        20,
+        20,
+        1234,
+        1234
+      ],
+      "png_sha256": "4a7a78bc31964943a2a65d3de197e93e1d0f50248c386532abf790bfc6cc4497"
+    },
+    {
+      "native": "hunter8bit128a",
+      "original_size": [
+        128,
+        128
+      ],
+      "alpha": false,
+      "sheet": "detail",
+      "reference_rect": [
+        16,
+        16,
+        1008,
+        1008
+      ],
+      "generated_size": [
+        1254,
+        1254
+      ],
+      "generated_sha256": "097d5390712c193f267399b5bc33b67b64891ca4120263f4104fd2b8aeeac3e3",
+      "painted_rect": [
+        20,
+        20,
+        1234,
+        1234
+      ],
+      "png_sha256": "915ee2ea94e4b7c094d02c1b68d57a99c1b127b27555c3659b275145f16a7b7d"
+    },
+    {
+      "native": "hunteralpha8bit64a",
+      "original_size": [
+        64,
+        64
+      ],
+      "alpha": true,
+      "sheet": "frame",
+      "reference_rect": [
+        16,
+        16,
+        1008,
+        1008
+      ],
+      "generated_size": [
+        1254,
+        1254
+      ],
+      "generated_sha256": "4385af023a18693aea26459fae8738574a7b7933bb6e56ae6660f140417705db",
+      "painted_rect": [
+        21,
+        21,
+        1233,
+        1233
+      ],
+      "png_sha256": "f3353a0f7ee6a62af82913f549930afabc1acec4896697eeb2f37e5de2da1b2b"
+    }
+  ]
+}
