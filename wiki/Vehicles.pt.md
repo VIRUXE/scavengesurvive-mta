@@ -6,7 +6,7 @@
 
 Há carros, camiões, motas, barcos e alguns aviões espalhados pelo mapa. São a forma mais rápida de te deslocares e as malas levam muita coisa, mas precisam de [combustível](Fuel), podem ficar danificados e ser [reparados](Repairing-and-Locks), e podem estar trancados.
 
-O veleiro Marquis tem uma cabina à qual podes aceder pelo poço da popa. No convés distinguem-se as juntas das tábuas e, no casco, as letras do nome. Lá em baixo, as madeiras de mogno, o colchão às riscas do beliche e o fogão de quatro discos foram repintados com o quádruplo da largura e da altura originais.
+O veleiro Marquis tem uma cabina à qual podes aceder pelo poço da popa, por uma porta com uma janela de quatro vidros. As quatro janelas da casota são de vidro verdadeiro, por isso do salão, forrado a tábuas pintadas de branco sobre mogno, vê-se a água. No convés distinguem-se as juntas das tábuas e, no casco, as letras do nome. Lá em baixo, as madeiras de mogno, o colchão às riscas do beliche e o fogão de quatro discos foram repintados com o quádruplo da largura e da altura originais.
 
 A blindagem, o cockpit, os casulos de foguetes e as molduras da cúpula do helicóptero de ataque Hunter foram repintados com o quádruplo da largura e da altura originais: veem-se as juntas dos painéis, os rebites e os fechos na pintura verde-oliva, os tubos de lançamento dos casulos e os mostradores do cockpit.
 

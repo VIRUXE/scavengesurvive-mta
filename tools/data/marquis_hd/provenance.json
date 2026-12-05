@@ -202,21 +202,19 @@
         128
       ],
       "alpha": false,
-      "sheet": "deck_codex",
-      "reference_rect": [
+      "png_sha256": "8a308f34d117b998afe679f83c546219a25b19a1b2d5f121ff76e9b04c99e14d",
+      "generator": "tools/marquis_cabin/paint.py"
+    },
+    {
+      "native": "cabin_glass",
+      "original_size": [
         16,
-        528,
-        496,
-        1008
+        16
       ],
-      "painted_rect": [
-        20,
-        647,
-        607,
-        1234
-      ],
-      "registration_pixels_removed": 5,
-      "png_sha256": "f18775720eadf38d2315be875192a64daeea03a6eb2d04a0f385d2d9c6600092"
+      "alpha": true,
+      "new": true,
+      "generator": "tools/marquis_cabin/paint.py",
+      "png_sha256": "5beafbcdda2684702e8a132fb7df314c75962abf8b20375c1914857926e17a45"
     }
   ]
 }
