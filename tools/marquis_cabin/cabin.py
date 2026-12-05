@@ -431,6 +431,16 @@ box((-0.40, CASE_Y0, HEAD_Z - 0.10), (0.40, CASE_Y1, HEAD_Z), WOOD, panel=True) 
 # falling 0.09 to the deckhouse's sides)
 EDGE = ROOF - 0.09 * CHEEK / house(0.0) - 0.005
 face([(-CHEEK, -0.08, HEAD_Z), (CHEEK, -0.08, HEAD_Z), (CHEEK, -0.08, EDGE), (0.0, -0.08, ROOF - 0.005), (-CHEEK, -0.08, EDGE)], WOOD, (0, -1, 0), panel=True)
+# the sliding hatch on the roof is a single skin, open at its aft end: from the cockpit the gap under it showed black.
+# A board closes it, from the roof's crown up to the hatch's top.
+hatch = [f for f in bm.faces if tex_of(boat.data.materials[f.material_index]) == ATLAS and all(abs(v.co.x) <= DOOR_X + 0.001 and -0.08 <= v.co.y <= 1.0 and v.co.z >= 2.13 + LIFT - 0.01 for v in f.verts)]
+if hatch:
+    hv = [v.co for f in hatch for v in f.verts]
+    hy = min(v.y for v in hv)
+    hz = max(v.z for v in hv if v.y < hy + 0.02)
+    hx = max(abs(v.x) for v in hv if v.y < hy + 0.02)
+    face([(-hx, hy, EDGE - 0.03), (hx, hy, EDGE - 0.03), (hx, hy, hz), (-hx, hy, hz)], WOOD, (0, -1, 0), panel=True)
+    print(f"marquis_cabin: hatch closed at y {hy:.3f}, z {EDGE - 0.03:.3f}..{hz:.3f}, x +-{hx:.3f}")
 
 FURNITURE = []  # (lo, hi): each piece's collision box
 
