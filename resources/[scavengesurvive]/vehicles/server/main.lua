@@ -2408,8 +2408,8 @@ addEventHandler("onPlayerQuit", root, function()
     keypadTries[source] = nil
 end)
 
--- A walk-in door (vehicle types with door = true, the towable Airstream): the interact key next to it opens or shuts
--- it (vehicles client tryTrailerDoor).
+-- A walk-in door (vehicle types with door = true, the towable Airstream): the engine-bay key (E) next to it opens or
+-- shuts it (the interaction chooser's door entry, vehicles client interactionActions).
 net.handler("trailerDoorToggleRequested", function(player, vehicle)
     local inf = isElement(vehicle) and info[vehicle]
     local vt = inf and exports.data:vehicleType(inf.uname)

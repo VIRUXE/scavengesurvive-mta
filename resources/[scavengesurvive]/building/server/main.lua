@@ -352,7 +352,10 @@ local function behindWall(player, row)
     return true
 end
 
-local function handleDefenceInteract(player, row)
+-- mode "door" (the engine-bay key, E) moves a defence with a motor, behind its keypad's code; "use" (the interact key,
+-- F) fits a Motor or a Keypad from behind and puts a Large Frame's covering on or takes it off
+local function handleDefenceInteract(player, row, mode)
+    local door = mode == "door"
     local cid = charId(player)
     if not cid then
         return
@@ -378,7 +381,7 @@ local function handleDefenceInteract(player, row)
     local isBehind = defences.isBehind(t.defence, row.rz, row.x, row.y, px, py, st.pose)
 
     -- 1. Installing a Motor: works only from the back side
-    if tool == "Motor" and isBehind then
+    if not door and tool == "Motor" and isBehind then
         if not t.defence.movable then
             return toast(player, "DEFNOTMOVAB")
         end
@@ -409,7 +412,7 @@ local function handleDefenceInteract(player, row)
     end
 
     -- 2. Installing a Keypad or AdvancedKeypad: works only from the back side
-    if (tool == "Keypad" or tool == "AdvancedKeypad") and isBehind then
+    if not door and (tool == "Keypad" or tool == "AdvancedKeypad") and isBehind then
         if not st.motor then
             return toast(player, "DEFNEEDMOTO")
         end
@@ -443,9 +446,12 @@ local function handleDefenceInteract(player, row)
         return
     end
 
-    -- 3. Interacting (empty hand / any other item, or Motor/Keypad from front)
-    if defences.isCoverable(row.type_uname or row.uname) then
-        toggleCovering(row.id, player, cid)
+    -- 3. Interacting (empty hand / any other item, or Motor/Keypad from front): F works the covering, E the door
+    if not door then
+        if defences.isCoverable(row.type_uname or row.uname) then
+            toggleCovering(row.id, player, cid)
+        end
+        return
     end
     if not st.motor then
         -- Without a motor, interacting does nothing beyond upstream (no swing)
@@ -1009,8 +1015,8 @@ function isInsideAnyPlotPole(x, y)
     return false
 end
 
-function interactDefence(player, row)
-    return handleDefenceInteract(player, row)
+function interactDefence(player, row, mode)
+    return handleDefenceInteract(player, row, mode)
 end
 
 util.log("building", "info", "building system initialized")

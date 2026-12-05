@@ -77,7 +77,7 @@ These standing trailers are fixed to the ground: they cannot be towed.
 A separate Airstream is a vehicle: a caravan that can be hitched, driven away and lived in.
 
 - **Towing.** A vehicle with the small hitch (a car or pickup with a [Tow Bar](Tow-Bar) fitted, or the Tractor) tows it: back up next to it and press the secondary fire key (`Ctrl` / `Num 0`), press it again to drop it. See [Vehicles](Vehicles). It has no engine, fuel or trunk and cannot be driven by itself.
-- **Door.** Stand at the door on foot and press `F` to open or shut it. The door is solid when shut.
+- **Door.** Stand at the door on foot and press `E` to open or shut it. The door is solid when shut.
 - **Lock.** Its lock is at the door, not on a driver's side: keys, Locksmith kits, chains and break-in tools work within reach of the door, inside or outside. A locked door can always be opened from inside, so nobody is trapped. A [Keypad](Keypads) can be fitted to the door. See [Repairing & Locks](Repairing-and-Locks).
 - **Defences.** Metal panels can be fitted and welded onto it, so its door cannot be forced ([Defences](Defences)). The armour makes the trailer heavier and the tow slower; a blast eats the panels first.
 - **Room.** The room is about 2 m wide and 6.5 m long. Items lying on its floor ride with it while hitched, and stay where they lie when it is dropped. If the Airstream blows up, everything inside goes with it.
@@ -88,7 +88,7 @@ A separate Airstream is a vehicle: a caravan that can be hitched, driven away an
 
 A Bobcat pickup with an old slide-in camper in its bed: a room you walk into through a door at the back, with the truck still driven from its own cab.
 
-- **Door.** Stand at the rear door on foot and press `F` to open or shut it. It swings out to the right and is solid when shut. A step hangs under the bumper to climb in.
+- **Door.** Stand at the rear door on foot and press `E` to open or shut it. It swings out to the right and is solid when shut. A step hangs under the bumper to climb in.
 - **Lock.** The camper door and the cab share the truck's one lock. Keys, Locksmith kits, chains and break-in tools work at the driver's side or within reach of the camper door, inside or outside; locking it shuts the camper door. A locked door can always be opened from inside, so nobody is trapped. There is no keypad for it.
 - **Room.** About 1.6 m wide between the wheel arches (2 m behind the bed), 2.4 m long and 2 m high, papered and carpeted, with a window each side, one in the back wall and one in the door. The bunk over the cab is closed off. Items lying on its floor ride with it while it is driven, and stay where they lie when the driver gets out. If it blows up, everything inside goes with it.
 - **No trunk.** The room is its storage: it has no trunk and no tailgate, and no defences can be fitted to it yet.

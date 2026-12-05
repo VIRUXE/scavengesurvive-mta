@@ -1,6 +1,6 @@
 # Caça aos códigos e puzzles
 
-Espalhados pelo mapa há portões, portas e lugares trancados que só abrem quando resolves alguma coisa: encontrar as peças de um código, trazer uma peça em falta ou seguir uma pista. Todos usam o mesmo tipo de **botão**: um ponto no mundo que mostra a sua indicação na lista de teclas quando estás a menos de 1,5 m (*Ativar*, *Enter*, *Use the lift*, ...). Prime aí a tecla de interação (`F`). Se um item estiver mais perto de ti do que o botão, o `F` apanha o item, por isso chega-te mesmo ao botão. As portas e os portões são iguais para todos: o que um jogador abre fica aberto para todos.
+Espalhados pelo mapa há portões, portas e lugares trancados que só abrem quando resolves alguma coisa: encontrar as peças de um código, trazer uma peça em falta ou seguir uma pista. Todos usam o mesmo tipo de **botão**: um ponto no mundo que mostra a sua indicação na lista de teclas quando estás a menos de 1,5 m (*Ativar*, *Enter*, *Use the lift*, ...). Prime aí a tecla de interação (`F`), ou `E` num botão que mexe uma porta ou portão (*Ativar*), como em qualquer porta. Se um item estiver mais perto de ti do que um botão, o `F` apanha o item, por isso chega-te mesmo ao botão. As portas e os portões são iguais para todos: o que um jogador abre fica aberto para todos.
 
 ## Portões e portas {#gates-and-doors}
 | Onde | O quê |

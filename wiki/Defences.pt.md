@@ -48,7 +48,7 @@ Uma defesa que construíste pode ser ajustada outra vez mais tarde: com um **Mar
 Segura um **Pé de cabra** e mantém `F` na defesa durante 10 segundos. Tens de estar atrás dela, do lado de dentro: pela frente és avisado de que só podes remover uma defesa pelo interior. Uma defesa nunca se desmonta através de uma parede: com uma entre ti e ela és avisado de que há uma parede no caminho, seja quem for que a construiu. Dois painéis deitados no mesmo sítio podem ser levantados um a um. A defesa volta a ser um item normal (e qualquer motor ou teclado nela perde-se).
 
 ## Portas e portões {#doors-and-gates}
-Algumas defesas podem receber um **Motor**. Atrás da defesa, segura o Motor e mantém `F` cerca de 6 segundos: o Motor é gasto e a defesa passa a alternar entre as suas duas posições (de pé e deitada) sempre que alguém prime `F` nela. Mexe-se cerca de 1,5 segundos depois e espera enquanto alguém estiver a menos de 4 m. Sem Motor, premir `F` numa defesa construída não faz nada.
+Algumas defesas podem receber um **Motor**. Atrás da defesa, segura o Motor e mantém `F` cerca de 6 segundos: o Motor é gasto e a defesa passa a alternar entre as suas duas posições (de pé e deitada) sempre que alguém prime `E` nela, como em qualquer porta. Mexe-se cerca de 1,5 segundos depois e espera enquanto alguém estiver a menos de 4 m. Sem Motor, premir `E` numa defesa construída não faz nada.
 
 Defesas que aceitam Motor: Portão metálico, Painel metálico, Painel metálico pequeno, Porta de caixote, Chapa ondulada, Chapa ondulada enferrujada e Porta de navio. A Porta metálica, a Porta isolada, o Painel isolado, a Rampa de madeira e a Large Frame não aceitam.
 

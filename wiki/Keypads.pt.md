@@ -12,7 +12,7 @@ Um Teclado numérico tranca uma [defesa](Defences) atrás de um código de 4 dí
 Deixar o código em `0000` mantém-no por definir: a próxima pessoa a usar o teclado é convidada a definir um. Define um código a sério antes de saíres.
 
 ## Usar {#using-it}
-Prime `F` na defesa. Escreve o código e prime `>`: *A mover a defesa, afasta-te.*, e a defesa abre ou fecha como uma porta com Motor mas sem teclado. Um código errado diz *Código incorreto*.
+Prime `E` na defesa. Escreve o código e prime `>`: *A mover a defesa, afasta-te.*, e a defesa abre ou fecha como uma porta com Motor mas sem teclado. Um código errado diz *Código incorreto*.
 
 O ecrã tem 12 botões: os dígitos, `C` (apagar o último dígito) e `>` (confirmar). Podes clicar neles com o rato, ou escrever os dígitos no teclado ou no teclado numérico e usar `Backspace` e `Enter`. `Escape` fecha-o.
 

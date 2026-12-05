@@ -331,9 +331,10 @@ function crowbarWork(vehicle)
     return carmourPanelInReach(vehicle) == true
 end
 
--- export: the walk-in door in reach and whether it is open (vehicle, open) or false; the HUD's F line. A world item
--- lying nearer than the door wins, as with the world's buttons: the key picks it up instead.
-function nearbyTrailerDoor()
+-- export: the walk-in door in reach and whether it is open and locked, then its hinge (vehicle, open, locked, x, y, z),
+-- or false. A world item lying nearer than the door wins unless anyItem (the engine-bay key, E, which only opens
+-- doors): F picks that item up instead.
+function nearbyTrailerDoor(anyItem)
     if getPedOccupiedVehicle(localPlayer) then
         return false
     end
@@ -353,8 +354,8 @@ function nearbyTrailerDoor()
             end
             local d = hx and getDistanceBetweenPoints3D(px, py, pz, hx, hy, hz)
             if d and d < vlogic.DOOR_REACH then
-                local itemD = exports.items:nearestItemDistance()
-                if itemD ~= false and itemD < d then
+                local itemD = not anyItem and exports.items:nearestItemDistance()
+                if itemD and itemD < d then
                     return false
                 end
                 -- a cabin door has no lock (the server opens it whatever the boat's lock)
@@ -373,21 +374,11 @@ function nearbyTrailerDoor()
                 else
                     open = getVehicleDoorOpenRatio(v, spec.door) > 0.5
                 end
-                return v, open, locked
+                return v, open, locked, hx, hy, hz
             end
         end
     end
     return false
-end
-
--- export: the interact key at a walk-in door opens or shuts it; true when it did (hud keys.lua stops there)
-function tryTrailerDoor()
-    local v = nearbyTrailerDoor()
-    if not v then
-        return false
-    end
-    triggerServerEvent("trailerDoorToggleRequested", localPlayer, v)
-    return true
 end
 
 -- export: the interact key at a trailer's A-frame mounts (vehicles/server/gasbottles.lua): with a Gas Bottle in hand
@@ -656,6 +647,22 @@ function interactionActions(heldUname)
     end
     for _, entry in ipairs(jetPumpActions(heldUname)) do -- client/jetpumps.lua: take or hang up a jet fuel nozzle
         actions[#actions + 1] = entry
+    end
+    -- a walk-in door (a trailer's, the Marquis's cabin): the engine-bay key's (E), as every door is, whatever is in
+    -- hand (a lock tool at a locked one is the interact key's lock work)
+    local doorVeh, doorOpen, doorLocked, hx, hy, hz = nearbyTrailerDoor(true)
+    if doorVeh then
+        local vt = exports.data:vehicleType(getElementData(doorVeh, "vehicles.type"))
+        local name = vt and interactionLang.text(vt.name) or getVehicleName(doorVeh)
+        local verb = doorOpen and "Close door" or (doorLocked and "Door locked" or "Open door")
+        actions[#actions + 1] = {
+            id = "vdoor:" .. tostring(getElementData(doorVeh, "vehicles.id")),
+            label = interactionLang.text(verb) .. " · " .. name,
+            event = "trailerDoorToggleRequested",
+            target = doorVeh,
+            pos = { hx, hy, hz }, -- hud aims the engine-bay key at the hinge
+            door = true,
+        }
     end
     if
         getPedOccupiedVehicle(localPlayer)

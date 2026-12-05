@@ -25,7 +25,7 @@ The **Yosemite Dually** is a Yosemite with twin rear wheels under wide fenders a
 
 The towable Airstream is a vehicle: it is found at vehicle spawn points (rarely), can be locked, and is removed like any vehicle when nobody has touched it for 3 days; opening its door or standing in it counts as use.
 
-**Door.** Stand at the door on foot and press `F` to open or shut it; the key list reads `Open door`, `Close door` or `Door locked`. The door is solid while shut.
+**Door.** Stand at the door on foot and press `E` to open or shut it; the key list reads `Open door`, `Close door` or `Door locked`. The door is solid while shut.
 
 **Lock.** The lock sits at the door, not on a driver's side. Keys, a Locksmith Kit, a Lock and Chain, a Crowbar and the Electronic Lockpick all work within reach of the door, inside or outside, and locking shuts the door. A locked door always opens from inside, so nobody is trapped in the room. A [Keypad](Keypads) or Advanced Keypad can be fitted to the door and then takes a four digit code. See [Repairing & Locks](Repairing-and-Locks).
 

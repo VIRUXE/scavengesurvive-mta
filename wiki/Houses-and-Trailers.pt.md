@@ -74,7 +74,7 @@ Estes reboques parados estão fixos ao chão: não podem ser rebocados.
 Um Airstream à parte é um veículo: uma caravana que se pode engatar, levar embora e habitar.
 
 - **Reboque.** Um veículo com o engate pequeno (um carro ou pick-up com [barra de reboque](Tow-Bar) montada, ou o Tractor) reboca-o: faz marcha-atrás junto dele e prime a tecla de fogo secundário (`Ctrl` / `Num 0`); prime-a outra vez para o largar. Ver [Veículos](Vehicles). Não tem motor, combustível nem mala e não pode ser conduzido sozinho.
-- **Porta.** Põe-te à porta a pé e prime `F` para a abrir ou fechar. A porta é sólida quando fechada.
+- **Porta.** Põe-te à porta a pé e prime `E` para a abrir ou fechar. A porta é sólida quando fechada.
 - **Fechadura.** A fechadura fica na porta, não do lado do condutor: chaves, kits de serralheiro, correntes e ferramentas de arrombamento funcionam ao alcance da porta, por dentro ou por fora. Uma porta trancada pode sempre ser aberta por dentro, para ninguém ficar preso. Pode instalar-se um [Teclados numéricos](Keypads) na porta. Ver [Reparações e fechaduras](Repairing-and-Locks).
 - **Defesas.** Podem instalar-se e soldar-se painéis metálicos nele, para que a porta não possa ser forçada ([Defesas](Defences)). A blindagem torna o reboque mais pesado e a viagem mais lenta; uma explosão come primeiro os painéis.
 - **Divisão.** A divisão tem cerca de 2 m de largura e 6,5 m de comprimento. Os itens no chão dela viajam com ela enquanto está engatada, e ficam onde estão quando é largada. Se o Airstream rebentar, tudo o que está dentro vai com ele.
@@ -85,7 +85,7 @@ Um Airstream à parte é um veículo: uma caravana que se pode engatar, levar em
 
 Uma pick-up Bobcat com uma velha célula campista na caixa: uma sala onde se entra por uma porta atrás, e a carrinha continua a ser conduzida da sua própria cabine.
 
-- **Porta.** Põe-te a pé junto à porta de trás e prime `F` para a abrir ou fechar. Abre para fora, para a direita, e é sólida quando fechada. Há um degrau pendurado debaixo do para-choques para subir.
+- **Porta.** Põe-te a pé junto à porta de trás e prime `E` para a abrir ou fechar. Abre para fora, para a direita, e é sólida quando fechada. Há um degrau pendurado debaixo do para-choques para subir.
 - **Fechadura.** A porta da célula e a cabine partilham a única fechadura da carrinha. Chaves, kits de serralheiro, correntes e ferramentas de arrombamento funcionam do lado do condutor ou ao alcance da porta da célula, por dentro ou por fora; trancá-la fecha a porta da célula. Uma porta trancada abre-se sempre por dentro, por isso ninguém fica preso. Não leva teclado numérico.
 - **Sala.** Cerca de 1,6 m de largura entre as cavas das rodas (2 m atrás da caixa), 2,4 m de comprimento e 2 m de altura, forrada e alcatifada, com uma janela de cada lado, uma na parede de trás e uma na porta. A cama por cima da cabine está fechada. Os itens no chão viajam com ela enquanto é conduzida e ficam onde estão quando o condutor sai. Se for pelos ares, tudo o que está lá dentro vai com ela.
 - **Sem mala.** A sala é a sua arrumação: não tem mala nem taipal, e ainda não se lhe podem montar defesas.

@@ -23,7 +23,7 @@ A **Yosemite Dually** é uma Yosemite com rodado duplo atrás, debaixo de guarda
 ## O Airstream {#the-airstream}
 O Airstream rebocável é um veículo: encontra-se nos pontos de aparecimento de veículos (raramente), pode ser trancado e é removido como qualquer veículo quando ninguém lhe toca durante 3 dias; abrir a porta ou estar lá dentro conta como uso.
 
-**Porta.** Põe-te à porta a pé e prime `F` para a abrir ou fechar; a lista de teclas lê-se `Abrir porta`, `Fechar porta` ou `Porta trancada`. A porta é sólida enquanto está fechada.
+**Porta.** Põe-te à porta a pé e prime `E` para a abrir ou fechar; a lista de teclas lê-se `Abrir porta`, `Fechar porta` ou `Porta trancada`. A porta é sólida enquanto está fechada.
 
 **Fechadura.** A fechadura fica na porta, não do lado do condutor. As chaves, um Kit de serralheiro, um Cadeado e corrente, um Pé de cabra e a Gazua eletrónica funcionam todos ao alcance da porta, por dentro ou por fora, e trancar fecha a porta. Uma porta trancada abre sempre por dentro, para ninguém ficar preso na divisão. Pode montar-se um [Teclados numéricos](Keypads) ou um Teclado numérico avançado na porta, que passa a levar um código de quatro dígitos. Vê [Reparações e fechaduras](Repairing-and-Locks).
 

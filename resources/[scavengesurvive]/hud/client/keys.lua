@@ -156,10 +156,12 @@ return function(ctx)
         end
     end)
 
-    -- deconstruct: a Crowbar's target the HUD named to take apart (crowbarFocus), not a box it opens
-    local function requestWorldInteraction(targetId, deconstruct)
+    -- deconstruct: a Crowbar's target the HUD named to take apart (crowbarFocus), not a box it opens; door: the
+    -- engine-bay key at a built defence's door, which only works that door
+    local function requestWorldInteraction(targetId, deconstruct, door)
         local candidates, blocked = exports.items:pickupCandidates(targetId)
         local selection = { candidates = candidates, blocked = blocked, deconstruct = deconstruct == true }
+        selection.door = door == true
         triggerServerEvent("itemPickupRequested", localPlayer, selection, targetId)
     end
 
@@ -326,17 +328,85 @@ return function(ctx)
         return best
     end
 
-    -- The engine (bonnet, cowl, battery, starter motor, engine repair) has a key of its own, E: beside a helicopter
-    -- the interact key boards it. Vehicles marks its engine entries of the interaction list with `engine`.
-    local function pickActions(engine)
+    -- The engine (bonnet, cowl, battery, starter motor, engine repair) and every door have a key of their own, E:
+    -- beside a helicopter the interact key boards it. The interaction list marks the engine's entries `engine`
+    -- (vehicles) and the doors' `door` (vehicles' walk-in doors, world's door and gate buttons, items' built defences
+    -- with a motor). pickActions(true) is E's list, (true, true) only the engine's, (false) F's.
+    local function pickActions(eKey, engineOnly)
         local out = {}
         for _, action in ipairs(ctx.interactionActions(ctx.getHeld(), true)) do
-            if (action.engine == true) == engine then
+            local onE = action.engine == true or action.door == true
+            if onE == eKey and not (engineOnly and action.engine ~= true) then
                 out[#out + 1] = action
             end
         end
         return out
     end
+
+    -- Where an entry of E's list is: its pos, its object, or the vehicle it acts on.
+    local function entryPoint(entry)
+        if type(entry.pos) == "table" and entry.pos[1] then
+            return entry.pos[1], entry.pos[2], entry.pos[3]
+        end
+        local el = isElement(entry.element) and entry.element or (isElement(entry.target) and entry.target)
+        if not el then
+            return nil
+        end
+        return getElementPosition(el)
+    end
+
+    -- What E acts on (the user's rule): of the doors and the engine in its list, the ones the camera looks at (the
+    -- crosshair ray, or within AIM_COS of the view centre), the nearest of them; when it looks at none, the nearest.
+    -- Returns the door entry, or nil when the engine wins (E then opens the engine's list).
+    local function ePick(entries)
+        local cx, cy, cz, lx, ly, lz = getCameraMatrix()
+        local fx, fy, fz = lx - cx, ly - cy, lz - cz
+        local flen = math.sqrt(fx * fx + fy * fy + fz * fz)
+        if flen > 0.001 then
+            fx, fy, fz = fx / flen, fy / flen, fz / flen
+        end
+        local T, F = true, false
+        local hit, _, _, _, el = processLineOfSight(
+            cx,
+            cy,
+            cz,
+            cx + fx * 20,
+            cy + fy * 20,
+            cz + fz * 20,
+            T,
+            T,
+            F,
+            T,
+            F,
+            F,
+            F,
+            F,
+            localPlayer
+        )
+        local px, py, pz = getElementPosition(localPlayer)
+        local best, bestLooked, bestD = nil, false, math.huge
+        local engineSeen = false
+        for _, entry in ipairs(entries) do
+            -- the engine counts once, at its vehicle
+            if entry.door or not engineSeen then
+                engineSeen = engineSeen or not entry.door
+                local x, y, z = entryPoint(entry)
+                if x then
+                    local vx, vy, vz = x - cx, y - cy, z - cz
+                    local len = math.sqrt(vx * vx + vy * vy + vz * vz)
+                    local looked = (hit and el ~= nil and (el == entry.element or el == entry.target))
+                        or (len > 0.001 and (vx * fx + vy * fy + vz * fz) / len >= AIM_COS)
+                    looked = looked == true
+                    local d = getDistanceBetweenPoints3D(px, py, pz, x, y, z)
+                    if (looked and not bestLooked) or (looked == bestLooked and d < bestD) then
+                        best, bestLooked, bestD = entry, looked, d
+                    end
+                end
+            end
+        end
+        return best and best.door and best or nil
+    end
+    ctx.ePick = ePick
     -- a tool whose tap at the engine is the repair (the server picks the one the damage needs)
     local ENGINE_TOOLS = { Spanner = true, Screwdriver = true, Hammer = true, Ratchet = true }
 
@@ -350,8 +420,19 @@ return function(ctx)
         end
         local choices = pickActions(true)
         if #choices > 0 then
-            bayMenu = { entries = choices, index = 1, generic = true, engine = true }
-            if #choices == 1 then
+            -- a door acts at once; the engine opens its own list
+            local door = ePick(choices)
+            if door then
+                bayMenu = { entries = { door }, index = 1, generic = true, engine = true }
+                confirmBayMenu()
+                return
+            end
+            local engine = pickActions(true, true)
+            if #engine == 0 then
+                return
+            end
+            bayMenu = { entries = engine, index = 1, generic = true, engine = true }
+            if #engine == 1 then
                 confirmBayMenu()
             end
             return
@@ -759,11 +840,6 @@ return function(ctx)
             blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
             return triggerServerEvent("itemBagOpenRequested", localPlayer)
         end
-        -- a walk-in vehicle door (the towable Airstream's) only takes the key nothing above wanted, and gives way to a
-        -- world item lying nearer (vehicles nearbyTrailerDoor)
-        if exports.vehicles:tryTrailerDoor() == true then
-            return
-        end
         -- a world item within reach takes the press (pickup), so it must not also board a vehicle beside it
         local itemDist = exports.items:nearestItemDistance()
         if itemDist and itemDist <= PICKUP_REACH then
@@ -952,7 +1028,7 @@ return function(ctx)
                     if current.clientResource then
                         call(getResourceFromName(current.clientResource), current.clientFunction, current.target)
                     elseif current.event == "itemPickupRequested" then
-                        requestWorldInteraction(current.target)
+                        requestWorldInteraction(current.target, false, current.door == true)
                     elseif current.event == "itemLongPickupRequested" then
                         requestWorldCarry(current.target)
                     elseif current.action then
@@ -1017,7 +1093,7 @@ return function(ctx)
         end
         if menu.generic and (not menu.refreshedAt or getTickCount() - menu.refreshedAt >= 200) then
             local selected = menu.entries[menu.index] and menu.entries[menu.index].id
-            menu.entries = pickActions(menu.engine == true)
+            menu.entries = pickActions(menu.engine == true, menu.engine == true)
             menu.refreshedAt = getTickCount()
             menu.index = 1
             for i, entry in ipairs(menu.entries) do
