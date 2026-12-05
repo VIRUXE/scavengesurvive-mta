@@ -1,6 +1,6 @@
 # Code Hunt & Puzzles
 
-Scattered around the map are gates, doors and locked places that open only when you solve something: find the pieces of a code, bring a missing part, or follow a clue. All of them use the same kind of **button**: a spot in the world that shows its prompt in the key list when you are within 1.5 m of it (*Activate*, *Enter*, *Use the lift*, ...). Press the interact key (`F`) there. If an item lies closer to you than the button, `F` picks the item up instead, so step right up to the button. Doors and gates are the same for everyone: what one player opens is open for all.
+Scattered around the map are gates, doors and locked places that open only when you solve something: find the pieces of a code, bring a missing part, or follow a clue. All of them use the same kind of **button**: a spot in the world that shows its prompt in the key list when you are within 1.5 m of it (*Activate*, *Enter*, *Use the lift*, ...). Press the interact key (`F`) there, or `E` at a button that works a door or gate (*Activate*), as at every door. If an item lies closer to you than a button, `F` picks the item up instead, so step right up to the button. Doors and gates are the same for everyone: what one player opens is open for all.
 
 ## Gates and doors
 

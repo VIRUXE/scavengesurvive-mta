@@ -85,16 +85,17 @@ return function(ctx)
         return type(def) == "table" and def.active == true and def or nil
     end
 
-    -- What empty hands do to a built defence (building handleDefenceInteract), which is never picked up again: a
-    -- motor moves it (behind its keypad's code when it has one), a Large Frame puts its covering on or takes it off,
-    -- anything else does nothing (nil)
-    local function defenceVerb(uname, def)
-        if def.motor then
-            return lang.text("Activate")
-        elseif uname == "LargeFrame" then
+    -- What the interact key (F) does to a built defence (building handleDefenceInteract), which is never picked up
+    -- again: a Large Frame puts its covering on or takes it off, anything else does nothing (nil)
+    local function defenceVerb(uname)
+        if uname == "LargeFrame" then
             return lang.text("Use")
         end
         return nil
+    end
+    -- what the engine-bay key (E) does to it: a motor moves it like a door (behind its keypad's code when it has one)
+    local function defenceDoorVerb(def)
+        return def.motor and lang.text("Activate") or nil
     end
 
     local function formatName(t, r)
@@ -1561,12 +1562,13 @@ return function(ctx)
             local r, t = e.row, itemType(e.uname)
             local dx, dy, dz = e.x - px, e.y - py, e.z - pz
             local def = e.defence and builtDefence(r)
-            local defVerb = def and defenceVerb(e.uname, def)
+            local defVerb = def and defenceVerb(e.uname)
+            local doorVerb = def and defenceDoorVerb(def)
             -- a pitched tent is no container and only a Crowbar packs it: the items lying in it are the targets
             if
                 t
                 and not e.pitched
-                and (not def or defVerb)
+                and (not def or defVerb or doorVerb)
                 and (r.dimension or 0) == dim
                 and (r.interior or 0) == int
                 and dx * dx + dy * dy + dz * dz <= 4
@@ -1575,6 +1577,16 @@ return function(ctx)
                 local verb = lang.text("Pick up")
                 local event = "itemPickupRequested"
                 local obj = isElement(e.obj) and e.obj or nil
+                if doorVerb then
+                    actions[#actions + 1] = {
+                        id = "door:" .. id,
+                        label = doorVerb .. " · " .. t.name,
+                        event = event,
+                        target = id,
+                        element = obj,
+                        door = true, -- the engine-bay key's (E), as every door is
+                    }
+                end
                 if def then
                     verb = defVerb
                 elseif t.category == "bag" or t.category == "safebox" then
@@ -1618,7 +1630,7 @@ return function(ctx)
                 end
                 -- a plain pickup of an item that does not fit through the way is not offered
                 local lifts = event == "itemPickupRequested" and verb == lang.text("Pick up")
-                if not (lifts and stuck(id, e)) then
+                if verb and not (lifts and stuck(id, e)) then
                     actions[#actions + 1] = {
                         id = "item:" .. id,
                         label = verb .. " · " .. t.name,
@@ -1662,7 +1674,7 @@ return function(ctx)
             local r = e.row
             local def = e.defence and builtDefence(r)
             -- a built defence F does nothing to is no item in reach
-            local inert = def and not defenceVerb(e.uname, def)
+            local inert = def and not defenceVerb(e.uname)
             if not inert and (r.dimension or 0) == dim and (r.interior or 0) == int then
                 local dx, dy, dz = e.x - px, e.y - py, e.z - pz
                 local dist = dx * dx + dy * dy + dz * dz

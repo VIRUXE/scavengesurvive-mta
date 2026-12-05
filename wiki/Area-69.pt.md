@@ -7,7 +7,7 @@ A Área 69 é a base militar vedada no deserto de Bone County, a nordeste de For
 ![O perímetro da Área 69, torres de vigia e portão](images/places/area69-gate.png)
 
 ## As portas {#the-doors}
-Chega ao botão de uma porta e prime `F` (*Ativar portão* ou *Ativar porta*): abre-se um teclado. O código certo abre a porta, e ela fica aberta para todos até ao próximo reinício do servidor; a partir daí o botão não faz nada. Um código errado diz *Código incorreto*, e um teclado aceita uma tentativa a cada 2 segundos. Duas consolas também são teclados: o código delas não abre uma porta mas mostra uma lista de códigos.
+Chega ao botão de uma porta e prime `E` (*Ativar portão* ou *Ativar porta*), a tecla de todas as portas: abre-se um teclado. O código certo abre a porta, e ela fica aberta para todos até ao próximo reinício do servidor; a partir daí o botão não faz nada. Um código errado diz *Código incorreto*, e um teclado aceita uma tentativa a cada 2 segundos. Duas consolas também são teclados: o código delas não abre uma porta mas mostra uma lista de códigos.
 
 Os códigos dividem-se em dois setores, cada um listado por uma consola:
 
@@ -33,7 +33,7 @@ Os códigos dividem-se em dois setores, cada um listado por uma consola:
 Há 9000 códigos possíveis e uma tentativa a cada 2 segundos, por isso adivinhar é inútil. Há duas maneiras de entrar:
 
 - **As consolas.** Depois de introduzido o código de uma consola, ela lista os códigos do seu setor, e a partir daí `F` na consola volta a mostrar a lista a qualquer pessoa, sem código. Os códigos das consolas são tão aleatórios como os outros, por isso a primeira tem de ser hackeada.
-- **Uma Interface de hacking.** Segura uma e prime `F` em qualquer teclado da Área 69: o ecrã percorre números aleatórios durante 10 segundos, e depois em 40 % das vezes o código certo entra e a porta abre (ou a consola desbloqueia-se). Caso contrário o dispositivo lança faíscas aos teus pés, custa-te 5 de vida e deixa-te inconsciente 3 segundos. A Interface de hacking é consumida de qualquer maneira, e também quando escreves tu um código a segurá-la. Afastares-te do teclado enquanto ela trabalha cancela o hack. Uma Interface de hacking faz-se numa [Bancada de trabalho](Workbench) com uma Interface de dados e um Condensador de fluxo, e só funciona nestes teclados: não nos teclados que os jogadores põem nas suas [defesas](Keypads) nem na prisão da caça ao código ([Caça aos códigos e puzzles](Code-Hunt-and-Puzzles)).
+- **Uma Interface de hacking.** Segura uma e prime `E` em qualquer botão de porta da Área 69: o ecrã percorre números aleatórios durante 10 segundos, e depois em 40 % das vezes o código certo entra e a porta abre (ou a consola desbloqueia-se). Caso contrário o dispositivo lança faíscas aos teus pés, custa-te 5 de vida e deixa-te inconsciente 3 segundos. A Interface de hacking é consumida de qualquer maneira, e também quando escreves tu um código a segurá-la. Afastares-te do teclado enquanto ela trabalha cancela o hack. Uma Interface de hacking faz-se numa [Bancada de trabalho](Workbench) com uma Interface de dados e um Condensador de fluxo, e só funciona nestes teclados: não nos teclados que os jogadores põem nas suas [defesas](Keypads) nem na prisão da caça ao código ([Caça aos códigos e puzzles](Code-Hunt-and-Puzzles)).
 
 ## O poço {#the-shaft}
 Junto à pista, dois botões *Entrar* ligam o topo de um poço ao seu fundo: prime `F` num deles e apareces no outro, imóvel durante um segundo depois do salto.

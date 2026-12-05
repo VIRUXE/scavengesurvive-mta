@@ -52,7 +52,7 @@ Hold a **Crowbar** and hold `F` on the defence for 10 seconds. You must stand at
 
 ## Doors and gates
 
-Some defences can be fitted with a **Motor**. Standing at the back, hold the Motor and hold `F` for about 6 seconds: the Motor is used up and the defence now swings between its two poses (standing and lying) whenever someone presses `F` on it. It moves about 1.5 seconds later, and waits while anyone stands within 4 m. Without a Motor, pressing `F` on a built defence does nothing.
+Some defences can be fitted with a **Motor**. Standing at the back, hold the Motor and hold `F` for about 6 seconds: the Motor is used up and the defence now swings between its two poses (standing and lying) whenever someone presses `E` on it, as at every door. It moves about 1.5 seconds later, and waits while anyone stands within 4 m. Without a Motor, pressing `E` on a built defence does nothing.
 
 Defences that take a Motor: Metal Gate, Metal Panel, Small Metal Panel, Crate Door, Corrugated Metal, Rusty Corrugated Metal and Ship Door. The Metal Door, Insulated Doorway, Insulated Panel, Wood Ramp and Large Frame cannot.
 

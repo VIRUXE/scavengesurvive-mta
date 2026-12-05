@@ -191,10 +191,16 @@ local function near()
     return b
 end
 
--- features.lua: the interact key's first stop after ladders and ziplines
+-- a button that moves a door or a gate (its label "Activate", "Activate door" or "Activate gate"): pressed with the
+-- engine-bay key (E), as every door is, through the interaction chooser's door entry
+local function isDoorButton(b)
+    return b[5]:sub(1, 8) == "Activate"
+end
+
+-- features.lua: the interact key's first stop after ladders and ziplines (door buttons are E's)
 function buttonInteract()
     local b = viewing and reg.byId.ranchPc or near()
-    if not b then
+    if not b or (b ~= reg.byId.ranchPc and isDoorButton(b)) then
         return false
     end
     triggerServerEvent("buttonPressed", localPlayer, b.id)
@@ -312,11 +318,11 @@ addEventHandler("onClientKey", root, function(key, press)
     end
 end)
 
--- features.lua nearbyFeature(): "button:<label>" for hud's F line
+-- features.lua nearbyFeature(): "button:<label>" for hud's F line, "door:<label>" for its E line
 function buttonNear()
     local b = near()
     if b then
-        return "button:" .. b[5]
+        return (isDoorButton(b) and "door:" or "button:") .. b[5]
     end
     local d = hauledNear()
     return d and ("hold:" .. d.label) or nil
@@ -369,5 +375,14 @@ function buttonInteractionActions()
     if not b then
         return {}
     end
-    return { { id = "button:" .. b.id, label = lang.text(b[5]), event = "buttonPressed", target = b.id } }
+    return {
+        {
+            id = "button:" .. b.id,
+            label = lang.text(b[5]),
+            event = "buttonPressed",
+            target = b.id,
+            pos = { b[1], b[2], b[3] },
+            door = isDoorButton(b) or nil, -- the engine-bay key's (E)
+        },
+    }
 end

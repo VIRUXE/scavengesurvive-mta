@@ -14,7 +14,8 @@ The keys below are the defaults. The item keys (`F`, `N`, `Y`, `I`, `R`) are ord
 | Machines | `F` | Tap opens the machine's container, hold opens its menu. See [Machines](Machines). |
 | Vehicle tools, trunk | `F` | With a vehicle tool in hand next to a vehicle, or standing behind a vehicle for its trunk. See [Repairing & Locks](Repairing-and-Locks). |
 | Bonnet, battery | `F` | With empty hands at the front of a vehicle: a tap opens or shuts the bonnet, or lifts a loose battery or starter motor into your hands. With a Car Battery or Starter Motor in hand, `F` fits it loose. Hold `F` (500 ms) with a Ratchet for the engine menu: repair, and unbolt or tighten the battery and starter motor. See [Vehicles](Vehicles). |
-| Airstream door, gas mounts | `F` | At the trailer's door opens or closes it. At the A-frame: a Gas Bottle in hand goes onto a mount, empty hands take one off. See [Houses & Trailers](Houses-and-Trailers). |
+| Doors and gates | `E` | Opens or shuts the door you look at, else the nearest: a trailer's or the Marquis cabin's door, a built defence with a Motor (behind its keypad's code, see [Keypads](Keypads)) and a button that works a door or gate (*Activate*). The same key works the engine bay; holding it hauls a chained door. |
+| Gas mounts | `F` | At the Airstream's A-frame: a Gas Bottle in hand goes onto a mount, empty hands take one off. See [Houses & Trailers](Houses-and-Trailers). |
 | Vehicle armour | `F` | With a defence in hand at the Airstream: starts attaching it; `F` again fixes it where the ghost lies, `N` cancels. With the Welder's torch: welds; with an Angle Grinder: grinds. See [Vehicle Armour](Vehicle-Armour). |
 | Fishing | `F` (hold) | With a fishing rod: the longer you hold, the farther the cast (up to 10 s). Press `F` again to reel in. See [Fishing](Fishing). |
 | Ladders, ziplines | `F` | See [Ladders & Ziplines](Ladders-and-Ziplines). |

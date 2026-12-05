@@ -474,9 +474,10 @@ local function nearFeature()
     return exports.world:nearbyFeature() or nil
 end
 
--- "open" / "closed" / "locked": a walk-in vehicle door in reach (vehicles, the towable Airstream's), nil when none is
+-- "open" / "closed" / "locked": a walk-in vehicle door in reach (vehicles: a trailer's, the Marquis's cabin) for the
+-- engine-bay key's line, nil when none is
 local function walkInDoor()
-    local v, open, locked = exports.vehicles:nearbyTrailerDoor()
+    local v, open, locked = exports.vehicles:nearbyTrailerDoor(true)
     if not v then
         return nil
     end
@@ -887,10 +888,10 @@ local function drawKeyActions(driver)
     local itemDist = not held and exports.items:nearestItemDistance() or false
     local nearItem = itemDist and itemDist <= 2.0
     local _, inspectUname = exports.items:nearbyInspectable()
-    -- the engine's entries are the engine key's list (enginebay), the rest the interact key's
+    -- the engine's and the doors' entries are the engine key's list (enginebay, E), the rest the interact key's
     local choices, engineChoices = {}, {}
     for _, action in ipairs(interactionActions(held)) do
-        local list = action.engine == true and engineChoices or choices
+        local list = (action.engine == true or action.door == true) and engineChoices or choices
         list[#list + 1] = action
     end
     -- a Crowbar's target is outlined and named on the F line (keys.lua crowbarFocus)
@@ -970,8 +971,33 @@ local function drawKeyActions(driver)
                 table.remove(lines, i)
             end
         end
-        local text = #engineChoices > 1 and lang.text("Engine actions") or engineChoices[1].label
-        table.insert(lines, 1, { key = bayKey, text = text })
+        -- the door E would open (keys.lua ePick: the one looked at, else the nearest), outlined; else the engine
+        local door = keysCtx.ePick and keysCtx.ePick(engineChoices)
+        local engineCount = 0
+        for _, action in ipairs(engineChoices) do
+            if action.engine == true then
+                engineCount = engineCount + 1
+            end
+        end
+        local text
+        if door then
+            text = door.label
+            if isElement(door.element) then
+                outline.draw(door.element)
+            end
+        elseif engineCount > 1 then
+            text = lang.text("Engine actions")
+        else
+            for _, action in ipairs(engineChoices) do
+                if action.engine == true then
+                    text = action.label
+                    break
+                end
+            end
+        end
+        if text then
+            table.insert(lines, 1, { key = bayKey, text = text })
+        end
     end
     local scale = canvas.textScale(c, 1.5, 1)
     local font = canvas.font(1)

@@ -1055,7 +1055,9 @@ return function(ctx)
         end
         local ids = world.cleanIds(selection.candidates)
         local r = tonumber(state.settings["items.pickup_radius"]) or 2.0
-        local unames = held and targetsFor(held.uname)
+        -- the engine-bay key (E) at a built defence's door: whatever is in hand, it only works that door
+        local door = selection.door == true
+        local unames = not door and held and targetsFor(held.uname) or nil
         local function interact(row, c)
             if
                 not isElement(c.player)
@@ -1088,9 +1090,20 @@ return function(ctx)
             if row and not world.inPickupReach(c.player, row, reach, rowType, recessed) then
                 return toast(c.player, "ITEM_WALL_BLOCKED")
             end
+            local isBuilt = row
+                and rowType
+                and rowType.defence
+                and buildingRunning()
+                and builtDefence(decodeData(row.data))
+            if c.door then
+                if isBuilt then
+                    return exports.building:interactDefence(c.player, row, "door")
+                end
+                return
+            end
             if c.dutyOnly then
-                if rowType and rowType.defence and buildingRunning() and builtDefence(decodeData(row.data)) then
-                    return exports.building:interactDefence(c.player, row)
+                if isBuilt then
+                    return exports.building:interactDefence(c.player, row, "use")
                 end
                 return
             end
@@ -1133,7 +1146,7 @@ return function(ctx)
                 if built and curUname == "Crowbar" then
                     return exports.building:removeDefence(c.player, row.id)
                 elseif built then
-                    return exports.building:interactDefence(c.player, row)
+                    return exports.building:interactDefence(c.player, row, "use")
                 end
             end
 
@@ -1246,6 +1259,7 @@ return function(ctx)
             targetId = targetId,
             deconstruct = selection.deconstruct == true, -- the HUD named the target to take apart (a Crowbar)
             blocked = selection.blocked == true,
+            door = door,
             dutyOnly = dutyOnly,
             held = held,
             ids = ids,
