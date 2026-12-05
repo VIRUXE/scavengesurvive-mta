@@ -27,7 +27,7 @@ Your character spawns at one of 14 spots at the water's edge, in random clothes.
 
 ## 3. The screen
 
-Top right: the red health bar and the green hunger bar above it, the icon of what you hold with its rounds (`10/0`), and a column of yellow keys with white actions that tells you what `F`, `N`, `Y`, `H` and `R` do right now. Bottom left: the [watch](Watch), with your compass bearing, the time and your radio frequency. There is no radar, no map and no money. Green text near the centre gives tips (`/tooltips` turns them off). See [HUD](HUD) and [Controls](Controls).
+Top right: the red health bar and the green hunger bar above it, the icon of what you hold with its rounds (`10/0`), and a column of yellow keys with white actions that tells you what `F`, `N`, `Y`, `I` and `R` do right now. Bottom left: the [watch](Watch), with your compass bearing, the time and your radio frequency. There is no radar, no map and no money. Green text near the centre gives tips (`/tooltips` turns them off). See [HUD](HUD) and [Controls](Controls).
 
 ## 4. Pick things up
 
@@ -35,9 +35,9 @@ Walk towards the coast road, into the first houses and yards. Items lie on the g
 
 ![A Hotdog on the ground with its label](images/world-item-hotdog.jpg)
 
-## 5. The inventory on `H`
+## 5. The inventory on `I`
 
-`H` opens your inventory: six slots in the middle (every item takes as many slots as its [size](Item-Sizes)), the Health Status panel on the left (wounds, bleed, hunger, infections, drugs, knockout chance) and six gear tiles on the right: `HEAD`, `FACE`, `HAND`, `HOLSTER`, `TORSO`, `BACK`. Choose a row for **Equip**, **Use**, **Wear** or **Move to**. Big things (crates, wheels, panels, bodies) never go into the inventory: carry them in both hands or put them in a trunk or box. See [Inventory](Inventory).
+`I` opens your inventory: six slots in the middle (every item takes as many slots as its [size](Item-Sizes)), the Health Status panel on the left (wounds, bleed, hunger, infections, drugs, knockout chance) and six gear tiles on the right: `HEAD`, `FACE`, `HAND`, `HOLSTER`, `TORSO`, `BACK`. Choose a row for **Equip**, **Use**, **Wear** or **Move to**. Big things (crates, wheels, panels, bodies) never go into the inventory: carry them in both hands or put them in a trunk or box. See [Inventory](Inventory).
 
 ## 6. Eat and drink
 

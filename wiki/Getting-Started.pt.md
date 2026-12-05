@@ -24,15 +24,15 @@ A tua personagem aparece num de 14 pontos à beira da água, com roupa aleatóri
 <a href="images/map/spawns.png" target="_blank" rel="noopener noreferrer" title="Ver o mapa em tamanho real; Ctrl/Cmd+clique ou clique do meio abre num novo separador"><img src="images/map/spawns.png" alt="As praias onde uma nova personagem pode acordar"></a>
 
 ## 3. O ecrã {#3-the-screen}
-Em cima à direita: a barra vermelha de vida e a barra verde de fome por cima dela, o ícone do que seguras com as suas balas (`10/0`) e uma coluna de teclas amarelas com ações brancas que te diz o que `F`, `N`, `Y`, `H` e `R` fazem naquele momento. Em baixo à esquerda: o [relógio](Watch), com o teu rumo na bússola, a hora e a tua frequência de rádio. Não há radar, nem mapa, nem dinheiro. O texto verde perto do centro dá dicas (`/tooltips` desliga-as). Vê [HUD](HUD) e [Controlos](Controls).
+Em cima à direita: a barra vermelha de vida e a barra verde de fome por cima dela, o ícone do que seguras com as suas balas (`10/0`) e uma coluna de teclas amarelas com ações brancas que te diz o que `F`, `N`, `Y`, `I` e `R` fazem naquele momento. Em baixo à esquerda: o [relógio](Watch), com o teu rumo na bússola, a hora e a tua frequência de rádio. Não há radar, nem mapa, nem dinheiro. O texto verde perto do centro dá dicas (`/tooltips` desliga-as). Vê [HUD](HUD) e [Controlos](Controls).
 
 ## 4. Apanhar coisas {#4-pick-things-up}
 Caminha em direção à estrada da costa, para as primeiras casas e quintais. Os itens estão no chão com uma etiqueta amarela a menos de 4 m. Toca em `F` para pegar no mais próximo, `Y` para o guardar, `N` para o largar (ou entregá-lo a um jogador ao teu lado). Sacos, caixas e caixotes abrem com um toque e apanham-se com `F` premido; as caixas espalhadas por armazéns e quintais estão muitas vezes já cheias. Vê [Inventário](Inventory) e [Contentores e sacos](Containers-and-Bags).
 
 ![Um cachorro-quente no chão com a sua etiqueta](images/world-item-hotdog.jpg)
 
-## 5. O inventário em `H` {#5-the-inventory-on-h}
-`H` abre o teu inventário: seis ranhuras ao meio (cada item ocupa tantas ranhuras como o seu [tamanho](Item-Sizes)), o painel Estado de saúde à esquerda (feridas, hemorragia, fome, infeções, drogas, probabilidade de ficares inconsciente) e seis mosaicos de equipamento à direita: `HEAD`, `FACE`, `HAND`, `HOLSTER`, `TORSO`, `BACK`. Escolhe uma linha para **Equipar**, **Usar**, **Vestir** ou **Mover para**. As coisas grandes (caixotes, rodas, painéis, corpos) nunca entram no inventário: leva-as nas duas mãos ou mete-as numa mala de carro ou numa caixa. Vê [Inventário](Inventory).
+## 5. O inventário em `I` {#5-the-inventory-on-i}
+`I` abre o teu inventário: seis ranhuras ao meio (cada item ocupa tantas ranhuras como o seu [tamanho](Item-Sizes)), o painel Estado de saúde à esquerda (feridas, hemorragia, fome, infeções, drogas, probabilidade de ficares inconsciente) e seis mosaicos de equipamento à direita: `HEAD`, `FACE`, `HAND`, `HOLSTER`, `TORSO`, `BACK`. Escolhe uma linha para **Equipar**, **Usar**, **Vestir** ou **Mover para**. As coisas grandes (caixotes, rodas, painéis, corpos) nunca entram no inventário: leva-as nas duas mãos ou mete-as numa mala de carro ou numa caixa. Vê [Inventário](Inventory).
 
 ## 6. Comer e beber {#6-eat-and-drink}
 A fome desce o tempo todo, mais depressa quando corres, e abaixo de 20 perdes vida. Com comida na mão, prime `F` para a comer inteira; com uma Garrafa ou uma Lata, mantém `F` premido para beber um gole. A comida que se pode cozinhar vale apenas 70 % crua, e a carne e o peixe crus também te infetam, por isso cozinha-os primeiro numa fogueira ou num churrasco. Vê [Comida e bebida](Food-and-Drink), [Infeção](Infection) e [Saúde](Health).

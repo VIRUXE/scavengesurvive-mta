@@ -4,7 +4,7 @@ Combinar faz um item novo a partir de dois itens que carregas, sem bancada de fe
 
 ## Como combinar {#how-to-combine}
 1. Segura num dos dois itens com as mãos.
-2. Abre o inventário (`H`), o teu saco, ou uma mala, caixa ou caixote que tenhas aberto, e abre as opções do outro item. A página de cada receita em `/recipes` diz qual item deves segurar.
+2. Abre o inventário (`I`), o teu saco, ou uma mala, caixa ou caixote que tenhas aberto, e abre as opções do outro item. A página de cada receita em `/recipes` diz qual item deves segurar.
 3. Escolhe **Combinar**. Se o par for uma receita, o resultado é feito de imediato; se não, és avisado de que não há receita.
 
 Uma receita leva exatamente dois itens. Os ingredientes marcados com *mantido* ficam contigo; os outros são gastos. Quando o item que seguras é gasto, o resultado fica nas tuas mãos; quando é mantido, o resultado vai para o contentor onde estava o outro item.

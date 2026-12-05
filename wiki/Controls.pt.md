@@ -1,6 +1,6 @@
 # Controlos
 
-As teclas abaixo são as predefinidas. As teclas dos itens (`F`, `N`, `Y`, `H`, `R`) são ligações de teclas normais do MTA, por isso podes mudá-las nas definições de teclas do MTA (os comandos por trás delas são `interact`, `dropitem`, `putaway`, `inventory` e `reloadweapon`). As dicas de teclas no ecrã seguem as tuas ligações para essas cinco. As ações que usam os controlos do próprio GTA (sentar, mãos no ar, trancar, engatar) seguem o que definires para esses controlos.
+As teclas abaixo são as predefinidas. As teclas dos itens (`F`, `N`, `Y`, `I`, `R`) são ligações de teclas normais do MTA, por isso podes mudá-las nas definições de teclas do MTA (os comandos por trás delas são `interact`, `dropitem`, `putaway`, `inventory` e `reloadweapon`). As dicas de teclas no ecrã seguem as tuas ligações para essas cinco. As ações que usam os controlos do próprio GTA (sentar, mãos no ar, trancar, engatar) seguem o que definires para esses controlos.
 
 ## A pé {#on-foot}
 | Ação | Tecla | Notas |
@@ -21,7 +21,7 @@ As teclas abaixo são as predefinidas. As teclas dos itens (`F`, `N`, `Y`, `H`, 
 | Descarregar uma arma de fogo | `N` (manter 300 ms) | Tira o carregador da arma de fogo que tens nas mãos. |
 | Tirar mochila ou paraquedas | `N` | Com as mãos vazias: tira primeiro um paraquedas vestido, senão a mochila. Ver [Paraquedas](Parachute). |
 | Guardar / sacar | `Y` | Guarda o que seguras, ou saca o item do teu coldre. Ver [Coldre](Holster). |
-| Inventário | `H` | Abre e fecha o [inventário](Inventory). |
+| Inventário | `I` | Abre e fecha o [inventário](Inventory). |
 | Recarregar | `R` | Recarrega a arma de fogo que tens nas mãos. |
 | Ligar / desligar os óculos | `J` | Liga e desliga os [óculos](Goggles) que tens postos, a pé ou num veículo (o comando `goggles`). |
 | Mover um item colocado | `LALT` | Enquanto ajustas um item que acabaste de colocar, liberta o rato para o painel de ajuste (o botão Mover volta a escondê-lo). Enter ou Concluído termina; largar, guardar ou abrir o inventário também termina. |
@@ -53,6 +53,6 @@ As teclas abaixo são as predefinidas. As teclas dos itens (`F`, `N`, `Y`, `H`, 
 | Diálogos | `Enter` / `Escape` | O botão da esquerda e o da direita de qualquer lista ou caixa de mensagem; `Escape` também fecha o painel do rádio. Ver [HUD](HUD). |
 
 ## Reatribuir teclas {#rebinding}
-- `F`, `N`, `Y`, `H` e `R` podem ser reatribuídas nas definições de teclas do MTA. Se já ligaste um desses comandos, o jogo mantém a tua ligação. Dentro de um veículo, o motor e as luzes seguem as ligações de `Y` e `N`.
+- `F`, `N`, `Y`, `I` e `R` podem ser reatribuídas nas definições de teclas do MTA. Se já ligaste um desses comandos, o jogo mantém a tua ligação. Dentro de um veículo, o motor e as luzes seguem as ligações de `Y` e `N`.
 - Sentar, mãos no ar, aimshout, trancar e engatar usam controlos do GTA (agachar, correr, saltar, apontar, olhar para trás, buzina, "sub mission", "vehicle secondary fire"), por isso reatribuir esses controlos nas definições do MTA muda-os também aqui.
 - A tecla do rádio dentro de um veículo é sempre `R`.

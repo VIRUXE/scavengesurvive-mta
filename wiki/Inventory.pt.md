@@ -1,6 +1,6 @@
 # Inventário
 
-Abre o inventário com `H` (reatribuível nas definições de teclas do MTA). É o ecrã onde geres tudo o que carregas.
+Abre o inventário com `I` (reatribuível nas definições de teclas do MTA). É o ecrã onde geres tudo o que carregas.
 
 ## Disposição {#layout}
 - **Centro:** uma lista dos itens do teu inventário, com o título `Inventário (usado/tamanho)`. Cada linha lê-se `[tamanho]Nome`; as ranhuras livres lêem-se `<Vazio>`.

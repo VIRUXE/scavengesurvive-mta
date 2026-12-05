@@ -1,6 +1,6 @@
 # Saúde
 
-A tua personagem tem três medidores: saúde, fome e sede. Todos são guardados com a personagem e mostrados no HUD e no painel Estado de saúde do inventário (abre-o com `H`).
+A tua personagem tem três medidores: saúde, fome e sede. Todos são guardados com a personagem e mostrados no HUD e no painel Estado de saúde do inventário (abre-o com `I`).
 
 A saúde vai de 0 a 100. A 0 morres. Uma personagem acabada de criar pela primeira vez começa com 90 de saúde e 80 de fome e sede; uma personagem criada depois de uma morte começa com 100 de saúde e 40 de fome e sede.
 

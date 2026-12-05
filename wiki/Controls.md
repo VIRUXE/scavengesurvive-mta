@@ -1,6 +1,6 @@
 # Controls
 
-The keys below are the defaults. The item keys (`F`, `N`, `Y`, `H`, `R`) are ordinary MTA key binds, so you can change them in MTA's key-bind settings (the commands behind them are `interact`, `dropitem`, `putaway`, `inventory` and `reloadweapon`). The on-screen key hints follow your bindings for those five. Actions that use GTA's own controls (sit, hands up, lock, hitch) follow whatever you set for those controls.
+The keys below are the defaults. The item keys (`F`, `N`, `Y`, `I`, `R`) are ordinary MTA key binds, so you can change them in MTA's key-bind settings (the commands behind them are `interact`, `dropitem`, `putaway`, `inventory` and `reloadweapon`). The on-screen key hints follow your bindings for those five. Actions that use GTA's own controls (sit, hands up, lock, hitch) follow whatever you set for those controls.
 
 ## On foot
 
@@ -22,7 +22,7 @@ The keys below are the defaults. The item keys (`F`, `N`, `Y`, `H`, `R`) are ord
 | Unload a firearm | `N` (hold 300 ms) | Takes the magazine out of the firearm in your hands. |
 | Take off bag or parachute | `N` | With empty hands: takes off a worn parachute first, otherwise your bag. See [Parachute](Parachute). |
 | Put away / draw | `Y` | Puts away what you hold, or draws the item from your holster. See [Holster](Holster). |
-| Inventory | `H` | Opens and closes the [inventory](Inventory). |
+| Inventory | `I` | Opens and closes the [inventory](Inventory). |
 | Reload | `R` | Reloads the firearm in your hands. |
 | Goggles on / off | `J` | Switches worn [goggles](Goggles) on and off, on foot or in a vehicle (the `goggles` command). |
 | Move a placed item | `LALT` | While nudging an item you just placed, frees the mouse for the tweak pad (the Move button hides it again). Enter or Done finishes; dropping, putting away or opening the inventory finishes it too. |
@@ -58,6 +58,6 @@ The keys below are the defaults. The item keys (`F`, `N`, `Y`, `H`, `R`) are ord
 
 ## Rebinding
 
-- `F`, `N`, `Y`, `H` and `R` can be rebound in MTA's key-bind settings. If you have already bound one of those commands, the game keeps your binding. Inside a vehicle the engine and lights follow the `Y` and `N` bindings.
+- `F`, `N`, `Y`, `I` and `R` can be rebound in MTA's key-bind settings. If you have already bound one of those commands, the game keeps your binding. Inside a vehicle the engine and lights follow the `Y` and `N` bindings.
 - Sit, hands up, aimshout, lock and hitch use GTA's controls (crouch, sprint, jump, aim, look behind, horn, "sub mission", "vehicle secondary fire"), so rebinding those controls in MTA's settings changes them here too.
 - The radio key inside a vehicle is always `R`.

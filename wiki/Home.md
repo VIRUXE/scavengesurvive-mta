@@ -9,7 +9,7 @@ Scavenge & Survive is a PvP survival game on a decayed San Andreas, where suppli
 > **New here?** Read [Getting Started](Getting-Started): your first hour, step by step.
 >
 > - [Account & Login](Account-and-Login): registering, passwords, the language window.
-> - [Controls](Controls): the keys (`F` interact, `N` drop, `Y` put away, `H` inventory, `R` reload).
+> - [Controls](Controls): the keys (`F` interact, `N` drop, `Y` put away, `I` inventory, `R` reload).
 > - [HUD](HUD): what the screen shows and what it leaves out.
 > - [FAQ](FAQ): short answers to the questions new players ask.
 >
