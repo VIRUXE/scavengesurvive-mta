@@ -1,6 +1,6 @@
 {
   "dff_sha256": {
-    "marquis": "db6c80b2498c9cb4cdc2eef1c9bceff2df68e3843884cc1d98f943c52fb8f50a",
+    "marquis": "bc4268b07df416120ee3215ae10a62fcf1b3c7670bb9ccdc2f29bf3c73209692",
     "marquis_door": "a036bd80593846a8fdc3650f61256bb01aa6e700ec243c47892ffe2ea5412679"
   },
   "effect_textures": [
@@ -307,7 +307,7 @@
       "marquis",
       "boat",
       11,
-      407,
+      409,
       "bdup2_wood",
       [
         255,
