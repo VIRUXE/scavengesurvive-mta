@@ -1,5 +1,5 @@
 {
-  "tool": "ChatGPT image generation (chatgpt.com)",
+  "tool": "ChatGPT image generation (chatgpt.com); two textures from Codex built-in ImageGen",
   "source_txd_sha256": "18f8a90614aeba60a6b91251fec5c1c3dda97927d2dbf0b1c159e92badd98ef8",
   "sheets": {
     "deck": {
@@ -40,6 +40,20 @@
       ],
       "generated_sha256": "fb3e19c6eaef26fcc4b6264ccef93b356923fa2d0817109d27b9a0fa8fb70056",
       "prompt": "Generate an image: a new, separate repaint of this attached sheet only. Landscape 2:1, same proportions as the attached image. It is a flat swatch of 1990s yacht berth mattress ticking for a GTA San Andreas diffuse texture. Keep the exact placement, width and count of all six horizontal medium-blue stripes, their alternating spacing, the warm ivory ground, the small faded blue-grey woven motifs inside the bands, and the narrow solid magenta border on every edge. Sharpen the blurred patterns into small woven floral/leaf and geometric repeats that follow their silhouettes, fine cotton twill yarn, tiny weave irregularities, matte surface, subdued palette and the original values. Flat orthographic scan that tiles left-right and top-bottom once the magenta border is removed. No perspective, folds, quilting, lettering, objects or extra graphics."
+    },
+    "deck_codex": {
+      "reference_size": [
+        1024,
+        1024
+      ],
+      "reference_sha256": "c946c28d46982be71506ec5a5c6a5d8e1f026a97af3c0a0b00d6f63b7c316ed7",
+      "generated_size": [
+        1254,
+        1254
+      ],
+      "generated_sha256": "b72928e3a9a51d7dc09861419b9f302f57e437f95ae2ca4897b375b97b3f45fc",
+      "prompt": "Repaint this exact registered GTA San Andreas game texture contact sheet at high resolution. Output square 1024x1024, four equal square tiles in the same 2x2 layout. Preserve the solid vivid magenta gutters, all tile edges and UV coordinates literally; every object must fit the same pixel rectangle. Flat diffuse texture plates viewed directly straight-on. Keep the original muted palette, luminosity, and San Andreas painted realism. Upper left is an intricate boat UV atlas, keep every stripe, little fitting and panel in its exact rectangle: brown subtle wooden deck planks and caulking, glazed hatch, tiny red extinguisher, circular throttle detail, blue-grey cushions, ragged grey-white strip, brushed chrome fittings and gauges. Replace blocky edges and blur with fine painted material detail. Upper right is a FIXED propeller and purple decal RGB mask tile; preserve the exact shape position and all solid fields, define the three tiny propeller blades in dark tarnished bronze. Lower left is a flat repeating silver-grey riveted ship headlining panel: preserve rivet layout, fine brushed enamel, quiet stipple and grey values, no new panel borders. Lower right warm narrow vertical wooden sole planks, preserve exact board widths and seams, add subtle real longitudinal wood pores, restrained patina. No scene, perspective, labels, watermark, added objects, directional lights or surrounding white border.",
+      "tool": "Codex built-in ImageGen"
     }
   },
   "textures": [
@@ -73,7 +87,7 @@
         64
       ],
       "alpha": true,
-      "sheet": "deck",
+      "sheet": "deck_codex",
       "reference_rect": [
         528,
         16,
@@ -82,12 +96,12 @@
       ],
       "painted_rect": [
         647,
-        20,
+        19,
         1234,
         607
       ],
       "registration_pixels_removed": 0,
-      "png_sha256": "866732b6ebeae0a28231cfdd24fcfce6852f643bfae3ae17a04bc139302f9044"
+      "png_sha256": "08058aef5503be0c01344a2e10ca0b0259366ac5103862ebd82b9180b221d1a1"
     },
     {
       "native": "Bdup2_wood",
@@ -188,7 +202,7 @@
         128
       ],
       "alpha": false,
-      "sheet": "deck",
+      "sheet": "deck_codex",
       "reference_rect": [
         16,
         528,
@@ -199,10 +213,10 @@
         20,
         647,
         607,
-        1233
+        1234
       ],
-      "registration_pixels_removed": 38,
-      "png_sha256": "aaa11d79ee9067e86d9c778d91b891521a29adb69994f7391d8bdaf946ad0637"
+      "registration_pixels_removed": 5,
+      "png_sha256": "f18775720eadf38d2315be875192a64daeea03a6eb2d04a0f385d2d9c6600092"
     }
   ]
 }
