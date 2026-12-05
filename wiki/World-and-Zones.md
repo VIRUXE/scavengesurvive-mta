@@ -45,6 +45,12 @@ The weather is the same for everyone and changes on its own. A change never come
 
 Rain matters: a campfire burns out fast in it ([Campfire & BBQ](Campfire-and-BBQ)), and no rain, fog or sandstorm gets indoors ([Houses & Trailers](Houses-and-Trailers)). LSD and heroin change the sky for you alone ([Drugs](Drugs)).
 
+## Wind
+
+There is a wind in the world. Its strength follows the weather: calm in clear weather, strong in rain and sandstorms. Its direction veers slowly over time, a turn of a few tens of degrees over ten minutes or so. Trees, grass, rain and smoke lean with it, windsocks and flags point where it blows, and aircraft drift with it. Indoors there is none, and under a roof only a quarter of it.
+
+The [toxic cloud](Toxic-Cloud) rides this wind: watch which way it blows to know where the gas is heading.
+
 ## Day and night
 
 The in-game clock follows the real clock of the server: one game minute per real minute, a full day and night every 24 hours. Nothing speeds it up.

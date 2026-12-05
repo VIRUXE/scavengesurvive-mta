@@ -42,6 +42,12 @@ O tempo é igual para toda a gente e muda sozinho. Uma mudança nunca vem antes 
 
 A chuva importa: uma fogueira apaga-se depressa com ela ([Fogueira e churrasqueira](Campfire-and-BBQ)), e a chuva, o nevoeiro e a tempestade de areia não entram em espaços fechados ([Casas e reboques](Houses-and-Trailers)). O LSD e a heroína mudam o céu só para ti ([Drogas](Drugs)).
 
+## Vento {#wind}
+
+Há vento no mundo. A força segue o tempo: calmo com tempo limpo, forte com chuva e tempestades de areia. A direção vai rodando devagar, umas dezenas de graus em cerca de dez minutos. As árvores, a erva, a chuva e o fumo inclinam-se com ele, as mangas de vento e as bandeiras apontam para onde sopra, e as aeronaves derivam com ele. Em espaços fechados não há vento, e debaixo de um telhado só um quarto.
+
+A [nuvem tóxica](Toxic-Cloud) anda ao sabor deste vento: vê para onde ele sopra e sabes para onde vai o gás.
+
 ## Dia e noite {#day-and-night}
 O relógio do jogo segue o relógio real do servidor: um minuto de jogo por minuto real, um dia e uma noite completos a cada 24 horas. Nada o acelera.
 

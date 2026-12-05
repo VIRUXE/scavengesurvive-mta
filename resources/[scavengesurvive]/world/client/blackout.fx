@@ -33,6 +33,12 @@
 // colour). The column comes from where the wreck stands (its world matrix), so one shader paints every wreck and
 // every client sees the same car in the same paint. To stay inside ps_2_a's constant registers that variant does
 // without the fourth light and the second room.
+//
+// FOLIAGE (trees and plants, while something stands behind them that is drawn after the world: the toxic cloud): the
+// game fades a tree in over the last metres of its draw distance through the alpha of its colour, and blends the soft
+// edges of its leaves, but writes all of it into the depth buffer. Whatever is drawn later against that depth then
+// leaves a hole of sky in the tree's shape. This variant takes the alpha from the texture alone and cuts the leaves
+// out hard instead of blending them: a tree is there or it is not.
 texture gTexture0 < string textureState = "0,Texture"; >;
 float4x4 gViewInverse : VIEWINVERSE;
 float Cap = 1;
@@ -189,13 +195,28 @@ float4 psLit(float4 diffuse : COLOR0, float2 uv : TEXCOORD0, float3 wp : TEXCOOR
         + paint.a * tex2D(PaletteSampler, float2(column, 0.875)).rgb;
     surface.rgb = surface.rgb * saturate(1 - paint.r - paint.g - paint.b - paint.a) + surface.rgb * colour * 2;
 #endif
+#ifdef FOLIAGE
+    return float4(surface.rgb * seen(light, diffuse), surface.a);
+#else
     return surface * float4(seen(light, diffuse), diffuse.a);
+#endif
 }
 
 float4 ps(float4 diffuse : COLOR0, float2 uv : TEXCOORD0) : COLOR0
 {
+#ifdef FOLIAGE
+    float4 surface = tex2D(Sampler0, uv);
+    return float4(surface.rgb * capped(diffuse), surface.a);
+#else
     return tex2D(Sampler0, uv) * float4(capped(diffuse), diffuse.a);
+#endif
 }
+
+#ifdef FOLIAGE
+#define CUT_OUT AlphaBlendEnable = false; AlphaTestEnable = true; AlphaRef = 110; AlphaFunc = GreaterEqual;
+#else
+#define CUT_OUT
+#endif
 
 technique lit
 {
@@ -206,6 +227,7 @@ technique lit
         TexCoordIndex[1] = 131073;
         TextureTransformFlags[1] = 3;
         TextureTransform[1] = (gViewInverse);
+        CUT_OUT
         PixelShader = compile ps_2_a psLit();
     }
 }
@@ -214,6 +236,7 @@ technique blackout
 {
     pass P0
     {
+        CUT_OUT
         PixelShader = compile ps_2_0 ps();
     }
 }
@@ -222,5 +245,10 @@ technique fallback
 {
     pass P0
     {
+#ifdef FOLIAGE
+        AlphaOp[0] = SelectArg1;
+        AlphaArg1[0] = Texture;
+#endif
+        CUT_OUT
     }
 }

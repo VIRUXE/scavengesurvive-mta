@@ -23,8 +23,10 @@ local function readLua(path)
 end
 
 local placement = readLua("shared/logic/placement.lua")
+local offshore = readLua("shared/logic/offshore.lua")
 local stats = { buildings = 0, objects = 0, standins = 0, glazed = 0, doors = 0, removals = 0, failed = 0, ms = 0 }
 local removed = {} -- removeWorldModel rows applied, restored on stop
+local offshoreList = {} -- shared/logic/offshore.lua sites of the rows placed, set on start
 
 local function place(o)
     local custom = placement.isSampModel(o[1])
@@ -96,6 +98,7 @@ addEventHandler("onResourceStart", resourceRoot, function()
     local swapped, added
     rows, swapped, added = placement.fitShellDoors(rows, doors)
     stats.doors = swapped + added
+    offshoreList = offshore.sites(rows)
     for _, o in ipairs(rows) do
         place(o)
     end
@@ -150,4 +153,14 @@ end)
 
 function getMapStats()
     return stats
+end
+
+-- The object clusters out at sea (beyond the +-3000 m mainland box), for the toxic cloud to aim at:
+-- { { name, x, y, radius, top, objects }, ... } (shared/logic/offshore.lua), a copy
+function offshoreSites()
+    local out = {}
+    for i, s in ipairs(offshoreList) do
+        out[i] = { name = s.name, x = s.x, y = s.y, radius = s.radius, top = s.top, objects = s.objects }
+    end
+    return out
 end
