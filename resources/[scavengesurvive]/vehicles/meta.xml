@@ -109,6 +109,10 @@
     <file src="client/dirt.fx"/>
     <file src="files/dirt.dds"/>
     <file src="shared/data/trailer_hd.lua"/>
+    <file src="shared/data/body_hd.lua"/>
+    <file src="files/body_hd/425_hunter8bit128a.dds"/>
+    <file src="files/body_hd/425_hunteralpha8bit64a.dds"/>
+    <file src="files/body_hd/425_hunterbody8bit256a.dds"/>
     <file src="files/trailer_hd/435_artict1_128x64.dds"/>
     <file src="files/trailer_hd/435_artict1logos.dds"/>
     <file src="files/trailer_hd/450_artict2_128x64.dds"/>
