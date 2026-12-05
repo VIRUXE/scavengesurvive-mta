@@ -6,6 +6,8 @@
 
 Há carros, camiões, motas, barcos e alguns aviões espalhados pelo mapa. São a forma mais rápida de te deslocares e as malas levam muita coisa, mas precisam de [combustível](Fuel), podem ficar danificados e ser [reparados](Repairing-and-Locks), e podem estar trancados.
 
+O veleiro Marquis tem uma cabina à qual podes aceder pelo poço da popa. No convés distinguem-se as juntas das tábuas e, no casco, as letras do nome. Lá em baixo, as madeiras de mogno, o colchão às riscas do beliche e o fogão de quatro discos foram repintados com o quádruplo da largura e da altura originais.
+
 ## Condução {#driving}
 `Y` liga ou desliga o motor (só o condutor), `N` muda as luzes, `R` abre o [rádio](Radio), `/lock` ou o controlo de sub-missão do GTA tranca as portas por dentro, e a tecla de fogo secundário do veículo (`LCtrl` / `Num 0`) engata um reboque; todas seguem as tuas teclas definidas, ver [Controlos](Controls). Não podes entrar num veículo enquanto carregas um item volumoso (uma roda, um painel, uma caixa) nem enquanto estás a reparar ou a abastecer.
 
