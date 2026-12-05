@@ -105,7 +105,9 @@ return function(ctx)
         LOCKBUSTNO = "There is nothing here for a Screwdriver to turn",
         LOCKPICKKEYPAD = "A keypad only yields to an Electronic Lock Pick Kit",
         LOCKPICKBUSY = "Someone is already working on this lock",
-        LOCKPICKFLAT = "The Electronic Lock Pick Kit is flat",
+        LOCKPICKFLAT = "The Electronic Lock Pick Kit is flat: press [F] at a Tool Battery with it in hand",
+        LOCKPICKFULL = "The Electronic Lock Pick Kit is already fully charged",
+        LOCKPICKCHARGED = "Electronic Lock Pick Kit charged",
         LOCKPICKREACH = "You cannot reach the lock from here",
         SCREWDRIVERSPENT = "The Screwdriver's tip is twisted off",
         CONTAINERLOCKED = "It is locked. A Lock Pick Kit opens it, or a Crowbar forces the hasp",
@@ -369,6 +371,8 @@ return function(ctx)
             name = small.codeLabel(name, it.data)
         elseif small and it.uname == "StunGun" then
             name = small.stunLabel(name, it.data)
+        elseif small and it.uname == small.LOCKPICK_UNAME then
+            name = small.lockpickLabel(name, it.data)
         elseif small and it.uname == "Battery" then
             name = small.carBatteryLabel(
                 name,

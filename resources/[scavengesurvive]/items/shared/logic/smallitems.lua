@@ -274,6 +274,44 @@ function M.stunLabel(name, data)
     return name .. " (" .. (M.isCharged(data) and tr("Charged") or tr("Uncharged")) .. ")"
 end
 
+-- Electronic Lock Pick Kit: item data { charges = n }, none is a new kit (lockpick server CHARGES, one per lock
+-- tried). A Tool Battery (data { charge = 0 .. 3 }, none is a full one) lying in reach charges it: the battery is
+-- used up and gives its share of a full kit, rounded.
+M.LOCKPICK_UNAME = "LockBreaker"
+M.LOCKPICK_CHARGES = 5
+M.TOOL_BATTERY_UNAME = "ToolBattery"
+M.TOOL_BATTERY_CHARGES = 3
+
+function M.lockpickCharges(data)
+    local n = tonumber(unwrap(data).charges)
+    return n == nil and M.LOCKPICK_CHARGES or math.max(0, math.min(M.LOCKPICK_CHARGES, math.floor(n)))
+end
+
+-- "Electronic Lock Pick Kit (3/5)"
+function M.lockpickLabel(name, data)
+    return string.format("%s (%d/%d)", name, M.lockpickCharges(data), M.LOCKPICK_CHARGES)
+end
+
+-- The kit's next data once the battery is in it, and the charges it now holds; or false and the toast code.
+function M.lockpickRecharge(kitData, batteryData)
+    local have = M.lockpickCharges(kitData)
+    if have >= M.LOCKPICK_CHARGES then
+        return false, "LOCKPICKFULL"
+    end
+    local raw = tonumber(unwrap(batteryData).charge)
+    local charge = raw == nil and M.TOOL_BATTERY_CHARGES or math.max(0, math.min(M.TOOL_BATTERY_CHARGES, raw))
+    local gain = math.floor(charge / M.TOOL_BATTERY_CHARGES * M.LOCKPICK_CHARGES + 0.5)
+    if gain <= 0 then
+        return false, "GOGGLES_TOOL_FLAT"
+    end
+    local nextData = {}
+    for k, v in pairs(unwrap(kitData)) do
+        nextData[k] = v
+    end
+    nextData.charges = math.min(M.LOCKPICK_CHARGES, have + gain)
+    return nextData, nextData.charges
+end
+
 -- Pouring petrol from a can (its liquid data, items/shared/logic/liquids.lua) into an empty Molotov:
 -- ok, the can's next data, litres moved; or false and the toast code.
 function M.pourMolotov(liquids, canType, canData)

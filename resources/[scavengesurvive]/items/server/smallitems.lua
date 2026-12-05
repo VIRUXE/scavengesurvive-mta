@@ -6,6 +6,7 @@
 --   Dice: a drop rolls them on and stores the face that landed up;
 --   Locator: used with a Mobile Phone lying there it syncs to it, used alone it says how far that phone is;
 --   Stun Gun: used with a Tool Battery it charges, a fist hit with it (weapons resource) knocks the target out;
+--   Electronic Lock Pick Kit: used with a Tool Battery lying there it charges, by the battery's share of 5 locks;
 --   Molotov: a Petrol Can used with an Empty Molotov pours 0.5 L and the bottle becomes a Molotov.
 --   Shield: used from the hand it is planted standing in front of the player (weapons stops the shots it covers);
 --   HerpDerp: used, one of 25 random animations;
@@ -353,6 +354,40 @@ return function(ctx)
         return true
     end
 
+    -- an Electronic Lock Pick Kit in hand on a Tool Battery lying in reach: the battery goes, then the kit charges
+    -- (only once the battery is really gone, so one picked up meanwhile charges nothing)
+    local function chargeLockpick(player, held, row)
+        local nextData, code = small.lockpickRecharge(held.data, decodeData(row.data))
+        if not nextData then
+            toast(player, code)
+            log.event("items.lockpickCharged", {
+                player = player,
+                item_id = held.id,
+                battery_id = row.id,
+                ok = false,
+                code = code,
+            })
+            return true
+        end
+        ctx.destroyWorldItem(row.id, "used", false, function(gone)
+            local cur = isElement(player) and state.held[player]
+            if not gone or not cur or cur.id ~= held.id then
+                return
+            end
+            ctx.updateHeldData(player, nextData)
+            setPedAnimation(player, "BOMBER", "BOM_Plant_In", 450, false, false, true, false)
+            toast(player, "LOCKPICKCHARGED")
+            log.event("items.lockpickCharged", {
+                player = player,
+                item_id = held.id,
+                battery_id = row.id,
+                ok = true,
+                charges = code,
+            })
+        end)
+        return true
+    end
+
     local function pourMolotov(player, held, row)
         local ok, nextData = small.pourMolotov(liquids, itemType(held.uname), held.data)
         if not ok then
@@ -540,6 +575,10 @@ return function(ctx)
         -- a Tool Battery into a Flood Light (server/floodlight.lua)
         if ctx.floodlight and ctx.floodlight.interact(player, held, row) then
             return true
+        end
+        -- not a PAIRS entry: the kit's reach stays every item (a locked crate is picked), a battery is only one
+        if held and held.uname == small.LOCKPICK_UNAME and row.uname == small.TOOL_BATTERY_UNAME then
+            return chargeLockpick(player, held, row)
         end
         local fn = held and PAIRS[held.uname] and PAIRS[held.uname][row.uname]
         if not fn then
