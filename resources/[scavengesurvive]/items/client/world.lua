@@ -1502,7 +1502,23 @@ return function(ctx)
         local e = id and objects[id]
         local t = e and itemType(e.uname)
         if not t then
-            return {}
+            -- no sheet to build: the nudge pad again on a defence that stands (building defenceAdjustRequested,
+            -- which lets only its builder)
+            id = uname == "Hammer" and M.adjustableDefence(2.0)
+            e = id and objects[id]
+            t = e and itemType(e.uname)
+            if not t then
+                return {}
+            end
+            return {
+                {
+                    id = "adjust:" .. id,
+                    label = lang.text("Adjust") .. " · " .. t.name,
+                    event = "defenceAdjustRequested",
+                    target = id,
+                    element = isElement(e.obj) and e.obj or nil,
+                },
+            }
         end
         local obj = isElement(e.obj) and e.obj or nil
         local name = t.name
@@ -1776,6 +1792,25 @@ return function(ctx)
             if t and t.defence and not builtDefence(r) and (r.dimension or 0) == dim and (r.interior or 0) == int then
                 local dx, dy = e.x - px, e.y - py
                 local dist = dx * dx + dy * dy
+                if dist <= bestDist and math.abs(e.z - pz) < 3 and inReach(id, e) then
+                    bestDist, bestId = dist, id
+                end
+            end
+        end
+        return bestId or false
+    end
+
+    -- The nearest built defence the player faces with no wall in between, its model within reach metres (a wide
+    -- sheet's middle may be further off than its end), or false
+    function M.adjustableDefence(reach)
+        local px, py, pz = getElementPosition(localPlayer)
+        local dim, int = getElementDimension(localPlayer), getElementInterior(localPlayer)
+        local bestDist, bestId = reach * reach, nil
+        for id, e in pairs(objects) do
+            local r = e.row
+            if e.defence and builtDefence(r) and (r.dimension or 0) == dim and (r.interior or 0) == int then
+                local tx, ty = nearestFootprintPoint(e, px, py)
+                local dist = (tx - px) ^ 2 + (ty - py) ^ 2
                 if dist <= bestDist and math.abs(e.z - pz) < 3 and inReach(id, e) then
                     bestDist, bestId = dist, id
                 end

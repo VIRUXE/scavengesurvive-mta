@@ -221,6 +221,7 @@ return function(ctx)
         DEFENCE_FRONT = "You can only remove a defence from the inside",
         DEFENCE_NOT_OWNER = "Only whoever built this frame can open or close its roof",
         DEFENCE_ROOF_BELOW = "Open or close the roof from below it",
+        DEFENCE_ADJUST_OWNER = "Only its builder can adjust this",
         DEFNOTMOVAB = "You cannot install a motor on that type of defence",
         DEFINSTMOTO = "Motor installed to defence",
         DEFNEEDMOTO = "You must install a motor before installing a keypad!",
