@@ -135,6 +135,9 @@ return function(ctx)
         if r.uname == "StunGun" then
             return small.stunLabel(t and t.name or r.uname, r.data)
         end
+        if r.uname == small.LOCKPICK_UNAME then
+            return small.lockpickLabel(t and t.name or r.uname, r.data)
+        end
         if r.uname == "Battery" then
             return small.carBatteryLabel(
                 t and t.name or r.uname,

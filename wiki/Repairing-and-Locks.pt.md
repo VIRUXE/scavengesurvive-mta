@@ -43,7 +43,7 @@ Há duas maneiras de entrar num veículo trancado sem a chave: abrir a fechadura
 | Ferramenta | O que faz |
 |:--|:--|
 | ![Kit de gazuas manual](images/items/20257_locksmith_kit.png) Kit de gazuas manual | Abre qualquer fechadura de chave. As gazuas gastam-se e podem partir |
-| ![Kit de gazuas eletrónico](images/items/20281_lockpick.png) Kit de gazuas eletrónico | Abre qualquer fechadura com ajuda, e é a única ferramenta para uma porta com teclado. Cinco cargas, uma por fechadura tentada |
+| ![Kit de gazuas eletrónico](images/items/20281_lockpick.png) Kit de gazuas eletrónico | Abre qualquer fechadura com ajuda, e é a única ferramenta para uma porta com teclado. Cinco cargas, uma por fechadura tentada; uma Bateria de ferramenta volta a carregá-lo |
 | ![Chave de fendas](images/items/18644_screwdriver1.png) Chave de fendas | Força a fechadura de uma porta ou de uma mala. Essa fechadura nunca mais funciona |
 
 O Pé de cabra já não abre fechaduras de veículos.
@@ -68,7 +68,7 @@ Nada no ecrã mostra onde um pino prende: abre-se de ouvido e pela maneira como 
 
 Uma fechadura aberta com gazuas fica como a chave a deixa: aberta e inteira. As chaves feitas para ela continuam a servir e pode voltar a ser trancada. Cada êxito ensina [Arrombamento](Skills); uma gazua que parte leva um terço do kit, e um kit dá para prender cerca de cem pinos.
 
-O Kit de gazuas eletrónico faz parte do trabalho por ti: mantém a tensão, ilumina o pino que prende e nunca parte. Fica sem carga ao fim de cinco fechaduras tentadas.
+O Kit de gazuas eletrónico faz parte do trabalho por ti: mantém a tensão, ilumina o pino que prende e nunca parte. Leva cinco cargas, e cada fechadura tentada gasta uma, aberta ou não; o nome mostra o que resta, como em *Kit de gazuas eletrónico (3/5)*. Um kit sem carga carrega-se outra vez com uma [Bateria de ferramenta](Tool-Battery): com o kit na mão, prime `F` junto à bateria pousada no chão. A bateria gasta-se e dá a sua parte de um kit cheio (uma bateria cheia enche-o, uma a um terço dá duas cargas); um kit já cheio recusa-a.
 
 O Kit de gazuas manual aparece como loot e lima-se de Metal refinado numa [Bancada de trabalho](Workbench) com um Martelo; o eletrónico faz-se numa Bancada de trabalho.
 

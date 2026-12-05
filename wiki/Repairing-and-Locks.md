@@ -45,7 +45,7 @@ There are two ways into a locked vehicle without its key: pick the lock, which l
 | Tool | What it does |
 |:--|:--|
 | ![Manual Lock Pick Kit](images/items/20257_locksmith_kit.png) Manual Lock Pick Kit | Picks any keyed lock. Its picks wear and can snap |
-| ![Electronic Lock Pick Kit](images/items/20281_lockpick.png) Electronic Lock Pick Kit | Picks any lock with help, and is the only tool for a keypad door. Five charges, one per lock tried |
+| ![Electronic Lock Pick Kit](images/items/20281_lockpick.png) Electronic Lock Pick Kit | Picks any lock with help, and is the only tool for a keypad door. Five charges, one per lock tried; a Tool Battery charges it again |
 | ![Screwdriver](images/items/18644_screwdriver1.png) Screwdriver | Forces a door lock or a trunk lock. That lock never works again |
 
 A Crowbar no longer opens vehicle locks.
@@ -70,7 +70,7 @@ Nothing on screen shows where a pin sets: you pick by ear and by how the pin mov
 
 A picked lock is left as its key leaves it: open and whole. Keys cut for it still fit, and it can be locked again. Each success teaches [Lockpicking](Skills); a pick that snaps takes a third of the kit with it, and a kit lasts about a hundred pins set.
 
-The Electronic Lock Pick Kit plays the same lock for you in part: it holds the tension, lights the binding pin and never snaps. Flat after five locks tried.
+The Electronic Lock Pick Kit plays the same lock for you in part: it holds the tension, lights the binding pin and never snaps. It holds five charges, and every lock tried costs one, opened or not; its name shows what is left, as in *Electronic Lock Pick Kit (3/5)*. A flat kit charges again from a [Tool Battery](Tool-Battery): with the kit in hand, press `F` at the battery lying on the ground. The battery is used up and gives its share of a full kit (a full battery fills it, one at a third gives two charges); a kit that is already full refuses it.
 
 The Manual Lock Pick Kit is found as loot and filed out of Refined Metal at a [Workbench](Workbench) with a Hammer; the Electronic one is made at a Workbench.
 
