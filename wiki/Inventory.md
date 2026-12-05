@@ -1,6 +1,6 @@
 # Inventory
 
-Open the inventory with `H` (rebindable in MTA's key settings). It is the screen where you manage everything you carry.
+Open the inventory with `I` (rebindable in MTA's key settings). It is the screen where you manage everything you carry.
 
 ## Layout
 

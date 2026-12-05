@@ -1,6 +1,6 @@
 # Drogas
 
-As drogas vêm dos [Comprimidos](Medical), dos [Injetores](Medical) e da Mala de médico. Cada uma dura 5 minutos. Tomar a mesma droga outra vez soma mais 5 minutos em vez de reiniciar o temporizador, por isso as doses acumulam-se. As drogas ativas aparecem a amarelo no painel de Estado de saúde (abre o inventário com `H`), são guardadas quando sais do jogo e continuam a contagem decrescente quando voltas, e és avisado quando uma deixa de fazer efeito. Morrer limpa-as.
+As drogas vêm dos [Comprimidos](Medical), dos [Injetores](Medical) e da Mala de médico. Cada uma dura 5 minutos. Tomar a mesma droga outra vez soma mais 5 minutos em vez de reiniciar o temporizador, por isso as doses acumulam-se. As drogas ativas aparecem a amarelo no painel de Estado de saúde (abre o inventário com `I`), são guardadas quando sais do jogo e continuam a contagem decrescente quando voltas, e és avisado quando uma deixa de fazer efeito. Morrer limpa-as.
 
 ![Comprimidos](images/items/20283_pills.png) ![Injetor](images/items/2711_tatoo_needle.png) ![Mala de médico](images/items/20297_doctor_bag.png)
 

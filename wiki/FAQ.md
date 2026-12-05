@@ -8,7 +8,7 @@ Short answers to the questions new players ask, with the page that has the long 
 
 **How do I change my password?** `/changepass <old> <new>`; the new one is 4 to 32 characters. See [Commands](Commands).
 
-**Can I rebind the keys?** Yes: `F`, `N`, `Y`, `H` and `R` are ordinary key binds (`interact`, `dropitem`, `putaway`, `inventory`, `reloadweapon`) and the on-screen key list follows your bindings. Sit, hands up, aimshout, lock and hitch use GTA's own controls, so rebinding those changes them too. See [Controls](Controls).
+**Can I rebind the keys?** Yes: `F`, `N`, `Y`, `I` and `R` are ordinary key binds (`interact`, `dropitem`, `putaway`, `inventory`, `reloadweapon`) and the on-screen key list follows your bindings. Sit, hands up, aimshout, lock and hitch use GTA's own controls, so rebinding those changes them too. See [Controls](Controls).
 
 **Why was I kicked?** Most often ping: more than 400 ms (500 ms while 10 or fewer players are online) for 10 seconds in a row. Minimising or unfocusing the game for more than 60 seconds kicks as well, and so does moving a parked vehicle from outside or flooding the server with requests. See [Fair Play](Fair-Play).
 
@@ -16,7 +16,7 @@ Short answers to the questions new players ask, with the page that has the long 
 
 ## Playing
 
-**How do I open the inventory?** `H`. Six slots, the Health Status panel and six gear tiles. See [Inventory](Inventory).
+**How do I open the inventory?** `I`. Six slots, the Health Status panel and six gear tiles. See [Inventory](Inventory).
 
 **Is there permadeath?** Yes. One character; at 0 health everything you held, wore and carried drops around a body and your next character starts on a beach with nothing but an Antiseptic Bandage. Skills die with the character; the account, password and language stay. See [Death](Death).
 

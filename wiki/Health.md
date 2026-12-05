@@ -1,6 +1,6 @@
 # Health
 
-Your character has three meters: health, hunger and thirst. All are saved with the character and shown on the HUD and in the inventory's Health Status panel (open it with `H`).
+Your character has three meters: health, hunger and thirst. All are saved with the character and shown on the HUD and in the inventory's Health Status panel (open it with `I`).
 
 Health is 0 to 100. At 0 you die. A first-ever character starts with 90 health and 80 hunger and thirst; a character created after a death starts with 100 health and 40 hunger and thirst.
 

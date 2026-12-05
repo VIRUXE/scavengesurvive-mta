@@ -7,14 +7,14 @@ Respostas curtas às perguntas que os jogadores novos fazem, com a página que t
 
 **Como mudo a palavra-passe?** `/changepass <antiga> <nova>`; a nova tem 4 a 32 caracteres. Vê [Comandos](Commands).
 
-**Posso reatribuir as teclas?** Sim: `F`, `N`, `Y`, `H` e `R` são teclas normais (`interact`, `dropitem`, `putaway`, `inventory`, `reloadweapon`) e a lista de teclas no ecrã segue as tuas atribuições. Sentar, mãos ao ar, aimshout, trancar e engatar usam os controlos do próprio GTA, por isso reatribuí-los altera-os também. Vê [Controlos](Controls).
+**Posso reatribuir as teclas?** Sim: `F`, `N`, `Y`, `I` e `R` são teclas normais (`interact`, `dropitem`, `putaway`, `inventory`, `reloadweapon`) e a lista de teclas no ecrã segue as tuas atribuições. Sentar, mãos ao ar, aimshout, trancar e engatar usam os controlos do próprio GTA, por isso reatribuí-los altera-os também. Vê [Controlos](Controls).
 
 **Porque fui expulso?** Quase sempre por ping: mais de 400 ms (500 ms enquanto há 10 jogadores ou menos online) durante 10 segundos seguidos. Minimizar ou tirar o foco do jogo durante mais de 60 segundos também expulsa, tal como mexer a partir de fora num veículo estacionado ou inundar o servidor de pedidos. Vê [Jogo limpo](Fair-Play).
 
 **Porque aparece "Não está na lista branca"?** A equipa ligou a lista branca; os jogadores que não estão nela são desligados quando a contagem termina. Vê [Conta e início de sessão](Account-and-Login).
 
 ## Jogar {#playing}
-**Como abro o inventário?** `H`. Seis ranhuras, o painel Estado de saúde e seis mosaicos de equipamento. Vê [Inventário](Inventory).
+**Como abro o inventário?** `I`. Seis ranhuras, o painel Estado de saúde e seis mosaicos de equipamento. Vê [Inventário](Inventory).
 
 **Existe morte permanente?** Sim. Uma só personagem; com 0 de vida tudo o que tinhas na mão, vestias e carregavas cai à volta de um corpo e a tua personagem seguinte começa numa praia só com uma Ligadura antisséptica. As competências morrem com a personagem; a conta, a palavra-passe e o idioma mantêm-se. Vê [Morte](Death).
 
