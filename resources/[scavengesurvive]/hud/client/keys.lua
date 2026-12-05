@@ -134,8 +134,12 @@ return function(ctx)
     local los = isLineOfSightClear
     local blockEnterUntil = 0
     -- GTA's enter task walks to the nearest car however far it is, through walls: refuse a car out of reach or
-    -- with a building or object between it and the player
+    -- with a building or object between it and the player. Standing on it (a boat's deck) is in reach: the line to
+    -- its middle would cross what it carries (the Marquis's cabin door leaf) and refuse the helm.
     local function enterOutOfReach(veh)
+        if getPedContactElement(localPlayer) == veh then
+            return false
+        end
         local px, py, pz = getElementPosition(localPlayer)
         local vx, vy, vz = getElementPosition(veh)
         local minX, minY, _, maxX, maxY = getElementBoundingBox(veh)
