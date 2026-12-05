@@ -2,8 +2,8 @@
 -- world become buildings, everything else an object (shared/logic/placement.lua), and the RemoveBuildingForPlayer lines
 -- become removeWorldModel. Built here rather than on each client so the server's collision companion (lib sageom.lua)
 -- sees the same world players stand in. SA-MP and port models exist only on clients: they are stand-ins
--- (lib standins.lua) that each client swaps for its own model (client/main.lua). Movable props and swing doors stay
--- unfrozen: MTA does not sync objects' physics, so each client pushes and swings its own copy, as before.
+-- (lib standins.lua) that each client swaps for its own model (client/main.lua). Movable props, swing doors and
+-- breakable fences stay unfrozen: MTA does not sync objects' physics, so each client pushes and swings its own copy, as before.
 -- Needs the patched server deathmatch module (docs/runbooks/patched-mta-server.md): the published 1.6.0 builds never
 -- send buildings to joining players, leave them behind when this resource stops, and cannot read their model or
 -- rotation back (getElementModel/getElementRotation), all of which this file relies on.
@@ -37,7 +37,8 @@ local function place(o)
         e = standins.create(o[1], o[2], o[3], o[4], o[5], o[6], o[7])
     else
         e = createObject(o[1], o[2], o[3], o[4], o[5], o[6], o[7])
-        if e and not (placement.isSwingDoor(o[1]) or placement.isMovable(o[1])) then
+        -- breakable fences stay unfrozen too: frozen, they took damage but never broke (the RC bridge into LV)
+        if e and not (placement.isSwingDoor(o[1]) or placement.isMovable(o[1]) or placement.isBreakable(o[1])) then
             setElementFrozen(e, true)
         end
     end
