@@ -205,25 +205,20 @@ return function(ctx)
         end
     end)
 
-    addEventHandler("itemDropPoseRequested", localPlayer, function(id, attempt, shape, pose)
+    -- `box` ({ bounds, rz, nx, ny }) comes with a pose that tipped out of the type's rest rotation: the volume it
+    -- fills then, which the rest row turned by the pose's normal is not.
+    addEventHandler("itemDropPoseRequested", localPlayer, function(id, attempt, shape, pose, box)
         local t = exports.data:itemType(shape.uname)
         local rest = bounds(shape, ctx.attach.heldObject(localPlayer, shape and shape.slot))
+        local rz, nx, ny = pose[4], pose[5], pose[6]
+        if box and rest then
+            rest, rz, nx, ny = unpack(box)
+        end
         local visible, occupied, overlaps = probes()
         local clear = t
             and rest
             and not isElementWaitingForGroundToLoad(localPlayer)
-            and clearOfWorld(
-                rest,
-                pose[1],
-                pose[2],
-                pose[3] + (t.modelz or 0),
-                pose[4],
-                pose[5],
-                pose[6],
-                visible,
-                occupied,
-                overlaps
-            )
+            and clearOfWorld(rest, pose[1], pose[2], pose[3] + (t.modelz or 0), rz, nx, ny, visible, occupied, overlaps)
         triggerServerEvent("itemDropPoseChecked", localPlayer, id, attempt, clear == true)
     end)
 end

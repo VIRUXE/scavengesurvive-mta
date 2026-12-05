@@ -1384,11 +1384,11 @@ return function(ctx)
             if not gz then
                 return useMeasuredGround()
             end
-            local lz, nx, ny, lrz = exports.loot:restPose(uname, x, y, gz, snx, sny, rz, lying, true)
+            local lz, nx, ny, lrz, box = exports.loot:restPose(uname, x, y, gz, snx, sny, rz, lying, true)
             if not lz then
                 return useMeasuredGround()
             end
-            cb(lz, nx or nil, ny or nil, tonumber(lrz))
+            cb(lz, nx or nil, ny or nil, tonumber(lrz), box or nil)
         end)
     end
 
@@ -1766,12 +1766,16 @@ return function(ctx)
         return M.requestPlacement(player, item.uname, { slot = slot, ahead = 0.6 }, pop)
     end
 
-    local function checkPose(player, pending, x, y, z, rz, nx, ny)
+    -- `box` ({ bounds, rz, nx, ny }) is the volume of a pose that tipped out of its rest rotation (loot's restPose):
+    -- both checks probe it instead of the rest row, which turned by the tipped normal digs a corner into the floor
+    -- (the Electronic Lock Pick Kit, a slanted slab that lies 29 degrees over, could be dropped nowhere).
+    local function checkPose(player, pending, x, y, z, rz, nx, ny, box)
         if pendingDrops[pending.id] ~= pending or not current(player, pending) then
             return
         end
         -- The server owns the pose. The client can veto it, never move it on acknowledgement.
         pending.pose = { x, y, z, rz, nx or 0, ny or 0 }
+        pending.box = not pending.shape.standing and not pending.shape.face and box or nil
         triggerClientEvent(
             player,
             "itemDropPoseRequested",
@@ -1779,7 +1783,8 @@ return function(ctx)
             pending.id,
             #pending.avoid,
             pending.shape,
-            pending.pose
+            pending.pose,
+            pending.box or false
         )
     end
 
@@ -1898,12 +1903,12 @@ return function(ctx)
         local ground = { gz, nx, ny }
         local offset = p.shape.rest and p.shape.rest[1] or base
         local modelz = (itemType(p.uname) or {}).modelz or 0
-        local function pose(z, snx, sny, srz)
+        local function pose(z, snx, sny, srz, box)
             -- weapon_unload stores a level tin. Validate the rotation the row actually gets.
             if opts.level then
-                snx, sny = 0, 0
+                snx, sny, box = 0, 0, nil
             end
-            checkPose(player, p, x, y, z, srz or rz, snx, sny)
+            checkPose(player, p, x, y, z, srz or rz, snx, sny, box)
         end
         if opts.below then
             pose(gz + 0.9 - opts.below)
@@ -1926,14 +1931,18 @@ return function(ctx)
         if p.int == 0 and p.dim == 0 and geom.ready() then
             local rest = p.shape.rest
             if rest and not p.shape.standing and not p.shape.face then
+                local brz, bnx, bny = rz, nx, ny
+                if p.box then
+                    rest, brz, bnx, bny = unpack(p.box)
+                end
                 staticClear = geometry.placementClear(
                     rest,
                     x,
                     y,
                     z + ((itemType(p.uname) or {}).modelz or 0),
-                    rz,
-                    nx,
-                    ny,
+                    brz,
+                    bnx,
+                    bny,
                     visible
                 )
             else

@@ -622,7 +622,8 @@ end
 -- already lying there (`lying`: rows of type_uname, x, y, z, rz, ground_nx, ground_ny) it settles on their top faces as
 -- they lie, as a rigid flat body would (roll.settle). Things taller than a metre are stepped around, not climbed.
 -- With `byShape` it then tips into the pose its shape rests in there (settleByShape), which can turn its heading.
--- Returns z, nx, ny (false when flat) and the heading, or false for a type without rest data.
+-- Returns z, nx, ny (false when flat), the heading and the box a tipped pose fills ({ bounds, rz, nx, ny }, false
+-- when it lies as declared), or false for a type without rest data.
 local CLIMB_MAX = 1.0
 
 -- an item type's rest data (shared/item_rest.lua: { base, cx, cy, class, longX, sx, sy, sz }), false without any
@@ -660,10 +661,17 @@ function restPose(uname, x, y, gz, snx, sny, rz, lying, byShape)
     end
     local slot = { 0, 0, gz, tonumber(snx) or 0, tonumber(sny) or 0 }
     local _, _, z, _, nx, ny = roll.settle(x, y, slot, rest, def and def.modelz or 0, rz, false, placed)
+    -- A tipped pose fills another box than the rest row: its own bounds, at the heading and normal it had before
+    -- it tipped. Whoever checks the spot for room (items' drop) probes that box, not the row turned by the tilt.
+    local box = false
     if byShape then
+        local pose = itemShape(uname, def)
+        if pose then
+            box = { pose.bounds, rz, nx or 0, ny or 0 }
+        end
         _, _, z, rz, nx, ny = settleByShape(uname, def, rest, x, y, z, rz, nx, ny)
     end
-    return z, nx or false, ny or false, rz
+    return z, nx or false, ny or false, rz, box
 end
 
 local function placeRollsAmong(rows, done, quiet, placed)
