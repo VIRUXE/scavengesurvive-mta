@@ -21,11 +21,12 @@ below deck. This build keeps the exterior and:
   by smaller ones in the hull's skin, under the sole and over the roof (the game carries a vehicle on its spheres).
 
 Coordinates are the vehicle root's (the `boat` frame sits 0.46 m above it), metres, +y forward, +z up.
-Writes resources/[scavengesurvive]/marquis_cabin/files/marquis.dff, marquis.txd (the vanilla dictionary plus
-build/vanilla/cabin.txd), marquis_door.dff/.col and cabin.lua (the door's hinge for the client).
+Writes resources/[scavengesurvive]/marquis_cabin/files/marquis.dff, marquis.txd (the merged vanilla and cabin
+dictionaries with the registered HD repaints), marquis_door.dff/.col and cabin.lua (the door's hinge for the client).
 """
 import math
 import os
+import subprocess
 import sys
 
 import bmesh
@@ -40,7 +41,6 @@ TEX = os.path.join(BUILD, "tex")
 RENDERS = os.path.join(BUILD, "renders")
 FILES = os.path.join(ROOT, "resources", "[scavengesurvive]", "marquis_cabin", "files")
 sys.path.insert(0, ROOT)
-from tools.extract_samp_models import merge_txd  # noqa: E402
 
 S = 0.35  # cabin sole: the boat floats with its origin ~0.2 m over the sea, so feet stay dry and clear of waves
 LIFT = 0.30  # the coachroof's rise
@@ -547,10 +547,8 @@ for o in bpy.data.objects:
 os.makedirs(FILES, exist_ok=True)
 out = os.path.join(FILES, "marquis.dff")
 bpy.ops.export_dff.scene(filepath=out, export_coll=True, only_selected=False, export_version="0x36003")
-with open(os.path.join(VANILLA, "marquis.txd"), "rb") as a, open(os.path.join(VANILLA, "cabin.txd"), "rb") as b:
-    txd = merge_txd([a.read(), b.read()])
-with open(os.path.join(FILES, "marquis.txd"), "wb") as f:
-    f.write(txd)
+# Use the project Python with Pillow's DDS encoder, independent of Blender's bundled Python.
+subprocess.run(["python", "-m", "tools.marquis_cabin.hd", "--from-prep"], cwd=ROOT, check=True)
 
 # the leaf as an object of its own (a vehicle's door has no collision, so the client hangs this one, unseen, in the
 # doorway while the door is shut): the mesh in the hinge's frame, one collision box

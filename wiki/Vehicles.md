@@ -6,6 +6,8 @@
 
 Cars, trucks, bikes, boats and a few aircraft are scattered around the map. They are the fastest way to travel and their trunks carry a lot, but they need [fuel](Fuel), can be damaged and [repaired](Repairing-and-Locks), and may be locked.
 
+The Marquis sailing yacht has a walk-in cabin below the cockpit. On deck you can see the plank seams and hull lettering. Below deck, the mahogany joinery, striped berth mattress and four-ring galley stove have been repainted at four times their original width and height.
+
 ## Driving
 
 `Y` starts or stops the engine (driver only), `N` switches the lights, `R` opens the [radio](Radio), `/lock` or GTA's sub-mission control locks the doors from inside, and the vehicle secondary fire key (`LCtrl` / `Num 0`) hitches a trailer; all of them follow your bindings, see [Controls](Controls). You cannot get in while carrying a bulky item (a wheel, a panel, a box) or while you are busy repairing or refuelling.
