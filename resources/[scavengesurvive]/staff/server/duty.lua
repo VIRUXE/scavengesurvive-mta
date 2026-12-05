@@ -926,20 +926,44 @@ return function(ctx)
     ctx.command({
         name = "toxic",
         level = 4,
-        usage = "/toxic [here|cross|stop]",
-        help = "The toxic cloud: where it is; form one over you, send one across the map, or end it",
+        usage = "/toxic [here|cross [site]|sites|stop]",
+        help = "The toxic cloud: where it is; form one over you, send one over the map or a named offshore site, "
+            .. "list the sites, or end it",
         needsDb = false,
         fn = function(p, args)
             local word = (args[1] or ""):lower()
+            local compass = { "east", "north-east", "north", "north-west", "west", "south-west", "south", "south-east" }
             if word == "here" or word == "cross" then
-                local x, y
+                local x, y, site
                 if word == "here" then
                     x, y = getElementPosition(p)
+                else
+                    site = args[2] and table.concat(args, " ", 2) or nil
                 end
-                local done, why = exports.toxic:startCloud(x, y, "staff request")
+                local done, why = exports.toxic:startCloud(x, y, "staff request", site)
                 ctx.say(p, done and " >  A toxic cloud is forming." or " >  Refused: %s", tostring(why))
                 if done then
-                    ctx.log(p, "toxiccloud", nil, nil, word)
+                    ctx.log(p, "toxiccloud", nil, nil, site and (word .. " " .. site) or word)
+                end
+            elseif word == "sites" then
+                local maps = getResourceFromName("maps")
+                local ok, sites = false, nil
+                if maps and getResourceState(maps) == "running" then
+                    ok, sites = pcall(function()
+                        return exports.maps:offshoreSites()
+                    end)
+                end
+                if not ok or type(sites) ~= "table" or #sites == 0 then
+                    return ctx.say(p, " >  No offshore sites (maps is not running or has no offshoreSites yet).")
+                end
+                local names = {}
+                for i, s in ipairs(sites) do
+                    names[i] = tostring(s.name)
+                end
+                table.sort(names)
+                -- chat drops long lines: a few names a line
+                for i = 1, #names, 8 do
+                    ctx.say(p, " >  %s", table.concat(names, ", ", i, math.min(i + 7, #names)))
                 end
             elseif word == "stop" then
                 local done = exports.toxic:stopCloud("staff request")
@@ -950,11 +974,78 @@ return function(ctx)
             else
                 local cloud, wait = exports.toxic:cloudStatus()
                 if cloud then
-                    local fmt = " >  Toxic cloud at %.0f, %.0f (radius %d m), %d s left. /toxic stop ends it."
-                    ctx.say(p, fmt, cloud.x, cloud.y, cloud.radius, cloud.left_s)
+                    local heading = tonumber(cloud.heading) or 0
+                    local where = compass[math.floor(((heading % 360) + 22.5) / 45) % 8 + 1]
+                    ctx.say(
+                        p,
+                        " >  Toxic cloud head at %.0f, %.0f (radius %d m), moving %s (%.0f deg) at %.1f m/s.",
+                        cloud.x,
+                        cloud.y,
+                        cloud.radius,
+                        where,
+                        heading,
+                        tonumber(cloud.speed) or 0
+                    )
+                    ctx.say(
+                        p,
+                        " >  Target %s, over %s, about %d min left%s. /toxic stop ends it.",
+                        tostring(cloud.target or "-"),
+                        (tonumber(cloud.over) or 1) >= 0.5 and "land" or "sea",
+                        math.ceil((cloud.left_s or 0) / 60),
+                        cloud.ending and " (fading)" or ""
+                    )
                 else
-                    ctx.say(p, " >  No toxic cloud; the next may form in %d min. /toxic here|cross", (wait or 0) / 60)
+                    ctx.say(
+                        p,
+                        " >  No toxic cloud; the next may form in %d min. /toxic here|cross [site]|sites",
+                        (wait or 0) / 60
+                    )
                 end
+            end
+        end,
+    })
+
+    -- The wind: where it blows and how hard; pin it for a while or let it drift again. The wind resource owns it.
+    ctx.command({
+        name = "wind",
+        level = 4,
+        usage = "/wind [<heading 0-360> <strength 0-1.5> [minutes] | auto]",
+        help = "The wind: show it; pin it (heading it blows towards, strength, minutes) or let it drift again",
+        needsDb = false,
+        fn = function(p, args)
+            local word = (args[1] or ""):lower()
+            if word == "auto" then
+                local done = exports.wind:clearWind()
+                ctx.say(p, done and " >  The wind drifts on its own again." or " >  The wind was not pinned.")
+                if done then
+                    ctx.log(p, "wind", nil, nil, "auto")
+                end
+            elseif word ~= "" then
+                local heading, strength = tonumber(args[1]), tonumber(args[2])
+                if not heading or not strength or heading < 0 or heading > 360 or strength < 0 or strength > 1.5 then
+                    return ctx.say(p, " >  Usage: /wind [<heading 0-360> <strength 0-1.5> [minutes] | auto]")
+                end
+                local done, why = exports.wind:setWind(heading, strength, tonumber(args[3]))
+                ctx.say(p, done and " >  The wind is pinned." or " >  Refused: %s", tostring(why))
+                if done then
+                    ctx.log(p, "wind", nil, nil, string.format("%.0f %.2f %s", heading, strength, args[3] or ""))
+                end
+            else
+                local heading, strength, pinned = exports.wind:getWind()
+                if not heading then
+                    return ctx.say(p, " >  The wind is not running.")
+                end
+                local names =
+                    { "east", "north-east", "north", "north-west", "west", "south-west", "south", "south-east" }
+                local where = names[math.floor(((heading % 360) + 22.5) / 45) % 8 + 1]
+                ctx.say(
+                    p,
+                    " >  The wind blows towards %s (%.0f deg) at strength %.2f%s. /wind <heading> <strength> | auto",
+                    where,
+                    heading,
+                    strength,
+                    pinned and ", pinned" or ""
+                )
             end
         end,
     })

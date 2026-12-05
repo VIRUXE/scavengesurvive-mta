@@ -1,20 +1,22 @@
 # Toxic Cloud
 
-About once an hour a bank of poison gas forms off one edge of the map and drifts across it. You see it coming. What you do next is up to you: get out of its way, get above it, put a mask on, or shut yourself in somewhere airtight.
+About once an hour a bank of poison gas forms upwind of somewhere on the map and rides the [wind](World-and-Zones#wind) over it. You can see it coming, and the wind tells you where it is heading. What you do next is up to you: get out of its way, get above it, put a mask on, or shut yourself in somewhere airtight.
 
-<!-- shot:toxic-cloud-horizon -->
+![A toxic cloud rolling over Las Venturas towards the Bandits stadium](images/toxic-cloud-horizon.jpg)
 
 ## The cloud
 
-- About 1.3 kilometres across, yellow-green, standing on the ground like a wall. It is visible from kilometres away, and hills and buildings hide it like anything else.
-- It moves in a straight line at a jogging pace (7 m/s) and takes about 20 minutes to cross the map. It passes over any one spot in three minutes at most.
-- A new one forms 45 to 60 minutes after the last one has left the map. There is no announcement.
-- The map (`F11`) and the radar show where it is as a yellow-green patch.
-- The gas is heavy. It is at full strength up to 110 m above sea level and gone by 150 m, so a mountain or a tall roof stands clear of it. The rim is thinner than the middle.
+- It is a plume, not a disc: a large head about a kilometre across (more over water, up to about 1.3 km) and a tail that trails behind it along the path it has travelled, narrowing to less than half the head's width. The plume is about 1.5 kilometres long in light wind and about 2.4 in a strong one, a good deal more over water. It is yellow-green and stands on the ground. It is visible from kilometres away, and hills and buildings hide it like anything else.
+- It rides the [wind](World-and-Zones#wind): it travels the way the wind blows and bends as the wind turns. Its speed follows the wind's strength, from about 5.5 m/s (20 km/h) in clear weather to 11 m/s (40 km/h) in rain and sandstorms, and a quarter faster over open water. A flag, the trees or the rain leaning one way tell you where the gas is heading.
+- It forms about 4.5 kilometres upwind of its target and crosses it. About 3 in 10 clouds aim at an offshore place (the oil rigs, the freighter, the island and the other sea sites), the rest at a point on the mainland. A whole pass takes roughly 15 to 30 minutes, the slowest in calm weather.
+- Over any one spot, on the plume's axis, the gas stays above half strength for about 3 to 4.5 minutes, longest in calm weather. Towards the sides, and at the tail, it is thinner and passes sooner.
+- A new one forms 45 to 60 minutes after the last one has gone. There is no announcement.
+- Players do not see it on the map (`F11`) or the radar; only staff on duty do. Spot it by eye, and by the wind.
+- The gas is heavy and hugs the ground. Over land it lies as a layer roughly 50 to 85 metres deep (deeper in strong wind) that fills low ground; over water it is flat and thinner, about 18 to 30 metres. It thins out towards the top of the layer. High ground stands clear of it: above roughly 170 m above sea level there is none, and between about 110 m and 170 m the layer gets thinner. A roof well above its surroundings is clear too, and on an oil rig the lower decks are in the gas while the top deck is clear unless the wind is strong. The rim is thinner than the middle.
 
 Inside it the fog closes in to a few dozen metres and everything takes the gas's colour.
 
-<!-- shot:toxic-cloud-inside -->
+![Inside the cloud: the street disappears a few dozen metres ahead](images/toxic-cloud-inside.jpg)
 
 ## Poison
 
@@ -89,7 +91,7 @@ A vehicle's cabin counts like a small room:
 
 Two bars join thirst, hunger, armour and health, on top of them:
 
-- **Protection** (yellow), while you wear a mask or a cloud is on the map. It is as full as you are protected right now, mask and shelter together, so you can check a room or a car before the cloud arrives. It flashes red while you are breathing gas with less protection than a sound Gas Mask gives.
+- **Protection** (yellow), while you wear a mask or a cloud is in the air. It is as full as you are protected right now, mask and shelter together, so you can check a room or a car before the cloud arrives. It flashes red while you are breathing gas with less protection than a sound Gas Mask gives.
 - **Poison** (purple), while you have any. It fills as the poison builds and empties as it clears, flickers while you are taking more in, and flashes red from 40 %, where it starts to cost health.
 
 ## Poison Resistance
@@ -98,6 +100,6 @@ Surviving the gas builds a [skill](Skills). Every 10 % of poison you take raises
 
 ## Staff
 
-`/toxic` tells a staff member (level 4) where the cloud is; `/toxic here` forms one over them, `/toxic cross` sends one across the map and `/toxic stop` ends it. Staff on duty take no poison.
+`/toxic` tells a staff member (level 4) where the cloud is; `/toxic here` forms one over them, `/toxic cross [site]` sends one across the map or over a named offshore site, `/toxic sites` lists the sites and `/toxic stop` ends it. `/wind` shows the [wind](World-and-Zones#wind) and can pin it for a while. Staff on duty take no poison.
 
 See also [Masks](Masks), [Health](Health), [Skills](Skills) and [World & Zones](World-and-Zones).

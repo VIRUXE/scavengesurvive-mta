@@ -55,4 +55,30 @@ function geom.water(x, y)
     return sageomWaterLevel(x, y) or nil
 end
 
+-- The first surface straight down at many points in one module call (the whole batch under one world lock):
+-- points = { { x, y [, zFrom = 1000] }, ... }, each searched 1200 m down from zFrom. Answers a list in the same
+-- order, each entry { z, nx, ny, nz } or false where the ray found nothing, or nil when the world cannot tell
+-- (see geom.ready) or the call failed. Big batches block the server thread: keep them to a few hundred points.
+function geom.groundMany(points)
+    if not geom.ready() or type(sageomGroundMany) ~= "function" then
+        return nil
+    end
+    return sageomGroundMany(points, 0) or nil
+end
+
+-- The water level at many points (the module has no batched call, so this is one sageomWaterLevel each behind a
+-- single readiness check): points as for groundMany; a list of z or false where there is no water, or nil when
+-- the world cannot tell.
+function geom.waterMany(points)
+    if not geom.ready() then
+        return nil
+    end
+    local out = {}
+    for i = 1, #points do
+        local p = points[i]
+        out[i] = sageomWaterLevel(p[1], p[2]) or false
+    end
+    return out
+end
+
 return geom

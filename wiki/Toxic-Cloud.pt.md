@@ -1,20 +1,22 @@
 # Nuvem tóxica
 
-Cerca de uma vez por hora forma-se um banco de gás venenoso fora de uma das margens do mapa, que o atravessa à deriva. Vê-lo chegar. O que fazes a seguir é contigo: sair do caminho, subir acima dele, pôr uma máscara ou fechar-te num sítio estanque.
+Cerca de uma vez por hora forma-se um banco de gás venenoso a barlavento de um ponto do mapa, que o atravessa levado pelo [vento](World-and-Zones#wind). Vê-lo chegar, e o vento diz-te para onde vai. O que fazes a seguir é contigo: sair do caminho, subir acima dele, pôr uma máscara ou fechar-te num sítio estanque.
 
-<!-- shot:toxic-cloud-horizon -->
+![Uma nuvem tóxica a avançar sobre Las Venturas em direção ao estádio dos Bandits](images/toxic-cloud-horizon.jpg)
 
 ## A nuvem {#the-cloud}
 
-- Cerca de 1,3 quilómetros de largura, verde-amarelada, assente no chão como uma parede. Vê-se a quilómetros de distância, e os montes e os edifícios tapam-na como a qualquer outra coisa.
-- Desloca-se em linha reta a passo de corrida (7 m/s) e leva cerca de 20 minutos a atravessar o mapa. Passa por cima de um mesmo ponto em três minutos, no máximo.
-- Forma-se uma nova 45 a 60 minutos depois de a anterior ter saído do mapa. Não há aviso.
-- O mapa (`F11`) e o radar mostram onde está, como uma mancha verde-amarelada.
-- O gás é pesado. Tem a força toda até 110 m acima do nível do mar e desaparece aos 150 m, por isso uma montanha ou um telhado alto ficam acima dele. A orla é mais fina do que o meio.
+- É uma pluma, não um disco: uma cabeça grande, com cerca de um quilómetro de largura (mais sobre a água, até cerca de 1,3 km), e uma cauda que se arrasta atrás dela pelo caminho que percorreu, estreitando para menos de metade da largura da cabeça. A pluma tem cerca de 1,5 quilómetros de comprimento com vento fraco e cerca de 2,4 com vento forte, bastante mais sobre a água. É verde-amarelada e assente no chão. Vê-se a quilómetros de distância, e os montes e os edifícios tapam-na como a qualquer outra coisa.
+- Anda ao sabor do [vento](World-and-Zones#wind): desloca-se no sentido em que ele sopra e curva quando ele roda. A velocidade segue a força do vento, de cerca de 5,5 m/s (20 km/h) com tempo limpo a 11 m/s (40 km/h) com chuva e tempestades de areia, e um quarto mais depressa em mar aberto. Uma bandeira, as árvores ou a chuva inclinadas para o mesmo lado dizem-te para onde vai o gás.
+- Forma-se cerca de 4,5 quilómetros a barlavento do alvo e atravessa-o. Cerca de 3 em cada 10 nuvens apontam a um sítio no mar (as plataformas petrolíferas, o cargueiro, a ilha e os outros locais marítimos), as restantes a um ponto em terra. Uma passagem completa leva cerca de 15 a 30 minutos, a mais lenta com tempo calmo.
+- Por cima de um mesmo ponto, no eixo da pluma, o gás fica acima de metade da força durante cerca de 3 a 4,5 minutos, o mais longo com tempo calmo. Para os lados, e na cauda, é mais fino e passa mais cedo.
+- Forma-se uma nova 45 a 60 minutos depois de a anterior ter desaparecido. Não há aviso.
+- Os jogadores não a veem no mapa (`F11`) nem no radar; só a equipa em serviço. Descobre-a à vista, e pelo vento.
+- O gás é pesado e cola-se ao chão. Em terra forma uma camada com cerca de 50 a 85 metros de espessura (mais com vento forte) que enche o terreno baixo; sobre a água é plana e mais fina, com cerca de 18 a 30 metros. Vai rareando para o topo da camada. O terreno alto fica de fora: acima de cerca de 170 m sobre o nível do mar não há gás, e entre cerca de 110 m e 170 m a camada vai ficando mais fina. Um telhado bem acima do que o rodeia também fica livre, e numa plataforma petrolífera os conveses de baixo estão no gás e o de cima está livre, a menos que o vento seja forte. A orla é mais fina do que o meio.
 
 Lá dentro o nevoeiro fecha-se a poucas dezenas de metros e tudo toma a cor do gás.
 
-<!-- shot:toxic-cloud-inside -->
+![Dentro da nuvem: a rua desaparece poucas dezenas de metros à frente](images/toxic-cloud-inside.jpg)
 
 ## Veneno {#poison}
 
@@ -89,7 +91,7 @@ A cabina de um veículo conta como uma divisão pequena:
 
 Duas barras juntam-se à sede, à fome, ao colete e à saúde, por cima delas:
 
-- **Proteção** (amarela), enquanto tiveres uma máscara posta ou houver uma nuvem no mapa. Está tão cheia quanto estás protegido nesse momento, máscara e abrigo juntos, por isso podes pôr à prova uma divisão ou um carro antes de a nuvem chegar. Pisca a vermelho enquanto estiveres a respirar gás com menos proteção do que a de uma máscara de gás em bom estado.
+- **Proteção** (amarela), enquanto tiveres uma máscara posta ou houver uma nuvem no ar. Está tão cheia quanto estás protegido nesse momento, máscara e abrigo juntos, por isso podes pôr à prova uma divisão ou um carro antes de a nuvem chegar. Pisca a vermelho enquanto estiveres a respirar gás com menos proteção do que a de uma máscara de gás em bom estado.
 - **Veneno** (roxa), enquanto tiveres algum. Enche à medida que o veneno se acumula e esvazia à medida que passa, treme enquanto estás a apanhar mais, e pisca a vermelho a partir de 40 %, quando começa a tirar saúde.
 
 ## Resistência ao veneno {#poison-resistance}
@@ -98,6 +100,6 @@ Sobreviver ao gás desenvolve uma [competência](Skills). Cada 10 % de veneno qu
 
 ## Equipa {#staff}
 
-`/toxic` diz a um membro da equipa (nível 4) onde está a nuvem; `/toxic here` forma uma por cima dele, `/toxic cross` manda uma atravessar o mapa e `/toxic stop` acaba com ela. A equipa em serviço não apanha veneno.
+`/toxic` diz a um membro da equipa (nível 4) onde está a nuvem; `/toxic here` forma uma por cima dele, `/toxic cross [local]` manda uma atravessar o mapa ou um local marítimo à escolha, `/toxic sites` lista os locais e `/toxic stop` acaba com ela. `/wind` mostra o [vento](World-and-Zones#wind) e pode fixá-lo durante um tempo. A equipa em serviço não apanha veneno.
 
 Vê também [Máscaras](Masks), [Saúde](Health), [Competências](Skills) e [Mundo e zonas](World-and-Zones).

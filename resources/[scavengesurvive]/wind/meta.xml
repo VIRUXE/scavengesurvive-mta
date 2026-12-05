@@ -1,0 +1,14 @@
+<meta>
+    <info author="scavengesurvive-mta" type="script" name="wind" description="The wind: a slowly veering direction and a strength that follows the weather, felt by every client" version="0.1.0"/>
+    <min_mta_version server="1.6.0" client="1.6.0"/>
+    <include resource="lib"/>
+    <include resource="world"/>
+    <script src="shared/events.lua" type="shared"/>
+    <script src="server/main.lua" type="server"/>
+    <script src="client/main.lua" type="client"/>
+    <file src="shared/logic/wind.lua"/>
+    <export function="getWind" type="server"/>
+    <export function="setWind" type="server"/>
+    <export function="clearWind" type="server"/>
+    <export function="getWind" type="client"/>
+</meta>

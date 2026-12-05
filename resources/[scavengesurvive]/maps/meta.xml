@@ -17,5 +17,6 @@
     <export function="getZoneAt" type="server"/>
     <export function="getPlayerZone" type="server"/>
     <export function="getMapStats" type="server"/>
+    <export function="offshoreSites" type="server"/>
     <export function="getMapStats" type="client"/>
 </meta>

@@ -29,3 +29,5 @@ resources/\[scavengesurvive\]/crafting/recipes.json
 
 # scratch textures (ChatGPT redraws etc.), not part of the repo
 /textures/
+# written by the toxic resource on the server (its terrain grid)
+resources/\[scavengesurvive\]/toxic/terrain.bin

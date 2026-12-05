@@ -1,4 +1,5 @@
 -- luacheck: read globals setWorldProperty resetWorldProperty getTime engineRemoveShaderFromWorldTexture getCameraMatrix
+-- luacheck: globals setFoliageSolid
 -- The grid is dead: no street lamp, traffic light or neon glows, no lamp throws light on the ground, and no window is
 -- lit. Only what a player carries or burns lights the night (headlights, flashlights, fires, a Flood Light). Staff
 -- on duty (staff.duty element data) see the city lit, and any staff can switch it back on for themselves with
@@ -93,6 +94,85 @@ local DIRT_TEXTURES = {
     "ws_patchygravel",
 }
 
+-- The trees' and plants' own textures (leaves, fronds, bark), for client/blackout.fx's FOLIAGE variant: the names
+-- the vanilla vegetation models (615 .. 792, the Las Venturas palms 3505 .. 3520) gave engineGetModelTextureNames,
+-- less everything that is not a plant (that call lists a model's whole texture dictionary) and less the far LODs.
+local FOLIAGE_TEXTURES = {
+    "ashbrnch",
+    "bchamae",
+    "bcorya0",
+    "berrybush1",
+    "bfraxa1",
+    "bgleda0",
+    "bpiced1",
+    "bpinud2",
+    "bthuja1",
+    "bzelka1",
+    "cedar1",
+    "cedar2",
+    "cedarbare",
+    "cedarwee",
+    "cypress1",
+    "cypress2",
+    "elm_treegrn",
+    "elm_treegrn2",
+    "elm_treegrn4",
+    "elmdead",
+    "elmtreered",
+    "fuzzyplant256",
+    "hazelbranch",
+    "hazelbrnch",
+    "kb_balcony_ferns",
+    "kb_ivy2_256",
+    "kbplanter_plants1",
+    "kbtree3_test",
+    "kbtree4_test",
+    "locustbra",
+    "newtreed256",
+    "newtreeleaves128",
+    "newtreeleavesb128",
+    "oak2b",
+    "oakb",
+    "oakleaf1",
+    "oakleaf2",
+    "pinebranch2",
+    "pinebrnch1",
+    "pinelo128",
+    "planta256",
+    "plantc256",
+    "sjm cactus",
+    "sm_agave_1",
+    "sm_agave_2",
+    "sm_agave_bloom",
+    "sm_cactus_leaf",
+    "sm_des_bush1",
+    "sm_josh_leaf",
+    "sm_minipalm1",
+    "sm_pinetreebit",
+    "sm_redwood_branch",
+    "sprucbr",
+    "spruce1",
+    "starflower1",
+    "starflower3",
+    "starflower4",
+    "tree19mi",
+    "vegaspalm01_128",
+    "veg_largefurs05",
+    "veg_largefurs06",
+    "weeelm",
+    "yuka256",
+    "bark04s64",
+    "kbbark_test1",
+    "oakbark64",
+    "sm_bark_light",
+    "sm_josh_bark",
+    "sm_redwood_bark",
+    "sprucebark",
+    "trunk3",
+    "trunk5",
+    "veg_bevtreebase",
+}
+
 local MAX_LIGHTS = 4 -- client/blackout.fx's Light0 .. Light3
 local LIGHT_RANGE = 120 -- metres from the camera a light still counts
 local CONE = { 0.6, 0.2 } -- cosines of the half angles where a light is full and where it is gone, unless it says
@@ -107,6 +187,8 @@ local on = true
 local wanted = true -- false while /lights has the city lit for this player
 local shader
 local terrainShaders = {}
+local foliage = nil -- the FOLIAGE variant, on FOLIAGE_TEXTURES while foliageSolid
+local foliageSolid = false
 local lights = {} -- id -> { x, y, z, dx, dy, dz, radius, r, g, b, interior, dimension, full, gone }
 local lightsDirty = true
 local MAX_ROOMS = 2 -- client/blackout.fx's Room0 .. Room1
@@ -335,6 +417,25 @@ local function applyTerrainDetail(detail, macros, names)
     terrainShaders[#terrainShaders + 1] = variant
 end
 
+-- export: while on, trees and plants are drawn solid: none half faded in at its draw distance, no soft leaf edges
+-- (client/blackout.fx FOLIAGE). For what is drawn after the world against its depth (the toxic cloud), which such a
+-- tree would leave a hole of sky in. Lit as ever: the variant is the same shader.
+function setFoliageSolid(state)
+    state = state == true
+    if not foliage or state == foliageSolid then
+        return foliage ~= nil
+    end
+    foliageSolid = state
+    for _, name in ipairs(FOLIAGE_TEXTURES) do
+        if state then
+            engineApplyShaderToWorldTexture(foliage, name)
+        else
+            engineRemoveShaderFromWorldTexture(foliage, name)
+        end
+    end
+    return true
+end
+
 -- The junk car wrecks (models 3593, 3594 and the pile 13591, client/textures.lua) come in grey paint; a variant of
 -- the shader colours each from where it stands (client/blackout.fx WRECK_PAINT). The mask and the palette are made
 -- by tools/build_car_wrecks.py. Without the variant the wrecks stay grey.
@@ -378,6 +479,11 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
             end
         end
         applyWreckPaint()
+        -- (a variant among the terrain's: it takes every lighting value they take)
+        foliage = dxCreateShader("client/blackout.fx", { FOLIAGE = "1" }, -9, 0, false, "world")
+        if foliage then
+            terrainShaders[#terrainShaders + 1] = foliage
+        end
         setTimer(updateCap, 1000, 0)
         setTimer(updateLights, 250, 0)
         -- a change of interior or dimension changes which rooms count
