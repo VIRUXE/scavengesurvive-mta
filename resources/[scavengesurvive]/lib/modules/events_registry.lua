@@ -51,6 +51,7 @@ return {
     recipeCarriedSent = true,
     buildingInteractRequested = true,
     defenceBuildRequested = true,
+    defenceAdjustRequested = true,
     keypadSubmitted = true,
     keypadInstallRequested = true,
     deviceHackRequested = true,

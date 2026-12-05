@@ -37,10 +37,12 @@ Logo a seguir a construíres uma defesa (e depois da maior parte dos itens const
 
 - `LALT` (a tecla de andar) mostra o rato; o botão comprido passa a dizer *Mover* e volta a escondê-lo para poderes andar.
 - `^`, `v`, `<` e `>` movem o item 5 cm por clique (mantém o botão premido para continuar a deslocar); `L` e `R` rodam-no 2 graus.
-- O item nunca vai além de 1,5 m do sítio onde foi construído (*Demasiado longe da posição de construção original*) e não se move enquanto alguém, tu incluído, estiver a menos de 2,2 m dele (*Não é possível mover o item com jogadores por perto*; o outro jogador é avisado para se afastar). Afasta-te primeiro.
+- Uma defesa nunca vai além de 3 m do sítio onde foi construída, qualquer outro item 1,5 m (*Demasiado longe da posição de construção original*), e não se move enquanto alguém, tu incluído, estiver a menos de 2,2 m dele (*Não é possível mover o item com jogadores por perto*; o outro jogador é avisado para se afastar). Afasta-te primeiro.
 - *Concluído* ou `Enter` termina (*Ajustes concluídos*). Morrer, entrar num veículo, clicar no painel a mais de 10 m de distância, largar ou guardar um item, ou abrir o inventário também o termina, e o item fica onde está.
 
 Numa defesa, a seta amarela mostra a sua frente: o lado a partir do qual um Pé de cabra não a consegue desmontar e não se pode instalar um Motor nem um Teclado numérico. Uma Fogueira e um Poste de terreno não abrem painel.
+
+Uma defesa que construíste pode ser ajustada outra vez mais tarde: com um **Martelo** na mão, vira-te para ela a menos de 2 m, prime `F` e escolhe **Ajustar**. O painel abre-se como depois da construção, e os 3 m contam a partir do sítio onde a defesa está agora. Só a personagem que a construiu o pode fazer (*Só quem o construiu o pode ajustar*), nunca através de uma parede, e uma defesa construída antes de se registar quem a construiu não pode ser ajustada.
 
 ## Desmontar uma defesa {#taking-one-down}
 Segura um **Pé de cabra** e mantém `F` na defesa durante 10 segundos. Tens de estar atrás dela, do lado de dentro: pela frente és avisado de que só podes remover uma defesa pelo interior. Uma defesa nunca se desmonta através de uma parede: com uma entre ti e ela és avisado de que há uma parede no caminho, seja quem for que a construiu. Dois painéis deitados no mesmo sítio podem ser levantados um a um. A defesa volta a ser um item normal (e qualquer motor ou teclado nela perde-se).

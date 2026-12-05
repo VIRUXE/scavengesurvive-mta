@@ -1,12 +1,14 @@
 -- Nudging a freshly built item (upstream core/world/item-tweak.pwn, TweakItem): after a defence is built or an item
 -- constructed on the ground, its builder moves it 5 cm at a time and turns it 2 degrees at a time, never further
--- than 1.5 m from where it was built. Loose items keep the upstream 2.2 m clearance rule.
+-- than 1.5 m from where it was built (3 m for a built defence: a sheet cannot be dropped against a wall here, so it
+-- has further to go than upstream's). Loose items keep the upstream 2.2 m clearance rule.
 -- Pure geometry and layout; the server applies the steps, the client draws the pad and the arrow.
 local M = {}
 
 M.STEP = 0.05 -- metres per move click (upstream _twk_AdjustItemPos distance)
 M.TURN = 2.0 -- degrees per rotate click
 M.MAX_RANGE = 1.5 -- MAX_MOVEMENT_RANGE from the build position
+M.DEFENCE_RANGE = 3.0 -- the same for a built defence (not upstream)
 M.NO_GO = 2.2 -- NO_GO_ZONE_SIZE: no player this close to the item while it moves
 M.REACH = 10.0 -- the builder further away than this is no longer tweaking (no upstream rule; guards the request)
 
@@ -59,10 +61,11 @@ function M.apply(action, x, y, heading)
     return x - dist * math.sin(rad), y + dist * math.cos(rad), (heading + turn) % 360, dz
 end
 
--- Whether (x, y) still lies within MAX_RANGE of the build position.
-function M.inRange(x, y, ox, oy)
+-- Whether (x, y) still lies within range (MAX_RANGE unless given) of the build position.
+function M.inRange(x, y, ox, oy, range)
     local dx, dy = x - ox, y - oy
-    return (dx * dx + dy * dy) < (M.MAX_RANGE * M.MAX_RANGE)
+    range = range or M.MAX_RANGE
+    return (dx * dx + dy * dy) < (range * range)
 end
 
 -- Whether a player at (px, py, pz) stands inside the item's no-go sphere.

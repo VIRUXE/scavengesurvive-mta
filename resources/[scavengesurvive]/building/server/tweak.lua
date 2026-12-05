@@ -2,13 +2,14 @@
 -- origin, every click re-read from the row and written back as one autocommitted UPDATE (the items triggers keep
 -- world_items_pos in step), the world item re-sent to the clients that see it. The tweak ends with Done, or when
 -- the builder quits, dies, gets into a vehicle or starts anything that moves an item (hud/client/keys.lua ends it
--- before dropping, putting away or opening the inventory, as upstream's hooks did).
--- ctx = { db, net, util, defences, tweak, decodeData, toast, DEFENCE_ROW, touchesDefence }
+-- before dropping, putting away or opening the inventory, as upstream's hooks did). A tweak that moved the item
+-- logs one building.nudged when it ends, with where it stood before and after.
+-- ctx = { db, net, util, log, defences, tweak, decodeData, toast, DEFENCE_ROW, touchesDefence }
 return function(ctx)
     local db, net, util = ctx.db, ctx.net, ctx.util
     local defences, tweak = ctx.defences, ctx.tweak
     local decodeData, toast = ctx.decodeData, ctx.toast
-    local tweaks = {} -- player -> { id, uname, ox, oy, oz, arrow }
+    local tweaks = {} -- player -> { id, uname, ox, oy, oz, orz, x, y, z, rz, arrow, lift, moved }
     local M = {}
 
     local function lang(player)
@@ -47,6 +48,13 @@ return function(ctx)
             ox = row.x,
             oy = row.y,
             oz = row.z,
+            orz = row.rz,
+            x = row.x,
+            y = row.y,
+            z = row.z,
+            rz = row.rz,
+            int = row.interior or 0,
+            dim = row.dimension or 0,
             arrow = arrow == true,
             lift = arrow == true and tweak.canLift(row.type_uname),
         }
@@ -76,6 +84,24 @@ return function(ctx)
             return false
         end
         tweaks[player] = nil
+        if tw.moved then
+            ctx.log.event("building.nudged", {
+                player = isElement(player) and player or nil,
+                item_id = tw.id,
+                uname = tw.uname,
+                defence = tw.arrow,
+                from_x = tw.ox,
+                from_y = tw.oy,
+                from_z = tw.oz,
+                from_rz = tw.orz,
+                x = tw.x,
+                y = tw.y,
+                z = tw.z,
+                rz = tw.rz,
+                int = tw.int,
+                dim = tw.dim,
+            })
+        end
         if not isElement(player) then
             return true
         end
@@ -122,7 +148,8 @@ return function(ctx)
         local heading = headingOf(row, t, st)
         local nx, ny, nh, dz = tweak.apply(action, row.x, row.y, heading)
         local nz = row.z + dz
-        if not tweak.inRange(nx, ny, tw.ox, tw.oy) or not tweak.inLift(nz, tw.oz) then
+        local range = tw.arrow and tweak.DEFENCE_RANGE or tweak.MAX_RANGE
+        if not tweak.inRange(nx, ny, tw.ox, tw.oy, range) or not tweak.inLift(nz, tw.oz) then
             return toast(player, "ITEMTWKTFAR")
         end
         local nrz = ((row.rz or 0) + (nh - heading)) % 360
@@ -146,11 +173,12 @@ return function(ctx)
                     return M.commit(c.player)
                 end
                 exports.items:resendWorldItem(c.id)
+                c.tw.x, c.tw.y, c.tw.z, c.tw.rz, c.tw.moved = c.x, c.y, c.z, c.rz, true
                 if isElement(c.player) and tweaks[c.player] and tweaks[c.player].id == c.id then
                     triggerClientEvent(c.player, "itemTweakUpdated", c.player, c.id, c.x, c.y, c.z, c.heading)
                 end
             end,
-            { player = player, id = row.id, x = nx, y = ny, z = nz, heading = nh }
+            { player = player, tw = tw, id = row.id, x = nx, y = ny, z = nz, rz = nrz, heading = nh }
         )
     end
 

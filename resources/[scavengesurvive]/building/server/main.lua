@@ -155,6 +155,7 @@ local tweak = loadModule("server/tweak.lua")({
     db = db,
     net = net,
     util = util,
+    log = log,
     defences = defences,
     tweak = loadModule("shared/logic/tweak.lua"),
     decodeData = decodeData,
@@ -573,6 +574,44 @@ function tweakItem(player, itemId, pose)
     return true
 end
 
+-- The nudge pad again on a defence that already stands (not upstream, where a defence built off the mark was taken
+-- down and built again): the interaction chooser's "Adjust" entry with a Hammer in hand. Only the character that
+-- built it (state.owner) or staff on duty: anyone else could walk somebody's wall aside, so a defence from before
+-- owners were stored is nobody's to adjust. The pad starts from where the defence stands now.
+local function adjustDefence(player, itemId)
+    itemId = tonumber(itemId)
+    local cid = charId(player)
+    if not cid or heldUname(player) ~= defences.BUILD_TOOL or not itemId or tweak.isTweaking(player) then
+        return
+    end
+    db.one(DEFENCE_ROW, { itemId }, function(row, c)
+        if not row or not isElement(c.player) then
+            return
+        end
+        local t = exports.data:itemType(row.type_uname)
+        local st = t and t.defence and defences.state(decodeData(row.data))
+        if not st or not isPlayerNearDefence(c.player, row, 10.0) then
+            return
+        end
+        local px, py, pz = getElementPosition(c.player)
+        local code
+        if defenceDistance(row, t, st, px, py, pz) > 3.0 then
+            return
+        elseif behindWall(c.player, row) then
+            code = "ITEM_WALL_BLOCKED"
+        elseif movingDefences[row.id] then
+            code = "DEFMOVINGIT"
+        elseif tonumber(st.owner) ~= c.cid and not staffOnDuty(c.player) then
+            code = "DEFENCE_ADJUST_OWNER"
+        end
+        log.event("building.adjusted", defenceLine(row, { player = c.player, ok = code == nil, code = code }))
+        if code then
+            return toast(c.player, code)
+        end
+        tweak.start(c.player, row, true)
+    end, { player = player, cid = cid })
+end
+
 function finishTweak(player)
     return tweak.commit(player)
 end
@@ -750,6 +789,10 @@ end
 -- (standing up) or "horizontal" (lying flat)
 net.handler("defenceBuildRequested", function(player, itemId, pose)
     buildDefence(player, itemId, pose)
+end, { rate = 3 })
+
+net.handler("defenceAdjustRequested", function(player, itemId)
+    adjustDefence(player, itemId)
 end, { rate = 3 })
 
 net.handler("buildingInteractRequested", function(player, itemId)

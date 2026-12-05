@@ -39,10 +39,12 @@ Right after a defence is built (and after most items are constructed on the grou
 
 - `LALT` (the walk key) shows the mouse; the long button then reads *Move* and hides it again so you can walk.
 - `^`, `v`, `<` and `>` move the item 5 cm per click (hold the button to keep stepping); `L` and `R` turn it 2 degrees.
-- The item never goes further than 1.5 m from where it was built (*Too far from original build position*), and it does not move while anyone, you included, stands within 2.2 m of it (*Cannot move item with players nearby*; the other player is told to stand back). Step back first.
+- A defence never goes further than 3 m from where it was built, any other item 1.5 m (*Too far from original build position*), and it does not move while anyone, you included, stands within 2.2 m of it (*Cannot move item with players nearby*; the other player is told to stand back). Step back first.
 - *Done* or `Enter` finishes (*Tweaking finished*). Dying, getting into a vehicle, clicking the pad from more than 10 m away, dropping or putting away an item, or opening the inventory ends it as well, and the item stays where it is.
 
 On a defence the yellow arrow shows its front: the side from which a Crowbar cannot take it down and a Motor or Keypad cannot be fitted. A Campfire and a Plot Pole open no pad.
+
+A defence you built can be adjusted again later: with a **Hammer** in hand, face it within 2 m, press `F` and choose **Adjust**. The pad opens as it did after building, and the 3 m count from where the defence stands now. Only the character that built it can do this (*Only its builder can adjust this*), never through a wall, and a defence built before builders were recorded cannot be adjusted at all.
 
 ## Taking one down
 
