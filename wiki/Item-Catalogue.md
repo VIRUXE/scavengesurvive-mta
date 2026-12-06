@@ -379,14 +379,14 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/3221_drv_in_spkrs.png) | [Receiver](Receiver) | 3 |
 | ![](images/items/18977_motorcyclehelmet3.png) | [Red Motorcycle Helmet](Red-Motorcycle-Helmet) | 1 |
 | ![](images/items/11713_fireextpanel1.png) | [Red Panel](Red-Panel) | 5 |
-| ![](images/items/19941_goldbar1.png) | [Refined Metal](Refined-Metal) | 1 |
+| ![](images/items/20332_refined_metal.png) | [Refined Metal](Refined-Metal) | 1 |
 | ![](images/items/943_generator_low.png) | [Refining Machine](Refining-Machine) | 12 |
 | ![](images/items/20267_rope_coil.png) | [Rope](Rope) | 3 |
 | ![](images/items/16637_ghostgardoor.png) | [Rusty Corrugated Metal](Rusty-Corrugated-Metal) | 10 |
 | ![](images/items/20245_wheel_saloon.png) | [Saloon Wheel](Saloon-Wheel) | 5 |
 | ![](images/items/20255_wheel_saloon_flat.png) | [Saloon Wheel (Flat)](Saloon-Wheel-Flat) | 5 |
-| ![](images/items/920_y_generator.png) | [Scrap Machine](Scrap-Machine) | 12 |
-| ![](images/items/19941_goldbar1.png) | [Scrap Metal](Scrap-Metal) | 1 |
+| ![](images/items/20330_scrap_machine.png) | [Scrap Machine](Scrap-Machine) | 12 |
+| ![](images/items/20331_scrap_metal.png) | [Scrap Metal](Scrap-Metal) | 1 |
 | ![](images/items/19078_theparrot1.png) | [Sebastian](Sebastian) | 2 |
 | ![](images/items/2663_cj_bs_bag.png) | [Seeds](Seeds) | 2 |
 | ![](images/items/20001_csher_hat.png) | [Sheriff's Hat](Sheriffs-Hat) | 1 |

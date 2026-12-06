@@ -164,7 +164,6 @@
     <file src="client/icons/19920_cutsceneremote1.png"/>
     <file src="client/icons/19921_cutscenetoolbox1.png"/>
     <file src="client/icons/19932_mkwallovencabinet1.png"/>
-    <file src="client/icons/19941_goldbar1.png"/>
     <file src="client/icons/19998_cutscenelighterfl.png"/>
     <file src="client/icons/20001_csher_hat.png"/>
     <file src="client/icons/20002_lafd1_hat.png"/>
@@ -285,6 +284,9 @@
     <file src="client/icons/20321_wheel_kart_flat.png"/>
     <file src="client/icons/20322_wheel_racing_flat.png"/>
     <file src="client/icons/20327_fusebox.png"/>
+    <file src="client/icons/20330_scrap_machine.png"/>
+    <file src="client/icons/20331_scrap_metal.png"/>
+    <file src="client/icons/20332_refined_metal.png"/>
     <file src="client/icons/2034_cj_sawnoff.png"/>
     <file src="client/icons/2037_cj_pistol_ammo.png"/>
     <file src="client/icons/2038_ammo_box_s2.png"/>
@@ -797,7 +799,6 @@
     <file src="client/icons/371_gun_para.png"/>
     <file src="client/icons/372_tec9.png"/>
     <file src="client/icons/5153_stuntramp7_las2.png"/>
-    <file src="client/icons/920_y_generator.png"/>
     <file src="client/icons/936_cj_df_worktop_2.png"/>
     <file src="client/icons/943_generator_low.png"/>
     <file src="client/icons/958_cj_chip_maker.png"/>

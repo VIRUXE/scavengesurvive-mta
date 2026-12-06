@@ -338,14 +338,14 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/20297_doctor_bag.png) | [Mala de médico](Doctors-Bag) | 3 |
 | ![](images/items/2115_low_dinning_1.png) | [Mesa](Table) | 14 |
 | ![](images/items/2346_cj_hifi_table.png) | [Mesa pequena](Small-Table) | 10 |
-| ![](images/items/19941_goldbar1.png) | [Metal refinado](Refined-Metal) | 1 |
+| ![](images/items/20332_refined_metal.png) | [Metal refinado](Refined-Metal) | 1 |
 | ![](images/items/19610_microphone1.png) | [Microfone](Microphone) | 1 |
 | ![](images/items/344_molotov.png) | [Molotov vazio](Empty-Molotov) | 1 |
 | ![](images/items/20268_motor.png) | [Motor](Motor) | 2 |
 | ![](images/items/20269_starter_motor.png) | [Motor de arranque](Starter-Motor) | 2 |
 | ![](images/items/943_generator_low.png) | [Máquina de refinação](Refining-Machine) | 12 |
 | ![](images/items/20202_welder.png) | [Máquina de soldar](Welder) | 6 |
-| ![](images/items/920_y_generator.png) | [Máquina de sucata](Scrap-Machine) | 12 |
+| ![](images/items/20330_scrap_machine.png) | [Máquina de sucata](Scrap-Machine) | 12 |
 | ![](images/items/11704_bdupsmask1.png) | [Máscara de diabo](Devil-Mask) | 1 |
 | ![](images/items/19557_sexymask1.png) | [Máscara de gatinha](Pussy-Mask) | 1 |
 | ![](images/items/19472_gasmask01.png) | [Máscara de gás](Gas-Mask) | 1 |
@@ -414,7 +414,7 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/2180_med_office5_desk_3.png) | [Secretária](Desk) | 14 |
 | ![](images/items/2663_cj_bs_bag.png) | [Sementes](Seeds) | 2 |
 | ![](images/items/327_gun_boxwee.png) | [Sensor de movimento](Motion-Sensor) | 1 |
-| ![](images/items/19941_goldbar1.png) | [Sucata](Scrap-Metal) | 1 |
+| ![](images/items/20331_scrap_metal.png) | [Sucata](Scrap-Metal) | 1 |
 | ![](images/items/20272_tnt.png) | [TNT](TNT) | 2 |
 | ![](images/items/20285_tnt_trip.png) | [TNT com fio de tropeçar](Trip-Mine-TNT) | 2 |
 | ![](images/items/20284_tnt_timer.png) | [TNT com temporizador](Timed-TNT) | 2 |
