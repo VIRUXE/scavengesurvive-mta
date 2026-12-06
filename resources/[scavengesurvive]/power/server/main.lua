@@ -2,7 +2,7 @@
 -- the feed, which Generator (if any) powers a site's inlet through an Extension Cord, comes from items
 -- (server/generators.lua, setFeed). A site is lit while both hold; every client is sent the state
 -- (mainsStateChanged) and lights the room. A pull of the lever is told to items (mainsLeverChanged) so the
--- Generator's load follows it.
+-- Generator's load follows it, and a site going lit or dark to whoever runs off it (mainsLitChanged: cinema).
 local db = assert(loadstring(exports.lib:getModule("db"), "=lib/db.lua"))()
 local net = assert(loadstring(exports.lib:getModule("net"), "=lib/net.lua"))()
 local log = assert(loadstring(exports.lib:getModule("log"), "=lib/log.lua"))()
@@ -22,6 +22,15 @@ local feed = {} -- site id -> the Generator item id feeding it
 
 local function isLit(id)
     return lever[id] == true and feed[id] ~= nil
+end
+
+-- a site whose light changed is told to the resources that run off it
+local function litChanged(id, was)
+    local lit = isLit(id)
+    if was ~= lit then
+        triggerEvent("mainsLitChanged", resourceRoot, id, lit)
+    end
+    return was ~= lit
 end
 
 local function snapshot()
@@ -49,7 +58,7 @@ function setFeed(siteId, generatorId)
     local was = isLit(siteId)
     feed[siteId] = gen
     log.event("power.feedChanged", { site_id = siteId, generator_id = gen, lit = isLit(siteId) })
-    if was ~= isLit(siteId) then
+    if litChanged(siteId, was) then
         broadcast()
     end
     return true
@@ -117,6 +126,7 @@ net.handler("mainsLeverPulled", function(player, siteId)
         return
     end
     local on = not lever[s.id]
+    local was = isLit(s.id)
     lever[s.id] = on or nil
     db.exec(
         "INSERT INTO power_sites (id, lever_on) VALUES (?, ?) ON DUPLICATE KEY UPDATE lever_on = VALUES(lever_on)",
@@ -138,6 +148,7 @@ net.handler("mainsLeverPulled", function(player, siteId)
     setElementRotation(player, 0, 0, (360 - math.deg(math.atan2(b[1] - x, b[2] - y))) % 360, "default", true)
     setPedAnimation(player, "BOMBER", "BOM_Plant_In", 450, false, false, true, false)
     triggerEvent("mainsLeverChanged", resourceRoot, s.id, on)
+    litChanged(s.id, was)
     broadcast()
 end, { rate = 3 })
 
