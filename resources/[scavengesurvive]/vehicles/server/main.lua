@@ -126,6 +126,7 @@ local bodySrv -- Bobcat salvage part installation
 local lugSrv -- threading the lug nuts to take a wheel off or fit one
 local gasSrv -- server/gasbottles.lua, built with it
 local towSrv -- server/towing.lua: tow bars and ropes
+local radioSrv -- server/radio.lua: the vehicle's radio set (exports radioState, radioWrite)
 
 local rope
 do
@@ -148,7 +149,7 @@ local SELECT_VEHICLES = "SELECT v.id, v.spawn_id, v.type_uname, v.model, v.x, v.
     .. "v.carmour, v.gas_bottles, v.key_code, v.keypad_code, "
     .. "v.trailer_id, v.towbar, v.rope_tow_id, v.left_spawn, "
     .. "v.battery, v.battery_since, v.battery_state, v.battery_capacity, v.starter, "
-    .. "v.starter_state, v.sunk, v.last_used_at, "
+    .. "v.starter_state, v.sunk, v.last_used_at, v.radio, "
     .. "c.id AS container_id, g.id AS glovebox_id, "
     .. "s.x AS spawn_x, s.y AS spawn_y, s.z AS spawn_z, s.rz AS spawn_rz FROM vehicles v "
     .. "LEFT JOIN containers c ON c.owner_vehicle_id = v.id AND c.kind = 'vehicle' "
@@ -690,6 +691,9 @@ local function create(row, fresh)
     gasSrv.load(v, row.gas_bottles)
     towSrv.load(v, row)
     bodySrv.restore(v, info[v]) -- body parts fitted by hand and not yet tightened
+    if radioSrv then
+        radioSrv.load(v, row) -- the radio set's kind and settings, published for the clients
+    end
 
     -- If the vehicle has trunk capacity but no container row yet, create one
     local vt = exports.data:vehicleType(row.type_uname)
@@ -1224,6 +1228,9 @@ local function tickSimulation()
     for v, inf in pairs(info) do
         if isElement(v) then
             bodySrv.scan(v, inf) -- a body part a crash knocked off drops as an item
+            if radioSrv then
+                radioSrv.powerCheck(v, inf) -- the radio set's power (key, engine, battery, bay) republished on change
+            end
         end
         if isElement(v) and inf.bay and getVehicleOverrideLights(v) == 0 then
             -- override 0 is GTA's own: it lights the headlights at night by itself, battery or not. The headlights of a
@@ -1257,8 +1264,13 @@ local function tickSimulation()
             end
         end
         if isElement(v) and inf.bay and batteryConnected(inf) and inf.acc and not getVehicleEngineState(v) then
-            -- the key left in ACC with the engine off drains the battery on top of any headlights
-            inf.battery, inf.batterySince = battery.accDrain(batteryLevel(inf), 1.0, inf.batteryCapacity), unixNow()
+            -- the key left in ACC with the engine off drains the battery on top of any headlights, more with the
+            -- radio playing
+            local level = battery.accDrain(batteryLevel(inf), 1.0, inf.batteryCapacity)
+            if radioSrv and radioSrv.isOn(inf) then
+                level = battery.radioDrain(level, 1.0, inf.batteryCapacity)
+            end
+            inf.battery, inf.batterySince = level, unixNow()
             publishBattery(v, inf)
         end
         if isElement(v) and getVehicleEngineState(v) then
@@ -1560,6 +1572,9 @@ local function setAcc(v, inf, on)
     end
     inf.acc = on
     setElementData(v, "vehicles.acc", on, "broadcast", "deny")
+    if radioSrv then
+        radioSrv.powerCheck(v, inf)
+    end
 end
 
 net.handler("accessoryToggleRequested", function(player)
@@ -4571,6 +4586,21 @@ function respawnAll()
         end
     end)
     return true
+end
+
+-- server/radio.lua: the vehicle's radio set
+do
+    local f = fileOpen("server/radio.lua", true)
+    local src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    radioSrv = assert(loadstring(src, "=vehicles/radio_server.lua"))()({
+        db = db,
+        util = util,
+        batteryLevel = batteryLevel,
+        infoOf = function(v)
+            return info[v]
+        end,
+    })
 end
 
 -- Shares the roadside action/cancellation lifecycle; the item and saved panel change commit together.

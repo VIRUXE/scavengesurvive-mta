@@ -54,6 +54,7 @@ addEvent("parachuteSpent", true)
 addEvent("heldItemThrown", true) -- a Grenade, Tear Gas, Molotov or Remote Bomb in hand thrown: the GTA weapon id
 addEvent("vendingGlassHit", true)
 addEvent("itemGroundMeasured", true)
+addEvent("radioSettingChanged", true) -- handled by radio: the inventory row's Turn on/off of a carried radio
 
 -- server to client / client-local
 addEvent("inventorySynced", true)

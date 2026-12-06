@@ -127,7 +127,6 @@ CREATE TABLE IF NOT EXISTS `characters` (
   `rz` float NOT NULL DEFAULT 0,
   `interior` tinyint(4) NOT NULL DEFAULT 0,
   `dimension` int(11) NOT NULL DEFAULT 0,
-  `radio_freq` float NOT NULL DEFAULT 98.12,
   `chat_mode` tinyint(4) NOT NULL DEFAULT 0,
   `inventory_container_id` int(11) DEFAULT NULL,
   `spawned_at` datetime NOT NULL DEFAULT current_timestamp(),
@@ -567,6 +566,7 @@ CREATE TABLE IF NOT EXISTS `vehicles` (
   `damage` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`damage`)),
   `carmour` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`carmour`)),
   `gas_bottles` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`gas_bottles`)),
+  `radio` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`radio`)),
   `left_spawn` tinyint(1) NOT NULL DEFAULT 0,
   `last_used_at` datetime DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
@@ -583,9 +583,9 @@ CREATE TABLE IF NOT EXISTS `vehicles` (
   KEY `ix_vehicles_spawn` (`spawn_id`),
   KEY `fk_vehicles_trailer` (`trailer_id`),
   KEY `fk_vehicles_rope_tow` (`rope_tow_id`),
+  CONSTRAINT `fk_vehicles_rope_tow` FOREIGN KEY (`rope_tow_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_vehicles_spawn` FOREIGN KEY (`spawn_id`) REFERENCES `vehicle_spawns` (`id`) ON DELETE SET NULL,
-  CONSTRAINT `fk_vehicles_trailer` FOREIGN KEY (`trailer_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL,
-  CONSTRAINT `fk_vehicles_rope_tow` FOREIGN KEY (`rope_tow_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL
+  CONSTRAINT `fk_vehicles_trailer` FOREIGN KEY (`trailer_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `weapon_cache_points` (
@@ -2825,6 +2825,22 @@ BEGIN
         JSON_OBJECT('removed', CAST(v_removed AS SIGNED), 'created', CAST(v_rows AS SIGNED)) AS payload;
     END IF;
   END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `radio_drain`(IN p_rows LONGTEXT)
+BEGIN
+  DECLARE v_rows INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  UPDATE items i
+    JOIN JSON_TABLE(p_rows, '$[*]' COLUMNS (
+      id INT PATH '$.id', o LONGTEXT PATH '$.o', d LONGTEXT PATH '$.d')) j ON j.id = i.id
+    SET i.data = j.d
+    WHERE i.type_uname IN ('Boombox', 'FieldRadio', 'Radio', 'SatellitePhone') AND IFNULL(i.data, '') = j.o;
+  SET v_rows = ROW_COUNT();
+  COMMIT;
+  SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('drained', CAST(v_rows AS SIGNED)) AS payload;
 END//
 
 CREATE OR REPLACE PROCEDURE `replay_chunks`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3))

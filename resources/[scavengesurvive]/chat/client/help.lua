@@ -21,7 +21,7 @@ local PAD, MENU_W, BUTTON_H, BUTTON_GAP, FOOT_H = 12, 210, 34, 5, 44
 local YELLOW, WHITE, GREY = { 255, 200, 60 }, { 255, 255, 255 }, { 170, 170, 170 }
 local TIP_COLOUR, WARN_COLOUR = { 120, 225, 120 }, { 255, 120, 95 }
 local SELECTED, NORMAL = "FFFFC83C", "FFFFFFFF"
--- keys the help names that are not item binds: the chat key, and the vehicle radio that chat binds itself to R
+-- keys the help names that are not item binds: the radio, which the radio resource binds itself to R
 local FIXED_KEYS = { radio = "r" }
 -- hud's default item keys (hud/client/keys.lua DEFAULTS): putaway stays unbound on purpose (hud answers Y itself,
 -- MTA's team chat holds the key), so an unbound command shows its default

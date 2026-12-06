@@ -8,8 +8,11 @@
 -- Rhino, the Hunter, the Hydra) read their weapon's heat here too: f.s.heat is its share of the scale, nil in a
 -- vehicle with no weapon, and their designs make room for a temperature gauge and an overheat caption.
 -- A design is `function(kit) return { top = <canvas y of its top edge>, draw = function(f) end } end`; f is the
--- frame built in M.draw. The skill notice moves above `top` while a dashboard shows.
+-- frame built in M.draw. The skill notice moves above `top` while a dashboard shows, and so do ui's action text and
+-- help tip and items' goggle battery line (the bottomSafeY export). Every design with a vehicle radio (radio
+-- resource devices.DESIGN_KIND) draws the set's face right of its cluster (kit.radioFit, L.radio).
 -- ctx = { canvas, c, logic, load }.
+-- luacheck: globals bottomSafeY radioFaceShown
 return function(ctx)
     local canvas, c, logic = ctx.canvas, ctx.c, ctx.logic
     local M = {}
@@ -93,6 +96,37 @@ return function(ctx)
     for _, lamp in ipairs(logic.LAMPS) do
         LAMP[lamp.key] = lamp
     end
+
+    -- The radio face (the vehicle's set, radio resource devices.lua kinds): a design places it right of its cluster,
+    -- mirroring the ignition barrel on the left, and shifts the whole left so that it stays centred. Room for it in
+    -- canvas units at 4:3: the barrel's centre stays right of IGN_CLEAR (clear of the watch's ellipse, hud
+    -- watch.GEOMETRY, with a unit to spare) and the right end left of RIGHT_CLEAR (clear of the skill bars' names
+    -- and the vehicle name: the edge the armed panels already keep). A wider screen adds its extra half width to
+    -- both. A face that does not fit gets narrower down to MIN; past that the design is drawn smaller (its top
+    -- edge only goes down).
+    local FACE = { GAP = 3, W = 40, MIN = 20, H = 31, IGN_CLEAR = 117, RIGHT_CLEAR = 485 }
+    local RADIO_FACE = {
+        CLASSIC_BODY = tocolor(30, 18, 16, 250),
+        IVORY_LIT = { 236, 228, 200 },
+        IVORY_DARK = { 96, 94, 88 },
+        PRINT = tocolor(34, 28, 24, 255),
+        CASSETTE = tocolor(34, 34, 38, 255),
+        REEL = tocolor(70, 70, 76, 255),
+        SPORTS_INK = { 120, 200, 255 },
+        CB_BODY = tocolor(58, 60, 62, 252),
+        LED_RED = { 255, 44, 30 },
+        LED_BACK = tocolor(22, 4, 4, 255),
+        MARINE_BODY = tocolor(16, 20, 30, 252),
+        MARINE_BACK = tocolor(40, 26, 6, 255),
+        MARINE_INK = { 255, 176, 40 },
+        AIR_BODY = tocolor(40, 44, 48, 252),
+        DISPATCH_BODY = tocolor(20, 22, 26, 252),
+        DISPATCH_RED = { 220, 30, 30 },
+        DISPATCH_BLUE = { 40, 80, 230 },
+        SIGNAL = { 0x33, 0xFF, 0x33 },
+    }
+    local faceHit = nil -- where the face was drawn last, in pixels: { x1, y1, x2, y2, at, ref }
+    local drawnTop, drawnAt = nil, 0 -- the top edge of the dashboard drawn last, and when (bottomSafeY)
 
     local performance = nil -- { kind = "crank" | "stall", code, vehicle, start }
     local preview = nil -- dashboardPreview overrides of the vehicle's state
@@ -555,7 +589,7 @@ return function(ctx)
 
         -- the parking brake symbol: a ring with an exclamation mark in it, a bracket of an arc either side
         local function brakeIcon(cx, cy, col)
-            local function arc(r, from, to)
+            local function bow(r, from, to)
                 local steps = 5
                 for i = 0, steps - 1 do
                     local a1 = math.rad(from + (to - from) * i / steps)
@@ -570,9 +604,9 @@ return function(ctx)
                     )
                 end
             end
-            arc(3.2, 0, 360)
-            arc(5.6, 130, 230)
-            arc(5.6, -50, 50)
+            bow(3.2, 0, 360)
+            bow(5.6, 130, 230)
+            bow(5.6, -50, 50)
             rect(cx - 0.4, cy - 1.8, 0.8, 2.2, col)
             rect(cx - 0.4, cy + 0.9, 0.8, 0.8, col)
         end
@@ -1107,6 +1141,222 @@ return function(ctx)
             end
         end
 
+        -- four signal bars rising left to right in the box (x, y, w, h), as many lit as the quality 0 .. 1 earns;
+        -- none lit when the quality is not known (the radio resource is not running)
+        local function signalBars(x, y, w, h, quality, lit, glow)
+            local pitch = w / 4
+            for i = 1, 4 do
+                local bh = h * (0.25 + 0.75 * i / 4)
+                local on = lit and quality and quality >= (i - 0.5) / 4
+                rect(
+                    x + (i - 1) * pitch,
+                    y + h - bh,
+                    pitch * 0.62,
+                    bh,
+                    on and rgba(RADIO_FACE.SIGNAL, 255 * glow) or P.UNLIT_LAMP
+                )
+            end
+        end
+
+        -- the frequency as the face prints it: two decimals where there is room, one where not
+        local function freqLabel(r, w)
+            local fmt = w >= 30 and "%.2f" or "%.1f"
+            return r.freq and string.format(fmt, r.freq) or "--.-"
+        end
+
+        -- letter height for `s` to fit `width` units in font 1, at most `most`
+        local function fitLy(s, width, most)
+            return math.min(most, width / (#s * 6.2))
+        end
+
+        local function lamp(x, y, r, on, rgb, glow)
+            if on then
+                disc(x, y, r * 2, rgba(rgb, 40 * glow))
+                disc(x, y, r, rgba(rgb, 255 * math.max(0.5, glow)))
+            else
+                disc(x, y, r, P.UNLIT_LAMP)
+            end
+        end
+
+        -- a digit window: `back` behind the frequency in `rgb`, lit with the set
+        local function readout(x, y, w, h, back, rgb, r, lit, glow)
+            rect(x - 0.4, y - 0.4, w + 0.8, h + 0.8, P.CHROME_DARK)
+            rect(x, y, w, h, back)
+            if lit then
+                local s = freqLabel(r, w)
+                text(s, x + w / 2, y + h / 2, rgba(rgb, 255 * glow), fitLy(s, w - 2, h / 13))
+            end
+        end
+
+        -- a plain plate with a lighter rim and a bright top lip (the panel part without its corner screws)
+        local function panelPlate(x, y, w, h, plate)
+            rect(x - 1, y - 1, w + 2, h + 2, P.HOOD_RIM)
+            rect(x, y, w, h, plate or P.HOOD)
+            rect(x, y - 1, w, 0.5, P.HOOD_EDGE)
+        end
+
+        -- Each family's face in the box (x, y, w, h). r = f.radio (see radioOf); lit: the set is on and has power.
+        local FACES = {}
+
+        -- the classic's: an ivory dial window with a needle sliding along the band, a pilot lamp, two knobs and
+        -- the green tuning eye between them that opens with the signal
+        function FACES.classic(x, y, w, h, r, lit, glow)
+            rect(x - 1.4, y - 1.4, w + 2.8, h + 2.8, P.CHROME)
+            rect(x - 0.5, y - 0.5, w + 1, h + 1, P.CHROME_DARK)
+            rect(x, y, w, h, RADIO_FACE.CLASSIC_BODY)
+            local wx, wy, ww, wh = x + 2.2, y + 2.4, w - 4.4, h * 0.42
+            rect(wx, wy, ww, wh, blend(lit and glow or 0, RADIO_FACE.IVORY_LIT, RADIO_FACE.IVORY_DARK))
+            local band = ww - 3
+            for i = 0, 10 do
+                local tx = wx + 1.5 + band * i / 10
+                stroke(tx, wy + wh, tx, wy + wh - (i % 5 == 0 and 2.6 or 1.4), RADIO_FACE.PRINT, 0.4)
+            end
+            if w >= 30 then
+                text("88", wx + 3, wy + 3, RADIO_FACE.PRINT, 0.3)
+                text("98", wx + ww / 2, wy + 3, RADIO_FACE.PRINT, 0.3)
+                text("108", wx + ww - 3.4, wy + 3, RADIO_FACE.PRINT, 0.3)
+            end
+            local share = r.freq and (r.freq - 87.5) / 20.5 or 0
+            local nx = wx + 1.5 + band * math.max(0, math.min(1, share))
+            rect(nx - 0.45, wy, 0.9, wh, rgba(lit and P.NEEDLE_LIT or P.NEEDLE_DARK, 255))
+            lamp(x + w - 2.4, y + h * 0.42 + 4.6, 0.8, lit, P.AMBER, glow)
+            local ky, kr = y + h - 7.4, math.min(4.4, w * 0.17)
+            for _, kx in ipairs({ x + kr + 1.4, x + w - kr - 1.4 }) do
+                disc(kx, ky, kr, P.CHROME)
+                disc(kx, ky, kr * 0.6, P.CHROME_DARK)
+            end
+            local q, er = lit and (r.quality or 0) or 0, math.min(2.6, w * 0.1)
+            disc(x + w / 2, ky, er, P.CHROME_DARK)
+            disc(x + w / 2, ky, er - 0.6, lit and rgba(RADIO_FACE.SIGNAL, 60 + 195 * q * glow) or P.UNLIT_LAMP)
+            disc(x + w / 2, ky, (er - 0.6) * (1 - 0.8 * q), P.FACE) -- the eye closes as the signal firms up
+        end
+
+        -- the standard car's: a cassette deck, its door with the two reels, a small green LCD under it with the
+        -- frequency and the signal, a row of buttons and the power LED
+        function FACES.standard(x, y, w, h, r, lit, glow)
+            panelPlate(x, y, w, h)
+            local dy, dh = y + 2.2, h * 0.34
+            rect(x + 2, dy, w - 4, dh, RADIO_FACE.CASSETTE)
+            rect(x + w * 0.22, dy + dh * 0.3, w * 0.56, dh * 0.4, P.FACE)
+            for _, rx in ipairs({ x + w * 0.36, x + w * 0.64 }) do
+                disc(rx, dy + dh / 2, dh * 0.17, RADIO_FACE.REEL)
+            end
+            local ly, lh = y + h * 0.47, h * 0.28
+            local lw = w >= 30 and w - 13 or w - 4
+            readout(x + 2, ly, lw, lh, P.LCD_BACK, P.LCD_INK, r, lit, glow)
+            local by = y + h - 4.2
+            if w >= 30 then
+                signalBars(x + w - 9.5, ly + 1, 7.5, lh - 2, r.quality, lit, glow)
+                for i = 0, 3 do
+                    rect(x + 6 + i * (w - 10) / 4, by - 1, (w - 10) / 4 - 1, 2.2, P.CHROME_DARK)
+                end
+            else
+                signalBars(x + 6, by - 1.8, w - 9, 3.6, r.quality, lit, glow) -- no room for the buttons
+            end
+            lamp(x + 3, by, 0.8, lit, P.GREEN, glow)
+        end
+
+        -- the sports car's: a digital head unit, one wide blue display with the band, the frequency and the signal,
+        -- a volume knob beside it where there is room, the power LED
+        function FACES.sports(x, y, w, h, r, lit, glow)
+            rect(x - 0.8, y - 0.8, w + 1.6, h + 1.6, P.CHROME_DARK)
+            rect(x, y, w, h, P.FACE)
+            local knob = w >= 34
+            local dx = knob and x + 11 or x + 2
+            local dw = (x + w - 2) - dx
+            rect(dx, y + 3, dw, h - 9, P.LCD_BACK)
+            local ink2 = rgba(RADIO_FACE.SPORTS_INK, 255 * glow)
+            if lit then
+                text("FM", dx + 3, y + 5.6, ink2, 0.3, 2)
+                local s = freqLabel(r, dw)
+                text(s, dx + dw / 2, y + 3 + (h - 9) * 0.6, ink2, fitLy(s, dw - 2, 0.62))
+            end
+            signalBars(dx + dw - 7.5, y + 4.2, 6, 3.6, r.quality, lit, glow)
+            if knob then
+                disc(x + 5.5, y + h / 2 - 2, 4.2, P.CHROME_DARK)
+                disc(x + 5.5, y + h / 2 - 2, 3.4, P.HOOD)
+                stroke(
+                    x + 5.5,
+                    y + h / 2 - 5,
+                    x + 5.5,
+                    y + h / 2 - 3.6,
+                    ink(lit and glow or 0, RADIO_FACE.SPORTS_INK),
+                    0.5
+                )
+            end
+            lamp(x + w / 2, y + h - 3, 0.8, lit, RADIO_FACE.SPORTS_INK, glow)
+        end
+
+        -- the CB set: a grey box, red LED digits, an S-meter whose needle reads the signal, RX and TX lamps
+        function FACES.cb(x, y, w, h, r, lit, glow)
+            rect(x - 1, y - 1, w + 2, h + 2, P.HOOD_RIM)
+            rect(x, y, w, h, RADIO_FACE.CB_BODY)
+            readout(x + 2, y + 2.4, w - 4, h * 0.3, RADIO_FACE.LED_BACK, RADIO_FACE.LED_RED, r, lit, glow)
+            local mcx, mcy, mr = x + w / 2, y + h - 3, math.min(9, w * 0.3)
+            rect(mcx - mr - 1, mcy - mr - 1, 2 * mr + 2, mr + 1.6, blend(lit and glow or 0, P.LIT_INK, P.UNLIT_INK))
+            arc(mcx, mcy, 60, 0, 1, mr - 1, P.FACE, 0.5)
+            arc(mcx, mcy, 60, 0.7, 1, mr - 1, ink(lit and glow or 0, P.RED), 0.8)
+            needleAt(mcx, mcy, 60, lit and (r.quality or 0) or 0, mr - 1.2, 0, 0.5, lit, { 20, 20, 20 })
+            text("S", mcx, mcy - 2.2, P.FACE, 0.3, 2)
+            lamp(x + 2.6, y + h - 3, 0.8, lit, P.GREEN, glow)
+            lamp(x + w - 2.6, y + h - 3, 0.8, lit and r.transmitting, P.RED, glow)
+        end
+
+        -- the marine VHF: an amber LCD with the frequency, the signal and VHF printed over it, the red channel 16 key
+        function FACES.marine(x, y, w, h, r, lit, glow)
+            rect(x - 1, y - 1, w + 2, h + 2, P.HOOD_RIM)
+            rect(x, y, w, h, RADIO_FACE.MARINE_BODY)
+            text("VHF", x + w / 2, y + 3.4, ink(lit and glow or 0), 0.3, 2)
+            local ly, lh = y + 6, h * 0.42
+            rect(x + 2, ly, w - 4, lh, RADIO_FACE.MARINE_BACK)
+            if lit then
+                local s = freqLabel(r, w - 4)
+                local col = rgba(RADIO_FACE.MARINE_INK, 255 * glow)
+                text(s, x + w / 2, ly + lh * 0.42, col, fitLy(s, w - 6, lh / 13))
+            end
+            signalBars(x + w - 9, ly + lh - 3.6, 6, 3, r.quality, lit, glow)
+            local by = y + h - 4.4
+            rect(x + 2.4, by - 1.6, 6, 3.4, tocolor(150, 24, 20, 255))
+            if w >= 26 then
+                text("16", x + 5.4, by + 0.1, rgba(P.LIT_INK, 220), 0.3)
+            end
+            lamp(x + w - 3, by, 0.8, lit and r.transmitting, P.RED, glow)
+        end
+
+        -- the comms panel of an aircraft or a tank: COM over an amber digit window, the signal, a TX caption
+        function FACES.air(x, y, w, h, r, lit, glow)
+            panelPlate(x, y, w, h, RADIO_FACE.AIR_BODY)
+            text("COM", x + 6, y + 3.6, ink(lit and glow or 0), 0.3, 2)
+            signalBars(x + w - 9, y + 2, 6, 3.4, r.quality, lit, glow)
+            readout(x + 2, y + 6.6, w - 4, h * 0.34, P.FACE, P.AMBER, r, lit, glow)
+            caption(x + 2.4, y + h - 9.4, w - 4.8, 6.4, "TX", lit and r.transmitting, P.RED, glow)
+        end
+
+        -- the dispatch set: a light bar of red and blue over a green LCD, the signal and the TX lamp
+        function FACES.dispatch(x, y, w, h, r, lit, glow)
+            rect(x - 1, y - 1, w + 2, h + 2, P.HOOD_RIM)
+            rect(x, y, w, h, RADIO_FACE.DISPATCH_BODY)
+            rect(x + 2, y + 2, w / 2 - 2, 2.2, ink(lit and glow or 0, RADIO_FACE.DISPATCH_RED))
+            rect(x + w / 2, y + 2, w / 2 - 2, 2.2, ink(lit and glow or 0, RADIO_FACE.DISPATCH_BLUE))
+            text(w >= 34 and "DISPATCH" or "PD", x + w / 2, y + 7, ink(lit and glow or 0), 0.28, 2)
+            readout(x + 2, y + 10, w - 4, h * 0.3, P.LCD_BACK, P.LCD_INK, r, lit, glow)
+            signalBars(x + 2.4, y + h - 6.4, 7, 4, r.quality, lit, glow)
+            lamp(x + w - 3, y + h - 4, 0.9, lit and r.transmitting, P.RED, glow)
+        end
+
+        -- The vehicle's radio as a face of `family` ("classic" | "standard" | "sports" | "cb" | "marine" | "air";
+        -- a dispatch vehicle's set shows its own whatever the design) in the box (x, y, w, h): the frequency, the
+        -- on light and the signal, lit like the lamps (the panel powered) and only while the set is on. Clicking it
+        -- with the cursor up opens the set's panel (see the onClientClick handler).
+        local function radio(family, x, y, w, h, f)
+            local r = f.radio
+            local face = FACES[r.kind == "dispatch" and "dispatch" or family] or FACES.standard
+            local lit = f.powered and r.on and f.glow > 0 or false
+            face(x, y, w, h, r, lit, lit and f.glow or 0)
+            faceHit = { px(x), py(y), px(x + w), py(y + h), getTickCount(), r.ref }
+        end
+
+        L.radio = radio
         L.revs, L.segments = revs, segments
         L.heat, L.heatLamp = heat, heatLamp
         L.panel, L.airspeed, L.altimeter, L.climb, L.gyro = panel, airspeed, altimeter, climb, gyro
@@ -1118,7 +1368,29 @@ return function(ctx)
         return L
     end
 
+    -- Where a design with a radio face draws it, and at what scale: ign is the x of its ignition barrel's centre
+    -- and right the x of its right edge, both in the design's units before any shift; K its natural scale.
+    -- Returns { K, shift, x, w, h }: the scale and shift for its layout, the face's left edge and width (its height
+    -- is h, standing on the design's bottom edge like the barrel's plate). The face takes FACE.W where the screen
+    -- has room, narrows down to FACE.MIN where not, and below that the design shrinks to fit (FACE note above).
+    local canvasHalf = c.sw / c.s / 2 -- 320 at 4:3, about 427 at 16:9
+    local function radioFit(ign, right, K)
+        local leftOff = FACE.IGN_CLEAR - 640 / 2 - (canvasHalf - 320) -- screen offsets from the middle
+        local rightOff = FACE.RIGHT_CLEAR - 640 / 2 + (canvasHalf - 320)
+        local base = right + FACE.GAP - ign -- barrel centre to the face's left edge
+        local w = math.min(FACE.W, (rightOff - leftOff) / K - base)
+        if w < FACE.MIN then
+            w = FACE.MIN
+            K = (rightOff - leftOff) / (base + w)
+        end
+        local left, faceRight = ign - (IGN_TICK_R + 3), right + FACE.GAP + w
+        local centred = 320 - (left + faceRight) / 2
+        local lo, hi = leftOff / K - (ign - 320), rightOff / K - (faceRight - 320)
+        return { K = K, shift = math.max(lo, math.min(hi, centred)), x = right + FACE.GAP, w = w, h = FACE.H }
+    end
+
     local kit = { logic = logic, P = P, layout = layout, ink = ink, blend = blend, rgba = rgba, ease = ease }
+    kit.radioFit = radioFit
     local designs = {}
     for _, name in ipairs(DESIGNS) do
         designs[name] = ctx.load("client/dashboards/" .. name .. ".lua", "=hud/dashboards/" .. name .. ".lua")(kit)
@@ -1139,6 +1411,108 @@ return function(ctx)
         return design and design.top or nil
     end
 
+    local function radioRunning()
+        local res = getResourceFromName("radio")
+        return res and getResourceState(res) == "running"
+    end
+
+    -- the radio resource's activeState, asked at most every ACTIVE_MS (the face is drawn every frame)
+    local ACTIVE_MS = 250
+    local activeCache, activeAt = false, nil
+    local function activeRadio()
+        local now = getTickCount()
+        if activeAt and now - activeAt < ACTIVE_MS then
+            return activeCache
+        end
+        activeAt = now
+        activeCache = false
+        if radioRunning() then
+            local ok, st = pcall(function()
+                return exports.radio:activeState()
+            end)
+            activeCache = ok and type(st) == "table" and st or false
+        end
+        return activeCache
+    end
+
+    -- What the radio face shows (f.radio): { ref, kind, on, freq, quality, station, transmitting }. From the radio
+    -- resource's activeState when the driver's active radio is this vehicle's (with the signal), else from the
+    -- vehicles.radio element data the vehicles server publishes (no signal known). The dev preview's `radio`
+    -- table is laid over it.
+    local function radioOf(vehicle, s)
+        local id = tonumber(getElementData(vehicle, "vehicles.id"))
+        local ref = id and ("vehicle:" .. id) or nil
+        local pub = getElementData(vehicle, "vehicles.radio")
+        pub = type(pub) == "table" and pub or {}
+        local r = { ref = ref, kind = pub.kind, on = pub.on == true or pub.on == 1, freq = tonumber(pub.freq) }
+        if ref then
+            local st = activeRadio()
+            if st and st.ref == ref then
+                r.kind = st.kind or r.kind
+                r.on = st.on == true or st.on == 1
+                r.freq = tonumber(st.freq) or r.freq
+                r.quality = tonumber(st.quality)
+                r.station = st.station
+                r.transmitting = st.transmitting == true
+            end
+        end
+        if type(s.radio) == "table" then
+            for k, v in pairs(s.radio) do
+                r[k] = v
+            end
+        end
+        return r
+    end
+
+    -- a ui list or dialog is open (the inventory, a menu, a question): a click on the face is theirs
+    local function uiBusy()
+        local res = getResourceFromName("ui")
+        if not res or getResourceState(res) ~= "running" then
+            return false
+        end
+        local ok, busy = pcall(function()
+            return exports.ui:listIsOpen() == true or exports.ui:dialogIsOpen() == true
+        end)
+        return ok and busy
+    end
+
+    -- a click on the radio face with the cursor up opens the vehicle's radio panel (not while a ui list or dialog
+    -- is open over it)
+    addEventHandler("onClientClick", root, function(button, state, x, y)
+        local hit = faceHit
+        if button ~= "left" or state ~= "down" or not hit or not hit[6] or not isCursorShowing() then
+            return
+        end
+        if getTickCount() - hit[5] > 250 or x < hit[1] or x > hit[3] or y < hit[2] or y > hit[4] then
+            return
+        end
+        if uiBusy() then
+            return
+        end
+        if radioRunning() then
+            pcall(function()
+                exports.radio:panelOpen(hit[6])
+            end)
+        end
+    end)
+
+    -- export: the canvas y of the top of whatever holds the bottom centre of the screen: the dashboard's top edge
+    -- while one is drawn for this driver (M.top of the vehicle's design), 480 otherwise. ui's action text and help
+    -- tip and items' goggle battery line end above it.
+    function bottomSafeY()
+        if drawnTop and getTickCount() - drawnAt < 250 then
+            return drawnTop
+        end
+        return 480
+    end
+
+    -- export: the driver's dashboard is showing its radio face (drawn this last quarter second): the radio
+    -- resource's own readout stays hidden then, so the set shows in one place. A passenger, or a driver of a design
+    -- with no face (motorbike, scooter, quad, even with a dispatch set), gets false.
+    function radioFaceShown()
+        return faceHit ~= nil and getTickCount() - faceHit[5] < 250
+    end
+
     -- the dashboard of `vehicle` (vt: its data vehicle type) for its driver; every frame
     function M.draw(vehicle, vt)
         local design = designOf(vt)
@@ -1146,6 +1520,7 @@ return function(ctx)
             return
         end
         local now = getTickCount()
+        drawnTop, drawnAt = design.top, now
         local dt = lastTick and math.max(0, math.min(100, now - lastTick)) or 0
         lastTick = now
         local fresh = track(vehicle)
@@ -1210,12 +1585,14 @@ return function(ctx)
             keyPos = pos,
             keyAngle = keyAngle,
             ign = ignitionOf(vehicle, s, now, dt),
+            radio = radioOf(vehicle, s),
         })
     end
 
     -- dev preview: overrides (a table of state fields: battery, bay, engine, acc, lights, locked, health, fuel,
     -- maxFuel, kmh, rpmShare, pitch, roll, heading, altitude, climb, rotor, gearDown, heat (the weapon's, 0 .. 1; only
-    -- an armed vehicle's dashboard shows it), and design = the name of a
+    -- an armed vehicle's dashboard shows it), radio = { on, freq, quality, kind, transmitting } over what the radio
+    -- face shows (kind "dispatch" shows the dispatch set), and design = the name of a
     -- design to show instead of the vehicle's own) replace the vehicle's own until cleared with false (nil keeps
     -- them); kind "crank" | "stall" with a code plays that performance on the vehicle driven, as if vehicles had
     -- sent it. The ignition: ignition = 0 intact | 1 hotwired | 2 forced | false (no lock), hasKey = true | false,

@@ -6,7 +6,9 @@ return function(kit)
 
     local K, BOTTOM = 1.45, 474
     local X, Y, W, H = 214, 430, 212, 48
-    local L = kit.layout(K, BOTTOM, Y + H)
+    -- the radio face right of the cluster, the whole shifted to stay centred (kit.radioFit)
+    local FIT = kit.radioFit(X - 20, X + W + 1, K)
+    local L = kit.layout(FIT.K, BOTTOM, Y + H, FIT.shift)
     local DIAL_R, DIAL_CY = 21, Y + 24.5
     local LOG_CX, TACHO_CX = X + 27, X + W - 27
     local FUEL_CY, FUEL_R = Y + 26, 11
@@ -61,7 +63,8 @@ return function(kit)
         L.small(320, FUEL_CY, FUEL_R, 55, f.shown.fuel, "E", "F", "FUEL", 0.125, f)
         L.telltales(f, TELLTALES, TELL_X, TELL_Y)
         L.ignition(f, X - 20, Y + H - 17.5)
+        L.radio("marine", FIT.x, Y + H - 17.5 - FIT.h / 2, FIT.w, FIT.h, f)
     end
 
-    return { top = BOTTOM - H * K, draw = draw }
+    return { top = BOTTOM - H * FIT.K, draw = draw }
 end

@@ -118,6 +118,14 @@ return {
     ["generator.started"] = { label = "Started a generator", color = "#e0c040", group = "world" },
     ["generator.stopped"] = { label = "Stopped a generator", color = "#e0c040", group = "world" },
     ["power.leverPulled"] = { label = "Pulled a power lever", color = "#e0c040", group = "world" },
+    -- radios
+    ["radio.powerToggled"] = { label = "Switched a {device} radio", color = "#e0c040", group = "world" },
+    ["radio.tuned"] = { label = "Tuned a radio to {freq}", color = "#e0c040", group = "world" },
+    ["radio.settingChanged"] = { label = "Set a radio's {key}", color = "#e0c040", group = "world" },
+    ["radio.batteryMoved"] = { label = "Radio battery: {action}", color = "#e0c040", group = "world" },
+    ["radio.broadcastStarted"] = { label = "Started broadcasting on {freq}", color = "#e0c040", group = "world" },
+    ["radio.broadcastStopped"] = { label = "Stopped broadcasting", color = "#e0c040", group = "world" },
+    ["radio.transmitRefused"] = { label = "Radio refused: {code}", color = "#d0d0d0", group = "chat" },
     -- talk and staff
     ["chat.messageSent"] = { label = "[{mode}] {text}", color = "#d0d0d0", group = "chat" },
     ["staff.actionTaken"] = { label = "Staff {action} by {actor}", color = "#ff80c0", group = "staff" },

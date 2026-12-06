@@ -61,8 +61,8 @@ local NUTS = "Click a nut and hold the mouse button to turn it. Do all %d nuts."
 -- the intro's own callouts (the others are upstream's TUTOR* texts), by step id
 local CALLOUTS = {
     BARS = "Above your health: thirst (blue) and hunger (green). A low bar pulses; when it flashes red you start losing health. A worn vest adds a grey armour bar. In the toxic cloud, a yellow bar shows your mask's protection and a purple one the poison.",
-    CHAT = "Press [T] to talk. You start in global chat, which every player reads. /l <message> reaches only players within 40 m, /r <message> your radio frequency. Typed alone, /g, /l or /r changes where [T] talks.",
-    RADIO = "Your radio frequency is on the watch. /freq <87.5-108> tunes it, and players on the same frequency hear your /r. /radio, or [R] in a car, opens the radio.",
+    CHAT = "Press [T] to talk. You start in global chat, which every player reads. /l <message> reaches only players within 40 m, /r <message> goes out over a radio you carry. Typed alone, /g, /l or /r changes where [T] talks.",
+    RADIO = "Radio chat needs a radio: find one, fit a Tool Battery and switch it on. /radio or [R] opens it to tune (87.5-108). Players on the same frequency and within its reach get your /r. Most vehicles have a radio of their own.",
     HELP = "Lost? Type /help any time: it explains the basics, the keys and the commands. /recipes lists what you can craft.",
 }
 -- lang:end
@@ -183,7 +183,7 @@ local function targetOf(step, c, sw, sh)
         local x1 = canvas.x(c, t.x - 2, "right")
         local y1 = canvas.y(c, t.y - 2)
         return { x = x1, y = y1, w = canvas.len(c, t.w + 4), h = canvas.y(c, h.y + h.h + 2) - y1 }
-    elseif step == "CHAT" or step == "HELP" then
+    elseif step == "CHAT" or step == "RADIO" or step == "HELP" then
         return chatRect(sw, sh)
     elseif step == "TUTORKEYSPR" then
         -- the key list, right-aligned at x 618 from y 120 (hud drawKeyActions); a couple of lines' worth
@@ -273,11 +273,11 @@ local function drawStep(index, c, sw, sh)
     local box = textBox(c, text .. "\n" .. index .. "/" .. #STEPS)
     local gap = canvas.len(c, GAP)
     local bx, by, ax, ay, tx, ty
-    if key == "TUTORWATCHI" or key == "RADIO" then
+    if key == "TUTORWATCHI" then
         -- above the watch (the help tip sits to its right)
         bx, by = target.x, target.y - gap - box.h
         ax, ay, tx, ty = bx + box.w / 2, by + box.h, target.x + target.w / 2, target.y
-    elseif key == "CHAT" or key == "HELP" then
+    elseif key == "CHAT" or key == "RADIO" or key == "HELP" then
         -- to the right of the chat box, level with its top lines
         bx, by = target.x + target.w + gap, target.y
         ax, ay, tx, ty = bx, by + box.h / 2, target.x + target.w, by + box.h / 2

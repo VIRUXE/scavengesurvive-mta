@@ -117,6 +117,7 @@ M.BUTTON_LABELS = {
 --                                         -- at a trailer), "grind" (an Angle Grinder at a trailer), "welder" (empty
 --                                         -- hands at a Welder), "gas" / "gasoff" (empty hands at gas lying by a
 --                                         -- Welder); F then does only that
+--   radio,                                -- the player has a radio of their own (radio activeState): "Open radio"
 --   supports = { [capability] = true },   -- eat, drink, openbag, wearbag, special, holster, reload, unload, give,
 --                                         -- removebag, uncuff, trunk, repair, engine, lights, doors, radio
 -- }
@@ -152,7 +153,9 @@ function M.lines(ctx, keys)
         if ctx.handbrake then
             add("handbrake", tr("(Tap) Handbrake"), "handbrake")
         end
-        add("radio", ctx.held and ctx.held.isWeapon and tr("(Hold) Open radio") or tr("Open radio"), "radio")
+        if ctx.radio then
+            add("radio", ctx.held and ctx.held.isWeapon and tr("(Hold) Open radio") or tr("Open radio"), "radio")
+        end
         -- not an upstream line: its trailer key (KEY_ACTION, vehicle/trailer.pwn) went unlisted
         if ctx.hitch then
             add("hitch", ctx.hitch == "unhitch" and tr("Unhitch trailer") or tr("Hitch trailer"))
@@ -331,6 +334,9 @@ function M.lines(ctx, keys)
         if ctx.hasBag then
             add("drop", tr("Remove bag"), "removebag")
         end
+        if ctx.radio then
+            add("radio", tr("Open radio"), "radio")
+        end
         return out
     end
     if h.uname == "Crowbar" and ctx.crowbarTarget then
@@ -366,6 +372,10 @@ function M.lines(ctx, keys)
         add("drop", tr("Drop item"))
     end
     add("inventory", tr("Open inventory"))
+    -- R opens the radio (radio resource); with a reloadable gun in hand R reloads, so it is held instead
+    if ctx.radio then
+        add("radio", h.isWeapon and tr("(Hold) Open radio") or tr("Open radio"), "radio")
+    end
     return out
 end
 

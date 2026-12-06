@@ -105,7 +105,6 @@ local state = {
     brightness = 0,
     combatUntil = 0, -- getTickCount() until which the watch is red (combatWindowChanged from character)
     hitch = false, -- "hitch" / "unhitch": the trailer line while driving (trailerHitchHintChanged from vehicles)
-    frequency = watch.DEFAULT_FREQUENCY,
     chatMode = 0,
     keys = {},
     hidden = false, -- setHidden(true): the dev studio wants clean screenshots
@@ -216,10 +215,23 @@ addEventHandler("trailerHitchHintChanged", localPlayer, function(hint)
     state.hitch = hint or false
 end)
 
-addEventHandler("chatRadioChanged", root, function(freq, mode)
-    state.frequency = tonumber(freq) or state.frequency
+-- chat's mode (0 local, 1 global, 2 radio, 3 admin) for the voice indicator, sent on every change and spawn
+addEventHandler("chatModeChanged", root, function(mode)
     state.chatMode = tonumber(mode) or state.chatMode or 0
 end)
+
+-- whether the player has a radio of their own (radio resource), asked at most twice a second: the key hint
+-- "Open radio" is listed only then
+local radioCache, radioCheckedAt = false, 0
+local function hasRadio()
+    local now = getTickCount()
+    if now - radioCheckedAt >= 500 then
+        radioCheckedAt = now
+        local res = getResourceFromName("radio")
+        radioCache = res and getResourceState(res) == "running" and exports.radio:activeState() ~= false or false
+    end
+    return radioCache
+end
 
 addEventHandler("deathScreenShown", root, function(show)
     state.dead = show
@@ -949,6 +961,7 @@ local function drawKeyActions(driver)
                 and not getPedOccupiedVehicle(localPlayer)
                 and (getElementData(localPlayer, "items.torch") and "on" or "off")
             or false,
+        radio = hasRadio(),
         supports = SUPPORTS,
     }, state.keys)
     if (#choices > 1 or (#choices == 1 and not choices[1].item)) and #lines > 0 then
@@ -1050,18 +1063,6 @@ local function drawWatch(vehicle)
         anchor = "left",
         outline = 1,
     })
-    draw.text({
-        text = watch.frequency(state.frequency),
-        x = G.cx,
-        y = G.freqY,
-        font = 2,
-        lx = 0.3,
-        ly = 1.5,
-        colour = colour,
-        align = "center",
-        anchor = "left",
-        outline = 1,
-    })
 end
 
 local function drawVehiclePanel(vehicle)
@@ -1087,7 +1088,7 @@ addEventHandler("onClientRender", root, function()
     local vehicle = getPedOccupiedVehicle(localPlayer)
     local driver = vehicle and getVehicleOccupant(vehicle, 0) == localPlayer or false
     -- duty staff have frozen stats, so no survival or skill bars, no skill notice, no low-HP darkness, and no watch
-    -- (bearing, clock, radio frequency)
+    -- (bearing, clock)
     local onDuty = getElementData(localPlayer, "staff.duty") == true
     -- no needs or skill bars while a defence is being set either: the building tweak pad sits where they are, and a
     -- carmour defence's ghost aimed at a vehicle wants a clear view
@@ -1131,7 +1132,7 @@ addEventHandler("onClientRender", root, function()
     voiceClient.render()
 end)
 
--- export: a reloadable firearm is in hand (chat holds R to open the radio then, a tap reloads)
+-- export: a reloadable firearm is in hand (radio holds R to open the radio then, a tap reloads)
 function holdingReloadable()
     local held = state.held
     return held and held.category == "weapon" and held.calibre ~= nil and not held.liquid and true or false

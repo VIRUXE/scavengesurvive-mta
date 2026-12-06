@@ -36,7 +36,7 @@ addEvent("vehicleBayMenuShown", true)
 addEvent("characterStatsSynced", true)
 addEvent("deathScreenShown", true)
 addEvent("heldItemChanged", true)
-addEvent("chatRadioChanged", true)
+addEvent("chatModeChanged", true) -- sent by chat: the player's chat mode, for the voice indicator
 addEvent("chatVoiceBlocked", true)
 addEvent("voiceAudienceChanged", true)
 addEvent("combatWindowChanged", true)

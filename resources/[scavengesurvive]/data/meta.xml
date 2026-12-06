@@ -37,6 +37,7 @@
     <export function="itemType" type="shared"/>
     <export function="itemTypes" type="shared"/>
     <export function="lootTable" type="shared"/>
+    <export function="lootLimits" type="shared"/>
     <export function="calibreBleed" type="shared"/>
     <export function="calibreName" type="shared"/>
     <export function="ammoTypesForCalibre" type="shared"/>

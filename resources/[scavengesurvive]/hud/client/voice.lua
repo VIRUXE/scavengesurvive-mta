@@ -98,6 +98,20 @@ return function(ctx)
         end
     end)
 
+    -- the top of the radio's own readout (radio client/hud.lua, left above the watch) while it shows, asked at most
+    -- twice a second, so the list ends above it; nil when it is not shown
+    local readoutTop, readoutCheckedAt = nil, 0
+    local function radioReadoutTop()
+        local now = getTickCount()
+        if now - readoutCheckedAt >= 500 then
+            readoutCheckedAt = now
+            local res = getResourceFromName("radio")
+            local st = res and getResourceState(res) == "running" and exports.radio:activeState()
+            readoutTop = type(st) == "table" and st.on and voiceLogic.RADIO_READOUT_TOP or nil
+        end
+        return readoutTop
+    end
+
     -- Helper to draw outlined text for maximum legibility against any GTA background
     local function drawOutlinedText(text, x, y, scaleX, scaleY, font, colour)
         dxDrawText(text, x - 1, y, x - 1, y, BLACK, scaleX, scaleY, font)
@@ -199,7 +213,7 @@ return function(ctx)
 
         local hudState = getState()
         local hasIndicator = localPlayerTalking
-        local indicatorTitle = voiceLogic.indicatorTitle(hudState.chatMode or 0, hudState.frequency, listeners)
+        local indicatorTitle = voiceLogic.indicatorTitle(hudState.chatMode or 0, listeners)
         local unheard = listeners == 0
 
         -- Determine the maximum width to keep all rows in the block cleanly aligned
@@ -214,7 +228,7 @@ return function(ctx)
             maxRowW = math.max(maxRowW, padPx * 3 + iconPx + textW)
         end
 
-        local startYUnits = voiceLogic.blockGeometry(#speakers, hasIndicator)
+        local startYUnits = voiceLogic.blockGeometry(#speakers, hasIndicator, radioReadoutTop())
         local curYUnits = startYUnits
         local px = canvas.x(c, voiceLogic.LAYOUT.x, "left")
 

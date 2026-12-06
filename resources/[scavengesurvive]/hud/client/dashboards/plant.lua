@@ -7,7 +7,9 @@ return function(kit)
 
     local K, BOTTOM = 1.45, 474
     local X, Y, W, H = 260, 426, 120, 48
-    local L = kit.layout(K, BOTTOM, Y + H)
+    -- the radio face right of the cluster, the whole shifted to stay centred (kit.radioFit)
+    local FIT = kit.radioFit(X - 20, X + W + 1, K)
+    local L = kit.layout(FIT.K, BOTTOM, Y + H, FIT.shift)
     local DIAL_CX, DIAL_CY, DIAL_R, SWEEP = X + 30, Y + 27, 18.5, 120
     local TUBE_X, TUBE_Y, TUBE_W, TUBE_H = X + 62, Y + 12, 8, 28
     local LAMP_X = { X + 89, X + 106 }
@@ -67,7 +69,8 @@ return function(kit)
             L.telltales(f, keys, LAMP_X, LAMP_Y[row])
         end
         L.ignition(f, X - 20, Y + H - 17.5)
+        L.radio("cb", FIT.x, Y + H - 17.5 - FIT.h / 2, FIT.w, FIT.h, f)
     end
 
-    return { top = BOTTOM - H * K, draw = draw }
+    return { top = BOTTOM - H * FIT.K, draw = draw }
 end

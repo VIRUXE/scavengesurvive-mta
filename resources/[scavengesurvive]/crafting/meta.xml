@@ -283,10 +283,15 @@
     <file src="client/icons/20320_wheel_tractor_flat.png"/>
     <file src="client/icons/20321_wheel_kart_flat.png"/>
     <file src="client/icons/20322_wheel_racing_flat.png"/>
+    <file src="client/icons/20326_manual_lockpick_kit.png"/>
     <file src="client/icons/20327_fusebox.png"/>
     <file src="client/icons/20330_scrap_machine.png"/>
     <file src="client/icons/20331_scrap_metal.png"/>
     <file src="client/icons/20332_refined_metal.png"/>
+    <file src="client/icons/20334_small_bag.png"/>
+    <file src="client/icons/20335_walkie_talkie.png"/>
+    <file src="client/icons/20336_field_radio.png"/>
+    <file src="client/icons/20337_sat_phone.png"/>
     <file src="client/icons/2034_cj_sawnoff.png"/>
     <file src="client/icons/2037_cj_pistol_ammo.png"/>
     <file src="client/icons/2038_ammo_box_s2.png"/>
@@ -329,6 +334,7 @@
     <file src="client/icons/21017_sentinel_door_lr_ok.png"/>
     <file src="client/icons/21018_sentinel_door_lr_dam.png"/>
     <file src="client/icons/21019_sentinel_door_rr_ok.png"/>
+    <file src="client/icons/2101_med_hi_fi_3.png"/>
     <file src="client/icons/21020_sentinel_door_rr_dam.png"/>
     <file src="client/icons/21021_sentinel_bump_front_ok.png"/>
     <file src="client/icons/21022_sentinel_bump_front_dam.png"/>
@@ -727,6 +733,7 @@
     <file src="client/icons/21414_copcarvg_bump_rear_dam.png"/>
     <file src="client/icons/2180_med_office5_desk_3.png"/>
     <file src="client/icons/2203_plant_pot_1.png"/>
+    <file src="client/icons/2226_low_hi_fi_3.png"/>
     <file src="client/icons/2346_cj_hifi_table.png"/>
     <file src="client/icons/2601_cj_juice_can.png"/>
     <file src="client/icons/2663_cj_bs_bag.png"/>
@@ -741,7 +748,6 @@
     <file src="client/icons/2922_kmb_keypad.png"/>
     <file src="client/icons/2937_kmb_plank.png"/>
     <file src="client/icons/2953_kmb_paper_code.png"/>
-    <file src="client/icons/2966_mobile1993b.png"/>
     <file src="client/icons/2967_mobile1993a.png"/>
     <file src="client/icons/2969_level_ammobox.png"/>
     <file src="client/icons/2976_green_gloop.png"/>
@@ -796,8 +802,11 @@
     <file src="client/icons/365_spraycan.png"/>
     <file src="client/icons/366_fire_ex.png"/>
     <file src="client/icons/367_camera.png"/>
+    <file src="client/icons/368_nvgoggles.png"/>
+    <file src="client/icons/369_irgoggles.png"/>
     <file src="client/icons/371_gun_para.png"/>
     <file src="client/icons/372_tec9.png"/>
+    <file src="client/icons/3876_sf_roofmast.png"/>
     <file src="client/icons/5153_stuntramp7_las2.png"/>
     <file src="client/icons/936_cj_df_worktop_2.png"/>
     <file src="client/icons/943_generator_low.png"/>

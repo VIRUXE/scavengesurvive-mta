@@ -7,7 +7,9 @@ return function(kit)
 
     local K, BOTTOM = 1.45, 474
     local X, Y, W, H = 206, 426, 228, 48
-    local L = kit.layout(K, BOTTOM, Y + H)
+    -- the radio face right of the cluster, the whole shifted to stay centred (kit.radioFit)
+    local FIT = kit.radioFit(X - 20, X + W + 1, K)
+    local L = kit.layout(FIT.K, BOTTOM, Y + H, FIT.shift)
     local R, CY, PITCH = 15, Y + 28, 33
     local CX = { X + 20, X + 20 + PITCH, X + 20 + 2 * PITCH, X + 20 + 3 * PITCH, X + 20 + 4 * PITCH }
     local SIDE = X + 171
@@ -44,7 +46,8 @@ return function(kit)
         local bulb = f.shot and f.shot.bulb
         L.caption(SIDE + 18, Y + 36, 35, 7.5, "GEAR", f.powered and (s.gearDown or bulb) or false, P.GREEN, f.glow)
         L.ignition(f, X - 20, Y + H - 17.5)
+        L.radio("air", FIT.x, Y + H - 17.5 - FIT.h / 2, FIT.w, FIT.h, f)
     end
 
-    return { top = BOTTOM - H * K, draw = draw }
+    return { top = BOTTOM - H * FIT.K, draw = draw }
 end

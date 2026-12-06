@@ -79,6 +79,19 @@ return function(ctx)
         return tonumber(getElementData(localPlayer, "items.eyesBattery")) or 0
     end
 
+    -- the canvas y the battery line must end above: hud's bottomSafeY (480, or the driver's dashboard top while
+    -- one shows); 480 while hud is not running. Asked once a frame, from draw.
+    local function bottomSafeY()
+        local res = getResourceFromName("hud")
+        if not res or getResourceState(res) ~= "running" then
+            return 480
+        end
+        local ok, y = pcall(function()
+            return exports.hud:bottomSafeY()
+        end)
+        return ok and tonumber(y) or 480
+    end
+
     local function draw()
         if mode == "normal" or not shader then
             return
@@ -105,12 +118,13 @@ return function(ctx)
         dxDrawImage(0, 0, sw, sh, shader)
         local s = sh / 480
         local colour = left <= goggles.LOW and tocolor(255, 90, 60, 220) or tocolor(200, 255, 200, 170)
+        local bottom = math.min(430, bottomSafeY() - 4) -- canvas y 418 .. 430, moved up above a dashboard
         dxDrawText(
             lang.format("Battery %d%%", left),
             0,
-            sh - 62 * s,
+            (bottom - 12) * s,
             sw,
-            sh - 50 * s,
+            bottom * s,
             colour,
             0.7 * s,
             "default-bold",

@@ -53,11 +53,33 @@ function roll.styleWheel(uname, rng)
     return "Wheel" .. roll.WHEEL_STYLES[1][1]
 end
 
--- The entries that pass their weight roll; `exclude` (a set of unames, optional) leaves types out.
+-- An entry's serverLimit above 0 is the most of that type the server holds at once (the Satellite Phone). `live`
+-- is how many exist, set by the server from the items table (roll.setLive) and counted up here as rolls take one,
+-- so a batch cannot pass the limit between two counts.
+local live = {}
+
+function roll.setLive(counts)
+    live = counts or {}
+end
+
+local function atLimit(e)
+    local limit = e.serverLimit or 0
+    return limit > 0 and (live[e.uname] or 0) >= limit
+end
+
+local function took(e)
+    if (e.serverLimit or 0) > 0 then
+        live[e.uname] = (live[e.uname] or 0) + 1
+    end
+    return e.uname
+end
+
+-- The entries that pass their weight roll; `exclude` (a set of unames, optional) leaves types out, and so does a
+-- type at its server limit.
 function roll.sampleList(entries, rng, exclude)
     local out = {}
     for _, e in ipairs(entries) do
-        if not (exclude and exclude[e.uname]) and rng() * 100 < e.weight then
+        if not (exclude and exclude[e.uname]) and not atLimit(e) and rng() * 100 < e.weight then
             out[#out + 1] = e
         end
     end
@@ -182,7 +204,7 @@ function roll.pick(tbl, size, spawnWeight, mult, rng, exclude, factor)
         end
         if rng() * 100 <= spawnWeight * mult then -- upstream: skip when frandom(100) > weight * mult
             local idx = roll.choose(sample, rng, factor)
-            out[#out + 1] = roll.styleWheel(sample[idx].uname, rng)
+            out[#out + 1] = roll.styleWheel(took(sample[idx]), rng)
             table.remove(sample, idx)
         end
     end
@@ -196,7 +218,7 @@ function roll.fill(tbl, count, rng)
     for _ = 1, count do
         local sample = roll.sampleList(tbl.entries, rng)
         if #sample > 0 then
-            out[#out + 1] = roll.styleWheel(sample[math.floor(rng() * #sample) + 1].uname, rng)
+            out[#out + 1] = roll.styleWheel(took(sample[math.floor(rng() * #sample) + 1]), rng)
         end
     end
     return out

@@ -72,6 +72,9 @@
     <export function="isArmoured" type="server"/>
     <export function="hasCarmourSlots" type="server"/>
     <export function="getGasBottles" type="server"/>
+    <!-- server/radio.lua: the vehicle's radio set, for the radio resource -->
+    <export function="radioState" type="server"/>
+    <export function="radioWrite" type="server"/>
     <export function="hasBatteryBay" type="client"/>
     <export function="bayStates" type="client"/>
     <export function="bayMenuLabels" type="client"/>
