@@ -1479,4 +1479,9 @@ return {
     ["whoever finds this, I decided to go to a friends"] = "quien encuentre esto, decidí ir a casa de un amigo",
     yes = "sí",
     ["you have it"] = "lo tienes",
+    ["Admin chat"] = "Chat de admin",
+    ["Global chat"] = "Chat global",
+    ["Local chat"] = "Chat local",
+    ["Radio chat"] = "Chat de radio",
+    ["Radio chat %.2f"] = "Chat de radio %.2f",
 }

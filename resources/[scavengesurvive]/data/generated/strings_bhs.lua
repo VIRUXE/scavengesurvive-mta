@@ -1413,4 +1413,9 @@ return {
     ["Get out of the vehicle first"] = "Prvo izađi iz vozila",
     ["Stand beside the wheel with the Tyre Wrench"] = "Stani pored kotača s ključem za kotače",
     ["Wheel work is unavailable; try again shortly"] = "Rad na kotačima trenutno nije moguć; pokušaj ponovo uskoro",
+    ["Admin chat"] = "Admin chat",
+    ["Global chat"] = "Globalni chat",
+    ["Local chat"] = "Lokalni chat",
+    ["Radio chat"] = "Radio chat",
+    ["Radio chat %.2f"] = "Radio chat %.2f",
 }

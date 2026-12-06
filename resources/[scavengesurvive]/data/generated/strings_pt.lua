@@ -1559,4 +1559,9 @@ return {
     Volume = "Volume",
     ["You need a radio that is switched on to do that"] = "Precisas de um rádio ligado para fazer isso",
     ["You need a Tool Battery in your hands or inventory"] = "Precisas de uma Bateria de ferramenta nas mãos ou no inventário",
+    ["Admin chat"] = "Chat de admin",
+    ["Global chat"] = "Chat global",
+    ["Local chat"] = "Chat local",
+    ["Radio chat"] = "Chat de rádio",
+    ["Radio chat %.2f"] = "Chat de rádio %.2f",
 }

@@ -514,6 +514,11 @@ net.handler("chatModeRequested", function(p, mode)
     end
 end, { rate = 5 })
 
+-- A client whose chat script has just started (a restart of this resource) missed the last chatModeChanged.
+net.handler("chatModeQueried", function(p)
+    triggerClientEvent(p, "chatModeChanged", p, get(p).mode)
+end, { rate = 5 })
+
 -- The mode always starts global (the frequency is the radio's own, on the device).
 addEventHandler("characterSpawned", root, function(charId)
     local st = get(source)

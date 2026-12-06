@@ -1,6 +1,6 @@
 # Chat
 
-Prime `T` (a tecla de chat do MTA) para escreveres. O modo em que estás decide quem lê cada linha que envias. O modo rádio precisa de um [rádio](Radio) ligado e com energia. Os comandos estão em [Comandos](Commands).
+Prime `T` (a tecla de chat do MTA) para escreveres. O modo em que estás decide quem lê cada linha que envias. O modo aparece por baixo da caixa de chat assim que prémes `T`, e pisca outra vez sempre que muda. O modo rádio precisa de um [rádio](Radio) ligado e com energia. Os comandos estão em [Comandos](Commands).
 
 ## Modos {#modes}
 | Modo | Mudar para ele / enviar uma linha | Quem lê | Aspeto |

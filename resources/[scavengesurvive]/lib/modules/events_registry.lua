@@ -175,6 +175,7 @@ return {
     dumpsterLidsRequested = true,
     dumpsterLidsChanged = true,
     chatModeRequested = true,
+    chatModeQueried = true,
     radioDevicesRequested = true,
     radioSettingChanged = true,
     radioBatteryMoved = true,

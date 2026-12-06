@@ -1477,4 +1477,9 @@ return {
     ["whoever finds this, I decided to go to a friends"] = "tam, kas šo atradīs: es nolēmu aiziet pie drauga",
     yes = "jā",
     ["you have it"] = "tev ir",
+    ["Admin chat"] = "Admina čats",
+    ["Global chat"] = "Globālais čats",
+    ["Local chat"] = "Vietējais čats",
+    ["Radio chat"] = "Radio čats",
+    ["Radio chat %.2f"] = "Radio čats %.2f",
 }
