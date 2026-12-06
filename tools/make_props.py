@@ -3334,6 +3334,13 @@ PROPS_TABLE = [
     {"name": "emp_phone", "id": 20295, "dist": 50, "sources": with_triggers(EMP_TEXTURES), "build": lambda ctx, k="phone", s=with_triggers(EMP_TEXTURES): build_emp(ctx, k, s)},
 ]
 
+# Props modelled by hand outside this tool (Blender scenes under work/): their DFF, COL and TXD are committed in
+# prop_models/files as delivered, and only their manifest rows come from here. Never built or retextured by a run.
+PREBUILT = [
+    # the drive-in's 35 mm projector (work/drvin-projhut, scripts/build.py), on the plinth of drvin_projhut
+    {"name": "film_projector", "id": 20333, "dist": 100},
+]
+
 
 def prop_sources(prop):
     """(source TXD, texture) per material: a row's `sources`, or its one `source` with each of its `textures`."""
@@ -3355,7 +3362,7 @@ def render_props() -> str:
     from tools.make_bags import props_rows as bag_rows
     from tools.stock_wheels import props_rows as wheel_rows
     from tools.vanilla_props import COPIES
-    entries = PROPS_TABLE + [dict(id=p["model"], name=p["asset"], dist=80, prop_txd="bobcat_parts") for p in PARTS] + COPIES + props_rows() + wheel_rows() + bag_rows()
+    entries = PROPS_TABLE + PREBUILT + [dict(id=p["model"], name=p["asset"], dist=80, prop_txd="bobcat_parts") for p in PARTS] + COPIES + props_rows() + wheel_rows() + bag_rows()
     def extra(p):  # a vanilla model whose physical properties it takes, IDE flags it is drawn with
         return "".join(f", {k} = {p[k]}" for k in ("parent", "ideFlags") if p.get(k) is not None)
 

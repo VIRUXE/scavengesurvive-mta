@@ -26,6 +26,9 @@
     <file src="files/ce_farmxref.txd"/>
     <file src="files/ce_oldhut1.dff"/>
     <file src="files/ce_oldhut1.col"/>
+    <file src="files/con_drivein.txd"/>
+    <file src="files/drvin_projhut.dff"/>
+    <file src="files/drvin_projhut.col"/>
     <file src="files/wreck_paint.dds"/>
     <file src="files/wreck_palette.png"/>
     <file src="shared/logic/features.lua"/>
