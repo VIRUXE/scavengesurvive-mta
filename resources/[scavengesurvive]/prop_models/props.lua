@@ -83,6 +83,8 @@ return {
     [20220] = { dff = "bobcat_bump_rear_ok", txd = "bobcat_parts", dist = 80 },
     [20221] = { dff = "bobcat_bump_rear_dam", txd = "bobcat_parts", dist = 80 },
     [20222] = { dff = "wheel", txd = "wheel", dist = 80 },
+    [20336] = { dff = "field_radio", txd = "field_radio", dist = 60 },
+    [20337] = { dff = "sat_phone", txd = "sat_phone", dist = 40 },
     [20223] = { dff = "snack_phatchips", txd = "snack_phatchips", dist = 40 },
     [20224] = { dff = "snack_cheesypuffs", txd = "snack_cheesypuffs", dist = 40 },
     [20225] = { dff = "snack_pretzels", txd = "snack_pretzels", dist = 40 },
@@ -129,4 +131,6 @@ return {
     [20323] = { dff = "binbag_open", txd = "binbags", dist = 120 },
     [20324] = { dff = "rubbishbag_open", txd = "binbags", dist = 120 },
     [20325] = { dff = "trashbag_open", txd = "binbags", dist = 120 },
+    [20334] = { dff = "small_bag", txd = "small_bag", dist = 50 },
+    [20335] = { dff = "walkie_talkie", txd = "walkie_talkie", dist = 40 },
 }
