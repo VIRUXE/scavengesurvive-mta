@@ -2,6 +2,7 @@
 -- a Ratchet secures it, and a Ratchet takes a secured one off. A part a crash knocked off lands on the ground as a Bad
 -- item. The slots per model are shared/logic/bodyparts.lua.
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
+local geom = assert(loadstring(exports.lib:getModule("geom"), "=lib/geom.lua"))()
 return function(ctx)
     local bp = ctx.bp
     local log, vehicleLine = ctx.log, ctx.vehicleLine
@@ -388,8 +389,12 @@ return function(ctx)
         return math.sqrt(vx * vx + vy * vy + vz * vz) * 180
     end
 
-    -- where a part lands: its slot's drop point, carried ahead by the vehicle's momentum
-    local function landing(vehicle, def, slot)
+    -- where a part lands: its slot's drop point, carried ahead by the vehicle's momentum. In the main world it lands
+    -- on the first surface under that point, or the water over it (2026-12-06: parts knocked off a car in the air,
+    -- jumping or rolling, hung there at the car's height, a Huntley's bonnet 10 m up); elsewhere, or while the
+    -- server's world cannot tell, at the height of the vehicle's wheels.
+    local LAND_ABOVE, LAND_DEPTH = 1.0, 1500
+    local function landing(vehicle, def, slot, int, dim)
         local dx, dy = bp.dropPoint(slot)
         local x, y = ctx.toWorld(getElementMatrix(vehicle), dx, dy, 0)
         local vx, vy = getElementVelocity(vehicle)
@@ -399,7 +404,18 @@ return function(ctx)
             ox, oy = ox * THROW_MAX / far, oy * THROW_MAX / far
         end
         local _, _, vz = getElementPosition(vehicle)
-        return x + ox, y + oy, vz - def.groundDrop
+        x, y = x + ox, y + oy
+        if int == 0 and dim == 0 then
+            local gz = geom.below(x, y, vz, LAND_ABOVE, LAND_DEPTH)
+            local wz = geom.water(x, y)
+            if wz and wz < vz + LAND_ABOVE and (not gz or wz > gz) then
+                gz = wz
+            end
+            if gz then
+                return x, y, gz
+            end
+        end
+        return x, y, vz - def.groundDrop
     end
 
     -- Once a second. A slot gone since the last look was knocked off by a crash and drops a Bad item; a loose part is
@@ -453,7 +469,7 @@ return function(ctx)
         local int, dim = getElementInterior(vehicle), getElementDimension(vehicle)
         local rows = {}
         for _, entry in ipairs(lost) do
-            local x, y, z = landing(vehicle, def, entry.slot)
+            local x, y, z = landing(vehicle, def, entry.slot, int, dim)
             local u = bp.uname(partsKey(vehicle), entry.slot, entry.good)
             rows[#rows + 1] = { u = u, x = x, y = y, z = z, rz = rz, int = int, dim = dim }
         end

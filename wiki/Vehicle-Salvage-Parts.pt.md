@@ -77,6 +77,6 @@ Conduz com uma peça solta e ela sai sozinha:
 Uma peça que se solta é atirada para a frente do veículo, até 12 m, e aterra como o item que era, intacto ou danificado.
 
 ## Danos de acidente {#crash-damage}
-Quando um acidente arranca uma peça, ela cai ao chão ao lado do encaixe como um item **danificado**, por isso um destroço pode ser desmontado para obter peças mesmo sem Catraca. As peças que já faltavam quando o veículo apareceu nunca caem.
+Quando um acidente arranca uma peça, ela cai ao chão ao lado do encaixe como um item **danificado**, por isso um destroço pode ser desmontado para obter peças mesmo sem Catraca. Uma peça arrancada ou solta com o veículo no ar, a saltar ou a capotar, cai no chão ou na água por baixo, nunca fica no céu. As peças que já faltavam quando o veículo apareceu nunca caem.
 
 Ver também [Veículos](Vehicles), [Reparações e fechaduras](Repairing-and-Locks) e [Ferramentas](Tools).
