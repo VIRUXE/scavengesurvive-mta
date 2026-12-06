@@ -1086,6 +1086,24 @@ end
 
 -- Seats the players the stop took out of their vehicles, then gives the vehicles back their speed.
 local function reseatHandoff(byId, motion)
+    -- The rebuilt helicopter's rotor stands still and a frozen one cannot spin it up, so unfrozen it dropped: every
+    -- client gets the rotor at flying speed (0.2) first, by then they have the resource again, then the hold ends
+    -- and the aircraft gets the speed it had at the stop (2026-12-06). Local here: the file is at Lua's 200 locals.
+    local function releaseAircraft(v, m)
+        if not isElement(v) then
+            return
+        end
+        if getVehicleType(v) == "Helicopter" then
+            triggerClientEvent(root, "rotorSpeedRestored", v, 0.2)
+        end
+        setTimer(function()
+            if isElement(v) then
+                setElementFrozen(v, false)
+                setElementVelocity(v, m[1], m[2], m[3])
+                setElementAngularVelocity(v, m[4], m[5], m[6])
+            end
+        end, 500, 1)
+    end
     local now = unixNow()
     local held = {}
     for _, player in ipairs(getElementsByType("player")) do
@@ -1106,11 +1124,7 @@ local function reseatHandoff(byId, motion)
             then
                 held[v] = setElementFrozen(v, true)
                 if held[v] then
-                    setTimer(function(vehicle)
-                        if isElement(vehicle) then
-                            setElementFrozen(vehicle, false)
-                        end
-                    end, AIRCRAFT_HANDOFF_HOLD_MS, 1, v)
+                    setTimer(releaseAircraft, AIRCRAFT_HANDOFF_HOLD_MS, 1, v, motion[v].velocity)
                 end
             end
         end
