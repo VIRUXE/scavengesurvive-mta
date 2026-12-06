@@ -184,6 +184,7 @@ return function(ctx)
         local px, py, pz = getElementPosition(player)
         if
             not ix
+            or p:inFront(siteId, px, py) ~= true
             or getElementInterior(player) ~= (int or 0)
             or getElementDimension(player) ~= (dim or 0)
             or getDistanceBetweenPoints3D(px, py, pz, ix, iy, iz) > PLUG_REACH

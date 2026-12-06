@@ -2,7 +2,7 @@
 -- supply would come in, and the lights a powered box switches on. The building's models stay as they are: the box
 -- and lever are objects of their own and the light is the world resource's blackout shader lifting its cap inside
 -- `room` (world:setRoomLight), plus a point light under each fitting for peds and vehicles.
---   box      x, y, z, rz of the box's origin (the centre of its back, on the wall), its front (+Y) into the room
+--   box      x, y, z, rz of the box's origin (the centre of its back, on the wall), its front (+Y) out from the wall
 --   floor    the floor's height under the box (a plugged cord lies there)
 --   room    x1, y1, z1, x2, y2, z2: the volume the lights reach
 --   fittings the light fittings' centres (a point light hangs just under each)

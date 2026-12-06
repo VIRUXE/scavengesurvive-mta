@@ -89,6 +89,12 @@ function getSites()
     return sites
 end
 
+-- export (items): whether x, y is on the front of the site's box (the side the lever and the inlet face)
+function inFront(siteId, x, y)
+    local s = byId[tostring(siteId)]
+    return s ~= nil and mains.inFront(s, tonumber(x) or 0, tonumber(y) or 0)
+end
+
 -- export (items): a site's inlet, x, y, z, interior, dimension
 function inletOf(siteId)
     local s = byId[siteId]
@@ -117,7 +123,7 @@ local function within(player, s, reach)
     end
     local x, y, z = getElementPosition(player)
     local b = s.box
-    return getDistanceBetweenPoints3D(x, y, z, b[1], b[2], b[3]) <= reach
+    return getDistanceBetweenPoints3D(x, y, z, b[1], b[2], b[3]) <= reach and mains.inFront(s, x, y)
 end
 
 net.handler("mainsLeverPulled", function(player, siteId)
