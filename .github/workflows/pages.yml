@@ -6,7 +6,7 @@
 # rrsync (docs/runbooks/website-hosting.md); the wiki-site job rsyncs the built wiki with a second key of the same user
 # that only reaches /var/www/scavengesurvive-reborn.com/wiki. Secrets: JUNIPER_DEPLOY_KEY and JUNIPER_WIKI_DEPLOY_KEY
 # (private keys), JUNIPER_KNOWN_HOSTS (ssh-keyscan of juniper.flaviopereira.dev). The pages job keeps viruxe.github.io/scavengesurvive-mta/ working for old
-# links: every path there forwards to the same path on the domain. The wiki job needs the GitHub wiki to exist; it
+# links: every path there forwards to the same path on the domain, except assets/img/showcase/ (served there for the MTA forum thread). The wiki job needs the GitHub wiki to exist; it
 # pushes with the workflow's own token and keeps the wiki's old images/ folder, which nothing builds from any more.
 name: pages
 
@@ -77,6 +77,9 @@ jobs:
       contents: read
       pages: read
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: site/assets/img/showcase
       - name: Build the redirect pages
         run: |
           mkdir -p redirect
@@ -95,6 +98,10 @@ jobs:
           </html>
           EOF
           cp redirect/index.html redirect/404.html
+          # The showcase pictures stay served here: the MTA forum only embeds images from hosts it allows (*.github.io
+          # is one, the domain is not), so the forum thread links them from github.io.
+          mkdir -p redirect/assets/img
+          cp -r site/assets/img/showcase redirect/assets/img/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
