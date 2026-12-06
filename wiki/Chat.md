@@ -15,6 +15,7 @@ Typing the command alone switches your mode (`You turn your radio on to the glob
 
 <!-- shot:shot-chat-radio -->
 
+- A local line or `/me` that nobody else is close enough to read gets the reply *No one nearby saw your message. /g &lt;message&gt; talks to everyone.*
 - `/me <text>` sends an action line, `[Local] Name text`, to players within 40 m.
 - `/quiet` turns your global receiver off and on. Off hides every global line, including the ones from Discord; you can still send global lines.
 - `/freq <87.5-108.0>` tunes the radio, `/radio` opens the panel, `/chatinfo` shows this in game.

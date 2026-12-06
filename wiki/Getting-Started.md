@@ -12,6 +12,8 @@ Connect with the nickname you want to keep: your account *is* your nickname (1 t
 
 A new account starts in a private, light-grey training room with tools, spare wheels, a Petrol Can and a damaged Bobcat. Follow the on-screen checklist and arrow to repair and drive it.
 
+First, a row of callouts points at the HUD one at a time: health and the weapon icon, the thirst and hunger [bars](HUD) above health, the key list, the [watch](Watch), the chat box, the radio frequency on the watch, and finally `/help`. The chat callout explains that you start in global chat, that `/l` talks only to players within 40 m and `/r` on your radio, and that `/g`, `/l` or `/r` typed alone changes where `T` talks. `/freq` tunes the radio and `/radio` opens it. See [Chat](Chat).
+
 - **Refuel.** With the Petrol Can in hand, stand on the Bobcat's left side just behind the driver's door and ahead of the rear wheel. Face and look at the marked fuel cap, then hold `F` and stay still.
 - **Start the engine.** Pick up the Screwdriver, get into the driver's seat with `F`, then hold `Y`. Choose to hotwire the Bobcat or force its ignition barrel and follow the minigame prompts. Either success cranks the engine. To start again, hold `Y` with the Screwdriver in a forced barrel. For a hotwired Bobcat, hold `Y` to twist the wires and retry if they only spark. If you're still holding the Screwdriver, choose **Twist the wires to start** from the menu.
 

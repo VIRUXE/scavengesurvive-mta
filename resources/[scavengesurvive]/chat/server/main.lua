@@ -314,7 +314,14 @@ local function deliver(p, text, mode)
     end
     if (mode == MODE.LOCAL or mode == "me") and #players <= 1 then
         -- the speaker is in the list too: no one else within range
-        outputChatBox("#AAAAAA" .. lang.textFor(p, "No one nearby saw your message."), p, 255, 255, 255, true)
+        outputChatBox(
+            "#AAAAAA" .. lang.textFor(p, "No one nearby saw your message. /g <message> talks to everyone."),
+            p,
+            255,
+            255,
+            255,
+            true
+        )
     end
     local relay = nil
     if mode == MODE.GLOBAL then
