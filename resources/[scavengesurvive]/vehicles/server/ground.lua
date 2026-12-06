@@ -6,7 +6,7 @@
 --   sunk    fully under water: its top (TOP_ABOVE by size class over its origin) under the water surface, nothing
 --           solid between it and that surface, and a bed under it; it stays there for staff to delete and the fleet
 --           refill replaces it (ctx.setSunk); a later ok or rescue clears the mark
---   under   nothing under it but a surface over it: it is put back on that topmost surface, unless water lies within
+--   under   nothing at all under it, a surface over it: it goes back on that topmost surface, unless water lies within
 --           WATER metres of it (a boat or a sinking car under a bridge must not be lifted onto the bridge; GTA's water
 --           areas run on under the land along the coasts, so a car under the coastal ground has water far above it)
 --   hanging an empty aeroplane or helicopter with nothing within BELOW metres under it, land further down, no
@@ -86,6 +86,11 @@ return function(ctx)
         end
         if geom.below(x, y, z, 0.5, BELOW) then
             return "ok"
+        end
+        -- Ground further down: it is over the world, not under it. Looking down from the sky for a surface over it
+        -- found the abattoir interior floating at z 1014 and lifted WinFast's empty Maverick onto it (2026-12-06).
+        if geom.below(x, y, z, 0.5, TOP) then
+            return "unknown"
         end
         local surface, _, _, _, model = geom.below(x, y, TOP, 0, TOP - z - 0.5)
         -- Server rays can miss this drive-in level. A parked vehicle there would be lifted onto the roof.
@@ -330,6 +335,12 @@ return function(ctx)
             if not (anchored(r) and z < r.z - 0.5) then
                 acceptRest(v, i, x, y, z)
             end
+            return
+        end
+        -- The pose of an aircraft its pilot jumped out of in flight is a point in the air: snapping it back there
+        -- hung it in the sky (2026-12-06). It falls where it falls; the scan sets a hanging one down as a wreck.
+        if r.still == false and AIRCRAFT[getVehicleType(v)] then
+            acceptRest(v, i, x, y, z)
             return
         end
         local dx, dy = x - r.x, y - r.y
