@@ -33,7 +33,7 @@ return function(ctx)
     local CORD_PAD = 0.34
     local BEND = 0.2 -- metres of the arc that takes a corner, on the ground and up into the inlet
     -- the engine: a small engine's idle loop out of GTA's vehicle banks, pitched up (pick another with /sfx)
-    local ENGINE = { bank = 0, sound = 0, speed = 1.35, volume = 0.5, reach = 35 }
+    local ENGINE = { bank = 0, sound = 0, speed = 1.35, volume = 0.36, reach = 25 }
 
     local gens = {} -- generator item id -> its world entry e
     local cords = {} -- cord item id -> { e, site, gen, mesh = { key, verts } }
