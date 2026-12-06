@@ -2,11 +2,14 @@
 -- luacheck: read globals isBrowserDomainBlocked requestBrowserDomains dxCreateShader dxSetShaderValue
 -- luacheck: read globals engineApplyShaderToWorldTexture engineRemoveShaderFromWorldTexture
 -- luacheck: read globals playSound3D setSoundMinDistance setSoundMaxDistance setSoundPosition getSoundPosition
--- Drive-in screens play the server's programme (server/main.lua) while the player is near one (data/screens.lua).
--- Picture: a muted browser plays the film's WebM through web/player.html, and client/screen.fx puts it on every
--- drvin_screen texture. Sound: the film's MP3 soundtrack as GTA 3D sounds on the speaker poles nearest the player
--- (or on the screen where there are none), kept on the picture's clock. Far away, or between films, the screen
--- keeps GTA's own texture and nothing is streamed.
+-- luacheck: read globals dxDrawPrimitive3D
+-- A drive-in screen shows the film its projector hut runs (server/main.lua, data/sites.lua) while the player is near
+-- it. Picture: a muted browser plays the film's WebM through web/player.html, and client/screen.fx puts it on every
+-- drvin_screen texture, washed out by daylight and at its full strength at night. Sound: the film's MP3 soundtrack
+-- as GTA 3D sounds on the speaker poles nearest the player (or on the screen where there are none), kept on the
+-- picture's clock. Far away, or with no film running, the screen keeps GTA's own texture and nothing is streamed.
+-- The projector is this client's object on the hut's plinth: the interaction chooser offers it, and the film list
+-- (the ui kit) picks what runs. In the dark its beam shows from the lens to the screen.
 local OPEN_RANGE = 220 -- the film is streamed within this distance of a screen
 local CLOSE_RANGE = 260 -- and dropped past this one
 local SPEAKER_NEAR, SPEAKER_FAR = 3, 30 -- full volume within, silent past (metres from a pole)
@@ -17,6 +20,16 @@ local WIDTH, HEIGHT = 1280, 604 -- the screen face's own shape (18.07 x 8.52 m),
 local PICTURE_SYNC_MS = 30000 -- the picture is moved back onto the server's clock this often (if 2 s out)
 local SOUND_TOLERANCE = 0.3 -- seconds the sound may be off the picture
 local TEXTURE = "drvin_screen"
+local LIST = "cinemaFilms"
+local STOP_ROW = "stop"
+local BEAM_RANGE = 300 -- metres from the hut the beam is drawn within
+local BEAM_COLOUR = { 225, 232, 255 }
+local BEAM_NEAR, BEAM_FAR = 70, 9 -- its alpha at the lens and at the screen, at night
+local LAMP_COLOUR = { 1.0, 0.86, 0.62 } -- the carbon arc's spill in the booth
+
+local models = loadstring(exports.lib:getModule("models"), "=lib/models.lua")()
+local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
+local tubes = loadstring(exports.lib:getModule("tube"), "=lib/tube.lua")()
 
 local function loadFile(path, name)
     local f = fileOpen(path, true)
@@ -25,8 +38,14 @@ local function loadFile(path, name)
     return assert(loadstring(src, name))()
 end
 
-local screens = loadFile("data/screens.lua", "=cinema/screens.lua")
-local film = nil -- { base, file, startTick } while a film is on
+local booth = loadFile("shared/logic/booth.lua", "=cinema/booth.lua")
+local films = loadFile("data/films.lua", "=cinema/films.lua")
+local screens = loadFile("data/sites.lua", "=cinema/sites.lua")
+local shows = {} -- site id -> { base, file, startTick } of every film running
+local film = nil -- the show of the screen the player is near, while it has one
+local projectors = {} -- site id -> the projector's object
+local lit = nil -- the site whose lens and lamp glow now: { site, corona }
+local beam = nil -- { site, lens = { x, y, z }, corners } of the film on
 local browser = nil
 local shader = nil
 local applied = false
@@ -81,8 +100,41 @@ local function stopSounds()
     end
 end
 
+local function worldRunning()
+    local res = getResourceFromName("world")
+    return res and getResourceState(res) == "running"
+end
+
+-- the running projector's own light: a glow at the lens and the lamphouse's spill in the booth
+local function glow(site)
+    if lit and lit.site == site then
+        return
+    end
+    if lit then
+        if isElement(lit.corona) then
+            destroyElement(lit.corona)
+        end
+        if worldRunning() then
+            exports.world:removeLight("cinema:" .. lit.site.id)
+        end
+        lit, beam = nil, nil
+    end
+    if not site then
+        return
+    end
+    local lx, ly, lz = booth.toWorld(site.hut, booth.LENS)
+    local ax, ay, az = booth.toWorld(site.hut, booth.LAMP)
+    lit = { site = site, corona = createMarker(lx, ly, lz, "corona", 0.22, 255, 246, 225, 150) }
+    if worldRunning() then
+        local c = LAMP_COLOUR
+        exports.world:setLight("cinema:" .. site.id, ax, ay, az, 0, 0, -1, 6, c[1], c[2], c[3], 0, 0, 0.45, 0.05)
+    end
+    beam = { site = site, lens = { lx, ly, lz }, corners = booth.faceCorners(site.pos) }
+end
+
 local function close()
     showOnScreen(false)
+    glow(nil)
     if browser and isElement(browser) then
         destroyElement(browser)
     end
@@ -188,11 +240,21 @@ local function keepSoundInStep()
 end
 
 local function update()
+    if not shader then
+        return
+    end
     local screen, d = nearestScreen()
+    local show = screen and screen.id and shows[screen.id] or nil
+    if show ~= film then -- another screen's film, or this one's changed
+        close()
+        film = show
+    end
     if not film or d > CLOSE_RANGE then
         close()
         return
     end
+    dxSetShaderValue(shader, "Wash", booth.wash(tubes.night()))
+    glow(screen)
     if d > OPEN_RANGE and not browser and not next(sounds) then
         return
     end
@@ -210,17 +272,156 @@ local function update()
     end
 end
 
-addEventHandler("cinemaShowChanged", resourceRoot, function(show)
-    close()
-    film = show
-            and {
-                base = show.base,
-                file = show.file,
-                startTick = getTickCount() - show.elapsed * 1000,
-            }
-        or nil
+addEventHandler("cinemaShowChanged", resourceRoot, function(running)
+    local now, next = getTickCount(), {}
+    for id, show in pairs(type(running) == "table" and running or {}) do
+        local startTick = now - show.elapsed * 1000
+        local old = shows[id]
+        -- a show already playing here stays the same table, so its picture and sound are not started again
+        if old and old.file == show.file and math.abs(old.startTick - startTick) < 2000 then
+            next[id] = old
+        else
+            next[id] = { base = show.base, file = show.file, startTick = startTick }
+        end
+    end
+    shows = next
     update()
 end)
+
+-- the beam: the four sides of the light's pyramid from the lens to the screen's corners, only in the dark
+addEventHandler("onClientPreRender", root, function()
+    if not beam or not film then
+        return
+    end
+    local night = tubes.night()
+    if night < 0.02 then
+        return
+    end
+    local l, cx, cy, cz = beam.lens, getCameraMatrix()
+    if getDistanceBetweenPoints3D(cx, cy, cz, l[1], l[2], l[3]) > BEAM_RANGE + 100 then
+        return
+    end
+    -- the arc flickers a little
+    local f = night * (0.88 + 0.12 * math.random())
+    local c = BEAM_COLOUR
+    local near = tocolor(c[1], c[2], c[3], BEAM_NEAR * f)
+    local far = tocolor(c[1], c[2], c[3], BEAM_FAR * f)
+    local verts = {}
+    for i = 1, 4 do
+        local a, b = beam.corners[i], beam.corners[i % 4 + 1]
+        verts[#verts + 1] = { l[1], l[2], l[3], near }
+        verts[#verts + 1] = { a[1], a[2], a[3], far }
+        verts[#verts + 1] = { b[1], b[2], b[3], far }
+    end
+    dxDrawPrimitive3D("trianglelist", "postfx", unpack(verts))
+end)
+
+-- (re)creates every hut's projector with the model as it resolves now (none while prop_models is down)
+local function placeProjectors()
+    local model = models.resolve(booth.PROJECTOR_MODEL)
+    for _, s in ipairs(screens) do
+        if s.hut then
+            if isElement(projectors[s.id]) then
+                destroyElement(projectors[s.id])
+            end
+            projectors[s.id] = nil
+            if model then
+                local x, y, z = booth.toWorld(s.hut, booth.PLINTH)
+                local o = createObject(model, x, y, z, 0, 0, s.hut[4] or 0)
+                if o then
+                    setElementFrozen(o, true)
+                    projectors[s.id] = o
+                end
+            end
+        end
+    end
+end
+
+-- the site whose projector is within reach of the local player
+local function projectorNear()
+    if
+        isPedDead(localPlayer)
+        or getPedOccupiedVehicle(localPlayer)
+        or getElementInterior(localPlayer) ~= 0
+        or getElementDimension(localPlayer) ~= 0
+    then
+        return nil
+    end
+    local x, y, z = getElementPosition(localPlayer)
+    for _, s in ipairs(screens) do
+        if s.hut then
+            local px, py, pz = booth.toWorld(s.hut, booth.PLINTH)
+            if getDistanceBetweenPoints3D(x, y, z, px, py, pz + 1.0) <= booth.REACH then
+                return s
+            end
+        end
+    end
+    return nil
+end
+
+-- export (hud's interaction chooser): the projector in reach
+function interactionActions()
+    local s = projectorNear()
+    if not s then
+        return {}
+    end
+    return {
+        {
+            id = "projector:" .. s.id,
+            label = lang.text("Use the projector"),
+            clientResource = "cinema",
+            clientFunction = "openProjector",
+            target = s.id,
+            element = projectors[s.id],
+        },
+    }
+end
+
+local chosenSite = nil -- the site the film list is open for
+
+-- export (hud's interaction chooser calls it): the film list of the projector in reach, if it has power
+function openProjector(siteId)
+    local s = projectorNear()
+    if not s or s.id ~= siteId then
+        return
+    end
+    local power = getResourceFromName("power")
+    local powered = power and getResourceState(power) == "running" and exports.power:litSites()[s.power]
+    if not powered then
+        exports.ui:toast(lang.text("The projector has no power"))
+        return
+    end
+    local rows = {}
+    if shows[s.id] then
+        rows[#rows + 1] = { id = STOP_ROW, label = lang.text("Stop the projector") }
+    end
+    for _, f in ipairs(films) do
+        rows[#rows + 1] = {
+            id = f.file,
+            label = lang.format("%s, %d min", f.title, math.floor(f.seconds / 60 + 0.5)),
+        }
+    end
+    chosenSite = s.id
+    exports.ui:listOpen(LIST, lang.text("Projector"), rows)
+end
+
+addEventHandler("uiListActionSelected", root, function(listId, rowId)
+    if listId ~= LIST then
+        return
+    end
+    exports.ui:listClose()
+    local s = projectorNear()
+    if not s or s.id ~= chosenSite then
+        return
+    end
+    if rowId == STOP_ROW then
+        triggerServerEvent("cinemaProjectorStopped", localPlayer, s.id)
+    elseif booth.filmByFile(films, rowId) then
+        triggerServerEvent("cinemaFilmChosen", localPlayer, s.id, rowId)
+    end
+end)
+
+addEventHandler("customModelsChanged", root, placeProjectors)
 
 addEventHandler("onClientBrowserWhitelistChange", root, function()
     update()
@@ -232,6 +433,7 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
         outputDebugString("cinema: screen shader failed", 2)
         return
     end
+    placeProjectors()
     setTimer(update, 250, 0)
     triggerServerEvent("cinemaShowRequested", localPlayer)
 end)

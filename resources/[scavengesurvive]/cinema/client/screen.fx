@@ -1,6 +1,10 @@
-// The drive-in screen (drvin_screen) shows the film's browser at full brightness: a projected picture is not lit
-// by the sun or darkened by world/client/blackout.fx (this is applied above it).
+// The drive-in screen (drvin_screen) shows the film's browser: a projected picture is not darkened by
+// world/client/blackout.fx (this is applied above it), so at night it is at its full strength. By day the sun on
+// the white screen drowns it: Wash (0 at night .. about 0.8 at noon, shared/logic/booth.lua) is the share of the
+// picture the daylit screen takes.
 texture Tex;
+float Wash = 0;
+static const float3 DAYLIT = float3(0.86, 0.85, 0.82); // the sunlit screen's own white
 
 sampler Sampler0 = sampler_state
 {
@@ -19,7 +23,7 @@ static const float2 UV_SPAN = float2(4.996, 2.498);
 
 float4 ps(float2 uv : TEXCOORD0) : COLOR0
 {
-    return float4(tex2D(Sampler0, (uv - UV_MIN) / UV_SPAN).rgb, 1);
+    return float4(lerp(tex2D(Sampler0, (uv - UV_MIN) / UV_SPAN).rgb, DAYLIT, Wash), 1);
 }
 
 technique screen
