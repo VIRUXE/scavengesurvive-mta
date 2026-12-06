@@ -4753,6 +4753,19 @@ do
     })
 end
 
+-- Aircraft whose pilot staff teleported out stay frozen in the air until a driver is back (server/airhold.lua)
+do
+    local f = fileOpen("server/airhold.lua", true)
+    local src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    assert(loadstring(src, "=vehicles/server/airhold.lua"))()({
+        info = info,
+        log = log,
+        vehicleLine = vehicleLine,
+        holdMs = AIRCRAFT_HANDOFF_HOLD_MS,
+    })
+end
+
 -- Read all active pickup bed trunks together so saved, seeded and player-loaded cargo share one display.
 do
     local pending = false

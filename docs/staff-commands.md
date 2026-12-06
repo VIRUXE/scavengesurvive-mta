@@ -71,6 +71,9 @@ renewals and lock removals also log their own `vehicle.*` event in the `vehicles
 - `/kick` by someone who is not the highest level online becomes a **request** sent to the highest staff online.
 - `staff.max_warnings` (5) warnings = a `staff.warn_ban_hours` (24 h) ban; the counter restarts afterwards.
 - `/takeback [player]` undoes your last `/goto`, `/get` or `/gotopos` (or the last one for that player), up to 20 kept per staff member until they leave.
+  A pilot teleported out of an aircraft in flight (on foot, or seated elsewhere) leaves it frozen in the air
+  (`vehicle.airHeld` in `game_log`) instead of letting it fall; `/takeback` seats them in the driver seat again, the
+  engine comes back on and the aircraft is released 10 s later (`vehicles/server/airhold.lua`).
 - `/get` while you are in the air (flying on duty, a helicopter) puts the player, or the car they drive when it goes
   along, on the ground (or water) under you instead of dropping them from your height (port addition; main world only,
   needs the server's collision world).
