@@ -138,7 +138,7 @@ local function lightOn(s, o)
     end
     o.lights = {}
     for _, f in ipairs(s.fittings) do
-        local l = createLight(0, f[1], f[2], f[3] - 0.6, PED_LIGHT_RADIUS, 220, 235, 255)
+        local l = createLight(0, f[1], f[2], f[3] - 0.6, s.lightRadius or PED_LIGHT_RADIUS, 220, 235, 255)
         if l then
             setElementInterior(l, s.interior or 0)
             setElementDimension(l, s.dimension or 0)
