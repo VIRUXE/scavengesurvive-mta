@@ -1,4 +1,5 @@
--- luacheck: read globals engineRestreamWorld engineRestoreModel engineSetModelLODDistance engineResetModelLODDistance
+-- luacheck: read globals engineRestreamWorld engineRestoreModel engineRestoreCOL
+-- luacheck: read globals engineSetModelLODDistance engineResetModelLODDistance
 -- One model per stock dictionary that uses these replacements.
 -- GTA shares the imported texture with every model using that dictionary.
 local dictionaries = {
@@ -9,6 +10,13 @@ local dictionaries = {
 }
 local loaded = {}
 local wrecks = {}
+local oldHut = nil -- CE_oldhut1 mesh
+local oldHutCol = false -- its collision was replaced, restored on stop even if the mesh failed
+
+-- counxref.ide: every model on the shared CE_farmxref dictionary. Importing a TXD onto one of them
+-- replaces that dictionary for the rest, so the rebuilt hut's atlas is added to a copy of the stock set.
+local FARM_XREF = { 3374, 3375, 3402, 3403, 3414, 3415, 3417, 3418, 3419 }
+local OLD_HUT = 3414
 
 local function loadWrecks()
     -- The two single wrecks share the lafuckar dictionary, the pile of four (13591) sits in the stadium's; all
@@ -36,6 +44,40 @@ local function loadWrecks()
     end
 end
 
+local function loadOldHut()
+    local col = engineLoadCOL("files/ce_oldhut1.col")
+    if not col or not engineReplaceCOL(col, OLD_HUT) then
+        if col then
+            destroyElement(col)
+        end
+        outputDebugString("world: failed to replace CE_oldhut1 collision", 2)
+        return
+    end
+    loaded[#loaded + 1] = col
+    oldHutCol = true
+    local txd = engineLoadTXD("files/ce_farmxref.txd", false)
+    if not txd then
+        outputDebugString("world: failed to load ce_farmxref", 2)
+        return
+    end
+    loaded[#loaded + 1] = txd
+    for _, model in ipairs(FARM_XREF) do
+        if not engineImportTXD(txd, model) then
+            outputDebugString("world: failed to import ce_farmxref for model " .. model, 2)
+        end
+    end
+    local mesh = engineLoadDFF("files/ce_oldhut1.dff")
+    if mesh and engineReplaceModel(mesh, OLD_HUT) then
+        oldHut = mesh
+        engineSetModelLODDistance(OLD_HUT, 350, true) -- the map rows ask for 350; the stock model draws to 80
+    else
+        if mesh then
+            destroyElement(mesh)
+        end
+        outputDebugString("world: failed to replace CE_oldhut1", 2)
+    end
+end
+
 addEventHandler("onClientResourceStart", resourceRoot, function()
     for _, dictionary in ipairs(dictionaries) do
         local name, models = unpack(dictionary)
@@ -52,6 +94,7 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
         end
     end
     loadWrecks()
+    loadOldHut()
     if #loaded > 0 then
         engineRestreamWorld()
     end
@@ -62,6 +105,14 @@ addEventHandler("onClientResourceStop", resourceRoot, function()
         engineRestoreModel(model)
         engineResetModelLODDistance(model)
         destroyElement(mesh)
+    end
+    if oldHut then
+        engineRestoreModel(OLD_HUT)
+        engineResetModelLODDistance(OLD_HUT)
+        destroyElement(oldHut)
+    end
+    if oldHutCol then
+        engineRestoreCOL(OLD_HUT)
     end
     for _, txd in ipairs(loaded) do
         destroyElement(txd)
