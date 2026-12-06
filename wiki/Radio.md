@@ -103,7 +103,7 @@ The panel sets:
 
 Settings are saved on the device. A carried radio can only be tuned while you **hold it in your hand**: in a pocket, in a bag, worn, or lying on the ground within reach it can still be switched on and off, and have its volume, earpiece, battery and memory-store changed, but the knob, fine tuning, typing, seek, memory recall and `/freq` are refused with *Hold the radio in your hand to tune it*. A Radio Set and vehicle radios are tuned as they are.
 
-While one of your radios is on, a small readout shows the frequency, the station name or TWO-WAY, the signal, the battery and a transmit light.
+While one of your radios is on, the HUD shows its face above the watch, and each kind of radio has its own: the handheld is a rubber walkie-talkie with a green display, the Field Radio an olive army set with a drum counter and a needle meter, the Satellite Phone a brick phone with an amber display and keypad, the Boombox has its two speakers and cassette door, the Radio Set a wooden case with a lit dial, and a passenger sees the vehicle's dashboard deck. Every face shows the frequency, the station name or TWO-WAY, the signal, the battery on battery sets and a transmit light.
 
 ## Commands
 

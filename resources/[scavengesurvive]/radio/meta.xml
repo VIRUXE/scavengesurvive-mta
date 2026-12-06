@@ -30,6 +30,7 @@
     <export function="panelOpen" type="client"/>
     <export function="interactionActions" type="client"/>
     <export function="activeState" type="client"/>
+    <export function="hudPreview" type="client"/>
     <settings>
         <setting name="*radioBase" value="https://radio.scavengesurvive-reborn.com/" friendlyname="Base URL of the station audio files (needs HTTP range requests)"/>
     </settings>

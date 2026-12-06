@@ -21,7 +21,7 @@ voice.LAYOUT = {
 }
 
 -- the top of the radio's readout (radio/client/hud.lua TOP, left-anchored above the watch): the list ends above it
-voice.RADIO_READOUT_TOP = 286
+voice.RADIO_READOUT_TOP = 272
 
 -- Mode names (chat.MODE: 0 local, 1 global, 2 radio, 3 admin)
 voice.MODE_NAMES = {

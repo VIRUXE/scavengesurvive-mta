@@ -103,7 +103,7 @@ O painel define:
 
 As definições ficam guardadas no aparelho. Um rádio que levas contigo só se sintoniza enquanto o **seguras na mão**: num bolso, num saco, vestido, ou no chão ao alcance, continua a poder ser ligado e desligado, e ter o volume, o auricular, a bateria e a gravação de memória alterados, mas o botão, o ajuste fino, a escrita, a procura, a recuperação de memória e `/freq` são recusados com *Segura o rádio na mão para o sintonizar*. Um Conjunto de rádio e os rádios de veículos sintonizam-se como antes.
 
-Enquanto um dos teus rádios está ligado, um pequeno indicador mostra a frequência, o nome da estação ou BIDIR., o sinal, a bateria e uma luz de transmissão.
+Enquanto um dos teus rádios está ligado, o HUD mostra a face dele por cima do relógio, e cada tipo de rádio tem a sua: o portátil é um walkie-talkie de borracha com visor verde, o Rádio de campanha um aparelho militar verde-azeitona com contador de tambor e um medidor de agulha, o Telefone satélite um telefone tijolo com visor âmbar e teclado, a Aparelhagem portátil tem os dois altifalantes e a porta da cassete, o Conjunto de rádio uma caixa de madeira com mostrador iluminado, e um passageiro vê o rádio do painel do veículo. Todas as faces mostram a frequência, o nome da estação ou BIDIR., o sinal, a bateria nos aparelhos a bateria e uma luz de transmissão.
 
 ## Comandos {#commands}
 
