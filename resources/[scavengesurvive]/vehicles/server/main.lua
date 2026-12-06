@@ -216,10 +216,15 @@ local UPSERT_BUDGET = "INSERT INTO world_budget (category, zone, cap, remainder,
 
 -- retires every abandoned vehicle in one statement; RETURNING hands back the ids whose elements go too. A vehicle with
 -- a lock fitted (a cut key or a lock and chain: key_code; a combination chain or a walk-in door keypad: keypad_code)
--- is someone's and never retired.
+-- is someone's and never retired. A trailer takes no key (only the Airstream's walk-in door takes a lock), so its age
+-- runs from the last time it was hooked up: one hitched now is never retired, and every hitch, the one put back after
+-- a restart included, and every unhitch stamps it (2026-12-04: Kaija's Artict1, hitched to her parked tanker through
+-- every restart, was retired three days after she last hitched it by hand, with her cargo in it). The derived table
+-- lets the DELETE read the hitches of the table it deletes from.
 local DELETE_ABANDONED = "DELETE FROM vehicles WHERE left_spawn = 1 AND sunk = 0 "
     .. "AND lock_grade <> 3 AND keypad_code IS NULL "
     .. "AND COALESCE(last_used_at, updated_at) < DATE_SUB(NOW(), INTERVAL ? DAY) "
+    .. "AND id NOT IN (SELECT trailer_id FROM (SELECT trailer_id FROM vehicles WHERE trailer_id IS NOT NULL) hooked) "
     .. "RETURNING id, type_uname, x, y, z"
 
 -- Every vehicle row that is deleted leaves a row in vehicle_removals: which one, why, where, and who for a staff
@@ -2243,6 +2248,7 @@ addEventHandler("onTrailerAttach", root, function(truck)
     -- the tower pulls the trailer's armour whether the hitch is new or a known one put back (a restart, a re-hitch)
     carmourSrv.refreshTow(source)
     if inf.trailerId == tinf.id then
+        markUsed(source)
         return logTrailer("vehicle.trailerAttached", truck, source, "known")
     end
     if
@@ -2284,6 +2290,7 @@ addEventHandler("onTrailerDetach", root, function(truck)
     if driver then
         logTrailer("vehicle.trailerDetached", truck, source, "dropped")
         setTrailerRecord(truck, nil)
+        markUsed(source) -- the last time it was hooked: the abandon rule counts from here
         return toast(driver, "TRAILER_DETACHED")
     end
     logTrailer("vehicle.trailerDetached", truck, source, "restored")
