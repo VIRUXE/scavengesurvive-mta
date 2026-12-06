@@ -27,6 +27,7 @@ Não aparece como saque.
 - [Mesa](Table) (1 gastos)
 - [Banco de bar](Barstool) (1 gastos)
 - [Large Frame](Large-Frame) (4 gastos)
+- [Mastro de antena](Antenna-Mast) (2 gastos)
 - [Painel metálico](Metal-Panel-MetalFrame) (4 gastos)
 - [Cilindro de gás](Gas-Cylinder) (2 gastos)
 - [Kit de gazuas eletrónico](Electronic-Lock-Pick-Kit) (2 gastos)
@@ -38,4 +39,4 @@ Não dá sucata: uma Máquina de sucata destrói-o, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Construção](Constructing), [Defesas](Defences), [Perguntas frequentes](FAQ), [Mobiliário](Furniture), [Máquinas](Machines), [Reparações e fechaduras](Repairing-and-Locks), [Árvores e madeira](Trees-and-Wood), [Bancada de trabalho](Workbench)
+[Construção](Constructing), [Defesas](Defences), [Perguntas frequentes](FAQ), [Mobiliário](Furniture), [Máquinas](Machines), [Rádio](Radio), [Reparações e fechaduras](Repairing-and-Locks), [Árvores e madeira](Trees-and-Wood), [Bancada de trabalho](Workbench)

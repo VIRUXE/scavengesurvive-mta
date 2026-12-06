@@ -22,3 +22,7 @@ No recipe makes or uses it.
 ## Scrap
 
 Worth 8 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
+
+## See also
+
+[Radio](Radio)

@@ -32,7 +32,7 @@ The list is hidden while a dialog is open and while you are knocked out.
 
 ## Bottom left: the watch
 
-Bearing, time and radio frequency on a black oval; see [Watch](Watch).
+Bearing and time on a black oval; see [Watch](Watch). While one of your radios is on, a small readout shows its frequency, signal and battery ([Radio](Radio)).
 
 ## Bottom right: the vehicle's name
 

@@ -12,7 +12,7 @@ Connect with the nickname you want to keep: your account *is* your nickname (1 t
 
 A new account starts in a private, light-grey training room with tools, spare wheels, a Petrol Can and a damaged Bobcat. Follow the on-screen checklist and arrow to repair and drive it.
 
-First, a row of callouts points at the HUD one at a time: health and the weapon icon, the thirst and hunger [bars](HUD) above health, the key list, the [watch](Watch), the chat box, the radio frequency on the watch, and finally `/help`. The chat callout explains that you start in global chat, that `/l` talks only to players within 40 m and `/r` on your radio, and that `/g`, `/l` or `/r` typed alone changes where `T` talks. `/freq` tunes the radio and `/radio` opens it. See [Chat](Chat).
+First, a row of callouts points at the HUD one at a time: health and the weapon icon, the thirst and hunger [bars](HUD) above health, the key list, the [watch](Watch), the chat box, the radio, and finally `/help`. The chat callout explains that you start in global chat, that `/l` talks only to players within 40 m and `/r` goes out over a radio you carry, and that `/g`, `/l` or `/r` typed alone changes where `T` talks. The radio callout says radio chat needs a radio with a Tool Battery switched on, and that `R` or `/radio` opens it to tune. See [Chat](Chat) and [Radio](Radio).
 
 - **Refuel.** With the Petrol Can in hand, stand on the Bobcat's left side just behind the driver's door and ahead of the rear wheel. Face and look at the marked fuel cap, then hold `F` and stay still.
 - **Start the engine.** Pick up the Screwdriver, get into the driver's seat with `F`, then hold `Y`. Choose to hotwire the Bobcat or force its ignition barrel and follow the minigame prompts. Either success cranks the engine. To start again, hold `Y` with the Screwdriver in a forced barrel. For a hotwired Bobcat, hold `Y` to twist the wires and retry if they only spark. If you're still holding the Screwdriver, choose **Twist the wires to start** from the menu.
@@ -29,7 +29,7 @@ Your character spawns at one of 14 spots at the water's edge, in random clothes.
 
 ## 3. The screen
 
-Top right: the red health bar and the green hunger bar above it, the icon of what you hold with its rounds (`10/0`), and a column of yellow keys with white actions that tells you what `F`, `N`, `Y`, `I` and `R` do right now. Bottom left: the [watch](Watch), with your compass bearing, the time and your radio frequency. There is no radar, no map and no money. Green text near the centre gives tips (`/tooltips` turns them off). See [HUD](HUD) and [Controls](Controls).
+Top right: the red health bar and the green hunger bar above it, the icon of what you hold with its rounds (`10/0`), and a column of yellow keys with white actions that tells you what `F`, `N`, `Y`, `I` and `R` do right now. Bottom left: the [watch](Watch), with your compass bearing, and the time. There is no radar, no map and no money. Green text near the centre gives tips (`/tooltips` turns them off). See [HUD](HUD) and [Controls](Controls).
 
 ## 4. Pick things up
 
@@ -89,7 +89,7 @@ At 0 health your character is dead for good. Everything it held, wore and carrie
 
 ## 14. Talk
 
-`T` opens the chat. `/l` is local (40 m), `/g` global (everyone, and the Discord channel), `/r` your radio frequency; type the command alone to switch, or with text to send one line. `/freq 101.3` tunes the radio and `/radio` opens its panel; push-to-talk voice follows the same rules. Set a line with `/aimshout` and shout it with aim and look-behind while you keep your gun up. Global lines are relayed to the community's Discord and lines typed there appear in game as `[Discord] name: text`. See [Chat](Chat), [Radio](Radio) and [Aimshout](Aimshout).
+`T` opens the chat. `/l` is local (40 m), `/g` global (everyone, and the Discord channel), `/r` a radio you carry (it needs a radio with a Tool Battery, switched on); type the command alone to switch, or with text to send one line. `/radio` opens the radio's panel and `/freq 101.3` tunes the radio in your hand; push-to-talk voice follows the same rules. Set a line with `/aimshout` and shout it with aim and look-behind while you keep your gun up. Global lines are relayed to the community's Discord and lines typed there appear in game as `[Discord] name: text`. See [Chat](Chat), [Radio](Radio) and [Aimshout](Aimshout).
 
 ## 15. Trouble
 

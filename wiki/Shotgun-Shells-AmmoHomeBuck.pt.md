@@ -24,7 +24,7 @@ Outros itens chamados Cartuchos de caçadeira: [Cartuchos de caçadeira (`AmmoBu
 
 | Origem | Onde | Parte da tabela |
 |:--|:--|--:|
-| Saque do mundo, civil | 7 674 pontos de aparecimento: 3 006 em Los Santos, 2 632 em San Fierro, 1 373 em Las Venturas, 285 em Red County, 164 em Bone County, 143 em Flint County, 71 em Tierra Robada (116 delas dentro de casas) | 2,0 % |
+| Saque do mundo, civil | 7 674 pontos de aparecimento: 3 006 em Los Santos, 2 632 em San Fierro, 1 373 em Las Venturas, 285 em Red County, 164 em Bone County, 143 em Flint County, 71 em Tierra Robada (116 delas dentro de casas) | 1,9 % |
 | Entrega de abastecimentos "Armas de baixa qualidade" | 36 pontos de entrega | 9,3 % |
 
 ## Fabrico

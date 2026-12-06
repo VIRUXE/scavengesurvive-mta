@@ -26,4 +26,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Fuel](Fuel)
+[Drive-In Cinema](Drive-In-Cinema), [Fuel](Fuel)

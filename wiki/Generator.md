@@ -28,4 +28,4 @@ Worth 6 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Area 69](Area-69), [Fuel](Fuel), [Inventory](Inventory), [Machines](Machines), [Tools](Tools), [Trailers & Towing](Trailers-and-Towing), [Vehicle Armour](Vehicle-Armour)
+[Area 69](Area-69), [Drive-In Cinema](Drive-In-Cinema), [Fuel](Fuel), [Inventory](Inventory), [Machines](Machines), [Radio](Radio), [Tools](Tools), [Trailers & Towing](Trailers-and-Towing), [Vehicle Armour](Vehicle-Armour)

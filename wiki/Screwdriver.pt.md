@@ -19,8 +19,8 @@
 | Saque do mundo, militar | 106 pontos de aparecimento: 56 em Bone County, 32 em San Fierro, 18 em Las Venturas | 4,3 % |
 | Saque do mundo, industrial | 2 431 pontos de aparecimento: 791 em Los Santos, 406 em Las Venturas, 386 em San Fierro, 273 em Flint County, 270 em Red County, 233 em Bone County, 72 em Tierra Robada | 3,0 % |
 | Saque do mundo, civil | 7 674 pontos de aparecimento: 3 006 em Los Santos, 2 632 em San Fierro, 1 373 em Las Venturas, 285 em Red County, 164 em Bone County, 143 em Flint County, 71 em Tierra Robada (116 delas dentro de casas) | 1,6 % |
-| Saque do mundo, sobrevivente | 825 pontos de aparecimento: 227 em San Fierro, 225 em Los Santos, 113 em Las Venturas, 85 em Red County, 77 em Flint County, 66 em Bone County, 32 em Tierra Robada; também as malas de 22 tipos de veículo (APC-30, Bandito, Berkley RC Van, Doomride, Freeway e mais 17) | 1,2 % |
-| Malas de veículos, militar | As malas de 6 tipos de veículo (Barracks, Hunter, Hydra, Launch, Patriot e mais 1) | 11,2 % |
+| Saque do mundo, sobrevivente | 825 pontos de aparecimento: 227 em San Fierro, 225 em Los Santos, 113 em Las Venturas, 85 em Red County, 77 em Flint County, 66 em Bone County, 32 em Tierra Robada; também as malas de 22 tipos de veículo (APC-30, Bandito, Berkley RC Van, Doomride, Freeway e mais 17) | 1,1 % |
+| Malas de veículos, militar | As malas de 6 tipos de veículo (Barracks, Hunter, Hydra, Launch, Patriot e mais 1) | 11,1 % |
 | Malas de veículos, polícia | As malas de 9 tipos de veículo (Enforcer, FBI Rancher, FBI Truck, HPV1000, Police Car e mais 4) | 8,1 % |
 | Malas de veículos, industrial | As malas de 39 tipos de veículo (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A e mais 34) | 4,8 % |
 | Malas de veículos, civil | As malas de 133 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 128) | 3,2 % |
@@ -39,6 +39,7 @@
 - [Banco de bar](Barstool) (a ferramenta, fica)
 - [Mesa pequena](Small-Table) (a ferramenta, fica)
 - [Chave](Key) (a ferramenta, fica)
+- [Conjunto de rádio](Radio-Set) (a ferramenta, fica)
 - [IED](IED) (a ferramenta, fica)
 - [TNT](TNT) (a ferramenta, fica)
 - [TNT com temporizador](Timed-TNT) (a ferramenta, fica)
@@ -73,4 +74,4 @@ Vale 1 [Sucata](Scrap-Metal) numa Máquina de sucata, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Combinar](Combining), [Construção](Constructing), [Contentores e sacos](Containers-and-Bags), [Defesas](Defences), [Painel do condutor](Drivers-Dashboard), [Explosivos](Explosives), [Mobiliário](Furniture), [Primeiros passos](Getting-Started), [Teclados numéricos](Keypads), [Máquinas](Machines), [Armas corpo a corpo](Melee-Weapons), [Reparações e fechaduras](Repairing-and-Locks), [Ferramentas](Tools), [Árvores e madeira](Trees-and-Wood), [Bancada de trabalho](Workbench)
+[Combinar](Combining), [Construção](Constructing), [Contentores e sacos](Containers-and-Bags), [Defesas](Defences), [Painel do condutor](Drivers-Dashboard), [Explosivos](Explosives), [Mobiliário](Furniture), [Primeiros passos](Getting-Started), [Teclados numéricos](Keypads), [Máquinas](Machines), [Armas corpo a corpo](Melee-Weapons), [Rádio](Radio), [Reparações e fechaduras](Repairing-and-Locks), [Ferramentas](Tools), [Árvores e madeira](Trees-and-Wood), [Bancada de trabalho](Workbench)

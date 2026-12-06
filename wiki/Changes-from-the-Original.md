@@ -36,7 +36,7 @@ Scavenge & Survive Reborn is a port of Southclaws' Scavenge & Survive for SA-MP 
 - The parachute works, tracers are lines in the world, trailers attach natively and a zipline is one line ([Parachute](Parachute), [Firearms](Firearms), [Ladders & Ziplines](Ladders-and-Ziplines)).
 - 46 craft sets: 5 by combining, 13 by constructing, 28 at the workbench ([Workbench](Workbench)).
 - Bans by name, IP and serial with durations, persistent mutes, aliases by IP and serial, duty keeps the character ([Reports & Bans](Reports-and-Bans)).
-- Chat without player ids or bubbles, the radio tuned by frequency in a panel ([Chat](Chat), [Radio](Radio)); `/tooltips` saved per account ([Commands](Commands)); supply drop points rest 24 hours ([Supply Drops](Supply-Drops)).
+- Chat without player ids or bubbles, radio hardware: devices with batteries, reach and masts, tuned in a panel ([Chat](Chat), [Radio](Radio)); `/tooltips` saved per account ([Commands](Commands)); supply drop points rest 24 hours ([Supply Drops](Supply-Drops)).
 - Passwords are bcrypt hashes; nothing was imported from the original's accounts ([Account & Login](Account-and-Login)).
 - Ten languages with every interface text filled in ([Languages](Languages)); every entrance door is fitted to its doorway ([Houses & Trailers](Houses-and-Trailers)).
 

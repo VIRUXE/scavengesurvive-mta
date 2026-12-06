@@ -25,16 +25,16 @@ Cinco itens de cada tamanho; o [Catálogo de itens](Item-Catalogue) lista todos 
 
 | Tamanho | Itens | Exemplos |
 |--:|--:|:--|
-| 1 | 148 | [Acelerómetro](Accelerometer), [Algemas](Handcuffs), [Amendoins salgados](Salted-Peanuts), [Aperitivos de queijo](Cheesy-Puffs), [Balas .308](308-Rounds) |
+| 1 | 149 | [Acelerómetro](Accelerometer), [Algemas](Handcuffs), [Amendoins salgados](Salted-Peanuts), [Aperitivos de queijo](Cheesy-Puffs), [Balas .308](308-Rounds) |
 | 2 | 74 | [Almotolia](Oilcan), [Bafo de Cão](Dogs-Breath), [Balas .357](357-Rounds-Ammo357), [Balas .50](50-Rounds-Ammo50), [Balas de 9mm](9mm-Rounds-Ammo9mm) |
 | 3 | 36 | [Balas 5.56](556-Rounds-Ammo556), [Balas 7.62](762-Rounds), [Bandeira](Flag), [Bengala](Cane-Cane), [Bomba de gasolina](Petrol-Bomb) |
 | 4 | 26 | [Barra de reboque](Tow-Bar), [Caixa de cartão](Cardboard-Box), [Caixa de cartão aberta](Open-Cardboard-Box), [Caixa de embalagem](Packing-Box), [Caixa de envio](Shipping-Box) |
 | 5 | 51 | [AK-47](AK47), [Abóbora](Pumpkin), [Bidão de óleo](Oil-Drum), [Botija de gás](Gas-Bottle), [Caixa de velocidades](Gear-Box) |
-| 6 | 442 | [Ancinho](Rake), [Caixa de papelão grande](Large-Carton), [Caixa grande](Large-Box), [Caixote de armas](Weapon-Crate), [Caixote de madeira](Wooden-Crate) |
+| 6 | 444 | [Ancinho](Rake), [Aparelhagem portátil](Boombox), [Caixa de papelão grande](Large-Carton), [Caixa grande](Large-Box), [Caixote de armas](Weapon-Crate) |
 | 7 | 4 | [Caixa de ferramentas](Tool-Box), [Lança-chamas](Flamer), [Marreta](Sledgehammer), [Metralhadora rotativa](Minigun) |
 | 8 | 6 | [Amplificador pequeno](Small-Amp), [Banco de bar](Barstool), [Escudo](Shield), [Gerador](Generator), [Painel isolado](Insulated-Panel) |
 | 9 | 4 | [Peixe](Fish), [Porta de caixote](Crate-Door), [Porta metálica](Metal-Door), [Tábua](Plank) |
-| 10 | 8 | [Chapa ondulada](Corrugated-Metal), [Chapa ondulada enferrujada](Rusty-Corrugated-Metal), [Mesa pequena](Small-Table), [Painel metálico](Metal-Panel-MetPanel), [Porta de navio](Ship-Door) |
+| 10 | 10 | [Chapa ondulada](Corrugated-Metal), [Chapa ondulada enferrujada](Rusty-Corrugated-Metal), [Conjunto de rádio](Radio-Set), [Mastro de antena](Antenna-Mast), [Mesa pequena](Small-Table) |
 | 11 | 2 | [Painel metálico pequeno](Small-Metal-Panel), [Rampa de madeira](Wood-Ramp) |
 | 12 | 7 | [Armário](Cupboard), [Bancada de trabalho](Workbench), [Cacifo](Locker), [Estojo de arma](Gun-Case), [Máquina de refinação](Refining-Machine) |
 | 14 | 4 | [Estrutura metálica](Metal-Frame), [Garage Door](Garage-Door), [Mesa](Table), [Secretária](Desk) |

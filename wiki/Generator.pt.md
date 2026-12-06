@@ -28,4 +28,4 @@ Vale 6 [Sucata](Scrap-Metal) numa Máquina de sucata, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Área 69](Area-69), [Combustível](Fuel), [Inventário](Inventory), [Máquinas](Machines), [Ferramentas](Tools), [Reboques e rebocar](Trailers-and-Towing), [Blindagem de veículos](Vehicle-Armour)
+[Área 69](Area-69), [Cinema drive-in](Drive-In-Cinema), [Combustível](Fuel), [Inventário](Inventory), [Máquinas](Machines), [Rádio](Radio), [Ferramentas](Tools), [Reboques e rebocar](Trailers-and-Towing), [Blindagem de veículos](Vehicle-Armour)

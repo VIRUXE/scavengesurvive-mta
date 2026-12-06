@@ -20,7 +20,7 @@
 | Saque do mundo, industrial | 2 431 pontos de aparecimento: 791 em Los Santos, 406 em Las Venturas, 386 em San Fierro, 273 em Flint County, 270 em Red County, 233 em Bone County, 72 em Tierra Robada | 2,6 % |
 | Saque do mundo, sobrevivente | 825 pontos de aparecimento: 227 em San Fierro, 225 em Los Santos, 113 em Las Venturas, 85 em Red County, 77 em Flint County, 66 em Bone County, 32 em Tierra Robada; também as malas de 22 tipos de veículo (APC-30, Bandito, Berkley RC Van, Doomride, Freeway e mais 17) | 1,4 % |
 | Saque do mundo, civil | 7 674 pontos de aparecimento: 3 006 em Los Santos, 2 632 em San Fierro, 1 373 em Las Venturas, 285 em Red County, 164 em Bone County, 143 em Flint County, 71 em Tierra Robada (116 delas dentro de casas) | 1,4 % |
-| Malas de veículos, militar | As malas de 6 tipos de veículo (Barracks, Hunter, Hydra, Launch, Patriot e mais 1) | 11,2 % |
+| Malas de veículos, militar | As malas de 6 tipos de veículo (Barracks, Hunter, Hydra, Launch, Patriot e mais 1) | 11,1 % |
 | Malas de veículos, polícia | As malas de 9 tipos de veículo (Enforcer, FBI Rancher, FBI Truck, HPV1000, Police Car e mais 4) | 7,5 % |
 | Malas de veículos, industrial | As malas de 39 tipos de veículo (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A e mais 34) | 3,6 % |
 | Malas de veículos, civil | As malas de 133 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 128) | 3,0 % |
@@ -31,6 +31,7 @@
 **Usado em**
 
 - [Bancada de trabalho](Workbench) (a ferramenta, fica)
+- [Mastro de antena](Antenna-Mast) (a ferramenta, fica)
 - [Painel metálico](Metal-Panel-MetalFrame) (a ferramenta, fica)
 - [Cilindro de gás](Gas-Cylinder) (a ferramenta, fica)
 - [Kit de gazuas manual](Manual-Lock-Pick-Kit) (a ferramenta, fica)
@@ -41,4 +42,4 @@ Vale 1 [Sucata](Scrap-Metal) numa Máquina de sucata, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Construção](Constructing), [Defesas](Defences), [Mobiliário](Furniture), [Primeiros passos](Getting-Started), [Armas corpo a corpo](Melee-Weapons), [Reparações e fechaduras](Repairing-and-Locks), [Tenda](Tent), [Ferramentas](Tools), [Árvores e madeira](Trees-and-Wood), [Bancada de trabalho](Workbench)
+[Construção](Constructing), [Defesas](Defences), [Mobiliário](Furniture), [Primeiros passos](Getting-Started), [Armas corpo a corpo](Melee-Weapons), [Rádio](Radio), [Reparações e fechaduras](Repairing-and-Locks), [Tenda](Tent), [Ferramentas](Tools), [Árvores e madeira](Trees-and-Wood), [Bancada de trabalho](Workbench)

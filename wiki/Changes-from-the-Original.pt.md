@@ -34,7 +34,7 @@ O Scavenge & Survive Reborn é uma adaptação do Scavenge & Survive do Southcla
 - O paraquedas funciona, os traçantes são linhas no mundo, os reboques engatam de forma nativa e uma tirolesa é uma só linha ([Paraquedas](Parachute), [Armas de fogo](Firearms), [Escadas e tirolesas](Ladders-and-Ziplines)).
 - 46 conjuntos de fabrico: 5 por combinação, 13 por construção, 28 na bancada de trabalho ([Bancada de trabalho](Workbench)).
 - Banimentos por nome, IP e número de série com durações, silenciamentos persistentes, alcunhas por IP e número de série, e o serviço de staff mantém a personagem ([Denúncias e banimentos](Reports-and-Bans)).
-- Chat sem ids de jogador nem balões, rádio sintonizado por frequência num painel ([Chat](Chat), [Rádio](Radio)); `/tooltips` guardado por conta ([Comandos](Commands)); os pontos de largada de abastecimento descansam 24 horas ([Lançamentos de provisões](Supply-Drops)).
+- Chat sem ids de jogador nem balões, rádio como equipamento: aparelhos com baterias, alcance e mastros, sintonizados num painel ([Chat](Chat), [Rádio](Radio)); `/tooltips` guardado por conta ([Comandos](Commands)); os pontos de largada de abastecimento descansam 24 horas ([Lançamentos de provisões](Supply-Drops)).
 - As palavras-passe são hashes bcrypt; nada foi importado das contas do original ([Conta e início de sessão](Account-and-Login)).
 - Dez idiomas com todos os textos da interface preenchidos ([Idiomas](Languages)); cada porta de entrada está ajustada à sua ombreira ([Casas e reboques](Houses-and-Trailers)).
 

@@ -29,6 +29,7 @@ Não aparece como saque.
 - [Máquina de sucata](Scrap-Machine) (1 gastos)
 - [Máquina de refinação](Refining-Machine) (1 gastos)
 - [Purificador de água](Water-Purifier) (1 gastos)
+- [Conjunto de rádio](Radio-Set) (1 gastos)
 - [IED](IED) (1 gastos)
 - [Condensador de fluxo](Flux-Capacitor) (1 gastos)
 - [Motor](Motor) (1 gastos)
@@ -42,4 +43,4 @@ Vale 1 [Sucata](Scrap-Metal) numa Máquina de sucata, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Construção](Constructing), [Defesas](Defences), [Explosivos](Explosives), [Fogo de artifício](Fireworks), [Teclados numéricos](Keypads), [Bancada de trabalho](Workbench)
+[Construção](Constructing), [Defesas](Defences), [Explosivos](Explosives), [Fogo de artifício](Fireworks), [Teclados numéricos](Keypads), [Rádio](Radio), [Bancada de trabalho](Workbench)

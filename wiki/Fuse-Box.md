@@ -25,6 +25,7 @@
 
 **Used in**
 
+- [Radio Set](Radio-Set) (1 used up)
 - [Power Supply](Power-Supply) (1 used up)
 
 ## Scrap
@@ -33,4 +34,4 @@ Worth 1 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Code Hunt & Puzzles](Code-Hunt-and-Puzzles), [Workbench](Workbench), [World & Zones](World-and-Zones)
+[Code Hunt & Puzzles](Code-Hunt-and-Puzzles), [Radio](Radio), [Workbench](Workbench), [World & Zones](World-and-Zones)
