@@ -1,7 +1,8 @@
 -- The Generator and the Extension Cord on the client (server/generators.lua has the rules): a running Generator
 -- lying in the world hums (a looped engine sound on its object) and says so over it; a cord plugged into a
--- building's mains inlet (power) runs from the Generator's socket down to the ground, along it and up the wall into
--- the inlet, a tube drawn with dxDrawMaterialPrimitive3D (depth-tested, so walls hide it) in the coil's own texture;
+-- building's mains inlet (power) runs from the Generator's socket down to the ground and along it to the inlet,
+-- round the building rather than through the walls, then up into the inlet, a tube drawn with
+-- dxDrawMaterialPrimitive3D (depth-tested, so walls hide it) in the coil's own texture;
 -- GTA's own ropes are only lines (CRope::Render) and MTA lights nothing it draws, so its faces are shaded here; an
 -- Extension Cord in hand at an inlet offers to plug it in (cordPlugRequested).
 -- ctx = { machines, lang } from client/main.lua.
@@ -26,6 +27,11 @@ return function(ctx)
     local NIGHT_SHADE = 0.35
     local STEP = 0.75 -- metres between the points that follow the ground
     local CORD_DRAW = 80 -- metres from the camera a cord is still drawn
+    -- a site's room box is the lit volume, a little inside the walls. The cord may not enter the masonry just
+    -- outside that box, and it runs further out so a bend still misses the corner.
+    local SOLID_PAD = 0.12
+    local CORD_PAD = 0.34
+    local BEND = 0.2 -- metres of the arc that takes a corner, on the ground and up into the inlet
     -- the engine: a small engine's idle loop out of GTA's vehicle banks, pitched up (pick another with /sfx)
     local ENGINE = { bank = 0, sound = 0, speed = 1.35, volume = 0.5, reach = 35 }
 
@@ -135,11 +141,192 @@ return function(ctx)
         return texture or nil
     end
 
+    -- t0, t1: where the segment overlaps the closed rectangle, or nil when it misses
+    local function overlap(x1, y1, x2, y2, minx, miny, maxx, maxy)
+        local dx, dy = x2 - x1, y2 - y1
+        local t0, t1 = 0, 1
+        local function clip(p, q)
+            if p == 0 then
+                return q >= 0
+            end
+            local r = q / p
+            if p < 0 then
+                if r > t1 then
+                    return false
+                end
+                if r > t0 then
+                    t0 = r
+                end
+            else
+                if r < t0 then
+                    return false
+                end
+                if r < t1 then
+                    t1 = r
+                end
+            end
+            return true
+        end
+        if
+            not clip(-dx, x1 - minx)
+            or not clip(dx, maxx - x1)
+            or not clip(-dy, y1 - miny)
+            or not clip(dy, maxy - y1)
+        then
+            return nil
+        end
+        if t0 > t1 then
+            return nil
+        end
+        return t0, t1
+    end
+
+    -- the open segment passes through the rectangle's interior. Grazing a corner, or running along an edge, does not.
+    local function enters(x1, y1, x2, y2, minx, miny, maxx, maxy)
+        local t0, t1 = overlap(x1, y1, x2, y2, minx, miny, maxx, maxy)
+        if not t0 or t1 - t0 < 1e-4 then
+            return false
+        end
+        local t = (t0 + t1) / 2
+        local x, y = x1 + (x2 - x1) * t, y1 + (y2 - y1) * t
+        return x > minx + 1e-4 and x < maxx - 1e-4 and y > miny + 1e-4 and y < maxy - 1e-4
+    end
+
+    -- waypoints between the two points that keep the cord outside the room's walls, the short way round. None when
+    -- the straight run already misses the masonry. room is x1, y1, z1, x2, y2, z2.
+    local function routeAround(x1, y1, x2, y2, room)
+        local sminx, sminy = room[1] - SOLID_PAD, room[2] - SOLID_PAD
+        local smaxx, smaxy = room[4] + SOLID_PAD, room[5] + SOLID_PAD
+        if not enters(x1, y1, x2, y2, sminx, sminy, smaxx, smaxy) then
+            return {}
+        end
+        local cminx, cminy = room[1] - CORD_PAD, room[2] - CORD_PAD
+        local cmaxx, cmaxy = room[4] + CORD_PAD, room[5] + CORD_PAD
+        local corners = {
+            { cminx, cminy },
+            { cmaxx, cminy },
+            { cmaxx, cmaxy },
+            { cminx, cmaxy },
+        }
+        local function legHits(pts)
+            local px, py = x1, y1
+            for _, p in ipairs(pts) do
+                if enters(px, py, p[1], p[2], sminx, sminy, smaxx, smaxy) then
+                    return true
+                end
+                px, py = p[1], p[2]
+            end
+            return enters(px, py, x2, y2, sminx, sminy, smaxx, smaxy)
+        end
+        local function lengthOf(pts)
+            local d, px, py = 0, x1, y1
+            for _, p in ipairs(pts) do
+                d = d + getDistanceBetweenPoints2D(px, py, p[1], p[2])
+                px, py = p[1], p[2]
+            end
+            return d + getDistanceBetweenPoints2D(px, py, x2, y2)
+        end
+        local best, bestD
+        local function consider(pts)
+            if legHits(pts) then
+                return
+            end
+            local d = lengthOf(pts)
+            if not bestD or d < bestD then
+                best, bestD = pts, d
+            end
+        end
+        for i = 1, 4 do
+            local j = i % 4 + 1
+            consider({ corners[i] })
+            consider({ corners[i], corners[j] })
+            consider({ corners[i], corners[j], corners[j % 4 + 1] })
+        end
+        if not best then
+            return {}
+        end
+        local out = {}
+        for _, p in ipairs(best) do
+            local prev = out[#out] or { x1, y1 }
+            if
+                getDistanceBetweenPoints2D(prev[1], prev[2], p[1], p[2]) > 0.05
+                and getDistanceBetweenPoints2D(p[1], p[2], x2, y2) > 0.05
+            then
+                out[#out + 1] = p
+            end
+        end
+        return out
+    end
+
+    local function norm3(x, y, z)
+        local l = math.sqrt(x * x + y * y + z * z)
+        if l < 1e-6 then
+            return 0, 0, 0, 0
+        end
+        return x / l, y / l, z / l, l
+    end
+
+    -- a circular arc in place of a sharp corner, so the tube meets instead of kinking. Ends are kept.
+    local function bend(pts, radius)
+        if #pts < 3 then
+            return pts
+        end
+        local out = { pts[1] }
+        local prev = pts[1]
+        for i = 2, #pts - 1 do
+            local b, c = pts[i], pts[i + 1]
+            local ax, ay, az, la = norm3(prev[1] - b[1], prev[2] - b[2], prev[3] - b[3])
+            local cx, cy, cz, lc = norm3(c[1] - b[1], c[2] - b[2], c[3] - b[3])
+            local dot = ax * cx + ay * cy + az * cz
+            local delta = math.acos(math.max(-1, math.min(1, -dot)))
+            local nx, ny, nz, nl = norm3(ax + cx, ay + cy, az + cz)
+            local half = delta / 2
+            local L = (nl > 1e-4 and half > 0.08) and math.min(radius * math.tan(half), la * 0.45, lc * 0.45) or 0
+            if L < 0.015 then
+                out[#out + 1] = b
+                prev = b
+            else
+                local r = L / math.tan(half)
+                local distC = r / math.sin(half)
+                local ox, oy, oz = b[1] - nx * distC, b[2] - ny * distC, b[3] - nz * distC
+                local sx, sy, sz = b[1] + ax * L, b[2] + ay * L, b[3] + az * L
+                local ex, ey, ez = b[1] + cx * L, b[2] + cy * L, b[3] + cz * L
+                local s1, s2, s3 = sx - ox, sy - oy, sz - oz
+                local e1, e2, e3 = ex - ox, ey - oy, ez - oz
+                local crx = s2 * e3 - s3 * e2
+                local cry = s3 * e1 - s1 * e3
+                local crz = s1 * e2 - s2 * e1
+                local ang = math.atan2(math.sqrt(crx * crx + cry * cry + crz * crz), s1 * e1 + s2 * e2 + s3 * e3)
+                local steps = math.max(1, math.ceil(ang / (math.pi / 6)))
+                local kx, ky, kz = norm3(crx, cry, crz)
+                local last = out[#out]
+                if getDistanceBetweenPoints3D(last[1], last[2], last[3], sx, sy, sz) > 0.01 then
+                    out[#out + 1] = { sx, sy, sz }
+                end
+                for s = 1, steps - 1 do
+                    local t = ang * s / steps
+                    local co, si = math.cos(t), math.sin(t)
+                    local d = s1 * kx + s2 * ky + s3 * kz
+                    out[#out + 1] = {
+                        ox + s1 * co + (ky * s3 - kz * s2) * si + kx * d * (1 - co),
+                        oy + s2 * co + (kz * s1 - kx * s3) * si + ky * d * (1 - co),
+                        oz + s3 * co + (kx * s2 - ky * s1) * si + kz * d * (1 - co),
+                    }
+                end
+                out[#out + 1] = { ex, ey, ez }
+                prev = { ex, ey, ez }
+            end
+        end
+        out[#out + 1] = pts[#pts]
+        return out
+    end
+
     -- the cord's centre line from the socket to the inlet (ix, iy, iz): out of the socket and down to the floor in
     -- front of it, round the Generator's nearer end when where it goes lies behind or beside it, along the floor
     -- through the site's floor points (path) a step at a time, following the ground, and up the wall into the inlet.
+    -- With no floor points, room (the site's lit box) makes a run that would cross the walls go round them instead.
     -- m: the Generator's matrix (getElementMatrix)
-    local function cordPoints(m, ix, iy, iz, path, floor)
+    local function cordPoints(m, ix, iy, iz, path, floor, room)
         local sx, sy, sz = apply(m, SOCKET)
         local fx, fy = m[2][1], m[2][2] -- its front (+Y) and its length (+X) on the ground
         local lx, ly = m[1][1], m[1][2]
@@ -166,6 +353,16 @@ return function(ctx)
         for _, p in ipairs(path) do
             targets[#targets + 1] = p
         end
+        if room then
+            local from = targets[#targets]
+            local x0, y0 = px, py
+            if from then
+                x0, y0 = from[1], from[2]
+            end
+            for _, p in ipairs(routeAround(x0, y0, ix, iy, room)) do
+                targets[#targets + 1] = p
+            end
+        end
         targets[#targets + 1] = { ix, iy, last = true }
         for _, p in ipairs(targets) do
             local steps = math.max(1, math.floor(getDistanceBetweenPoints2D(px, py, p[1], p[2]) / STEP))
@@ -173,14 +370,15 @@ return function(ctx)
             for i = 1, steps do
                 local t = i / steps
                 local x, y = x0 + (p[1] - x0) * t, y0 + (p[2] - y0) * t
-                -- under the inlet the box itself would be the ground: the site's floor is
-                local z = (p.last and floor) and floor + RADIUS or ground(x, y, pz)
+                -- under the inlet the box itself would be the ground: the site's floor is. Only that last point:
+                -- the run up to it follows the ground, or a slope would be held at the floor's height.
+                local z = (p.last and i == steps and floor) and floor + RADIUS or ground(x, y, pz)
                 pts[#pts + 1] = { x, y, z }
                 px, py, pz = x, y, z
             end
         end
         pts[#pts + 1] = { ix, iy, iz }
-        return pts
+        return bend(pts, BEND)
     end
 
     -- the tube round pts (lib tube): the coil's texture, or its yellow without it
@@ -228,11 +426,13 @@ return function(ctx)
                     -- the mesh is built again only when the Generator moves, the light changes or the texture comes
                     local key = string.format("%.2f,%.2f,%.2f,%.2f,%s", sx, sy, sz, shade, tex and "t" or "c")
                     if not c.mesh or c.mesh.key ~= key then
-                        -- a Generator inside the room runs its cord straight across the floor, not round by the way in
+                        -- a Generator inside the room runs its cord straight across the floor, not round by the way in.
+                        -- Outside, with no authored floor points, the run goes round the walls instead of through them.
                         local room = at[6]
                         local inside = room and sx >= room[1] and sx <= room[4] and sy >= room[2] and sy <= room[5]
                         local path = inside and {} or at[4]
-                        local pts = cordPoints(m, at[1], at[2], at[3], path, at[5])
+                        local avoid = (not inside and not path[1]) and room or nil
+                        local pts = cordPoints(m, at[1], at[2], at[3], path, at[5], avoid)
                         c.mesh = { key = key, verts = tube(pts, shade, tex ~= nil) }
                     end
                     if tex then
