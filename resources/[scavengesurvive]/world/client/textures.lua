@@ -25,6 +25,12 @@ local DRIVE_IN = { 16000, 16001, 16002, 16003 }
 local PROJ_HUT = 16001
 local projHut = nil -- its mesh
 local projHutCol = false -- its collision was replaced, restored on stop even if the mesh failed
+-- Its door is GTA's rusted sheet-metal swing door (Gen_doorINT05, 1.5 by 2.5 m: the doorway is built to it), hung on
+-- the south jamb of every hut: the stock one at Fort Carson and the one maps/data/LV.lua places. Each client swings
+-- its own, as with the houses' doors (the server's collision keeps doorways open, tools/geom_overlay.py).
+local PROJ_HUT_DOOR = 1499
+local PROJ_HUT_HINGE = { 4.652, -1.554, -0.039, 90 } -- x, y, z, rz in the hut's frame
+local PROJ_HUTS = { { 110.617, 1109.516, 12.727, 0 }, { 928.5, 2408.8999, 9.8, 0 } } -- x, y, z, rz
 
 local function loadWrecks()
     -- The two single wrecks share the lafuckar dictionary, the pile of four (13591) sits in the stadium's; all
@@ -117,6 +123,21 @@ local function loadProjHut()
             destroyElement(mesh)
         end
         outputDebugString("world: failed to replace drvin_projhut", 2)
+        return
+    end
+    local h = PROJ_HUT_HINGE
+    for _, p in ipairs(PROJ_HUTS) do
+        local a = math.rad(p[4])
+        local c, s = math.cos(a), math.sin(a)
+        createObject(
+            PROJ_HUT_DOOR,
+            p[1] + h[1] * c - h[2] * s,
+            p[2] + h[1] * s + h[2] * c,
+            p[3] + h[3],
+            0,
+            0,
+            p[4] + h[4]
+        )
     end
 end
 
