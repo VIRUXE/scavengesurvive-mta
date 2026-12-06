@@ -24,7 +24,7 @@ local LIST = "cinemaFilms"
 local STOP_ROW = "stop"
 local BEAM_RANGE = 300 -- metres from the hut the beam is drawn within
 local BEAM_COLOUR = { 225, 232, 255 }
-local BEAM_NEAR, BEAM_FAR = 70, 9 -- its alpha at the lens and at the screen, at night
+local BEAM_NEAR, BEAM_FAR = 46, 7 -- its alpha at the lens and at the screen, at night
 local LAMP_COLOUR = { 1.0, 0.86, 0.62 } -- the carbon arc's spill in the booth
 
 local models = loadstring(exports.lib:getModule("models"), "=lib/models.lua")()

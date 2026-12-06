@@ -13,7 +13,7 @@ local REACH = 2.0 -- metres from the projector a player works it from
 local FACE_WIDTH, FACE_HEIGHT = 18.07, 8.52
 local FACE_CENTRE = { 0.0, 0.4, 6.0 }
 
-local DAY_WASH = 0.82 -- the share of the picture the sun takes off the screen at noon
+local DAY_WASH = 0.6 -- the share of the picture the sun takes off the screen at noon
 
 -- a point in a placement's model space ({ x, y, z, rz }, turned about Z only) put into the world
 local function toWorld(place, v)
