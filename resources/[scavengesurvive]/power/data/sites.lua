@@ -35,6 +35,24 @@ return {
         -- from the ramp in at the north corner of its mouth, then along the east wall to the box
         cordPath = { { 2351.4, -1269.6 } },
     },
+    {
+        -- the Fort Carson drive-in's projection booth (drvin_projhut, rebuilt by world as a hut to walk into): one
+        -- room with two enamel shade lamps, and the film projector the cinema resource runs off this site. The box
+        -- is outside on the door's end wall, north of the door, so the Generator stands in the open by the hut.
+        id = "fc_drivein",
+        name = "Fort Carson drive-in projection booth",
+        box = { 115.622, 1110.516, 13.94, 270 },
+        floor = 12.61,
+        interior = 0,
+        dimension = 0,
+        -- the walls' inner faces (x 105.82 .. 115.42, y 1107.22 .. 1111.83) and a margin, so every wall is lit
+        room = { 105.5, 1106.9, 12.5, 115.75, 1112.15, 15.5 },
+        fittings = {
+            { 108.217, 1109.216, 15.007 },
+            { 112.867, 1109.216, 15.007 },
+        },
+        watts = 1300, -- two 60 W lamps and the projector: its arc lamp's rectifier and the motor
+    },
     -- the four airfields' jet fuel pumps, placed with Ariane (2026-12-04): the front faces the apron
     {
         -- SF airport: north-east of the three hose tanks (apfuel2_SFSe), facing the apron to the east
