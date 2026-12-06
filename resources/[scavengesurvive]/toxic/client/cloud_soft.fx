@@ -4,7 +4,8 @@
 // the gas pales into the fog's colour here instead: its foot as the ground it stands on does, its crown never all
 // the way, so a front shows from afar and does not hang in the air. Where the quad nears what the scene already
 // drew it fades out (read from the scene's depth), so it has no hard line against the ground and the buildings,
-// and it fades as the camera comes up to it. client/main.lua compiles this file twice: as it is, and with NO_DEPTH defined in front of it for
+// and it fades as the camera comes up to it. On a foggy day or in a sandstorm (Murk) the fog takes the gas as it takes
+// everything else: wholly, well short of the far clip distance. client/main.lua compiles this file twice: as it is, and with NO_DEPTH defined in front of it for
 // cards whose depth buffer cannot be read.
 //
 // What a quad is comes in its vertex colour (one colour for the whole quad):
@@ -21,6 +22,8 @@ float4 Scroll = float4(0, 0, 0, 0); // where the two noise layers have streamed 
 float4 ScrollFlat = float4(0, 0, 0, 0); // and on a quad lying flat, drawn from upwind to downwind
 float3 Haze = float3(0.5, 0.6, 0.7); // the colour the distance takes (the game's fog) and, in HazeAt, where the gas
 float4 HazeAt = float4(0, 0, 0, 0); // starts to (metres), one over the metres it takes, the most a crown and a foot take
+// how thick the weather's own fog is (a foggy day, a sandstorm), 0..1: the gas is not seen through it
+float Murk = 0;
 float2 HalfPixel = float2(0, 0);
 
 matrix gWorldViewProjection : WORLDVIEWPROJECTION;
@@ -167,7 +170,10 @@ float4 PixelShaderFunction(PSInput PS) : COLOR0
     // (it pales and loses contrast, but keeps its own hue)
     float3 weigh = float3(0.3, 0.59, 0.11);
     float3 own = colour * min(2.0, dot(Haze, weigh) / max(dot(colour, weigh), 0.04));
-    colour = lerp(colour, lerp(Haze, own, 0.65), away * most);
+    colour = lerp(colour, lerp(Haze, own, 0.65 * (1.0 - Murk)), away * lerp(most, 1.0, Murk));
+    // in the weather's fog it is gone where the buildings are: a quad from past the far clip distance is drawn at
+    // 0.78 of it or further (client/outside.lua), so none of those is seen
+    float murky = 1.0 - Murk * smoothstep(0.3, 0.75, away);
     float fade = saturate((depth - 0.4) / (PS.Puff.x * 1.5));
 #ifndef NO_DEPTH
     float2 screen = PS.Clip.xy / PS.Clip.w * float2(0.5, -0.5) + 0.5 + HalfPixel;
@@ -183,14 +189,15 @@ float4 PixelShaderFunction(PSInput PS) : COLOR0
     // What stands before the gas hides it, but not what the game has all but lost in its fog: a far tree or
     // tower is drawn in the sky's colour there, or half faded in, and would be a hole of sky in the gas behind
     // it. The more the fog has of it, the more the gas has. (So the depth test is this one, not the card's.)
-    float lost = saturate((saturate((scene - HazeAt.x) * HazeAt.y) - 0.4) / 0.35);
+    // (not in the weather's fog: the gas itself is gone that far out, and a building half in the fog hides it)
+    float lost = saturate((saturate((scene - HazeAt.x) * HazeAt.y) - 0.4) / 0.35) * (1.0 - Murk);
     fade *= max(saturate((scene - depth) / PS.Puff.x), lost * lost);
 #endif
     // one bank lets the view through, but not at its crown: alone against the sky it would be a film of the
     // sky's colour
     float crown = smoothstep(0.8, 0.3, PS.Atlas.w) * (1.0 - PS.Puff.z);
     float veil = lerp(PS.Diffuse.a, saturate(PS.Diffuse.a * 1.5), crown);
-    return float4(colour, alpha * veil * fade);
+    return float4(colour, alpha * veil * fade * murky);
 }
 
 technique cloud_soft

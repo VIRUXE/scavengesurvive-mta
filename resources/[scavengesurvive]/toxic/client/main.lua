@@ -10,6 +10,7 @@
 -- luacheck: read globals setFogDistance resetFogDistance getFogDistance getFarClipDistance setFarClipDistance
 -- luacheck: read globals resetFarClipDistance setSkyGradient resetSkyGradient getSkyGradient dxDrawMaterialLine3D
 -- luacheck: read globals dxCreateShader dxSetShaderValue dxGetStatus createRadarArea setRadarAreaSize hash fileWrite
+-- luacheck: read globals getWorldProperty
 -- luacheck: globals protection visualMode
 local function loadFile(path)
     local f = fileOpen(path, true)
@@ -118,6 +119,7 @@ local MOON = 0.6 -- how far the lit colour goes that way in the dead of night
 local HAZE_MOST = 0.15 -- of the way to the fog's colour a puff's crown pales at the far clip distance
 local HAZE_FOOT = 0.4 -- and its foot, seen from the ground: as the ground it stands on does
 local HAZE_ABOVE = 150 -- metres over the gas from where the feet pale no more than the crowns
+local MURK = { "Foggyness", "Fog", "Sandstorm" } -- world properties: the weather's own fog, each 0..1
 local FOLIAGE_FAR = 4000 -- metres from the head of a cloud within which the trees are drawn solid
 local FOLIAGE_MS = 3000
 local wantedFoliage, foliageWait = false, 0
@@ -257,6 +259,13 @@ local function frameMaterial(dt)
         foot = lerp(HAZE_FOOT, HAZE_MOST, clamp01(over))
     end
     dxSetShaderValue(shader, "HazeAt", fog, 1 / math.max(1, far - fog), HAZE_MOST, foot)
+    -- a foggy day or a sandstorm hides the gas as it hides the buildings (0 under a roof, where world holds the
+    -- weather's fog off)
+    local murk = 0
+    for _, property in ipairs(MURK) do
+        murk = math.max(murk, tonumber(getWorldProperty(property)) or 0)
+    end
+    dxSetShaderValue(shader, "Murk", clamp01(murk))
     dxSetShaderValue(shader, "Scroll", s[1], s[2], s[3], s[4])
     dxSetShaderValue(shader, "ScrollFlat", s[5], s[6], s[7], s[8])
 end
