@@ -5,6 +5,7 @@ addEvent("playerJoinAnnounced", false) -- player, language code: raised by auth 
 addEvent("globalChatSent", false)
 -- client to server (handlers registered with net.handler)
 addEvent("chatModeRequested", true)
+addEvent("chatModeQueried", true) -- the client started (or chat restarted): send it the current mode
 -- server to client
 addEvent("chatVoiceBlocked", true)
 addEvent("chatModeChanged", true) -- the player's chat mode (0 local, 1 global, 2 radio, 3 admin), on change and spawn

@@ -1,6 +1,6 @@
 # Chat
 
-Press `T` (MTA's chat key) to type. The mode you are in decides who reads each line you send. Radio mode needs a [radio](Radio) that is switched on and has power. Commands are on [Commands](Commands).
+Press `T` (MTA's chat key) to type. The mode you are in decides who reads each line you send. The mode shows under the chat box as soon as you press `T`, and flashes there again whenever it changes. Radio mode needs a [radio](Radio) that is switched on and has power. Commands are on [Commands](Commands).
 
 ## Modes
 

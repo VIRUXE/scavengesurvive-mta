@@ -1442,4 +1442,9 @@ return {
     ["%dd"] = "%dd",
     ["%dh"] = "%dh",
     ["%dm"] = "%dm",
+    ["Admin chat"] = "Admin chat",
+    ["Global chat"] = "Globalni chat",
+    ["Local chat"] = "Lokalni chat",
+    ["Radio chat"] = "Radio chat",
+    ["Radio chat %.2f"] = "Radio chat %.2f",
 }

@@ -1477,4 +1477,9 @@ return {
     ["whoever finds this, I decided to go to a friends"] = "pour celui qui trouve ça, j'ai décidé d'aller chez un ami",
     yes = "oui",
     ["you have it"] = "vous l'avez",
+    ["Admin chat"] = "Chat admin",
+    ["Global chat"] = "Chat global",
+    ["Local chat"] = "Chat local",
+    ["Radio chat"] = "Chat radio",
+    ["Radio chat %.2f"] = "Chat radio %.2f",
 }

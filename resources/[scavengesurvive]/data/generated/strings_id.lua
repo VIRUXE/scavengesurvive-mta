@@ -1413,4 +1413,9 @@ return {
     ["whoever finds this, I decided to go to a friends"] = "siapa pun yang menemukan ini, aku memutuskan pergi ke rumah teman",
     yes = "ya",
     ["you have it"] = "sudah punya",
+    ["Admin chat"] = "Chat admin",
+    ["Global chat"] = "Chat global",
+    ["Local chat"] = "Chat lokal",
+    ["Radio chat"] = "Chat radio",
+    ["Radio chat %.2f"] = "Chat radio %.2f",
 }

@@ -1413,4 +1413,9 @@ return {
     ["whoever finds this, I decided to go to a friends"] = "oricine găsește asta, am hotărât să merg la un prieten",
     yes = "da",
     ["you have it"] = "îl ai",
+    ["Admin chat"] = "Chat admin",
+    ["Global chat"] = "Chat global",
+    ["Local chat"] = "Chat local",
+    ["Radio chat"] = "Chat radio",
+    ["Radio chat %.2f"] = "Chat radio %.2f",
 }

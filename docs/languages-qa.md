@@ -37,22 +37,22 @@ None: the converter replaced every `~x~`, `{C_*}`, `~k~` and `%P` token.
 
 Item type, ammo kind, calibre, liquid and seed kind names, and the item UI's labels, messages and format templates, are English in the data and the code; lib's `lang` module shows them in the player's language from the hand-edited `data/generated/strings_<code>.lua` tables. The English texts are collected from the item data and the code (`tr("…")`, `L("…")`, `lang.text/format("…")`, `lang.textFor/formatFor(player, "…")` and `-- lang:begin` … `-- lang:end` blocks). A text a language lacks shows in English; one whose placeholders differ from English is formatted in English. Texts kept identical to English are model names, brands, acronyms and the like.
 
-English has 1555 texts.
+English has 1561 texts.
 
 | Code | Language | Missing (shown in English) | Kept as in English | Placeholder mismatches | Not in English (stale) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `es` | Español | 113 | 39 | 1 | 34 |
-| `fr` | Français | 115 | 60 | 1 | 34 |
+| `es` | Español | 114 | 39 | 1 | 34 |
+| `fr` | Français | 116 | 60 | 1 | 34 |
 | `pt` | Português | 26 | 42 | 1 | 25 |
-| `ptbr` | Português do Brasil | 112 | 41 | 1 | 25 |
-| `ru` | Russian | 113 | 16 | 2 | 34 |
-| `ro` | Romanian | 174 | 44 | 2 | 29 |
-| `id` | Indonesian | 174 | 36 | 2 | 29 |
-| `bhs` | Bosanski-Hrvatski-Srpski | 174 | 37 | 2 | 29 |
-| `cs` | Čeština | 174 | 40 | 2 | 29 |
-| `lv` | Latviešu | 115 | 34 | 2 | 34 |
-| `ary` | Darija | 174 | 69 | 2 | 29 |
-| `sr` | Srpski | 134 | 43 | 0 | 19 |
+| `ptbr` | Português do Brasil | 113 | 41 | 1 | 25 |
+| `ru` | Russian | 114 | 16 | 2 | 34 |
+| `ro` | Romanian | 175 | 44 | 2 | 29 |
+| `id` | Indonesian | 175 | 36 | 2 | 29 |
+| `bhs` | Bosanski-Hrvatski-Srpski | 175 | 40 | 2 | 29 |
+| `cs` | Čeština | 175 | 41 | 2 | 29 |
+| `lv` | Latviešu | 116 | 34 | 2 | 34 |
+| `ary` | Darija | 175 | 69 | 2 | 29 |
+| `sr` | Srpski | 135 | 46 | 0 | 19 |
 
 - `es` lacks: `Special Armour`, `Dust Mask`, `Half Respirator`, `Filter`, `Field Radio`, `Satellite Phone`, `Boombox`, `Radio Set`, `Antenna Mast`, `The lips are blue and the lungs burnt: they breathed poison gas.`, ` >  #AAAAAARecent global chat:`, `Use the projector`, `The projector has no power`, `Stop the projector`, `%s, %d min`, `Projector`, `Runs off a fuelled Generator within 8 metres or a building with the mains on. Two-way, it reaches further than any carried radio; in Broadcast mode your voice and radio lines go to everyone tuned to it.`, `Stand it within 6 metres of a Radio Set and the set reaches half as far again.`, `Poison Resistance`, `Goggles off`, `Goggles on`, `(Hold) Fit combination lock`, `Enter combination`, `Change goggles battery`, `Wear goggles`, `Saved combination: %s`, `Space: push the shackle down   R: save these digits as the code   Esc: done`, `Battery %d%%`, `Live explosive! Detonates within %d s. Move away.`, `Fuse still burning! Drop it and move away. Detonates within %d s.`, `Radio settings`, `Turn off`, `Turn on`, `Poison: %d%%`, `Your mask is used up and falls apart`, `Your mask's filter is spent`, `Fresh filter fitted`, `Wear a respirator or a gas mask to fit a filter`, `The goggles' battery is flat: use a Tool Battery from your hand to change it`, `Battery changed: the old one is in your hand` …
 - `es` has placeholders unlike English in: `Turn the lights off ({dropitem}) when you park: with the engine off they drain the battery 12% an hour.`

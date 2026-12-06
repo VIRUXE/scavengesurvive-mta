@@ -1479,4 +1479,9 @@ return {
     ["whoever finds this, I decided to go to a friends"] = "кто бы это ни нашёл, я решил поехать к другу",
     yes = "да",
     ["you have it"] = "есть",
+    ["Admin chat"] = "Админ-чат",
+    ["Global chat"] = "Общий чат",
+    ["Local chat"] = "Локальный чат",
+    ["Radio chat"] = "Радиочат",
+    ["Radio chat %.2f"] = "Радиочат %.2f",
 }

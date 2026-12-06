@@ -1413,4 +1413,9 @@ return {
     ["whoever finds this, I decided to go to a friends"] = "kdokoli to najdeš, rozhodl jsem se jít k příteli",
     yes = "ano",
     ["you have it"] = "máš",
+    ["Admin chat"] = "Admin chat",
+    ["Global chat"] = "Globální chat",
+    ["Local chat"] = "Místní chat",
+    ["Radio chat"] = "Rádiový chat",
+    ["Radio chat %.2f"] = "Rádiový chat %.2f",
 }
