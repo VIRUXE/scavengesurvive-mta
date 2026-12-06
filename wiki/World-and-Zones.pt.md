@@ -21,6 +21,8 @@ Nas escarpas de Tierra Robada e Bone County, vistas de perto, distinguem-se as p
 
 Nas barricadas e nas pilhas de sucata encontram-se dois tipos de carro desmantelado: um lowrider descapotável com o habitáculo a descoberto e uma carrinha com o tejadilho amolgado e as janelas sem vidro. Cada carcaça tem uma de doze pinturas desbotadas, escolhida pelo sítio onde está, e de vez em quando uma porta ou a tampa da mala de um carro de outra cor. Os montes de quatro são feitos dos mesmos dois carros.
 
+Os cinco barracões de tábuas nas colinas de Tierra Robada são refeitos na mesma implantação. As paredes têm espessura, a frente aberta é um vão com caixilho e as duas portas abertas, a divisão lateral mantém o seu telhado de chapa, e o telhado comprido é chapa ondulada enferrujada sobre barrotes e postes de madeira. O chão fica à altura antiga, por isso a encosta continua a aparecer por baixo.
+
 ## Onde está o saque {#where-the-loot-is}
 Cada zona tem um conjunto fixo de pontos de saque e pode ter 2 itens por ponto, por isso as cidades são muito mais ricas do que o campo: Los Santos tem cerca de 4000 pontos de saque, San Fierro 3200, Las Venturas 2000, Red County 650, Bone County 550, Flint County 500 e Tierra Robada 180. Como e quando se enchem está em [Saque e reaparecimento](Loot-and-Respawn).
 
