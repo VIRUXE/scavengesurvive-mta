@@ -15,7 +15,6 @@
 <object model="1349" posX="-992.63721" posY="2710.05518" posZ="45.35745" rotX="0.0" rotY="0.0" rotZ="33.52741" interior="0"/>
 <object model="1349" posX="-992.63721" posY="2710.05518" posZ="45.35745" rotX="0.0" rotY="0.0" rotZ="33.52741" interior="0"/>
 <object model="1349" posX="-1002.21167" posY="2715.58203" posZ="45.24829" rotX="-88.605" rotY="0.0" rotZ="296.8577" interior="0"/>
-<object model="1349" posX="-1002.21167" posY="2715.58203" posZ="45.24829" rotX="-88.605" rotY="0.0" rotZ="296.8577" interior="0"/>
 <object model="13591" posX="-1183.94409" posY="2693.27246" posZ="45.70259" rotX="0.0" rotY="0.0" rotZ="309.0246" interior="0"/>
 <object model="13591" posX="-1183.94409" posY="2693.27246" posZ="45.70259" rotX="0.0" rotY="0.0" rotZ="309.0246" interior="0"/>
 <object model="7415" posX="-1200.70776" posY="2674.47778" posZ="47.6723" rotX="-9.9" rotY="78.705" rotZ="72.6589" interior="0"/>
@@ -3387,8 +3386,6 @@
 <object model="871" posX="-1642.0" posY="-335.0" posZ="13.4" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
 <object model="871" posX="-1642.8" posY="-336.5" posZ="13.4" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
 <object model="871" posX="-1642.8" posY="-337.8" posZ="13.4" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
-<object model="3887" posX="-1237.3" posY="-578.8" posZ="20.84" rotX="0.0" rotY="0.0" rotZ="179.995" interior="0"/>
-<object model="3887" posX="-1712.0" posY="-521.8" posZ="21.0" rotX="0.0" rotY="0.0" rotZ="155.995" interior="0"/>
 <object model="848" posX="-1418.9" posY="36.7" posZ="14.8" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
 <object model="848" posX="-1391.4" posY="27.4" posZ="15.0" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
 <object model="848" posX="-1391.4" posY="53.2" posZ="15.0" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
@@ -3413,9 +3410,6 @@
 <object model="3269" posX="-1557.1" posY="-57.7" posZ="13.1" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
 <object model="3269" posX="-1388.0" posY="101.7002" posZ="13.1" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
 <object model="3269" posX="-1658.7" posY="-238.8" posZ="13.1" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
-<object model="3887" posX="-1598.2" posY="-292.8" posZ="20.65" rotX="0.0" rotY="0.0" rotZ="139.999" interior="0"/>
-<object model="3866" posX="-1221.4004" posY="-526.4004" posZ="21.0" rotX="0.0" rotY="0.0" rotZ="131.995" interior="0"/>
-<object model="3866" posX="-1494.7998" posY="-535.7998" posZ="21.0" rotX="0.0" rotY="0.0" rotZ="21.995" interior="0"/>
 <object model="3920" posX="-1264.3" posY="30.2" posZ="31.0" rotX="0.0" rotY="0.0" rotZ="135.25" interior="0"/>
 <object model="3920" posX="-1255.4" posY="21.4" posZ="31.0" rotX="0.0" rotY="0.0" rotZ="135.247" interior="0"/>
 <object model="3920" posX="-1269.9" posY="35.9" posZ="31.0" rotX="0.0" rotY="0.0" rotZ="135.247" interior="0"/>
@@ -23552,8 +23546,8 @@
 <object model="994" posX="-913.51434" posY="284.26028" posZ="1013.17444" rotX="0.0" rotY="0.0" rotZ="-180.00002" interior="0"/>
 <object model="995" posX="-913.27209" posY="279.88049" posZ="1013.92926" rotX="98.83516" rotY="0.0" rotZ="89.99998" interior="0"/>
 <object model="995" posX="-929.41473" posY="279.74286" posZ="1013.72925" rotX="98.83516" rotY="0.0" rotZ="89.99998" interior="0"/>
-<object model="1437" posX="-924.02655" posY="281.87311" posZ="108.59323" rotX="0.0" rotY="0.0" rotZ="-89.99998" interior="0"/>
-<object model="1437" posX="-918.22394" posY="282.14542" posZ="108.58638" rotX="0.0" rotY="0.0" rotZ="-269.99994" interior="0"/>
+<object model="1437" posX="-924.02655" posY="281.87311" posZ="1012.57" rotX="0.0" rotY="0.0" rotZ="-89.99998" interior="0"/>
+<object model="1437" posX="-918.22394" posY="282.14542" posZ="1012.57" rotX="0.0" rotY="0.0" rotZ="-269.99994" interior="0"/>
 <object model="1237" posX="-919.67487" posY="283.5318" posZ="1013.07697" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
 <object model="1237" posX="-919.67706" posY="280.08932" posZ="1013.07697" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
 <object model="1237" posX="-922.56738" posY="280.35516" posZ="1013.07697" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
@@ -25255,16 +25249,6 @@
 <object model="850" posX="-785.66998" posY="2040.33997" posZ="59.3" rotX="0.0" rotY="0.0" rotZ="31.76" interior="0"/>
 <object model="3302" posX="-785.40997" posY="2037.40002" posZ="59.27" rotX="0.0" rotY="0.0" rotZ="336.17999" interior="0"/>
 <object model="16287" posX="-1448.14075" posY="2628.92188" posZ="54.79613" rotX="0.0" rotY="0.0" rotZ="90.31512" interior="0"/>
-<object model="1649" posX="-1485.88196" posY="2641.00391" posZ="59.66267" rotX="0.0" rotY="0.0" rotZ="90.0" interior="0"/>
-<object model="1649" posX="-1485.88196" posY="2637.00391" posZ="59.6627" rotX="0.0" rotY="0.0" rotZ="90.0" interior="0"/>
-<object model="1649" posX="-1485.88196" posY="2633.00391" posZ="59.6627" rotX="0.0" rotY="0.0" rotZ="90.0" interior="0"/>
-<object model="1649" posX="-1485.88196" posY="2629.00391" posZ="59.6627" rotX="0.0" rotY="0.0" rotZ="90.0" interior="0"/>
-<object model="1649" posX="-1485.88196" posY="2625.00391" posZ="59.6627" rotX="0.0" rotY="0.0" rotZ="90.0" interior="0"/>
-<object model="1649" posX="-1485.88196" posY="2621.00391" posZ="59.6627" rotX="0.0" rotY="0.0" rotZ="90.0" interior="0"/>
-<object model="1649" posX="-1485.88196" posY="2618.00391" posZ="59.6627" rotX="0.0" rotY="0.0" rotZ="90.0" interior="0"/>
-<object model="1649" posX="-1485.88196" posY="2614.00391" posZ="59.6627" rotX="0.0" rotY="0.0" rotZ="90.0" interior="0"/>
-<object model="1649" posX="-1483.55237" posY="2611.19678" posZ="59.6627" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
-<object model="1649" posX="-1479.59631" posY="2611.19312" posZ="59.6627" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
 <object model="11494" posX="-1270.04285" posY="2731.5" posZ="48.81359" rotX="0.0" rotY="0.0" rotZ="-105.36004" interior="0"/>
 <object model="17036" posX="-1273.45825" posY="2723.84106" posZ="48.94213" rotX="0.0" rotY="0.0" rotZ="-240.06006" interior="0"/>
 <object model="17036" posX="-1280.40601" posY="2719.8584" posZ="48.94396" rotX="0.0" rotY="0.0" rotZ="-240.0601" interior="0"/>
@@ -25409,16 +25393,6 @@
 <object model="3414" posX="-2128.34448" posY="2697.83569" posZ="160.21234" rotX="3.5" rotY="-5.266" rotZ="0.0" interior="0"/>
 <object model="3414" posX="-2130.78687" posY="2662.271" posZ="157.8423" rotX="-5.382" rotY="-3.35" rotZ="91.0164" interior="0"/>
 <object model="3415" posX="-2199.69043" posY="2805.3623" posZ="166.04797" rotX="2.58" rotY="-4.14" rotZ="0.0" interior="0"/>
-<removeWorldObject model="3278" radius="0.25" posX="-1479.6953" posY="2611.3984" posZ="59.6172" interior="0"/>
-<removeWorldObject model="3278" radius="0.25" posX="-1483.6484" posY="2611.3984" posZ="59.6172" interior="0"/>
-<removeWorldObject model="3278" radius="0.25" posX="-1485.7188" posY="2613.5938" posZ="59.6172" interior="0"/>
-<removeWorldObject model="3278" radius="0.25" posX="-1485.7188" posY="2617.625" posZ="59.6172" interior="0"/>
-<removeWorldObject model="3278" radius="0.25" posX="-1485.7188" posY="2621.625" posZ="59.6172" interior="0"/>
-<removeWorldObject model="3278" radius="0.25" posX="-1485.7188" posY="2625.6094" posZ="59.6172" interior="0"/>
-<removeWorldObject model="3278" radius="0.25" posX="-1485.7188" posY="2629.4688" posZ="59.6172" interior="0"/>
-<removeWorldObject model="3278" radius="0.25" posX="-1485.7188" posY="2633.3281" posZ="59.6172" interior="0"/>
-<removeWorldObject model="3278" radius="0.25" posX="-1485.7188" posY="2637.1797" posZ="59.6172" interior="0"/>
-<removeWorldObject model="3278" radius="0.25" posX="-1485.7188" posY="2641.0391" posZ="59.6172" interior="0"/>
 <removeWorldObject model="956" radius="0.25" posX="-2229.1875" posY="286.4141" posZ="34.7031" interior="0"/>
 <removeWorldObject model="956" radius="0.25" posX="-1455.1172" posY="2591.6641" posZ="55.2344" interior="0"/>
 <removeWorldObject model="956" radius="0.25" posX="-1350.1172" posY="493.8594" posZ="10.5859" interior="0"/>
