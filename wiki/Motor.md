@@ -44,4 +44,4 @@ Worth 1 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Car Batteries & Starters](Car-Batteries-and-Starters), [Constructing](Constructing), [Defences](Defences), [Getting Started](Getting-Started), [Keypads](Keypads), [Repairing & Locks](Repairing-and-Locks), [Skills](Skills), [Workbench](Workbench)
+[Car Batteries & Starters](Car-Batteries-and-Starters), [Constructing](Constructing), [Controls](Controls), [Defences](Defences), [Getting Started](Getting-Started), [Keypads](Keypads), [Machines](Machines), [Repairing & Locks](Repairing-and-Locks), [Skills](Skills), [Workbench](Workbench)

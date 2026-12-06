@@ -2,7 +2,7 @@
 
 Scrap Metal is the raw material for building. Many items that have no other use can be broken down into it in a [Scrap Machine](Machines), and a Refining Machine turns Scrap Metal into Refined Metal, the ingredient of workbenches, lockers, large frames and most other builds. See [Machines](Machines) and [Constructing](Constructing).
 
-![Scrap Metal](images/items/19941_goldbar1.png) ![Scrap Machine](images/items/920_y_generator.png)
+![Scrap Metal](images/items/20331_scrap_metal.png) ![Scrap Machine](images/items/20330_scrap_machine.png)
 
 ## How the Scrap Machine works
 

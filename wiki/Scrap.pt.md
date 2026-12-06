@@ -2,7 +2,7 @@
 
 A Sucata é a matéria-prima da construção. Muitos itens que não têm outra utilidade podem ser desfeitos em sucata numa [Máquina de sucata](Machines), e uma Máquina de refinação transforma Sucata em Metal refinado, o ingrediente das bancadas de trabalho, cacifos, estruturas grandes e da maioria das outras construções. Vê [Máquinas](Machines) e [Construção](Constructing).
 
-![Sucata](images/items/19941_goldbar1.png) ![Máquina de sucata](images/items/920_y_generator.png)
+![Sucata](images/items/20331_scrap_metal.png) ![Máquina de sucata](images/items/20330_scrap_machine.png)
 
 ## Como funciona a Máquina de sucata {#how-the-scrap-machine-works}
 1. Põe itens no contentor de 12 espaços da máquina (toca em `F` nela).

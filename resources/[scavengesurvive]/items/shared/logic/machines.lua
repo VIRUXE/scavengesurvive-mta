@@ -41,6 +41,9 @@ M.ACCEPTS = { refine = "Scrap Metal", water = "Water Bottle (Sea Water)" } -- MA
 -- lang:end
 M.PETROL = "Petrol"
 M.SMOKE_EFFECT = "smoke30lit" -- the port's stand-in for SA-MP's smoke object 18726 (to pick on screen)
+-- where the smoke leaves a machine, in its model's space (tools/make_props.py SCRAP_EXHAUST: the stack's tip); a
+-- machine without a row smokes from 0.5 m above its origin
+M.EXHAUST = { ScrapMachine = { -0.331, -0.231, 1.09 } }
 
 -- init.pwn:905-1004 SetItemTypeScrapValue
 M.SCRAP = {
@@ -163,6 +166,17 @@ end
 
 function M.isMachine(uname)
     return M.TYPES[uname] ~= nil
+end
+
+-- The world point a cooking machine smokes from: its row's x, y, z, heading in degrees and its type's modelz.
+function M.smokeAt(uname, x, y, z, rz, modelz)
+    local at = M.EXHAUST[uname]
+    if not at then
+        return x, y, z + 0.5
+    end
+    local a = math.rad(rz or 0)
+    local c, s = math.cos(a), math.sin(a)
+    return x + at[1] * c - at[2] * s, y + at[1] * s + at[2] * c, z + (modelz or 0) + at[3]
 end
 
 local function unwrap(data)

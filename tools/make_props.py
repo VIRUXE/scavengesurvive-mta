@@ -112,6 +112,10 @@ then runs itself in Blender (DragonFF) for each prop's dff and col.
                      Two collision boxes. The vehicles resource's airfield pumps (vehicles/shared/logic/jet-pumps.lua).
     jet_nozzle 20329  the pump's overwing nozzle, 0.40 m: pistol grip, lever in a guard, chrome spout bent down, the
                      hose's swivel at JET_NOZZLE_HOSE. Origin at the grip's centre like welder_torch.
+    scrap_machine 20330  a skid-mounted twin-shaft shredder with an open hopper, a side-mounted Motor and fuel
+                     cylinder, and a discharge chute and controls on +Y. SCRAP_EXHAUST and SCRAP_FUEL_CAP are in metres.
+    scrap_metal 20331  a pressed bale of folded offcuts with a single binding around its waist.
+    refined_metal 20332  a draft-sided steel casting with a recessed foundry mark. Both metals fit GoldBar1's base and grip.
 
 Origin (except welder_torch, jet_nozzle, grinder, ratchet, tow_bar, mains_box, mains_lever, dust_mask and half_respirator): the centre of the base (x, y) with z = 0 at the lowest point; the front faces +Y.
 """
@@ -2912,6 +2916,351 @@ def build_jet_nozzle(ctx):
     return [((0.0, 0.06, 0.0), (0.03, 0.18, 0.06))]
 
 
+SCRAP_EXHAUST = (-0.331, -0.231, 1.09)
+SCRAP_FUEL_CAP = (-0.447, 0.118, 0.779)
+SCRAP_TEXTURES = MOTOR_TEXTURES + [
+    ("vgssairport02.txd", "yellowrust_64"),
+    ("des_damquay.txd", "des_rustpanel"),
+    ("dynbarrels.txd", "redmetal"),
+    ("vgssairport02.txd", "chevronYB_64"),
+    ("industrialext.txd", "CJ_Panel2"),
+    ("dynbarrels.txd", "redallu"),
+    ("cw_junkbuildcs_t.txd", "Was_scrpyd_bodywk_edge"),
+]
+
+
+def build_scrap_machine(ctx):
+    """A folded feed hopper over two interleaved cutter shafts. +Y is the low loading lip and discharge side."""
+    from mathutils import Vector
+
+    bm, paint, box = ctx["bm"], ctx["paint"], ctx["box"]
+    tube = _tube(ctx)
+    steel, black, rubber = 1, 3, 5  # shared with the Motor
+    ochre, rust, red, stripes, panel, fuel_paint, worn_plate = range(len(MOTOR_TEXTURES), len(SCRAP_TEXTURES))
+    light = (0.92, 0.90, 0.85, 1.0)
+    iron = (0.50, 0.46, 0.42, 1.0)
+    shadow = (0.32, 0.30, 0.29, 1.0)
+
+    # Fit the recipe's Motor on a cross-slide, its keyed shaft pointing into the belt cover on +X.
+    build_motor(ctx)
+    for v in bm.verts:
+        x, y, z = v.co
+        v.co = (-0.408 + 1.16 * y, -0.067 - 1.16 * x, 0.216 + 1.16 * z)
+
+    def bar(a, b, width, depth, mat=steel, colour=iron):
+        """Rectangular stock, its width along the first transverse axis."""
+        a, b = Vector(a), Vector(b)
+        axis = (b - a).normalized()
+        across = Vector((1, 0, 0)) if abs(axis.x) < 0.001 else axis.cross(Vector((0, 0, 1))).normalized()
+        _obox(ctx, (a + b) * 0.5, (across, axis.cross(across), axis),
+              (width, depth, (b - a).length), mat, colour)
+
+    # Two rolled channel skids, welded uprights and diagonal knee braces. The tray sits between the rails.
+    for y in (-0.278, 0.278):
+        box((0, y, 0.025), (1.16, 0.040, 0.050), steel, iron)
+        box((0, y, 0.007), (1.16, 0.066, 0.014), steel, iron)
+    for x in (-0.503, -0.15, 0.423):
+        box((x, 0, 0.062), (0.039, 0.574, 0.038), steel, iron)
+    for x in (-0.15, 0.423):
+        for y in (-0.175, 0.175):
+            box((x, y, 0.258), (0.042, 0.039, 0.382), steel, iron)
+            bar((x, y, 0.286), (x, y * 0.25, 0.441), 0.03, 0.018)
+    box((-0.392, -0.067, 0.197), (0.364, 0.236, 0.038), steel, iron)
+    for x in (-0.503, -0.25):
+        box((x, -0.067, 0.128), (0.038, 0.214, 0.103), steel, iron)
+
+    # The chamber has an open throat. Its front apron stops above the discharge slot.
+    for x in (-0.184, 0.448):
+        box((x, 0, 0.611), (0.032, 0.366, 0.354), rust, light)
+    box((0.132, -0.170, 0.614), (0.610, 0.028, 0.348), rust, iron)
+    box((0.132, 0.17, 0.650), (0.610, 0.028, 0.254), rust, light)
+
+    # Ring sections form a continuous sheet with a turned lip and a scoured inner lining.
+    # The back wall is taller to catch tossed junk. UV distances stay consistent across the tapered plates.
+    def hopper_ring(left, right, back, front, rear_z, front_z):
+        return [bm.verts.new(p) for p in ((left, back, rear_z), (right, back, rear_z),
+                                          (right, front, front_z), (left, front, front_z))]
+
+    def join_rings(lower, upper, mat, colour):
+        night = (0.3 * colour[0], 0.3 * colour[1], 0.32 * colour[2], 1)
+        for i in range(4):
+            j = (i + 1) % 4
+            a, b, c, d = (lower[i], lower[j], upper[j], upper[i])
+            along = (b.co - a.co).normalized()
+            up = along.cross(d.co - a.co).normalized().cross(along)
+            uvs = [((v.co - a.co).dot(along) * 2.2, (v.co - a.co).dot(up) * 2.2) for v in (a, b, c, d)]
+            paint(bm.faces.new((a, b, c, d)), uvs, colour, night, mat)
+
+    base = hopper_ring(-0.20, 0.464, -0.184, 0.184, 0.773, 0.773)
+    outer = hopper_ring(-0.275, 0.535, -0.298, 0.267, 1.098, 0.968)
+    lip = hopper_ring(-0.276, 0.536, -0.299, 0.268, 1.113, 0.983)
+    inner = hopper_ring(-0.260, 0.520, -0.284, 0.253, 1.113, 0.983)
+    throat = hopper_ring(-0.170, 0.434, -0.161, 0.161, 0.775, 0.775)
+    for a, b, mat, colour in ((base, outer, ochre, light), (outer, lip, steel, iron),
+                              (lip, inner, steel, light), (inner, throat, worn_plate, light), (throat, base, steel, iron)):
+        join_rings(a, b, mat, colour)
+    # A replaceable hazard nosing on the low edge and welded stiffeners on both wide faces.
+    box((0.13, 0.267, 0.958), (0.80, 0.017, 0.042), stripes, light, (0, 0, 8, 0.48))
+    for x in (-0.126, 0.39):
+        bar((x, -0.184, 0.779), (x, -0.297, 1.098), 0.022, 0.015, ochre, iron)
+        bar((x, 0.183, 0.779), (x, 0.257, 0.94), 0.022, 0.015, ochre, iron)
+
+    # Offset packs of hooked cutters. The teeth overlap across the nip but pass in alternate X slots.
+    def cutter_face(face, uvs, day, night, material):
+        # The leading edges polish bright. The recessed cheeks retain their dark mill scale.
+        if len(face.verts) > 4:
+            day, night = iron, (0.15, 0.14, 0.13, 1)
+        paint(face, uvs, day, night, material)
+
+    cutter_ctx = {**ctx, "paint": cutter_face}
+    for row, y in enumerate((-0.073, 0.073)):
+        tube((-0.190, y, 0.802), (0.470, y, 0.802), 0.047, 12, steel, iron, False)
+        for k in range(7):
+            x = -0.162 + 0.081 * k + 0.039 * row
+            outline = []
+            for tooth in range(3):
+                for offset, radius in ((0, 0.050), (48, 0.067), (81, 0.096), (90, 0.096), (80, 0.058)):
+                    angle = math.radians((1 - 2 * row) * (120 * tooth + offset + 19 * k))
+                    outline.append((y + radius * math.cos(angle), 0.802 + radius * math.sin(angle)))
+            _prism(cutter_ctx, outline, x, x + 0.035, steel, light)
+        # Shaft ends and the cast bearing bosses on the accessible side.
+        tube((0.44, y, 0.802), (0.48, y, 0.802), 0.055, 10, steel, iron, False)
+        tube((0.48, y, 0.802), (0.493, y, 0.802), 0.027, 6, steel, light, False)
+
+    # Pressed belt cover spans the motor pulley and both upper shaft ends.
+    guard = [(-0.123, 0.285), (-0.093, 0.258), (-0.035, 0.263), (0.129, 0.758),
+             (0.138, 0.830), (0.101, 0.860), (-0.096, 0.860), (-0.134, 0.816)]
+    _prism(ctx, guard, -0.243, -0.193, ochre, light)
+    for y, z in ((-0.067, 0.315), (-0.073, 0.802), (0.073, 0.802)):
+        tube((-0.249, y, z), (-0.242, y, z), 0.016, 6, steel, light, False)
+
+    # A salvaged cylinder in strap saddles. Each shoulder narrows to the end boss.
+    tx, cap_y, _ = SCRAP_FUEL_CAP
+    tz = 0.627
+    profile = [(-0.248, 0.041), (-0.238, 0.073), (-0.212, 0.099), (-0.183, 0.107),
+               (0.183, 0.107), (0.212, 0.099), (0.238, 0.073), (0.248, 0.041)]
+    rings = []
+    for y, r in profile:
+        rings.append([bm.verts.new((tx - r * math.sin(i * math.tau / 12), y,
+                                    tz + r * math.cos(i * math.tau / 12))) for i in range(12)])
+    for j, (a, b) in enumerate(zip(rings, rings[1:])):
+        for i in range(12):
+            n = (i + 1) % 12
+            paint(bm.faces.new((a[i], a[n], b[n], b[i])),
+                  [(0.5 - profile[v][0] * 2, 1 - u / 12) for u, v in ((i, j), (i+1, j), (i+1, j+1), (i, j+1))],
+                  light, (0.28, 0.27, 0.26, 1), fuel_paint)
+    for ring in (rings[0], rings[-1]):
+        paint(bm.faces.new(ring), [(0.5 + (v.co.x - tx)*6, 0.5 + (v.co.z - tz)*6) for v in ring],
+              iron, (0.15, 0.14, 0.13, 1), steel)
+    for y in (-0.135, 0.065):
+        tube((tx, y - 0.013, tz), (tx, y + 0.013, tz), 0.111, 12, steel, iron, False)
+        box((tx, y, 0.505), (0.159, 0.030, 0.060), steel, iron)
+        box((tx + 0.10, y, 0.470), (0.27, 0.035, 0.025), steel, iron)
+        box((tx + 0.204, y, 0.337), (0.029, 0.035, 0.26), steel, iron)
+    tube((tx, cap_y, 0.724), (tx, cap_y, 0.755), 0.033, 12, steel, iron, False)
+    tube((tx, cap_y, 0.755), (tx, cap_y, 0.770), 0.048, 10, black, light, False)
+    box((tx, cap_y, SCRAP_FUEL_CAP[2] - 0.005), (0.074, 0.016, 0.010), steel, iron)
+    # Fuel cock and feed hose under the front shoulder of the cylinder.
+    tube((tx, 0.246, tz), (tx, 0.267, tz), 0.026, 6, steel, light, False)
+    _sweep(ctx, [Vector(p) for p in ((tx, 0.263, tz), (tx, 0.268, 0.596), (tx, 0.227, 0.48),
+                                     (-0.416, 0.13, 0.318), (-0.404, 0.01, 0.32))], 0.008, 6, rubber, iron)
+
+    # Exhaust elbow, muffler and open blackened pipe with a rolled edge.
+    ex, ey, ez = SCRAP_EXHAUST
+    _sweep(ctx, [Vector(p) for p in ((-0.39, -0.131, 0.33), (ex, -0.208, 0.365),
+                                     (ex, ey, 0.394), (ex, ey, 0.70))], 0.021, 8, steel, iron)
+    tube((ex, ey, 0.47), (ex, ey, 0.68), 0.041, 10, steel, iron, False)
+    # Revolve the outside, rim and inner bore together so smoke leaves an open mouth.
+    stack = []
+    for z, r in ((0.676, 0.024), (ez - 0.012, 0.024), (ez, 0.027), (ez, 0.019), (ez - 0.075, 0.019)):
+        stack.append([bm.verts.new((ex + r * math.cos(i * math.tau / 10), ey + r * math.sin(i * math.tau / 10), z))
+                      for i in range(10)])
+    for j, (a, b) in enumerate(zip(stack, stack[1:])):
+        for i in range(10):
+            n = (i + 1) % 10
+            paint(bm.faces.new((a[i], a[n], b[n], b[i])), [(i/10, 0), ((i+1)/10, 0), ((i+1)/10, 1), (i/10, 1)],
+                  iron, (0.15, 0.14, 0.13, 1), black if j == 3 else steel)
+
+    # Sloping discharge pan runs from inside the apron to a separate shallow catch tray.
+    _prism(ctx, [(-0.15, 0.47), (0.239, 0.271), (0.239, 0.295), (-0.15, 0.502)], -0.113, 0.375, worn_plate, light)
+    for x in (-0.117, 0.375):
+        _prism(ctx, [(-0.148, 0.480), (0.240, 0.285), (0.240, 0.336), (-0.148, 0.554)], x, x + 0.010, rust, light)
+    box((0.132, 0.167, 0.094), (0.52, 0.333, 0.018), worn_plate, light)
+    for x in (-0.129, 0.393):
+        box((x, 0.167, 0.122), (0.014, 0.343, 0.067), steel, iron)
+    box((0.132, 0.333, 0.117), (0.535, 0.014, 0.056), steel, iron)
+    box((0.132, 0.005, 0.122), (0.535, 0.014, 0.066), steel, iron)
+
+    # Galvanised PSU enclosure with the Fluctuator faceplate, a pushbutton and a mechanical gauge.
+    box((0.262, 0.205, 0.65), (0.311, 0.078, 0.181), steel, light)
+    box((0.262, 0.249, 0.65), (0.289, 0.011, 0.162), black, iron)
+    box((0.262, 0.256, 0.65), (0.273, 0.006, 0.147), panel, light, (1, 0, 0, 1))
+    for x, radius in ((0.195, 0.037), (0.321, 0.048)):
+        tube((x, 0.258, 0.656), (x, 0.273, 0.656), radius, 14, steel, iron, False)
+    tube((0.195, 0.271, 0.656), (0.195, 0.292, 0.656), 0.028, 12, red, light, False)
+    tube((0.321, 0.273, 0.656), (0.321, 0.276, 0.656), 0.040, 16, steel, light, False)
+    bar((0.322, 0.278, 0.652), (0.344, 0.278, 0.676), 0.004, 0.004, black, shadow)
+    for angle in range(30, 151, 30):
+        a = math.radians(angle)
+        pts = [(0.321 + r*math.cos(a), 0.278, 0.656 + r*math.sin(a)) for r in (0.028, 0.035)]
+        bar(*pts, 0.003, 0.003, black, shadow)
+    _sweep(ctx, [Vector(p) for p in ((0.137, 0.219, 0.58), (0.102, 0.220, 0.544), (-0.11, 0.217, 0.529),
+                                     (-0.19, 0.196, 0.502), (-0.27, 0.131, 0.43), (-0.398, -0.032, 0.405))],
+           0.009, 6, rubber, iron)
+
+    return [
+        ((0, 0, 0.071), (0.58, 0.308, 0.071)),                # skid and tray
+        ((0.132, 0.015, 0.466), (0.330, 0.203, 0.324)),       # chamber, legs and discharge
+        ((0.130, -0.016, 0.887), (0.383, 0.251, 0.103)),     # hopper
+        ((-0.397, -0.006, 0.443), (0.166, 0.232, 0.295)),    # drive bay and tank
+    ]
+
+
+# GoldBar1's local bounding box (19941), base centred, long axis along X.
+METAL_HALF_X, METAL_HALF_Y, METAL_HEIGHT = 0.088696316, 0.0379116945, 0.04445
+
+
+def _metal_box():
+    return [((0, 0, METAL_HEIGHT / 2), (METAL_HALF_X, METAL_HALF_Y, METAL_HEIGHT / 2))]
+
+
+def _metal_face(ctx, verts, colour, tile, offset=(0.0, 0.0), axis=None):
+    """Planar UVs in metres. Adjacent facets can share a sheet or sample a small patch of its paint."""
+    face = ctx["bm"].faces.new(verts)
+    face.normal_update()
+    if axis is None:
+        axis = max(range(3), key=lambda i: abs(face.normal[i]))
+    u, v = ((1, 2), (0, 2), (0, 1))[axis]
+    uvs = [(offset[0] + p.co[u] / tile, offset[1] + p.co[v] / tile) for p in verts]
+    r, g, b = colour
+    ctx["paint"](face, uvs, (r, g, b, 1), (r * 0.3, g * 0.3, b * 0.32, 1), 0)
+
+
+def build_scrap_metal(ctx):
+    import random
+    from mathutils import Vector
+
+    bm = ctx["bm"]
+    rng = random.Random(20331)
+    # Cross sections in mm. The wire cinches a narrower, lower section of the bale.
+    section = [(-32, 2), (27, 2), (35, 7), (29, 17), (36, 20), (35, 32),
+               (29, 39), (-25, 40), (-34, 35), (-29, 22), (-36, 18), (-35, 10)]
+    rings = []
+    for x in (-84, -61, -31, 4, 45, 84):
+        ring = []
+        for y, z in section:
+            if x == 4:
+                p = (x + 0.055 * y, y * 0.92, 2 + z * 0.91)
+            else:
+                p = (x + rng.uniform(-4, 4), y + rng.uniform(-3, 3), z + rng.uniform(-3, 3))
+            ring.append(bm.verts.new(Vector(p) * 0.001))
+        rings.append(ring)
+
+    grey = (0.94, 0.94, 0.91)
+    for ring in (rings[0], rings[-1]):
+        _metal_face(ctx, ring, grey, 0.075, (0.5, 0.12))
+    for a, b in zip(rings, rings[1:]):
+        for i in range(len(section)):
+            j = (i + 1) % len(section)
+            # The exposed return of a pleat catches light; the sheet behind it is oxidised.
+            colour = (0.72, 0.66, 0.60) if i in (2, 8) else grey
+            _metal_face(ctx, [a[i], b[i], b[j], a[j]], colour, 0.113, (0.32, 0.18))
+
+    # Exposed folds: two torn lips meeting at a crease. The cut ends tuck back into the bale.
+    # Local sheet coordinates are millimetres along and across the visible face.
+    steel, rust, teal, oxide = (0.92, 0.94, 0.93), (0.90, 0.67, 0.50), (0.63, 0.77, 0.75), (0.77, 0.70, 0.59)
+    def fold(origin, along, across, normal, length, width, colour):
+        centre, tangent, cross, out = map(Vector, (origin, along, across, normal))
+        ridge = rng.uniform(-0.18, 0.18)
+        points = [(-0.58, -0.18, -3.7), (ridge, -0.52, 3.3), (0.36, -0.42, -2.8),
+                  (0.53, 0.25, -3.8), (ridge + 0.15, 0.46, 2.6), (-0.32, 0.51, -2.5)]
+        def layer(depth):
+            return [bm.verts.new((centre + tangent * (a * length) + cross * (b * width) + out * (c + depth)) * 0.001)
+                    for a, b, c in points]
+        top, back = layer(0), layer(-1.1)
+        for row in (top, back):
+            for ids in ((0, 1, 4, 5), (1, 2, 3, 4)):
+                _metal_face(ctx, [row[i] for i in ids], colour, 0.085, (0.62, 0.88))
+        for i in range(6):
+            j = (i + 1) % 6
+            _metal_face(ctx, [top[i], top[j], back[j], back[i]], steel, 0.12, (0.62, 0.89))
+
+    for x, y, z, length, width, angle, colour in (
+        (-55, -10, 39, 61, 18, -33, rust), (-36, 7, 39, 65, 26, 13, steel),
+        (30, -11, 39, 57, 29, 31, oxide), (55, 4, 39, 56, 16, -38, teal),
+    ):
+        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+        fold((x, y, z), (c, s, 0), (-s, c, 0), (0, 0, 1), length, width, colour)
+    for x, side, z, slope, length, width, colour in (
+        (-48, -1, 17, 0.18, 69, 13, steel), (43, -1, 22, -0.19, 78, 12, rust),
+        (-41, 1, 23, -0.34, 62, 17, teal),
+    ):
+        fold((x, side * 34, z), (1, 0, slope), (-slope, 0, 1), (0, side, 0), length, width, colour)
+    for side, colour in ((-1, rust), (1, steel)):
+        fold((84 * side, 0, 21), (0, 1, 0.21), (0, -0.21, 1), (side, 0, 0), 46, 16, colour)
+
+    # A worn flat-steel binding follows the pinched section, with a bright rolled edge.
+    belt = []
+    for dx, lift in ((-0.0021, 0), (-0.0015, 0.0012), (0.0015, 0.0012), (0.0021, 0)):
+        rim = []
+        for i in (0, 1, 2, 5, 6, 7, 8, 11):
+            p = rings[3][i]
+            radial = Vector((0, p.co.y, p.co.z - 0.020)).normalized()
+            rim.append(bm.verts.new(p.co + Vector((dx, 0, 0)) + radial * (0.0008 + lift)))
+        belt.append(rim)
+    for k, a in enumerate(belt):
+        b = belt[(k + 1) % len(belt)]
+        for i in range(len(a)):
+            j = (i + 1) % len(a)
+            binding = (0.61, 0.63, 0.62) if k == 1 else steel
+            _metal_face(ctx, [a[i], a[j], b[j], b[i]], binding, 0.23, (0.55, 0.88))
+
+    # Include the tips of the folded sheets in the reference envelope.
+    for axis, (lo, hi) in enumerate(((-METAL_HALF_X, METAL_HALF_X), (-METAL_HALF_Y, METAL_HALF_Y), (0, METAL_HEIGHT))):
+        coords = [v.co[axis] for v in bm.verts]
+        low, high = min(coords), max(coords)
+        for v in bm.verts:
+            v.co[axis] = lo + (hi - lo) * (v.co[axis] - low) / (high - low)
+    return _metal_box()
+
+
+def build_refined_metal(ctx):
+    bm = ctx["bm"]
+    steel, lip, scale = (0.82, 0.84, 0.86), (0.98, 0.99, 1.0), (0.54, 0.56, 0.59)
+    def outline(width, depth, radius, z):
+        return [bm.verts.new((x, y, z)) for x, y in _rounded(width, depth, radius, sides=3)]
+
+    def bridge(a, b, colour, axis=None):
+        for i in range(len(a)):
+            j = (i + 1) % len(a)
+            _metal_face(ctx, [a[i], a[j], b[j], b[i]], colour, 0.245, (0.55, 0.43), axis)
+
+    # The casting widens below the shoulder. Small changes in draft roll both perimeter edges.
+    w, d, h = 2 * METAL_HALF_X, 2 * METAL_HALF_Y, METAL_HEIGHT
+    ring = outline(w - 0.004, d - 0.004, 0.006, 0)
+    _metal_face(ctx, ring, scale, 0.165)
+    for width, depth, radius, z, colour, axis in (
+        (w, d, 0.007, 0.002, scale, None), (w, d, 0.007, 0.004, steel, None),
+        (w - 0.020, d - 0.016, 0.007, h - 0.003, (0.71, 0.74, 0.77), None),
+        (w - 0.022, d - 0.018, 0.006, h - 0.001, lip, 2),
+        (w - 0.025, d - 0.021, 0.005, h, lip, 2),
+        (0.044, 0.023, 0.006, h, steel, 2), (0.040, 0.019, 0.005, h - 0.002, scale, 2),
+    ):
+        following = outline(width, depth, radius, z)
+        bridge(ring, following, colour, axis)
+        ring = following
+    _metal_face(ctx, ring, scale, 0.245, (0.55, 0.43))
+
+    # A raised I-section maker's mark sits below the surrounding top, protected inside the struck recess.
+    mark = [(-11, -6), (11, -6), (11, -3), (2, -3), (2, 3), (11, 3),
+            (11, 6), (-11, 6), (-11, 3), (-2, 3), (-2, -3), (-11, -3)]
+    base, face = [[bm.verts.new((x * 0.001, y * 0.001, z)) for x, y in mark] for z in (h - 0.0023, h - 0.0004)]
+    bridge(base, face, scale)
+    _metal_face(ctx, base, scale, 0.165)
+    _metal_face(ctx, face, lip, 0.165, (0.47, 0.43))
+    return _metal_box()
+
+
 PROPS_TABLE = [
     {"name": "ls_hatch", "id": 20201, "dist": 150, "source": "zombtest1.txd", "textures": ["pave_manhole1"], "build": build_ls_hatch},
     {"name": "welder", "id": 20202, "dist": 100, "source": "dynbarrels.txd", "textures": ["redmetal", "yellowmetal", "alumplat64"], "build": build_welder},
@@ -2959,6 +3308,9 @@ PROPS_TABLE = [
     {"name": "fusebox", "id": 20327, "dist": 50, "sources": FUSEBOX_TEXTURES, "build": build_fusebox},
     {"name": "jet_pump", "id": 20328, "dist": 150, "sources": JET_PUMP_TEXTURES, "build": build_jet_pump},
     {"name": "jet_nozzle", "id": 20329, "dist": 40, "sources": JET_NOZZLE_TEXTURES, "build": build_jet_nozzle},
+    {"name": "scrap_machine", "id": 20330, "dist": 100, "sources": SCRAP_TEXTURES, "build": build_scrap_machine},
+    {"name": "scrap_metal", "id": 20331, "dist": 40, "source": "cs_scrapyard.txd", "textures": ["Was_scrpyd_bale_exh"], "build": build_scrap_metal},
+    {"name": "refined_metal", "id": 20332, "dist": 40, "source": "hubprops2_sfse.txd", "textures": ["Alumox64b"], "build": build_refined_metal},
     {"name": "flood_light", "id": 20300, "dist": 120, "sources": FLOOD_TEXTURES, "build": build_flood_light},
     {"name": "shutter_chain", "id": 20306, "dist": 80, "sources": HOIST_TEXTURES, "build": build_shutter_chain},
     {"name": "mains_box", "id": 20307, "dist": 80, "sources": MAINS_TEXTURES, "build": build_mains_box},

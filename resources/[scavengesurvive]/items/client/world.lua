@@ -938,7 +938,9 @@ return function(ctx)
         if not machines.isMachine(r.uname) or not machines.state(r.data).cooking then
             return
         end
-        local fx = createEffect(machines.SMOKE_EFFECT, r.x, r.y, r.z + 0.5)
+        local t = itemType(r.uname)
+        local sx, sy, sz = machines.smokeAt(r.uname, r.x, r.y, r.z, r.rz, t and t.modelz)
+        local fx = createEffect(machines.SMOKE_EFFECT, sx, sy, sz)
         if fx then
             setElementInterior(fx, r.interior or 0)
             setElementDimension(fx, hidden and not r.replay and HIDE_DIM or r.dimension or 0)

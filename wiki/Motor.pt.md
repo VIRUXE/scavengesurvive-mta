@@ -44,4 +44,4 @@ Vale 1 [Sucata](Scrap-Metal) numa Máquina de sucata, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Baterias e motores de arranque](Car-Batteries-and-Starters), [Construção](Constructing), [Defesas](Defences), [Primeiros passos](Getting-Started), [Teclados numéricos](Keypads), [Reparações e fechaduras](Repairing-and-Locks), [Competências](Skills), [Bancada de trabalho](Workbench)
+[Baterias e motores de arranque](Car-Batteries-and-Starters), [Construção](Constructing), [Controlos](Controls), [Defesas](Defences), [Primeiros passos](Getting-Started), [Teclados numéricos](Keypads), [Máquinas](Machines), [Reparações e fechaduras](Repairing-and-Locks), [Competências](Skills), [Bancada de trabalho](Workbench)

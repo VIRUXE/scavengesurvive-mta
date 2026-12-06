@@ -6,9 +6,11 @@ Três máquinas transformam lixo em material útil: a Máquina de sucata, a Máq
 
 | Máquina | Aceita | Produz |
 |:--|:--|:--|
-| ![Máquina de sucata](images/items/920_y_generator.png) **Máquina de sucata** | Quase tudo; os itens sem valor de sucata são destruídos | Sucata, uma peça por ponto de valor de sucata (no máximo 11 por cozedura) |
+| ![Máquina de sucata](images/items/20330_scrap_machine.png) **Máquina de sucata** | Quase tudo; os itens sem valor de sucata são destruídos | Sucata, uma peça por ponto de valor de sucata (no máximo 11 por cozedura) |
 | ![Máquina de refinação](images/items/943_generator_low.png) **Máquina de refinação** | Só Sucata | Um Metal refinado por cada Sucata |
 | ![Purificador de água](images/items/958_cj_chip_maker.png) **Purificador de água** | Só garrafas de água do mar; hoje nada enche uma garrafa com água do mar, por isso está parado | Uma garrafa de água limpa por cada garrafa, com a mesma quantidade |
+
+A Máquina de sucata é uma trituradora montada num estrado que não se confunde com o Gerador: uma tremonha com faixas de aviso por cima de dois veios dentados, o Motor e a botija de combustível de um lado com o tubo de escape atrás, e a caixa de comando por cima da calha e do tabuleiro à frente. O fumo sai pelo escape enquanto ela trabalha.
 
 ## Onde encontrar uma {#where-to-find-one}
 Uma Máquina de sucata e uma Máquina de refinação estão no ferro-velho de Whetstone, a leste do Monte Chiliad (na zona de Flint County, ver [Mundo e zonas](World-and-Zones)); se uma for desmontada ou levada, é reposta quando o servidor reinicia. Podes construir a tua com uma Chave de fendas a partir das peças listadas em [Construção](Constructing). A Máquina de refinação precisa de um Painel metálico grande entre as peças, que é o que a distingue da Máquina de sucata. Uma máquina construída pode ser desmontada com um Pé de cabra e devolve as suas peças.
