@@ -34,6 +34,7 @@ pipeline in `tools/` (`render_scenes.py`, `render_places.py`, `render_item_model
 | `shot-combat-tracers` | Three tracers crossing a street at night, muzzle flash visible | two clients, night | index gallery, wiki Firearms |
 | `shot-login-language` | The first-login language window with the ten languages | fresh account | wiki Languages |
 | `shot-chat-radio` | Local, global and radio lines in the chat box, the radio panel open | two clients | wiki Chat |
+| `shot-drive-in-night` | The Fort Carson drive-in at night from the lot: a film on the screen, the beam overhead, a Generator by the hut | `additem Generator`, `GasCan`, `ExtensionCord`, clock at 23:00 | wiki Drive-In Cinema |
 
 ## Blender renders (`render-*`)
 
