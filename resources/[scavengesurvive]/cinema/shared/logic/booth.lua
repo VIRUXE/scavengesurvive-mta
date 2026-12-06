@@ -2,10 +2,11 @@
 -- face's corners, and how much of a projected picture the daylight leaves. Pure logic, no MTA calls.
 
 local PROJECTOR_MODEL = 20333 -- prop_models: the film projector standing on the hut's plinth
--- points in the hut's model space (drvin_projhut, model 16001: the screen is towards -Y)
-local PLINTH = { 0.0, -1.55, 0.3 } -- the plinth's top, where the projector's origin stands
-local LENS = { 0.0, -2.2, 1.45 } -- the projector's lens, just inside the projection port
-local LAMP = { 0.0, -1.35, 2.3 } -- above the lamphouse: its light spills down into the booth
+-- points in the hut's model space (drvin_projhut, model 16001, as work/drvin-projhut/scripts build it: the screen
+-- is towards -Y)
+local PLINTH = { -0.95, -1.4, 0.111 } -- the plinth's top, where the projector's origin stands
+local LENS = { -0.95, -2.18, 1.411 } -- the projector's lens, just inside the projection port
+local LAMP = { -0.95, -1.0, 2.35 } -- above the lamphouse: its light spills down into the booth
 local REACH = 2.0 -- metres from the projector a player works it from
 
 -- the screen face (drvin_screen, model 16000) in the screen's model space: it looks along +Y
