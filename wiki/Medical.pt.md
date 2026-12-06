@@ -21,8 +21,8 @@ A [competência de Medicina](Skills) encurta os tempos da ligadura, do kit médi
 | Ligadura suja | 2 | Reduz a taxa de hemorragia e é gasta. Uma vez em cada três a ferida fica infetada. Não faz nada quando não há hemorragia. |
 | Ligadura antisséptica | 2 | Reduz a taxa de hemorragia como uma ligadura e cura uma [infeção da ferida](Infection). É gasta se fez uma das duas coisas. Uma personagem criada depois de uma morte começa com uma (vê [Morte](Death)). |
 | Kit médico | 1 | Reduz a taxa de hemorragia e fecha feridas: 1 a 2 em ti, 2 a 3 noutra pessoa. É gasto. |
-| Mala de médico | 3 | Estanca por completo a hemorragia, cura a infeção da ferida e fecha feridas: 1 a 2 em ti, 3 a 5 noutra pessoa. Tem até 3 cargas e é gasta com a última. Cada carga também aplica a droga da mala (antibiótico, analgésico, morfina ou adrenalina). |
-| Comprimidos | 1 | Os antibióticos curam uma infeção alimentar e, metade das vezes, uma infeção de ferida. Os analgésicos dão 10 de vida. O LSD é um alucinogénio. O tipo aparece no nome, por exemplo `Comprimidos (LSD)`. |
+| Mala de médico | 3 | Estanca por completo a hemorragia, cura a infeção da ferida e fecha feridas: 1 a 2 em ti, 3 a 5 noutra pessoa. Tem até 3 cargas e é gasta com a última. Cada carga também aplica a droga da mala (antibiótico, analgésico, morfina ou adrenalina). Uma mala de antibiótico também cura uma infeção alimentar. |
+| Comprimidos | 1 | Os antibióticos curam uma infeção alimentar e, metade das vezes, uma infeção de ferida, e continuam a tentar as duas enquanto a droga durar. Os analgésicos dão 10 de vida. O LSD é um alucinogénio. O tipo aparece no nome, por exemplo `Comprimidos (LSD)`. |
 | Injetor | 1 | Morfina, adrenalina ou heroína, indicada no nome. A adrenalina acorda um jogador inconsciente (não a ti). Depois disso o injetor fica vazio, e um injetor vazio injeta ar. |
 
 ## Quanto ajuda uma ligadura {#how-much-a-bandage-helps}

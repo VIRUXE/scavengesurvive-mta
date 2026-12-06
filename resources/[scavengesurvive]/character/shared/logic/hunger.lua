@@ -91,25 +91,41 @@ end
 
 -- What the legs still do: { sprint, jump, maxMs, cooldownMs }. Between START and SEVERE a sprint lasts maxMs
 -- (12 s down to 3 s) and then needs cooldownMs (4 s up to 10 s) off; below SEVERE no sprint, below WEAK no jump.
-function M.legs(food, thirst, drugs)
+-- Morphine, Heroin and Adrenaline's come-down take the sprint away. Adrenaline itself gives it back, jump included.
+-- crash is that come-down (the client counts it). Jump follows hunger either way.
+function M.legs(food, thirst, drugs, crash)
     drugs = drugs or {}
+    if drugs.Adrenaline and not crash then
+        return { sprint = true, jump = true }
+    end
     local worst = math.min(tonumber(food) or 100, tonumber(thirst) or 100)
-    if drugs.Adrenaline or worst >= M.START then
+    local nosprint = crash or drugs.Morphine or drugs.Heroin
+    if not nosprint and worst >= M.START then
         return { sprint = true, jump = true }
     end
     if worst < M.SEVERE then
         return { sprint = false, jump = worst >= M.WEAK }
+    end
+    if nosprint then
+        return { sprint = false, jump = true }
     end
     local f = (worst - M.SEVERE) / (M.START - M.SEVERE) -- 1 at START, 0 at SEVERE
     return { sprint = true, jump = true, maxMs = 3000 + 9000 * f, cooldownMs = 10000 - 6000 * f }
 end
 
 -- The drunk level (upstream units) the camera keeps at least while aiming: the aim sways, up to 6000 (MTA's 30).
-function M.aimDrunk(food, thirst, drugs)
+-- LSD adds a slow wander between 1500 and 4500. Adrenaline steadies it. Painkill does not.
+-- nowMs is the client's clock; without it the LSD term sits at the low end.
+function M.aimDrunk(food, thirst, drugs, nowMs)
     if drugs and drugs.Adrenaline then
         return 0
     end
-    return math.floor(math.max(M.level(food), M.level(thirst)) * 6000)
+    local base = math.floor(math.max(M.level(food), M.level(thirst)) * 6000)
+    if drugs and drugs.Lsd then
+        local wave = 0.5 + 0.5 * math.sin((tonumber(nowMs) or 0) / 320)
+        base = math.max(base, math.floor(1500 + 3000 * wave))
+    end
+    return base
 end
 
 -- The cue due now: kind ("hunger" | "thirst") and its line, or nil. Every 90 s at START, every 30 s at 0, for the

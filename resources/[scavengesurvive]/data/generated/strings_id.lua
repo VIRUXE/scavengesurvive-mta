@@ -415,6 +415,7 @@ return {
     Flowers = "Bunga",
     ["Fluctuator Unit"] = "Unit Fluktuator",
     ["Flux Capacitor"] = "Kapasitor Fluks",
+    ["Foam at the mouth and a needle mark: they injected air."] = "Busa di mulut dan bekas jarum: disuntik udara.",
     ["Food Infect"] = "Infeksi Makanan",
     ["Food added"] = "Makanan ditambahkan",
     ["Food added\n1 minute cook time"] = "Makanan ditambahkan\nWaktu masak 1 menit",

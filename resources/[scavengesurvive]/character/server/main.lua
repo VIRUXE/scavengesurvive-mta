@@ -231,6 +231,7 @@ local function spawnFromRow(player, row, isNew)
         skills = loadSkills(row.skills),
         infection = medical.decodeInfection(row.infection),
         drugs = loadDrugs(row.drugs),
+        crashMs = 0, -- adrenaline's come-down; not saved (server/medical.lua)
         toxic = tonumber(row.toxic) or 0, -- poison level 0..100 (shared/logic/survival.lua)
         dirty = false,
         born = tonumber(row.born) or getRealTime().timestamp, -- unix time the character was created (death age)

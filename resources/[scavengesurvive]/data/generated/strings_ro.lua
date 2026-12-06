@@ -415,6 +415,7 @@ return {
     Flowers = "Flori",
     ["Fluctuator Unit"] = "Unitate fluctuatoare",
     ["Flux Capacitor"] = "Condensator de flux",
+    ["Foam at the mouth and a needle mark: they injected air."] = "Spumă la gură și urma unui ac: și-a injectat aer.",
     ["Food Infect"] = "Infecție alim.",
     ["Food added"] = "Mâncare adăugată",
     ["Food added\n1 minute cook time"] = "Mâncare adăugată\nTimp de gătire: 1 minut",

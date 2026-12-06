@@ -415,6 +415,7 @@ return {
     ["Fluctuator Unit"] = "Fluktuační jednotka",
     ["Flux Capacitor"] = "Tokový kondenzátor",
     FMJ = "FMJ",
+    ["Foam at the mouth and a needle mark: they injected air."] = "Pěna u úst a stopa po jehle: vpíchl si vzduch.",
     ["Food Infect"] = "Infekce z jídla",
     ["Food added"] = "Jídlo položeno",
     ["Food added\n1 minute cook time"] = "Jídlo položeno\nDoba vaření: 1 minuta",

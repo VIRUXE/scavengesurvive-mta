@@ -430,6 +430,7 @@ return {
     ["Fluctuator Unit"] = "Fluktuatora bloks",
     ["Flux Capacitor"] = "Plūsmas kondensators",
     FMJ = "FMJ",
+    ["Foam at the mouth and a needle mark: they injected air."] = "Putas mutē un adatas pēdas: ievadīts gaiss.",
     ["Food Infect"] = "Saindēšanās ar ēdienu",
     ["Food added"] = "Ēdiens ielikts",
     ["Food added\n1 minute cook time"] = "Ēdiens ielikts\nGatavošanas laiks: 1 minūte",

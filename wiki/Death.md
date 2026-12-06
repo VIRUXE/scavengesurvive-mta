@@ -46,7 +46,8 @@ With a **Combat Knife** in hand, `F` on the body **harvests** it: a 3 second hol
 | Drowning | They drowned. |
 | Bleeding out, or run over by a driver | They bled to death. |
 | Starvation | They starved to death. |
-| Anything else (the Air drug, a crash with nobody at the wheel) | They died for an unknown reason. |
+| The Air drug, from an empty injector | Foam at the mouth and a needle mark: they injected air. |
+| Anything else (a crash with nobody at the wheel) | They died for an unknown reason. |
 
 ## Your next character
 

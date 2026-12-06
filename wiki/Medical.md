@@ -23,8 +23,8 @@ The [Medical skill](Skills) shortens the bandage, medkit and bag times. The trea
 | Dirty Bandage | 2 | Reduces the bleed rate and is used up. One time in three the wound becomes infected. Does nothing when there is no bleeding. |
 | Antiseptic Bandage | 2 | Reduces the bleed rate like a bandage and cures a [wound infection](Infection). Used up if it did either. A character created after a death starts with one (see [Death](Death)). |
 | Medkit | 1 | Reduces the bleed rate and closes wounds: 1 to 2 on yourself, 2 to 3 on someone else. Used up. |
-| Doctor's Bag | 3 | Stops the bleeding completely, cures wound infection and closes wounds: 1 to 2 on yourself, 3 to 5 on someone else. Has up to 3 charges and is used up with the last one. Each charge also applies the bag's drug (antibiotic, painkiller, morphine or adrenaline). |
-| Pills | 1 | Antibiotics cure a food infection and, half the time, a wound infection. Painkillers give 10 health. LSD is a hallucinogen. The type is shown in the name, for example `Pills (LSD)`. |
+| Doctor's Bag | 3 | Stops the bleeding completely, cures wound infection and closes wounds: 1 to 2 on yourself, 3 to 5 on someone else. Has up to 3 charges and is used up with the last one. Each charge also applies the bag's drug (antibiotic, painkiller, morphine or adrenaline). A bag of antibiotics also cures a food infection. |
+| Pills | 1 | Antibiotics cure a food infection and, half the time, a wound infection, and keep trying both while the drug lasts. Painkillers give 10 health. LSD is a hallucinogen. The type is shown in the name, for example `Pills (LSD)`. |
 | Injector | 1 | Morphine, adrenaline or heroin, shown in the name. Adrenaline wakes a knocked-out player (not yourself). Afterwards the injector is empty, and an empty injector injects air. |
 
 ## How much a bandage helps

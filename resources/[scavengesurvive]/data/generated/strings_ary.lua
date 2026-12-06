@@ -415,6 +415,7 @@ return {
     ["Fluctuator Unit"] = "Unite Fluctuator",
     ["Flux Capacitor"] = "Flux Capacitor",
     FMJ = "FMJ",
+    ["Foam at the mouth and a needle mark: they injected air."] = "Raghwa f lfum w 3alama d ibra: dkhel lhwa.",
     ["Food Infect"] = "Infection Makla",
     ["Food added"] = "Makla tzadet",
     ["Food added\n1 minute cook time"] = "Makla tzadet\nD9i9a dyal tayb",

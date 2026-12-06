@@ -430,6 +430,7 @@ return {
     Flowers = "Flores",
     ["Fluctuator Unit"] = "Unidade flutuadora",
     ["Flux Capacitor"] = "Capacitor de fluxo",
+    ["Foam at the mouth and a needle mark: they injected air."] = "Espuma na boca e a marca de uma agulha: injetou ar.",
     ["Food Infect"] = "Infec. alimentar",
     ["Food added"] = "Comida adicionada",
     ["Food added\n1 minute cook time"] = "Comida adicionada\nTempo de cozimento: 1 minuto",

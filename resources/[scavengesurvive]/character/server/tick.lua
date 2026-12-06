@@ -65,6 +65,7 @@ return function(ctx)
         local payload = { hp = st.hp, food = st.food, thirst = st.thirst, bleed = st.bleed, wounds = #st.wounds }
         payload.woundParts = survival.woundsPerPart(st.wounds)
         payload.infection, payload.drugs, payload.toxic = st.infection, st.drugs, st.toxic
+        payload.crashMs = st.crashMs or 0 -- adrenaline's come-down, memory only (server/medical.lua)
         st.lastSent = payload
         triggerClientEvent(player, "characterStatsSynced", player, payload)
         triggerEvent("characterStatsChanged", player, payload)
@@ -124,6 +125,9 @@ return function(ctx)
                 for _, e in ipairs(events) do
                     if e == "died" then
                         local cause = survival.deathCause(bleedBefore, st.food, st.thirst, st.toxic)
+                        if ctx.treatment.onDied then
+                            ctx.treatment.onDied(player, st)
+                        end
                         ctx.die(player, cause, false)
                     end
                 end

@@ -13,14 +13,14 @@ Causada por uma Ligadura suja: há uma probabilidade de um em três, cada vez qu
 Efeito: a vida regenera-se a metade da velocidade (ver [Saúde](Health)).
 
 ## Tremor do ecrã {#camera-shake}
-Enquanto uma das infeções estiver ativa, o ecrã oscila de vez em quando, com mais frequência e durante mais tempo quando a tua vida está baixa. A Morfina, a Adrenalina e o Ar seguram a oscilação enquanto durarem (ver [Drogas](Drugs)).
+Enquanto uma das infeções estiver ativa, o ecrã oscila de vez em quando, com mais frequência e durante mais tempo quando a tua vida está baixa. A Morfina, a Adrenalina, o Ar, os Analgésicos, os Antibióticos e o LSD seguram a oscilação enquanto durarem (ver [Drogas](Drugs)).
 
 ## Curas {#cures}
 | Cura | Infeção alimentar | Infeção de ferida |
 |:--|:--|:--|
-| Comprimidos (Antibióticos) | cura | cura em metade das utilizações |
+| Comprimidos (Antibióticos) | cura, e outra vez em metade das tentativas de 30 em 30 segundos enquanto a droga durar | cura em metade das utilizações, e num quarto das tentativas de 30 em 30 segundos enquanto a droga durar |
 | Ligadura antisséptica | não | cura |
-| Mala de médico | não | cura |
+| Mala de médico | cura quando a droga da mala é antibiótico | cura |
 
 ![Comprimidos](images/items/20283_pills.png) ![Ligadura antisséptica](images/items/20298_bandage.png)
 

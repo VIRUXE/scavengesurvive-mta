@@ -42,7 +42,8 @@ Com uma **Faca de combate** na mão, `F` no corpo **aproveita-o**: uma pressão 
 | Afogamento | Afogou-se. |
 | Sangrar até à morte, ou atropelamento por um condutor | Sangrou até à morte. |
 | Fome | Morreu de fome. |
-| Qualquer outra coisa (a droga Air, uma colisão sem ninguém ao volante) | Morreu por uma razão desconhecida. |
+| A droga Ar, de um injetor vazio | Espuma na boca e a marca de uma agulha: injetou ar. |
+| Qualquer outra coisa (uma colisão sem ninguém ao volante) | Morreu por uma razão desconhecida. |
 
 ## A tua próxima personagem {#your-next-character}
 `>Jogar novamente<` faz nascer uma nova personagem num de 14 pontos de aparecimento à beira de água, nunca o mesmo do teu último, com roupa aleatória de um género aleatório: a costa oceânica a oeste de San Fierro (Ocean Flats e a costa a sul) e de Whetstone, a costa sul de Flint County, as margens de rios e lagoas de Red County, e as margens de Tierra Robada e da baía no canto sudoeste de Bone County.

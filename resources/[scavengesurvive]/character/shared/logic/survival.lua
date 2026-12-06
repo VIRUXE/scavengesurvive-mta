@@ -156,19 +156,28 @@ function survival.tick(state, movementMult, rng)
     if infection.food then
         drain = drain + survival.IDLE_FOOD_RATE
     end
+    local thirstDrain = survival.IDLE_THIRST_RATE * movementMult
+    -- LSD stretches the body's clock: hunger, thirst and the damage from being empty all run at half speed
+    if drugs.Lsd then
+        drain = drain * 0.5
+        thirstDrain = thirstDrain * 0.5
+    end
     s.food = clamp(s.food - drain, 0, 100)
     if s.food < 20 then
-        s.hp = s.hp - (20 - s.food) / 30
+        local loss = (20 - s.food) / 30
+        s.hp = s.hp - (drugs.Lsd and loss * 0.5 or loss)
     end
-    s.thirst = clamp(s.thirst - survival.IDLE_THIRST_RATE * movementMult, 0, 100)
+    s.thirst = clamp(s.thirst - thirstDrain, 0, 100)
     if s.thirst < 20 then
-        s.hp = s.hp - (20 - s.thirst) / 30
+        local loss = (20 - s.thirst) / 30
+        s.hp = s.hp - (drugs.Lsd and loss * 0.5 or loss)
     end
     if s.bleed > 0 then
-        -- upstream computes the slow-down from HP before this second's bleed damage
+        -- upstream computes the slow-down from HP before this second's bleed damage.
+        -- Heroin numbs it: the same bleed rate takes half the health.
         local hpBefore = s.hp
         if rng() < 0.7 then
-            s.hp = s.hp - s.bleed
+            s.hp = s.hp - s.bleed * (drugs.Heroin and 0.5 or 1)
         end
         if s.wounds > 0 then
             local slow = (((100 - hpBefore) / 360) * s.bleed / s.wounds) / 100
@@ -202,6 +211,9 @@ function survival.tick(state, movementMult, rng)
     end
     if drugs.Adrenaline then
         s.hp = s.hp + 0.01
+    end
+    if drugs.Heroin then
+        s.hp = s.hp - 0.04 -- about 12 health over the 5 minutes, a cost the nod carries
     end
     s.hp = clamp(s.hp, 0, 100)
     s.bleed = clamp(s.bleed, 0, 1)
