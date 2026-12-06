@@ -29,7 +29,7 @@ local projHutCol = false -- its collision was replaced, restored on stop even if
 -- the south jamb of every hut: the stock one at Fort Carson and the one maps/data/LV.lua places. Each client swings
 -- its own, as with the houses' doors (the server's collision keeps doorways open, tools/geom_overlay.py).
 local PROJ_HUT_DOOR = 1499
-local PROJ_HUT_HINGE = { 4.652, -1.554, -0.039, 90 } -- x, y, z, rz in the hut's frame
+local PROJ_HUT_HINGE = { 4.659, -1.565, -0.035, 90 } -- x, y, z, rz in the hut's frame
 local PROJ_HUTS = { { 110.617, 1109.516, 12.727, 0 }, { 928.5, 2408.8999, 9.8, 0 } } -- x, y, z, rz
 
 local function loadWrecks()
