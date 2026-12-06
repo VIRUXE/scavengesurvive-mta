@@ -345,8 +345,8 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
       (1-2 on yourself); the Doctor's Bag also stops the bleed, gives its drug and shows one charge less.
     - d. **Painkiller.** `/sethp 30` (the screen darkens), use `Pills (Painkiller)`: a 1 s bar, `Taken Painkill`,
       hp +10, the darkness gone while Health Status lists `Painkill` in yellow.
-    - e. **LSD.** Use `Pills (LSD)`: the sky turns to 22:03 with weather 33 and stays there; after 300 s
-      `Lsd has worn off` and the server's weather and clock come back.
+    - e. **LSD.** Use `Pills (LSD)`: the sky turns to 22:03 with weather 21 (extra colours), the grade pulses
+      and the picture tears sideways; after 300 s `Lsd has worn off` and the server's weather and clock come back.
     - f. **Food infection.** Eat a `Meat (Uncooked)`: 70 % of its food, and Health Status lists `Food Infect`; the
       camera wobbles now and then (cooking: step 33). `Pills (Antibiotics)` cures it (and the wound infection half
       the time).

@@ -69,6 +69,9 @@ local function rollKnockout(victim, knockMult, bodypart, by)
         km = km * 0.4
     end
     local chance = wound.knockoutChance(km, bodypart, st.wounds, st.bleed)
+    if exports.character:hasDrug(victim, "Heroin") then
+        chance = chance * 0.5 -- the nod: a hit is half as likely to drop you
+    end
     if math.random() * 100 < chance then
         local koMs = wound.knockoutDuration(knockMult, bodypart, st.wounds, st.bleed, st.hp)
         if koMs > 0 then

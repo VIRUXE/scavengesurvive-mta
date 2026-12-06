@@ -23,6 +23,9 @@ return function(ctx)
         if not medical.applyDrug(st.drugs, name, ms) then
             return false
         end
+        if name == "Adrenaline" then
+            st.crashMs = 0 -- a fresh dose ends the come-down
+        end
         st.dirty = true
         notice(player, lang.formatFor(player, "Taken %s", lang.textFor(player, name)))
         ctx.sendStats(player, true)
@@ -45,18 +48,47 @@ return function(ctx)
     -- Called by the survival tick each second for every live character.
     function M.tick(player, st, dtMs)
         local hadSky = medical.drugSky(st.drugs) ~= nil
+        local beforeAnti = st.drugs.Antibiotic
         local off = medical.tickDrugs(st.drugs, dtMs)
-        if #off == 0 then
-            return
-        end
+        local sync = #off > 0
+        local crashStarted = false
         for _, name in ipairs(off) do
             notice(player, lang.formatFor(player, "%s has worn off", lang.textFor(player, name)))
+            if name == "Adrenaline" then
+                st.crashMs = medical.CRASH_MS
+                crashStarted = true
+                sync = true
+            end
         end
         if hadSky and not medical.drugSky(st.drugs) then
             restoreSky(player)
         end
+        if medical.antibioticCrossed(beforeAnti, st.drugs.Antibiotic) then
+            for kind, on in pairs(medical.antibioticRoll(st.infection, math.random)) do
+                st.infection[kind] = on
+                sync = true
+            end
+        end
+        if not crashStarted and (st.crashMs or 0) > 0 then
+            st.crashMs = st.crashMs - dtMs
+            if st.crashMs <= 0 then
+                st.crashMs = 0
+                sync = true
+            end
+        end
+        if not sync then
+            return
+        end
         st.dirty = true
         ctx.sendStats(player, true)
+    end
+
+    -- A death skips the drug tick, so the trip sky would stay up through the death camera.
+    function M.onDied(player, st)
+        if medical.drugSky(st.drugs) then
+            restoreSky(player)
+        end
+        st.crashMs = 0
     end
 
     -- The end of a hold: applies the outcome to the patient and returns { used, consume, data } for items.

@@ -14,16 +14,18 @@ Mantém premida a tecla de interação (`F`) com o item nas mãos.
 Os comprimidos e injetores encontrados como saque são aleatórios; os dados pela equipa ou fabricados são de Antibióticos e Vazios.
 
 ## Efeitos {#effects}
+Duas drogas ao mesmo tempo partilham uma imagem. Em cada parte dela ganha a mais forte: o Ar no desfoque e na câmara, o LSD no céu.
+
 | Droga | Origem | Efeito |
 |:--|:--|:--|
-| Antibiótico | Comprimidos de Antibióticos, Mala de médico | os comprimidos curam uma [infeção](Infection) alimentar e, metade das vezes, uma infeção de ferida |
-| Analgésico | Comprimidos de Analgésico, Mala de médico | os comprimidos restauram 10 de vida; esconde o ecrã escuro de vida baixa |
-| Morfina | Injetor de Morfina, Mala de médico | restaura 0,5 de vida na maior parte dos segundos; acalma a oscilação da infeção; desfoca ligeiramente o ecrã |
-| Adrenalina | Injetor de Adrenalina, Mala de médico | restaura um pouco de vida a cada segundo; esconde o ecrã escuro; acalma a oscilação da infeção; injetada num jogador inconsciente, acorda-o (não quando usada em ti) |
-| Heroína | Injetor de Heroína | o céu fica noite, com um tempo fixo |
-| LSD | Comprimidos de LSD | o céu fica noite, com um tempo fixo |
-| Ar | Injetor vazio | custa 1 de vida em metade dos segundos e desfoca muito o ecrã |
+| Antibiótico | Comprimidos de Antibióticos, Mala de médico | cura uma [infeção](Infection) alimentar de imediato (os comprimidos, e uma mala de antibiótico). Os comprimidos também curam uma infeção de ferida metade das vezes. Durante os cinco minutos a oscilação da febre fica suspensa, o ecrã ganha um tom frio ténue, e de 30 em 30 segundos a droga tenta outra vez: uma infeção alimentar em metade dessas tentativas, uma infeção de ferida num quarto |
+| Analgésico | Comprimidos de Analgésico, Mala de médico | os comprimidos restauram 10 de vida. Esconde o ecrã escuro da vida baixa, a imagem da fome e da sede, a oscilação da sede e a oscilação da febre. O coxear, o limite de corrida com fome e a mira a vaguear mantêm-se |
+| Morfina | Injetor de Morfina, Mala de médico | restaura 0,5 de vida na maior parte dos segundos. Não podes correr. Um tom quente, um desfoque e a câmara a oscilar. Suspende a oscilação da febre |
+| Adrenalina | Injetor de Adrenalina, Mala de médico | restaura um pouco de vida a cada segundo. Esconde o ecrã escuro e a imagem da fome, e corres, saltas e deixas de coxear como se estivesses bem. O mundo fica luminoso. Injetada num jogador inconsciente, acorda-o (usada em ti, ele continua inconsciente). Quando passa, cerca de 20 segundos ao contrário: sem corrida, uma oscilação, o mundo a fechar-se. Sair do jogo acaba com isso mais cedo |
+| Heroína | Injetor de Heroína | a hemorragia tira metade da vida, e um golpe tem metade da probabilidade de te deixar inconsciente. Não podes correr, e custa cerca de 12 de vida nos cinco minutos. O nevoeiro fecha-se perto e a imagem rasga-se em faixas lentas e largas |
+| LSD | Comprimidos de LSD | a fome e a sede descem a metade da velocidade, e o dano de estar esfomeado ou sedento também. A oscilação da febre fica suspensa. O céu e a cor do mundo pulsam, e enquanto apontas a mira vagueia. Um analgésico deixa esse vaguear no sítio |
+| Ar | Injetor vazio | custa 1 de vida em metade dos segundos, e pode matar-te. A câmara dá um solavanco, a imagem parte-se em blocos, e o mundo fica granuloso e frio. Um corpo que ele deixe diz que injetaram ar |
 
 Quando o último efeito de LSD ou Heroína passa, o céu volta à hora e ao tempo do servidor.
 
-Um injetor vazio não é um item inofensivo: injeta ar. Confirma o nome antes de usares um noutra pessoa.
+Um injetor vazio injeta ar. Confirma o nome antes de usares um noutra pessoa.

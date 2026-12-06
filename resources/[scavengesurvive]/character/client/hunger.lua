@@ -34,6 +34,7 @@ local SOUNDS = {
 local lastSound = {} -- kind -> index played last
 
 local stats = { food = 100, thirst = 100, toxic = 0, drugs = {}, woundParts = {} }
+local crashUntil = 0 -- adrenaline's come-down, counted down from the stats sync (server/medical.lua)
 local pose = false
 -- fx is what the screen shows now (nil when clear), target what the needs ask for; draw() eases one to the other
 local screenSource, shader, fx = nil, nil, nil
@@ -49,6 +50,10 @@ addEventHandler("characterStatsSynced", localPlayer, function(s)
     stats.toxic = tonumber(s.toxic) or 0
     stats.drugs = type(s.drugs) == "table" and s.drugs or {}
     stats.woundParts = type(s.woundParts) == "table" and s.woundParts or stats.woundParts
+    if s.crashMs ~= nil then
+        local ms = tonumber(s.crashMs) or 0
+        crashUntil = ms > 0 and getTickCount() + ms or 0
+    end
 end)
 
 addEventHandler("poseChanged", localPlayer, function(p)
@@ -148,8 +153,10 @@ local function legs(now)
     if heldElsewhere() then
         return
     end
-    local l =
-        wounds.worstLegs(hunger.legs(stats.food, stats.thirst, stats.drugs), wounds.legs(stats.woundParts, stats.drugs))
+    local l = wounds.worstLegs(
+        hunger.legs(stats.food, stats.thirst, stats.drugs, now < crashUntil),
+        wounds.legs(stats.woundParts, stats.drugs)
+    )
     -- a mask is hard to breathe through, the better it protects the harder (items shared/logic/masks.lua)
     local items = getResourceFromName("items")
     local breath = items and getResourceState(items) == "running" and exports.items:maskLegs()

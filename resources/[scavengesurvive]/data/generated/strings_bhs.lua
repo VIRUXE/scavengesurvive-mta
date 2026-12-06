@@ -396,6 +396,7 @@ return {
     Flowers = "Cvijeće",
     ["Fluctuator Unit"] = "Fluktuatorska jedinica",
     ["Flux Capacitor"] = "Fluks kondenzator",
+    ["Foam at the mouth and a needle mark: they injected air."] = "Pjena na ustima i trag igle: ubrizgan je zrak.",
     ["Food Infect"] = "Infekcija hranom",
     ["Food added"] = "Hrana dodana",
     ["Food added\n1 minute cook time"] = "Hrana dodana\nVrijeme pečenja: 1 minuta",

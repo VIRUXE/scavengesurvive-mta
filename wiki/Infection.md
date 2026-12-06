@@ -16,15 +16,15 @@ Effect: your health regenerates at half speed (see [Health](Health)).
 
 ## Camera shake
 
-While either infection is active your screen wobbles from time to time, more often and for longer when your health is low. Morphine, Adrenaline and Air hold the wobble off while they last (see [Drugs](Drugs)).
+While either infection is active your screen wobbles from time to time, more often and for longer when your health is low. Morphine, Adrenaline, Air, Painkillers, Antibiotics and LSD hold the wobble off while they last (see [Drugs](Drugs)).
 
 ## Cures
 
 | Cure | Food infection | Wound infection |
 |:--|:--|:--|
-| Pills (Antibiotics) | cured | cured on half of the uses |
+| Pills (Antibiotics) | cured, and again on half of the tries every 30 seconds while the drug lasts | cured on half of the uses, and on a quarter of the tries every 30 seconds while the drug lasts |
 | Antiseptic Bandage | no | cured |
-| Doctor's Bag | no | cured |
+| Doctor's Bag | cured when the bag's drug is antibiotics | cured |
 
 ![Pills](images/items/20283_pills.png) ![Antiseptic Bandage](images/items/20298_bandage.png)
 
