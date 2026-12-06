@@ -739,6 +739,13 @@ function interactionActions(heldUname)
     return actions
 end
 
+-- The restart handoff puts a helicopter back in the air: its rebuilt rotor stands still until this.
+addEventHandler("rotorSpeedRestored", root, function(speed)
+    if isElement(source) and getVehicleType(source) == "Helicopter" then
+        setVehicleRotorSpeed(source, tonumber(speed) or 0)
+    end
+end)
+
 -- A helicopter left with its engine off kept its rotor turning over, and with it the engine's noise, heard by
 -- everyone near it however long it had stood locked. GTA only winds a rotor down while someone sits in the
 -- helicopter, so an empty one that is switched off is wound down here, a step every quarter second. The engine

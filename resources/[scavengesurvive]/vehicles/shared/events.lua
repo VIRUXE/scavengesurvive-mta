@@ -57,6 +57,7 @@ addEvent("weldStarted", true)
 addEvent("grindStarted", true)
 addEvent("vehicleRopeTieStarted", true) -- a Rope is tied to this hitch, its other end not yet (false: given up)
 addEvent("customModelsChanged", false) -- fired by the model resources on every client (the tow bar's model)
+addEvent("rotorSpeedRestored", true) -- restart handoff: a helicopter back in flight (source); arg: speed
 addEvent("vehiclePushStarted", true) -- the push was allowed (source: the vehicle); args: top speed m/s, +1/-1
 addEvent("vehiclePushStopped", true) -- the push is over (source: the player)
 addEvent("vehicleGhostsChanged", true) -- the lost-vehicle ghosts this player sees (server/ghosts.lua)

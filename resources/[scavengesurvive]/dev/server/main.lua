@@ -464,14 +464,14 @@ command("dbtest", function(p)
     end, { player = p, t0 = getTickCount() })
 end, true)
 
--- Players in an aircraft or in a vehicle that is off the ground. Restarting character or vehicles throws them out
--- of it and puts it back without them flying (a Cargobob pilot died that way, 2026-11-29), so a restart or stop of
--- one of those two, or of a resource they include (MTA stops them with it), waits until nobody is in the air unless
--- the caller says `force`. Any other resource (world, hud, maps, ...) leaves the pilot alone and restarts at once.
--- Keep the list in step with the <include> lines of character/meta.xml, vehicles/meta.xml and those they name.
+-- Players in an aircraft or in a vehicle that is off the ground. Restarting character throws them out of it and
+-- puts it back without them flying (a Cargobob pilot died that way, 2026-11-29), so a restart or stop of it, or of a
+-- resource it includes (MTA stops them with it), waits until nobody is in the air unless the caller says `force`.
+-- vehicles alone is safe: its restart handoff holds an aircraft where it was, spins the rotor up and lets it go
+-- (2026-12-06). Any other resource (world, hud, maps, ...) leaves the pilot alone and restarts at once.
+-- Keep the list in step with the <include> lines of character/meta.xml and those they name.
 local DROPS_PILOTS = {
     character = true,
-    vehicles = true,
     auth = true,
     items = true,
     lib = true,
