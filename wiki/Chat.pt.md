@@ -1,23 +1,23 @@
 # Chat
 
-Prime `T` (a tecla de chat do MTA) para escreveres. Cada linha que envias sai pelo teu [rádio](Radio): o modo decide quem a lê. Os comandos estão em [Comandos](Commands).
+Prime `T` (a tecla de chat do MTA) para escreveres. O modo em que estás decide quem lê cada linha que envias. O modo rádio precisa de um [rádio](Radio) ligado e com energia. Os comandos estão em [Comandos](Commands).
 
 ## Modos {#modes}
 | Modo | Mudar para ele / enviar uma linha | Quem lê | Aspeto |
 |:--|:--|:--|:--|
 | Local | `/l`, `/local` | jogadores a menos de 40 m de ti | azul-claro, `[Local] Nome: texto` |
 | Global | `/g`, `/global` | todos no servidor que não desligaram o global, e o canal do Discord (mais abaixo) | branco, `[Global] Nome: texto` |
-| Rádio | `/r` | todos sintonizados a menos de 0,05 MHz da tua frequência | laranja, `[98.12] Nome: texto` (a tua frequência) |
+| Rádio | `/r` | todos ao alcance do teu rádio e sintonizados a menos de 0,05 MHz da sua frequência, e quem estiver perto de um rádio que a toque em voz alta; o texto fica truncado quando o sinal é fraco | laranja, `[98.12] Nome: texto` (a frequência do rádio) |
 | Admin | só staff | a staff | a cor do cargo do membro da staff, `[Admin] Nome: texto` |
 
-Escrever só o comando muda o teu modo (`You turn your radio on to the global frequency.`); escrevê-lo com texto envia essa linha nesse modo sem mudares. Os botões de ligar e `global`/`freq` do painel do rádio também mudam de modo: rádio desligado é chat local. Todos os logins começam em global; a tua frequência fica guardada com a tua personagem. Quando entras no servidor vês as últimas 6 linhas globais enviadas antes de chegares (do jogo e do Discord) sob o cabeçalho *Chat global recente*; as linhas locais, de rádio, de admin e de `/me` nunca são repetidas.
+Escrever só o comando muda o teu modo (`You turn your radio on to the global frequency.`); escrevê-lo com texto envia essa linha nesse modo sem mudares. Sem um rádio ligado e com energia, `/r` e o modo rádio são recusados com uma mensagem; o chat global e o local não mudam. Todos os logins começam em global; a frequência vive no rádio, não na tua personagem. Quando entras no servidor vês as últimas 6 linhas globais enviadas antes de chegares (do jogo e do Discord) sob o cabeçalho *Chat global recente*; as linhas locais, de rádio, de admin e de `/me` nunca são repetidas.
 
 <!-- shot:shot-chat-radio -->
 
 - Uma linha local ou `/me` que ninguém está perto o suficiente para ler recebe a resposta *Ninguém por perto viu a tua mensagem. /g &lt;mensagem&gt; fala para todos.*
 - `/me <texto>` envia uma linha de ação, `[Local] Nome texto`, aos jogadores a menos de 40 m.
 - `/quiet` desliga e liga o teu recetor global. Desligado esconde todas as linhas globais, incluindo as do Discord; continuas a poder enviar linhas globais.
-- `/freq <87.5-108.0>` sintoniza o rádio, `/radio` abre o painel, `/chatinfo` mostra isto no jogo.
+- `/freq <87.5-108.0>` sintoniza o rádio ativo (um que levas contigo tem de estar na tua mão), `/radio` abre o seu painel, `/chatinfo` mostra isto no jogo.
 - Uma linha com mais de 128 caracteres continua numa segunda linha.
 - Enviar três linhas num segundo silencia-te durante 30 segundos (*Muted from global chat for 30 seconds for chat flooding*). Um silêncio bloqueia todos os modos e a tua voz; ver [Denúncias e banimentos](Reports-and-Bans).
 

@@ -29,7 +29,7 @@ Por baixo do ícone da arma, uma coluna lista o que as tuas teclas fazem neste m
 A lista fica escondida enquanto uma janela está aberta e enquanto estás inconsciente.
 
 ## Em baixo à esquerda: o relógio {#bottom-left-the-watch}
-Rumo, hora e frequência de rádio num oval preto; vê [Relógio](Watch).
+Rumo e hora num oval preto; vê [Relógio](Watch). Enquanto um dos teus rádios está ligado, um pequeno indicador mostra a frequência, o sinal e a bateria ([Rádio](Radio)).
 
 ## Em baixo à direita: o nome do veículo {#bottom-right-the-vehicles-name}
 Enquanto conduzes, o nome do veículo fica no canto inferior direito. As portas, o motor, o combustível e a velocidade estão no [Painel do condutor](Drivers-Dashboard), em baixo ao centro; os danos vêem-se no próprio veículo, como fumo do motor e danos na carroçaria. Vê [Veículos](Vehicles), [Combustível](Fuel) e [Reparações e fechaduras](Repairing-and-Locks).

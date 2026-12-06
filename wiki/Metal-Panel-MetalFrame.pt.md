@@ -29,6 +29,7 @@ Não aparece como saque.
 **Usado em**
 
 - [Cacifo](Locker) (2 gastos)
+- [Mastro de antena](Antenna-Mast) (1 gastos)
 - [Cilindro de gás](Gas-Cylinder) (1 gastos)
 
 ## Sucata

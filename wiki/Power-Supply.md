@@ -29,6 +29,7 @@ Not found as loot.
 - [Scrap Machine](Scrap-Machine) (1 used up)
 - [Refining Machine](Refining-Machine) (1 used up)
 - [Water Purifier](Water-Purifier) (1 used up)
+- [Radio Set](Radio-Set) (1 used up)
 - [IED](IED) (1 used up)
 - [Flux Capacitor](Flux-Capacitor) (1 used up)
 - [Motor](Motor) (1 used up)
@@ -42,4 +43,4 @@ Worth 1 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Constructing](Constructing), [Defences](Defences), [Explosives](Explosives), [Fireworks](Fireworks), [Keypads](Keypads), [Workbench](Workbench)
+[Constructing](Constructing), [Defences](Defences), [Explosives](Explosives), [Fireworks](Fireworks), [Keypads](Keypads), [Radio](Radio), [Workbench](Workbench)

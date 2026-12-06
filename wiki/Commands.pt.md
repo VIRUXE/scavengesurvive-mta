@@ -32,11 +32,11 @@ Vê [Chat](Chat) e [Rádio](Radio).
 |:--|:--|
 | `/g [text]`, `/global [text]` | Muda para o chat global, ou envia uma mensagem global. |
 | `/l [text]`, `/local [text]` | Muda para o chat local (ouvido a 40 m), ou envia uma mensagem local. |
-| `/r [text]` | Muda para o chat de rádio, ou envia uma mensagem a todos na tua frequência. |
+| `/r [text]` | Muda para o chat de rádio, ou envia uma mensagem a todos os sintonizados na frequência do teu rádio dentro do alcance. Precisa de um rádio ligado e com energia. |
 | `/me <text>` | Envia uma linha de ação. |
-| `/radio` | Abre o painel do [rádio](Radio). |
-| `/freq <87.5-108.0>` | Sintoniza o teu rádio numa frequência. |
-| `/quiet` | Liga ou desliga o recetor global do teu rádio, escondendo o chat global. |
+| `/radio` | Abre o painel do teu [rádio](Radio) ativo. `/radio on` e `/radio off` ligam-no e desligam-no. |
+| `/freq <87.5-108.0>` | Sintoniza o teu rádio ativo numa frequência. Um rádio que levas contigo (Rádio, Rádio de campanha, Telefone satélite, Aparelhagem portátil) tem de estar na tua mão: senão *Segura o rádio na mão para o sintonizar*. |
+| `/quiet` | Liga ou desliga o recetor do chat global, escondendo o chat global. |
 | `/chatinfo` | Explica os modos de chat. |
 
 ## Informação {#information}

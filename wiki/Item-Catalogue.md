@@ -178,7 +178,7 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/3026_para_pack.png) | [Large Backpack](Large-Backpack) | 5 |
 | ![](images/items/3026_para_pack.png) | [Medium Bag](Medium-Bag) | 4 |
 | ![](images/items/371_gun_para.png) | [Parachute Bag](Parachute-Bag) | 6 |
-| ![](images/items/363_satchel.png) | [Small Bag](Small-Bag) | 2 |
+| ![](images/items/20334_small_bag.png) | [Small Bag](Small-Bag) | 2 |
 | ![](images/items/19559_hikerbackpack1.png) | [Travel Rucksack](Travel-Rucksack) | 5 |
 
 ### Containers
@@ -224,6 +224,7 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/20241_wheel_alloy.png) | [Alloy Wheel](Alloy-Wheel) | 5 |
 | ![](images/items/20251_wheel_alloy_flat.png) | [Alloy Wheel (Flat)](Alloy-Wheel-Flat) | 5 |
 | ![](images/items/20206_grinder.png) | [Angle Grinder](Angle-Grinder) | 3 |
+| ![](images/items/3876_sf_roofmast.png) | [Antenna Mast](Antenna-Mast) | 10 |
 | ![](images/items/20298_bandage.png) | [Antiseptic Bandage](Antiseptic-Bandage) | 2 |
 | ![](images/items/19515_swatagrey.png) | [Armour](Armour) | 4 |
 | ![](images/items/19106_armyhelmet6.png) | [Army Helmet](Army-Helmet) | 2 |
@@ -235,6 +236,7 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/1805_cj_barstool.png) | [Barstool](Barstool) | 8 |
 | ![](images/items/19554_beanie1.png) | [Beanie](Beanie) | 1 |
 | ![](images/items/18946_hatboater3.png) | [Boater Hat](Boater-Hat) | 1 |
+| ![](images/items/2226_low_hi_fi_3.png) | [Boombox](Boombox) | 6 |
 | ![](images/items/11735_wboot1.png) | [Boot](Boot) | 2 |
 | ![](images/items/18947_hatbowler1.png) | [Bowler Hat](Bowler-Hat) | 1 |
 | ![](images/items/19556_boxingglover.png) | [Boxing Gloves](Boxing-Gloves) | 1 |
@@ -274,6 +276,7 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/20281_lockpick.png) | [Electronic Lock Pick Kit](Electronic-Lock-Pick-Kit) | 2 |
 | ![](images/items/344_molotov.png) | [Empty Molotov](Empty-Molotov) | 1 |
 | ![](images/items/20309_cord_coil.png) | [Extension Cord](Extension-Cord) | 3 |
+| ![](images/items/20336_field_radio.png) | [Field Radio](Field-Radio) | 6 |
 | ![](images/items/20312_filter_cartridge.png) | [Filter](Filter) | 1 |
 | ![](images/items/20002_lafd1_hat.png) | [Fire Helmet](Fire-Helmet) | 1 |
 | ![](images/items/20274_fireworks.png) | [Fireworks](Fireworks) | 2 |
@@ -327,7 +330,7 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/2967_mobile1993a.png) | [Locator](Locator) | 1 |
 | ![](images/items/20260_lock_chain.png) | [Lock and Chain](Lock-and-Chain) | 1 |
 | ![](images/items/20257_locksmith_kit.png) | [Locksmith Kit](Locksmith-Kit) | 3 |
-|  | [Manual Lock Pick Kit](Manual-Lock-Pick-Kit) | 2 |
+| ![](images/items/20326_manual_lockpick_kit.png) | [Manual Lock Pick Kit](Manual-Lock-Pick-Kit) | 2 |
 | ![](images/items/20296_medkit.png) | [Medkit](Medkit) | 1 |
 | ![](images/items/18553_count_ammundoor.png) | [Metal Door](Metal-Door) | 9 |
 | ![](images/items/3025_target_frame.png) | [Metal Frame](Metal-Frame) | 14 |
@@ -342,7 +345,7 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/18976_motorcyclehelmet2.png) | [Motocross Helmet](Motocross-Helmet) | 1 |
 | ![](images/items/20268_motor.png) | [Motor](Motor) | 2 |
 | ![](images/items/20005_bikera_hat.png) | [Motorcycle Helmet](Motorcycle-Helmet) | 1 |
-|  | [Night Vision](Night-Vision) | 2 |
+| ![](images/items/368_nvgoggles.png) | [Night Vision](Night-Vision) | 2 |
 | ![](images/items/2953_kmb_paper_code.png) | [Note](Note) | 1 |
 | ![](images/items/20238_wheel_offroad.png) | [Offroad Wheel](Offroad-Wheel) | 5 |
 | ![](images/items/20248_wheel_offroad_flat.png) | [Offroad Wheel (Flat)](Offroad-Wheel-Flat) | 5 |
@@ -373,7 +376,8 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/19557_sexymask1.png) | [Pussy Mask](Pussy-Mask) | 1 |
 | ![](images/items/20317_wheel_racing.png) | [Racing Wheel](Racing-Wheel) | 5 |
 | ![](images/items/20322_wheel_racing_flat.png) | [Racing Wheel (Flat)](Racing-Wheel-Flat) | 5 |
-| ![](images/items/2966_mobile1993b.png) | [Radio](Radio) | 1 |
+| ![](images/items/20335_walkie_talkie.png) | [Radio](Radio) | 1 |
+| ![](images/items/2101_med_hi_fi_3.png) | [Radio Set](Radio-Set) | 10 |
 | ![](images/items/20006_cwmyfr_hat.png) | [Rancher's Hat](Ranchers-Hat) | 1 |
 | ![](images/items/20236_ratchet.png) | [Ratchet](Ratchet) | 1 |
 | ![](images/items/3221_drv_in_spkrs.png) | [Receiver](Receiver) | 3 |
@@ -385,6 +389,7 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/16637_ghostgardoor.png) | [Rusty Corrugated Metal](Rusty-Corrugated-Metal) | 10 |
 | ![](images/items/20245_wheel_saloon.png) | [Saloon Wheel](Saloon-Wheel) | 5 |
 | ![](images/items/20255_wheel_saloon_flat.png) | [Saloon Wheel (Flat)](Saloon-Wheel-Flat) | 5 |
+| ![](images/items/20337_sat_phone.png) | [Satellite Phone](Satellite-Phone) | 1 |
 | ![](images/items/20330_scrap_machine.png) | [Scrap Machine](Scrap-Machine) | 12 |
 | ![](images/items/20331_scrap_metal.png) | [Scrap Metal](Scrap-Metal) | 1 |
 | ![](images/items/19078_theparrot1.png) | [Sebastian](Sebastian) | 2 |
@@ -412,7 +417,7 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/20272_tnt.png) | [TNT](TNT) | 2 |
 | ![](images/items/2115_low_dinning_1.png) | [Table](Table) | 14 |
 | ![](images/items/1279_craigpackage.png) | [Tent Pack](Tent-Pack) | 6 |
-|  | [Thermal Vision](Thermal-Vision) | 2 |
+| ![](images/items/369_irgoggles.png) | [Thermal Vision](Thermal-Vision) | 2 |
 | ![](images/items/20292_emp_timer.png) | [Timed EMP](Timed-EMP) | 2 |
 | ![](images/items/20288_ied_timer.png) | [Timed IED](Timed-IED) | 2 |
 | ![](images/items/20284_tnt_timer.png) | [Timed TNT](Timed-TNT) | 2 |

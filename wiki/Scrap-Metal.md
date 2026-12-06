@@ -22,7 +22,9 @@
 
 ## Crafting
 
-No recipe makes or uses it.
+**Used in**
+
+- [Antenna Mast](Antenna-Mast) (2 used up)
 
 ## Scrap
 
@@ -30,4 +32,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap). A Refining 
 
 ## See also
 
-[FAQ](FAQ), [Machines](Machines), [Masks](Masks), [Workbench](Workbench)
+[FAQ](FAQ), [Machines](Machines), [Masks](Masks), [Radio](Radio), [Workbench](Workbench)

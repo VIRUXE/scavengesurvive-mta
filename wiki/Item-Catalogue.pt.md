@@ -179,7 +179,7 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/19559_hikerbackpack1.png) | [Mochila de viagem](Travel-Rucksack) | 5 |
 | ![](images/items/3026_para_pack.png) | [Mochila grande](Large-Backpack) | 5 |
 | ![](images/items/3026_para_pack.png) | [Saco médio](Medium-Bag) | 4 |
-| ![](images/items/363_satchel.png) | [Saco pequeno](Small-Bag) | 2 |
+| ![](images/items/20334_small_bag.png) | [Saco pequeno](Small-Bag) | 2 |
 
 ### Contentores
 
@@ -223,6 +223,7 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/327_gun_boxwee.png) | [Acelerómetro](Accelerometer) | 1 |
 | ![](images/items/19418_handcuffs01.png) | [Algemas](Handcuffs) | 1 |
 | ![](images/items/19612_guitaramp1.png) | [Amplificador pequeno](Small-Amp) | 8 |
+| ![](images/items/2226_low_hi_fi_3.png) | [Aparelhagem portátil](Boombox) | 6 |
 | ![](images/items/19468_bucket01.png) | [Balde](Bucket) | 2 |
 | ![](images/items/1805_cj_barstool.png) | [Banco de bar](Barstool) | 8 |
 | ![](images/items/2993_kmb_goflag.png) | [Bandeira](Flag) | 3 |
@@ -283,6 +284,7 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/20283_pills.png) | [Comprimidos](Pills) | 1 |
 | ![](images/items/1719_low_console.png) | [Computador](Computer) | 2 |
 | ![](images/items/20278_flux_cap.png) | [Condensador de fluxo](Flux-Capacitor) | 1 |
+| ![](images/items/2101_med_hi_fi_3.png) | [Conjunto de rádio](Radio-Set) | 10 |
 | ![](images/items/19920_cutsceneremote1.png) | [Controlador IV](IR-Controller) | 1 |
 | ![](images/items/20267_rope_coil.png) | [Corda](Rope) | 3 |
 | ![](images/items/20258_chain.png) | [Corrente](Chain) | 2 |
@@ -322,7 +324,7 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/20279_hack_device.png) | [Interface de hacking](Hack-Interface) | 1 |
 | ![](images/items/19998_cutscenelighterfl.png) | [Isqueiro](Lighter) | 1 |
 | ![](images/items/20281_lockpick.png) | [Kit de gazuas eletrónico](Electronic-Lock-Pick-Kit) | 2 |
-|  | [Kit de gazuas manual](Manual-Lock-Pick-Kit) | 2 |
+| ![](images/items/20326_manual_lockpick_kit.png) | [Kit de gazuas manual](Manual-Lock-Pick-Kit) | 2 |
 | ![](images/items/20257_locksmith_kit.png) | [Kit de serralheiro](Locksmith-Kit) | 3 |
 | ![](images/items/20296_medkit.png) | [Kit médico](Medkit) | 1 |
 | ![](images/items/18641_flashlight1.png) | [Lanterna](Flashlight) | 2 |
@@ -336,6 +338,7 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/2967_mobile1993a.png) | [Localizador](Locator) | 1 |
 | ![](images/items/19556_boxingglover.png) | [Luvas de boxe](Boxing-Gloves) | 1 |
 | ![](images/items/20297_doctor_bag.png) | [Mala de médico](Doctors-Bag) | 3 |
+| ![](images/items/3876_sf_roofmast.png) | [Mastro de antena](Antenna-Mast) | 10 |
 | ![](images/items/2115_low_dinning_1.png) | [Mesa](Table) | 14 |
 | ![](images/items/2346_cj_hifi_table.png) | [Mesa pequena](Small-Table) | 10 |
 | ![](images/items/20332_refined_metal.png) | [Metal refinado](Refined-Metal) | 1 |
@@ -409,7 +412,8 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/20238_wheel_offroad.png) | [Roda todo-o-terreno](Offroad-Wheel) | 5 |
 | ![](images/items/20248_wheel_offroad_flat.png) | [Roda todo-o-terreno (furada)](Offroad-Wheel-Flat) | 5 |
 | ![](images/items/20282_clothes.png) | [Roupa](Clothes) | 2 |
-| ![](images/items/2966_mobile1993b.png) | [Rádio](Radio) | 1 |
+| ![](images/items/20335_walkie_talkie.png) | [Rádio](Radio) | 1 |
+| ![](images/items/20336_field_radio.png) | [Rádio de campanha](Field-Radio) | 6 |
 | ![](images/items/19078_theparrot1.png) | [Sebastian](Sebastian) | 2 |
 | ![](images/items/2180_med_office5_desk_3.png) | [Secretária](Desk) | 14 |
 | ![](images/items/2663_cj_bs_bag.png) | [Sementes](Seeds) | 2 |
@@ -423,6 +427,7 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/11737_rockstarmat1.png) | [Tapete de entrada](Doormat) | 3 |
 | ![](images/items/19273_keypadnondynamic.png) | [Teclado numérico](Keypad) | 2 |
 | ![](images/items/20280_advanced_keypad.png) | [Teclado numérico avançado](Advanced-Keypad) | 2 |
+| ![](images/items/20337_sat_phone.png) | [Telefone satélite](Satellite-Phone) | 1 |
 | ![](images/items/18865_mobilephone1.png) | [Telemóvel](Mobile-Phone) | 1 |
 | ![](images/items/2922_kmb_keypad.png) | [Temporizador](Timer-Device) | 2 |
 | ![](images/items/1279_craigpackage.png) | [Tenda embalada](Tent-Pack) | 6 |
@@ -437,6 +442,6 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/1945_kg5.png) | [Unidade giroscópica](Gyroscope-Unit) | 1 |
 | ![](images/items/2203_plant_pot_1.png) | [Vaso](Plant-Pot) | 4 |
 | ![](images/items/345_missile.png) | [Very-light](Flare) | 2 |
-|  | [Visão noturna](Night-Vision) | 2 |
-|  | [Visão térmica](Thermal-Vision) | 2 |
+| ![](images/items/368_nvgoggles.png) | [Visão noturna](Night-Vision) | 2 |
+| ![](images/items/369_irgoggles.png) | [Visão térmica](Thermal-Vision) | 2 |
 <!-- /table:catalogue -->

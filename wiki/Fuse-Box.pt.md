@@ -25,6 +25,7 @@
 
 **Usado em**
 
+- [Conjunto de rádio](Radio-Set) (1 gastos)
 - [Fonte de alimentação](Power-Supply) (1 gastos)
 
 ## Sucata
@@ -33,4 +34,4 @@ Vale 1 [Sucata](Scrap-Metal) numa Máquina de sucata, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Caça aos códigos e puzzles](Code-Hunt-and-Puzzles), [Bancada de trabalho](Workbench), [Mundo e zonas](World-and-Zones)
+[Caça aos códigos e puzzles](Code-Hunt-and-Puzzles), [Rádio](Radio), [Bancada de trabalho](Workbench), [Mundo e zonas](World-and-Zones)

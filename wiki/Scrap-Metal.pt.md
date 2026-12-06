@@ -22,7 +22,9 @@
 
 ## Fabrico
 
-Nenhuma receita o faz ou usa.
+**Usado em**
+
+- [Mastro de antena](Antenna-Mast) (2 gastos)
 
 ## Sucata
 
@@ -30,4 +32,4 @@ Não dá sucata: uma Máquina de sucata destrói-o, ver [Sucata](Scrap). Uma Má
 
 ## Ver também
 
-[Perguntas frequentes](FAQ), [Máquinas](Machines), [Máscaras](Masks), [Bancada de trabalho](Workbench)
+[Perguntas frequentes](FAQ), [Máquinas](Machines), [Máscaras](Masks), [Rádio](Radio), [Bancada de trabalho](Workbench)

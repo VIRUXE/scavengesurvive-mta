@@ -16,7 +16,7 @@
 | Source | Where | Share of the table |
 |:--|:--|--:|
 | World loot, medical | 94 spawn points: 36 in San Fierro, 21 in Bone County, 16 in Las Venturas, 8 in Los Santos, 7 in Red County, 5 in Tierra Robada, 1 in Flint County; also the trunk of the Ambulance | 28.9 % |
-| World loot, survivor | 825 spawn points: 227 in San Fierro, 225 in Los Santos, 113 in Las Venturas, 85 in Red County, 77 in Flint County, 66 in Bone County, 32 in Tierra Robada; also the trunks of 22 vehicle types (APC-30, Bandito, Berkley RC Van, Doomride, Freeway and 17 more) | 5.8 % |
+| World loot, survivor | 825 spawn points: 227 in San Fierro, 225 in Los Santos, 113 in Las Venturas, 85 in Red County, 77 in Flint County, 66 in Bone County, 32 in Tierra Robada; also the trunks of 22 vehicle types (APC-30, Bandito, Berkley RC Van, Doomride, Freeway and 17 more) | 5.7 % |
 | World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 1.5 % |
 | Vehicle trunks, glovebox | Nowhere yet | 11.5 % |
 | Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 1.7 % |

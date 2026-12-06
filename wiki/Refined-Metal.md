@@ -27,6 +27,7 @@ Not found as loot.
 - [Table](Table) (1 used up)
 - [Barstool](Barstool) (1 used up)
 - [Large Frame](Large-Frame) (4 used up)
+- [Antenna Mast](Antenna-Mast) (2 used up)
 - [Metal Panel](Metal-Panel-MetalFrame) (4 used up)
 - [Gas Cylinder](Gas-Cylinder) (2 used up)
 - [Electronic Lock Pick Kit](Electronic-Lock-Pick-Kit) (2 used up)
@@ -38,4 +39,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Constructing](Constructing), [Defences](Defences), [FAQ](FAQ), [Furniture](Furniture), [Machines](Machines), [Repairing & Locks](Repairing-and-Locks), [Trees & Wood](Trees-and-Wood), [Workbench](Workbench)
+[Constructing](Constructing), [Defences](Defences), [FAQ](FAQ), [Furniture](Furniture), [Machines](Machines), [Radio](Radio), [Repairing & Locks](Repairing-and-Locks), [Trees & Wood](Trees-and-Wood), [Workbench](Workbench)

@@ -35,11 +35,11 @@ See [Chat](Chat) and [Radio](Radio).
 |:--|:--|
 | `/g [text]`, `/global [text]` | Switches to global chat, or sends one global message. |
 | `/l [text]`, `/local [text]` | Switches to local chat (heard within 40 m), or sends one local message. |
-| `/r [text]` | Switches to radio chat, or sends one message to everyone on your frequency. |
+| `/r [text]` | Switches to radio chat, or sends one message to everyone tuned to your radio's frequency within reach. Needs a radio that is switched on and has power. |
 | `/me <text>` | Sends an action line. |
-| `/radio` | Opens the [radio](Radio) panel. |
-| `/freq <87.5-108.0>` | Tunes your radio to a frequency. |
-| `/quiet` | Turns your radio's global receiver off or on, hiding global chat. |
+| `/radio` | Opens the panel of your active [radio](Radio). `/radio on` and `/radio off` switch it. |
+| `/freq <87.5-108.0>` | Tunes your active radio to a frequency. A carried radio (Radio, Field Radio, Satellite Phone, Boombox) must be held in your hand: otherwise *Hold the radio in your hand to tune it*. |
+| `/quiet` | Turns the global chat receiver off or on, hiding global chat. |
 | `/chatinfo` | Explains the chat modes. |
 
 ## Information
