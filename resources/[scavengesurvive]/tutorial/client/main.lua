@@ -1,6 +1,7 @@
 -- The tutorial's client side: the offer to a new character, the boxes that point at the HUD (upstream's four
 -- textdraws) and the tips for what the inventory dialog shows (items raises the rest on the server).
 -- luacheck: read_globals getPlayerHudComponentProperty getVehicleWheelStates getVehicleComponentPosition
+-- luacheck: read_globals getChatboxLayout
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 
 local function loadFile(path)
@@ -57,6 +58,13 @@ local TOAST_TIPS = {
     NO_FUEL = "The tank is empty. Fill it with the Petrol Can first.",
 }
 local NUTS = "Click a nut and hold the mouse button to turn it. Do all %d nuts."
+-- the intro's own callouts (the others are upstream's TUTOR* texts), by step id
+local CALLOUTS = {
+    BARS = "Above your health: thirst (blue) and hunger (green). A low bar pulses; when it flashes red you start losing health. A worn vest adds a grey armour bar. In the toxic cloud, a yellow bar shows your mask's protection and a purple one the poison.",
+    CHAT = "Press [T] to talk. You start in global chat, which every player reads. /l <message> reaches only players within 40 m, /r <message> your radio frequency. Typed alone, /g, /l or /r changes where [T] talks.",
+    RADIO = "Your radio frequency is on the watch. /freq <87.5-108> tunes it, and players on the same frequency hear your /r. /radio, or [R] in a car, opens the radio.",
+    HELP = "Lost? Type /help any time: it explains the basics, the keys and the commands. /recipes lists what you can craft.",
+}
 -- lang:end
 -- luacheck: pop
 
@@ -68,11 +76,34 @@ local function loadUi(path, name)
     return assert(loadstring(src, name))()
 end
 local canvas = loadUi(":ui/shared/logic/canvas.lua", "=ui/canvas.lua")
+-- the needs bars' places (hud), or what they are today when hud's copy cannot be read
+local okBars, bars = pcall(loadUi, ":hud/shared/logic/bars.lua", "=hud/bars.lua")
+if not okBars or type(bars) ~= "table" or not bars.THIRST then
+    bars = { THIRST = { x = 517.8, y = 70.6, w = 76.9, h = 6.7 }, HUNGER = { x = 517.8, y = 84.7, w = 76.9, h = 6.7 } }
+end
 
 -- A guided intro (upstream showed its four boxes all at once): one callout at a time, with the HUD element it
--- explains outlined and pulsing and an arrow to it, then only the goal box stays.
-local STEP_MS = 6000
-local STEPS = { "TUTORHPAPEN", "TUTORKEYSPR", "TUTORWATCHI" }
+-- explains outlined and pulsing and an arrow to it, then only the goal box stays. Upstream's three steps, then the
+-- port's (CALLOUTS): the needs bars after health, the chat, the radio and /help after the watch.
+local STEPS = {
+    { id = "TUTORHPAPEN", ms = 6000 },
+    { id = "BARS", ms = 10000 },
+    { id = "TUTORKEYSPR", ms = 6000 },
+    { id = "TUTORWATCHI", ms = 6000 },
+    { id = "CHAT", ms = 10000 },
+    { id = "RADIO", ms = 10000 },
+    { id = "HELP", ms = 6000 },
+}
+
+-- the intro step shown `elapsed` ms after the tutorial started, or nil once they have all been shown
+local function introStep(elapsed)
+    for i, step in ipairs(STEPS) do
+        if elapsed < step.ms then
+            return i
+        end
+        elapsed = elapsed - step.ms
+    end
+end
 local BOX = tocolor(0, 0, 0, 170)
 local WHITE = tocolor(255, 255, 255, 255)
 local BOX_W, PAD, GAP = 150, 4, 14 -- canvas units
@@ -117,9 +148,43 @@ local function stockRect(c, sw)
     return { x = x1, y = canvas.y(c, 35), w = sw - canvas.len(c, 40) - x1, h = canvas.len(c, 73) }
 end
 
-local function targetOf(step, c, sw)
+-- MTA's chat box (CChat): offsets are fractions of the screen, the box 320 px x chat_width x the x scale wide and
+-- chat_lines + 0.5 lines tall. Only a top-left box is worked out; any other layout keeps the default place.
+local function chatRect(sw, sh)
+    local ok, r = pcall(function()
+        local l = getChatboxLayout()
+        local sx, sy = 1, 1
+        if type(l.chat_scale) == "table" then
+            sx, sy = tonumber(l.chat_scale[1]) or 1, tonumber(l.chat_scale[2]) or 1
+        end
+        if (tonumber(l.chat_position_horizontal) or 0) ~= 0 or (tonumber(l.chat_position_vertical) or 0) ~= 0 then
+            error("chat box not top-left")
+        end
+        local lines = tonumber(l.chat_lines) or 10
+        return {
+            x = math.floor((tonumber(l.chat_position_offset_x) or 0.0125) * sw),
+            y = math.floor((tonumber(l.chat_position_offset_y) or 0.015) * sh),
+            w = 320 * (tonumber(l.chat_width) or 1) * sx,
+            h = dxGetFontHeight(sy, "default-bold") * (lines + 0.5),
+        }
+    end)
+    if ok and r then
+        return r
+    end
+    return { x = math.floor(0.0125 * sw), y = math.floor(0.015 * sh), w = 320, h = 15 * 10.5 }
+end
+
+local function targetOf(step, c, sw, sh)
     if step == "TUTORHPAPEN" then
         return stockRect(c, sw)
+    elseif step == "BARS" then
+        -- thirst on top of hunger, just above the health bar (hud's bars.lua, right-anchored units)
+        local t, h = bars.THIRST, bars.HUNGER
+        local x1 = canvas.x(c, t.x - 2, "right")
+        local y1 = canvas.y(c, t.y - 2)
+        return { x = x1, y = y1, w = canvas.len(c, t.w + 4), h = canvas.y(c, h.y + h.h + 2) - y1 }
+    elseif step == "CHAT" or step == "HELP" then
+        return chatRect(sw, sh)
     elseif step == "TUTORKEYSPR" then
         -- the key list, right-aligned at x 618 from y 120 (hud drawKeyActions); a couple of lines' worth
         local x1 = canvas.x(c, 470, "right")
@@ -195,18 +260,27 @@ local function arrow(x1, y1, x2, y2, colour, thick)
     end
 end
 
-local function drawStep(index, c, sw)
-    local key = STEPS[index]
-    local target = targetOf(key, c, sw)
-    -- the box wraps by itself: upstream's line breaks and its ">>" pointer (the arrow is drawn) go
-    local text = logic.clean(exports.data:t(language(), key)):gsub("%s*>>%s*", " "):gsub("%s*\n%s*", " ")
+local function drawStep(index, c, sw, sh)
+    local key = STEPS[index].id
+    local target = targetOf(key, c, sw, sh)
+    local text
+    if CALLOUTS[key] then
+        text = lang.text(CALLOUTS[key])
+    else
+        -- the box wraps by itself: upstream's line breaks and its ">>" pointer (the arrow is drawn) go
+        text = logic.clean(exports.data:t(language(), key)):gsub("%s*>>%s*", " "):gsub("%s*\n%s*", " ")
+    end
     local box = textBox(c, text .. "\n" .. index .. "/" .. #STEPS)
     local gap = canvas.len(c, GAP)
     local bx, by, ax, ay, tx, ty
-    if key == "TUTORWATCHI" then
+    if key == "TUTORWATCHI" or key == "RADIO" then
         -- above the watch (the help tip sits to its right)
         bx, by = target.x, target.y - gap - box.h
         ax, ay, tx, ty = bx + box.w / 2, by + box.h, target.x + target.w / 2, target.y
+    elseif key == "CHAT" or key == "HELP" then
+        -- to the right of the chat box, level with its top lines
+        bx, by = target.x + target.w + gap, target.y
+        ax, ay, tx, ty = bx, by + box.h / 2, target.x + target.w, by + box.h / 2
     else
         -- to the left of the element, level with it
         bx, by = target.x - gap - box.w, target.y + target.h / 2 - box.h / 2
@@ -475,9 +549,9 @@ addEventHandler("onClientRender", root, function()
     end
     local sw, sh = guiGetScreenSize()
     local c = canvas.new(sw, sh)
-    local intro = math.floor((getTickCount() - startedAt) / STEP_MS) + 1
-    if intro <= #STEPS then
-        drawStep(intro, c, sw)
+    local intro = introStep(getTickCount() - startedAt)
+    if intro then
+        drawStep(intro, c, sw, sh)
     end
     -- the checklist (where upstream said "type /exit"), right-hand side
     if done then
