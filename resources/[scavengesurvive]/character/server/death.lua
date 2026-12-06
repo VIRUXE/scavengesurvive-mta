@@ -1,8 +1,9 @@
 -- Death and /dropall: the character_death_drop / character_drop_all procedures, the kill animation and the death
 -- screen. ctx = { db, net, util, drop, state, bodies } built by server/main.lua; state.byPlayer / state.byId are
 -- shared with it. Both drops put items on the ground and slope measured under each spot (drop.lua): by the server's
--- own world (lib geom.lua) in the main world, by the player's client elsewhere (interiors, house shells). The body
--- itself is a Torso item (shared/logic/bodies.lua, #139) created after the drop.
+-- own world (lib geom.lua) in the main world, by the player's client elsewhere (interiors, house shells); a death in
+-- the air over the main world drops on the ground or water under it (landing). The body itself is a Torso item
+-- (shared/logic/bodies.lua, #139) created after the drop.
 return function(ctx)
     local db, net, util, drop, state, bodies = ctx.db, ctx.net, ctx.util, ctx.drop, ctx.state, ctx.bodies
     local log = ctx.log
@@ -83,6 +84,22 @@ return function(ctx)
         triggerClientEvent(player, "groundSurfaceRequested", player, q.id, spots, x, y, z)
     end
 
+    -- The height to drop from: z itself, unless the player died in the air over the main world (2026-12-06: Kaija shot
+    -- down in a Hunter, her gear and body left 17 m over Area 69). With nothing within PROBE_BELOW under them the
+    -- drop goes down to the first surface under them, or to the water over it, as if they stood there. Never up.
+    local LAND_DEPTH = 1500
+    local function landing(x, y, z, int, dim)
+        if int ~= 0 or dim ~= 0 or not geom.ready() or geom.below(x, y, z, PROBE_ABOVE, PROBE_ABOVE + PROBE_BELOW) then
+            return z
+        end
+        local level = geom.below(x, y, z, 0, LAND_DEPTH)
+        local wz = geom.water(x, y)
+        if wz and wz < z and (not level or wz > level) then
+            level = wz
+        end
+        return level and math.min(z, level + drop.FLOOR_OFFSET) or z
+    end
+
     -- moved: the spots the client pulled in from walls (client/ground.lua), checked by drop.applyMoved
     net.handler("groundSurfaceReported", function(player, id, hits, moved)
         local q = pending[player]
@@ -123,6 +140,8 @@ return function(ctx)
             x, y, z, int, dim = real[1], real[2], real[3], real[4], real[5]
             measure = false
         end
+        local diedZ = z
+        z = landing(x, y, z, int, dim)
         local c = { player = player, st = st, charId = st.id, cause = cause, killer = killer, silent = silent }
         c.name = getPlayerName(player)
         triggerEvent(
@@ -152,6 +171,7 @@ return function(ctx)
                     x = x,
                     y = y,
                     z = z,
+                    died_z = diedZ ~= z and diedZ or nil, -- in the air: where they died, z is where the drop went
                     int = int,
                     dim = dim,
                     age_s = c.st.born and math.max(0, getRealTime().timestamp - c.st.born) or nil,
@@ -227,6 +247,7 @@ return function(ctx)
         end
         local x, y, z = getElementPosition(player)
         local int, dim = getElementInterior(player), getElementDimension(player)
+        z = landing(x, y, z, int, dim)
         groundSpots(player, x, y, z, int, dim, true, function(spots)
             local params = { st.id, toJSON((drop.split(spots)), true), int, dim }
             db.call("character_drop_all", params, function(res)
