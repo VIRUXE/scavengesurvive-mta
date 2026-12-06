@@ -963,6 +963,32 @@ local overlay = loadFile("server/overlay.lua")({
     end,
 })
 
+-- The types with a server limit (data lootLimits: the Satellite Phone) and how many of each exist, for the roll
+-- (roll.setLive). Counted before the first fill and every LIMIT_COUNT_MS after: items die and leave between counts.
+local LIMIT_COUNT_MS = 60000
+
+local function countLimited(done)
+    local names = {}
+    for uname in pairs(exports.data:lootLimits() or {}) do
+        names[#names + 1] = "'" .. uname:gsub("[^%w_]", "") .. "'"
+    end
+    if #names == 0 then
+        roll.setLive({})
+        return done and done()
+    end
+    local sql = "SELECT type_uname, COUNT(*) AS n FROM items WHERE type_uname IN ("
+        .. table.concat(names, ",")
+        .. ") GROUP BY type_uname"
+    db.query(sql, {}, function(rows)
+        local counts = {}
+        for _, r in ipairs(rows or {}) do
+            counts[r.type_uname] = tonumber(r.n) or 0
+        end
+        roll.setLive(counts)
+        return done and done()
+    end)
+end
+
 addEventHandler("onResourceStart", resourceRoot, function()
     if not db.connect("loot") then
         return
@@ -974,9 +1000,10 @@ addEventHandler("onResourceStart", resourceRoot, function()
         local perPoint, mult = setting("loot.items_per_point", 2.0), setting("loot.cap_multiplier", 0.25)
         db.exec(UPSERT_BUDGETS, { perPoint, mult }, function()
             loadAllowances(function()
-                fillWorld()
+                countLimited(fillWorld)
             end)
         end)
+        setTimer(countLimited, LIMIT_COUNT_MS, 0)
         if isTimer(refillTimer) then
             killTimer(refillTimer)
         end

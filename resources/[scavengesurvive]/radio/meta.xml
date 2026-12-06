@@ -1,0 +1,36 @@
+<meta>
+    <info author="scavengesurvive-mta" type="script" name="radio" description="Radio hardware: handhelds, field radios, boomboxes, radio sets and vehicle radios; reach and static, broadcast stations, player transmitters and masts" version="0.1.0"/>
+    <min_mta_version server="1.6.0" client="1.6.0"/>
+    <include resource="lib"/>
+    <include resource="data"/>
+    <include resource="ui"/>
+    <include resource="items"/>
+    <include resource="power"/>
+    <script src="shared/events.lua" type="shared"/>
+    <script src="server/main.lua" type="server"/>
+    <script src="client/main.lua" type="client"/>
+    <script src="client/audio.lua" type="client"/>
+    <script src="client/hud.lua" type="client"/>
+    <file src="shared/logic/devices.lua"/>
+    <file src="shared/logic/signal.lua"/>
+    <file src="shared/logic/stations.lua"/>
+    <file src="data/stations.lua"/>
+    <file src="data/masts.lua"/>
+    <file src="client/static.wav"/>
+    <!-- server: who may talk on the radio and who hears it (chat asks these) -->
+    <export function="canTransmit" type="server"/>
+    <export function="audience" type="server"/>
+    <export function="frequencyOf" type="server"/>
+    <export function="devicesOf" type="server"/>
+    <!-- server: what vehicles and chat need of the logic modules -->
+    <export function="kindOfVehicle" type="server"/>
+    <export function="deviceData" type="server"/>
+    <export function="garble" type="server"/>
+    <!-- client: the panel of a device, the menu entries of placed radios, what the HUD and dashboard draw -->
+    <export function="panelOpen" type="client"/>
+    <export function="interactionActions" type="client"/>
+    <export function="activeState" type="client"/>
+    <settings>
+        <setting name="*radioBase" value="https://radio.scavengesurvive-reborn.com/" friendlyname="Base URL of the station audio files (needs HTTP range requests)"/>
+    </settings>
+</meta>

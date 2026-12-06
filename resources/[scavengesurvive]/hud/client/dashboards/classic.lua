@@ -7,7 +7,9 @@ return function(kit)
 
     local K, BOTTOM = 1.45, 474
     local X, Y, W, H = 210, 428, 220, 48
-    local L = kit.layout(K, BOTTOM, Y + H)
+    -- the radio face right of the cluster, the whole shifted to stay centred (kit.radioFit)
+    local FIT = kit.radioFit(X - 20, X + W + 1.6, K)
+    local L = kit.layout(FIT.K, BOTTOM, Y + H, FIT.shift)
     local STRIP_X, STRIP_Y, STRIP_W, STRIP_H, STRIP_PAD = 262, Y + 6, 116, 15, 7
     local GAUGE_R, GAUGE_CY = 17, Y + 24
     local FUEL_CX, VOLT_CX = X + 26, X + W - 26
@@ -78,7 +80,8 @@ return function(kit)
         drawGauge(f, VOLT_CX, f.shown.volts, "8", "16", "VOLT", logic.voltShare(logic.VOLTS_LOW), face, print)
         L.telltales(f, TELLTALES, TELL_X, TELL_Y)
         L.ignition(f, X - 20, Y + H - 17.5)
+        L.radio("classic", FIT.x, Y + H - 17.5 - FIT.h / 2, FIT.w, FIT.h, f)
     end
 
-    return { top = BOTTOM - H * K, draw = draw }
+    return { top = BOTTOM - H * FIT.K, draw = draw }
 end

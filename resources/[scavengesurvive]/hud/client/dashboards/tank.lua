@@ -8,7 +8,9 @@ return function(kit)
 
     local K, BOTTOM = 1.45, 474
     local X, Y, W, H = 210, 420, 220, 54
-    local L = kit.layout(K, BOTTOM, Y + H)
+    -- the radio face right of the cluster, the whole shifted to stay centred (kit.radioFit)
+    local FIT = kit.radioFit(X - 20, X + W + 1.4, K)
+    local L = kit.layout(FIT.K, BOTTOM, Y + H, FIT.shift)
     local DIAL_R, DIAL_CY, SWEEP = 17, Y + 33, 120
     local SPEEDO_CX, TACHO_CX = X + 27, X + W - 27
     local FUEL_CY, FUEL_R = Y + 28, 11
@@ -76,7 +78,8 @@ return function(kit)
             L.caption(x, CAPTION_Y, CAPTION_W, CAPTION_H, "OVHT", L.heatLamp(f), P.RED, f.glow)
         end
         L.ignition(f, X - 20, Y + H - 17.5)
+        L.radio("air", FIT.x, Y + H - 17.5 - FIT.h / 2, FIT.w, FIT.h, f)
     end
 
-    return { top = BOTTOM - H * K, draw = draw }
+    return { top = BOTTOM - H * FIT.K, draw = draw }
 end

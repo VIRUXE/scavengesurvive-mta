@@ -411,6 +411,34 @@ return function(ctx)
         return INVENTORY_USABLE[uname] == true or (t ~= nil and t.category == "food")
     end
 
+    -- the radio resource's device logic, read on first use (radio may start after items): false while unreadable
+    local radioDevices = nil
+    local function radioKindOf(uname)
+        if radioDevices == nil then
+            local f = fileOpen(":radio/shared/logic/devices.lua", true)
+            if not f then
+                return nil
+            end
+            local src = fileRead(f, fileGetSize(f))
+            fileClose(f)
+            local chunk = src and loadstring(src, "=radio/devices.lua")
+            radioDevices = chunk and chunk() or false
+        end
+        return radioDevices and radioDevices.kindOfItem(uname) or nil
+    end
+    local radioOn = {} -- item id -> switched on, for the rows' "Turn on" / "Turn off"
+
+    -- a radio carried in the inventory or the bag: its settings panel and its power switch (radio resource)
+    local function radioActions(it, actions)
+        if view == "trunk" or not radioKindOf(it.uname) then
+            return
+        end
+        local on = radioDevices.data(it.data).on == 1
+        radioOn[tostring(it.id)] = on
+        actions[#actions + 1] = { id = "radio:settings", label = lang.text("Radio settings") }
+        actions[#actions + 1] = { id = "radio:power", label = on and lang.text("Turn off") or lang.text("Turn on") }
+    end
+
     -- "[%02d]%s": the type size then the name, one "<Empty>" per free slot
     -- side: the side container is take-only (a snack machine) or a machine's, where Combine is not offered
     -- droppable: the inventory list, whose rows offer Drop after Equip and Use as inventory-dialog's did (a container's
@@ -423,6 +451,7 @@ return function(ctx)
             if usableFromInventory(it.uname, t) then
                 actions[#actions + 1] = { id = "use", label = lang.text("Use") }
             end
+            radioActions(it, actions)
             if droppable then
                 actions[#actions + 1] = { id = "drop", label = lang.text("Drop") }
             end
@@ -531,9 +560,8 @@ return function(ctx)
             if p.trunk then
                 rows[#rows + 1] = { id = "nav:trunk", label = tname .. " >" }
             end
-            -- upstream's extra list items (AddInventoryListItem): radio.pwn adds "Radio"; skills.pwn's "Skills" is
-            -- the HUD's skill bars instead (hud/client/main.lua)
-            rows[#rows + 1] = { id = "extra:radio", label = lang.text("Radio") }
+            -- upstream's extra list items (AddInventoryListItem): radio.pwn's "Radio" is gone, a radio is an item
+            -- with its own "Radio settings" now; skills.pwn's "Skills" is the HUD's skill bars (hud/client/main.lua)
         end
         if refresh then
             return exports.ui:listUpdate("inventory", rows, title)
@@ -580,9 +608,6 @@ return function(ctx)
                 local itId = tonumber(string.match(rowId, "^action:pickup_container:(%d+)$"))
                 triggerServerEvent("containerPickupRequested", localPlayer, itId)
                 return exports.ui:listClose()
-            elseif rowId == "extra:radio" then
-                exports.ui:listClose()
-                return exports.chat:radioOpen()
             end
             if last then
                 open(last)
@@ -616,6 +641,18 @@ return function(ctx)
             triggerServerEvent("itemPutAwayRequested", localPlayer, "inventory")
         elseif actionId == "combine" then
             triggerServerEvent("combineRequested", localPlayer, rowId)
+        elseif actionId == "radio:settings" then
+            exports.ui:listClose()
+            exports.radio:panelOpen("item:" .. tostring(rowId))
+        elseif actionId == "radio:power" then
+            -- the server answers with a refreshed inventory, whose row then reads the other way
+            triggerServerEvent(
+                "radioSettingChanged",
+                localPlayer,
+                "item:" .. tostring(rowId),
+                "on",
+                not radioOn[tostring(rowId)]
+            )
         end
     end)
 

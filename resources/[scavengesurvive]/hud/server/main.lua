@@ -1,3 +1,4 @@
+-- luacheck: globals dashboardDesign
 -- The HUD draws nothing until it knows the character's stats and hand, and the server pushes both only on change:
 -- a (re)started hud client asks for them here and gets the current values back.
 local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
@@ -9,6 +10,34 @@ local TIP_FOOTER = "Type /tooltips to toggle these messages"
 -- lang:end
 local HOTWIRE_TIP_MS = 12000
 
+-- hud's own dashboard logic (pure), for dashboardDesign
+local dash
+do
+    local f = fileOpen("shared/logic/dashboard.lua", true)
+    local src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    dash = assert(loadstring(src, "=hud/dashboardlogic.lua"))()
+end
+
+-- export: the dashboard design a vehicle type's driver sees (shared/logic/dashboard.lua design), nil for none.
+-- vt: data's vehicle type uname, or a table of the fields design reads { uname, category, dash, noEngine, maxFuel }
+-- (vehicles: which radio set a vehicle carries follows it).
+function dashboardDesign(vt)
+    if type(vt) == "string" then
+        vt = exports.data:vehicleType(vt)
+    end
+    if type(vt) ~= "table" then
+        return nil
+    end
+    return dash.design({
+        uname = vt.uname,
+        category = vt.category,
+        dash = vt.dash,
+        noEngine = vt.noEngine,
+        maxFuel = tonumber(vt.maxFuel),
+    })
+end
+
 net.handler("hudStateRequested", function(player)
     local stats = exports.character:getStats(player)
     if stats then
@@ -17,8 +46,6 @@ net.handler("hudStateRequested", function(player)
         triggerClientEvent(player, "characterStatsSynced", player, snapshot)
     end
     triggerClientEvent(player, "heldItemChanged", player, exports.items:getHeld(player, true) or false)
-    local freq, mode = exports.chat:getRadio(player)
-    triggerClientEvent(player, "chatRadioChanged", player, freq, mode)
 end)
 
 -- The dashboard (client/dashboard.lua) asks once, the first time its player drives a hotwired vehicle: the wires

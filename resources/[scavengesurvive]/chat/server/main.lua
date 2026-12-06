@@ -1,6 +1,7 @@
 -- Chat delivery by mode (upstream core/player/chat.pwn): every chat line is cancelled and re-sent by this
--- resource to the right audience; /g /l /r /me /quiet /freq /radio; the radio frequency persists on the
--- character (characters.radio_freq in sql/schema.sql), every spawn starts in global chat. Mutes themselves live in
+-- resource to the right audience; /g /l /r /me /quiet; every spawn starts in global chat. The radio is hardware
+-- (the radio resource): /r, radio mode and radio voice need a radio switched on, and exports.radio says who hears it
+-- and how well (a weak signal drops characters: exports.radio:garble). Mutes themselves live in
 -- staff (exports.staff:isMuted / mutePlayer). Built-in voice follows the same audiences (Voice section below).
 local db = loadstring(exports.lib:getModule("db"), "=lib/db.lua")()
 local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
@@ -21,9 +22,17 @@ do
     tr = assert(loadstring(src, "=chat/translate.lua"))()
 end
 
+-- the radio resource, or nil while it is not running (radio chat is then refused: no radio answers)
+local function radio()
+    local res = getResourceFromName("radio")
+    return res and getResourceState(res) == "running" and exports.radio or nil
+end
+
 local ready = false
 local history = {} -- the last global lines { text, rgb }, replayed to a player who joins
-local state = {} -- player -> { mode, oldMode, freq, quiet, streak, lastTick, charId, voiceWarned }
+-- player -> { mode, oldMode, quiet, streak, lastTick, charId, voiceWarned ("mute" | "radio": told once already) }
+local state = {}
+local lineSeq = 0 -- numbers radio lines, the garble seed
 
 local function get(p)
     local st = state[p]
@@ -31,7 +40,6 @@ local function get(p)
         st = {
             mode = MODE.GLOBAL,
             oldMode = MODE.RADIO,
-            freq = logic.FREQ_DEFAULT,
             quiet = false,
             streak = 0,
             lastTick = 0,
@@ -65,17 +73,33 @@ local function isMuted(p)
     return exports.staff:isMuted(p) == true
 end
 
-local function sync(p)
-    local st = get(p)
-    triggerClientEvent(p, "chatRadioChanged", p, st.freq, st.mode)
-end
-
 local function persist(p)
     local st = state[p]
     if not ready or not st or not st.charId then
         return
     end
-    db.exec("UPDATE characters SET radio_freq = ?, chat_mode = ? WHERE id = ?", { st.freq, st.mode, st.charId })
+    db.exec("UPDATE characters SET chat_mode = ? WHERE id = ?", { st.mode, st.charId })
+end
+
+-- Whether p may talk on the radio now: true and the frequency, or false after telling them why (radio's
+-- radioRefused toast, a devices.TEXT key) and logging it. why: "text", "voice" or "mode"; silent: refuse without
+-- telling or logging (a voice refusal already told).
+local function radioGate(p, why, silent)
+    local r = radio()
+    local ok, code, freq
+    if r then
+        ok, code, freq = r:canTransmit(p)
+    end
+    if ok then
+        return true, tonumber(freq) or 0
+    end
+    if silent then
+        return false
+    end
+    code = type(code) == "string" and code or "NO_RADIO"
+    triggerClientEvent(p, "radioRefused", p, code, tonumber(freq) or false)
+    log.event("radio.transmitRefused", { player = p, ok = false, code = code, via = why })
+    return false
 end
 
 local function setMode(p, mode, announce)
@@ -83,25 +107,28 @@ local function setMode(p, mode, announce)
     if mode == MODE.ADMIN and staffLevel(p) < 1 then
         return false
     end
+    local freq = 0
+    if mode == MODE.RADIO then
+        local ok, f = radioGate(p, "mode")
+        if not ok then
+            return false
+        end
+        freq = f
+    end
     if st.mode ~= MODE.LOCAL and mode == MODE.LOCAL then
         st.oldMode = st.mode
     end
     st.mode = mode
+    if st.voiceWarned == "radio" then
+        st.voiceWarned = nil -- a new mode: a radio refusal is told again
+    end
     persist(p)
-    sync(p)
+    triggerClientEvent(p, "chatModeChanged", p, mode)
     if announce then
         local key = ({ [0] = "RADIOLOCAL", [1] = "RADIOGLOBAL", [2] = "RADIOFREQUN", [3] = "RADIOADMINC" })[mode]
-        sayLang(p, key, st.freq)
+        sayLang(p, key, freq)
     end
     return true
-end
-
-local function setFrequency(p, freq)
-    local st = get(p)
-    st.freq = logic.clampFreq(freq)
-    persist(p)
-    sync(p)
-    return st.freq
 end
 
 local function send(line, players, rgb)
@@ -131,16 +158,34 @@ local function nearby(p, range)
     return out
 end
 
+-- Who hears p on the radio (exports.radio:audience: radios tuned in and the people beside them), speaker first:
+-- players, and reader -> quality (0..1). forVoice: the voice refresh asks (radio tells the listeners' clients).
+local function radioAudience(p, forVoice)
+    local players, quality = { p }, { [p] = 1 }
+    local r = radio()
+    local list = r and r:audience(p, forVoice == true)
+    for _, e in ipairs(type(list) == "table" and list or {}) do
+        if isElement(e.player) and not quality[e.player] then
+            players[#players + 1] = e.player
+            quality[e.player] = tonumber(e.quality) or 1
+        end
+    end
+    return players, quality
+end
+
 -- Who a line in this mode reaches: local and /me within 40 m in the same dimension, global everyone not /quiet,
--- admin every staff member, anything else the speaker's radio frequency. A staff member spectating talks locally
--- (text, /me and the local part of voice) to the player they watch only, not around where they are parked.
-local function audience(p, mode)
+-- admin every staff member, radio whoever exports.radio says. A staff member spectating talks locally (text, /me
+-- and the local part of voice) to the player they watch only, not around where they are parked.
+local function audience(p, mode, forVoice)
     if mode == MODE.LOCAL or mode == "me" then
         local watched = p and exports.staff:getSpectateTarget(p)
         if isElement(watched) then
             return { p, watched }
         end
         return nearby(p, logic.LOCAL_RANGE)
+    end
+    if mode == MODE.RADIO then
+        return (radioAudience(p, forVoice))
     end
     local out = {}
     for _, o in ipairs(getElementsByType("player")) do
@@ -150,8 +195,6 @@ local function audience(p, mode)
             hit = not (os and os.quiet)
         elseif mode == MODE.ADMIN then
             hit = staffLevel(o) > 0
-        else
-            hit = os and logic.sameFrequency(os.freq, get(p).freq)
         end
         if hit then
             out[#out + 1] = o
@@ -219,8 +262,9 @@ local function sendLines(line, readers, rgb)
 end
 
 -- format(text) builds the chat line around a text (mode prefix and name); relay, for a global line, is called once
--- with what Discord gets (English, or the original when there is no translation).
-local function translateFor(speaker, modeName, format, text, players, rgb, relay)
+-- with what Discord gets (English, or the original when there is no translation); shape(reader, text), for a radio
+-- line, is the text as that reader's signal delivers it.
+local function translateFor(speaker, modeName, format, text, players, rgb, relay, shape)
     local plain = tr.stripColours(text)
     local byLang, langs = {}, {}
     for _, pl in ipairs(players) do
@@ -272,7 +316,14 @@ local function translateFor(speaker, modeName, format, text, players, rgb, relay
         for code, readers in pairs(byLang) do
             local translated = data.t[code]
             if type(translated) == "string" and translated ~= "" then
-                sendLines(format(tr.line(tr.stripColours(translated))), readers, rgb)
+                local line = tr.line(tr.stripColours(translated))
+                if shape then
+                    for _, pl in ipairs(readers) do
+                        sendLines(format(shape(pl, line)), { pl }, rgb)
+                    end
+                else
+                    sendLines(format(line), readers, rgb)
+                end
             end
         end
         if relay then
@@ -290,8 +341,15 @@ end
 -- Delivers one message in a mode (0-3, or "me" for /me). Logged like upstream's [CHAT] lines.
 local function deliver(p, text, mode)
     local name = getPlayerName(p)
-    local st = get(p)
-    local rgb, tag = logic.COLOURS[2], string.format("RADIO %.2f", st.freq)
+    local freq = 0
+    if mode == MODE.RADIO then
+        local ok, f = radioGate(p, "text")
+        if not ok then
+            return
+        end
+        freq = f
+    end
+    local rgb, tag = logic.COLOURS[2], string.format("RADIO %.2f", freq)
     if mode == MODE.LOCAL or mode == "me" then
         rgb, tag = logic.COLOURS[0], mode == "me" and "LOCALME" or "LOCAL"
     elseif mode == MODE.GLOBAL then
@@ -306,9 +364,35 @@ local function deliver(p, text, mode)
             colourHex = string.format("#%02X%02X%02X", c[1], c[2], c[3])
         end
     end
-    local players = audience(p, mode)
-    local line = logic.format(mode, name, text, st.freq, colourHex)
-    send(line, players, rgb)
+    local players, shape
+    if mode == MODE.RADIO then
+        local quality
+        players, quality = radioAudience(p)
+        local r = radio()
+        lineSeq = lineSeq + 1
+        local seq = lineSeq
+        if r then
+            -- a weak signal drops characters, the same ones for every reader at one quality step
+            shape = function(reader, body)
+                local q = quality[reader] or 1
+                if q >= 1 then
+                    return body
+                end
+                local out = r:garble(body, q, seq * 31 + math.floor(q * 20))
+                return type(out) == "string" and out or body
+            end
+        end
+    else
+        players = audience(p, mode)
+    end
+    if shape then
+        for _, pl in ipairs(players) do
+            send(logic.format(mode, name, shape(pl, text), freq, colourHex), { pl }, rgb)
+        end
+    else
+        send(logic.format(mode, name, text, freq, colourHex), players, rgb)
+    end
+    local line = logic.format(mode, name, text, freq, colourHex)
     if mode == MODE.GLOBAL then
         logic.pushHistory(history, { text = line, rgb = rgb })
     end
@@ -333,11 +417,11 @@ local function deliver(p, text, mode)
         end
     end
     local function format(translated)
-        return logic.format(mode, name, translated, st.freq, colourHex)
+        return logic.format(mode, name, translated, freq, colourHex)
     end
-    translateFor(p, mode == "me" and "me" or logic.MODE_NAMES[mode], format, text, players, rgb, relay)
+    translateFor(p, mode == "me" and "me" or logic.MODE_NAMES[mode], format, text, players, rgb, relay, shape)
     outputServerLog(string.format("[CHAT] [%s] %s: %s", tag, name, text))
-    logMessage(p, text, mode, st.freq)
+    logMessage(p, text, mode, freq)
 end
 
 -- Gate every message: logged in, not muted, not flooding; blank text is dropped.
@@ -423,42 +507,6 @@ addCommandHandler("quiet", function(p)
     sayLang(p, st.quiet and "RADIOQUIET1" or "RADIOQUIET0")
 end)
 
-addCommandHandler("freq", function(p, _, value)
-    if getElementType(p) ~= "player" then
-        return
-    end
-    local f = logic.parseFreq(value)
-    if not f then
-        local usage =
-            lang.formatFor(p, "Usage: /freq <%.1f-%.1f> (now %.2f)", logic.FREQ_MIN, logic.FREQ_MAX, get(p).freq)
-        return outputChatBox(" >  " .. usage, p, 255, 255, 0)
-    end
-    setFrequency(p, f)
-    outputChatBox(" >  " .. lang.formatFor(p, "Radio tuned to %.2f", f), p, 255, 255, 0)
-end)
-
-addCommandHandler("radio", function(p)
-    if getElementType(p) == "player" then
-        sync(p)
-        triggerClientEvent(p, "chatRadioOpened", p)
-    end
-end)
-
-net.handler("radioTuneRequested", function(p, delta)
-    delta = tonumber(delta)
-    if not delta or math.abs(delta) > logic.KNOB_STEP + 0.001 then
-        return
-    end
-    setFrequency(p, get(p).freq + delta)
-end, { rate = 20 })
-
-net.handler("radioFrequencyEntered", function(p, value)
-    local f = logic.parseFreq(value)
-    if f then
-        setFrequency(p, f)
-    end
-end, { rate = 5 })
-
 net.handler("chatModeRequested", function(p, mode)
     mode = tonumber(mode)
     if logic.isMode(mode) and mode ~= MODE.ADMIN then
@@ -466,24 +514,13 @@ net.handler("chatModeRequested", function(p, mode)
     end
 end, { rate = 5 })
 
--- The frequency travels with the character (upstream saved it in the player file); the mode always starts global.
+-- The mode always starts global (the frequency is the radio's own, on the device).
 addEventHandler("characterSpawned", root, function(charId)
     local st = get(source)
     st.charId = charId
-    if not ready then
-        return sync(source)
-    end
-    db.one("SELECT radio_freq FROM characters WHERE id = ?", { charId }, function(row, p)
-        if not isElement(p) then
-            return
-        end
-        local s = get(p)
-        s.mode = MODE.GLOBAL
-        if row then
-            s.freq = logic.clampFreq(row.radio_freq)
-        end
-        sync(p)
-    end, source)
+    st.mode = MODE.GLOBAL
+    st.voiceWarned = nil
+    triggerClientEvent(source, "chatModeChanged", source, st.mode)
 end)
 
 -- ---------------------------------------------------------------------------------------------------------
@@ -508,7 +545,7 @@ local function voiceRefresh(p)
     end
     local lists = {}
     for i, mode in ipairs(logic.voiceModes(get(p).mode)) do
-        lists[i] = audience(p, mode)
+        lists[i] = audience(p, mode, true)
     end
     local recipients = logic.voiceRecipients(p, lists)
     setPlayerVoiceBroadcastTo(p, recipients)
@@ -535,13 +572,24 @@ addEventHandler("onPlayerVoiceStart", root, function()
     if not exports.auth:isAuthenticated(source) or isMuted(source) then
         cancelEvent()
         triggerClientEvent(source, "chatVoiceBlocked", source)
-        if isMuted(source) and not st.voiceWarned then
-            st.voiceWarned = true
+        if isMuted(source) and st.voiceWarned ~= "mute" then
+            st.voiceWarned = "mute"
             outputChatBox(" >  " .. lang.textFor(source, logic.VOICE_MUTED), source, 255, 255, 0)
         end
         return
     end
-    st.voiceWarned = nil
+    if st.voiceWarned == "mute" then
+        st.voiceWarned = nil
+    end
+    if st.mode == MODE.RADIO then
+        -- no radio to talk on: the voice still carries locally, and they are told once why the radio part is silent
+        -- (again after the mode changes or once a radio has carried their voice)
+        if radioGate(source, "voice", st.voiceWarned == "radio") then
+            st.voiceWarned = nil
+        else
+            st.voiceWarned = "radio"
+        end
+    end
     local listeners = voiceRefresh(source)
     log.event("chat.voiceStarted", { player = source, mode = logic.MODE_NAMES[st.mode], listeners = listeners })
     if not talking[source] then
@@ -701,14 +749,6 @@ addEventHandler("onResourceStart", resourceRoot, function()
         end
     end
 end)
-
-function getRadio(player)
-    local st = state[player]
-    if not st then
-        return logic.FREQ_DEFAULT, MODE.LOCAL
-    end
-    return st.freq, st.mode
-end
 
 function setChatMode(player, mode)
     return setMode(player, tonumber(mode) or MODE.LOCAL, false)

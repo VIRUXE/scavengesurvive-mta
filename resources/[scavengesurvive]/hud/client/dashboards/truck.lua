@@ -7,7 +7,9 @@ return function(kit)
 
     local K, BOTTOM = 1.45, 474
     local X, Y, W, H = 206, 424, 228, 50
-    local L = kit.layout(K, BOTTOM, Y + H)
+    -- the radio face right of the cluster, the whole shifted to stay centred (kit.radioFit)
+    local FIT = kit.radioFit(X - 20, X + W + 1, K)
+    local L = kit.layout(FIT.K, BOTTOM, Y + H, FIT.shift)
     local DIAL_R, DIAL_CY, SWEEP = 21, Y + 25.5, 120
     local SPEEDO_CX, TACHO_CX = X + 29, X + W - 29
     local FUEL_CX, VOLT_CX, SMALL_CY, SMALL_R = 297, 343, Y + 20, 13
@@ -60,7 +62,8 @@ return function(kit)
         L.small(VOLT_CX, SMALL_CY, SMALL_R, 55, f.shown.volts, "8", "16", "VOLT", logic.voltShare(logic.VOLTS_LOW), f)
         drawLamps(f)
         L.ignition(f, X - 20, Y + H - 17.5)
+        L.radio("cb", FIT.x, Y + H - 17.5 - FIT.h / 2, FIT.w, FIT.h, f)
     end
 
-    return { top = BOTTOM - H * K, draw = draw }
+    return { top = BOTTOM - H * FIT.K, draw = draw }
 end

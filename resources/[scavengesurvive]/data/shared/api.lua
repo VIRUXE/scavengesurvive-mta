@@ -169,6 +169,21 @@ function lootTable(name)
     return Data.lootTable(name)
 end
 
+-- uname -> the most of that type the server holds at once (an entry's serverLimit above 0, the smallest if tables
+-- differ); the loot resource stops rolling a type that has reached it
+function lootLimits()
+    local out = {}
+    for _, tbl in pairs(loot) do
+        for _, e in ipairs(type(tbl) == "table" and tbl.entries or {}) do
+            local limit = tonumber(e.serverLimit) or 0
+            if limit > 0 then
+                out[e.uname] = math.min(out[e.uname] or limit, limit)
+            end
+        end
+    end
+    return out
+end
+
 function calibreBleed(name)
     return Data.calibreBleed(name)
 end

@@ -34,6 +34,9 @@ local NOTES = {
         .. "and the padlock's key opens it.",
     comboChain = "The padlock has to be open. Set a code you'll remember on it first: the lock locks a bike or "
         .. "other doorless vehicle, and only that code opens it.",
+    radioSet = "Runs off a fuelled Generator within 8 metres or a building with the mains on. Two-way, it reaches "
+        .. "further than any carried radio; in Broadcast mode your voice and radio lines go to everyone tuned to it.",
+    antennaMast = "Stand it within 6 metres of a Radio Set and the set reaches half as far again.",
 }
 -- the numbered steps the /recipes window shows (M.steps)
 local STEPS = {
@@ -95,11 +98,21 @@ local GROUND = {
     -- a key copy: the cut key stays and the new key takes its data (upstream locksmith.pwn OnPlayerConstructed)
     { "Key", "Screwdriver", 18500, { Key = 1, Motor = 1 }, { Key = 1 }, tweak = false, copyData = "Key" },
     { "LargeFrame", "Sledgehammer", 30000, { RefinedMetal = 4 }, remove = 22000, defence = "horizontal" },
+    -- port recipes (the radio resource): the so far useless Small Amp and a Receiver wired into a base station, and a
+    -- mast to stand beside it; both are picked up and carried like any large item, so neither is taken down
+    {
+        "RadioSet",
+        "Screwdriver",
+        25000,
+        { RadioBox = 1, RadioPole = 1, PowerSupply = 1, Fusebox = 1 },
+        note = NOTES.radioSet,
+    },
+    { "AntennaMast", "Hammer", 25000, { MetalFrame = 1, RefinedMetal = 2, ScrapMetal = 2 }, note = NOTES.antennaMast },
 }
 for _, g in ipairs(GROUND) do
     local r = { name = g[1], kind = "ground", tool = g[2], buildTime = g[3], result = { uname = g[1], count = 1 } }
     r.ingredients = ingredientRows(g[4], g[5])
-    r.tweak, r.defence, r.copyData = g.tweak, g.defence, g.copyData
+    r.tweak, r.defence, r.copyData, r.note = g.tweak, g.defence, g.copyData, g.note
     if g.remove then
         r.removalTool, r.removalTime = "Crowbar", g.remove
     end

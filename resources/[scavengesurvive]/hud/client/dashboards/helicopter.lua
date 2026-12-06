@@ -10,7 +10,11 @@ return function(kit)
     local K, BOTTOM = 1.45, 474
     local X, Y, W, H = 206, 422, 228, 52
     local ARMED_W = 18 -- the width an armed helicopter's panel gains: one more column of captions
-    local PLAIN, ARMED = kit.layout(K, BOTTOM, Y + H), kit.layout(K, BOTTOM, Y + H, -ARMED_W)
+    -- the radio face right of the panel, the whole shifted to stay centred (kit.radioFit); the armed panel's extra
+    -- column pushes the face out by as much, and the fit shifts it back
+    local FIT, FIT_ARMED = kit.radioFit(X - 20, X + W + 1, K), kit.radioFit(X - 20, X + W + ARMED_W + 1, K)
+    local PLAIN = kit.layout(FIT.K, BOTTOM, Y + H, FIT.shift)
+    local ARMED = kit.layout(FIT_ARMED.K, BOTTOM, Y + H, FIT_ARMED.shift)
     local R, CY, PITCH = 14.5, Y + 32, 33
     local CX = { X + 19, X + 19 + PITCH, X + 19 + 2 * PITCH, X + 19 + 3 * PITCH, X + 19 + 4 * PITCH }
     local SIDE = X + 171 -- the right-hand column: fuel over the annunciators
@@ -67,7 +71,9 @@ return function(kit)
             L.caption(SIDE + 18, Y + 40, 35, 7.5, "ROTOR", rotor, P.RED, f.glow)
         end
         L.ignition(f, X - 20, Y + H - 17.5)
+        local fit = armed and FIT_ARMED or FIT
+        L.radio("air", fit.x, Y + H - 17.5 - fit.h / 2, fit.w, fit.h, f)
     end
 
-    return { top = BOTTOM - H * K, draw = draw }
+    return { top = BOTTOM - H * math.max(FIT.K, FIT_ARMED.K), draw = draw }
 end
