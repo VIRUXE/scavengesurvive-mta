@@ -12,7 +12,6 @@
 | Hit points | 6 |
 | Carried in both hands | yes |
 | Long pick-up | yes |
-| Wear slot | Armour |
 
 ## Where to find it
 

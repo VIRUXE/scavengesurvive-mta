@@ -63,7 +63,6 @@ local EYES = {
 local ARMOUR = {
     Armour = true,
     SpecialArmour = true,
-    Torso = true,
 }
 
 local BAGS = {
@@ -199,7 +198,6 @@ local BORROW = {
     MotocrossHelm = MOTOCROSS,
     PussyMask = { from = "HockeyMask", rot = { 0, -20, 0 }, shift = { 0.02, 0.015, 0 }, scale = 0.85 },
     DevilMask = { from = "HockeyMask", rot = { 180, 90, 0 }, shift = { -0.06, 0.065, 0 }, scale = 0.45 },
-    Torso = { from = "Armour" },
 }
 
 -- Rows that replace upstream's for one skin: OVERRIDES[uname][skin]. SpecialArmour rows are stored before its own

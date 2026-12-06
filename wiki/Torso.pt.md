@@ -12,7 +12,6 @@
 | Pontos de vida | 6 |
 | Levado com as duas mãos | sim |
 | Apanhar demora | sim |
-| Onde se veste | Colete |
 
 ## Onde encontrar
 
