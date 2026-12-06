@@ -3178,7 +3178,26 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
     local vx, vy, vz = getElementPosition(vehicle)
     local dist = getDistanceBetweenPoints3D(px, py, pz, vx, vy, vz)
     if dist > vlogic.maxReachDistance(vt and vt.size) then
-        return
+        -- a long vehicle's fuel cap can lie past the reach from its centre (the Leviathan's, halfway down its tail
+        -- boom): a Petrol Can or a jet fuel nozzle standing at the cap is near enough for Cases J and F
+        local h = exports.items:getHeld(player)
+        local pouring = (h and h.uname == "GasCan") or (not h and jetNozzleOf(player))
+        local lx, ly, lz = vlogic.fuelCapOffset(capX, capY, capZ)
+        if lx then
+            local fx, fy, fz = vlogic.fixedFuelCapOffset(getElementModel(vehicle))
+            if fx then
+                lx, ly, lz = fx, fy, fz
+            end
+        end
+        if
+            not (
+                pouring
+                and lx
+                and atFuelCap(player, vehicle, lx, ly, lz, vlogic.FUEL_CAP_HOLD_REACH, vlogic.FUEL_CAP_FACE_DEG)
+            )
+        then
+            return
+        end
     end
 
     local _, _, vrz = getElementRotation(vehicle)
