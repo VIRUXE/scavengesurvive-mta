@@ -82,6 +82,6 @@ A part that shakes off is flung ahead of the vehicle, up to 12 m, and lands as t
 
 ## Crash damage
 
-When a crash tears a part off, it drops onto the ground beside its slot as a **Bad** item, so a wreck can be stripped for parts even without a Ratchet. Parts that were already missing when the vehicle spawned never drop.
+When a crash tears a part off, it drops onto the ground beside its slot as a **Bad** item, so a wreck can be stripped for parts even without a Ratchet. A part torn or shaken off while the vehicle is in the air, jumping or rolling, lands on the ground or water under it, never in the sky. Parts that were already missing when the vehicle spawned never drop.
 
 See also [Vehicles](Vehicles), [Repairing & Locks](Repairing-and-Locks) and [Tools](Tools).
