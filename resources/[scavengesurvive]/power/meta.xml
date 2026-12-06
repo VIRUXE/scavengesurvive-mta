@@ -14,6 +14,7 @@
     <export function="isPowered" type="server"/>
     <export function="getSites" type="server"/>
     <export function="getState" type="server"/>
+    <export function="inFront" type="server"/>
     <export function="inletOf" type="server"/>
     <export function="cordRestOf" type="server"/>
     <export function="interactionActions" type="client"/>

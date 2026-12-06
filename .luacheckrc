@@ -91,7 +91,7 @@ files["resources/**/dev/client/item_picker.lua"] = { std = "lua51+mta_shared+mta
 files["resources/**/logs/server/**"] = { std = "lua51+mta_shared+mta_server", globals = { "write" }, read_globals = { "fetchRemote" } }
 
 files["resources/**/power/client/**"] = { std = "lua51+mta_shared+mta_client", globals = { "interactionActions", "inletNear", "inletOf", "litSites", "getSites" }, read_globals = { "createLight", "playSFX3D", "setSoundMaxDistance", "setSoundSpeed", "setElementAttachedOffsets", "dxCreateShader", "dxSetShaderValue", "engineApplyShaderToWorldTexture", "engineRemoveShaderFromWorldTexture" } }
-files["resources/**/power/server/**"] = { std = "lua51+mta_shared+mta_server", globals = { "setFeed", "isLeverOn", "isPowered", "getSites", "getState", "inletOf", "cordRestOf" } }
+files["resources/**/power/server/**"] = { std = "lua51+mta_shared+mta_server", globals = { "setFeed", "isLeverOn", "isPowered", "getSites", "getState", "inFront", "inletOf", "cordRestOf" } }
 files["resources/**/cinema/client/**"] = { std = "lua51+mta_shared+mta_client", globals = { "interactionActions", "openProjector" } }
 files["resources/**/dumpsters/client/**"] = { std = "lua51+mta_shared+mta_client", globals = { "interactionActions", "nearbyDumpster", "tryOpenDumpster" }, read_globals = { "restoreWorldModel", "isPedInVehicle" } }
 -- the transfer box functions postdate the generated .luacheck/mta_client.lua list

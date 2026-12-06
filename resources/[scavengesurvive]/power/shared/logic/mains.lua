@@ -36,6 +36,16 @@ local function cordRest(site)
     return x, y, site.floor, (site.box[4] or 0) % 360
 end
 
+-- a point on the box's front. The origin is the centre of its back, on the wall, and +Y comes out of that wall, so
+-- the other side (inside a hut whose box is fixed outside) is negative. A 2 m reach would otherwise cross the wall.
+local function inFront(site, x, y)
+    local b = site.box
+    local r = math.rad(b[4] or 0)
+    local c, s = math.cos(r), math.sin(r)
+    local dx, dy = x - b[1], y - b[2]
+    return -dx * s + dy * c >= 0
+end
+
 -- the sites by id; a pump site (kind "pump") gets its box and floor from its pump's place here
 local function index(sites)
     local byId = {}
@@ -50,11 +60,12 @@ local function index(sites)
     return byId
 end
 
--- the site whose box is within `reach` of x, y, z in that interior and dimension, or nil
+-- the site whose box is within `reach` of x, y, z, and whose front faces that point, in that interior and
+-- dimension, or nil
 local function siteAt(sites, x, y, z, int, dim, reach)
     local best, bestD = nil, reach
     for _, s in ipairs(sites) do
-        if (s.interior or 0) == (int or 0) and (s.dimension or 0) == (dim or 0) then
+        if (s.interior or 0) == (int or 0) and (s.dimension or 0) == (dim or 0) and inFront(s, x, y) then
             local b = s.box
             local d = math.sqrt((b[1] - x) ^ 2 + (b[2] - y) ^ 2 + (b[3] - z) ^ 2)
             if d <= bestD then
@@ -88,6 +99,7 @@ return {
     pivot = pivot,
     cordRest = cordRest,
     index = index,
+    inFront = inFront,
     siteAt = siteAt,
     within = within,
 }
