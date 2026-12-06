@@ -18,6 +18,14 @@ local oldHutCol = false -- its collision was replaced, restored on stop even if 
 local FARM_XREF = { 3374, 3375, 3402, 3403, 3414, 3415, 3417, 3418, 3419 }
 local OLD_HUT = 3414
 
+-- The drive-in's projection booth (drvin_projhut), rebuilt as a hut to walk into (work/drvin-projhut). Its two
+-- sheets are added to a copy of the stock con_drivein dictionary, which the screen, the ticket booth and the sign
+-- share (countn2.ide): the stock textures stay in it under their names (cinema draws the film on drvin_screen).
+local DRIVE_IN = { 16000, 16001, 16002, 16003 }
+local PROJ_HUT = 16001
+local projHut = nil -- its mesh
+local projHutCol = false -- its collision was replaced, restored on stop even if the mesh failed
+
 local function loadWrecks()
     -- The two single wrecks share the lafuckar dictionary, the pile of four (13591) sits in the stadium's; all
     -- three keep GTA's collision. Their grey paint is coloured per wreck by client/blackout.lua.
@@ -78,6 +86,40 @@ local function loadOldHut()
     end
 end
 
+local function loadProjHut()
+    local col = engineLoadCOL("files/drvin_projhut.col")
+    if not col or not engineReplaceCOL(col, PROJ_HUT) then
+        if col then
+            destroyElement(col)
+        end
+        outputDebugString("world: failed to replace drvin_projhut collision", 2)
+        return
+    end
+    loaded[#loaded + 1] = col
+    projHutCol = true
+    local txd = engineLoadTXD("files/con_drivein.txd", false)
+    if not txd then
+        outputDebugString("world: failed to load con_drivein", 2)
+        return
+    end
+    loaded[#loaded + 1] = txd
+    for _, model in ipairs(DRIVE_IN) do
+        if not engineImportTXD(txd, model) then
+            outputDebugString("world: failed to import con_drivein for model " .. model, 2)
+        end
+    end
+    local mesh = engineLoadDFF("files/drvin_projhut.dff")
+    if mesh and engineReplaceModel(mesh, PROJ_HUT) then
+        projHut = mesh
+        engineSetModelLODDistance(PROJ_HUT, 350, true) -- seen from the screen's end of the lot and beyond
+    else
+        if mesh then
+            destroyElement(mesh)
+        end
+        outputDebugString("world: failed to replace drvin_projhut", 2)
+    end
+end
+
 addEventHandler("onClientResourceStart", resourceRoot, function()
     for _, dictionary in ipairs(dictionaries) do
         local name, models = unpack(dictionary)
@@ -95,6 +137,7 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
     end
     loadWrecks()
     loadOldHut()
+    loadProjHut()
     if #loaded > 0 then
         engineRestreamWorld()
     end
@@ -113,6 +156,14 @@ addEventHandler("onClientResourceStop", resourceRoot, function()
     end
     if oldHutCol then
         engineRestoreCOL(OLD_HUT)
+    end
+    if projHut then
+        engineRestoreModel(PROJ_HUT)
+        engineResetModelLODDistance(PROJ_HUT)
+        destroyElement(projHut)
+    end
+    if projHutCol then
+        engineRestoreCOL(PROJ_HUT)
     end
     for _, txd in ipairs(loaded) do
         destroyElement(txd)

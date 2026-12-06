@@ -43,6 +43,8 @@ from tools.spawn_ground import MODEL_PACKS, RES, lua_models  # noqa: E402
 OUT = RES / "world" / "geom"
 MANIFEST_COL = re.compile(r'\[(\d+)\] = \{[^}]*?\bcol = "([^"]+)"')
 SHELL = RES / "house_shell"
+# vanilla models the world resource rebuilds (its client/textures.lua): (vanilla id, COL name in world/files)
+WORLD_COLS = [(16001, "drvin_projhut")]
 PLACEMENT = RES / "maps" / "shared" / "logic" / "placement.lua"
 
 
@@ -126,6 +128,10 @@ def manifest(dff: bool) -> tuple[str, int]:
     for mid, col in shell_cols():
         assert (SHELL / "files" / f"{col}.col").exists(), col
         out.append(f'[[col]]\npath = "../../house_shell/files/{col}.col"\nid = {mid}')
+        models += 1
+    for mid, col in WORLD_COLS:
+        assert (RES / "world" / "files" / f"{col}.col").exists(), col
+        out.append(f'[[col]]\npath = "../files/{col}.col"\nid = {mid}')
         models += 1
     return "\n".join(out) + "\n", models
 

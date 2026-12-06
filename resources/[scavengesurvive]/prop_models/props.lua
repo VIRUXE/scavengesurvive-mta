@@ -69,6 +69,7 @@ return {
     [20293] = { dff = "emp_trip", txd = "emp_trip", dist = 50 },
     [20294] = { dff = "emp_prox", txd = "emp_prox", dist = 50 },
     [20295] = { dff = "emp_phone", txd = "emp_phone", dist = 50 },
+    [20333] = { dff = "film_projector", txd = "film_projector", dist = 100 },
     [20210] = { dff = "bobcat_boot_ok", txd = "bobcat_parts", dist = 80 },
     [20211] = { dff = "bobcat_boot_dam", txd = "bobcat_parts", dist = 80 },
     [20212] = { dff = "bobcat_door_lf_ok", txd = "bobcat_parts", dist = 80 },

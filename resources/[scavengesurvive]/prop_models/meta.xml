@@ -91,6 +91,9 @@
     <file src="files/emp_trip.col"/>
     <file src="files/emp_trip.dff"/>
     <file src="files/emp_trip.txd"/>
+    <file src="files/film_projector.col"/>
+    <file src="files/film_projector.dff"/>
+    <file src="files/film_projector.txd"/>
     <file src="files/filter_cartridge.col"/>
     <file src="files/filter_cartridge.dff"/>
     <file src="files/filter_cartridge.txd"/>
