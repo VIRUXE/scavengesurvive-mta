@@ -6,6 +6,8 @@
 --   floor    the floor's height under the box (a plugged cord lies there)
 --   room    x1, y1, z1, x2, y2, z2: the volume the lights reach
 --   fittings the light fittings' centres (a point light hangs just under each)
+--   lightRadius how far each of those point lights reaches (default 9 m). GTA's lights pass through walls, so a
+--            building standing in the open keeps it under the distance from a fitting to the ground outside
 --   cordPath x, y on the floor a plugged cord runs through from the Generator's side to the inlet's foot, so it goes
 --            round walls instead of through them (in order, the Generator end first)
 --   watts    what the lights draw from the generator
@@ -45,8 +47,11 @@ return {
         floor = 12.61,
         interior = 0,
         dimension = 0,
-        -- the walls' inner faces (x 105.82 .. 115.42, y 1107.22 .. 1111.83) and a margin, so every wall is lit
-        room = { 105.5, 1106.9, 12.5, 115.75, 1112.15, 15.5 },
+        -- the walls' inner faces (x 105.82 .. 115.42, y 1107.22 .. 1111.83), the floor and the ceiling (12.69,
+        -- 15.35) and a margin thinner than the 0.2 m walls: the hut stands in the open, and a wider box lit its
+        -- outside faces too
+        room = { 105.72, 1107.12, 12.62, 115.52, 1111.93, 15.4 },
+        lightRadius = 3.0,
         fittings = {
             { 108.217, 1109.216, 15.007 },
             { 112.867, 1109.216, 15.007 },

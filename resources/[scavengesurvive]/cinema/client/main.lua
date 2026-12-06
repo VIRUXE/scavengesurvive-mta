@@ -26,6 +26,7 @@ local BEAM_RANGE = 300 -- metres from the hut the beam is drawn within
 local BEAM_COLOUR = { 225, 232, 255 }
 local BEAM_NEAR, BEAM_FAR = 46, 7 -- its alpha at the lens and at the screen, at night
 local LAMP_COLOUR = { 1.0, 0.86, 0.62 } -- the carbon arc's spill in the booth
+local LAMP_REACH = 3.0 -- metres: short of the ground outside, since the light passes through the walls
 
 local models = loadstring(exports.lib:getModule("models"), "=lib/models.lua")()
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
@@ -127,7 +128,23 @@ local function glow(site)
     lit = { site = site, corona = createMarker(lx, ly, lz, "corona", 0.22, 255, 246, 225, 150) }
     if worldRunning() then
         local c = LAMP_COLOUR
-        exports.world:setLight("cinema:" .. site.id, ax, ay, az, 0, 0, -1, 6, c[1], c[2], c[3], 0, 0, 0.45, 0.05)
+        exports.world:setLight(
+            "cinema:" .. site.id,
+            ax,
+            ay,
+            az,
+            0,
+            0,
+            -1,
+            LAMP_REACH,
+            c[1],
+            c[2],
+            c[3],
+            0,
+            0,
+            0.45,
+            0.05
+        )
     end
     beam = { site = site, lens = { lx, ly, lz }, corners = booth.faceCorners(site.pos) }
 end
