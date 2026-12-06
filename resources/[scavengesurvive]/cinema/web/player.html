@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>cinema</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{width:100%;height:100%;object-fit:contain;display:block}</style>
+</head><body><video id="v" autoplay playsinline preload="auto"></video>
+<script>
+// Drive-in player for the cinema resource: ?src=<file>&t=<seconds>. The resource calls sync(t) to keep it on the
+// server clock; the title reports the state four times a second (getBrowserTitle), which the 3D soundtrack follows.
+var v = document.getElementById("v"), q = new URLSearchParams(location.search);
+function report(){ document.title = "t=" + v.currentTime.toFixed(1) + " rs=" + v.readyState + " paused=" + v.paused + " err=" + (v.error ? v.error.code : 0) + " w=" + v.videoWidth; }
+function sync(t, force){ if (force || Math.abs(v.currentTime - t) > 2) v.currentTime = t; v.muted = false; var p = v.play(); if (p) p.catch(function(e){ document.title = "play: " + e.name; }); }
+v.src = q.get("src"); v.addEventListener("loadedmetadata", function(){ sync(parseFloat(q.get("t") || "0"), true); });
+v.addEventListener("error", report); setInterval(report, 250);
+</script></body></html>
