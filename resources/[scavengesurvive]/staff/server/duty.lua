@@ -109,6 +109,15 @@ return function(ctx)
         end,
     })
 
+    -- Takes `who` out of their vehicle. A pilot's aircraft in flight stays frozen where it is rather than falling:
+    -- /takeback seats them again and the vehicles resource lets it go once the engine is up.
+    local function vacate(who, veh)
+        if getVehicleOccupant(veh) == who then
+            exports.vehicles:holdAirborneVehicle(veh)
+        end
+        removePedFromVehicle(who)
+    end
+
     local function teleport(who, toX, toY, toZ, interior, dimension, onFoot)
         local veh = getPedOccupiedVehicle(who)
         ctx.teleportGrace(who)
@@ -120,7 +129,7 @@ return function(ctx)
             setElementPosition(veh, toX, toY, toZ)
         else
             if veh then
-                removePedFromVehicle(who)
+                vacate(who, veh)
             end
             setElementPosition(who, toX, toY, toZ)
         end
@@ -128,7 +137,10 @@ return function(ctx)
 
     local function seatInto(who, veh, seat)
         ctx.teleportGrace(who)
-        removePedFromVehicle(who)
+        local own = getPedOccupiedVehicle(who)
+        if own then
+            vacate(who, own)
+        end
         setElementInterior(who, getElementInterior(veh))
         setElementDimension(who, getElementDimension(veh))
         warpPedIntoVehicle(who, veh, seat)
@@ -312,7 +324,7 @@ return function(ctx)
                 return ctx.say(p, " >  Nothing to take back.")
             end
             local e = table.remove(list, idx)
-            if e.veh and e.seat and isElement(e.veh) and e.seat > 0 and not getVehicleOccupant(e.veh, e.seat) then
+            if e.veh and e.seat and isElement(e.veh) and not getVehicleOccupant(e.veh, e.seat) then
                 seatInto(e.who, e.veh, e.seat)
             else
                 teleport(e.who, e.x, e.y, e.z, e.interior, e.dimension)

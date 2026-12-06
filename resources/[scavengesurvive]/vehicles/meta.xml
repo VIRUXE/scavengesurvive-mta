@@ -64,6 +64,7 @@
     <export function="getVehicleContainerId" type="server"/>
     <export function="getFleetSnapshot" type="server"/>
     <export function="getVehicleDetail" type="server"/>
+    <export function="holdAirborneVehicle" type="server"/>
     <export function="repairVehicle" type="server"/>
     <export function="chargeVehicleBattery" type="server"/>
     <export function="renewVehicleStarter" type="server"/>
