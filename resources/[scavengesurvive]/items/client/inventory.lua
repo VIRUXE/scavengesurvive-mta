@@ -452,6 +452,9 @@ return function(ctx)
                 actions[#actions + 1] = { id = "use", label = lang.text("Use") }
             end
             radioActions(it, actions)
+            if it.uname == "Key" then
+                actions[#actions + 1] = { id = "key:rename", label = lang.text("Rename") }
+            end
             if droppable then
                 actions[#actions + 1] = { id = "drop", label = lang.text("Drop") }
             end
@@ -593,6 +596,20 @@ return function(ctx)
         open(p, p.refresh)
     end)
 
+    local KEY_NAME_DIALOG = "items:keyname"
+    local renamingKey = nil -- the Key's item id the name dialog was opened for
+
+    addEventHandler("uiDialogResponded", root, function(id, accepted, text)
+        if id ~= KEY_NAME_DIALOG or not renamingKey then
+            return
+        end
+        local itemId = renamingKey
+        renamingKey = nil
+        if accepted then
+            triggerServerEvent("keyRenamed", localPlayer, itemId, tostring(text or ""))
+        end
+    end)
+
     addEventHandler("uiListActionSelected", root, function(listId, rowId, actionId)
         if listId ~= "inventory" then
             return
@@ -641,6 +658,17 @@ return function(ctx)
             triggerServerEvent("itemPutAwayRequested", localPlayer, "inventory")
         elseif actionId == "combine" then
             triggerServerEvent("combineRequested", localPlayer, rowId)
+        elseif actionId == "key:rename" then
+            renamingKey = tonumber(rowId)
+            exports.ui:listClose()
+            exports.ui:dialogOpen(
+                KEY_NAME_DIALOG,
+                "input",
+                lang.text("Rename key"),
+                lang.text("Name this key (leave blank to clear it):"),
+                lang.text("Accept"),
+                lang.text("Cancel")
+            )
         elseif actionId == "radio:settings" then
             exports.ui:listClose()
             exports.radio:panelOpen("item:" .. tostring(rowId))

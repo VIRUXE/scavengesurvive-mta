@@ -106,6 +106,61 @@ return function(ctx)
         end)
     end, { rate = 5 })
 
+    -- Key -------------------------------------------------------------------------------------------------------
+    -- keyRenamed(itemId, text): the owner gives a Key a name (data.name, shown after its kind), blank clears it.
+    -- Only the label reads it, the cut code and model stay as they were.
+
+    net.handler("keyRenamed", function(player, itemId, text)
+        itemId = tonumber(itemId)
+        local cid = charId(player)
+        if not cid or not itemId or type(text) ~= "string" or ctx.isBadInteract(player) then
+            return
+        end
+        local clean = small.cleanText(text, small.KEY_NAME_MAX)
+        local function apply(pl, fromHand, data)
+            local out = {}
+            local src = type(data) == "table" and (type(data[1]) == "table" and data[1] or data) or {}
+            for k, v in pairs(src) do
+                out[k] = v
+            end
+            out.name = clean ~= "" and clean or nil
+            writeData(pl, itemId, out, fromHand)
+            log.event(
+                "item.renamed",
+                { player = pl, item_id = itemId, uname = "Key", cleared = clean == "" and 1 or 0, ok = true }
+            )
+        end
+        local held = state.held[player]
+        if held and held.id == itemId then
+            if held.uname ~= "Key" then
+                return
+            end
+            return apply(player, true, held.data)
+        end
+        local openContainerId = ctx.openContainerId(player)
+        db.one(ctx.ownedSql, { itemId, cid, cid, cid, openContainerId or -1 }, function(row, c)
+            if not isElement(c.player) then
+                return
+            end
+            if
+                row
+                and openContainerId
+                and tonumber(row.container_id) == tonumber(openContainerId)
+                and ctx.openContainerId(c.player) ~= openContainerId
+            then
+                row = nil
+            end
+            if not row or row.uname ~= "Key" then
+                log.event(
+                    "item.renamed",
+                    { player = c.player, item_id = itemId, uname = "Key", ok = false, code = "NOT_OWNED" }
+                )
+                return
+            end
+            apply(c.player, false, decodeData(row.data))
+        end, { player = player })
+    end, { rate = 5 })
+
     -- Combination Padlock ---------------------------------------------------------------------------------------
     -- It comes open with a code of its own on its dials (the items_combo_code trigger). Use opens a close-up of it
     -- (client/combo.lua) where the dials turn and the shackle is pushed, and every move comes back as
