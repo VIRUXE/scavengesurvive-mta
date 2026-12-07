@@ -398,6 +398,8 @@ local smallItems = loadFile("server/smallitems.lua")({
     liquids = liquids,
     sendInventory = containers.sendInventory,
     ownedSql = OWNED_SQL,
+    isBadInteract = isBadInteract,
+    openContainerId = containers.openContainerId,
     dropHeld = function(player, opts)
         return hands.dropHeld(player, opts)
     end,

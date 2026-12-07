@@ -137,6 +137,7 @@ return {
     clothesChangeStarted = true,
     clothesChangeStopped = true,
     noteWritten = true,
+    keyRenamed = true,
     noteTearRequested = true,
     signEditRequested = true,
     signTextSubmitted = true,

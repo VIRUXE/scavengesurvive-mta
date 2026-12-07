@@ -173,7 +173,15 @@ M.PADLOCK_KEY = "Padlock Key"
 -- lang:end
 
 -- ...and a key cut to a padlock has a code but no vehicle model: "Padlock Key"
-function M.keyLabel(name, data, typeByModel)
+M.KEY_NAME_MAX = 24
+
+-- the name a player gave a key ("" when it has none)
+function M.keyName(data)
+    local n = unwrap(data).name
+    return type(n) == "string" and n or ""
+end
+
+local function keyKind(name, data, typeByModel)
     local d = unwrap(data)
     local model = tonumber(d.model)
     local vt = model and model ~= 0 and typeByModel(model)
@@ -183,6 +191,13 @@ function M.keyLabel(name, data, typeByModel)
     end
     local kind = vt.trailer and M.TRAILER_KEY or M.KEY_KINDS[vt.category]
     return kind and tr(kind) or name
+end
+
+-- "Car Key (Home Sultan)": the kind, then the name its owner gave it
+function M.keyLabel(name, data, typeByModel)
+    local label = keyKind(name, data, typeByModel)
+    local given = M.keyName(data)
+    return given ~= "" and (label .. " (" .. given .. ")") or label
 end
 
 -- A sign's text as lines: upstream turned every "\" into a line break

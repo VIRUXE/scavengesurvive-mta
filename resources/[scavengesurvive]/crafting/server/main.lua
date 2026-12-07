@@ -362,6 +362,16 @@ local function tryGroundCraft(player, _cid, held, px, py, pz, rz, int, dim, quie
                 return (keyCode(a.data) and 1 or 0) < (keyCode(b.data) and 1 or 0)
             end)
             source = keyCode(list[#list].data) and list[#list].data or nil
+            -- the copy starts unnamed: the name a player gave the cut key stays on that key
+            local cut = source and dataTable(source)
+            if cut and cut.name ~= nil then
+                local plain = {}
+                for k, v in pairs(cut) do
+                    plain[k] = v
+                end
+                plain.name = nil
+                source = toJSON(plain, true):sub(2, -2)
+            end
         end
         -- the rows the set takes: consumed ones from the front of each type's list (the blank keys), kept ones from
         -- the back (the cut key)
