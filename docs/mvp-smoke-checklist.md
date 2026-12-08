@@ -6,6 +6,11 @@ On one PC, start the second client with MTA's multiple-instance option, or use a
 Record pass/fail and the date. **Any failing step becomes a fix in the task that owns the resource** (lib 4, data 5,
 ui 6, auth 7, character 8, items 9, loot 10, hud 11, weapons 12, dev/config 13), with a regression test where one fits.
 
+`/additem` (used all through this list) is a `staff` command now, no longer `dev`'s: the account that types it needs
+staff level 3 **and to be on duty** (`/duty`), or level 4 and above, which need no duty (`docs/staff-commands.md`, Item
+manager). Set the level with `UPDATE accounts SET admin_level = 4 ...` before step 4; with `rcon.ps1 cmd <player> additem ...`
+the same applies to that player. `/additem` alone opens the Items window; the item names below still work as typed.
+
 1. **Boot.** `logs/server.log` shows `Resources: N loaded, 0 failed` and `Server started and is ready to accept
    connections!` with no `ERROR` or `Access denied` line (MTA does not log each resource it starts at boot).
    `rg -n "ERROR" "…/mods/deathmatch/logs/scripts.log"` returns nothing. `mariadb -u root -e "SELECT COUNT(*) FROM

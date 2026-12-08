@@ -1,8 +1,10 @@
--- What /additem and the item picker can put inside an item they create: per item type the fields to ask for
--- (`fields`) and the data JSON those fields make (`encode`). Pure: no MTA calls at file scope. The shapes are the ones
--- the game reads: liquids = items/shared/logic/liquids.lua (decode), Gas Bottle = loot roll.gasBottleData and
--- items/shared/logic/gas.lua, calibre weapons and ammo tins = items/shared/logic/ammo.lua, liquid weapons likewise
--- (data.mag counts 100 units a litre), medical items = character/shared/logic/medical.lua (lootData).
+-- What /additem and the Items window can put inside an item they create: per item type the fields to ask for
+-- (`fields`), the data JSON those fields make (`encode`), the reverse (`decode`) and command-line `key=value` pairs
+-- (`fromPairs`). Moved here from dev/shared/logic/item_contents.lua (same behaviour). Pure: no MTA calls at file
+-- scope. The shapes are the ones the game reads: liquids = items/shared/logic/liquids.lua (decode), Gas Bottle =
+-- loot roll.gasBottleData and items/shared/logic/gas.lua, calibre weapons and ammo tins = items/shared/logic/ammo.lua,
+-- liquid weapons likewise (data.mag counts 100 units a litre), medical items = character/shared/logic/medical.lua
+-- (lootData).
 --
 -- ctx = { ammoTypes = { unames } for the weapon's calibre, medical = { drugs, pills, injections } }.
 -- A field is { key, kind = "choice" | "number", label, choices = { value, ... }, min, max, full }; `full` is the
@@ -222,6 +224,131 @@ function logic.preset(fields, which)
             out[f.key] = f.min
         else
             out[f.key] = f.full
+        end
+    end
+    return out
+end
+
+-- The "Full" and "Empty" values of a type's fields ({} for a type with no contents).
+function logic.full(def, ctx)
+    return logic.preset(logic.fields(def, ctx), "full")
+end
+
+function logic.empty(def, ctx)
+    return logic.preset(logic.fields(def, ctx), "empty")
+end
+
+local function clamp(field, n)
+    return math.max(field.min, math.min(field.max, n))
+end
+
+-- The choice of `field` equal to `value` ignoring case (the listed spelling), or nil.
+local function matchChoice(field, value)
+    local lv = tostring(value):lower()
+    for _, c in ipairs(field.choices or {}) do
+        if tostring(c):lower() == lv then
+            return c
+        end
+    end
+    return nil
+end
+
+-- Data the game stored (a table; MTA's fromJSON of "[{...}]" gives { {...} }) read back into field values for a form:
+-- key -> value for every field of the type, a missing or unknown value falling back to what an empty item holds (a
+-- choice to its first listed value). The inverse of encode.
+function logic.decode(def, ctx, data)
+    local fields = logic.fields(def, ctx)
+    if #fields == 0 then
+        return {}
+    end
+    local d = type(data) == "table" and data or {}
+    if type(d[1]) == "table" then
+        d = d[1]
+    end
+    local raw = {}
+    if isLiquidContainer(def) then
+        raw.amount, raw.liquid = tonumber(d.amount or d[1]), d.liquid or d[2]
+    elseif def.uname == logic.GAS_BOTTLE then
+        raw.gas = d.gas
+    elseif isCalibreWeapon(def) then
+        raw.mag, raw.reserve, raw.ammoItem = d.mag, d.reserve, d.ammoItem
+    elseif isAmmoTin(def) then
+        raw.rounds = d.rounds
+    elseif isLiquidWeapon(def) then
+        raw.fuel = tonumber(d.mag) and tonumber(d.mag) / logic.FUEL_UNITS_PER_LITRE or nil
+    elseif def.uname == "DoctorBag" then
+        raw.drug, raw.charges = d.drug, d.charges
+    elseif def.uname == "Pills" then
+        raw.pill = d.pill
+    elseif def.uname == "AutoInjec" then
+        raw.inject = d.inject
+    end
+    local out = {}
+    for _, f in ipairs(fields) do
+        local v = raw[f.key]
+        if f.kind == "choice" then
+            out[f.key] = v ~= nil and matchChoice(f, v) or f.choices[1]
+        else
+            local n = tonumber(v)
+            out[f.key] = (n and n == n) and clamp(f, n) or f.min
+        end
+    end
+    return out
+end
+
+local function fieldKeys(fields)
+    local keys = {}
+    for _, f in ipairs(fields) do
+        keys[#keys + 1] = f.key
+    end
+    return table.concat(keys, ", ")
+end
+
+-- `key=value` pairs typed on a command line ({ key = text }) checked against the type's fields: keys and choices match
+-- ignoring case, numbers are clamped to the field's range. Fields not given keep `base` (default: the Full preset).
+-- Returns the complete values table (as encode takes it) or nil, reason (naming the valid keys or choices).
+function logic.fromPairs(def, ctx, given, base)
+    local fields = logic.fields(def, ctx)
+    local name = type(def) == "table" and tostring(def.uname) or "?"
+    local out = {}
+    for k, v in pairs(type(base) == "table" and base or logic.preset(fields, "full")) do
+        out[k] = v
+    end
+    for key, value in pairs(type(given) == "table" and given or {}) do
+        local lk, field = tostring(key):lower(), nil
+        for _, f in ipairs(fields) do
+            if f.key:lower() == lk then
+                field = f
+            end
+        end
+        if not field then
+            if #fields == 0 then
+                return nil, string.format("%s has no contents to set", name)
+            end
+            return nil, string.format("unknown key '%s' for %s; valid: %s", tostring(key), name, fieldKeys(fields))
+        end
+        if field.kind == "choice" then
+            local c = matchChoice(field, value)
+            if c == nil then
+                local list = {}
+                for _, ch in ipairs(field.choices or {}) do
+                    list[#list + 1] = tostring(ch)
+                end
+                return nil,
+                    string.format(
+                        "%s: unknown choice '%s'; valid: %s",
+                        field.key,
+                        tostring(value),
+                        table.concat(list, ", ")
+                    )
+            end
+            out[field.key] = c
+        else
+            local n = tonumber(value)
+            if not n or n ~= n then
+                return nil, string.format("%s: '%s' is not a number", field.key, tostring(value))
+            end
+            out[field.key] = clamp(field, n)
         end
     end
     return out

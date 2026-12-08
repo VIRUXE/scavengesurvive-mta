@@ -11,6 +11,8 @@ addEvent("characterDied", false)
 addEvent("characterItemsDropped", false)
 addEvent("workbenchRecipeMissed", false)
 addEvent("lootContainerStocked", false) -- from loot: a snack machine restocked
+-- a staff* export or destroyWorldItemsNear given a token is done: (token, ok, code, payload), source resourceRoot
+addEvent("itemStaffOpFinished", false)
 
 -- client to server (handlers registered with net.handler)
 addEvent("itemPickupRequested", true)

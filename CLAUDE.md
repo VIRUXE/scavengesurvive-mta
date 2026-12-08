@@ -130,7 +130,7 @@ production and the dev box run 13.2.0 outside packages (`docs/runbooks/upgrade-m
 - `python -m tools.site_assets` (WebP assets for `site/`) · `python -m tools.site_i18n` (translation coverage) · `python -m tools.wiki_tables` (wiki tables and item pages into `wiki/`)
 - `pwsh server-config/run-local.ps1` — create DB, apply `sql/schema.sql` and seeds, link resources into the MTA server, start it.
 - `pwsh server-config/rcon.ps1 <command>` — drive the running server over its HTTP port (`help`, `players`, `rr items`,
-  `cmd <player> additem M9Pistol`, `key <player> interact|inventory|arrow_d|enter|escape`, `lua return …`, `clua <player> <code>` (runs on that client, read the result with `chat`),
+  `cmd <player> additem M9Pistol` (`/additem` is `staff`'s now: the player needs staff level 3 and to be on duty, or level 4+), `key <player> interact|inventory|arrow_d|enter|escape`, `lua return …`, `clua <player> <code>` (runs on that client, read the result with `chat`),
   `screenshot <player> [w h]`, `chat <player> [n|clear]` (last chat lines that client received; screenshots omit the chat box),
   `studio <player> [front|back|left|right|threequarter|top|face|hands|yaw dist height|off]`
   puts the ped alone on a chroma-green set for screenshots, `studio <player> model <id>[@rx/ry/rz][,<id>...] [cam]` object

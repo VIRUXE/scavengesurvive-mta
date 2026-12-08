@@ -83,7 +83,8 @@ function ctx.say(p, fmt, ...)
     if isConsole(p) or not isElement(p) then
         return outputServerLog("[staff] " .. msg:gsub("#%x%x%x%x%x%x", ""))
     end
-    outputChatBox(msg, p, 255, 255, 0, true)
+    -- "#335984" would be read as a colour code and vanish: an id of six digits or more is written "id 335984"
+    outputChatBox(msg:gsub("#(%d%d%d%d%d%d)", "id %1"), p, 255, 255, 0, true)
 end
 
 function ctx.sayLang(p, key, ...)
@@ -127,8 +128,9 @@ function ctx.event(actor, action, targetName, targetAccountId, details, extra)
 end
 
 -- One row per staff action; the ban/warn procedures write theirs inside their own transaction.
-function ctx.log(actor, action, targetName, targetAccountId, details)
-    ctx.event(actor, action, targetName, targetAccountId, details)
+-- extra (optional): more staff.actionTaken fields (item_id = ... puts the row in that item's own timeline).
+function ctx.log(actor, action, targetName, targetAccountId, details, extra)
+    ctx.event(actor, action, targetName, targetAccountId, details, extra)
     if not state.ready then
         return
     end
@@ -435,6 +437,9 @@ for _, name in ipairs({
     "vehicles",
     "spawncheck",
     "replay",
+    "items",
+    "kits",
+    "items_inspect",
 }) do
     modules[name] = loadFile("server/" .. name .. ".lua")(ctx)
     ctx[name] = modules[name]

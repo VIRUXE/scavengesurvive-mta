@@ -7,11 +7,11 @@ details); bans and warnings write theirs inside the `staff_ban` / `staff_warn` p
 
 | Level | Upstream name | Commands |
 | --- | --- | --- |
-| 1 | Game Master | `/a`, `/mute`, `/unmute`, `/warn`, `/kick`, `/idlekick`, `/announce` (upstream `/msg`), `/tell <player> <message>` (port-only, partial names), `/clearchat`, `/aliases`, `/serial`, `/history`, `/reports`, `/acmds` |
+| 1 | Game Master | `/a`, `/mute`, `/unmute`, `/warn`, `/kick`, `/idlekick`, `/announce` (upstream `/msg`), `/tell <player> <message>` (port-only, partial names), `/clearchat`, `/aliases`, `/serial`, `/history`, `/reports`, `/acmds`, `/item <id>`, `/items [player]`, `/itemfind <type> [where]`, `/itemhist <id\|player\|c:ID>`, `/itemstats [type]` (port-only, read-only item lookups, see Item manager below) |
 | 2 | Moderator | `/duty`, `/goto`, `/get`, `/gotopos`, `/tp`, `/takeback`, `/freeze`, `/unfreeze`, `/ban`, `/unban`, `/banlist`, `/banned`, `/spec`, `/free`, `/nametags`, `/profile`, `/setmotd`, `/deletereports`, `/field`, `/gender`, `/replay` |
-| 3 | Administrator | `/di <radius>` (port-only: delete loose world items around you), `/whitelist`, `/ip`, `/setactive`, `/resetpassword`, `/adminlist`, `/heal [player]` (port-only: full hp, bleeding stopped, every wound and the wound infection removed, a knockout ended), `/hunger <0-100> [player]` and `/thirst <0-100> [player]` (port-only: set the food or thirst bar, 100 is full; lowering it on an on-duty player is refused), `/delveh [vehicle id]` (alias `/dv`, port-only: delete a vehicle and its trunk by id, the one you sit in or the nearest within 10 m; the only way a sunk vehicle goes), `/veh` alone (alias `/vehicle`: the vehicle manager window, see below), `/veh <name|model>` (spawn a vehicle in front of you) and `/veh <get|goto|enter|owner|delete|respawn|reset|lock|unlock|removekey|destroy> [vehicle id]` (upstream `/vehicle`; the vehicle by id, the one you sit in or the nearest within 10 m; every action but `owner` and `history` needs duty below Lead (spawning does not); `owner` shows the vehicle's state, `reset` is `respawn`, and respawn refuses while an off-duty player stands by it), plus the port's own `/veh <history|unlockall|eject|flip|repair|refuel|engine|freeze|starter|trunk|glovebox> [vehicle id]`, `/veh <health|fuel> <n> [vehicle id]`, `/veh battery <charge|flat> [vehicle id]` and `/veh colour <a> <b> [vehicle id]` (`/veh help` lists them) |
-| 4 | Lead | `/players`, `/setadmin`, `/restart`, `/sc [type]` (supply crate here), `/wc` (weapons cache here), `/toxic` (where the toxic cloud is), `/toxic here` (form one over you), `/toxic cross [site]` (send one across the map, or over a named offshore site), `/toxic sites` (list the offshore sites), `/toxic stop` (end it), `/wind [heading strength [minutes] | auto]` (show the wind; pin it, heading 0-360 it blows towards, strength 0-1.5, 30 minutes unless given; `auto` lets it drift again) |
-| 5 | Developer | everything above, `/setskill <skill> <0-1> [player]`, `/knockout <ms> [player]` (0 wakes up); the debug toggles live in the `dev` resource (`/sethp`, `/setfood`, `/setbleed`, `/weather` (a window: weather, who, for how long), `/additem` (items with contents, e.g. a Petrol Can, open the picker to choose liquid and amount), `/spawnveh`, `/rr`, `/move`, `/fly`) |
+| 3 | Administrator | `/di <radius>` (port-only: delete loose world items around you; needs duty below Developer, writes a `delete_items` row in `staff_actions`), `/additem [item] [options]` (alias `/spawnitem`, port-only: create items, alone it opens the Items window; moved here from `dev`, needs duty below Lead, see Item manager below), `/kit <name\|list>` (give or list a kit), `/itemgoto <id>`, `/itemdel <id> [all]`, `/itemhp <id> <hp>` and `/itemmove <id> <dest>` (port-only: go to, delete, set the condition of or move one item; each needs duty below Lead), `/whitelist`, `/ip`, `/setactive`, `/resetpassword`, `/adminlist`, `/heal [player]` (port-only: full hp, bleeding stopped, every wound and the wound infection removed, a knockout ended), `/hunger <0-100> [player]` and `/thirst <0-100> [player]` (port-only: set the food or thirst bar, 100 is full; lowering it on an on-duty player is refused), `/delveh [vehicle id]` (alias `/dv`, port-only: delete a vehicle and its trunk by id, the one you sit in or the nearest within 10 m; the only way a sunk vehicle goes), `/veh` alone (alias `/vehicle`: the vehicle manager window, see below), `/veh <name|model>` (spawn a vehicle in front of you, or in front of the player you spectate) and `/veh <get|goto|enter|owner|delete|respawn|reset|lock|unlock|removekey|destroy> [vehicle id]` (upstream `/vehicle`; the vehicle by id, the one you sit in or the nearest within 10 m; every action but `owner` and `history` needs duty below Lead (spawning does not); `owner` shows the vehicle's state, `reset` is `respawn`, and respawn refuses while an off-duty player stands by it), plus the port's own `/veh <history|unlockall|eject|flip|repair|refuel|engine|freeze|starter|trunk|glovebox> [vehicle id]`, `/veh <health|fuel> <n> [vehicle id]`, `/veh battery <charge|flat> [vehicle id]` and `/veh colour <a> <b> [vehicle id]` (`/veh help` lists them) |
+| 4 | Lead | `/players`, `/setadmin`, `/restart`, `/sc [type]` (supply crate here), `/wc` (weapons cache here), `/toxic` (where the toxic cloud is), `/toxic here` (form one over you), `/toxic cross [site]` (send one across the map, or over a named offshore site), `/toxic sites` (list the offshore sites), `/toxic stop` (end it), `/wind [heading strength [minutes] | auto]` (show the wind; pin it, heading 0-360 it blows towards, strength 0-1.5, 30 minutes unless given; `auto` lets it drift again), `/kit save <name> <items>`, `/kit snap <name> [player]` and `/kit del <name>` (write kits; the item commands above also lift their limits at this level, see Item manager) |
+| 5 | Developer | everything above, `/setskill <skill> <0-1> [player]`, `/knockout <ms> [player]` (0 wakes up); the debug toggles live in the `dev` resource (`/sethp`, `/setfood`, `/setbleed`, `/weather` (a window: weather, who, for how long), `/spawnveh`, `/rr`, `/move`, `/fly`) |
 | 0 | Player | `/report [name|near|killer] [reason]`, `/bug [description]`, `/issues` (level 2 deletes from the open report) |
 
 Durations (`/mute`, `/ban`): a bare number is seconds; `10m`, `2h`, `3d`, `2w`, `1mo` and the full words work;
@@ -64,6 +64,75 @@ each action shows on its status line as well as in chat.
 
 Every action logs `staff.actionTaken` and a `staff_actions` row as `veh <sub>`; repairs, battery charges, starter
 renewals and lock removals also log their own `vehicle.*` event in the `vehicles` resource.
+
+## Item manager (`/additem`, `/item*`, `/kit`)
+
+`/additem` with no arguments (also `/spawnitem`; `/items`, `/itemstats` and `/kit` alone open its Inspector, Economy
+and Kits tabs, `/itemhist <key>` History) opens the Items window (`client/items.lua`, `items_inspect.lua`, `items_more.lua`; server halves `server/items.lua`,
+`items_inspect.lua`, `kits.lua`). It is the item counterpart of the vehicle manager: the server checks level and duty
+on every request and the window grants nothing; the answer to each action shows on its status line and in chat.
+Reading is level 1; creating, changing, moving and deleting need level 3 **and duty** (Lead and above are exempt, as in
+`/veh`). `/additem` used to live in the `dev` resource (level 5, setting `*dev.item_spawners`); that setting and its
+exceptions are gone, the command is `staff`'s and the same levels apply to everyone.
+
+- **Types** (spawn form): every item type with a spec sheet (where it drops, what makes and uses it, live counts), a
+  filter, and the options below as fields: how many, condition, contents fields, Full / Empty presets, random loot
+  data, the destination and a recipient. **Spawn** runs it, **Copy command** gives the same thing as an `/additem` line.
+- **Inspector** (level 1 reads): look items up by id, player, `c:ID` (container), `v:ID` (vehicle), `t:Type` or `near`
+  (30 m), list them in a grid (200 rows, 60 selected at most), and read one item's details, contents and where it is
+  (in a hand, worn, in a bag, box, vehicle or supply crate, or on the ground). Actions, on one or several rows:
+  set hp, change contents fields, raw data (level 5, asks first), move (my feet, my hands, my inventory, a container
+  id, a player's inventory), delete (optionally with what is in it), go to the item (or to the player, vehicle or box
+  holding it) and open its container. What a character holds only changes if you outrank that character's account;
+  those rows are left alone and counted in the answer.
+- **History** (level 1): an item's, a player's character's or a container's timeline, merged from the versioned `items`
+  table (`FOR SYSTEM_TIME ALL`, 14 days, pruned by `ev_item_history`) and the `game_log` lines that mention it.
+- **Kits**: named lists of items in the `staff_item_kits` table (at most 40 items, 24-character names). Level 3 lists
+  and gives one (`/kit <name> [@player >dest x2]`); level 4 saves one from an `/additem` expression
+  (`/kit save <name> <items + items>`), from a player's loadout (`/kit snap <name> [player]`) or deletes it. A kit
+  that holds an explosive or a loot-limited type has `min_level` 4, else 3.
+- **Economy** (level 1): every item type counted by place (world, loot, inventory, bag, box, vehicle, supply, carried)
+  against its server loot limit, with a compare-with-24-h-ago box and an over-limit filter. `/itemstats <type>` prints
+  one type's counts in chat.
+
+**The `/additem` line.** Words are the item name (or a numeric id), then tokens; segments are joined by a lone `+`
+(at most 8). A name that matches several types opens a chooser list (best first) instead of guessing; a name that
+matches none names the three nearest. Closing the list cancels the command.
+
+| Token | Meaning |
+| --- | --- |
+| `x5` | quantity of this segment |
+| `hp:3`, `hp:50%` | condition, in points or per cent of the type's maximum (kept between 1 and the maximum) |
+| `key=value` | a contents field of the type (e.g. a liquid and an amount), checked against the type; `=full` / `=empty` presets |
+| `?`, `?<loot table>` | random contents the way loot rolls them (the named table, or the staff default) |
+| `despawn:30m` | the world item despawns after that long (`30s`, `30m`, `2h`, `1d`; world only, 30 days at most) |
+| `data:{json}` | raw data (level 5, 1024 bytes at most, JSON object or array) |
+| `!kit` | a kit instead of an item name |
+| `@name`, `@me`, `@spec` | recipient: a player (partial name, must be unique), yourself, or the player you spectate |
+| `>world` (default), `>hands`, `>inv`, `>bag`, `>open`, `>trunk[:id]`, `>glove[:id]`, `>c:ID` | destination: the ground in front of the recipient, a hand, the inventory, the worn bag, the side container you have open, a vehicle's trunk or glovebox (the one you stand at, or by id), a container by id |
+
+The old form (`/additem <item> <dDiIfFsSbB specifiers> <values>`) still works as in `dev`.
+
+- **Spectating**: with no recipient given, items (and `/veh <name>` spawns) go to the player you watch, never to your
+  parked body; `@me` still means you and `@spec` fails when you are not spectating.
+- **Limits** (per command): level 3 10 items, level 4 50, level 5 200; at most 30 world items, one item in the hands;
+  below level 5 at most 300 items a minute. More than 25 items asks for a confirmation first. A command that creates
+  fewer than asked says how many and why it stopped.
+- **Level 4 for** explosive types and types with a server loot limit (`catalog.restricted`); `data:` needs level 5.
+- **Refused as live state** (`LIVE_STATE`, `items/server/staff.lua`): things another resource keeps in memory cannot be
+  changed under it. An explosive cannot be created `armed`, have its data edited or move out of the world (or armed);
+  a running Generator, a plugged Extension Cord, a lit Flood Light, a cooking machine, a Snack Machine, a Plot Pole
+  (world to world), an item riding in a walk-in trailer's cargo and a built defence (it moves within the world only)
+  cannot be moved; a cooking machine and a Snack Machine cannot have their data edited. Deleting is always allowed.
+- **Confirmations**: deleting several items, or an item with its contents, asks for `DELETE` to be typed; one item is a
+  yes/no box. Raw data asks first.
+- **Logging**: every action writes a `staff_actions` row (`item_spawn`, `kit_give`, `item_edit`, `item_move`, `item_delete`,
+  `item_goto`, `item_open`) and a `staff.actionTaken` event in `game_log` carrying the item id; a refusal logs only the
+  `game_log` event, with `ok = false` and its code. Below level 5 a spawn posts a line to the staff Discord channel as
+  `/additem` did.
+- Chat shortcuts: `/item <id>` prints one item and opens the Inspector, `/items [player]` the Inspector on what a
+  player holds, `/itemfind <type> [where]` lists a type (200 at most; where = world, loot, inv, bag, box, veh, supply,
+  carried), `/itemhist <id|player|c:ID>` opens History, `/itemstats [type]` Economy.
 
 ## Rules carried over from upstream
 
@@ -119,6 +188,19 @@ renewals and lock removals also log their own `vehicle.*` event in the `vehicles
   scrubs. Keys: Space, `[` `]`, arrows (Shift 10 s), PgUp/PgDn events, C camera, Tab cursor. `/replay stop` ends it and
   puts the viewer back; `/replay list <player>` shows the recorded ranges. A staff account above the viewer's level
   is never sent; passcodes and keypad codes are stripped.
+- `/replay show <player> <from> [<to>|<length>]` (same level, duty and time syntax) plays an online player a replay
+  of **their own current character** (to show them a mistake), in their language; `/replay show <player> stop` ends
+  it, and the player ends it themselves with Backspace or Stop. A player view shows nothing of anyone else: no other
+  characters, no rebuilt world items, only the subject's own events (no staff lines, no one else's chat), no free
+  camera (follow/top/side stay on the subject) and no subject switch. Meanwhile the player's character and the vehicle
+  they sit in (driving or as a passenger) are held: frozen, damage-proof, see-through to everyone and colliding with
+  no one (`replay.shield` element data), nobody can enter, jack or work on the vehicle (every `vehicles` request on it
+  is dropped) or give to, cuff, disarm or treat the player; a ground vehicle's engine is off, an aircraft in the air
+  is held where it is with its engine running and no fuel burns. When it ends they keep that protection, unfrozen,
+  for `*replay.grace_s` seconds (15; an aircraft gets the restart handoff's 10 s rotor spin-up first, then its speed
+  back), so they can get away from anyone waiting; firing, hitting anyone or getting into a vehicle ends it early.
+  A quit ends everything at once (an aircraft in the air goes into the `/goto` air hold until a pilot is back).
+  Logged as `replay_show` / `replay_show_stop` in `staff_actions` and `replay.*` kinds in `game_log`.
 - `/field add <name> <x1 y1 x2 y2 x3 y3 x4 y4 minZ maxZ>` draws a detection field (upstream `detfield*.pwn`): the
   `anticheat` resource logs each player's entry once (`anticheat_field_logs`, server log) and never punishes;
   `/field list`, `/field log <name>` (last 10 entries) and `/field remove <name>`. Adds and removes are

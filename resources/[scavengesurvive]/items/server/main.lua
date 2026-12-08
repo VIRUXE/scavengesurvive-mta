@@ -489,6 +489,20 @@ local vendingSrv = loadFile("server/vending.lua")({
     log = log,
 })
 hands.setVending(vendingSrv)
+-- the staff resource's item manager: create, edit, move and destroy any item (the staff* exports below)
+local staffItems = loadFile("server/staff.lua")({
+    db = db,
+    log = log,
+    state = state,
+    world = world,
+    hands = hands,
+    containers = containers,
+    machines = machines,
+    furniture = furniture,
+    vending = vendingSrv,
+    type = itemType,
+    charId = charId,
+})
 
 loadFile("server/use.lua")({
     isBadInteract = isBadInteract,
@@ -727,11 +741,44 @@ function destroyWorldItem(itemId, reason, withContents, cb)
     return true
 end
 
--- Staff /di: deletes every loose world item within radius of a point (one SELECT, one batched DELETE), then
--- calls cb(count). Items in containers or on characters are never touched.
-function destroyWorldItemsNear(x, y, z, radius, interior, dimension, cb)
+-- A function does not cross an export (it arrives as nil), so the staff exports below take a token (a string or a
+-- number, nil = no notice wanted) and answer, once, with the server-side event
+-- itemStaffOpFinished(token, ok, code, payload) from resourceRoot: on every path, a refusal of the arguments
+-- included (then before the export returns). payload is plain data (strings, numbers, booleans, tables of them).
+local function staffDone(token)
+    if type(token) == "function" then
+        return token -- a caller inside this resource
+    end
+    if type(token) ~= "string" and type(token) ~= "number" then
+        return nil
+    end
+    local fired = false
+    return function(ok, code, payload)
+        if fired then
+            return
+        end
+        fired = true
+        payload = type(payload) == "table" and payload or nil
+        triggerEvent("itemStaffOpFinished", resourceRoot, token, ok == true, tostring(code or "DB_ERROR"), payload)
+    end
+end
+
+-- Staff /di: deletes every loose world item within radius of a point (one SELECT, one batched DELETE). Items in
+-- containers or on characters are never touched. done: a token for itemStaffOpFinished (payload { count = n },
+-- BAD_ARGS and DB_ERROR with ok false), or inside this resource a function called with the count.
+function destroyWorldItemsNear(x, y, z, radius, interior, dimension, done)
+    local cb = staffDone(done) -- cb(count, code): code nil = done
+    if cb and type(done) ~= "function" then
+        local finished = cb
+        cb = function(count, code)
+            finished(code == nil, code or "OK", { count = count })
+        end
+    end
     x, y, z, radius = tonumber(x), tonumber(y), tonumber(z), tonumber(radius)
     if not x or not y or not z or not radius or radius <= 0 then
+        if cb then
+            cb(0, "BAD_ARGS")
+        end
         return false
     end
     local by = callerName()
@@ -742,7 +789,7 @@ function destroyWorldItemsNear(x, y, z, radius, interior, dimension, cb)
     params.n = 10
     db.query(sql, params, function(rows)
         if not rows or #rows == 0 then
-            return cb and cb(0)
+            return cb and cb(0, not rows and "DB_ERROR" or nil)
         end
         local ids = {}
         for _, row in ipairs(rows) do
@@ -754,7 +801,7 @@ function destroyWorldItemsNear(x, y, z, radius, interior, dimension, cb)
         local json = toJSON(ids, true):sub(2, -2)
         db.exec(delete, { json }, function(ok)
             if not ok then
-                return cb and cb(0)
+                return cb and cb(0, "DB_ERROR")
             end
             for _, id in ipairs(ids) do
                 world.forgetEverywhere(id)
@@ -778,6 +825,29 @@ function destroyWorldItemsNear(x, y, z, radius, interior, dimension, cb)
         end)
     end)
     return true
+end
+
+-- exports for the staff resource's item manager (server/staff.lua): staff only, it checks level and duty itself.
+-- actor: the staff player or nil (console); token: see staffDone, the answer comes once the procedure answered and
+-- the views were refreshed
+function staffCreateItems(actor, rows, token)
+    return staffItems.create(actor, rows, staffDone(token), callerName())
+end
+
+function staffEditItem(actor, itemId, patch, token)
+    return staffItems.edit(actor, itemId, patch, staffDone(token), callerName())
+end
+
+function staffMoveItem(actor, itemId, dest, token)
+    return staffItems.move(actor, itemId, dest, staffDone(token), callerName())
+end
+
+function staffDestroyItems(actor, ids, withContents, token)
+    return staffItems.destroy(actor, ids, withContents, staffDone(token), callerName())
+end
+
+function staffLiveItem(itemId)
+    return staffItems.live(itemId)
 end
 
 function forgetWorldItem(itemId)

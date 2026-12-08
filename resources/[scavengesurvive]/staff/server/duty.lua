@@ -874,18 +874,26 @@ return function(ctx)
         playerOnly = true,
         usage = "/di <radius>",
         help = "Delete every loose world item within <radius> metres (1-200) of you",
-        fn = function(p, args)
+        fn = function(p, args, lvl)
+            if needsDuty(p, lvl) then
+                return
+            end
             local radius = tonumber(args[1])
             if not radius or radius < 1 or radius > 200 then
                 return ctx.say(p, " >  Usage: /di <radius 1-200>")
             end
             local x, y, z = getElementPosition(p)
             local interior, dimension = getElementInterior(p), getElementDimension(p)
-            local function done(count)
+            -- items answers through itemStaffOpFinished (ctx.items.call): a callback does not cross resources
+            ctx.items.call("destroyWorldItemsNear", function(ok, code, payload)
+                if not ok then
+                    ctx.event(p, "delete_items", nil, nil, nil, { ok = false, code = tostring(code) })
+                    return ctx.say(p, " >  Nothing deleted: %s.", ctx.items.refuseText(code))
+                end
+                local count = type(payload) == "table" and tonumber(payload.count) or 0
                 ctx.say(p, " >  Deleted %d world item(s) within %.0f m.", count, radius)
                 ctx.log(p, "delete_items", nil, nil, string.format("%d items, radius %.0f", count, radius))
-            end
-            exports.items:destroyWorldItemsNear(x, y, z, radius, interior, dimension, done)
+            end, x, y, z, radius, interior, dimension)
         end,
     })
 

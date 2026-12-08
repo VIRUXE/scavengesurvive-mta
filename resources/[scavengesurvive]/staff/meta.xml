@@ -17,7 +17,15 @@
     <file src="client/panel.lua"/>
     <file src="client/commands.lua"/>
     <file src="client/vehicles.lua"/>
+    <file src="client/items.lua"/>
+    <file src="client/items_inspect.lua"/>
+    <file src="client/items_more.lua"/>
     <file src="shared/logic/staff.lua"/>
+    <file src="shared/logic/item_contents.lua"/>
+    <file src="shared/logic/item_resolve.lua"/>
+    <file src="shared/logic/item_expr.lua"/>
+    <file src="shared/logic/item_history.lua"/>
+    <file src="shared/logic/item_catalog.lua"/>
     <file src="shared/data/places.lua"/>
     <export function="getLevel" type="server"/>
     <export function="getMotd" type="server"/>

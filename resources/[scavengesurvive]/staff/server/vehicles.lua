@@ -605,7 +605,13 @@ return function(ctx)
         return #done
     end
 
+    -- While spectating, the vehicle spawns in front of the watched player, never warping the parked staff member.
     local function spawn(p, query, opts)
+        local watched = state.spectating[p]
+        if watched and isElement(watched.target) then
+            opts = opts or {}
+            opts.at, opts.warp = watched.target, false
+        end
         local ok, res = exports.vehicles:spawnVehicle(p, query, opts)
         if not ok then
             say(p, " >  /veh %s: %s", query, tostring(res))

@@ -99,6 +99,11 @@
     <export function="isFemaleSkin" type="server"/>
     <export function="rollSpawnSkin" type="server"/>
     <export function="getProductionRecipesIn" type="server"/>
+    <export function="staffCreateItems" type="server"/>
+    <export function="staffEditItem" type="server"/>
+    <export function="staffMoveItem" type="server"/>
+    <export function="staffDestroyItems" type="server"/>
+    <export function="staffLiveItem" type="server"/>
     <export function="setWorldHidden" type="client"/>
     <export function="getWorldModel" type="client"/>
     <export function="buildWorldRow" type="client"/>
