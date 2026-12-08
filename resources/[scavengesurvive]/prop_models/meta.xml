@@ -40,6 +40,17 @@
     <file src="files/bobcat_door_rf_ok.col"/>
     <file src="files/bobcat_door_rf_ok.dff"/>
     <file src="files/bobcat_parts.txd"/>
+    <file src="files/capitol_shaft.txd"/>
+    <file src="files/capitol_shaft_a.col"/>
+    <file src="files/capitol_shaft_a.dff"/>
+    <file src="files/capitol_shaft_b.col"/>
+    <file src="files/capitol_shaft_b.dff"/>
+    <file src="files/capitol_shaft_car.col"/>
+    <file src="files/capitol_shaft_car.dff"/>
+    <file src="files/capitol_shaft_climb.col"/>
+    <file src="files/capitol_shaft_climb.dff"/>
+    <file src="files/capitol_shaft_mr.col"/>
+    <file src="files/capitol_shaft_mr.dff"/>
     <file src="files/car_battery.col"/>
     <file src="files/car_battery.dff"/>
     <file src="files/car_battery.txd"/>

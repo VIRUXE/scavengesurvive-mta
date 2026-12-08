@@ -133,4 +133,9 @@ return {
     [20325] = { dff = "trashbag_open", txd = "binbags", dist = 120 },
     [20334] = { dff = "small_bag", txd = "small_bag", dist = 50 },
     [20335] = { dff = "walkie_talkie", txd = "walkie_talkie", dist = 40 },
+    [20340] = { dff = "capitol_shaft_a", txd = "capitol_shaft", dist = 299 },
+    [20341] = { dff = "capitol_shaft_b", txd = "capitol_shaft", dist = 299 },
+    [20342] = { dff = "capitol_shaft_car", txd = "capitol_shaft", dist = 299 },
+    [20343] = { dff = "capitol_shaft_climb", txd = "capitol_shaft", dist = 299 },
+    [20344] = { dff = "capitol_shaft_mr", txd = "capitol_shaft", dist = 299 },
 }
