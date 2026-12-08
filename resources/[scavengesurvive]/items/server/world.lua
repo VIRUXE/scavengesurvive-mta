@@ -83,14 +83,20 @@ return function(ctx)
     end
     M.sanitizeData = sanitizeData
 
+    local function viewedPlayer(player)
+        local target = getCameraTarget(player)
+        return target and getElementType(target) == "player" and target or player
+    end
+
     function M.syncPlayer(player)
         local radius = tonumber(state.settings["items.sync_radius"]) or 150
-        local x, y = getElementPosition(player)
+        local viewer = viewedPlayer(player)
+        local x, y = getElementPosition(viewer)
         db.query(M.syncSql(x, y, radius), {}, function(rows, c)
-            if not rows or not isElement(c.player) or not state.sent[c.player] then
+            if not rows or not isElement(c.player) or not state.sent[c.player] or viewedPlayer(c.player) ~= viewer then
                 return
             end
-            local dim, int = getElementDimension(c.player), getElementInterior(c.player)
+            local dim, int = getElementDimension(viewer), getElementInterior(viewer)
             local visible = {}
             for _, r in ipairs(rows) do
                 if (r.dimension or 0) == dim and (r.interior or 0) == int then
