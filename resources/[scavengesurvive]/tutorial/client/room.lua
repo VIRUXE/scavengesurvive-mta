@@ -9,7 +9,7 @@ local model, object, dimension
 local ready, ending, prepareUntil, warned
 local lit = false
 local viewing = false -- the room is a spectator's copy (updateView below)
-local LIGHT = { AmbientColor = 120, AmbientObjColor = 145, DirectionalColor = 80 }
+local LIGHT = { AmbientColor = 128, AmbientObjColor = 153, DirectionalColor = 80 }
 
 local function lightRoom(on)
     if lit == on then
