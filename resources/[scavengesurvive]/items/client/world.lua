@@ -669,7 +669,9 @@ return function(ctx)
     end)
 
     addEventHandler("onClientRender", root, function()
-        local px, py, pz = getElementPosition(localPlayer)
+        local target = getCameraTarget()
+        local viewer = target and getElementType(target) == "player" and target or localPlayer
+        local px, py, pz = getElementPosition(viewer)
         local cx, cy, cz = getCameraMatrix()
         local now = getTickCount()
         local _, sh = guiGetScreenSize()
