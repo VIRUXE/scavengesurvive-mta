@@ -10,12 +10,13 @@ Stand within 1 m of the foot of the ladder, anywhere from just below its base to
 - `F` again lets go.
 - Climbing past either end for more than a second steps you off, forward at the top.
 
-There are 14 ladders:
+There are 18 ladders:
 
 | Where | Ladders |
 |:--|:--|
 | Easter Bay Chemicals, Flint County (the chemical plant) | Nine: seven of 10 to 25 m and two of almost 100 m up its tallest structure |
 | Market, Los Santos | One of 15 m |
+| Downtown, Los Santos | Four inside the ruined lift shaft of the capitol tower, from the lobby past a stuck lift car to the machine room on the roof; the higher you climb, the better the loot on its landings |
 | Chinatown, San Fierro | One of 10 m |
 | Easter Bay Airport, San Fierro | Three of 12 m: one on the south-west side of the airport and two at the water's edge on its east side |
 
