@@ -384,6 +384,21 @@ CREATE TABLE IF NOT EXISTS `staff_actions` (
   KEY `ix_staff_actions_action` (`action`,`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
+CREATE TABLE IF NOT EXISTS `staff_item_kits` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(24) NOT NULL,
+  `items` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`items`)),
+  `min_level` tinyint(4) NOT NULL DEFAULT 3,
+  `created_by_account_id` int(11) DEFAULT NULL,
+  `created_by_name` varchar(24) DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `ux_staff_item_kits_name` (`name`),
+  KEY `fk_staff_item_kits_account` (`created_by_account_id`),
+  CONSTRAINT `fk_staff_item_kits_account` FOREIGN KEY (`created_by_account_id`) REFERENCES `accounts` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
 CREATE TABLE IF NOT EXISTS `staff_places` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(32) NOT NULL,
@@ -2087,6 +2102,424 @@ BEGIN
   COMMIT;
   SELECT 1 AS ok, 'OK' AS code,
     JSON_OBJECT('generators', CAST(v_gens AS SIGNED), 'emptied', CAST(v_empty AS SIGNED)) AS payload;
+END//
+
+CREATE OR REPLACE PROCEDURE `item_admin_create`(IN p_rows JSON)
+BEGIN
+  -- Staff spawning (staff resource through items' staffCreateItems). p_rows: [{u, n, hp, d, k, x, y, z, rz, i, dim,
+  -- c, ch, despawn}], plain or wrapped in MTA toJSON's outer array. n copies of each row (default 1); u in any case,
+  -- stored in item_types' spelling; hp defaults to max_hitpoints and is clamped to 1..max; d is the data (object, MTA
+  -- array, or JSON text in a string) or null. k = 'world' (default; x, y, z needed; rz, i, dim default 0; despawn =
+  -- seconds, 0 or absent = never), 'container' (c, capacity checked as in item_create_in_container) or 'held' (ch: an
+  -- alive character with empty hands, so one item at most). Bags and safeboxes get their container as in item_create.
+  -- A loot crate or bag an item is created in stops despawning, as in container_put and item_admin_move.
+  -- A bad row (unknown type, bad kind, no position or target) creates nothing; otherwise one transaction stops at the
+  -- first item that does not fit and commits what fit: payload {created, ids, stopped_code}.
+  DECLARE v_rows LONGTEXT;
+  DECLARE v_done INT DEFAULT 0;
+  DECLARE v_bad VARCHAR(32) DEFAULT NULL;
+  DECLARE v_total INT DEFAULT 0;
+  DECLARE v_made INT DEFAULT 0;
+  DECLARE v_ids LONGTEXT DEFAULT '[]';
+  DECLARE v_stop VARCHAR(32) DEFAULT NULL;
+  DECLARE v_k INT DEFAULT 0;
+  DECLARE v_u VARCHAR(32);
+  DECLARE v_cat VARCHAR(16);
+  DECLARE v_isize INT;
+  DECLARE v_bag_size INT;
+  DECLARE v_hp SMALLINT;
+  DECLARE v_n INT;
+  DECLARE v_data LONGTEXT;
+  DECLARE v_kind VARCHAR(16);
+  DECLARE v_x FLOAT;
+  DECLARE v_y FLOAT;
+  DECLARE v_z FLOAT;
+  DECLARE v_rz FLOAT;
+  DECLARE v_int INT;
+  DECLARE v_dim INT;
+  DECLARE v_c INT;
+  DECLARE v_ch INT;
+  DECLARE v_despawn INT;
+  DECLARE v_csize INT;
+  DECLARE v_cowner INT;
+  DECLARE v_used INT;
+  DECLARE v_slot INT;
+  DECLARE v_alive INT;
+  DECLARE v_held INT;
+  DECLARE v_item INT;
+  DECLARE rows_cur CURSOR FOR
+    SELECT t.uname, t.category, t.size, t.container_size,
+      LEAST(GREATEST(IFNULL(j.hp, t.max_hitpoints), 1), t.max_hitpoints),
+      IFNULL(j.n, 1),
+      CASE WHEN j.d IS NULL OR JSON_TYPE(j.d) = 'NULL' THEN NULL
+        WHEN JSON_TYPE(j.d) = 'STRING' THEN JSON_UNQUOTE(j.d) ELSE j.d END,
+      IFNULL(j.k, 'world'), j.x, j.y, j.z, IFNULL(j.rz, 0), IFNULL(j.i, 0), IFNULL(j.dim, 0), j.c, j.ch, j.despawn
+    FROM JSON_TABLE(v_rows, '$[*]' COLUMNS (
+      ord FOR ORDINALITY, u VARCHAR(32) COLLATE utf8mb4_uca1400_ai_ci PATH '$.u', n INT PATH '$.n',
+      hp INT PATH '$.hp', d LONGTEXT FORMAT JSON PATH '$.d', k VARCHAR(16) PATH '$.k',
+      x FLOAT PATH '$.x', y FLOAT PATH '$.y', z FLOAT PATH '$.z', rz FLOAT PATH '$.rz',
+      i INT PATH '$.i', dim INT PATH '$.dim', c INT PATH '$.c', ch INT PATH '$.ch', despawn INT PATH '$.despawn')) j
+    JOIN item_types t ON t.uname = j.u
+    ORDER BY j.ord;
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+
+  IF JSON_TYPE(JSON_EXTRACT(p_rows, '$[0]')) = 'ARRAY' THEN
+    SET v_rows = JSON_EXTRACT(p_rows, '$[0]');
+  ELSE
+    SET v_rows = IFNULL(p_rows, '[]');
+  END IF;
+
+  -- whole-batch checks first, so a typo creates nothing
+  SELECT
+    CASE
+      WHEN SUM(t.uname IS NULL) > 0 THEN 'UNKNOWN_TYPE'
+      WHEN SUM(IFNULL(j.k, 'world') NOT IN ('world', 'container', 'held')) > 0 THEN 'BAD_KIND'
+      WHEN SUM(IFNULL(j.n, 1) < 1) > 0 THEN 'BAD_QUANTITY'
+      WHEN SUM(IFNULL(j.k, 'world') = 'world' AND (j.x IS NULL OR j.y IS NULL OR j.z IS NULL)) > 0 THEN 'NO_POSITION'
+      WHEN SUM(j.k = 'container' AND j.c IS NULL) > 0 THEN 'NO_CONTAINER'
+      WHEN SUM(j.k = 'held' AND j.ch IS NULL) > 0 THEN 'NO_CHARACTER'
+      WHEN SUM(j.d IS NOT NULL AND JSON_TYPE(j.d) = 'STRING' AND NOT JSON_VALID(JSON_UNQUOTE(j.d))) > 0 THEN 'BAD_DATA'
+      ELSE NULL
+    END,
+    IFNULL(SUM(IFNULL(j.n, 1)), 0)
+    INTO v_bad, v_total
+    FROM JSON_TABLE(v_rows, '$[*]' COLUMNS (
+      u VARCHAR(32) COLLATE utf8mb4_uca1400_ai_ci PATH '$.u', n INT PATH '$.n', d LONGTEXT FORMAT JSON PATH '$.d',
+      k VARCHAR(16) PATH '$.k', x FLOAT PATH '$.x', y FLOAT PATH '$.y', z FLOAT PATH '$.z',
+      c INT PATH '$.c', ch INT PATH '$.ch')) j
+    LEFT JOIN item_types t ON t.uname = j.u;
+
+  IF v_bad IS NULL AND v_total > 500 THEN
+    SET v_bad = 'TOO_MANY';
+  END IF;
+
+  IF v_bad IS NOT NULL THEN
+    SELECT 0 AS ok, v_bad AS code, NULL AS payload;
+  ELSE
+    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+    START TRANSACTION;
+    OPEN rows_cur;
+    row_loop: LOOP
+      SET v_done = 0; -- a SELECT ... INTO finding nothing sets it too
+      FETCH rows_cur INTO v_u, v_cat, v_isize, v_bag_size, v_hp, v_n, v_data, v_kind,
+        v_x, v_y, v_z, v_rz, v_int, v_dim, v_c, v_ch, v_despawn;
+      IF v_done THEN LEAVE row_loop; END IF;
+      SET v_k = 0;
+      WHILE v_k < v_n DO
+        SET v_item = NULL;
+        IF v_kind = 'world' THEN
+          INSERT INTO items (type_uname, hitpoints, data, x, y, z, rz, interior, dimension, despawn_at)
+            VALUES (v_u, v_hp, v_data, v_x, v_y, v_z, v_rz, v_int, v_dim,
+              IF(IFNULL(v_despawn, 0) > 0, NOW() + INTERVAL v_despawn SECOND, NULL));
+          SET v_item = LAST_INSERT_ID();
+        ELSEIF v_kind = 'container' THEN
+          SET v_csize = NULL;
+          SET v_cowner = NULL;
+          SELECT size, owner_item_id INTO v_csize, v_cowner FROM containers WHERE id = v_c FOR UPDATE;
+          IF v_csize IS NULL THEN
+            SET v_stop = 'NO_CONTAINER';
+          ELSE
+            SELECT IFNULL(SUM(t.size), 0), IFNULL(MAX(i.slot) + 1, 0) INTO v_used, v_slot
+              FROM items i JOIN item_types t ON t.uname = i.type_uname WHERE i.container_id = v_c FOR UPDATE;
+            IF v_used + v_isize > v_csize THEN
+              SET v_stop = 'CONTAINER_FULL';
+            ELSE
+              INSERT INTO items (type_uname, hitpoints, data, container_id, slot)
+                VALUES (v_u, v_hp, v_data, v_c, v_slot);
+              SET v_item = LAST_INSERT_ID();
+              IF v_cowner IS NOT NULL THEN
+                UPDATE items SET despawn_at = NULL, loot_spawn_id = NULL
+                  WHERE id = v_cowner AND (despawn_at IS NOT NULL OR loot_spawn_id IS NOT NULL);
+              END IF;
+            END IF;
+          END IF;
+        ELSE
+          SELECT COUNT(*) INTO v_alive FROM characters WHERE id = v_ch AND alive = 1 FOR UPDATE;
+          SELECT COUNT(*) INTO v_held FROM items WHERE holder_char_id = v_ch AND holder_kind = 'held' FOR UPDATE;
+          IF v_alive = 0 THEN
+            SET v_stop = 'NO_CHARACTER';
+          ELSEIF v_held > 0 THEN
+            SET v_stop = 'HANDS_FULL';
+          ELSE
+            INSERT INTO items (type_uname, hitpoints, data, holder_char_id, holder_kind)
+              VALUES (v_u, v_hp, v_data, v_ch, 'held');
+            SET v_item = LAST_INSERT_ID();
+          END IF;
+        END IF;
+        IF v_stop IS NOT NULL THEN LEAVE row_loop; END IF;
+        IF v_cat IN ('bag', 'safebox') THEN
+          INSERT INTO containers (kind, size, owner_item_id) VALUES (v_cat, IFNULL(v_bag_size, 8), v_item);
+        END IF;
+        SET v_made = v_made + 1;
+        SET v_ids = JSON_ARRAY_APPEND(v_ids, '$', CAST(v_item AS SIGNED));
+        SET v_k = v_k + 1;
+      END WHILE;
+    END LOOP;
+    CLOSE rows_cur;
+    COMMIT;
+    SELECT IF(v_made > 0 OR v_total = 0, 1, 0) AS ok, IF(v_made > 0 OR v_total = 0, 'OK', v_stop) AS code,
+      JSON_OBJECT('created', CAST(v_made AS SIGNED), 'ids', JSON_EXTRACT(v_ids, '$'), 'stopped_code', v_stop) AS payload;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `item_admin_destroy`(IN p_ids JSON, IN p_with_contents TINYINT)
+BEGIN
+  -- Staff delete of items anywhere. p_ids: [id, ...], plain or wrapped in MTA toJSON's outer array (at most 500).
+  -- An item whose own container holds something fails with CONTAINER_NOT_EMPTY unless p_with_contents, which deletes
+  -- everything inside it, at any depth, deepest first, then its container. The slots after it close up. Each id
+  -- stands alone (an id already gone, e.g. inside an earlier one, fails with NOT_FOUND); one transaction for all.
+  -- Payload {destroyed: [{id, uname, container_id, slot, holder_char_id, holder_kind, x, y, z, interior, dimension,
+  -- own_container_id, content_ids}], failed: [{id, code}]}.
+  DECLARE v_list LONGTEXT;
+  DECLARE v_done INT DEFAULT 0;
+  DECLARE v_n INT DEFAULT 0;
+  DECLARE v_id INT;
+  DECLARE v_found INT;
+  DECLARE v_src INT;
+  DECLARE v_slot INT;
+  DECLARE v_own INT;
+  DECLARE v_inside INT;
+  DECLARE v_row LONGTEXT;
+  DECLARE v_tree LONGTEXT;
+  DECLARE v_depth INT;
+  DECLARE v_destroyed LONGTEXT DEFAULT '[]';
+  DECLARE v_failed LONGTEXT DEFAULT '[]';
+  DECLARE v_made INT DEFAULT 0;
+  DECLARE v_first VARCHAR(32) DEFAULT NULL;
+  DECLARE ids_cur CURSOR FOR
+    SELECT j.id FROM JSON_TABLE(v_list, '$[*]' COLUMNS (ord FOR ORDINALITY, id INT PATH '$')) j
+    WHERE j.id IS NOT NULL GROUP BY j.id ORDER BY MIN(j.ord);
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+
+  IF JSON_TYPE(JSON_EXTRACT(p_ids, '$[0]')) = 'ARRAY' THEN
+    SET v_list = JSON_EXTRACT(p_ids, '$[0]');
+  ELSE
+    SET v_list = IFNULL(p_ids, '[]');
+  END IF;
+  SET v_n = IFNULL(JSON_LENGTH(v_list), 0);
+
+  IF v_n = 0 THEN
+    SELECT 0 AS ok, 'NO_IDS' AS code, NULL AS payload;
+  ELSEIF v_n > 500 THEN
+    SELECT 0 AS ok, 'TOO_MANY' AS code, NULL AS payload;
+  ELSE
+    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+    START TRANSACTION;
+    OPEN ids_cur;
+    id_loop: LOOP
+      SET v_done = 0; -- a SELECT ... INTO finding nothing sets it too
+      FETCH ids_cur INTO v_id;
+      IF v_done THEN LEAVE id_loop; END IF;
+      SET v_found = NULL, v_src = NULL, v_slot = NULL, v_own = NULL, v_row = NULL, v_tree = '[]';
+      SELECT i.id, i.container_id, i.slot,
+          JSON_OBJECT('id', CAST(i.id AS SIGNED), 'uname', i.type_uname,
+            'container_id', CAST(i.container_id AS SIGNED), 'slot', CAST(i.slot AS SIGNED),
+            'holder_char_id', CAST(i.holder_char_id AS SIGNED), 'holder_kind', i.holder_kind,
+            'x', i.x, 'y', i.y, 'z', i.z, 'interior', CAST(i.interior AS SIGNED), 'dimension', CAST(i.dimension AS SIGNED))
+        INTO v_found, v_src, v_slot, v_row
+        FROM items i WHERE i.id = v_id FOR UPDATE;
+      IF v_found IS NULL THEN
+        SET v_failed = JSON_ARRAY_APPEND(v_failed, '$', JSON_OBJECT('id', CAST(v_id AS SIGNED), 'code', 'NOT_FOUND'));
+        SET v_first = IFNULL(v_first, 'NOT_FOUND');
+        ITERATE id_loop;
+      END IF;
+      IF v_src IS NOT NULL THEN
+        SELECT id INTO v_src FROM containers WHERE id = v_src FOR UPDATE;
+      END IF;
+      SELECT id INTO v_own FROM containers WHERE owner_item_id = v_id FOR UPDATE;
+      SET v_inside = 0;
+      IF v_own IS NOT NULL THEN
+        -- everything inside, at any depth, with its depth (1 = directly in this item's container)
+        SELECT COUNT(*), IFNULL(JSON_ARRAYAGG(JSON_OBJECT('id', CAST(t.id AS SIGNED), 'd', CAST(t.d AS SIGNED))), '[]')
+          INTO v_inside, v_tree
+          FROM (
+            WITH RECURSIVE tree (id, d) AS (
+              SELECT i.id, 1 FROM items i WHERE i.container_id = v_own
+              UNION ALL
+              SELECT i.id, tree.d + 1 FROM tree
+                JOIN containers c ON c.owner_item_id = tree.id
+                JOIN items i ON i.container_id = c.id
+                WHERE tree.d < 32
+            )
+            SELECT id, d FROM tree
+          ) t;
+      END IF;
+      IF v_inside > 0 AND NOT IFNULL(p_with_contents, 0) THEN
+        SET v_failed = JSON_ARRAY_APPEND(v_failed, '$', JSON_OBJECT('id', CAST(v_id AS SIGNED), 'code', 'CONTAINER_NOT_EMPTY'));
+        SET v_first = IFNULL(v_first, 'CONTAINER_NOT_EMPTY');
+        ITERATE id_loop;
+      END IF;
+      IF v_inside > 0 THEN
+        SELECT COUNT(*) INTO v_depth FROM items
+          WHERE id IN (SELECT j.id FROM JSON_TABLE(v_tree, '$[*]' COLUMNS (id INT PATH '$.id')) j) FOR UPDATE;
+        SELECT MAX(j.d) INTO v_depth FROM JSON_TABLE(v_tree, '$[*]' COLUMNS (d INT PATH '$.d')) j;
+        WHILE v_depth >= 1 DO
+          DELETE FROM items
+            WHERE id IN (SELECT j.id FROM JSON_TABLE(v_tree, '$[*]' COLUMNS (id INT PATH '$.id', d INT PATH '$.d')) j
+              WHERE j.d = v_depth);
+          DELETE FROM containers
+            WHERE owner_item_id IN (SELECT j.id FROM JSON_TABLE(v_tree, '$[*]' COLUMNS (id INT PATH '$.id', d INT PATH '$.d')) j
+              WHERE j.d = v_depth);
+          SET v_depth = v_depth - 1;
+        END WHILE;
+      END IF;
+      IF v_own IS NOT NULL THEN
+        DELETE FROM containers WHERE id = v_own;
+      END IF;
+      DELETE FROM items WHERE id = v_id;
+      IF v_src IS NOT NULL THEN
+        UPDATE items SET slot = slot - 1 WHERE container_id = v_src AND slot > v_slot ORDER BY slot ASC;
+      END IF;
+      SET v_row = JSON_SET(v_row, '$.own_container_id', CAST(v_own AS SIGNED),
+        '$.content_ids', JSON_EXTRACT(IFNULL((SELECT JSON_ARRAYAGG(j.id)
+          FROM JSON_TABLE(v_tree, '$[*]' COLUMNS (id INT PATH '$.id')) j), '[]'), '$'));
+      SET v_destroyed = JSON_ARRAY_APPEND(v_destroyed, '$', JSON_EXTRACT(v_row, '$'));
+      SET v_made = v_made + 1;
+    END LOOP;
+    CLOSE ids_cur;
+    COMMIT;
+    SELECT IF(v_made > 0, 1, 0) AS ok, IF(v_made > 0, 'OK', v_first) AS code,
+      JSON_OBJECT('destroyed', JSON_EXTRACT(v_destroyed, '$'), 'failed', JSON_EXTRACT(v_failed, '$')) AS payload;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `item_admin_move`(
+  IN p_item_id INT, IN p_kind VARCHAR(16), IN p_container_id INT, IN p_char_id INT,
+  IN p_x FLOAT, IN p_y FLOAT, IN p_z FLOAT, IN p_rz FLOAT, IN p_interior TINYINT, IN p_dimension INT)
+BEGIN
+  -- Staff move of one item from anywhere to the world (p_x/p_y/p_z, rz/interior/dimension default 0), a container
+  -- (p_container_id: capacity checked, never into itself or anything inside it) or a character's hands (p_char_id:
+  -- alive, hands empty). The source slot gap closes; despawn_at and loot_spawn_id are cleared as item_pickup does
+  -- (loot_zone is kept), and a loot crate or bag it goes into stops despawning as in container_put. Payload: the item,
+  -- its uname, its own container and its location before and after.
+  DECLARE v_found INT DEFAULT NULL;
+  DECLARE v_uname VARCHAR(32);
+  DECLARE v_isize INT DEFAULT 1;
+  DECLARE v_src INT;
+  DECLARE v_slot INT;
+  DECLARE v_holder INT;
+  DECLARE v_hkind VARCHAR(16);
+  DECLARE v_from LONGTEXT;
+  DECLARE v_own INT DEFAULT NULL;
+  DECLARE v_csize INT DEFAULT NULL;
+  DECLARE v_dest_owner INT DEFAULT NULL;
+  DECLARE v_walk INT;
+  DECLARE v_owner INT;
+  DECLARE v_depth INT DEFAULT 0;
+  DECLARE v_loop INT DEFAULT 0;
+  DECLARE v_used INT DEFAULT 0;
+  DECLARE v_new_slot INT DEFAULT 0;
+  DECLARE v_alive INT DEFAULT 0;
+  DECLARE v_held INT DEFAULT 0;
+  DECLARE v_code VARCHAR(32) DEFAULT NULL;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+
+  SELECT i.id, i.type_uname, t.size, i.container_id, i.slot, i.holder_char_id, i.holder_kind,
+      JSON_OBJECT('container_id', CAST(i.container_id AS SIGNED), 'slot', CAST(i.slot AS SIGNED),
+        'holder_char_id', CAST(i.holder_char_id AS SIGNED), 'holder_kind', i.holder_kind,
+        'x', i.x, 'y', i.y, 'z', i.z, 'interior', CAST(i.interior AS SIGNED), 'dimension', CAST(i.dimension AS SIGNED))
+    INTO v_found, v_uname, v_isize, v_src, v_slot, v_holder, v_hkind, v_from
+    FROM items i JOIN item_types t ON t.uname = i.type_uname WHERE i.id = p_item_id FOR UPDATE;
+  IF v_found IS NOT NULL THEN
+    SELECT id INTO v_own FROM containers WHERE owner_item_id = p_item_id;
+    IF v_src IS NOT NULL THEN
+      SELECT id INTO v_src FROM containers WHERE id = v_src FOR UPDATE;
+    END IF;
+  END IF;
+
+  IF v_found IS NULL THEN
+    SET v_code = 'NOT_FOUND';
+  ELSEIF p_kind = 'world' THEN
+    IF p_x IS NULL OR p_y IS NULL OR p_z IS NULL THEN
+      SET v_code = 'NO_POSITION';
+    END IF;
+  ELSEIF p_kind = 'container' THEN
+    SELECT size, owner_item_id INTO v_csize, v_dest_owner FROM containers WHERE id = p_container_id FOR UPDATE;
+    IF v_csize IS NULL THEN
+      SET v_code = 'NO_CONTAINER';
+    ELSEIF p_container_id <=> v_src THEN
+      SET v_code = 'SAME_LOCATION';
+    ELSE
+      -- walk up from the destination: container -> the item owning it -> the container that item is in -> ...
+      SET v_walk = p_container_id;
+      walk: WHILE v_depth < 64 DO
+        SET v_owner = NULL;
+        SELECT owner_item_id INTO v_owner FROM containers WHERE id = v_walk;
+        IF v_owner IS NULL THEN LEAVE walk; END IF;
+        IF v_owner = p_item_id THEN
+          SET v_loop = 1;
+          LEAVE walk;
+        END IF;
+        SET v_walk = NULL;
+        SELECT container_id INTO v_walk FROM items WHERE id = v_owner;
+        IF v_walk IS NULL THEN LEAVE walk; END IF;
+        SET v_depth = v_depth + 1;
+      END WHILE;
+      IF v_loop THEN
+        SET v_code = 'SELF_CONTAINMENT';
+      ELSE
+        SELECT IFNULL(SUM(t.size), 0), IFNULL(MAX(i.slot) + 1, 0) INTO v_used, v_new_slot
+          FROM items i JOIN item_types t ON t.uname = i.type_uname WHERE i.container_id = p_container_id FOR UPDATE;
+        IF v_used + v_isize > v_csize THEN
+          SET v_code = 'CONTAINER_FULL';
+        END IF;
+      END IF;
+    END IF;
+  ELSEIF p_kind = 'held' THEN
+    SELECT COUNT(*) INTO v_alive FROM characters WHERE id = p_char_id AND alive = 1 FOR UPDATE;
+    SELECT COUNT(*) INTO v_held FROM items WHERE holder_char_id = p_char_id AND holder_kind = 'held' FOR UPDATE;
+    IF v_alive = 0 THEN
+      SET v_code = 'NO_CHARACTER';
+    ELSEIF v_holder <=> p_char_id AND v_hkind = 'held' THEN
+      SET v_code = 'SAME_LOCATION';
+    ELSEIF v_held > 0 THEN
+      SET v_code = 'HANDS_FULL';
+    END IF;
+  ELSE
+    SET v_code = 'BAD_KIND';
+  END IF;
+
+  IF v_code IS NOT NULL THEN
+    ROLLBACK;
+    SELECT 0 AS ok, v_code AS code, NULL AS payload;
+  ELSE
+    IF p_kind = 'world' THEN
+      UPDATE items SET container_id = NULL, slot = NULL, holder_char_id = NULL, holder_kind = NULL,
+        x = p_x, y = p_y, z = p_z, rz = IFNULL(p_rz, 0), interior = IFNULL(p_interior, 0), dimension = IFNULL(p_dimension, 0),
+        loot_spawn_id = NULL, despawn_at = NULL
+        WHERE id = p_item_id;
+    ELSEIF p_kind = 'container' THEN
+      UPDATE items SET holder_char_id = NULL, holder_kind = NULL,
+        x = NULL, y = NULL, z = NULL, rz = NULL, interior = NULL, dimension = NULL,
+        container_id = p_container_id, slot = v_new_slot, loot_spawn_id = NULL, despawn_at = NULL
+        WHERE id = p_item_id;
+      IF v_dest_owner IS NOT NULL THEN
+        UPDATE items SET despawn_at = NULL, loot_spawn_id = NULL
+          WHERE id = v_dest_owner AND (despawn_at IS NOT NULL OR loot_spawn_id IS NOT NULL);
+      END IF;
+    ELSE
+      UPDATE items SET container_id = NULL, slot = NULL,
+        x = NULL, y = NULL, z = NULL, rz = NULL, interior = NULL, dimension = NULL,
+        holder_char_id = p_char_id, holder_kind = 'held', loot_spawn_id = NULL, despawn_at = NULL
+        WHERE id = p_item_id;
+    END IF;
+    IF v_src IS NOT NULL THEN
+      UPDATE items SET slot = slot - 1 WHERE container_id = v_src AND slot > v_slot ORDER BY slot ASC;
+    END IF;
+    COMMIT;
+    SELECT 1 AS ok, 'OK' AS code,
+      (SELECT JSON_OBJECT(
+        'item_id', CAST(i.id AS SIGNED), 'uname', i.type_uname, 'own_container_id', CAST(v_own AS SIGNED),
+        'from', JSON_EXTRACT(v_from, '$'),
+        'to', JSON_OBJECT('container_id', CAST(i.container_id AS SIGNED), 'slot', CAST(i.slot AS SIGNED),
+          'holder_char_id', CAST(i.holder_char_id AS SIGNED), 'holder_kind', i.holder_kind,
+          'x', i.x, 'y', i.y, 'z', i.z, 'interior', CAST(i.interior AS SIGNED), 'dimension', CAST(i.dimension AS SIGNED))
+      ) FROM items i WHERE i.id = p_item_id) AS payload;
+  END IF;
 END//
 
 CREATE OR REPLACE PROCEDURE `item_create`(

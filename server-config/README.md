@@ -42,7 +42,7 @@ You can still start one by hand from the server console (`start admin`).
 MTA has no RCON. The `dev` resource exports `rcon(line)` over the server's HTTP port (22005) so scripts and LLM agents
 can drive a local test server: `pwsh server-config/rcon.ps1 <command>` posts the line to `/dev/call/rcon` with HTTP
 Basic auth and prints the reply. Commands: `help`, `players`, `start|stop|restart|rr <resource>`,
-`cmd <player> <command> [args]` (runs a chat command as that player, e.g. `cmd Bob additem M9Pistol`),
+`cmd <player> <command> [args]` (runs a chat command as that player, e.g. `cmd Bob additem M9Pistol`; `/additem` is a `staff` command, so Bob needs staff level 3 and to be on duty, or level 4+),
 `key <player> <command|key>` (runs a bound client command like `interact`, `putaway`, `dropitem`, `inventory` or
 dispatches a client key press like `arrow_u`, `arrow_d`, `enter`, `escape`), `say <text>`,
 `lua <code>`, `screenshot <player> [w h]` (the client renders a frame and uploads it to `dev/screenshots/`, git-ignored;
@@ -58,8 +58,8 @@ machine or LAN you trust, and set `*dev.http_pass` empty to disable the account.
 ## Dev commands (resource `dev`)
 
 Allowed for everyone while the `dev` setting `*dev.open` is `true` (the default); otherwise only accounts with
-`admin_level > 0`. Commands: `/additem <uname>`, `/rollloot`, `/stats`, `/sethp <n>`, `/setfood <n>`, `/setbleed <n>`, `/weather [id|NAME]`, `/zone [x y]`, `/vehcount`, `/vehrespawn`,
-`/dbtest`, `/rr <resource>` (also `rr <resource>` in the server console).
+`admin_level > 0`. Commands: `/rollloot`, `/stats`, `/sethp <n>`, `/setfood <n>`, `/setbleed <n>`, `/weather [id|NAME]`, `/zone [x y]`, `/vehcount`, `/vehrespawn`,
+`/dbtest`, `/rr <resource>` (also `rr <resource>` in the server console). `/additem` moved to the `staff` resource (level 3 on duty, or level 4+; `docs/staff-commands.md`, Item manager).
 
 **Never run `dev` with `*dev.open=true` on a server other people can reach**: anyone could spawn items, set stats and
 restart resources.

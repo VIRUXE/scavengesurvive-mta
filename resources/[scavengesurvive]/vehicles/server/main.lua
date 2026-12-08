@@ -4197,15 +4197,17 @@ function spawnVehicle(player, query, opts)
     if not types then
         return false, "NOT_READY"
     end
-    if getElementInterior(player) ~= 0 or getElementDimension(player) ~= 0 then
+    -- opts.at: spawn in front of that player instead (staff spectating someone); chat and the log stay the caller's.
+    local at = isElement(opts.at) and getElementType(opts.at) == "player" and opts.at or player
+    if getElementInterior(at) ~= 0 or getElementDimension(at) ~= 0 then
         return false, "IN_INTERIOR"
     end
     local t, code = findType(query)
     if not t then
         return false, code
     end
-    local px, py, pz = getElementPosition(player)
-    local _, _, prz = getElementRotation(player)
+    local px, py, pz = getElementPosition(at)
+    local _, _, prz = getElementRotation(at)
     local rad = math.rad(prz)
     local side = (tonumber(opts.offset) or 0) * 4
     local health = math.max(vlogic.HEALTH_MIN, math.min(vlogic.HEALTH_MAX, tonumber(opts.health) or vlogic.HEALTH_MAX))

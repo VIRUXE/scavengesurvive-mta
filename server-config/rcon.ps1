@@ -1,7 +1,7 @@
 # Sends one command to the running server through the dev resource's HTTP export (MTA has no RCON).
 #   pwsh server-config/rcon.ps1 help
 #   pwsh server-config/rcon.ps1 rr items
-#   pwsh server-config/rcon.ps1 cmd Bob additem M9Pistol
+#   pwsh server-config/rcon.ps1 cmd Bob additem M9Pistol   (/additem is a staff command: Bob needs staff level 3 on duty, or 4+)
 #   pwsh server-config/rcon.ps1 lua return getPlayerCount()
 #   pwsh server-config/rcon.ps1 -Prod players
 # Credentials come from local.settings.xml (*dev.http_user / *dev.http_pass). -Prod runs the request on nasa over ssh

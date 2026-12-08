@@ -37,6 +37,10 @@ local panel = loadFile("client/panel.lua")(ctx)
 ctx.panel = panel
 local commands = loadFile("client/commands.lua")(ctx)
 local vehicles = loadFile("client/vehicles.lua")(ctx)
+-- the Items window: client/items.lua is the shell (sets ctx.items) and the Types tab; the other two register tabs
+local items = loadFile("client/items.lua")(ctx)
+loadFile("client/items_inspect.lua")(ctx)
+loadFile("client/items_more.lua")(ctx)
 
 addEventHandler("staffListOpened", root, function(key, title, rows, buttons, opts)
     dialogs.listOpen(key, title, rows, buttons, opts)
@@ -50,13 +54,13 @@ addEventHandler("staffDialogOpened", root, function(key, style, title, body, lef
     dialogs.dialogOpen(key, style, title, body, left, right)
 end)
 
--- Escape answers the open dialog or closes the list, then the command reference, the vehicle manager, then the
--- panel; swallowed so the main menu stays shut.
+-- Escape answers the open dialog or closes the list, then the command reference, the vehicle manager, the Items
+-- window, then the panel; swallowed so the main menu stays shut.
 addEventHandler("onClientKey", root, function(button, press)
     if
         press
         and button == "escape"
-        and (dialogs.escape() or commands.escape() or vehicles.escape() or panel.escape())
+        and (dialogs.escape() or commands.escape() or vehicles.escape() or items.escape() or panel.escape())
     then
         cancelEvent()
     end

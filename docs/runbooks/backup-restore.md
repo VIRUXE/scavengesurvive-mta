@@ -20,8 +20,8 @@ Copy-Item "$DM\mtaserver.conf", "$DM\acl.xml", "$DM\settings.xml" "$BACKUPS\conf
 `--single-transaction` gives a consistent snapshot without stopping the server. `--routines --events --triggers`
 carries the stored procedures, scheduler events and the `items` triggers that keep `world_items_pos` (all also in
 git under `sql/`, so a restore can reapply them with `tools.sqltool`). System-versioned history rows (`accounts`,
-`items`, `bans`) are included; `items` history only reaches back 7 days (`ev_item_history` deletes older rows
-hourly), so a dump is the only record of an item older than that.
+`items`, `bans`) are included; `items` history only reaches back 14 days (`ev_item_history` deletes older rows
+hourly; `/itemhist <id>` shows it in game), so a dump is the only record of an item older than that.
 
 Verify a backup by restoring it into a scratch database once a week:
 `mariadb -u root -e "CREATE DATABASE restore_check"` then `mariadb -u root restore_check < dump.sql` and

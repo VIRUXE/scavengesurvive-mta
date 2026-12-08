@@ -314,6 +314,7 @@ return function(ctx)
     local function dropPendingData(itemId)
         pendingData[itemId] = nil
     end
+    M.dropPending, M.encodeData = dropPendingData, encodeData -- server/staff.lua: a staff edit, move or destroy
 
     -- ...and when it fails the item's data in hand is still the latest, so it waits again
     local function requeueHeld(player, itemId)
