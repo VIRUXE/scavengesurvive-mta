@@ -35,4 +35,5 @@
     <export function="dialogSetButtons" type="client"/>
     <export function="dialogClose" type="client"/>
     <export function="dialogIsOpen" type="client"/>
+    <export function="inventoryViewText" type="client"/>
 </meta>

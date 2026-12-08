@@ -84,6 +84,10 @@ function listClose()
     return list.close()
 end
 
+function inventoryViewText()
+    return list.inventoryViewText()
+end
+
 function listIsOpen()
     return list.isOpen()
 end

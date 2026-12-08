@@ -323,7 +323,9 @@ return function(ctx)
             setElementCollisionsEnabled(p, false)
             setNametags(p, true)
         end
+        s.viewFocus = nil
         s.target = target
+        s.viewKeys, s.viewInventory = nil, nil
         setElementDimension(p, getElementDimension(target))
         setElementInterior(p, getElementInterior(target))
         setCameraTarget(p, target)
@@ -428,6 +430,43 @@ return function(ctx)
     ctx.net.handler("spectateRequested", function(player, dir)
         if state.spectating[player] then
             cycle(player, dir == "prev" and -1 or 1)
+        end
+    end, { rate = 5 })
+
+    local focusByPlayer = setmetatable({}, { __mode = "k" })
+    local function rememberFocus(player, focused)
+        if type(focused) == "boolean" then
+            focusByPlayer[player] = focused
+        end
+    end
+    ctx.net.handler("spectateFocusReported", rememberFocus)
+
+    -- Poll once per watched player, even when several staff share a target.
+    setTimer(function()
+        local requested = {}
+        for watcher, s in pairs(state.spectating) do
+            local focused = focusByPlayer[s.target]
+            if focused ~= nil and focused ~= s.viewFocus then
+                s.viewFocus = focused
+                triggerClientEvent(watcher, "spectateFocusChanged", resourceRoot, s.target, focused)
+            end
+            if isElement(s.target) and not requested[s.target] then
+                requested[s.target] = true
+                triggerClientEvent(s.target, "spectateViewRequested", resourceRoot)
+            end
+        end
+    end, 400, 0)
+
+    ctx.net.handler("spectateViewReported", function(player, keys, inventory, focused)
+        rememberFocus(player, focused)
+        if type(keys) ~= "string" or #keys > 4096 or type(inventory) ~= "string" or #inventory > 8192 then
+            return
+        end
+        for watcher, s in pairs(state.spectating) do
+            if s.target == player and (keys ~= s.viewKeys or inventory ~= s.viewInventory) then
+                s.viewKeys, s.viewInventory = keys, inventory
+                triggerClientEvent(watcher, "spectateViewChanged", resourceRoot, player, keys, inventory)
+            end
         end
     end, { rate = 5 })
 

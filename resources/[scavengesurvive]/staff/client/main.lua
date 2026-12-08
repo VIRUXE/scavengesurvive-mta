@@ -61,9 +61,53 @@ local function cycleSpectate(dir)
         end
     end
 end
+local mirrorKeys, mirrorInventory = "", ""
+
+local watchedFocus
+
+local function reportFocus(focused)
+    triggerServerEvent("spectateFocusReported", localPlayer, focused)
+end
+
+addEventHandler("onClientMTAFocusChange", root, reportFocus)
+addEventHandler("onClientResourceStart", resourceRoot, function()
+    reportFocus(isMTAWindowFocused())
+end)
+
+addEventHandler("spectateFocusChanged", resourceRoot, function(target, focused)
+    if target == spectating then
+        watchedFocus = focused
+    end
+end)
+
+function isSpectating()
+    return isElement(spectating)
+end
+
+addEventHandler("spectateViewRequested", resourceRoot, function()
+    local hud, ui = getResourceFromName("hud"), getResourceFromName("ui")
+    local keys = hud and getResourceState(hud) == "running" and exports.hud:currentKeyActionText() or ""
+    local inventory = ui and getResourceState(ui) == "running" and exports.ui:inventoryViewText() or ""
+    triggerServerEvent(
+        "spectateViewReported",
+        localPlayer,
+        keys:sub(1, 4096),
+        inventory:sub(1, 8192),
+        isMTAWindowFocused()
+    )
+end)
+
+addEventHandler("spectateViewChanged", resourceRoot, function(target, keys, inventory)
+    if target == spectating then
+        mirrorKeys, mirrorInventory = keys, inventory
+    end
+end)
+
 local cyclePrev, cycleNext = cycleSpectate("prev"), cycleSpectate("next")
 
 addEventHandler("spectateChanged", root, function(target)
+    mirrorKeys, mirrorInventory = "", ""
+    watchedFocus = nil
     local was = spectating ~= nil
     spectating = isElement(target) and target or nil
     if spectating and not was then
@@ -179,7 +223,36 @@ local function drawSpectate()
     local hp = math.floor(getElementHealth(spectating))
     local how = getPedOccupiedVehicle(spectating) and "in vehicle" or "on foot"
     local text = string.format("Spectating %s   hp %d   %s", getPlayerName(spectating), hp, how)
+    if watchedFocus ~= nil then
+        text = text .. (watchedFocus and "   In game" or "   Tabbed out")
+    end
     shadowText(text, sw / 2, sh * 0.08, tocolor(255, 255, 0, 255), 1.6, "default-bold", "top")
+    local scale = math.max(0.8, sh / 800)
+    if mirrorKeys ~= "" then
+        local x, y = sw * 0.97, sh * 0.25
+        dxDrawText(mirrorKeys, 1, y + 1, x + 1, sh, tocolor(0, 0, 0), scale, "default-bold", "right")
+        dxDrawText(mirrorKeys, 0, y, x, sh, tocolor(255, 255, 255), scale, "default-bold", "right")
+    end
+    if mirrorInventory ~= "" then
+        local _, breaks = mirrorInventory:gsub("\n", "")
+        local w = sw * 0.44
+        local h = math.min(sh * 0.66, (breaks + 1) * dxGetFontHeight(scale, "default-bold") + 24)
+        local x, y = (sw - w) / 2, (sh - h) / 2
+        dxDrawRectangle(x, y, w, h, tocolor(0, 0, 0, 220))
+        dxDrawText(
+            mirrorInventory,
+            x + 12,
+            y + 10,
+            x + w - 12,
+            y + h,
+            tocolor(255, 255, 255),
+            scale,
+            "default-bold",
+            "left",
+            "top",
+            true
+        )
+    end
     local hint = "<- / -> switch player     /free to stop"
     shadowText(hint, sw / 2, sh * 0.08 + 30, tocolor(220, 220, 220, 255), 1.1, "default", "top")
 end

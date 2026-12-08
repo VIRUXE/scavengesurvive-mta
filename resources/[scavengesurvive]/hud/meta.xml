@@ -34,4 +34,5 @@
     <export function="setHidden" type="client"/>
     <export function="holdingReloadable" type="client"/>
     <export function="dashboardPreview" type="client"/>
+    <export function="currentKeyActionText" type="client"/>
 </meta>
