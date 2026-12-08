@@ -12,7 +12,7 @@ local spectating = nil -- player element being watched
 local nametags = false
 
 addEventHandler("dutyWeatherChanged", root, function(weather)
-    if type(weather) == "number" then
+    if not spectating and type(weather) == "number" then
         setWeather(weather)
     end
 end)
@@ -93,13 +93,17 @@ addEventHandler("spectateViewRequested", resourceRoot, function()
         localPlayer,
         keys:sub(1, 4096),
         inventory:sub(1, 8192),
-        isMTAWindowFocused()
+        isMTAWindowFocused(),
+        (getWeather())
     )
 end)
 
-addEventHandler("spectateViewChanged", resourceRoot, function(target, keys, inventory)
+addEventHandler("spectateViewChanged", resourceRoot, function(target, keys, inventory, weather)
     if target == spectating then
         mirrorKeys, mirrorInventory = keys, inventory
+        if getWeather() ~= weather then
+            setWeather(weather)
+        end
     end
 end)
 
