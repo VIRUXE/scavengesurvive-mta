@@ -468,7 +468,25 @@ local function vehicleHasFrontGlovebox()
         and exports.vehicles:hasGlovebox(vehicle) == true
 end
 
+local visibleKeyActions = {}
+
+function currentKeyActionText()
+    local text = {}
+    for i, line in ipairs(visibleKeyActions) do
+        text[i] = line.key .. "  " .. line.text
+    end
+    return table.concat(text, "\n")
+end
+
 local function drawKeyActions(driver)
+    local target = getCameraTarget()
+    if target and target ~= localPlayer and getElementType(target) == "player" then
+        local staff = getResourceFromName("staff")
+        if staff and getResourceState(staff) == "running" and exports.staff:isSpectating() then
+            visibleKeyActions = {}
+            return
+        end
+    end
     local held = state.held
     local isCalibreWep = held and held.category == "weapon" and held.calibre ~= nil and not held.liquid or false
     local itemDist = not held and exports.items:nearestItemDistance() or false
@@ -499,6 +517,7 @@ local function drawKeyActions(driver)
         hasHolster = getElementData(localPlayer, "items.holster") ~= false,
         supports = SUPPORTS,
     }, state.keys)
+    visibleKeyActions = lines
     local scale = canvas.textScale(c, 1.5, 1)
     local font = canvas.font(1)
     local y = 120
@@ -582,6 +601,7 @@ end
 
 addEventHandler("onClientRender", root, function()
     if not state.spawned or state.dead or state.hidden then
+        visibleKeyActions = {}
         return
     end
     if state.brightness > 0 then

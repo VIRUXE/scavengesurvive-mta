@@ -38,4 +38,5 @@
         <right name="function.kickPlayer" access="true"/>
         <right name="function.restartResource" access="true"/>
     </aclrequest>
+    <export function="isSpectating" type="client"/>
 </meta>
