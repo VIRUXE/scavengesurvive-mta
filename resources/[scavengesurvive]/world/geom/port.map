@@ -6128,6 +6128,11 @@
 <object model="16287" posX="1650.21411" posY="-2669.25391" posZ="12.40657" rotX="0.0" rotY="0.0" rotZ="0.0" interior="0"/>
 <object model="19595" posX="1160.96" posY="-1180.58" posZ="70.4141" rotX="0" rotY="0" rotZ="0" interior="0"/>
 <object model="19798" posX="1160.96" posY="-1180.58" posZ="20.4141" rotX="0" rotY="0" rotZ="0" interior="0"/>
+<object model="20340" posX="1181.96" posY="-1180.58" posZ="32.7041" rotX="0" rotY="0" rotZ="0" interior="0"/>
+<object model="20341" posX="1181.96" posY="-1180.58" posZ="58.7041" rotX="0" rotY="0" rotZ="0" interior="0"/>
+<object model="20342" posX="1181.14" posY="-1180.58" posZ="61.1341" rotX="0" rotY="0" rotZ="0" interior="0"/>
+<object model="20343" posX="1180.11" posY="-1180.58" posZ="32.7041" rotX="0" rotY="0" rotZ="0" interior="0"/>
+<object model="20344" posX="1181.96" posY="-1180.58" posZ="87.7741" rotX="0" rotY="0" rotZ="0" interior="0"/>
 <object model="12943" posX="1643.62708" posY="-1796.19055" posZ="12.45489" rotX="0.0" rotY="0.0" rotZ="166.46228" interior="0"/>
 <object model="12942" posX="1643.62708" posY="-1796.19055" posZ="12.45489" rotX="0.0" rotY="0.0" rotZ="166.46228" interior="0"/>
 <object model="13591" posX="2337.22656" posY="-2357.49878" posZ="12.6698" rotX="0.0" rotY="0.0" rotZ="18.23394" interior="0"/>
