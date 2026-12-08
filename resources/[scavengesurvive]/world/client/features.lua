@@ -92,7 +92,7 @@ local function exitLadder(now)
     onLadder = nil
     setPedAnimation(localPlayer)
     returnClimbControls(now)
-    setElementRotation(localPlayer, 0, 0, l[5])
+    setElementRotation(localPlayer, 0, 0, l[5], "default", true)
     setElementVelocity(localPlayer, F.ladderExitVelocity(l[5]))
 end
 
@@ -103,7 +103,7 @@ local function enterLadder(idx)
         exitZipline(false)
     end
     setPedAnimation(localPlayer)
-    setElementRotation(localPlayer, 0, 0, l[5])
+    setElementRotation(localPlayer, 0, 0, l[5], "default", true)
     setElementPosition(localPlayer, l[1], l[2], F.ladderEnterZ(l, z))
     setClimbControls(false)
     onLadder = { idx = idx, since = getTickCount(), animUp = false, climbed = 0, lastZ = F.ladderEnterZ(l, z) }
@@ -175,7 +175,7 @@ local function enterZipline(idx)
     local px, py, pz, angle = F.ziplineRiderPos(zl, t)
     setPedAnimation(localPlayer)
     setElementPosition(localPlayer, px, py, pz)
-    setElementRotation(localPlayer, 0, 0, angle)
+    setElementRotation(localPlayer, 0, 0, angle, "default", true)
     setPedAnimation(localPlayer, "PED", "CLIMB_IDLE", -1, true, false, false, true)
     setClimbControls(false)
     onZip = { idx = idx, t = t, mult = F.ZIP_SPEED_START, since = getTickCount() }
