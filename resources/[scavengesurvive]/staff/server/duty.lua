@@ -30,6 +30,10 @@ return function(ctx)
 
     -- Duty staff get clear Los Santos weather locally. Keep it in place when the shared world weather rolls.
     addEventHandler("weatherChanged", root, function()
+        -- Global weather also reaches spectators. Reapply the target's next report.
+        for _, s in pairs(state.spectating) do
+            s.viewWeather = nil
+        end
         for p in pairs(state.duty) do
             if isElement(p) then
                 setDutyWeather(p, true)
@@ -325,11 +329,12 @@ return function(ctx)
         end
         s.viewFocus = nil
         s.target = target
-        s.viewKeys, s.viewInventory = nil, nil
+        s.viewKeys, s.viewInventory, s.viewWeather = nil, nil, nil
         setElementDimension(p, getElementDimension(target))
         setElementInterior(p, getElementInterior(target))
         setCameraTarget(p, target)
         triggerClientEvent(p, "spectateChanged", p, target)
+        triggerClientEvent(target, "spectateViewRequested", resourceRoot)
         ctx.util.log("staff", "info", "%s watches %s", getPlayerName(p), getPlayerName(target))
     end
 
@@ -347,6 +352,7 @@ return function(ctx)
         setElementAlpha(p, 255)
         setElementCollisionsEnabled(p, true)
         triggerClientEvent(p, "spectateChanged", p, false)
+        setDutyWeather(p, state.duty[p])
         if not state.duty[p] then
             setNametags(p, false)
         end
@@ -457,15 +463,20 @@ return function(ctx)
         end
     end, 400, 0)
 
-    ctx.net.handler("spectateViewReported", function(player, keys, inventory, focused)
+    ctx.net.handler("spectateViewReported", function(player, keys, inventory, focused, weather)
         rememberFocus(player, focused)
         if type(keys) ~= "string" or #keys > 4096 or type(inventory) ~= "string" or #inventory > 8192 then
             return
         end
+        if type(weather) ~= "number" or weather < 0 or weather > 255 or weather ~= math.floor(weather) then
+            return
+        end
         for watcher, s in pairs(state.spectating) do
-            if s.target == player and (keys ~= s.viewKeys or inventory ~= s.viewInventory) then
-                s.viewKeys, s.viewInventory = keys, inventory
-                triggerClientEvent(watcher, "spectateViewChanged", resourceRoot, player, keys, inventory)
+            if
+                s.target == player and (keys ~= s.viewKeys or inventory ~= s.viewInventory or weather ~= s.viewWeather)
+            then
+                s.viewKeys, s.viewInventory, s.viewWeather = keys, inventory, weather
+                triggerClientEvent(watcher, "spectateViewChanged", resourceRoot, player, keys, inventory, weather)
             end
         end
     end, { rate = 5 })
