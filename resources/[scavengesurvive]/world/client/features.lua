@@ -62,7 +62,28 @@ local function reportClimb(ladder)
     end
 end
 
-local function exitLadder()
+-- The climb key is usually still held at the top of a ladder, and it walks where the camera points: in a lift
+-- shaft that is back into the drop. The controls come back once both climb keys are let go.
+local controlsTimer
+
+local function returnClimbControls(now)
+    if isTimer(controlsTimer) then
+        killTimer(controlsTimer)
+    end
+    if now or not (keyHeld("forwards") or keyHeld("backwards")) then
+        return setClimbControls(true)
+    end
+    controlsTimer = setTimer(function()
+        if onLadder or onZip then
+            killTimer(controlsTimer)
+        elseif not (keyHeld("forwards") or keyHeld("backwards")) then
+            killTimer(controlsTimer)
+            setClimbControls(true)
+        end
+    end, 50, 0)
+end
+
+local function exitLadder(now)
     if not onLadder then
         return
     end
@@ -70,7 +91,7 @@ local function exitLadder()
     reportClimb(onLadder)
     onLadder = nil
     setPedAnimation(localPlayer)
-    setClimbControls(true)
+    returnClimbControls(now)
     setElementRotation(localPlayer, 0, 0, l[5])
     setElementVelocity(localPlayer, F.ladderExitVelocity(l[5]))
 end
@@ -250,7 +271,7 @@ end)
 
 addEventHandler("onClientResourceStop", resourceRoot, function()
     if onLadder then
-        exitLadder()
+        exitLadder(true) -- the timer dies with the resource
     end
     if onZip then
         exitZipline(false)
