@@ -62,6 +62,8 @@
     <file src="client/tint.fx"/>
     <file src="client/retexture.fx"/>
     <file src="client/textures/woodramp_deck.png"/>
+    <file src="client/textures/woodramp_frame.png"/>
+    <file src="client/woodramp.fx"/>
     <file src="client/attach.lua"/>
     <file src="client/inventory.lua"/>
     <export function="getHeld" type="server"/>
