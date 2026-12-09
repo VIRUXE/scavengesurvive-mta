@@ -550,7 +550,20 @@ function roll.settle(px, py, slot, rest, modelz, rz, centred, placed)
     local ox, oy = x - snx * base, y - sny * base
     local h0, gx, gy = restingPlane(pts)
     if not h0 or math.atan(math.sqrt(gx * gx + gy * gy)) > math.rad(roll.LEAN_MAX) then
-        -- it would slide off: level on the highest point under it
+        -- Too steep to lean. Over another item's top it stays balanced there, level on the highest point under it;
+        -- with only an edge over one (two armour vests side by side, 2026-12-09) it slides off onto the ground
+        -- beside it instead of hanging level a whole item's height up.
+        local balanced = false
+        for _, o in ipairs(supports) do
+            local dx, dy = fp.x - o.x, fp.y - o.y
+            if math.abs(dx * o.c + dy * o.s) <= o.hx and math.abs(-dx * o.s + dy * o.c) <= o.hy then
+                balanced = true
+                break
+            end
+        end
+        if not balanced then
+            return x, y, z, rz, nx, ny, fp
+        end
         fp.z, fp.h, fp.gx, fp.gy, fp.top = highest, highest + height, 0, 0, highest + height
         return ox, oy, highest + base - modelz, rz, nil, nil, fp
     end
