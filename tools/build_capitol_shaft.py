@@ -62,7 +62,17 @@ CUSTOMS = {
     "cs_lift_door_forced": ("lift_door_forced.png", 512),
     "cs_ladder_rusty": ("ladder_rusty.png", 512),
     "cs_lift_button_panel": ("lift_button_panel.png", 256),
+    "cs_hoist_motor": ("hoist_motor.png", 512),
+    "cs_hoist_sheave": ("hoist_sheave.png", 512),
+    "cs_barrel_side": ("barrel_side.png", 256),
+    "cs_barrel_lid": ("barrel_lid.png", 128),
 }
+
+# Vertex light, exported byte to game byte: day and night colours are both far too dark as baked.
+DAY_GAIN, DAY_LIFT = 3.2, 12
+NIGHT_GAIN, NIGHT_LIFT = 3.6, 10
+# Collision face light, day in the low nibble and night in the high one; the tower around the shaft has 0x99.
+SURFACE_LIGHT = 0x77
 
 
 def props_rows() -> list[dict]:
@@ -114,6 +124,17 @@ def rw_chunks(data: bytes, start: int, end: int):
         start += 12 + size
 
 
+def zero_frame(dff: Path) -> None:
+    """Put the model's frame at its origin: the export writes the object's place in the tower there, and the map adds it again."""
+    data = bytearray(dff.read_bytes())
+    clump = next(c for c in rw_chunks(data, 0, len(data)) if c[0] == 0x10)
+    frames = next(c for c in rw_chunks(data, clump[1], clump[2]) if c[0] == 0x0E)
+    at = next(c for c in rw_chunks(data, frames[1], frames[2]) if c[0] == 0x01)[1]
+    for k in range(struct.unpack_from("<I", data, at)[0]):
+        struct.pack_into("<3f", data, at + 4 + k * 56 + 36, 0.0, 0.0, 0.0)
+    dff.write_bytes(data)
+
+
 def fit_bounds(dff: Path, col: Path) -> None:
     """Make the DFF's sphere and the COL's box and sphere hold every vertex of the model.
 
@@ -141,6 +162,34 @@ def fit_bounds(dff: Path, col: Path) -> None:
     col.write_bytes(box)
 
 
+def relight(dff: Path) -> None:
+    """Lift the baked vertex light: the bake from Blender is right in its gradient but a third of the game's level."""
+    data = bytearray(dff.read_bytes())
+    clump = next(c for c in rw_chunks(data, 0, len(data)) if c[0] == 0x10)
+    geoms = next(c for c in rw_chunks(data, clump[1], clump[2]) if c[0] == 0x1A)
+    geom = next(c for c in rw_chunks(data, geoms[1], geoms[2]) if c[0] == 0x0F)
+    at = next(c for c in rw_chunks(data, geom[1], geom[2]) if c[0] == 0x01)[1]
+    verts = struct.unpack_from("<I", data, at + 8)[0]
+    ext = next(c for c in rw_chunks(data, geom[1], geom[2]) if c[0] == 0x03)
+    night = next(c for c in rw_chunks(data, ext[1], ext[2]) if c[0] == 0x253F2F9)[1] + 4
+    for start, gain, lift in ((at + 16, DAY_GAIN, DAY_LIFT), (night, NIGHT_GAIN, NIGHT_LIFT)):
+        for i in range(start, start + verts * 4):
+            if (i - start) % 4 != 3:
+                data[i] = min(255, round(data[i] * gain + lift))
+    dff.write_bytes(data)
+
+
+def light_surfaces(col: Path) -> None:
+    """Give every collision face a light value: Blender writes 0, and the game shades objects and peds by the
+    face under them, so the car, the ladders and anyone in the shaft were drawn black."""
+    data = bytearray(col.read_bytes())
+    faces = struct.unpack_from("<H", data, 76)[0]
+    at = struct.unpack_from("<I", data, 100)[0] + 4
+    for i in range(faces):
+        data[at + i * 8 + 7] = SURFACE_LIGHT
+    col.write_bytes(data)
+
+
 def main(argv=None) -> int:
     import argparse
 
@@ -158,7 +207,10 @@ def main(argv=None) -> int:
     for name, _model in MODELS:
         for ext in ("dff", "col"):
             shutil.copyfile(args.exports / f"{name}.{ext}", FILES / f"{name}.{ext}")
+        zero_frame(FILES / f"{name}.dff")
         fit_bounds(FILES / f"{name}.dff", FILES / f"{name}.col")
+        relight(FILES / f"{name}.dff")
+        light_surfaces(FILES / f"{name}.col")
     for ext in ("dff", "col"):
         shutil.copyfile(args.exports / f"lsappartments1.{ext}", SAMP_FILES / f"lsappartments1.{ext}")
     count = build_txd(gta, FILES / f"{TXD}.txd")

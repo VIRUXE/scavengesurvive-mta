@@ -19,10 +19,23 @@ local function dist2(ax, ay, bx, by)
     return math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2)
 end
 
+-- At the base, or beside a floor the ladder passes: where a ladder with a baseReach is grabbed from further off.
+local function besideFloor(l, z)
+    if z < l[3] + 1.0 then
+        return true
+    end
+    for _, landing in ipairs(l.landings or {}) do
+        if math.abs(z - landing[3]) < 1.0 then
+            return true
+        end
+    end
+    return false
+end
+
 -- Index of the ladder whose 1 m base circle holds (x, y) with z inside the usable span, or nil.
 function F.ladderAt(ladders, x, y, z)
     for i, l in ipairs(ladders) do
-        local reach = (z < l[3] + 1.0 and l.baseReach) or F.LADDER_RADIUS
+        local reach = (l.baseReach and besideFloor(l, z) and l.baseReach) or F.LADDER_RADIUS
         if dist2(x, y, l[1], l[2]) <= reach and z < l[4] + 2.0 and z > l[3] - 1.0 then
             return i
         end
