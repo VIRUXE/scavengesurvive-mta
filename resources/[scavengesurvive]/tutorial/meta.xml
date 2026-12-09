@@ -13,6 +13,7 @@
     <script src="server/main.lua" type="server"/>
     <script src="client/main.lua" type="client"/>
     <script src="client/room.lua" type="client"/>
+    <script src="client/wind.lua" type="client"/>
     <file src="shared/logic/tutorial.lua"/>
     <file src="files/tutorial_room.col"/>
     <file src="files/tutorial_room.txd"/>
