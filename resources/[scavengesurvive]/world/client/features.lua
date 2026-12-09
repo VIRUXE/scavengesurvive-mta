@@ -93,6 +93,18 @@ local function exitLadder(now)
     setPedAnimation(localPlayer)
     returnClimbControls(now)
     setElementRotation(localPlayer, 0, 0, l[5], "default", true)
+    local _, _, z = getElementPosition(localPlayer)
+    -- a landing the hop cannot reach (a gap to cross, or no headroom to jump): stand the climber on it
+    local spot = l.topExit and z >= l[4] - 0.6 and l.topExit
+    for _, landing in ipairs(l.landings or {}) do
+        -- a floor the ladder passes: letting go beside it steps onto it
+        spot = spot or (math.abs(z - landing[3]) <= 1.0 and landing)
+    end
+    if spot then
+        setElementVelocity(localPlayer, 0, 0, 0)
+        setElementPosition(localPlayer, spot[1], spot[2], spot[3], false)
+        return
+    end
     setElementVelocity(localPlayer, F.ladderExitVelocity(l[5]))
 end
 
