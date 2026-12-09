@@ -16,10 +16,11 @@ return function()
     local NIGHT_FLOOR = 0.08
     local relitShaders = {}
     local retextureShaders = {} -- file .. unlit key -> shader, or false when it could not be created
+    local WOOD_RAMP_DECK = "client/textures/woodramp_deck.png"
     -- Item types drawn with textures of the port's own instead of their colour: model texture name -> file. The
     -- Burnt Log's colour is pure black (0xFF000000), which multiplied the firewood textures into a black silhouette.
     local RETEXTURE = {
-        WoodPanel = { cratetop128 = "client/textures/woodramp_deck.png" },
+        WoodPanel = { cratetop128 = WOOD_RAMP_DECK },
     }
 
     -- SA-MP's DefineItemType colour is 0xAARRGGBB ("0xFF000000" for BurntLog, -1 when unset).
@@ -45,14 +46,22 @@ return function()
     local function retextureShader(file, unlit)
         local key = file .. (unlit and ":unlit" or "")
         if retextureShaders[key] == nil then
-            local shader = dxCreateShader("client/retexture.fx")
+            local isRamp = file == WOOD_RAMP_DECK
+            local shader = dxCreateShader(isRamp and "client/woodramp.fx" or "client/retexture.fx")
             local tex = shader and dxCreateTexture(file, "dxt1", true)
-            if tex then
+            local edgeTex = isRamp and tex and dxCreateTexture("client/textures/woodramp_frame.png", "dxt1", true)
+            if tex and (not isRamp or edgeTex) then
                 dxSetShaderValue(shader, "Tex", tex)
+                if edgeTex then
+                    dxSetShaderValue(shader, "EdgeTex", edgeTex)
+                end
                 if unlit then
                     dxSetShaderValue(shader, "Unlit", true)
                 end
             elseif shader then
+                if tex then
+                    destroyElement(tex)
+                end
                 destroyElement(shader)
                 shader = nil
             end
