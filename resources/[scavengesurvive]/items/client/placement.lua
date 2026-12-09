@@ -25,15 +25,21 @@ return function(ctx)
             rx, ry = ctx.small.diceRotation(shape.face)
             rz = 0
         end
-        local m = Matrix(Vector3(0, 0, 0), Vector3(rx, ry, rz))
+        -- An object drawn at (rx, ry, rz) turns by R = Rz * Rx * Ry (setElementRotation's default order).
+        -- Matrix(Vector3(rx, ry, rz)) composes in another order: at a type's 90/90 rest (Crate Door) it stood
+        -- the door's width up instead of its thickness and every drop floated 0.78 m off the ground.
+        local a, b, c = math.rad(rx), math.rad(ry), math.rad(rz)
+        local ca, sa, cb, sb, cc, sc = math.cos(a), math.sin(a), math.cos(b), math.sin(b), math.cos(c), math.sin(c)
         local minx, miny, minz = math.huge, math.huge, math.huge
         local maxx, maxy, maxz = -math.huge, -math.huge, -math.huge
         for _, x in ipairs({ x0, x1 }) do
             for _, y in ipairs({ y0, y1 }) do
                 for _, z in ipairs({ z0, z1 }) do
-                    local v = m:transformPosition(Vector3(x, y, z))
-                    minx, miny, minz = math.min(minx, v.x), math.min(miny, v.y), math.min(minz, v.z)
-                    maxx, maxy, maxz = math.max(maxx, v.x), math.max(maxy, v.y), math.max(maxz, v.z)
+                    local x1r, z1r = x * cb + z * sb, -x * sb + z * cb
+                    local y2, vz = y * ca - z1r * sa, y * sa + z1r * ca
+                    local vx, vy = x1r * cc - y2 * sc, x1r * sc + y2 * cc
+                    minx, miny, minz = math.min(minx, vx), math.min(miny, vy), math.min(minz, vz)
+                    maxx, maxy, maxz = math.max(maxx, vx), math.max(maxy, vy), math.max(maxz, vz)
                 end
             end
         end
