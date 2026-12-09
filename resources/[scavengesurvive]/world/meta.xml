@@ -16,6 +16,9 @@
     <file src="client/blackout.fx"/>
     <file src="files/dirt_detail.dds"/>
     <file src="files/fort_carson_strip.txd"/>
+    <file src="files/project2lae2_hd.txd"/>
+    <file src="files/apartment_courtyard.txd"/>
+    <file src="files/lae2_ground08.dff"/>
     <file src="files/des_yelrock.txd"/>
     <file src="files/des_redrockmid.txd"/>
     <file src="files/car_wrecks.txd"/>
