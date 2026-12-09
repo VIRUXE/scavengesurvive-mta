@@ -21,6 +21,7 @@ addEvent("tutorialStepChanged", true) -- the step the player is on: index, hint 
 addEvent("toastShown", true) -- from vehicles and items: a short code for what just happened or was refused
 addEvent("lugnutsStarted", true) -- from vehicles: the lug nut view opened on a wheel
 addEvent("inventoryOpened", true)
+addEvent("characterStatsSynced", true) -- from character: hud shows its stock components again (area_name.lua)
 addEvent("uiListActionSelected", false)
 addEvent("uiListActionsOpened", false)
 addEvent("uiListClosed", false)
