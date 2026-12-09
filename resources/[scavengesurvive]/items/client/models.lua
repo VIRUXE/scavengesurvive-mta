@@ -15,6 +15,12 @@ return function()
     local DAY_FLOOR = 0.55
     local NIGHT_FLOOR = 0.08
     local relitShaders = {}
+    local retextureShaders = {} -- file .. unlit key -> shader, or false when it could not be created
+    -- Item types drawn with textures of the port's own instead of their colour: model texture name -> file. The
+    -- Burnt Log's colour is pure black (0xFF000000), which multiplied the firewood textures into a black silhouette.
+    local RETEXTURE = {
+        BurntLog = { firewood1 = "client/textures/burntlog_bark.png", firewood2 = "client/textures/burntlog_end.png" },
+    }
 
     -- SA-MP's DefineItemType colour is 0xAARRGGBB ("0xFF000000" for BurntLog, -1 when unset).
     function M.colourRgba(colour)
@@ -33,7 +39,26 @@ return function()
     end
 
     function M.hasTint(t)
-        return t ~= nil and (RELIT[t.uname] == true or M.colourRgba(t.colour) ~= nil)
+        return t ~= nil and (RELIT[t.uname] == true or RETEXTURE[t.uname] ~= nil or M.colourRgba(t.colour) ~= nil)
+    end
+
+    local function retextureShader(file, unlit)
+        local key = file .. (unlit and ":unlit" or "")
+        if retextureShaders[key] == nil then
+            local shader = dxCreateShader("client/retexture.fx")
+            local tex = shader and dxCreateTexture(file, "dxt1", true)
+            if tex then
+                dxSetShaderValue(shader, "Tex", tex)
+                if unlit then
+                    dxSetShaderValue(shader, "Unlit", true)
+                end
+            elseif shader then
+                destroyElement(shader)
+                shader = nil
+            end
+            retextureShaders[key] = shader or false
+        end
+        return retextureShaders[key] or nil
     end
 
     -- GTA's own day/night balance (world/client/blackout.lua): night until 06:00, day from 07:00 to 20:00
@@ -86,6 +111,16 @@ return function()
     end, 1000, 0)
 
     function M.applyTint(obj, t, unlit)
+        local swaps = t and RETEXTURE[t.uname]
+        if swaps then
+            for texName, file in pairs(swaps) do
+                local shader = retextureShader(file, unlit)
+                if shader and isElement(obj) then
+                    engineApplyShaderToWorldTexture(shader, texName, obj)
+                end
+            end
+            return
+        end
         local shader = M.hasTint(t) and tintShader(t, unlit) or nil
         if shader and isElement(obj) then
             engineApplyShaderToWorldTexture(shader, "*", obj)

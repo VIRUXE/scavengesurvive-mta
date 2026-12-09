@@ -60,6 +60,9 @@
     <file src="client/placement.lua"/>
     <file src="client/replace.fx"/>
     <file src="client/tint.fx"/>
+    <file src="client/retexture.fx"/>
+    <file src="client/textures/burntlog_bark.png"/>
+    <file src="client/textures/burntlog_end.png"/>
     <file src="client/attach.lua"/>
     <file src="client/inventory.lua"/>
     <export function="getHeld" type="server"/>
