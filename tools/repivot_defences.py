@@ -117,7 +117,10 @@ def lua(rows) -> str:
         "-- the middle of its footprint (tools/port_defences.py), in samp_models/files/; parent lends its physical properties group.",
         "return {",
     ]
-    body = [f'    [{d["model"]}] = {{ dff = "{d["name"]}_def", txdModel = {d["vanilla"]}, parent = {d["vanilla"]}, dist = {DIST} }},' for d in rows]
+    body = []
+    for d in rows:
+        texture = f'txd = "{d["txd"]}"' if "txd" in d else f'txdModel = {d["vanilla"]}'
+        body.append(f'    [{d["model"]}] = {{ dff = "{d["name"]}_def", {texture}, parent = {d["vanilla"]}, dist = {DIST} }},')
     return "\n".join(head + body + ["}", ""])
 
 
