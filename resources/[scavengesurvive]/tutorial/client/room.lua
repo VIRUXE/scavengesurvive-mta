@@ -1,6 +1,7 @@
 -- A single, client-local room in the session's dimension. The server waits for its collision before spawning.
 -- luacheck: globals isRoomSheltered
 -- luacheck: read_globals setColorFilter resetColorFilter setWorldProperty resetWorldProperty setElementLighting
+-- luacheck: read_globals setTime getTime getMinuteDuration
 local modelLoader = loadstring(exports.lib:getModule("model_loader"), "=lib/model_loader.lua")()
 local loader = modelLoader.new()
 local logic = modelLoader.loadLuaFile("shared/logic/tutorial.lua", "=tutorial/shared/logic/tutorial.lua")
@@ -9,14 +10,39 @@ local model, object, dimension
 local ready, ending, prepareUntil, warned
 local lit = false
 local viewing = false -- the room is a spectator's copy (updateView below)
-local LIGHT = { AmbientColor = 128, AmbientObjColor = 153, DirectionalColor = 80 }
+local LIGHT = { AmbientColor = 255, AmbientObjColor = 255, DirectionalColor = 255 }
+-- The time of day must not change the room: it went dark grey at night. This client's clock is held at noon while
+-- the room is lit (every frame, since the world resource re-sends the server's clock each minute) and handed back
+-- afterwards, moved on by the time spent in the room. Weather and personal skies stay in sync.
+local NOON = 12
+local held -- { hour, minute, minuteDuration, tick } while the clock is held
+
+local function holdNoon()
+    setTime(NOON, 0)
+end
+
+local function holdClock(on)
+    if on then
+        local hour, minute = getTime()
+        held = { hour = hour, minute = minute, minuteDuration = getMinuteDuration(), tick = getTickCount() }
+        addEventHandler("onClientPreRender", root, holdNoon)
+        holdNoon()
+    elseif held then
+        removeEventHandler("onClientPreRender", root, holdNoon)
+        local passed = math.floor((getTickCount() - held.tick) / math.max(held.minuteDuration, 1))
+        local total = (held.hour * 60 + held.minute + passed) % 1440
+        setTime(math.floor(total / 60), total % 60)
+        held = nil
+    end
+end
 
 local function lightRoom(on)
     if lit == on then
         return
     end
     lit = on
-    -- Override the render properties only. The clock, weather blends and personal weather stay in sync.
+    -- Override the render properties and hold the clock (holdClock above).
+    holdClock(on)
     if on then
         setColorFilter(0, 0, 0, 0, 0, 0, 0, 0)
         for property, level in pairs(LIGHT) do
@@ -99,7 +125,7 @@ end)
 if setElementLighting then
     addEventHandler("onClientPedsProcessed", root, function()
         if isRoomSheltered() then
-            setElementLighting(localPlayer, 0.8)
+            setElementLighting(localPlayer, 1)
         end
     end)
 end

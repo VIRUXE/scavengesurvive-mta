@@ -117,14 +117,6 @@ local tipAt = {} -- toast code -> when its tip was last shown
 -- the marker over what to touch next, where it points and when that was last worked out
 local arrowMarker, arrowTarget, arrowChecked
 
-local roomTint = tocolor(255, 255, 255, 8)
-addEventHandler("onClientHUDRender", root, function()
-    if active then
-        local width, height = guiGetScreenSize()
-        dxDrawRectangle(0, 0, width, height, roomTint)
-    end
-end)
-
 local function language()
     return getElementData(localPlayer, "auth.lang") or "en"
 end

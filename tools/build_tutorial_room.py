@@ -28,16 +28,14 @@ RW_VERSION = 0x36003
 HALF = 30
 HEIGHT = 12
 THICKNESS = 3
+# Prelight of every face (sRGB): a dimmed white, below the glare of 1.0.
+ROOM_TINT = (0.8, 0.8, 0.8)
 
 
 def make_tile():
+    # A seamless white void, like the Construct in The Matrix: no tile lines, no visible corners.
     size = 64
-    # Wrap the seam around the texture boundary. The pale bevel sits next to the seam.
-    distance = np.minimum(np.arange(size), np.arange(size)[::-1])
-    edge = np.minimum(distance[:, None], distance[None, :])
-    grey = np.where(edge == 0, 223, np.where(edge == 1, 240, 250)).astype(np.uint8)
     rgba = np.full((size, size, 4), 255, dtype=np.uint8)
-    rgba[:, :, :3] = grey[:, :, None]
     image = bpy.data.images.new(TEXTURE + ".png", size, size, alpha=False)
     image.pixels.foreach_set((rgba[::-1].astype(np.float32) / 255).ravel())
     image.update()
@@ -75,17 +73,19 @@ def make_room(material):
     inside = Vector((0, 0, z / 2))
     for face in mesh.polygons:
         assert face.normal.dot(inside - face.center) > 0, "The room must face inward"
-        if face.index == 0:
-            axes, tile, tint = (0, 1), 3, 0.29
-        elif face.index == 1:
-            axes, tile, tint = (0, 1), 6, 0.31
+        # One prelight for every face, so floor, walls and ceiling blend into each other and the corners disappear.
+        # The game draws this room's prelight about 1:1 (0.5 came out mid-grey, 1.0 glaring white in game,
+        # 2026-12-09).
+        tint = ROOM_TINT
+        if face.index in (0, 1):
+            axes, tile = (0, 1), 6
         else:
             axes = (0 if abs(face.normal.y) > 0.5 else 1, 2)
-            tile, tint = 6, 0.30
+            tile = 6
         for loop_index in face.loop_indices:
             p = mesh.vertices[mesh.loops[loop_index].vertex_index].co
             uv[loop_index].uv = tuple(p[axis] / tile for axis in axes)
-            day[loop_index].color_srgb = night[loop_index].color_srgb = (tint, tint, tint, 1)
+            day[loop_index].color_srgb = night[loop_index].color_srgb = (*tint, 1)
 
     obj = bpy.data.objects.new(NAME, mesh)
     bpy.context.scene.collection.objects.link(obj)
@@ -140,7 +140,7 @@ def export_assets(obj, collision, pixels, target):
         clean_mesh=True, export_face_groups=False, file_name=str(target / (NAME + ".col")),
     ))
 
-    # Explicit mip levels keep the repeating seams readable without shimmering while driving.
+    # Explicit mip levels, so the texture stays stable at a distance.
     native = txd.TextureNative()
     native.name = TEXTURE
     native.platform_id = txd.NativePlatformType.D3D9
