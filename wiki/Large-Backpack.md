@@ -18,8 +18,8 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 2.0 % |
-| Vehicle trunks, military | The trunks of 4 vehicle types (Barracks, Launch, Patriot, Rhino) | 2.1 % |
+| World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 1.7 % |
+| Vehicle trunks, military | The trunks of 6 vehicle types (Barracks, Hunter, Hydra, Launch, Patriot and 1 more) | 2.0 % |
 
 ## Crafting
 
@@ -31,4 +31,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Containers & Bags](Containers-and-Bags), [Fishing](Fishing)
+[Containers & Bags](Containers-and-Bags), [FAQ](FAQ), [Fishing](Fishing)

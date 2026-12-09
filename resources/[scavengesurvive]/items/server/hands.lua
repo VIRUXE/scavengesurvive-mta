@@ -1,6 +1,8 @@
+-- luacheck: read globals getElementsWithinRange sageomGetModelBounds
 -- Hands and the worn bag: what a player carries is published as protected element data ("items.held" /
--- "items.bag" = type uname or false; "items.ammo" = loaded ammoItem uname or false); every client draws
--- its own bone-attached objects and bullet tracers from it (client/attach.lua, weapons/client/tracer.lua).
+-- "items.bag" = type uname or false; "items.ammo" = loaded ammoItem uname or false, or "GasCan" while a
+-- Chainsaw or Flamer still has fuel); every client draws its own bone-attached objects and bullet tracers
+-- from it (client/attach.lua, weapons/client/tracer.lua).
 -- ctx = { db, net, state, geometry, ammo, type, defaultAmmo, charId, toast, world } built by server/main.lua;
 -- state.held / state.worn are shared with it. Busted loads this file with fake deps.
 return function(ctx)
@@ -11,7 +13,11 @@ return function(ctx)
     local isBadInteract = ctx.isBadInteract or function()
         return false
     end
+    local isStaffOnDuty = ctx.isStaffOnDuty or function()
+        return false
+    end
     local isKnockedOut = ctx.isKnockedOut
+    local clientItem, tornBagModel = ctx.clientItem, ctx.tornBagModel
     local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
     local VANILLA_MELEE_MAX = 15
     local RELOAD_COOLDOWN_MS = 1000
@@ -59,6 +65,14 @@ return function(ctx)
 
     function M.setSmall(s)
         small = s
+    end
+
+    -- heldItemChanged with the hand as its holder's client may see it (smallitems.clientItem: no codes); every
+    -- module that tells a client its hand changed sends it through here
+    function M.sendHeld(player, item)
+        if isElement(player) then
+            triggerClientEvent(player, "heldItemChanged", player, item and clientItem(item) or false)
+        end
     end
 
     -- server/parachute.lua: the worn Parachute is GTA's parachute weapon
@@ -124,14 +138,70 @@ return function(ctx)
 
     local function publish(player, key, item)
         if isElement(player) then
+            if key == "items.held" then
+                -- a bin bag torn open is carried as its torn twin (smallitems.tornBagModel): the model goes first,
+                -- every client reads it when items.held arrives
+                local model = item and tornBagModel and tornBagModel(item.uname, item.data) or false
+                setElementData(player, "items.heldModel", model, "broadcast", "deny")
+            end
             setElementData(player, key, item and item.uname or false, "broadcast", "deny")
         end
     end
     M.publish = publish
 
+    -- the worn mask's condition, for the wearer's breathing and gauge and for what others hear (masks.worn)
+    function M.publishMask(player)
+        if isElement(player) then
+            local item = state.mask[player]
+            local worn = item and ctx.masks.worn(item.uname, item.data) or false
+            setElementData(player, "items.maskState", worn, "broadcast", "deny")
+        end
+    end
+
+    -- the worn goggles: "items.vision" is the vision they show while switched on ("nightvision" / "thermalvision",
+    -- false while off or without any; every client flips them down over the wearer's eyes by it) and
+    -- "items.eyesBattery" the whole % of battery left (false before the first wear)
+    function M.publishEyes(player)
+        if isElement(player) then
+            local item = state.eyes[player]
+            local g = item and ctx.goggles.spec(item.uname)
+            local on = g and state.eyesOn[player] == true
+            local has = g and type(item.data) == "table" and tonumber(item.data.battery) ~= nil
+            local left = has and ctx.goggles.percent(ctx.goggles.battery(item.data)) or false
+            setElementData(player, "items.vision", on and g.mode or false, "broadcast", "deny")
+            setElementData(player, "items.eyesBattery", left, "broadcast", "deny")
+        end
+    end
+
+    -- "items.torch": whether the Flashlight in the hand is switched on (server/flashlight.lua); every client raises
+    -- the holder's arm and draws the beam by it
+    function M.publishTorch(player)
+        if isElement(player) then
+            setElementData(player, "items.torch", state.torchOn[player] == true, "broadcast", "deny")
+        end
+    end
+
+    -- the worn vest's points, for the wearer's HUD bar (false: no vest)
+    function M.publishArmour(player)
+        if isElement(player) then
+            local item = state.armour[player]
+            local ap = item and type(item.data) == "table" and tonumber(item.data.ap) or false
+            setElementData(player, "items.armourPoints", ap and math.max(0, ap) or false, "broadcast", "deny")
+        end
+    end
+
     local function publishAmmo(player, item)
         if isElement(player) then
             local loaded = item and item.data and item.data.ammoItem or false
+            -- Upstream stores item_GasCan as the ammo type once petrol is poured in (weapon/interact.pwn).
+            -- Fuel left is what arms the GTA weapon; none of it means the item model is held instead.
+            if item and ammo and ammo.isLiquidWeapon(itemType(item.uname)) then
+                loaded = ammo.fuelUnits(item.data) > 0 and "GasCan" or false
+            end
+            -- a spray can with charge left; used up, the item model is held instead
+            if item and ammo and ammo.isSprayWeapon(itemType(item.uname)) then
+                loaded = ammo.sprayUnits(itemType(item.uname), item.data) > 0 and "Spray" or false
+            end
             setElementData(player, "items.ammo", loaded, "broadcast", "deny")
         end
     end
@@ -149,25 +219,46 @@ return function(ctx)
         end
         if slot == "parachute" then
             state.parachute[player] = item
+            publish(player, "items.parachute", item)
             return parachuteSrv and parachuteSrv.apply(player, item)
         end
         if state[slot] then
             if slot == "armour" and item and ctx.armour.ensure(item, math.random) then
                 M.queueData(item)
             end
+            -- a mask found lying about gets its condition the first time it is put on
+            if slot == "mask" and item and ctx.masks.ensure(item, math.random) then
+                M.queueData(item)
+            end
+            -- goggles found lying about get their battery the first time they are put on
+            if slot == "eyes" and item and ctx.goggles.ensure(item, math.random) then
+                M.queueData(item)
+            end
             state[slot][player] = item
             publish(player, "items." .. slot, item)
+            if slot == "eyes" then
+                state.eyesOn[player] = nil -- goggles go on and come off switched off
+                M.publishEyes(player)
+            elseif slot == "mask" then
+                M.publishMask(player)
+            elseif slot == "armour" then
+                M.publishArmour(player)
+            end
         end
     end
 
     function M.clearGear(player)
-        local gearSlots = { "hat", "mask", "armour", "holster" }
+        local gearSlots = { "hat", "mask", "eyes", "armour", "holster" }
         for _, slot in ipairs(gearSlots) do
             if state[slot] then
                 state[slot][player] = nil
                 publish(player, "items." .. slot, nil)
             end
         end
+        state.eyesOn[player] = nil
+        M.publishEyes(player)
+        M.publishMask(player)
+        M.publishArmour(player)
         M.setGear(player, "parachute", nil)
     end
 
@@ -279,6 +370,10 @@ return function(ctx)
             end
         end
         state.held[player] = nil
+        if state.torchOn[player] then
+            state.torchOn[player] = nil -- a Flashlight leaves the hand switched off
+            M.publishTorch(player)
+        end
     end
 
     -- item = { id, uname, hp, data } or nil; client receives { id, uname, hp, data }
@@ -298,9 +393,11 @@ return function(ctx)
                 end
                 item.data = ws
             end
+            item.cid = charId(player) -- server-only: the quit drop runs after character has forgotten the player
             state.held[player] = item
-            publish(player, "items.held", item)
+            -- Ammo first: the client decides the held model from items.ammo when items.held arrives.
             publishAmmo(player, item)
+            publish(player, "items.held", item)
             local w = baseWeapon(t)
             if w then
                 local rounds = ammoFor(t, item.data)
@@ -315,12 +412,7 @@ return function(ctx)
                 end
             end
         end
-        triggerClientEvent(
-            player,
-            "heldItemChanged",
-            player,
-            item and { id = item.id, uname = item.uname, hp = item.hp, data = item.data } or false
-        )
+        M.sendHeld(player, item and { id = item.id, uname = item.uname, hp = item.hp, data = item.data } or false)
     end
 
     local function syncHeldData(player, item, nextData)
@@ -341,14 +433,7 @@ return function(ctx)
                 toast(player, "WEAPNOAMMOL")
             end
         end
-        if isElement(player) then
-            triggerClientEvent(
-                player,
-                "heldItemChanged",
-                player,
-                { id = item.id, uname = item.uname, hp = item.hp, data = item.data }
-            )
-        end
+        M.sendHeld(player, { id = item.id, uname = item.uname, hp = item.hp, data = item.data })
     end
 
     M.syncHeldData = syncHeldData
@@ -368,8 +453,8 @@ return function(ctx)
                     return
                 end
                 local held, bag
-                local gear = { hat = nil, mask = nil, armour = nil, holster = nil, parachute = nil }
-                local isGear = { hat = true, mask = true, armour = true, holster = true, parachute = true }
+                local gear = { hat = nil, mask = nil, eyes = nil, armour = nil, holster = nil, parachute = nil }
+                local isGear = { hat = true, mask = true, eyes = true, armour = true, holster = true, parachute = true }
                 for _, row in ipairs(rows) do
                     row.data = decodeData(row.data)
                     if row.kind == "bag" then
@@ -447,6 +532,56 @@ return function(ctx)
         syncHeldData(source, item, nextData)
     end)
 
+    -- Spray Paint and the Extinguisher send no shots (onPlayerWeaponFire is for bullets), so the charge GTA has
+    -- left in the can is read once a second into data.mag. GTA takes the weapon away at 0 and then stops syncing
+    -- its count, so a can no longer in the hand with under SPRAY_DREGS left counts as used up: the item model is
+    -- held from then on and picking it up again never refills it.
+    local SPRAY_SLOT, SPRAY_DREGS = 9, 15
+    setTimer(function()
+        if not ammo then
+            return
+        end
+        for player, item in pairs(state.held) do
+            local t = isElement(player) and itemType(item.uname)
+            if t and ammo.isSprayWeapon(t) and not isPedDead(player) then
+                local had = ammo.sprayUnits(t, item.data)
+                if had > 0 then
+                    local inSlot = getPedWeapon(player, SPRAY_SLOT) == baseWeapon(t)
+                    local left = inSlot and math.min(had, getPedTotalAmmo(player, SPRAY_SLOT) or had) or 0
+                    local inHand = inSlot and getPedWeaponSlot(player) == SPRAY_SLOT
+                    if not inHand and not getPedOccupiedVehicle(player) and (not inSlot or left < SPRAY_DREGS) then
+                        left = 0
+                    elseif not inHand then
+                        left = had
+                    end
+                    if left <= 0 then
+                        syncHeldData(player, item, { mag = 0 })
+                    elseif left < had then
+                        item.data = { mag = left }
+                        M.queueData(item)
+                    end
+                end
+            end
+        end
+    end, 1000, 0)
+
+    -- A liquid weapon's petrol burnt by work rather than the trigger (a Chainsaw felling a tree, world/server/
+    -- trees.lua), the way a shot burns it above. Returns the units left, or false when no liquid weapon is in hand.
+    function M.burnFuel(player, units)
+        local item = state.held[player]
+        if not (item and ammo and ammo.isLiquidWeapon(itemType(item.uname))) then
+            return false
+        end
+        local left = math.max(0, ammo.fuelUnits(item.data) - math.max(0, math.floor(tonumber(units) or 0)))
+        if left > 0 then
+            item.data = { mag = left, reserve = 0 }
+            M.queueData(item)
+            return left
+        end
+        syncHeldData(player, item, { mag = 0, reserve = 0 })
+        return 0
+    end
+
     net.handler("itemReloadRequested", function(player)
         if not ammo or (isIncapacitated and isIncapacitated(player)) then
             return
@@ -490,58 +625,69 @@ return function(ctx)
         if not ok then
             return toast(player, unloadedState)
         end
-        local x, y, z = getElementPosition(player)
-        local _, _, rz = getElementRotation(player)
-        local dx, dy = geometry.dropPosition(x, y, rz, 0.5)
-        local params = {
-            cid,
-            item.id,
-            ammo.encodeData(unloadedState),
-            spawned.uname,
-            ammo.encodeData(spawned.data),
-            dx,
-            dy,
-            z - 0.9,
-            rz,
-            getElementInterior(player),
-            getElementDimension(player),
-        }
-        dropPendingData(item.id)
-        db.call("weapon_unload", params, function(res, c)
-            logProc("weapon.unloaded", c.player, res, {
-                item_id = c.itemId,
-                uname = c.uname,
-                rounds = c.rounds,
-                ammo_uname = c.ammoUname,
-                ammo_item_id = res and res.ok and res.payload and res.payload.ammo_item_id or nil,
-                character_id = cid,
-            })
-            if not isElement(c.player) then
+        local function unload(_, _, dx, dy, z, rz)
+            if state.held[player] ~= item then
                 return
             end
-            if not res or not res.ok then
-                requeueHeld(c.player, c.itemId)
-                return toast(c.player, res and res.code or "DB_ERROR")
+            local valid, latest, tin = ammo.unload(t, item.data, defAmmoFor(t))
+            if not valid or tin.uname ~= spawned.uname then
+                return
             end
-            local cur = state.held[c.player]
-            if cur and cur.id == c.itemId then
-                syncHeldData(c.player, cur, c.unloadedState)
-            end
-            if setPedAnimation then
-                setPedAnimation(c.player, "COLT45", "colt45_reload", -1, false, false, false, false)
-            end
-            world.syncPlayer(c.player)
-            if res.payload and res.payload.ammo_item_id then
-                triggerEvent("itemCreated", resourceRoot, res.payload.ammo_item_id)
-            end
-        end, {
-            player = player,
-            itemId = item.id,
-            uname = item.uname,
-            rounds = spawned.data.rounds,
-            ammoUname = spawned.uname,
-            unloadedState = unloadedState,
-        })
+            unloadedState, spawned = latest, tin
+            local params = {
+                cid,
+                item.id,
+                ammo.encodeData(unloadedState),
+                spawned.uname,
+                ammo.encodeData(spawned.data),
+                dx,
+                dy,
+                z,
+                rz,
+                getElementInterior(player),
+                getElementDimension(player),
+            }
+            dropPendingData(item.id)
+            db.call("weapon_unload", params, function(res, c)
+                logProc("weapon.unloaded", c.player, res, {
+                    item_id = c.itemId,
+                    uname = c.uname,
+                    rounds = c.rounds,
+                    ammo_uname = c.ammoUname,
+                    ammo_item_id = res and res.ok and res.payload and res.payload.ammo_item_id or nil,
+                    character_id = cid,
+                })
+                if not isElement(c.player) then
+                    return
+                end
+                if not res or not res.ok then
+                    requeueHeld(c.player, c.itemId)
+                    return toast(c.player, res and res.code or "DB_ERROR")
+                end
+                local cur = state.held[c.player]
+                if cur and cur.id == c.itemId then
+                    syncHeldData(c.player, cur, c.unloadedState)
+                end
+                if setPedAnimation then
+                    setPedAnimation(c.player, "COLT45", "colt45_reload", -1, false, false, false, false)
+                end
+                world.syncPlayer(c.player)
+                if res.payload and res.payload.ammo_item_id then
+                    triggerEvent("itemCreated", resourceRoot, res.payload.ammo_item_id)
+                end
+            end, {
+                player = player,
+                itemId = item.id,
+                uname = item.uname,
+                rounds = spawned.data.rounds,
+                ammoUname = spawned.uname,
+                unloadedState = unloadedState,
+            })
+        end
+        local requested, err = M.requestPlacement(player, spawned.uname, { ahead = 0.5, level = true }, unload)
+        if not requested then
+            toast(player, err)
+        end
     end, { rate = 3 })
 
     -- a liquid weapon in hand and a Petrol Can on the ground: a litre a press into the weapon (weapon/interact.pwn)
@@ -718,7 +864,6 @@ return function(ctx)
     end
 
     local BARBECUE = { "Barbecue" }
-    local TENT = { "TentPack" }
     -- the Petrol Can also fuels the three machines (server/machines.lua, #145)
     local TARGETS = {
         GasCan = { "Barbecue", "ScrapMachine", "RefineMachine", "WaterMachine", "Generator" },
@@ -751,7 +896,10 @@ return function(ctx)
         if all and #all > 0 then
             for _, u in ipairs(all) do
                 local t = itemType(u)
-                if t and t.defence then
+                -- a defence, or a crate of a kind that may come locked (world/shared/logic/boxes.lua LOCKED):
+                -- the Crowbar forces its hasp
+                local fill = t and t.category == "safebox" and t.categoryData and t.categoryData.fill
+                if t and (t.defence or fill == "crate" or fill == "weapons") then
                     list[#list + 1] = u
                 end
             end
@@ -760,24 +908,36 @@ return function(ctx)
         return list
     end
 
-    -- Crowbar reaches tents and defences; Motor, Keypad, AdvancedKeypad reach defences (building resource)
-    local crowbarTargets = nil
+    -- the defences plus every box: a Motor, a Keypad or a Crowbar in hand still opens a box to be put away in it
+    local fittingTargets = nil
+    local function getFittingTargets()
+        if fittingTargets and #fittingTargets > 0 then
+            return fittingTargets
+        end
+        local list = {}
+        for _, u in ipairs(getDefenceTargets()) do
+            list[#list + 1] = u
+        end
+        local all = #list > 0 and exports.data:itemTypes() or {}
+        for _, u in ipairs(all) do
+            local t = itemType(u)
+            if t and t.category == "safebox" and not t.defence then
+                list[#list + 1] = u
+            end
+        end
+        if #list > 0 then
+            fittingTargets = list
+        end
+        return list
+    end
+
+    -- Crowbar, Motor, Keypad and AdvancedKeypad reach defences (building resource) and boxes
     local function targetsFor(uname)
         if ammo and ammo.isLiquidWeapon(itemType(uname)) then
             return { "GasCan" } -- F with a liquid weapon in hand reaches a Petrol Can lying near
         end
-        if uname == "Motor" or uname == "Keypad" or uname == "AdvancedKeypad" then
-            return getDefenceTargets()
-        end
-        if uname == "Crowbar" then
-            local defs = getDefenceTargets()
-            if not crowbarTargets or (#crowbarTargets <= #TENT and #defs > 0) then
-                crowbarTargets = { unpack(TENT) }
-                for _, u in ipairs(defs) do
-                    crowbarTargets[#crowbarTargets + 1] = u
-                end
-            end
-            return crowbarTargets
+        if uname == "Motor" or uname == "Keypad" or uname == "AdvancedKeypad" or uname == "Crowbar" then
+            return getFittingTargets()
         end
         return withSmallTargets(uname, TARGETS[uname])
     end
@@ -804,13 +964,14 @@ return function(ctx)
 
     -- furnitureId (groundCraft): no recipe matching puts the tool on that furniture instead (#148); false when the
     -- crafting resource is not running
-    local function runCrafting(action, player, furnitureId)
+    -- targetId (deconstruct): the item the HUD outlined, sent with the press
+    local function runCrafting(action, player, furnitureId, targetId)
         local res = getResourceFromName and getResourceFromName("crafting")
         if not res or getResourceState(res) ~= "running" then
             return false
         end
         if action == "deconstruct" then
-            exports.crafting:deconstruct(player)
+            exports.crafting:deconstruct(player, targetId)
         elseif action == "groundCraft" then
             exports.crafting:groundCraft(player, furnitureId)
         elseif action == "workbenchCraft" then
@@ -837,9 +998,6 @@ return function(ctx)
         if pickupVetoed(player, row.id) then
             return
         end
-        if furnitureSrv and furnitureSrv.blocksPickup(row.uname) then
-            return -- upstream OnPlayerPickUpItem breaks for furniture; a Crowbar takes it down
-        end
         if vendingSrv and vendingSrv.is(row.uname) then
             return -- a snack machine stays where it stands
         end
@@ -865,59 +1023,110 @@ return function(ctx)
         end, { player = player, row = row })
     end
 
-    net.handler("itemPickupRequested", function(player, blocked)
+    local PANEL_QUERY_RADIUS = 6.0
+    net.handler("itemPickupRequested", function(player, selection, targetId)
         local cid = charId(player)
-        if not cid or isBadInteract(player) then
+        if not cid then
             return
+        end
+        -- staff on duty touch nothing in the world but a built defence's door or keypad (building interactDefence)
+        local dutyOnly = false
+        if isBadInteract(player) then
+            if not isStaffOnDuty(player) or isBadInteract(player, true) then
+                return
+            end
+            dutyOnly = true
         end
         if state.lastHolster and state.lastHolster[player] and (getTickCount() - state.lastHolster[player] < 1000) then
             return
         end
         local held = state.held[player]
-        if tryPlayerInteraction(player, cid, held) then
+        if targetId ~= nil then
+            targetId = tonumber(targetId)
+            if not targetId or targetId <= 0 or targetId % 1 ~= 0 or targetId > 2147483647 then
+                return
+            end
+        end
+        if not targetId and not dutyOnly and tryPlayerInteraction(player, cid, held) then
             return
         end
-        local x, y = getElementPosition(player)
+        if type(selection) ~= "table" or type(selection.candidates) ~= "table" then
+            return
+        end
+        local ids = world.cleanIds(selection.candidates)
         local r = tonumber(state.settings["items.pickup_radius"]) or 2.0
-        local unames = held and targetsFor(held.uname)
-        local int, dim = getElementInterior(player), getElementDimension(player)
-        local sql = world.findNearestSql(x, y, r, int, dim, unames, world.cleanIds(blocked))
-        db.one(sql, {}, function(row, c)
-            if not isElement(c.player) then
+        -- the engine-bay key (E) at a built defence's door: whatever is in hand, it only works that door
+        local door = selection.door == true
+        local unames = not door and held and targetsFor(held.uname) or nil
+        local function interact(row, c)
+            if
+                not isElement(c.player)
+                or charId(c.player) ~= c.charId
+                or state.held[c.player] ~= c.held
+                or isBadInteract(c.player, c.dutyOnly)
+            then
+                return
+            end
+            local rowType = row and itemType(row.uname)
+            local recessed = c.held
+                and c.held.uname == "Crowbar"
+                and rowType
+                and rowType.defence
+                and builtDefence(decodeData(row.data))
+            -- a built defence under the Crowbar is found by PANEL_QUERY_RADIUS and building measures to the panel;
+            -- anything else found that far off was not found at all (the Crowbar then tries what it takes apart)
+            if row and not recessed and c.queryRadius > c.radius then
+                local px, py, pz = getElementPosition(c.player)
+                -- (a crate at the player's feet lies about a metre under the point the player is measured from: it
+                -- counts as found when the ordinary reach test finds it, or a Crowbar never met a locked crate)
+                if
+                    getDistanceBetweenPoints3D(px, py, pz, row.x, row.y, row.z) > c.radius
+                    and not world.inPickupReach(c.player, row, c.radius, rowType, false)
+                then
+                    row, rowType = nil, nil
+                end
+            end
+            local reach = recessed and c.queryRadius or c.radius
+            if row and not world.inPickupReach(c.player, row, reach, rowType, recessed) then
+                return toast(c.player, "ITEM_WALL_BLOCKED")
+            end
+            local isBuilt = row
+                and rowType
+                and rowType.defence
+                and buildingRunning()
+                and builtDefence(decodeData(row.data))
+            if c.door then
+                if isBuilt then
+                    return exports.building:interactDefence(c.player, row, "door")
+                end
+                return
+            end
+            if c.dutyOnly then
+                if isBuilt then
+                    return exports.building:interactDefence(c.player, row, "use")
+                end
                 return
             end
             local curHeld = state.held[c.player]
             local curUname = curHeld and curHeld.uname
             if not row then
+                if not curHeld and c.blocked then
+                    return toast(c.player, "ITEM_WALL_BLOCKED")
+                end
                 if curUname == "Crowbar" then
-                    runCrafting("deconstruct", c.player)
+                    runCrafting("deconstruct", c.player, nil, c.targetId)
                 elseif curUname == "FireLighter" then
                     runCrafting("groundCraft", c.player)
                 elseif curHeld and furnitureSrv then -- none of the item's own targets near: a table may take it
-                    furnitureSrv.interactNear(c.player, c.charId, curHeld, c.radius, true)
+                    furnitureSrv.interactNear(c.player, c.charId, curHeld, c.radius, c.ids, true)
                 end
                 return
             end
             local rData = decodeData(row.data)
 
-            -- TentPack interactions
-            if row.uname == "TentPack" then
-                local isPitched = (rData and (rData.pitched == true or (rData[1] and rData[1].pitched == true)))
-                if isPitched then
-                    if curUname == "Crowbar" then
-                        return containers and containers.dismantleTent(c.player, row.id)
-                    else
-                        return containers and containers.openWorldContainer(c.player, row)
-                    end
-                else
-                    if curUname == "Hammer" then
-                        return containers and containers.pitchTent(c.player, row.id)
-                    end
-                end
-            end
-            -- Defences: a Hammer lays one down and a Screwdriver stands one up where it lies; once built it is never
-            -- picked up again, a Crowbar takes it down from behind and anything else works its door or keypad
-            local rowType = itemType(row.uname)
+            -- Defences: a Hammer builds one through the interaction chooser (building defenceBuildRequested), never
+            -- here; once built it is never picked up again, a Crowbar takes it down from behind and anything else
+            -- works its door or keypad
             if curUname == "MobilePhone" and rowType and rowType.explosive and rowType.explosive.trigger == "RADIO" then
                 local expRes = getResourceFromName("explosives")
                 if expRes and getResourceState(expRes) == "running" then
@@ -934,12 +1143,10 @@ return function(ctx)
             end
             if rowType and rowType.defence and buildingRunning() then
                 local built = builtDefence(rData)
-                if not built and (curUname == "Hammer" or curUname == "Screwdriver") then
-                    return exports.building:buildDefence(c.player, row.id)
-                elseif built and curUname == "Crowbar" then
+                if built and curUname == "Crowbar" then
                     return exports.building:removeDefence(c.player, row.id)
                 elseif built then
-                    return exports.building:interactDefence(c.player, row)
+                    return exports.building:interactDefence(c.player, row, "use")
                 end
             end
 
@@ -948,8 +1155,32 @@ return function(ctx)
                 return
             end
 
+            -- A Crowbar takes apart what crafting's removal recipes list. A box (#15) goes on below like it does
+            -- for anything else in hand: it opens and the Crowbar can be put away in it, and a locked crate has its
+            -- hasp forced (containers.lua boxLock). A box the Crowbar also takes apart (a Locker, a Workbench) that
+            -- the HUD named to deconstruct (selection.deconstruct) is taken apart while empty and opens otherwise.
             if curUname == "Crowbar" then
-                return runCrafting("deconstruct", c.player)
+                local boxType = itemType(row.uname)
+                if not (boxType and boxType.category == "safebox") then
+                    return runCrafting("deconstruct", c.player, nil, c.targetId)
+                end
+                if c.deconstruct and c.targetId == tonumber(row.id) and containers then
+                    return db.one(
+                        "SELECT k.sealed, (SELECT COUNT(*) FROM items i WHERE i.container_id = k.id) AS inside "
+                            .. "FROM containers k WHERE k.owner_item_id = ? LIMIT 1",
+                        { row.id },
+                        function(box)
+                            if not isElement(c.player) or state.held[c.player] ~= curHeld then
+                                return
+                            end
+                            local locked = box and (tonumber(box.sealed) or 0) >= 10
+                            if not locked and (not box or (tonumber(box.inside) or 0) == 0) then
+                                return runCrafting("deconstruct", c.player, nil, c.targetId)
+                            end
+                            containers.openWorldContainer(c.player, row)
+                        end
+                    )
+                end
             end
 
             -- Locator on a phone, a Stun Gun on a Tool Battery, a Petrol Can on an empty Molotov (smallitems.lua)
@@ -959,13 +1190,13 @@ return function(ctx)
 
             -- desks, tables and the gun case (server/furniture.lua); a construction tool builds from the parts around
             -- first and goes on the furniture only when nothing can be built
-            local onFurniture = furnitureSrv and furnitureSrv.blocksPickup(row.uname)
+            local onFurniture = furnitureSrv and furnitureSrv.is(row.uname)
             if onFurniture and curHeld and isConstructionTool(curUname) then
                 if runCrafting("groundCraft", c.player, row.id) then
                     return
                 end
             end
-            if furnitureSrv and furnitureSrv.interact(c.player, c.charId, curHeld, row) then
+            if furnitureSrv and furnitureSrv.interact(c.player, c.charId, curHeld, row, c.ids, c.radius) then
                 return
             end
 
@@ -1006,7 +1237,7 @@ return function(ctx)
             end
             if curHeld and (not ammo or (not ammo.isCalibreWeapon(curType) and not ammo.isAmmoItem(curType))) then
                 if furnitureSrv then -- the nearest item may lie on a table: the table takes this one too
-                    return furnitureSrv.interactNear(c.player, c.charId, curHeld, c.radius)
+                    return furnitureSrv.interactNear(c.player, c.charId, curHeld, c.radius, c.ids)
                 end
                 return toast(c.player, "HANDS_FULL")
             end
@@ -1015,7 +1246,31 @@ return function(ctx)
                 return tryTransferFromWorld(c.player, c.charId, curHeld, curType, row)
             end
             M.pickup(c.player, c.charId, row)
-        end, { player = player, charId = cid, radius = r })
+        end
+        -- The Crowbar's outlined target may be a built defence whose origin lies further off than its near end (a
+        -- sheet 3.8 m wide): the row is looked up within PANEL_QUERY_RADIUS, and building's removeDefence then
+        -- measures to the panel itself. Anything else found there still has to lie within the pickup radius.
+        local queryRadius = (targetId and held and held.uname == "Crowbar") and PANEL_QUERY_RADIUS or r
+        local request = {
+            player = player,
+            charId = cid,
+            radius = r,
+            queryRadius = queryRadius,
+            targetId = targetId,
+            deconstruct = selection.deconstruct == true, -- the HUD named the target to take apart (a Crowbar)
+            blocked = selection.blocked == true,
+            door = door,
+            dutyOnly = dutyOnly,
+            held = held,
+            ids = ids,
+        }
+        if #ids == 0 then
+            return interact(nil, request)
+        end
+        local x, y, z = getElementPosition(player)
+        local int, dim = getElementInterior(player), getElementDimension(player)
+        local sql = world.findNearestSql(x, y, queryRadius, int, dim, unames, { z = z, ids = ids, targetId = targetId })
+        db.one(sql, {}, interact, request)
     end, { rate = 5 })
 
     -- a hold of the interact key on a bag or a box lying there (upstream "Hold F to pick up / Press F to open"): the
@@ -1038,51 +1293,182 @@ return function(ctx)
             .. "FROM items i WHERE i.id = ? AND i.container_id IS NULL AND i.holder_char_id IS NULL "
             .. "AND i.holder_kind IS NULL AND i.x IS NOT NULL"
         db.one(sql, { worldItemId }, function(row, c)
-            if not isElement(c.player) or not row then
+            if
+                not isElement(c.player)
+                or charId(c.player) ~= c.charId
+                or isBadInteract(c.player)
+                or state.held[c.player]
+                or not row
+            then
                 return
             end
             local t = itemType(row.uname)
-            if not t or (t.category ~= "bag" and t.category ~= "safebox") then
+            -- bags, boxes and the Generator (a tap on it tells its fuel, server/machines.lua)
+            if not t or (t.category ~= "bag" and t.category ~= "safebox" and row.uname ~= "Generator") then
                 return
             end
-            local sameInt = (row.interior or 0) == getElementInterior(c.player)
-            local sameDim = (row.dimension or 0) == getElementDimension(c.player)
-            if not (sameInt and sameDim) then
-                return
-            end
-            local px, py = getElementPosition(c.player)
-            if getDistanceBetweenPoints2D(px, py, row.x, row.y) > c.radius then
+            if not world.inPickupReach(c.player, row, c.radius, t) then
                 return
             end
             M.pickup(c.player, c.charId, row)
         end, { player = player, charId = cid, radius = radius })
     end, { rate = 5 })
 
-    -- opts (placing an item, server/smallitems.lua's shield): { ahead, below, turn, data }, spot = { x, y } (a free
-    -- spot clear of vehicles and items, chosen by the client), or at = { x, y, z, rz }
-    -- for a spot of the server's (on a table, server/furniture.lua); a plain drop lands 1 m ahead at the feet with
-    -- the player's heading, and clears a placed item's standing pose
-    function M.dropHeld(player, opts)
-        local cid, item = charId(player), state.held[player]
-        if not cid or (isIncapacitated and isIncapacitated(player)) then
-            return false, "INCAPACITATED"
+    -- An emptied drink dropped on the ground (liquids.isLitter: nothing left, a type nothing refills) despawns after
+    -- items.empty_despawn_minutes like untouched loot (ev_despawn_items); 0 keeps it. Picking it up clears the timer
+    -- (item_pickup), and carried or stored empties are left alone.
+    local function markLitter(itemId, uname, data)
+        if not liquids or not liquids.isLitter(itemType(uname), data) then
+            return
         end
-        if not item then
-            return false, "NOT_HELD"
+        local minutes = tonumber(state.settings["items.empty_despawn_minutes"]) or 15
+        if minutes <= 0 then
+            return
         end
-        opts = opts or {}
-        local x, y, z = getElementPosition(player)
-        local _, _, rz = getElementRotation(player)
-        local dx, dy = geometry.dropPosition(x, y, rz, opts.ahead or 1.0)
-        local dz, drz = z - (opts.below or 0.9), (rz + (opts.turn or 0)) % 360
-        if opts.at then
-            dx, dy, dz, drz = opts.at.x, opts.at.y, opts.at.z, opts.at.rz % 360
-        elseif opts.spot then
-            -- the ped turns to face the free spot, and the item lies with that heading
-            dx, dy = opts.spot[1], opts.spot[2]
-            drz = (math.deg(math.atan2(x - dx, dy - y)) + (opts.turn or 0)) % 360
-            setElementRotation(player, 0, 0, drz, "default", true)
+        db.exec(
+            "UPDATE items SET despawn_at = NOW() + INTERVAL ? SECOND WHERE id = ? AND x IS NOT NULL",
+            { math.floor(minutes * 60), itemId }
+        )
+    end
+
+    -- Where a dropped item comes to rest. In the main world the server's own world (lib geom.lua) gives the ground
+    -- under the spot, and loot's rest data lays the item flush on it, tilted to the slope; when its footprint lands
+    -- on items already lying there it lies on top of them or leans on them (exports.loot:restPose), whatever they
+    -- are, and tips into the pose its own shape rests in (a door on its wing mirror and far edge, not level over the
+    -- mirror), which can turn its heading a little. Built defences are walls, not a pile. The server's world has no
+    -- built defences, so a ramp or floor built of them is the surface the client saw under its drop spot (surface =
+    -- { z, nx, ny }), taken only when it lies above the server's ground and a built defence stands next to the spot.
+    -- Outside the server collision map the streamed floor and measured mesh give the resting height.
+    local geom = assert(loadstring(exports.lib:getModule("geom"), "=lib/geom.lua"))()
+    local LYING_REACH = 4.5 -- metres: the furthest two lying items' footprints reach towards each other
+    local SURFACE_REACH = 5.0 -- metres: how near a built defence's origin must be for the client's surface to count
+    local LYING_SQL = "SELECT i.type_uname, i.x, i.y, i.z, i.rz, i.ground_nx, i.ground_ny,"
+        .. " (i.data IS NOT NULL AND i.data LIKE '%\"defence\"%') AS is_defence"
+        .. " FROM world_items_pos p JOIN items i ON i.id = p.item_id"
+        .. " WHERE ST_Contains(ST_GeomFromText(?), p.pos) AND IFNULL(i.interior, 0) = 0"
+        .. " AND IFNULL(i.dimension, 0) = 0"
+    local function restOnGround(player, uname, x, y, z, rz, cb, surface, ground, base, modelz)
+        local function useMeasuredGround()
+            local nz = math.sqrt(math.max(0.01, 1 - ground[2] ^ 2 - ground[3] ^ 2))
+            return cb(ground[1] + base / nz - modelz, ground[2], ground[3])
         end
+        local loot = getResourceFromName("loot")
+        if
+            getElementInterior(player) ~= 0
+            or getElementDimension(player) ~= 0
+            or not geom.ready()
+            or not loot
+            or getResourceState(loot) ~= "running"
+        then
+            return useMeasuredGround()
+        end
+        local gz, snx, sny = geom.below(x, y, z, 1.0, 2.5) -- nil while the server's world is not ready
+        if not gz and not surface then
+            return useMeasuredGround()
+        end
+        local r = LYING_REACH
+        local box = string.format(
+            "POLYGON((%g %g,%g %g,%g %g,%g %g,%g %g))",
+            x - r,
+            y - r,
+            x + r,
+            y - r,
+            x + r,
+            y + r,
+            x - r,
+            y + r,
+            x - r,
+            y - r
+        )
+        db.query(LYING_SQL, { box }, function(rows)
+            local lying, nearDefence = {}, false
+            for _, row in ipairs(rows or {}) do
+                if tonumber(row.is_defence) == 1 then
+                    local ox, oy = tonumber(row.x), tonumber(row.y)
+                    if ox and oy and (ox - x) ^ 2 + (oy - y) ^ 2 <= SURFACE_REACH ^ 2 then
+                        nearDefence = true
+                    end
+                else
+                    lying[#lying + 1] = row
+                end
+            end
+            if surface and nearDefence and (not gz or surface[1] > gz + 0.05) then
+                gz, snx, sny = surface[1], surface[2], surface[3]
+            end
+            if not gz then
+                return useMeasuredGround()
+            end
+            local lz, nx, ny, lrz, box = exports.loot:restPose(uname, x, y, gz, snx, sny, rz, lying, true)
+            if not lz then
+                return useMeasuredGround()
+            end
+            cb(lz, nx or nil, ny or nil, tonumber(lrz), box or nil)
+        end)
+    end
+
+    -- The item and its placement intent stay together until the exact resting pose is confirmed.
+    local pendingDrops = {}
+    local nextDrop = 0
+
+    local function search(player, p)
+        triggerClientEvent(
+            player,
+            "itemDropSpotRequested",
+            player,
+            false,
+            p.id,
+            p.shape,
+            p.opts.ahead or 1,
+            p.opts.turn or 0,
+            p.opts.below or false,
+            p.avoid
+        )
+    end
+
+    -- A long item's near spot is taken: search the same line again, far enough out to clear the player's back.
+    local function reachFurther(player, p)
+        local copy = {}
+        for k, v in pairs(p.opts) do
+            copy[k] = v
+        end
+        copy.ahead, p.opts, p.reach = p.reach, copy, nil
+        return search(player, p)
+    end
+
+    local function endSearch(pending)
+        if pendingDrops[pending.id] ~= pending then
+            return
+        end
+        pendingDrops[pending.id] = nil
+        pending.item.placementPending = nil
+        if isTimer(pending.timer) then
+            killTimer(pending.timer)
+        end
+    end
+
+    local function refuse(player, pending)
+        endSearch(pending)
+        if isElement(player) then
+            logProc("item.dropped", player, { ok = false, code = "ITEM_NO_DROP_SPACE" }, {
+                item_id = pending.item.id,
+                uname = pending.uname,
+                character_id = pending.cid,
+            })
+            toast(player, "ITEM_NO_DROP_SPACE")
+        end
+    end
+
+    local function current(player, pending)
+        return isElement(player)
+            and state[pending.opts.slot or "held"][player] == pending.item
+            and charId(player) == pending.cid
+            and getElementDimension(player) == pending.dim
+            and getElementInterior(player) == pending.int
+            and (pending.opts.slot or not (isIncapacitated and isIncapacitated(player)))
+    end
+
+    local function commitDrop(player, pending, dx, dy, dz, drz, nx, ny)
+        local item, cid, opts = pending.item, pending.cid, pending.opts
         if opts.data then
             item.data = opts.data
         elseif type(item.data) == "table" and item.data.placed then
@@ -1094,8 +1480,11 @@ return function(ctx)
             M.queueData(item)
         end
         M.flushData(item.id)
-        local params = { item.id, cid, dx, dy, dz, drz, getElementInterior(player), getElementDimension(player) }
+        local int, dim = getElementInterior(player), getElementDimension(player)
+        item.dropping = true
+        local params = { item.id, cid, dx, dy, dz, drz, int, dim, nx, ny, n = 10 }
         db.call("item_drop", params, function(res, c)
+            item.dropping = nil
             logProc("item.dropped", c.player, res, {
                 item_id = c.itemId,
                 uname = c.uname,
@@ -1106,30 +1495,166 @@ return function(ctx)
                 dim = c.dim,
                 character_id = cid,
             })
+            if res and res.ok then
+                markLitter(c.itemId, c.uname, c.data)
+            end
             if not isElement(c.player) then
                 return
             end
             if not res or not res.ok then
                 return toast(c.player, res and res.code or "DB_ERROR")
             end
-            M.setHeld(c.player, nil)
-            M.dropAnim(c.player, c.uname)
-            if small then
-                small.onDropped(c.player, { id = c.itemId, uname = c.uname }, c.x, c.y, c.z, c.rz) -- dice roll on
+            if state.held[c.player] == item then
+                M.setHeld(c.player, nil)
             end
+            M.dropAnim(c.player, c.uname)
             world.syncPlayer(c.player) -- the dropped item appears without waiting for the next tick
-            triggerEvent("itemMoved", c.player, c.itemId, "held", "world")
+            triggerEvent("itemMoved", c.player, c.itemId, "held", "world", opts.action, item.uname)
+            if opts.onDropped then
+                opts.onDropped()
+            end
         end, {
             player = player,
             itemId = item.id,
             uname = item.uname,
+            data = item.data,
             x = dx,
             y = dy,
             z = dz,
             rz = drz,
-            int = params[7],
-            dim = params[8],
+            int = int,
+            dim = dim,
         })
+    end
+
+    -- A player leaving with something in their hands: it falls where they stood (beside the vehicle when they sat in
+    -- one). The character id comes from the item (setHeld), as character has already forgotten the player by now.
+    function M.dropOnQuit(player)
+        local item = state.held[player]
+        local cid = item and item.cid
+        if not cid or not isElement(player) then
+            return false
+        end
+        local loot = getResourceFromName("loot")
+        if
+            getElementDimension(player) ~= 0
+            or getElementInterior(player) ~= 0
+            or not geom.ready()
+            or not loot
+            or getResourceState(loot) ~= "running"
+            or item.dropping
+        then
+            return false -- no client will be here to confirm a pose; keep the held row for login
+        end
+        local rest = exports.loot:restData(item.uname)
+        if not rest or type(sageomGetModelBounds) ~= "function" then
+            return false
+        end
+        local x, y, z = getElementPosition(player)
+        local _, _, rz = getElementRotation(player)
+        local veh = getPedOccupiedVehicle(player)
+        local ahead = 1
+        if veh then
+            local _, _, heading = getElementRotation(veh)
+            rz, ahead = heading + 90, 2.5
+        end
+        local obstacles = {}
+        for _, kind in ipairs({ "vehicle", "object", "ped", "player" }) do
+            for _, el in ipairs(getElementsWithinRange(x, y, z, 40, kind, 0, 0)) do
+                if el ~= player then
+                    local ox, oy, oz = getElementPosition(el)
+                    local radius = (kind == "player" or kind == "ped") and 1.5 or 40
+                    if kind == "vehicle" or kind == "object" then
+                        local x0, y0, z0, x1, y1, z1 = sageomGetModelBounds(getElementModel(el))
+                        if x0 then
+                            radius = math.sqrt(
+                                math.max(x0 * x0, x1 * x1) + math.max(y0 * y0, y1 * y1) + math.max(z0 * z0, z1 * z1)
+                            )
+                        end
+                    end
+                    obstacles[#obstacles + 1] = { ox, oy, oz, radius }
+                end
+            end
+        end
+        local modelz = (itemType(item.uname) or {}).modelz or 0
+        local function visible(tx, ty, tz)
+            return geom.clear(x, y, z + 0.5, tx, ty, tz) == true
+        end
+        local function occupied(tx, ty, tz, r)
+            for _, o in ipairs(obstacles) do
+                if (tx - o[1]) ^ 2 + (ty - o[2]) ^ 2 + (tz - o[3]) ^ 2 <= (r + o[4]) ^ 2 then
+                    return true
+                end
+            end
+            return false
+        end
+        if item.data then
+            M.queueData(item)
+        end
+        M.flushData(item.id)
+        local box = geometry.polygonWKT(x - 16, y - 16, x + 16, y + 16)
+        db.query(LYING_SQL, { box }, function(rows)
+            if not rows then
+                return
+            end
+            for _, row in ipairs(rows) do
+                local other = exports.loot:restData(row.type_uname)
+                -- A sphere around the origin covers every heading and tilt of a loose or built item.
+                local radius = other
+                        and math.sqrt(
+                            (math.abs(other[2]) + other[6] / 2) ^ 2
+                                + (math.abs(other[3]) + other[7] / 2) ^ 2
+                                + (math.abs(other[1]) + other[8]) ^ 2
+                        )
+                    or 12
+                obstacles[#obstacles + 1] = { tonumber(row.x), tonumber(row.y), tonumber(row.z), radius }
+            end
+            local dz, nx, ny
+            local dx, dy = geometry.freeSpot(x, y, rz, ahead, function(cx, cy)
+                local gz, snx, sny, nz = geom.below(cx, cy, z - 0.9, 1, 2.5)
+                if not nz or nz < 0.5 then
+                    return true
+                end
+                dz, nx, ny = gz + rest[1] / nz - modelz, snx, sny
+                return not geometry.placementClear(rest, cx, cy, dz + modelz, rz, nx, ny, visible, occupied)
+            end)
+            if not dx then
+                return logProc(
+                    "item.dropped",
+                    nil,
+                    { ok = false, code = "ITEM_NO_DROP_SPACE" },
+                    { item_id = item.id, uname = item.uname, reason = "quit", character_id = cid }
+                )
+            end
+            local int, dim = 0, 0
+            db.call("item_drop", { item.id, cid, dx, dy, dz, rz, int, dim, nx, ny, n = 10 }, function(res, c)
+                log.event("item.dropped", {
+                    item_id = c.itemId,
+                    uname = c.uname,
+                    reason = "quit",
+                    ok = res and res.ok or false,
+                    code = res and res.code or "DB_ERROR",
+                    x = math.floor(c.x),
+                    y = math.floor(c.y),
+                    z = math.floor(c.z),
+                    int = c.int,
+                    dim = c.dim,
+                    character_id = cid,
+                })
+                if res and res.ok then
+                    markLitter(c.itemId, c.uname, c.data)
+                end
+            end, {
+                itemId = item.id,
+                uname = item.uname,
+                data = item.data,
+                x = dx,
+                y = dy,
+                z = dz,
+                int = int,
+                dim = dim,
+            })
+        end)
         return true
     end
 
@@ -1212,94 +1737,256 @@ return function(ctx)
         return true
     end
 
-    -- A worn hat or mask knocked off (char/headgear-pop.pwn, weapons on a headshot): the one row it is moves to the
-    -- ground at the player's feet, the slot empties and the clients around see it lie there.
+    -- A worn hat, mask or pair of goggles knocked off (char/headgear-pop.pwn, weapons on a headshot): the one row it
+    -- is moves to the ground at the player's feet, the slot empties and the clients around see it lie there.
     function M.popGear(player, slot)
         local cid, item = charId(player), state[slot] and state[slot][player]
         if not cid or not item then
             return false
         end
-        local x, y, z = getElementPosition(player)
-        local _, _, rz = getElementRotation(player)
-        db.exec(
-            "UPDATE items SET holder_char_id = NULL, holder_kind = NULL, x = ?, y = ?, z = ?, rz = ?, "
-                .. "interior = ?, dimension = ? WHERE id = ? AND holder_char_id = ? AND holder_kind = ?",
-            { x, y, z - 0.9, rz, getElementInterior(player), getElementDimension(player), item.id, cid, slot },
-            function(ok, c)
-                log.event("item.dropped", {
-                    player = c.player,
-                    item_id = c.item.id,
-                    uname = c.item.uname,
-                    reason = "headgear_popped",
-                    slot = c.slot,
-                    ok = ok,
-                    code = ok and "OK" or "DB_ERROR",
-                    x = math.floor(c.x),
-                    y = math.floor(c.y),
-                    z = math.floor(c.z),
-                    character_id = cid,
-                })
-                if not ok or not isElement(c.player) then
-                    return
-                end
-                if state[c.slot][c.player] and state[c.slot][c.player].id == c.item.id then
-                    M.setGear(c.player, c.slot, nil)
-                end
-                world.syncPlayer(c.player)
-                triggerEvent("itemMoved", c.player, c.item.id, c.slot, "world")
-            end,
-            { player = player, slot = slot, item = item, x = x, y = y, z = z - 0.9 }
+        local function pop(_, _, x, y, z, rz, nx, ny)
+            db.exec(
+                "UPDATE items SET holder_char_id = NULL, holder_kind = NULL, x = ?, y = ?, z = ?, rz = ?, "
+                    .. "ground_nx = ?, ground_ny = ?, interior = ?, dimension = ? WHERE id = ? "
+                    .. "AND holder_char_id = ? AND holder_kind = ?",
+                { x, y, z, rz, nx, ny, getElementInterior(player), getElementDimension(player), item.id, cid, slot },
+                function(ok, c, affected)
+                    ok = ok and affected == 1
+                    log.event("item.dropped", {
+                        player = c.player,
+                        item_id = c.item.id,
+                        uname = c.item.uname,
+                        reason = "headgear_popped",
+                        slot = c.slot,
+                        ok = ok,
+                        code = ok and "OK" or "DB_ERROR",
+                        x = math.floor(c.x),
+                        y = math.floor(c.y),
+                        z = math.floor(c.z),
+                        character_id = cid,
+                    })
+                    if not ok or not isElement(c.player) then
+                        return
+                    end
+                    if state[c.slot][c.player] and state[c.slot][c.player].id == c.item.id then
+                        M.setGear(c.player, c.slot, nil)
+                    end
+                    world.syncPlayer(c.player)
+                    triggerEvent("itemMoved", c.player, c.item.id, c.slot, "world")
+                end,
+                { player = player, slot = slot, item = item, x = x, y = y, z = z }
+            )
+        end
+        return M.requestPlacement(player, item.uname, { slot = slot, ahead = 0.6 }, pop)
+    end
+
+    -- `box` ({ bounds, rz, nx, ny }) is the volume of a pose that tipped out of its rest rotation (loot's restPose):
+    -- both checks probe it instead of the rest row, which turned by the tipped normal digs a corner into the floor
+    -- (the Electronic Lock Pick Kit, a slanted slab that lies 29 degrees over, could be dropped nowhere).
+    local function checkPose(player, pending, x, y, z, rz, nx, ny, box)
+        if pendingDrops[pending.id] ~= pending or not current(player, pending) then
+            return
+        end
+        -- The server owns the pose. The client can veto it, never move it on acknowledgement.
+        pending.pose = { x, y, z, rz, nx or 0, ny or 0 }
+        pending.box = not pending.shape.standing and not pending.shape.face and box or nil
+        triggerClientEvent(
+            player,
+            "itemDropPoseRequested",
+            player,
+            pending.id,
+            #pending.avoid,
+            pending.shape,
+            pending.pose,
+            pending.box or false
         )
+    end
+
+    function M.requestPlacement(player, uname, opts, commit)
+        local item, cid = state[opts.slot or "held"][player], charId(player)
+        if not item or not cid or (not opts.slot and isIncapacitated and isIncapacitated(player)) then
+            return false, "NOT_HELD"
+        end
+        if item.dropping or item.placementPending then
+            return false, "BUSY"
+        end
+        nextDrop = nextDrop + 1
+        local loot = getResourceFromName("loot")
+        local rest = loot and getResourceState(loot) == "running" and exports.loot:restData(uname)
+        -- The item lies with its depth along the line to the player: a long one (a gate, a workbench) set 1 m ahead
+        -- reaches back past the player into whatever stands behind them (the car it was unloaded from). If that spot
+        -- is refused, the next search sets it far enough out for its near edge to stay in front. The near spot is
+        -- tried first: a panel set 1.6 m ahead in a small room hits the far wall and is moved aside.
+        local reach
+        if rest and not opts.at and not opts.below then
+            reach = rest[7] / 2 + math.abs(rest[3]) + 0.35
+            if reach <= (opts.ahead or 1) then
+                reach = nil
+            end
+        end
+        local pending = {
+            id = nextDrop,
+            player = player,
+            avoid = {},
+            item = item,
+            uname = uname,
+            cid = cid,
+            opts = opts,
+            reach = reach,
+            commit = commit,
+            dim = getElementDimension(player),
+            int = getElementInterior(player),
+            shape = {
+                uname = uname,
+                slot = opts.slot,
+                rest = rest or false,
+                standing = opts.data and opts.data.placed == 1,
+                face = opts.data and opts.data.face,
+            },
+        }
+        pendingDrops[pending.id] = pending
+        item.placementPending = true
+        pending.timer = setTimer(function()
+            if pendingDrops[pending.id] == pending then
+                refuse(player, pending)
+            end
+        end, 3500, 1)
+        if opts.at then
+            local at = opts.at
+            checkPose(player, pending, at.x, at.y, at.z, at.rz)
+        else
+            search(player, pending)
+        end
         return true
     end
 
-    -- The server has no bounding boxes, so the client picks the first spot clear of vehicles and other world items
-    -- (client/main.lua) and answers; no answer within a second drops at the default spot
-    local dropSpotPending = {}
+    function M.dropHeld(player, opts)
+        local item = state.held[player]
+        if not item then
+            return false, "NOT_HELD"
+        end
+        opts = opts or {}
+        if item.uname == "Dice" then
+            opts.ahead, opts.data = 1 + ctx.small.DICE_THROW, { face = ctx.small.rollDice() }
+        end
+        return M.requestPlacement(player, item.uname, opts, commitDrop)
+    end
 
-    local function dropAt(player, spot)
-        local ok, err = M.dropHeld(player, spot and { spot = spot } or nil)
-        if not ok and err and isElement(player) then
+    function M.requestDrop(player)
+        local ok, err = M.dropHeld(player)
+        if not ok then
             toast(player, err)
         end
     end
+    net.handler("itemDropRequested", M.requestDrop, { rate = 5 })
 
-    net.handler("itemDropRequested", function(player)
-        if dropSpotPending[player] then
+    local function within(v, lo, hi)
+        return type(v) == "number" and v >= lo and v <= hi
+    end
+
+    net.handler("itemDropSpotChosen", function(player, id, x, y, gz, nx, ny, defence, base)
+        local p = pendingDrops[id]
+        if not p or p.player ~= player or p.resolving or p.pose or not current(player, p) then
             return
         end
-        dropSpotPending[player] = setTimer(function()
-            dropSpotPending[player] = nil
-            if isElement(player) then
-                dropAt(player)
+        local px, py, pz = getElementPosition(player)
+        local _, _, heading = getElementRotation(player)
+        local opts, feet = p.opts, pz - 0.9
+        if
+            not within(x, px - 4, px + 4)
+            or not within(y, py - 4, py + 4)
+            or not geometry.isDropSpot(px, py, heading, opts.ahead or 1, x, y, 0.35, 10)
+            or not within(gz, feet - 2.5, feet + 1)
+            or not within(nx, -1, 1)
+            or not within(ny, -1, 1)
+            or nx * nx + ny * ny > 1.001
+            or not within(base, -8, 8)
+        then
+            -- A player walking while the client searched answers for where they stood: ask again from here.
+            p.respots = (p.respots or 0) + 1
+            if x and p.respots <= 2 then
+                return search(player, p)
             end
-        end, 1000, 1)
-        triggerClientEvent(player, "itemDropSpotRequested", player)
-    end, { rate = 5 })
+            if not x and p.reach then
+                return reachFurther(player, p)
+            end
+            return refuse(player, p)
+        end
+        p.resolving = true
+        local rz = (math.deg(math.atan2(px - x, y - py)) + (opts.turn or 0)) % 360
+        local ground = { gz, nx, ny }
+        local offset = p.shape.rest and p.shape.rest[1] or base
+        local modelz = (itemType(p.uname) or {}).modelz or 0
+        local function pose(z, snx, sny, srz, box)
+            -- weapon_unload stores a level tin. Validate the rotation the row actually gets.
+            if opts.level then
+                snx, sny, box = 0, 0, nil
+            end
+            checkPose(player, p, x, y, z, srz or rz, snx, sny, box)
+        end
+        if opts.below then
+            pose(gz + 0.9 - opts.below)
+        else
+            restOnGround(player, p.uname, x, y, feet, rz, pose, defence and ground, ground, offset, modelz)
+        end
+    end, { rate = 24 })
 
-    net.handler("itemDropSpotChosen", function(player, x, y)
-        local timer = dropSpotPending[player]
-        if not timer then
+    net.handler("itemDropPoseChecked", function(player, id, attempt, clear)
+        local p = pendingDrops[id]
+        if not p or p.player ~= player or attempt ~= #p.avoid or not p.pose then
             return
         end
-        killTimer(timer)
-        dropSpotPending[player] = nil
-        -- only one of the spots the client may pick (geometry.freeSpot), never one of its own choosing
-        local px, py = getElementPosition(player)
-        local _, _, rz = getElementRotation(player)
-        local spot
-        if type(x) == "number" and type(y) == "number" and x == x and y == y then
-            if geometry.isDropSpot(px, py, rz, 1.0, x, y, 0.35, 10) then
-                spot = { x, y }
+        local px, py, pz = getElementPosition(player)
+        local x, y, z, rz, nx, ny = unpack(p.pose)
+        local function visible(tx, ty, tz)
+            return geom.clear(px, py, pz + 0.5, tx, ty, tz) == true
+        end
+        local staticClear = true
+        if p.int == 0 and p.dim == 0 and geom.ready() then
+            local rest = p.shape.rest
+            if rest and not p.shape.standing and not p.shape.face then
+                local brz, bnx, bny = rz, nx, ny
+                if p.box then
+                    rest, brz, bnx, bny = unpack(p.box)
+                end
+                staticClear = geometry.placementClear(
+                    rest,
+                    x,
+                    y,
+                    z + ((itemType(p.uname) or {}).modelz or 0),
+                    brz,
+                    bnx,
+                    bny,
+                    visible
+                )
+            else
+                staticClear = visible(x, y, z + 0.08)
             end
         end
-        dropAt(player, spot)
-    end, { rate = 5 })
+        if not current(player, p) or getDistanceBetweenPoints3D(px, py, pz, x, y, z) > (p.opts.at and 6 or 5) then
+            return refuse(player, p)
+        end
+        if clear ~= true or not staticClear then
+            if p.reach then
+                p.pose, p.resolving = nil, nil
+                return reachFurther(player, p)
+            end
+            if not p.opts.at and #p.avoid < 4 then
+                p.avoid[#p.avoid + 1] = { x, y }
+                p.pose, p.resolving = nil, nil
+                return search(player, p)
+            end
+            return refuse(player, p)
+        end
+        endSearch(p)
+        p.commit(player, p, x, y, z, rz, nx, ny)
+    end, { rate = 24 })
 
     addEventHandler("onPlayerQuit", root, function()
-        if dropSpotPending[source] then
-            killTimer(dropSpotPending[source])
-            dropSpotPending[source] = nil
+        for _, p in pairs(pendingDrops) do
+            if p.player == source then
+                endSearch(p)
+            end
         end
     end)
 

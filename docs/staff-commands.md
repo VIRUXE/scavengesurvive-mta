@@ -8,10 +8,10 @@ details); bans and warnings write theirs inside the `staff_ban` / `staff_warn` p
 | Level | Upstream name | Commands |
 | --- | --- | --- |
 | 1 | Game Master | `/a`, `/mute`, `/unmute`, `/warn`, `/kick`, `/idlekick`, `/announce` (upstream `/msg`), `/tell <player> <message>` (port-only, partial names), `/clearchat`, `/aliases`, `/serial`, `/history`, `/reports`, `/acmds` |
-| 2 | Moderator | `/duty`, `/goto`, `/get`, `/gotopos`, `/takeback`, `/freeze`, `/unfreeze`, `/ban`, `/unban`, `/banlist`, `/banned`, `/spec`, `/free`, `/nametags`, `/profile`, `/setmotd`, `/deletereports`, `/field`, `/gender` |
-| 3 | Administrator | `/di <radius>` (port-only: delete loose world items around you), `/whitelist`, `/ip`, `/setactive`, `/resetpassword`, `/adminlist`, `/heal [player]` (port-only: full hp, bleeding stopped) |
-| 4 | Lead | `/players`, `/setadmin`, `/restart`, `/sc [type]` (supply crate here), `/wc` (weapons cache here) |
-| 5 | Developer | everything above, `/setskill <skill> <0-1> [player]`, `/knockout <ms> [player]` (0 wakes up); the debug toggles live in the `dev` resource (`/sethp`, `/setfood`, `/setbleed`, `/weather`, `/additem`, `/rr`, `/move`, `/fly`) |
+| 2 | Moderator | `/duty`, `/goto`, `/get`, `/gotopos`, `/tp`, `/takeback`, `/freeze`, `/unfreeze`, `/ban`, `/unban`, `/banlist`, `/banned`, `/spec`, `/free`, `/nametags`, `/profile`, `/setmotd`, `/deletereports`, `/field`, `/gender`, `/replay` |
+| 3 | Administrator | `/di <radius>` (port-only: delete loose world items around you), `/whitelist`, `/ip`, `/setactive`, `/resetpassword`, `/adminlist`, `/heal [player]` (port-only: full hp, bleeding stopped, every wound and the wound infection removed, a knockout ended), `/hunger <0-100> [player]` and `/thirst <0-100> [player]` (port-only: set the food or thirst bar, 100 is full; lowering it on an on-duty player is refused), `/delveh [vehicle id]` (alias `/dv`, port-only: delete a vehicle and its trunk by id, the one you sit in or the nearest within 10 m; the only way a sunk vehicle goes), `/veh` alone (alias `/vehicle`: the vehicle manager window, see below), `/veh <name|model>` (spawn a vehicle in front of you) and `/veh <get|goto|enter|owner|delete|respawn|reset|lock|unlock|removekey|destroy> [vehicle id]` (upstream `/vehicle`; the vehicle by id, the one you sit in or the nearest within 10 m; every action but `owner` and `history` needs duty below Lead (spawning does not); `owner` shows the vehicle's state, `reset` is `respawn`, and respawn refuses while an off-duty player stands by it), plus the port's own `/veh <history|unlockall|eject|flip|repair|refuel|engine|freeze|starter|trunk|glovebox> [vehicle id]`, `/veh <health|fuel> <n> [vehicle id]`, `/veh battery <charge|flat> [vehicle id]` and `/veh colour <a> <b> [vehicle id]` (`/veh help` lists them) |
+| 4 | Lead | `/players`, `/setadmin`, `/restart`, `/sc [type]` (supply crate here), `/wc` (weapons cache here), `/toxic` (where the toxic cloud is), `/toxic here` (form one over you), `/toxic cross [site]` (send one across the map, or over a named offshore site), `/toxic sites` (list the offshore sites), `/toxic stop` (end it), `/wind [heading strength [minutes] | auto]` (show the wind; pin it, heading 0-360 it blows towards, strength 0-1.5, 30 minutes unless given; `auto` lets it drift again) |
+| 5 | Developer | everything above, `/setskill <skill> <0-1> [player]`, `/knockout <ms> [player]` (0 wakes up); the debug toggles live in the `dev` resource (`/sethp`, `/setfood`, `/setbleed`, `/weather` (a window: weather, who, for how long), `/additem` (items with contents, e.g. a Petrol Can, open the picker to choose liquid and amount), `/spawnveh`, `/rr`, `/move`, `/fly`) |
 | 0 | Player | `/report [name|near|killer] [reason]`, `/bug [description]`, `/issues` (level 2 deletes from the open report) |
 
 Durations (`/mute`, `/ban`): a bare number is seconds; `10m`, `2h`, `3d`, `2w`, `1mo` and the full words work;
@@ -26,9 +26,44 @@ built from each command's usage line (`client/panel.lua`): `<...>` is a text fie
 `<player...>` is a text field with a picker of the players online, `[...]` is optional. **Run** sends the line
 through `staffCommandIssued`, which applies the same level gate as chat (`dispatch` in `server/main.lua`), so the
 panel adds no permissions; the replies arrive in the chat box and are echoed in the panel's output box. The list,
-message and input dialogs the commands open (`/acmds`, `/banlist`, `/reports`, `/ban <name>`, `/report`, …) are
+message and input dialogs the commands open (`/banlist`, `/reports`, `/ban <name>`, `/report`, …) are
 CEGUI windows too (`client/dialogs.lua`): a grid list with two buttons, a row's actions in the same window, Enter
 and Escape for the two buttons. Players (level 0) get nothing from the key, as they get nothing from `/acmds`.
+
+`/acmds` has its own window (`client/commands.lua`): the commands of the player's level grouped under a section
+row per level, usage and description in columns, and a filter box that matches name, usage and description.
+Double-clicking a command (or **Open in panel**) opens the staff panel on that command's form.
+
+## Vehicle manager (`/veh`)
+
+`/veh` with no arguments opens a CEGUI window (`client/vehicles.lua`, server half in `server/vehicles.lua`) that
+replaces typing upstream's `/vehicle` subcommands. Level 3 like the command; the server checks level and duty on
+every request, the window itself grants nothing. It asks for the fleet again every 5 s while open, and the answer to
+each action shows on its status line as well as in chat.
+
+- **Fleet**: every world vehicle (id, type, health, fuel, lock, driver, distance, flags), filtered by text, category
+  and state (occupied, locked, wrecked, sunk, off its spawn point, spawned by staff, never used, flat battery, out
+  of fuel) and sorted by distance, id, type, health or fuel. It opens with the vehicle you sit in or the nearest
+  one selected. The selected vehicle's details: health, fuel, lock, whether a key or keypad is fitted (never the
+  codes), engine, battery and starter motor, body damage, armour, tow bar, colours, trunk and glovebox item counts,
+  spawn point, created and last used, position, and the last 30 enter/exit events (`vehicle_events`), which is the
+  port's answer to upstream's `owner`.
+- Buttons, each a `/veh` subcommand: go to, bring, enter (first free seat or a chosen one), eject all, flip upright,
+  to spawn point, spectate driver (`/spec`), lock, unlock, remove key, remove locks (key, chain and keypad), engine
+  on/off, freeze/release, repair fully (not a wreck), fill tank, charge or flatten battery, new starter, mark on map
+  (a blip that stays after the window closes), set health, set fuel, paint (two palette ids), history, open trunk
+  (from within 12 m), open glovebox (from a seat of that vehicle), set on fire and delete. Several rows can be
+  selected (Ctrl or Shift): every action but go to, bring, enter, spectate, engine, history, trunk and glovebox
+  then runs on all of them (at most 60) and is logged once with the count. Set on fire and delete ask first.
+- **Spawn**: every vehicle type (name, type name, model, category, size, tank, trunk) with a filter, and options for
+  fuel (% of the tank), health, colours, locked, how many (1 to 5, in a row to the right) and "put me in the driver
+  seat". Same rules as `/veh <name|model>`: 5 m in front of you, not in interiors, no spawn point.
+- **World**: the fleet's counts (against the cap, by state, by category), mark the Fleet list on the map, fill to
+  cap (Lead), delete all wrecks, delete all sunk vehicles (occupied ones are left), and respawn the whole fleet
+  (Developer, typed confirmation). Each asks first and needs duty below Lead.
+
+Every action logs `staff.actionTaken` and a `staff_actions` row as `veh <sub>`; repairs, battery charges, starter
+renewals and lock removals also log their own `vehicle.*` event in the `vehicles` resource.
 
 ## Rules carried over from upstream
 
@@ -36,8 +71,21 @@ and Escape for the two buttons. Players (level 0) get nothing from the key, as t
 - `/kick` by someone who is not the highest level online becomes a **request** sent to the highest staff online.
 - `staff.max_warnings` (5) warnings = a `staff.warn_ban_hours` (24 h) ban; the counter restarts afterwards.
 - `/takeback [player]` undoes your last `/goto`, `/get` or `/gotopos` (or the last one for that player), up to 20 kept per staff member until they leave.
-- `/goto`, `/get`, `/gotopos`, `/spec` need **duty** unless the actor is level 5. `/tp` is an alias of `/gotopos`
-  (a port addition).
+  A pilot teleported out of an aircraft in flight (on foot, or seated elsewhere) leaves it frozen in the air
+  (`vehicle.airHeld` in `game_log`) instead of letting it fall; `/takeback` seats them in the driver seat again, the
+  engine comes back on and the aircraft is released 10 s later (`vehicles/server/airhold.lua`).
+- `/get` while you are in the air (flying on duty, a helicopter) puts the player, or the car they drive when it goes
+  along, on the ground (or water) under you instead of dropping them from your height (port addition; main world only,
+  needs the server's collision world).
+- `/goto`, `/get`, `/gotopos`, `/tp`, `/spec` need **duty** unless the actor is level 5. `/bring` is an alias of `/get`
+  (port addition).
+- `/tp` (port addition) goes to named places: `/tp` alone opens a list with a search box, `/tp <name>` matches a place by
+  exact name, prefix or substring (an ambiguous or unknown name opens the list with the text in the search box),
+  `/tp <x> <y> <z>` is `/gotopos`. Places come from three sources: landmarks (`staff/shared/data/places.lua`, edited by
+  hand), game spots read from other resources (power sites, puzzle fixtures, ladder bases, zipline starts) and places
+  staff saved with `/tp save <name>` (where you stand, shared by every staff member, table `staff_places`). `/tp del
+  <name>` (or Delete in the list) removes a saved place: its creator, or level 4 and above. Every jump is kept for
+  `/takeback` and logged as `tp`, `tpsave` or `tpdel` in `staff_actions`.
 - Bans record name, IP **and serial** (upstream had no serial field; ADR 0007). `auth` refuses a joining player whose
   name, IP or serial matches an active ban, prints the date / reason / unban lines and kicks after one second.
   Timed bans expire through the `ev_expire_bans` scheduler event and are also filtered by expiry in every query.
@@ -52,9 +100,25 @@ and Escape for the two buttons. Players (level 0) get nothing from the key, as t
 - Mutes cancel `onPlayerChat` and persist on the account (`accounts.muted`, `mute_until`), so a relog does not
   lift them.
 - `/duty` swaps to the upstream duty skin (217 male / 211 female), turns name tags on and sets element data
-  `staff.duty`; `weapons` ignores player hits on a victim with that flag.
+  `staff.duty`; `weapons` ignores player hits on a victim with that flag. `character` fills hp to 100 and stops the
+  bleeding for the whole duty, keeps the character's own hp and bleed (what every save writes meanwhile, so a quit on
+  duty heals nothing) and puts them back when duty ends.
+- Level 4 and above, on duty or not, get a chat line when any player leaves (`Name has left (Quit)`, or the kick/ban
+  reason): the port's counterpart of the join line everyone sees.
 - `/spec` parks the watcher frozen, invisible and without collisions where they stood, follows the target's
-  dimension and interior, and the arrow keys cycle through players; `/free` or `/spec off` returns them.
+  dimension and interior, and the arrow keys cycle through players; `/free` or `/spec off` returns them. While
+  spectating, local chat, `/me` and the local part of voice reach the watched player only (`exports.staff:getSpectateTarget`).
+- `/replay <player|#charId> <from> [<to>|<length>]` rebuilds what one player did in a time range, for the viewer
+  only (resource `replay`, design `docs/superpowers/specs/2026-11-23-replay-design.md`). Times are `2026-11-18 19:15`,
+  `19:15` (today), `-2h` (ago) or a length like `30m`. The viewer's live world items, vehicles and players are hidden on
+  their screen only, and the items, defences and containers are rebuilt as they stood at each second from the `items`
+  history (14 days); the player plays as a ghost from the 5 Hz recorder (`replay_chunk`, 14 days) or, before it existed
+  or where it has a gap, from the 2 s `character_track` trail (marked sparse). Other characters near the trail play as
+  grey ghosts. Events come from `replay_event` (game log lines read by `tools/replay_import_log.py`, `ops/replay/`).
+  A CEGUI window holds play/pause, speed, cameras, skip-idle, go-to-time and the event list; the timeline bar under it
+  scrubs. Keys: Space, `[` `]`, arrows (Shift 10 s), PgUp/PgDn events, C camera, Tab cursor. `/replay stop` ends it and
+  puts the viewer back; `/replay list <player>` shows the recorded ranges. A staff account above the viewer's level
+  is never sent; passcodes and keypad codes are stripped.
 - `/field add <name> <x1 y1 x2 y2 x3 y3 x4 y4 minZ maxZ>` draws a detection field (upstream `detfield*.pwn`): the
   `anticheat` resource logs each player's entry once (`anticheat_field_logs`, server log) and never punishes;
   `/field list`, `/field log <name>` (last 10 entries) and `/field remove <name>`. Adds and removes are

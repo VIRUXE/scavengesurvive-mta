@@ -21,9 +21,9 @@ Other items called Cereal: [Cereal (`Cereal2`)](Cereal-Cereal2).
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 0.3 % |
-| Vehicle trunks, civilian | The trunks of 31 vehicle types (BF Injection, Blista Compact, Bloodring Banger, Clover, Comet and 26 more) | 0.3 % |
-| Supply drop "Food and Medical" | 36 drop points | 1.4 % |
+| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 0.4 % |
+| Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 0.3 % |
+| Supply drop "Food and Medical" | 36 drop points | 1.3 % |
 
 ## Crafting
 
@@ -35,4 +35,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Food and Drink](Food-and-Drink)
+[Food & Drink](Food-and-Drink)

@@ -17,6 +17,7 @@ Defences are the walls, doors and gates players build bases from. There are 11 k
 | Corrugated Metal | 6 | 10 | yes |
 | Crate Door | 5 | 9 | yes |
 | Metal Panel | 5 | 10 | yes |
+| Rusty Corrugated Metal | 5 | 10 | yes |
 | Small Metal Panel | 5 | 11 | yes |
 | Metal Gate | 4 | 10 | yes |
 | Metal Door | 2 | 9 | no |
@@ -27,10 +28,10 @@ Defences are the walls, doors and gates players build bases from. There are 11 k
 ## Building
 
 1. Drop the defence item where you want it.
-2. Stand within 3 m of it, hold a **Screwdriver** to stand it upright (a wall or door) or a **Hammer** to lay it flat (a floor or ramp), and hold `F` on it for about 10 seconds. The [Construction skill](Skills) shortens this. Walking off or swapping tools before the time is up cancels the build.
+2. Stand within 3 m of it facing it with a **Hammer** in hand and press `F`: choose **Build standing up** (a wall or door) or **Build lying flat** (a floor or ramp), then stay put for about 10 seconds. The [Construction skill](Skills) shortens this. Walking off or swapping tools before the time is up cancels the build.
 3. The defence is built (*Defence built*), and the nudge pad opens with a yellow arrow on the defence showing its **front**; see *Nudging into place* below.
 
-Hammer and Screwdriver lay the same item in different poses; once built, a defence stays in that pose until it is moved by a motor.
+Only the Hammer builds defences (upstream used a Screwdriver for walls and a Hammer for floors); once built, a defence stays in that pose until it is moved by a motor.
 
 ## Nudging into place
 
@@ -38,20 +39,22 @@ Right after a defence is built (and after most items are constructed on the grou
 
 - `LALT` (the walk key) shows the mouse; the long button then reads *Move* and hides it again so you can walk.
 - `^`, `v`, `<` and `>` move the item 5 cm per click (hold the button to keep stepping); `L` and `R` turn it 2 degrees.
-- The item never goes further than 1.5 m from where it was built (*Too far from original build position*), and it does not move while anyone, you included, stands within 2.2 m of it (*Cannot move item with players nearby*; the other player is told to stand back). Step back first.
+- A defence never goes further than 3 m from where it was built, any other item 1.5 m (*Too far from original build position*), and it does not move while anyone, you included, stands within 2.2 m of it (*Cannot move item with players nearby*; the other player is told to stand back). Step back first.
 - *Done* or `Enter` finishes (*Tweaking finished*). Dying, getting into a vehicle, clicking the pad from more than 10 m away, dropping or putting away an item, or opening the inventory ends it as well, and the item stays where it is.
 
 On a defence the yellow arrow shows its front: the side from which a Crowbar cannot take it down and a Motor or Keypad cannot be fitted. A Campfire and a Plot Pole open no pad.
 
+A defence you built can be adjusted again later: with a **Hammer** in hand, face it within 2 m, press `F` and choose **Adjust**. The pad opens as it did after building, and the 3 m count from where the defence stands now. Only the character that built it can do this (*Only its builder can adjust this*), never through a wall, and a defence built before builders were recorded cannot be adjusted at all.
+
 ## Taking one down
 
-Hold a **Crowbar** and hold `F` on the defence for 10 seconds. You must stand at its back, the inside: from the front you are told that you can only remove a defence from the inside. The defence goes back to a normal item (and any motor or keypad on it is gone).
+Hold a **Crowbar** and hold `F` on the defence for 10 seconds. You must stand at its back, the inside: from the front you are told that you can only remove a defence from the inside. A defence is never taken down through a wall: with one between you and it you are told a wall is in the way, whoever built it. Two panels laid flat on the same spot can each be pried up. The defence goes back to a normal item (and any motor or keypad on it is gone).
 
 ## Doors and gates
 
-Some defences can be fitted with a **Motor**. Standing at the back, hold the Motor and hold `F` for about 6 seconds: the Motor is used up and the defence now swings between its two poses (standing and lying) whenever someone presses `F` on it. It moves about 1.5 seconds later, and waits while anyone stands within 4 m. Without a Motor, pressing `F` on a built defence does nothing.
+Some defences can be fitted with a **Motor**. Standing at the back, hold the Motor and hold `F` for about 6 seconds: the Motor is used up and the defence now swings between its two poses (standing and lying) whenever someone presses `E` on it, as at every door. It moves about 1.5 seconds later, and waits while anyone stands within 4 m. Without a Motor, pressing `E` on a built defence does nothing.
 
-Defences that take a Motor: Metal Gate, Metal Panel, Small Metal Panel, Crate Door, Corrugated Metal and Ship Door. The Metal Door, Insulated Doorway, Insulated Panel, Wood Ramp and Large Frame cannot.
+Defences that take a Motor: Metal Gate, Metal Panel, Small Metal Panel, Crate Door, Corrugated Metal, Rusty Corrugated Metal and Ship Door. The Metal Door, Insulated Doorway, Insulated Panel, Wood Ramp and Large Frame cannot.
 
 A Motor-fitted defence can then take a [Keypad](Keypads), which locks it behind a 4-digit code.
 

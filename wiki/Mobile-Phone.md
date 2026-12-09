@@ -3,7 +3,7 @@
 
 ![Mobile Phone](images/items/18865_mobilephone1.png)
 
-*Used for crafting.*
+*Used for crafting, press \[F\] with it in hand to detonate a phone bomb synced to it.*
 
 | Property | Value |
 |:--|:--|
@@ -15,9 +15,10 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, police | 52 spawn points: 15 in San Fierro, 11 in Las Venturas, 9 in Los Santos, 9 in Red County, 4 in Bone County, 3 in Flint County, 1 in Tierra Robada | 3.9 % |
-| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 2.4 % |
-| Vehicle trunks, civilian | The trunks of 31 vehicle types (BF Injection, Blista Compact, Bloodring Banger, Clover, Comet and 26 more) | 2.3 % |
+| World loot, police | 52 spawn points: 15 in San Fierro, 11 in Las Venturas, 9 in Los Santos, 9 in Red County, 4 in Bone County, 3 in Flint County, 1 in Tierra Robada | 3.4 % |
+| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 1.2 % |
+| Vehicle trunks, glovebox | Nowhere yet | 7.6 % |
+| Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 2.2 % |
 
 ## Crafting
 

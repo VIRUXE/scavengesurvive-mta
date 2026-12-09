@@ -5,6 +5,7 @@ local M = {}
 M.LIFE_MIN = 60 -- starts a fresh starter motor lasts at least
 M.LIFE_MAX = 400 -- and at most
 M.SPAWN_BAD_CHANCE = 0.02 -- share of spawned vehicles whose starter motor is already dead
+M.SPAWN_MISSING_CHANCE = 0.30 -- share of spawned vehicles with no starter motor at all
 
 -- a fresh starter motor's life, rolled once when it goes in
 function M.freshLife(rng)
@@ -21,7 +22,13 @@ function M.spawnLife(rng)
     return M.freshLife(rng)
 end
 
--- nil (a row from before starter motors were tracked) counts as fresh
+-- whether a newly spawned vehicle's bay has no starter motor (rolled apart from the battery)
+function M.spawnMissing(rng)
+    return (rng or math.random)() < M.SPAWN_MISSING_CHANCE
+end
+
+-- nil (a row from before starter motors were tracked, or a tight motor whose life was never rolled) counts as fresh.
+-- 0 is a dead motor that is still in the bay. An empty slot is a bay state, not a nil life.
 function M.isBad(life)
     return life ~= nil and life <= 0
 end

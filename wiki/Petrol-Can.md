@@ -3,7 +3,7 @@
 
 ![Petrol Can](images/items/1650_petrolcanm.png)
 
-*Use this to refuel vehicles by standing at the front and holding \[F\] refuel petrol can at fuel pumps by holding \[F\] at one.*
+*Use this to refuel vehicles by standing at the front or a side and tapping \[F\], up to 10 L at a time, refill it at a fuel pump with \[F\].*
 
 | Property | Value |
 |:--|:--|
@@ -18,12 +18,12 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 5.1 % |
-| World loot, survivor | 825 spawn points: 227 in San Fierro, 225 in Los Santos, 113 in Las Venturas, 85 in Red County, 77 in Flint County, 66 in Bone County, 32 in Tierra Robada; also the trunks of 9 vehicle types (APC-30, Bandito, Doomride, Freeway, Roadpain and 4 more) | 3.4 % |
-| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 1.8 % |
-| Vehicle trunks, industrial | The trunks of 14 vehicle types (Articulated, Baggage, Bobcat, Boxville, Coastguard and 9 more) | 4.8 % |
-| Vehicle trunks, civilian | The trunks of 31 vehicle types (BF Injection, Blista Compact, Bloodring Banger, Clover, Comet and 26 more) | 1.7 % |
-| Supply drop "Food and Medical" | 36 drop points | 4.7 % |
+| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 3.5 % |
+| World loot, survivor | 825 spawn points: 227 in San Fierro, 225 in Los Santos, 113 in Las Venturas, 85 in Red County, 77 in Flint County, 66 in Bone County, 32 in Tierra Robada; also the trunks of 22 vehicle types (APC-30, Bandito, Berkley RC Van, Doomride, Freeway and 17 more) | 2.7 % |
+| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 1.3 % |
+| Vehicle trunks, industrial | The trunks of 39 vehicle types (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A and 34 more) | 4.5 % |
+| Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 1.7 % |
+| Supply drop "Food and Medical" | 36 drop points | 4.2 % |
 
 ## Crafting
 
@@ -35,4 +35,4 @@ Worth 2 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Campfire & BBQ](Campfire-and-BBQ), [Combining](Combining), [Explosives](Explosives), [Food and Drink](Food-and-Drink), [Fuel](Fuel), [Furniture](Furniture), [Machines](Machines), [Melee Weapons](Melee-Weapons), [Vehicle Armour](Vehicle-Armour)
+[Campfire & BBQ](Campfire-and-BBQ), [Combining](Combining), [Explosives](Explosives), [Food & Drink](Food-and-Drink), [Fuel](Fuel), [Furniture](Furniture), [Getting Started](Getting-Started), [Machines](Machines), [Melee Weapons](Melee-Weapons)

@@ -15,3 +15,19 @@ tools/blender/*
 
 .cache/
 tools/trailer_shells/build/
+tools/marquis_cabin/build/
+tools/hunter_hd/build/
+
+# live snapshot written by the dashboard resource
+resources/\[scavengesurvive\]/dashboard/live.json
+
+# the player wiki staged and built by tools/wiki_site.py
+/build/
+
+# the /recipes window as data for the Discord bot, written by the crafting resource
+resources/\[scavengesurvive\]/crafting/recipes.json
+
+# scratch textures (ChatGPT redraws etc.), not part of the repo
+/textures/
+# written by the toxic resource on the server (its terrain grid)
+resources/\[scavengesurvive\]/toxic/terrain.bin

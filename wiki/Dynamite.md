@@ -3,22 +3,34 @@
 
 ![Dynamite](images/items/1654_dynamite.png)
 
-*This item has no use yet.*
+*Press \[F\] to light the fuse and drop it, it explodes 5 seconds later; three sticks and a Screwdriver at a Workbench make a TNT.*
 
 | Property | Value |
 |:--|:--|
 | Size | 2 |
-| Category | Other item |
+| Category | Explosive |
 | Hit points | 2 |
+| Charge | Small |
+| Trigger | Timed |
+| Blast radius | 3 m |
 
 ## Where to find it
 
-Not found as loot.
+| Source | Where | Share of the table |
+|:--|:--|--:|
+| World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 0.9 % |
+| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 0.3 % |
 
 ## Crafting
 
-No recipe makes or uses it.
+**Used in**
+
+- [TNT](TNT) (3 used up)
 
 ## Scrap
 
 Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
+
+## See also
+
+[Explosives](Explosives)

@@ -42,4 +42,4 @@ Notes:
 
 ## Taking things down
 
-Hold a Crowbar and press `F` next to a built item (or use `/craft` with the Crowbar in hand). After the takedown time shown above the item is dismantled and every part that was used up building it drops nearby; parts marked *kept* never left their owner. A Campfire and a key copy have no takedown. Takedown time is also shortened by skill.
+Hold a Crowbar and press `F` next to a built item (or use `/craft` with the Crowbar in hand). After the takedown time shown above the item is dismantled and every part that was used up building it drops nearby; parts marked *kept* never left their owner. A Campfire and a key copy have no takedown. Takedown time is also shortened by skill. A Workbench or a Locker is taken down only when it is empty: with anything inside, the Crowbar's `F` opens it instead, so you can take things out or put the Crowbar away in it. Other boxes and crates are never taken apart; the Crowbar's `F` opens them like any item in hand (and forces a locked crate's hasp).

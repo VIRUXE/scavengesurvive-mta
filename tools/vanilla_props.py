@@ -24,7 +24,13 @@ FILES = ROOT / "resources" / "[scavengesurvive]" / "prop_models" / "files"
 # name: port id, vanilla dff in gta3.img, its TXD (path under models/), draw distance
 COPIES = [
     {"name": "wheel", "id": 20222, "dff": "wheel_sr1.dff", "txd": "generic/vehicle.txd", "dist": 80},
+    # The radios that keep GTA's own mesh. `hd` names the textures redrawn at a higher resolution on the stock layout
+    # (tools/data/carry_gear_hd/<texture>.png); the TXD holds only those, and the stock models (363, 330) keep their
+    # look for whatever else uses them.
+    {"name": "field_radio", "id": 20336, "dff": "satchel.dff", "hd": ["satchelcharge"], "dist": 60},
+    {"name": "sat_phone", "id": 20337, "dff": "cellphone.dff", "hd": ["sa_cellphone"], "dist": 40},
 ]
+HD_SOURCE = ROOT / "tools" / "data" / "carry_gear_hd"
 
 
 def geometry_bounds(dff: bytes) -> tuple[tuple[float, float, float], tuple[float, float, float]]:
@@ -85,9 +91,31 @@ def main(argv=None) -> int:
     index = read_img_index(img)
     for c in COPIES:
         dff = read_img_entry(img, index[c["dff"]])
-        txd_src = (gta / "models" / c["txd"]).read_bytes()
         (FILES / f"{c['name']}.dff").write_bytes(dff)
-        (FILES / f"{c['name']}.txd").write_bytes(trim_txd(txd_src, dff_strings(dff)))
+        if c.get("hd"):
+            from PIL import Image
+
+            from tools.make_vending import write_txd
+            from tools.wheel_hd import native_dxt1
+
+            used = {s.lower() for s in dff_strings(dff)}
+            missing = [t for t in c["hd"] if t.lower() not in used]
+            if missing:
+                print(f"vanilla_props: {c['dff']} does not use {missing}", file=sys.stderr)
+                return 1
+            natives = []
+            for tex in c["hd"]:
+                with Image.open(HD_SOURCE / f"{tex}.png") as image:
+                    natives.append(native_dxt1(tex, image.convert("RGB")))
+            write_txd(FILES / f"{c['name']}.txd", natives)
+        else:
+            txd_src = (gta / "models" / c["txd"]).read_bytes()
+            (FILES / f"{c['name']}.txd").write_bytes(trim_txd(txd_src, dff_strings(dff)))
+        if c["name"] == "wheel":
+            from tools.wheel_hd import SOURCE, build
+
+            if (SOURCE / "wheel").is_dir():
+                build("wheel")
         lo, hi = geometry_bounds(dff)
         (FILES / f"{c['name']}.col").write_bytes(box_col(c["name"], lo, hi))
         print(f"vanilla_props: {c['name']} ({c['id']}) from {c['dff']}, bounds {lo} .. {hi}")

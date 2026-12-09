@@ -6,9 +6,11 @@ Three machines turn junk into useful material: the Scrap Machine, the Refining M
 
 | Machine | Takes | Makes |
 |:--|:--|:--|
-| ![Scrap Machine](images/items/920_y_generator.png) **Scrap Machine** | Almost anything; items without a scrap value are destroyed | Scrap Metal, one piece per point of scrap value (at most 11 per cook) |
+| ![Scrap Machine](images/items/20330_scrap_machine.png) **Scrap Machine** | Almost anything; items without a scrap value are destroyed | Scrap Metal, one piece per point of scrap value (at most 11 per cook) |
 | ![Refining Machine](images/items/943_generator_low.png) **Refining Machine** | Scrap Metal only | One Refined Metal per Scrap Metal |
 | ![Water Purifier](images/items/958_cj_chip_maker.png) **Water Purifier** | Bottles of sea water only; nothing fills a bottle with sea water today, so it stands idle | A bottle of clean water for every bottle, with the same amount |
+
+The Scrap Machine is a skid-mounted shredder you can tell from the Generator at a glance: a hazard-striped hopper over two toothed shafts, the Motor and the fuel cylinder on one side with the exhaust stack behind them, and the control box above the chute and tray at the front. Its smoke rises from the stack while it cooks.
 
 ## Where to find one
 

@@ -28,4 +28,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Clothes and Hats](Clothes-and-Hats)
+[Clothes & Hats](Clothes-and-Hats)

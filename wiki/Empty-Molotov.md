@@ -13,7 +13,9 @@
 
 ## Where to find it
 
-Not found as loot.
+| Source | Where | Share of the table |
+|:--|:--|--:|
+| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 0.2 % |
 
 - Crafted, see below.
 
@@ -29,4 +31,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Combining](Combining), [Explosives](Explosives), [Food and Drink](Food-and-Drink), [Fuel](Fuel)
+[Combining](Combining), [Explosives](Explosives), [Food & Drink](Food-and-Drink), [Fuel](Fuel)

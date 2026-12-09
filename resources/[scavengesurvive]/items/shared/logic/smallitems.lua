@@ -63,10 +63,97 @@ function M.codeLabel(name, data)
     return digit and (name .. " (" .. digit .. ")") or name
 end
 
--- A Lock and Chain (upstream locksmith.pwn SetItemNameExtra): "(Cut)" once combined with a Locksmith Kit, else
--- "(Uncut)"
+-- A Padlock or a Lock and Chain (upstream locksmith.pwn SetItemNameExtra): "(Keyed)" once a Locksmith Kit has cut a
+-- key to its padlock (data.code), else "(No key)"
 function M.lockLabel(name, data)
-    return name .. " (" .. (tonumber(unwrap(data).cut) == 1 and tr("Cut") or tr("Uncut")) .. ")"
+    local code = tonumber(unwrap(data).code)
+    return name .. " (" .. ((code and code ~= 0) and tr("Keyed") or tr("No key")) .. ")"
+end
+
+-- A Combination Padlock (data { combo = "0427", shut = 1, dials = "5831" }): its code, four digits as a string, or
+-- nil; whether it is shut; the digits its dials stand at (the code when nobody has turned them). A Combination Lock
+-- and Chain carries its padlock's combo.
+local function fourDigits(v)
+    v = v ~= nil and tostring(v) or nil
+    return v and v:match("^%d%d%d%d$") or nil
+end
+
+function M.comboCode(data)
+    return fourDigits(unwrap(data).combo)
+end
+
+function M.comboShut(data)
+    local shut = unwrap(data).shut
+    return shut == true or tonumber(shut) == 1
+end
+
+function M.comboDials(data)
+    return fourDigits(unwrap(data).dials) or M.comboCode(data)
+end
+
+M.fourDigits = fourDigits
+
+-- An item's data as a client may see it, a copy (the server keeps the real one). Every path that sends item data
+-- to a client (world sync, inventory, containers, the hand, the gear) goes through here, because a modified client
+-- reads everything it is sent:
+--   passcode  a built defence's keypad code: dropped; the defence keeps `locked` (whether one is set);
+--   combo     a Combination Padlock's (or Lock and Chain's) code: dropped, the client never has it (comboShut reads
+--             `shut`; the close-up gets its dials from comboPadlockOpened);
+--   dials     where those dials stand: dropped, a padlock shut without turning them still shows its code;
+--   code      a key's or a keyed padlock's cut code: 1 when cut, which is all lockLabel and keyLabel read.
+local function clientValue(k, v)
+    if k == "passcode" or k == "combo" or k == "dials" then
+        return nil
+    end
+    if k == "code" then
+        local n = tonumber(v)
+        return n and (n ~= 0 and 1 or 0) or nil
+    end
+    if type(v) ~= "table" then
+        return v
+    end
+    local out = {}
+    for ck, cv in pairs(v) do
+        out[ck] = clientValue(ck, cv)
+    end
+    if k == "defence" and v.passcode ~= nil then
+        local p = tostring(v.passcode)
+        out.locked = p ~= "" and p ~= "0" and p ~= "0000"
+    end
+    return out
+end
+
+function M.clientData(data)
+    if type(data) ~= "table" then
+        return data
+    end
+    return clientValue(nil, data)
+end
+
+-- an item ({ id, uname, hp, data, ... }) as a client may see it: a shallow copy with clientData; false stays false
+function M.clientItem(item)
+    if type(item) ~= "table" then
+        return item
+    end
+    local out = {}
+    for k, v in pairs(item) do
+        out[k] = v
+    end
+    out.data = M.clientData(item.data)
+    return out
+end
+M.COMBO_SHUT_MODEL = 20263 -- prop_models combo_padlock_shut (the item's own model is the padlock open)
+
+-- A bin bag torn open (server/spill.lua, container_spill marks its data torn = 1) draws its torn twin of prop_models
+M.TORN_BAG_MODELS = { BinBag = 20323, RubbishBag = 20324, TrashBag = 20325 }
+
+function M.tornBagModel(uname, data)
+    return type(data) == "table" and tonumber(data.torn) == 1 and M.TORN_BAG_MODELS[uname] or nil
+end
+
+-- "Combination Padlock (Unlocked)" / "(Locked)"
+function M.comboLabel(name, data)
+    return name .. " (" .. (M.comboShut(data) and tr("Locked") or tr("Unlocked")) .. ")"
 end
 
 -- A vehicle key: "Car Key", "Truck Key", "Trailer Key"... from the model it was cut for (data.model);
@@ -82,13 +169,17 @@ M.KEY_KINDS = {
     plane = "Plane Key",
 }
 M.TRAILER_KEY = "Trailer Key"
+M.PADLOCK_KEY = "Padlock Key"
 -- lang:end
 
+-- ...and a key cut to a padlock has a code but no vehicle model: "Padlock Key"
 function M.keyLabel(name, data, typeByModel)
-    local model = tonumber(unwrap(data).model)
-    local vt = model and typeByModel(model)
+    local d = unwrap(data)
+    local model = tonumber(d.model)
+    local vt = model and model ~= 0 and typeByModel(model)
     if not vt then
-        return name
+        local code = tonumber(d.code)
+        return (code and code ~= 0 and not (model and model ~= 0)) and tr(M.PADLOCK_KEY) or name
     end
     local kind = vt.trailer and M.TRAILER_KEY or M.KEY_KINDS[vt.category]
     return kind and tr(kind) or name
@@ -133,7 +224,8 @@ end
 -- has a level rolled from its id (15..100), so it is the same every time it is looked at and never drains lying about
 function M.carBatteryCharge(itemId, data)
     local stored = tonumber(unwrap(data).charge)
-    if stored then
+    -- 0 is a flat battery and must stay flat; only a missing charge rolls one
+    if stored ~= nil then
         return math.max(0, math.min(100, stored))
     end
     local s = (math.floor(tonumber(itemId) or 0) * 2654435761) % 2147483647
@@ -146,7 +238,30 @@ function M.hasCarBatteryCharge(data)
     return tonumber(unwrap(data).charge) ~= nil
 end
 
-function M.carBatteryLabel(name, charge)
+-- Car Battery capacity in amp-hours (vehicles/shared/logic/battery.lua: the same list and default). A loot battery
+-- without one has it rolled from its id like its charge; data with a charge but no capacity is the default size.
+M.CAR_BATTERY_CAPACITIES = { 35, 40, 45, 45, 55, 55, 60, 60, 70, 80, 95 }
+M.CAR_BATTERY_DEFAULT_CAPACITY = 60
+function M.carBatteryCapacity(itemId, data)
+    local d = unwrap(data)
+    local stored = tonumber(d.capacity)
+    if stored and stored > 0 then
+        return stored
+    end
+    if tonumber(d.charge) ~= nil then
+        return M.CAR_BATTERY_DEFAULT_CAPACITY
+    end
+    local s = (math.floor(tonumber(itemId) or 0) * 40503 + 12345) % 2147483647
+    s = (16807 * (s + 1)) % 2147483647
+    s = (16807 * s) % 2147483647
+    local list = M.CAR_BATTERY_CAPACITIES
+    return list[math.floor((s - 1) / 2147483646 * #list) + 1]
+end
+
+function M.carBatteryLabel(name, charge, capacity)
+    if capacity then
+        return string.format("%s %dAh (%d%%)", name, capacity, math.floor(charge + 0.5))
+    end
     return string.format("%s (%d%%)", name, math.floor(charge + 0.5))
 end
 
@@ -157,6 +272,44 @@ end
 
 function M.stunLabel(name, data)
     return name .. " (" .. (M.isCharged(data) and tr("Charged") or tr("Uncharged")) .. ")"
+end
+
+-- Electronic Lock Pick Kit: item data { charges = n }, none is a new kit (lockpick server CHARGES, one per lock
+-- tried). A Tool Battery (data { charge = 0 .. 3 }, none is a full one) lying in reach charges it: the battery is
+-- used up and gives its share of a full kit, rounded.
+M.LOCKPICK_UNAME = "LockBreaker"
+M.LOCKPICK_CHARGES = 5
+M.TOOL_BATTERY_UNAME = "ToolBattery"
+M.TOOL_BATTERY_CHARGES = 3
+
+function M.lockpickCharges(data)
+    local n = tonumber(unwrap(data).charges)
+    return n == nil and M.LOCKPICK_CHARGES or math.max(0, math.min(M.LOCKPICK_CHARGES, math.floor(n)))
+end
+
+-- "Electronic Lock Pick Kit (3/5)"
+function M.lockpickLabel(name, data)
+    return string.format("%s (%d/%d)", name, M.lockpickCharges(data), M.LOCKPICK_CHARGES)
+end
+
+-- The kit's next data once the battery is in it, and the charges it now holds; or false and the toast code.
+function M.lockpickRecharge(kitData, batteryData)
+    local have = M.lockpickCharges(kitData)
+    if have >= M.LOCKPICK_CHARGES then
+        return false, "LOCKPICKFULL"
+    end
+    local raw = tonumber(unwrap(batteryData).charge)
+    local charge = raw == nil and M.TOOL_BATTERY_CHARGES or math.max(0, math.min(M.TOOL_BATTERY_CHARGES, raw))
+    local gain = math.floor(charge / M.TOOL_BATTERY_CHARGES * M.LOCKPICK_CHARGES + 0.5)
+    if gain <= 0 then
+        return false, "GOGGLES_TOOL_FLAT"
+    end
+    local nextData = {}
+    for k, v in pairs(unwrap(kitData)) do
+        nextData[k] = v
+    end
+    nextData.charges = math.min(M.LOCKPICK_CHARGES, have + gain)
+    return nextData, nextData.charges
 end
 
 -- Pouring petrol from a can (its liquid data, items/shared/logic/liquids.lua) into an empty Molotov:

@@ -2,9 +2,9 @@
 
 ![Explosives around a crate: the TNT, IED and EMP variants and a Molotov](images/scenes/explosives.png)
 
-![Timed TNT](images/items/1252_barrelexpos.png) ![Proximity TNT](images/items/1576_drug_orange.png) ![IED](images/items/2033_cj_sawnoff2.png) ![EMP](images/items/343_teargas.png) ![Molotov](images/items/344_molotov.png) ![Petrol Bomb](images/items/1650_petrolcanm.png)
+![Timed TNT](images/items/20284_tnt_timer.png) ![Proximity TNT](images/items/20286_tnt_prox.png) ![IED](images/items/20273_ied.png) ![EMP](images/items/343_teargas.png) ![Molotov](images/items/344_molotov.png) ![Petrol Bomb](images/items/1650_petrolcanm.png)
 
-There are 12 charges: three kinds of explosion (TNT, IED and EMP) times four triggers (timed, proximity, trip mine and phone remote). They are crafted at a [Workbench](Workbench) with a Screwdriver.
+There are 12 charges: three kinds of explosion (TNT, IED and EMP) times four triggers (timed, proximity, trip mine and phone remote). They are crafted at a [Workbench](Workbench) with a Screwdriver. A stick of [Dynamite](Dynamite) is a thirteenth, found ready-made as loot: a small charge on a timed fuse, and three sticks with a Screwdriver at a Workbench make a TNT.
 
 ## Charges
 
@@ -21,6 +21,7 @@ Players near a blast are wounded in the torso or a leg and are usually knocked o
 |:--|:--|:--|--:|--:|
 | Timed TNT | Medium | Timed | 8 m | 2 |
 | Proximity TNT | Medium | Proximity | 8 m | 2 |
+| Dynamite | Small | Timed | 3 m | 2 |
 | Phone Remote TNT | Medium | Radio | 8 m | 2 |
 | Trip Mine TNT | Medium | Motion | 8 m | 2 |
 | Timed IED | Small | Timed | 3 m | 2 |
@@ -52,6 +53,8 @@ TNT and IED recipes pair the charge material (TNT, or an IED made at the Workben
 ## Molotov
 
 A throwable fire bomb. Combine a Bottle with a Dirty Bandage to make an Empty Molotov. Drop it, then hold a Petrol Can with petrol in it and press `F` at the bottle: 0.5 litres are poured in and it becomes a Molotov. Pick it up and throw it. Fire costs health but does not open bleeding wounds. See [Fuel](Fuel) for filling a Petrol Can.
+
+A Molotov, like a [Grenade](Grenade), [Teargas](Teargas) or [Remote Bomb](Remote-Bomb), is thrown once: the throw uses the item up and leaves your hands empty.
 
 ## Petrol Bomb
 

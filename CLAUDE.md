@@ -1,6 +1,8 @@
 # scavengesurvive-mta — conventions
 
-Scavenge & Survive ported to MTA:SA 1.6 (Lua 5.1) with MariaDB 13.1.1+ (`item_create_many` uses `JSON_TABLE ... FORMAT JSON`). Design spec:
+Scavenge & Survive ported to MTA:SA 1.6 (Lua 5.1) with MariaDB 13.1.1+ (`item_create_many` uses `JSON_TABLE ... FORMAT JSON`);
+production and the dev box run 13.2.0 outside packages (`docs/runbooks/upgrade-mariadb.md`), so keep the schema
+13.1-compatible unless a commit deliberately adopts 13.2-only syntax. Design spec:
 `docs/superpowers/specs/2026-09-27-scavengesurvive-mta-port-design.md` (Appendix A = upstream behaviour, Appendix B = verified MTA facts).
 
 ## Layout
@@ -18,16 +20,30 @@ Scavenge & Survive ported to MTA:SA 1.6 (Lua 5.1) with MariaDB 13.1.1+ (`item_cr
   edited since, so running it reverts those edits (item names, settings, loot, translations). A change to an item type,
   loot row, map object or translation is a hand edit to the file in `data/generated/`, `sql/seed/` or `maps/`, never a
   change to the converter followed by a regen. `tools/convert/__main__.py` refuses to run.
-- `site/` is the public website (GitHub Pages, `https://viruxe.github.io/scavengesurvive-mta/`): plain HTML, CSS and JS, no build step,
-  deployed by `.github/workflows/pages.yml` on every push to `main`. Images are WebP copies made by `python -m tools.site_assets`
+- `site/` is the public website (`https://www.scavengesurvive-reborn.com`, DNS at Cloudflare, nginx on juniper): plain HTML, CSS
+  and JS, no build step, rsynced to juniper by `.github/workflows/pages.yml` on every push to `main` (the old GitHub Pages
+  URL only redirects; `docs/runbooks/website-hosting.md`). `discord.scavengesurvive-reborn.com` redirects to the Discord invite. Images are WebP copies made by `python -m tools.site_assets`
   from `docs/images` (never link the site into `docs/` or the wiki). Texts are English in the HTML with `data-i18n` keys;
   `site/lang/pt.json` holds the Portuguese, `python -m tools.site_i18n` reports what a language lacks (`--dump` prints the
   English). `site/data/changes.json` is the census of differences from upstream (every entry with its source), `placeholders.json`
   the screenshots, renders and films still to be made (`site/PLACEHOLDERS.md` has the briefs; set `file` to fill one),
-  `servers.json` the server list. A feature that lands also lands as a `changes.json` entry.
-- `wiki/` is the source of the GitHub wiki (one `.md` per page, GitHub-wiki link syntax): the same workflow mirrors it to the wiki
-  repository on push and leaves the wiki's `images/` alone, so edit pages here, never in the wiki UI. `python -m tools.wiki_tables`
-  regenerates the data tables and item pages into it. `<!-- shot:<id> -->` markers are screenshot slots sharing ids with the site.
+  `servers.json` the server list.
+- `wiki/` is the source of the player wiki at `https://wiki.scavengesurvive-reborn.com` (one `.md` per page, links by page
+  name `[Fuel](Fuel)`, pictures `images/<path>` = `docs/images/<path>` with `images/items/` = `docs/images/items/all/`,
+  navigation from `_Sidebar.md`): `python -m tools.wiki_site [--serve]` builds it with MkDocs Material (`wiki-site/`,
+  pinned in `wiki-site/requirements.txt`) and the same workflow deploys it to juniper. `<Page>.pt.md` is a page's
+  Portuguese, served under `/pt/` (an untranslated page shows the English). The GitHub wiki only holds stubs pointing
+  there. `python -m tools.wiki_tables` regenerates the data tables and item pages into it, in both languages (its own
+  texts translated by hand in `tools/wiki_lang.py`). A `<div class="wiki-map">` of `<button data-layer data-src
+  data-caption>` lines becomes the zoomable map explorer (`wiki-site/assets/wiki.js`, World & Zones). `<!-- shot:<id> -->` markers are screenshot slots sharing ids with the site.
+- **Every new feature, and every fix to behaviour inherited from upstream, updates the wiki and the website in the same
+  change**, unasked: a `site/data/changes.json` entry (English and Portuguese), the hand-written wiki topic page it
+  belongs to (e.g. `wiki/Explosives.md`), and `python -m tools.wiki_tables` for the generated tables and item pages.
+- **Every change to how items work keeps the in-game `/recipes` window (`crafting/client/recipes.lua`) true**: it lists
+  the recipes of `crafting/shared/logic/craft.lua` by itself, but anything made another way (machines, cooking,
+  gathering) is a hand-written entry behind `exports.items:getProductionRecipes()` (`items/client/main.lua`), its steps
+  and notes are texts to reword when the mechanic changes, and an item new to it needs its picture
+  (`python -m tools.recipe_icons`).
 - No tests: the project has none and none are ever to be created (user decision 2026-10-31).
 - `ops/` (dev Loki + Grafana compose, dashboards, alert rules), `docs/runbooks/` (operations), `docs/staff-commands.md` (staff parity table), `docs/reviews/<date>-*.md` (live checks).
 
@@ -43,15 +59,16 @@ Scavenge & Survive ported to MTA:SA 1.6 (Lua 5.1) with MariaDB 13.1.1+ (`item_cr
   (never hand-edit it); one-off data fixes run directly, no file (`docs/runbooks/change-database-schema.md`).
 - DDL on a system-versioned table (`accounts`, `items`, `bans`) runs `SET SESSION system_versioning_alter_history = KEEP;`
   first in the same session (MariaDB error 4119 otherwise).
-- Logging: the game log goes to Loki through the `logs` resource (`docs/runbooks/logging-loki.md`, design in
-  `docs/superpowers/specs/2026-11-04-logging-loki-design.md`). `local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()`,
+- Logging: the game log goes to MariaDB through the `logs` resource: every `log.event` lands in `game_log` (at, kind,
+  account, character, vehicle and item ids, `data` JSON; pruned after 90 days), seat changes in `vehicle_events`, every
+  deleted vehicle row in `vehicle_removals`. Loki is not used: investigate prod from these tables, never from Loki. `local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()`,
   then `log.event("<domain>.<pastTenseVerb>", { player = player, item_id = id, ... }, level)`; a player element in
   `player`/`attacker`/`victim`/`killer`/`to`/`actor`/`target` is expanded to name + account and character ids. Any
   server-side change a player can dispute (items created, moved, destroyed or traded, deaths, defences, vehicles, account
   actions) logs one event with the ids involved; a refused action logs `ok = false` and the `code`. Fields are flat and
   snake_case, nothing per frame or per tick (batches log a count), and never a password, keypad code or token.
   `serial` and `ip` only in `session.*`. `util.log` stays for free-text diagnostics; a fact a dashboard counts gets a kind.
-  Only `logs` calls `fetchRemote`.
+  Only `chat` (the local translator, `ops/translator`) calls `fetchRemote`.
 - Staff tooling lives in the `staff` resource (levels from `accounts.admin_level`, every action in `staff_actions`); a
   new privileged command goes through `ctx.command({ name, level, fn })` there, never into `dev`. Bans are MariaDB rows
   enforced by `auth` on join; never `banPlayer`/`addBan`.
@@ -70,8 +87,15 @@ Scavenge & Survive ported to MTA:SA 1.6 (Lua 5.1) with MariaDB 13.1.1+ (`item_cr
 - Client never calls `setElementData`. Server-set element data uses `"deny"`. `elementdata_whitelisted=1`.
 - Pure logic lives in `shared/logic/*.lua` and never calls MTA functions at file scope.
 - No global tables used as static classes or singletons for a resource's state (`Maps = { stats = {}, … }`, `Character.byPlayer`): new code keeps state in file-local tables or closures, returns a module table, and passes state as arguments. The older `Character`/`Items`/`UI` globals are converted when their resource is reworked, not in passing.
+- The server runs a patched `deathmatch` module (server-side buildings: join send, resource ownership, getters), built
+  per server build number from `server-config/mta-patches/` (`docs/runbooks/patched-mta-server.md`); an MTA server update
+  needs a rebuild first.
 - Never call `engineSetPoolCapacity("building", …)`: MTA grows the building pool on demand, and re-applying a capacity on a resource restart shrank a pool in use and crashed the client (2026-10-22).
 - Style: `stylua` and `luacheck` clean before every commit. Conventional commits (`feat(items): …`).
+- A DFF's frame names stay under 24 characters and never hold `_dam`: GTA keeps 23 characters and loads a (cut) name
+  ending in `_dam` as a damaged part, which on a model from `engineRequestModel` corrupts the client's heap (the
+  2026-11 crashes). A tool that exports DFFs names its objects accordingly, and `python -m tools.dff_qa` is clean before
+  every commit that adds or rebuilds a model.
 - Git: commit straight to `main`; never create a branch unless asked. On prod the resources are a symlink into this
   clone, so switching branches there swaps the files the live server runs.
 - Never commit `server-config/local.settings.xml` (holds the DB password).
@@ -102,12 +126,13 @@ Scavenge & Survive ported to MTA:SA 1.6 (Lua 5.1) with MariaDB 13.1.1+ (`item_cr
 ## Commands
 
 - `pwsh tools/setup-dev.ps1` — hererocks Lua 5.1 + luacheck, stylua, Python deps.
-- `.lua/bin/luacheck.bat resources` · `stylua --check resources`
+- `.lua/bin/luacheck.bat resources` · `stylua --check resources` · `python -m tools.dff_qa` (frame names of every DFF)
 - `python -m tools.site_assets` (WebP assets for `site/`) · `python -m tools.site_i18n` (translation coverage) · `python -m tools.wiki_tables` (wiki tables and item pages into `wiki/`)
 - `pwsh server-config/run-local.ps1` — create DB, apply `sql/schema.sql` and seeds, link resources into the MTA server, start it.
 - `pwsh server-config/rcon.ps1 <command>` — drive the running server over its HTTP port (`help`, `players`, `rr items`,
   `cmd <player> additem M9Pistol`, `key <player> interact|inventory|arrow_d|enter|escape`, `lua return …`, `clua <player> <code>` (runs on that client, read the result with `chat`),
   `screenshot <player> [w h]`, `chat <player> [n|clear]` (last chat lines that client received; screenshots omit the chat box),
   `studio <player> [front|back|left|right|threequarter|top|face|hands|yaw dist height|off]`
-  puts the ped alone on a chroma-green set for screenshots, see `docs/dev-studio.md`). MTA has no RCON; this is the `dev` resource's
+  puts the ped alone on a chroma-green set for screenshots, `studio <player> model <id>[@rx/ry/rz][,<id>...] [cam]` object
+  models instead of the ped, see `docs/dev-studio.md`). MTA has no RCON; this is the `dev` resource's
   HTTP export. Verify MTA API names with the `mta-wiki` MCP (e.g. it is `takePlayerScreenShot`, capital S).

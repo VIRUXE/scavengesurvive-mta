@@ -1,6 +1,7 @@
--- Client half of staff: the CEGUI dialogs the server opens (client/dialogs.lua) and the staff panel
--- (client/panel.lua), the spectate banner with arrow-key cycling, and name tags over players when the server
--- turns them on. This resource shows the cursor itself while one of its windows is open.
+-- Client half of staff: the CEGUI dialogs the server opens (client/dialogs.lua), the staff panel
+-- (client/panel.lua), the command reference (client/commands.lua) and the vehicle manager (client/vehicles.lua), the spectate banner with arrow-key
+-- cycling, and name tags over players when the server turns them on. This resource shows the cursor itself
+-- while one of its windows is open.
 local function loadFile(path)
     local f = fileOpen(path, true)
     local src = fileRead(f, fileGetSize(f))
@@ -33,9 +34,12 @@ function ctx.cursor(delta)
 end
 local dialogs = loadFile("client/dialogs.lua")(ctx)
 local panel = loadFile("client/panel.lua")(ctx)
+ctx.panel = panel
+local commands = loadFile("client/commands.lua")(ctx)
+local vehicles = loadFile("client/vehicles.lua")(ctx)
 
-addEventHandler("staffListOpened", root, function(key, title, rows, buttons)
-    dialogs.listOpen(key, title, rows, buttons)
+addEventHandler("staffListOpened", root, function(key, title, rows, buttons, opts)
+    dialogs.listOpen(key, title, rows, buttons, opts)
 end)
 
 addEventHandler("staffListDismissed", root, function()
@@ -46,9 +50,14 @@ addEventHandler("staffDialogOpened", root, function(key, style, title, body, lef
     dialogs.dialogOpen(key, style, title, body, left, right)
 end)
 
--- Escape answers the open dialog or closes the list, then the panel; swallowed so the main menu stays shut.
+-- Escape answers the open dialog or closes the list, then the command reference, the vehicle manager, then the
+-- panel; swallowed so the main menu stays shut.
 addEventHandler("onClientKey", root, function(button, press)
-    if press and button == "escape" and (dialogs.escape() or panel.escape()) then
+    if
+        press
+        and button == "escape"
+        and (dialogs.escape() or commands.escape() or vehicles.escape() or panel.escape())
+    then
         cancelEvent()
     end
 end)
@@ -123,6 +132,11 @@ addEventHandler("spectateChanged", root, function(target)
     end
 end)
 
+-- after a restart the server holds this player's duty and spectate state; ask for what the client shows of it
+addEventHandler("onClientResourceStart", resourceRoot, function()
+    triggerServerEvent("staffStateRequested", localPlayer)
+end)
+
 addEventHandler("nametagsChanged", root, function(flag)
     nametags = flag == true
 end)
@@ -144,8 +158,7 @@ local function drawNametags()
                 local sx, sy = getScreenFromWorldPosition(x, y, z + 0.35, 0.06)
                 if sx then
                     local scale = math.max(0.8, 1.6 - dist / 120)
-                    local hp = math.floor(getElementHealth(p))
-                    local text = string.format("%s  %d%%  %dm", getPlayerName(p), hp, dist)
+                    local text = string.format("%s  %dm", getPlayerName(p), dist)
                     shadowText(text, sx, sy, tocolor(255, 255, 0, 255), scale, "default-bold")
                 end
             end
@@ -219,6 +232,125 @@ local function drawGhosts()
     end
 end
 
+-- Duty ESP: every player's position as pushed by server/esp.lua. A marker and label on screen, an edge arrow when the
+-- player is off screen. Streamed-in players use their live bone position, the rest the last snapshot.
+local esp, espHinted = {}, false
+
+addEventHandler("staffEspChanged", root, function(list)
+    esp = type(list) == "table" and list or {}
+    if #esp > 0 and not espHinted then
+        espHinted = true
+        outputChatBox(" >  Player and nearby vehicle ESP is active. /esp hides it.", 255, 255, 0)
+    end
+end)
+
+addEventHandler("onClientResourceStop", resourceRoot, function()
+    esp = {}
+end)
+
+local function espColour(e)
+    if e.dead then
+        return tocolor(150, 150, 150, 255)
+    elseif e.duty then
+        return tocolor(120, 255, 120, 255)
+    elseif not e.authed then
+        return tocolor(140, 230, 255, 255)
+    end
+    return tocolor(255, 255, 0, 255)
+end
+
+local function drawEsp()
+    if #esp == 0 then
+        return
+    end
+    local sw, sh = guiGetScreenSize()
+    local cx, cy, cz = getCameraMatrix()
+    local interior, dimension = getElementInterior(localPlayer), getElementDimension(localPlayer)
+    for _, e in ipairs(esp) do
+        local p = e.p
+        if p ~= localPlayer and (e.int or 0) == interior and (e.dim or 0) == dimension then
+            local x, y, z = e.x, e.y, e.z
+            if isElement(p) and isElementStreamedIn(p) then
+                x, y, z = getPedBonePosition(p, 8)
+            end
+            local dist = getDistanceBetweenPoints3D(cx, cy, cz, x, y, z)
+            local colour = espColour(e)
+            local sx, sy = getScreenFromWorldPosition(x, y, z + 0.35, 0.06)
+            if sx and sx > 0 and sx < sw and sy > 0 and sy < sh then
+                dxDrawRectangle(sx - 3, sy + 10, 6, 6, colour)
+                if not (nametags and isElement(p) and isElementStreamedIn(p) and dist < TAG_DISTANCE) then
+                    local text = string.format("%s  %dm%s", e.name, dist, e.veh and ("  [" .. e.veh .. "]") or "")
+                    shadowText(text, sx, sy, colour, math.max(0.8, 1.4 - dist / 400), "default-bold")
+                end
+            else
+                -- off screen: project onto the screen edge along the direction from the centre
+                local ax, ay = getScreenFromWorldPosition(x, y, z, 10000, true)
+                local dx, dy
+                if ax then
+                    dx, dy = ax - sw / 2, ay - sh / 2
+                else
+                    -- behind the camera: use the camera-relative direction
+                    local _, _, _, lx, ly = getCameraMatrix()
+                    local fx, fy = lx - cx, ly - cy
+                    local rx, ry = fy, -fx -- screen right in the world plane
+                    local wx, wy = x - cx, y - cy
+                    dx = wx * rx + wy * ry
+                    dy = -(wx * fx + wy * fy)
+                    if dx == 0 and dy == 0 then
+                        dy = 1
+                    end
+                end
+                local m = 40
+                local k =
+                    math.min((sw / 2 - m) / math.max(math.abs(dx), 1e-6), (sh / 2 - m) / math.max(math.abs(dy), 1e-6))
+                local ex, ey = sw / 2 + dx * k, sh / 2 + dy * k
+                dxDrawRectangle(ex - 4, ey - 4, 8, 8, colour)
+                shadowText(string.format("%s  %dm", e.name, dist), ex, ey + 12, colour, 0.9, "default-bold")
+            end
+        end
+    end
+end
+
+-- Vehicle ESP: shown with the player ESP, only for streamed-in vehicles within
+-- VEH_ESP_DISTANCE of the camera. Label: model, DB id, health, fuel, lock state (vehicles element data).
+local VEH_ESP_DISTANCE = 120
+local LOCK_LABELS = { [0] = "open", [1] = "locked (ext)", [2] = "locked" }
+
+local function drawVehicleEsp()
+    if #esp == 0 then
+        return
+    end
+    local cx, cy, cz = getCameraMatrix()
+    local interior, dimension = getElementInterior(localPlayer), getElementDimension(localPlayer)
+    local own = getPedOccupiedVehicle(localPlayer)
+    for _, v in ipairs(getElementsByType("vehicle", root, true)) do
+        if v ~= own and getElementInterior(v) == interior and getElementDimension(v) == dimension then
+            local x, y, z = getElementPosition(v)
+            local dist = getDistanceBetweenPoints3D(cx, cy, cz, x, y, z)
+            if dist < VEH_ESP_DISTANCE then
+                local sx, sy = getScreenFromWorldPosition(x, y, z + 1.2, 0.06)
+                if sx then
+                    local id = getElementData(v, "vehicles.id")
+                    local fuel = tonumber(getElementData(v, "vehicles.fuel"))
+                    local lock = LOCK_LABELS[tonumber(getElementData(v, "vehicles.locked")) or -1]
+                    local text = string.format(
+                        "%s%s  %d hp%s%s  %dm",
+                        getVehicleName(v),
+                        id and ("  #" .. id) or "",
+                        math.floor(getElementHealth(v)),
+                        fuel and string.format("  %.1f L", fuel) or "",
+                        lock and ("  " .. lock) or "",
+                        dist
+                    )
+                    local colour = isVehicleBlown(v) and tocolor(150, 150, 150, 255)
+                        or (id and tocolor(255, 170, 60, 255) or tocolor(200, 200, 200, 255))
+                    shadowText(text, sx, sy, colour, math.max(0.8, 1.2 - dist / 300), "default-bold")
+                end
+            end
+        end
+    end
+end
+
 local function drawSpectate()
     if not isElement(spectating) then
         return
@@ -266,6 +398,8 @@ addEventHandler("onClientRender", root, function()
         drawNametags()
     end
     drawGhosts()
+    drawEsp()
+    drawVehicleEsp()
     if spectating then
         drawSpectate()
     end

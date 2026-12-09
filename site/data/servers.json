@@ -3,11 +3,11 @@
   "servers": [
     {
       "name": "Scavenge & Survive Reborn",
-      "address": "185.103.74.67:22003",
+      "address": "sv.scavengesurvive-reborn.com",
       "language": { "en": "English, with ten interface languages", "pt": "Inglês, com dez idiomas de interface" },
       "region": { "en": "Europe", "pt": "Europa" },
-      "discord": "",
-      "rules": "https://github.com/VIRUXE/scavengesurvive-mta/wiki/Fair-Play",
+      "discord": "https://discord.scavengesurvive-reborn.com",
+      "rules": "https://wiki.scavengesurvive-reborn.com/Fair-Play/",
       "status_url": ""
     }
   ]

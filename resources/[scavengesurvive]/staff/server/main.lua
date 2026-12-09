@@ -6,7 +6,7 @@ local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
 local util = loadstring(exports.lib:getModule("util"), "=lib/util.lua")()
 local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
 local function loadFile(path)
-    local f = fileOpen(path, true)
+    local f = assert(fileOpen(path, true), "staff: cannot open " .. path)
     local src = fileRead(f, fileGetSize(f))
     fileClose(f)
     return assert(loadstring(src, "=staff/" .. path))()
@@ -65,6 +65,16 @@ function ctx.lang(p)
         return "en"
     end
     return exports.auth:getLanguage(p) or "en"
+end
+
+-- A staff teleport or seat warp leaves the player briefly where the game has not caught up yet (a moving vehicle
+-- runs into the ped before the warp syncs): `weapons` ignores vehicle and fall damage until this server tick.
+-- Server-only element data (not synced).
+local TELEPORT_GRACE_MS = 3000
+function ctx.teleportGrace(p)
+    if isElement(p) then
+        setElementData(p, "staff.teleportGrace", getTickCount() + TELEPORT_GRACE_MS, false)
+    end
 end
 
 -- Chat lines use the upstream " >  " prefix and yellow; #RRGGBB codes inside are honoured.
@@ -209,12 +219,13 @@ end
 -- windows (client/dialogs.lua) and sends the chosen row and action back as staffListActionSelected. onClose runs
 -- when the player closes the list (the right button on level 1, as upstream's "Back"), not when the server
 -- replaces or dismisses it.
-function ctx.openList(p, key, title, rows, buttons, handler, onClose)
+-- opts (optional): { filter = "text" } adds a search box over the list, pre-filled with the text.
+function ctx.openList(p, key, title, rows, buttons, handler, onClose, opts)
     if not isElement(p) or isConsole(p) then
         return ctx.say(p, " >  (dialogs need a connected player)")
     end
     state.lists[p] = { key = key, handler = handler, onClose = onClose }
-    triggerClientEvent(p, "staffListOpened", p, key, title, rows, buttons)
+    triggerClientEvent(p, "staffListOpened", p, key, title, rows, buttons, opts)
 end
 
 function ctx.closeList(p)
@@ -411,7 +422,20 @@ addEventHandler("characterDied", root, function(_, _, killer)
     end
 end)
 
-for _, name in ipairs({ "moderation", "bans", "reports", "bugs", "ghosts", "duty", "fields" }) do
+for _, name in ipairs({
+    "moderation",
+    "bans",
+    "reports",
+    "bugs",
+    "ghosts",
+    "esp",
+    "places",
+    "duty",
+    "fields",
+    "vehicles",
+    "spawncheck",
+    "replay",
+}) do
     modules[name] = loadFile("server/" .. name .. ".lua")(ctx)
     ctx[name] = modules[name]
 end
@@ -431,10 +455,21 @@ local function forget(p)
     modules.bans.release(p)
     modules.moderation.forget(p)
     modules.duty.forget(p)
+    modules.esp.forget(p)
 end
 
-addEventHandler("onPlayerQuit", root, function(quitType)
+-- the quit type, with the reason a kick or ban carried (colour codes stripped)
+local function partReason(quitType, reason)
+    local text = tostring(quitType or "Quit")
+    if type(reason) == "string" and reason ~= "" then
+        text = text .. ": " .. reason:gsub("#%x%x%x%x%x%x", "")
+    end
+    return text
+end
+
+addEventHandler("onPlayerQuit", root, function(quitType, reason)
     modules.ghosts.record(source, quitType)
+    ctx.msgStaff(4, " >  #B8B8B8%s#FFFFFF has left (%s)", getPlayerName(source), partReason(quitType, reason))
     forget(source)
 end)
 
@@ -446,16 +481,19 @@ addEventHandler("onResourceStart", resourceRoot, function()
     db.settings(function(map)
         state.settings = map
     end)
+    modules.places.load()
     for _, p in ipairs(getElementsByType("player")) do
         if ctx.accountId(p) then
             state.authed[p] = true
             loadMute(p) -- mutes survive a staff restart; never re-raise playerAuthenticated (character would respawn)
+            modules.duty.takeHandoff(p) -- and so do duty and spectating
         end
     end
 end)
 
 addEventHandler("onResourceStop", resourceRoot, function()
     for _, p in ipairs(getElementsByType("player")) do
+        modules.duty.saveHandoff(p)
         modules.bans.release(p)
         modules.moderation.forget(p)
         modules.duty.forget(p)
@@ -483,6 +521,12 @@ end
 
 function isOnDuty(player)
     return state.duty[player] ~= nil
+end
+
+-- the player this staff member is spectating, or false
+function getSpectateTarget(player)
+    local s = state.spectating[player]
+    return s and isElement(s.target) and s.target or false
 end
 
 -- /freeze state only: isElementFrozen is also true while spectating, at a world button or in the dev studio

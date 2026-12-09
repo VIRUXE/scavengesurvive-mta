@@ -1,6 +1,7 @@
 -- Weapon overheat (#151, upstream char/overheat.pwn; rules in shared/logic/overheat.lua). The driver of a Rhino,
 -- Hunter or Hydra has the main weapon control bound while seated; a 100 ms timer cools or heats and sends the heat
--- to the driver's bar (overheatChanged) whenever it changes; over the maximum the vehicle's spot blows up.
+-- to the driver's dashboard (overheatChanged, drawn by hud) whenever it changes; over the maximum the vehicle's
+-- spot blows up.
 local overheat
 do
     local f = fileOpen("shared/logic/overheat.lua", true)
@@ -8,6 +9,8 @@ do
     fileClose(f)
     overheat = assert(loadstring(src, "=vehicles/overheat.lua"))()
 end
+
+local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
 
 local drivers = {} -- player -> { vehicle, heat, sent, gun, timer }
 
@@ -59,6 +62,14 @@ local function tick(player)
     if overheat.isOver(d.heat) then
         local x, y, z = getElementPosition(v)
         createExplosion(x, y, z, overheat.EXPLOSION_TYPE, player)
+        log.event("vehicle.overheated", {
+            player = player,
+            vehicle_id = getElementData(v, "vehicles.id"),
+            model = getElementModel(v),
+            x = x,
+            y = y,
+            z = z,
+        })
         d.heat = 0.0
     end
     send(player, d)

@@ -3,7 +3,7 @@
 
 ![Metal Frame](images/items/3025_target_frame.png)
 
-*Use screwdriver with this to construct a permanent wall, or a hammer to construct a permanent floor, hold \[F\] to build.*
+*This item has no use yet, but a Scrap Machine breaks it down into Scrap Metal.*
 
 | Property | Value |
 |:--|:--|
@@ -22,3 +22,7 @@ No recipe makes or uses it.
 ## Scrap
 
 Worth 8 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
+
+## See also
+
+[Radio](Radio)

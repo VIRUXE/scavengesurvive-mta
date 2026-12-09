@@ -3,7 +3,7 @@
 
 ![Capsule](images/items/3082_ammo_capsule.png)
 
-*This item has no use yet.*
+*Store items inside this, they are saved over restarts.*
 
 | Property | Value |
 |:--|:--|

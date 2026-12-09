@@ -1,0 +1,7 @@
+<meta>
+    <info author="scavengesurvive-mta" type="script" name="yosemite_dually" description="Addon dually Yosemite mesh sharing the stock Yosemite textures" version="0.1.0"/>
+    <min_mta_version server="1.6.0" client="1.6.0-9.21695"/>
+    <script src="shared/events.lua" type="client"/>
+    <script src="client/main.lua" type="client"/>
+    <file src="files/yosemite_dually.dff"/>
+</meta>

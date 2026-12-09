@@ -14,7 +14,9 @@
 
 ## Where to find it
 
-Not found as loot.
+| Source | Where | Share of the table |
+|:--|:--|--:|
+| World loot, survivor | 825 spawn points: 227 in San Fierro, 225 in Los Santos, 113 in Las Venturas, 85 in Red County, 77 in Flint County, 66 in Bone County, 32 in Tierra Robada; also the trunks of 22 vehicle types (APC-30, Bandito, Berkley RC Van, Doomride, Freeway and 17 more) | 0.6 % |
 
 ## Crafting
 
@@ -26,4 +28,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Combining](Combining), [Explosives](Explosives), [Food and Drink](Food-and-Drink), [Medical](Medical)
+[Combining](Combining), [Explosives](Explosives), [Food & Drink](Food-and-Drink), [Medical](Medical)

@@ -10,7 +10,7 @@ See [Account & Login](Account-and-Login).
 |:--|:--|
 | `/changepass <old> <new>` | Changes your account password (4 to 32 characters). |
 | `/lang <code>` | Sets your language: `en`, `es`, `fr`, `pt`, `ptbr`, `ru`, `ro`, `id`, `bhs` or `cs`. Saved on your account. |
-| `/tooltips` | Turns the help tips on or off (see [HUD](HUD)). Saved on your account. |
+| `/tooltips` | Turns the help tips and the chat tips on or off (see [HUD](HUD), [Chat](Chat)). Saved on your account. |
 | `/tutorial` | Leaves the tutorial once you have completed it (repair, refuel and drive the Bobcat). A new account starts in the tutorial and cannot leave it before then. |
 | `/welcome` | Shows the welcome window again. |
 
@@ -19,8 +19,10 @@ See [Account & Login](Account-and-Login).
 | Command | What it does |
 |:--|:--|
 | `/craft` | Crafts with what you hold and what is nearby (workbench or ground), or deconstructs with a crowbar in hand. See [Workbench](Workbench) and [Combining](Combining). |
-| `/recipes` | Opens the list of crafting recipes. |
+| `/recipes` | Opens the list of recipes: combining, constructing, the workbench, machines, cooking and gathering. The Discord bot's `/recipe` shows the same pages ([Discord](Discord)). |
 | `/dropall` | Drops everything you carry, wear and store on you around your feet, with your hands up, like a [death](Death) without dying. |
+| `/lay` | Lies down on your back where you stand. `/lay` again, crouch, sprint or jump gets you up. Only while standing still with nothing else on. |
+| `/flipkick` | Does a flip kick on the spot, seen by everyone nearby. Only while standing still. |
 | `/aimshout [text]` | Sets the line your [aimshout](Aimshout) shouts; without text it shows how to use it. |
 | `/mstats` | Shows your travel stats: distance and time per activity, jumps and time knocked out. The counters last for the session; see [Skills](Skills). |
 | `/lock` | Locks or unlocks the vehicle you are in, from any seat. See [Vehicles](Vehicles). |
@@ -33,11 +35,11 @@ See [Chat](Chat) and [Radio](Radio).
 |:--|:--|
 | `/g [text]`, `/global [text]` | Switches to global chat, or sends one global message. |
 | `/l [text]`, `/local [text]` | Switches to local chat (heard within 40 m), or sends one local message. |
-| `/r [text]` | Switches to radio chat, or sends one message to everyone on your frequency. |
+| `/r [text]` | Switches to radio chat, or sends one message to everyone tuned to your radio's frequency within reach. Needs a radio that is switched on and has power. |
 | `/me <text>` | Sends an action line. |
-| `/radio` | Opens the [radio](Radio) panel. |
-| `/freq <87.5-108.0>` | Tunes your radio to a frequency. |
-| `/quiet` | Turns your radio's global receiver off or on, hiding global chat. |
+| `/radio` | Opens the panel of your active [radio](Radio). `/radio on` and `/radio off` switch it. |
+| `/freq <87.5-108.0>` | Tunes your active radio to a frequency. A carried radio (Radio, Field Radio, Satellite Phone, Boombox) must be held in your hand: otherwise *Hold the radio in your hand to tune it*. |
+| `/quiet` | Turns the global chat receiver off or on, hiding global chat. |
 | `/chatinfo` | Explains the chat modes. |
 
 ## Information

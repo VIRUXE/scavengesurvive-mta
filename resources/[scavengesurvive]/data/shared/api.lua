@@ -100,6 +100,27 @@ function Data.languages()
     return LANGUAGES
 end
 
+-- Each language under its own name (the language window, the join line); the code itself for an unknown one.
+local LANGUAGE_NAMES = {
+    en = "English",
+    es = "Español",
+    fr = "Français",
+    pt = "Português (Portugal)",
+    ptbr = "Português (Brasil)",
+    ru = "Русский",
+    ro = "Română",
+    id = "Bahasa Indonesia",
+    bhs = "Bosanski / Hrvatski / Srpski",
+    cs = "Čeština",
+    lv = "Latviešu",
+    ary = "Darija (Maghribiya)",
+    sr = "Srpski",
+}
+
+function Data.languageName(code)
+    return LANGUAGE_NAMES[code] or tostring(code)
+end
+
 -- Upstream's language files carry "(REQUIRES TRANSLATION:'…')" where a line was never translated; the player
 -- gets the English line instead of the marker (docs/languages-qa.md counts them as untranslated).
 local UNTRANSLATED = "(REQUIRES TRANSLATION"
@@ -128,6 +149,10 @@ end
 -- An item type's name in a language; the uname itself for an unknown type.
 function Data.itemName(lang, uname)
     local def = items.byUname[uname]
+    if def and def.partName then -- a vehicle salvage part: its template in the language, with the vehicle's name
+        local ok, name = pcall(string.format, Data.translate(lang, def.partName), def.partVehicle)
+        return ok and name or def.name
+    end
     return def and Data.translate(lang, def.name) or tostring(uname)
 end
 
@@ -142,6 +167,21 @@ end
 
 function lootTable(name)
     return Data.lootTable(name)
+end
+
+-- uname -> the most of that type the server holds at once (an entry's serverLimit above 0, the smallest if tables
+-- differ); the loot resource stops rolling a type that has reached it
+function lootLimits()
+    local out = {}
+    for _, tbl in pairs(loot) do
+        for _, e in ipairs(type(tbl) == "table" and tbl.entries or {}) do
+            local limit = tonumber(e.serverLimit) or 0
+            if limit > 0 then
+                out[e.uname] = math.min(out[e.uname] or limit, limit)
+            end
+        end
+    end
+    return out
 end
 
 function calibreBleed(name)
@@ -182,6 +222,10 @@ end
 
 function languages()
     return Data.languages()
+end
+
+function languageName(code)
+    return Data.languageName(code)
 end
 
 return Data

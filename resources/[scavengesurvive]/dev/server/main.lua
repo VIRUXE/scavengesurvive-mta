@@ -10,6 +10,7 @@ local function loadFile(path, chunkName)
     return assert(loadstring(src, chunkName))()
 end
 local itemSpawnLogic = loadFile("shared/logic/item_spawn.lua", "=dev/item_spawn_logic.lua")
+local contents = loadFile("shared/logic/item_contents.lua", "=dev/item_contents_logic.lua")
 
 -- Chat lines as each client saw them (client/main.lua forwards onClientChatMessage), oldest first, 100 kept.
 local CHAT_KEEP = 100
@@ -231,10 +232,24 @@ local function spawnItem(p, uname, pData)
     end, { player = p, uname = uname, x = sx, y = sy, z = sz })
 end
 
+-- The drugs, pills and injections of the medical items (the picker's choices), {} while character is down.
+local function medicalChoices()
+    local ok, medical = pcall(function()
+        return exports.character:medicalChoices()
+    end)
+    return ok and medical or {}
+end
+
+-- What item_contents needs to know about a type: the ammo its calibre takes and the medical choices.
+local function contentsCtx(def)
+    local cal = def.categoryData and def.categoryData.calibre
+    return { ammoTypes = cal and exports.data:ammoTypesForCalibre(cal) or {}, medical = medicalChoices() }
+end
+
 local function handleAddItem(p, ...)
     local args = { ... }
     if #args == 0 or not args[1] or args[1] == "" then
-        return triggerClientEvent(p, "devItemPickerOpened", p)
+        return triggerClientEvent(p, "devItemPickerOpened", p, "", medicalChoices())
     end
     if not ready then
         return say(p, "db not connected")
@@ -263,17 +278,26 @@ local function handleAddItem(p, ...)
             return say(p, "%s", dataErr)
         end
         pData = itemSpawnLogic.encodeJsonArray(dataArr)
+    else
+        -- an item with contents is chosen in the picker (liquid, amount, rounds, ...), not spawned with whatever
+        -- default the type has
+        local def = exports.data:itemType(uname)
+        if def and #contents.fields(def, contentsCtx(def)) > 0 then
+            return triggerClientEvent(p, "devItemPickerOpened", p, uname, medicalChoices())
+        end
     end
 
     spawnItem(p, uname, pData)
 end
 
--- The picker window (client/item_picker.lua) names the exact type it chose, so no substring resolving here.
-net.handler("devItemSpawnRequested", function(player, uname, spec, values)
+-- The picker window (client/item_picker.lua) names the exact type it chose, so no substring resolving here. `mode` is
+-- "values" (the panel's fields, checked by item_contents) or "random" (the data a loot spawn would give).
+net.handler("devItemSpawnRequested", function(player, uname, mode, values)
     local function refuse(text)
         triggerClientEvent(player, "devItemSpawnAnswered", player, false, text)
     end
-    local pickerArgs = tostring(uname) .. (type(spec) == "string" and spec ~= "" and (" " .. spec) or "")
+    mode = mode == "random" and "random" or "values"
+    local pickerArgs = tostring(uname) .. " " .. mode
     if not isItemSpawnAllowed(player) then
         logCommand(player, "additem", pickerArgs, true, "picker")
         return refuse("not allowed")
@@ -283,16 +307,18 @@ net.handler("devItemSpawnRequested", function(player, uname, spec, values)
         return refuse("db not connected")
     end
     local order = exports.data:itemTypes()
-    if type(uname) ~= "string" or uname == order[1] or not exports.data:itemType(uname) then
+    local def = type(uname) == "string" and uname ~= order[1] and exports.data:itemType(uname)
+    if not def then
         return refuse("unknown item type")
     end
-    local pData = nil
-    if type(spec) == "string" and spec:match("%S") then
-        local dataArr, dataErr = itemSpawnLogic.parseExtraData(spec, tostring(values))
-        if not dataArr then
+    local pData, dataErr
+    if mode == "random" then
+        pData = exports.loot:initialData(uname, "dev")
+    else
+        pData, dataErr = contents.encode(def, values, contentsCtx(def))
+        if dataErr then
             return refuse(dataErr)
         end
-        pData = itemSpawnLogic.encodeJsonArray(dataArr)
     end
     spawnItem(player, uname, pData)
 end, { rate = 5 })
@@ -319,18 +345,17 @@ command("vehrespawn", function(p)
     )
 end, true)
 
-local function spawnVeh(p, ...)
+-- /veh itself is the staff resource's (spawn plus upstream's /vehicle controls, level 3); this is the dev-gated spawn.
+command("spawnveh", function(p, ...)
     local query = table.concat({ ... }, " ")
     if query == "" then
-        return say(p, "usage: /veh <name|model>  e.g. /veh sultan, /veh 560")
+        return say(p, "usage: /spawnveh <name|model>  e.g. /spawnveh sultan, /spawnveh 560")
     end
     local ok, res = exports.vehicles:spawnVehicle(p, query)
     if not ok then
-        say(p, "veh: %s", tostring(res))
+        say(p, "spawnveh: %s", tostring(res))
     end
-end
-command("veh", spawnVeh)
-command("spawnveh", spawnVeh)
+end)
 
 command("stats", function(p)
     local st = exports.character:getStats(p)
@@ -344,16 +369,68 @@ command("sethp", setStat("hp", 100))
 command("setfood", setStat("food", 100))
 command("setbleed", setStat("bleed", 1))
 
-command("weather", function(p, idOrName)
-    if not idOrName then
-        return say(p, "weather = %s; usage: /weather <0..19|NAME>", tostring(exports.world:getWeather()))
+-- /weather takes no arguments: it opens the window (client/weather_window.lua), which asks for one weather, who gets
+-- it and for how long. Nothing is forever: the world rolls again when the time is up.
+local WEATHER_MINUTES = { [5] = true, [15] = true, [30] = true, [60] = true }
+
+command("weather", function(p)
+    if getElementType(p) ~= "player" then
+        local st = exports.world:getWeatherState(p)
+        return say(p, "weather = %s, locked %d s", tostring(st.current), math.floor(st.lockedMs / 1000))
     end
-    local id = exports.world:setGlobalWeather(idOrName)
-    if not id then
-        return say(p, "unknown weather %s", idOrName)
-    end
-    say(p, "weather = %d", id)
+    triggerClientEvent(p, "devWeatherWindowOpened", p, exports.world:getWeatherState(p))
 end, true)
+
+net.handler("devWeatherSetRequested", function(player, action, id, target, minutes)
+    local function answer(ok, text)
+        triggerClientEvent(player, "devWeatherAnswered", player, ok, text, exports.world:getWeatherState(player))
+    end
+    local args = tostring(action)
+        .. " "
+        .. tostring(id)
+        .. " "
+        .. (isElement(target) and getPlayerName(target) or tostring(target))
+        .. " "
+        .. tostring(minutes)
+    if not allowed(player) then
+        logCommand(player, "weather", args, true, "window")
+        return answer(false, "not allowed")
+    end
+    logCommand(player, "weather", args, false, "window")
+    minutes = tonumber(minutes)
+    if action == "set" and not WEATHER_MINUTES[minutes] then
+        return answer(false, "pick a duration")
+    end
+    local who
+    if target == "me" then
+        who = player
+    elseif target ~= "all" and isElement(target) and getElementType(target) == "player" then
+        who = target
+    elseif target ~= "all" then
+        return answer(false, "player is gone")
+    end
+    if action == "reset" then
+        if who then
+            exports.world:clearPlayerWeather(who)
+            return answer(true, "back to the world weather")
+        end
+        exports.world:clearGlobalWeather()
+        return answer(true, "world weather rolled again")
+    end
+    if action ~= "set" then
+        return answer(false, "unknown action")
+    end
+    local set
+    if who then
+        set = exports.world:setPlayerWeather(who, id, minutes)
+    else
+        set = exports.world:setGlobalWeather(id, minutes)
+    end
+    if not set then
+        return answer(false, "unknown weather")
+    end
+    answer(true, string.format("weather %d for %d min", set, minutes))
+end, { rate = 20 })
 
 command("zone", function(p, xArg, yArg)
     if xArg and yArg then
@@ -387,10 +464,51 @@ command("dbtest", function(p)
     end, { player = p, t0 = getTickCount() })
 end, true)
 
-command("rr", function(p, name)
+-- Players in an aircraft or in a vehicle that is off the ground. Restarting character throws them out of it and
+-- puts it back without them flying (a Cargobob pilot died that way, 2026-11-29), so a restart or stop of it, or of a
+-- resource it includes (MTA stops them with it), waits until nobody is in the air unless the caller says `force`.
+-- vehicles alone is safe: its restart handoff holds an aircraft where it was, spins the rotor up and lets it go
+-- (2026-12-06). Any other resource (world, hud, maps, ...) leaves the pilot alone and restarts at once.
+-- Keep the list in step with the <include> lines of character/meta.xml and those they name.
+local DROPS_PILOTS = {
+    character = true,
+    auth = true,
+    items = true,
+    lib = true,
+    data = true,
+    ui = true,
+    samp_models = true,
+    hat_models = true,
+    box_models = true,
+    skin_models = true,
+}
+
+local function dropsPilots(name)
+    return DROPS_PILOTS[name] == true
+end
+
+local function airborne()
+    local names = {}
+    for _, p in ipairs(getElementsByType("player")) do
+        local v = getPedOccupiedVehicle(p)
+        if v and not isVehicleOnGround(v) then
+            local kind = getVehicleType(v)
+            if kind ~= "Boat" and kind ~= "Train" then
+                names[#names + 1] = getPlayerName(p)
+            end
+        end
+    end
+    return names
+end
+
+command("rr", function(p, name, force)
     local res = name and getResourceFromName(name)
     if not res then
-        return say(p, "usage: /rr <resource>")
+        return say(p, "usage: /rr <resource> [force]")
+    end
+    local flying = force ~= "force" and dropsPilots(name) and airborne() or {}
+    if #flying > 0 then
+        return say(p, "rr %s refused: %s in the air (add force to override)", name, table.concat(flying, ", "))
     end
     say(p, "restartResource(%s) -> %s", name, tostring(restartResource(res)))
 end, true)
@@ -421,30 +539,29 @@ command("move", function(p, dir, distArg)
     setElementPosition(elem, x, y, z)
 end)
 
-command("fly", function(p, arg)
-    if arg == "now" then
-        useFly[p] = true
-        triggerClientEvent(p, "devFlyStateChanged", p, true, true)
-        return say(p, "fly activated")
-    end
+command("fly", function(p)
     useFly[p] = not useFly[p]
-    triggerClientEvent(p, "devFlyStateChanged", p, useFly[p], false)
-    if useFly[p] then
-        say(p, "fly mode enabled: press Jump and Enter/Exit together to fly")
-    else
-        say(p, "fly mode disabled")
-        setPedAnimation(p)
-    end
+    triggerClientEvent(p, "devFlyStateChanged", p, useFly[p]) -- the client says whether it took off
 end)
 
 addEventHandler("onPlayerQuit", root, function()
     useFly[source] = nil
 end)
 
+-- Going off duty ends the flight and puts the staff member on the floor below them (the client finds it).
+addEventHandler("onElementDataChange", root, function(key, _, new)
+    if key ~= "staff.duty" or new == true or getElementType(source) ~= "player" or not useFly[source] then
+        return
+    end
+    useFly[source] = nil
+    triggerClientEvent(source, "devFlyStateChanged", source, false, true)
+end)
+
 addEventHandler("devFlyActiveChanged", root, function(isFlying)
     if not isElement(client) or client ~= source then
         return
     end
+    useFly[client] = isFlying == true or nil
     if isFlying then
         setPedAnimation(client, "PARACHUTE", "FALL_SKYDIVE", -1, true, false, false, false)
     else
@@ -483,6 +600,8 @@ local RCON_HELP = {
     "chat <player> [n|clear]       last n (20) chat lines that client received (screenshots omit the chat box)",
     "studio <player> [cam|off]     green-screen studio; cam = preset (front back left right threequarter top face",
     "                              hands) or yaw dist height [lookZ]; then screenshot <player>",
+    "studio <player> model <id>[@rx/ry/rz][,<id>...] [cam] | model off",
+    "                              object models alone on the set instead of the ped, the camera fitted to them",
     "attach <player> <slot> x y z rx ry rz [sx sy sz] | off | get",
     "                              preview attachment offsets (attachedit resource); get = last client report",
     "shutdown                      stop the server",
@@ -527,14 +646,24 @@ function rcon(line)
             put("no players")
         end
     elseif RESOURCE_VERBS[verb] then
-        local res = rest ~= "" and getResourceFromName(rest)
+        local name, force = rest:match("^(%S+)%s*(%S*)$")
+        local res = name and getResourceFromName(name)
+        local flying = verb ~= "start" and force ~= "force" and name and dropsPilots(name) and airborne() or {}
         if not res then
             ok = false
             put("unknown resource '%s'", rest)
+        elseif #flying > 0 then
+            ok = false
+            put(
+                "%s %s refused: %s in the air; retry when they land, or add force",
+                verb,
+                name,
+                table.concat(flying, ", ")
+            )
         else
             local r = RESOURCE_VERBS[verb](res)
             ok = r == true
-            put("%s %s -> %s", verb, rest, tostring(r))
+            put("%s %s -> %s", verb, name, tostring(r))
         end
     elseif verb == "cmd" then
         local who, cmd, args = rest:match("^(%S+)%s+(%S+)%s*(.-)$")
@@ -660,6 +789,25 @@ function rcon(line)
         elseif words[1] == "off" then
             ok = studio.leave(p)
             put(ok and "%s left the studio" or "%s was not in the studio", who)
+        elseif words[1] == "model" then
+            local list, err = nil, nil
+            if words[2] ~= "off" then
+                list, err = studio.parseModels(words[2])
+            end
+            if err then
+                ok = false
+                put("%s", err)
+            else
+                studio.enter(p)
+                studio.setModels(p, list)
+                local cam = #words > 2 and studio.setCam(p, { unpack(words, 3) })
+                put(
+                    "%s in the studio: %s%s",
+                    who,
+                    list and (#list .. " model(s) on the set") or "the ped is back on the set",
+                    cam and ("; " .. studio.describeCam(cam)) or ""
+                )
+            end
         else
             studio.enter(p)
             local cam, err = studio.setCam(p, words)

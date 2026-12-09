@@ -1,6 +1,6 @@
 """Builds the website's image assets from docs/images.
 
-    python -m tools.site_assets [--clean]
+    python -m tools.site_assets [--clean] [--force]
 
 Writes WebP copies under site/assets/img/ (committed, so GitHub Pages needs no build step) and
 site/assets/img/index.json, which lists every generated file with its size and the caption of the
@@ -43,6 +43,10 @@ SINGLES = [
     ("bobcat_parts_1.png", "shots/bobcat-parts-1", (1400, 700), 85, "The twelve Bobcat salvage parts, good and bad"),
     ("bobcat_parts_2.png", "shots/bobcat-parts-2", (1400, 700), 85, "Bobcat salvage parts fitted and loose"),
     ("bobcat_tailgate_logo.png", "shots/bobcat-tailgate", (1500, 750), 85, "The Bobcat tailgate"),
+    ("action-menu-huntley.jpg", "shots/action-menu", (1600, 800), 82, "The contextual action menu at an open engine bay (Portuguese client)"),
+    ("toxic-cloud-horizon.jpg", "shots/toxic-cloud-horizon", (1600, 800), 82, "A toxic cloud rolling over Las Venturas towards the Bandits stadium"),
+    ("toxic-cloud-inside.jpg", "shots/toxic-cloud-inside", (1600, 800), 82, "Inside the toxic cloud: the street disappears a few dozen metres ahead"),
+    ("wheels-stock.png", "shots/wheels-stock", (1352, 676), 88, "Stock wheels as loot items: inflated and flat, in five styles"),
     ("vehicles/sheet_1.png", "vehicles/sheet-1", (1600, 800), 82, "Vehicle renders, sheet 1"),
     ("vehicles/sheet_2.png", "vehicles/sheet-2", (1600, 800), 82, "Vehicle renders, sheet 2"),
     ("items/boxes/sheet_1.png", "items/boxes-sheet", (1600, 800), 82, "GTA's own boxes and crates, cut into items"),
@@ -84,31 +88,46 @@ def save(im: Image.Image, dest: Path, width: int, quality: int) -> tuple[int, in
     return im.size
 
 
-def convert(src: Path, out_stem: str, widths, quality: int, caption: str, index: dict) -> None:
-    im = Image.open(src)
+def convert(src: Path, out_stem: str, widths, quality: int, caption: str, index: dict, force: bool) -> bool:
+    """Writes the source's WebP copies and its index entry. A copy at least as new as its source is kept as it is
+    (encoding all of docs/images takes minutes); returns whether anything was encoded."""
+    im = None
     entry = {"caption": caption, "sizes": {}}
     for width in widths:
         suffix = "" if width == widths[0] else f"-{width}"
         dest = OUT / f"{out_stem}{suffix}.webp"
-        w, h = save(im.copy(), dest, width, quality)
+        size = None
+        if not force and dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime:
+            try:
+                with Image.open(dest) as kept:
+                    size = kept.size
+            except OSError:  # a copy cut short by an interrupted run
+                size = None
+        if size is None:
+            im = im or Image.open(src)
+            size = save(im.copy(), dest, width, quality)
+        w, h = size
         entry["sizes"][str(width)] = {"file": dest.relative_to(OUT).as_posix(), "w": w, "h": h, "bytes": dest.stat().st_size}
     index[out_stem] = entry
+    return im is not None
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--clean", action="store_true", help="delete site/assets/img first")
+    parser.add_argument("--force", action="store_true", help="encode every image again, also the ones already up to date")
     args = parser.parse_args()
     if args.clean and OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True, exist_ok=True)
     index: dict = {}
+    encoded = 0
     for rel, stem, widths, quality, caption in SINGLES:
         src = SRC / rel
         if not src.exists():
             print("missing", src)
             continue
-        convert(src, stem, widths, quality, caption, index)
+        encoded += convert(src, stem, widths, quality, caption, index, args.force)
     for folder, out, widths, quality, captions_file in FOLDERS:
         captions = json.loads((SRC / captions_file).read_text()) if captions_file else {}
         for src in sorted((SRC / folder).iterdir()):
@@ -121,10 +140,10 @@ def main() -> None:
                 caption = captions.get(name, {}).get("caption", name)
             else:
                 caption = name.split("_", 1)[-1] if "_" in name else name
-            convert(src, f"{out}/{name}", widths, quality, caption, index)
+            encoded += convert(src, f"{out}/{name}", widths, quality, caption, index, args.force)
     (OUT / "index.json").write_text(json.dumps(index, indent=1, sort_keys=True) + "\n")
     total = sum(p.stat().st_size for p in OUT.rglob("*.webp"))
-    print(f"{len(index)} assets, {total / 1024 / 1024:.1f} MB under {OUT.relative_to(ROOT)}")
+    print(f"{len(index)} assets ({encoded} encoded), {total / 1024 / 1024:.1f} MB under {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

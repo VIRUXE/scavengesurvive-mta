@@ -8,26 +8,51 @@
     <script src="client/features.lua" type="client"/>
     <script src="client/buttons.lua" type="client"/>
     <script src="client/trees.lua" type="client"/>
+    <script src="client/textures.lua" type="client"/>
+    <script src="client/weather.lua" type="client"/>
+    <script src="client/blackout.lua" type="client"/>
+    <script src="client/sounds.lua" type="client"/>
     <file src="client/screen.fx"/>
-    <file src="server/buttons.lua"/>
-    <file src="server/boxes.lua"/>
-    <file src="server/vending.lua" download="false"/>
-    <file src="data/vending.lua" download="false"/>
-    <file src="server/trees.lua" download="false"/>
-    <file src="shared/logic/trees.lua" download="false"/>
-    <file src="data/trees.lua" download="false"/>
-    <file src="shared/logic/weather.lua"/>
+    <file src="client/blackout.fx"/>
+    <file src="files/dirt_detail.dds"/>
+    <file src="files/fort_carson_strip.txd"/>
+    <file src="files/des_yelrock.txd"/>
+    <file src="files/des_redrockmid.txd"/>
+    <file src="files/car_wrecks.txd"/>
+    <file src="files/airport_fuel.txd"/>
+    <file src="files/wreck_3593.dff"/>
+    <file src="files/wreck_3594.dff"/>
+    <file src="files/wreck_13591.dff"/>
+    <file src="files/ce_farmxref.txd"/>
+    <file src="files/ce_oldhut1.dff"/>
+    <file src="files/ce_oldhut1.col"/>
+    <file src="files/con_drivein.txd"/>
+    <file src="files/drvin_projhut.dff"/>
+    <file src="files/drvin_projhut.col"/>
+    <file src="files/wreck_paint.dds"/>
+    <file src="files/wreck_palette.png"/>
     <file src="shared/logic/features.lua"/>
-    <file src="shared/logic/fixtures.lua"/>
-    <file src="shared/logic/boxes.lua"/>
     <file src="shared/logic/buttons.lua"/>
     <file src="shared/logic/doors.lua"/>
     <file src="shared/logic/puzzles.lua"/>
     <file src="shared/logic/area69.lua"/>
-    <file src="data/puzzles.lua"/>
     <file src="data/features.lua"/>
+    <export function="sealedBoxFill" type="server"/>
     <export function="getWeather" type="server"/>
     <export function="setGlobalWeather" type="server"/>
+    <export function="clearGlobalWeather" type="server"/>
+    <export function="setPlayerWeather" type="server"/>
+    <export function="clearPlayerWeather" type="server"/>
+    <export function="getPlayerWeather" type="server"/>
+    <export function="getWeatherState" type="server"/>
+    <export function="isSheltered" type="client"/>
     <export function="tryInteract" type="client"/>
+    <export function="setLight" type="client"/>
+    <export function="removeLight" type="client"/>
+    <export function="setRoomLight" type="client"/>
+    <export function="removeRoomLight" type="client"/>
+    <export function="setFoliageSolid" type="client"/>
     <export function="nearbyFeature" type="client"/>
+    <export function="interactionActions" type="client"/>
+    <export function="chooseInteraction" type="client"/>
 </meta>

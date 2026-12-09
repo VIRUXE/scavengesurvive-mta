@@ -3,7 +3,7 @@
 
 ![Sign](images/items/19471_forsale02.png)
 
-*Press \[F\] to place and write on.*
+*Drop it, then press \[F\] at it to write on it.*
 
 Other items called Sign: [Sign (`SignShot`)](Sign-SignShot).
 

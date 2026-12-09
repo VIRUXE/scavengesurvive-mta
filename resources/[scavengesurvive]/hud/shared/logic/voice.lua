@@ -20,6 +20,9 @@ voice.LAYOUT = {
     indicatorSpacing = 4,
 }
 
+-- the top of the radio's readout (radio/client/hud.lua TOP, left-anchored above the watch): the list ends above it
+voice.RADIO_READOUT_TOP = 272
+
 -- Mode names (chat.MODE: 0 local, 1 global, 2 radio, 3 admin)
 voice.MODE_NAMES = {
     [0] = "LOCAL",
@@ -28,13 +31,17 @@ voice.MODE_NAMES = {
     [3] = "ADMIN",
 }
 
--- Formats the indicator header text when the local player is talking
-function voice.indicatorTitle(mode, freq)
-    local modeName = voice.MODE_NAMES[mode] or "LOCAL"
-    if mode == 2 and freq then
-        return string.format("TALKING [%.2f]", tonumber(freq) or 98.12)
+-- Formats the indicator header text when the local player is talking. listeners: how many hear them (the
+-- server's count), nil until it arrives; 0 says nobody does. The frequency is the radio readout's (radio resource),
+-- so radio mode shows only RADIO here.
+function voice.indicatorTitle(mode, listeners)
+    local channel = voice.MODE_NAMES[mode] or "LOCAL"
+    if listeners == 0 then
+        return string.format("NOBODY HEARS YOU [%s]", channel)
+    elseif listeners then
+        return string.format("TALKING [%s] - %d %s you", channel, listeners, listeners == 1 and "hears" or "hear")
     end
-    return string.format("TALKING [%s]", modeName)
+    return string.format("TALKING [%s]", channel)
 end
 
 -- Formats nickname for display in the centre-left list
@@ -59,15 +66,19 @@ function voice.sortSpeakers(speakers)
     return speakers
 end
 
--- Computes the vertical start Y to centre the entire block around centerY (240 units)
-function voice.blockGeometry(speakerCount, hasIndicator)
+-- Computes the vertical start Y to centre the entire block around centerY (240 units). bottom: a y the block must
+-- end above (the radio readout's top while it shows), nil for none.
+function voice.blockGeometry(speakerCount, hasIndicator, bottom)
     local L = voice.LAYOUT
     local count = math.max(0, speakerCount or 0)
     local indH = hasIndicator and (L.indicatorHeight + L.indicatorSpacing) or 0
     local listH = count > 0 and (count * L.rowHeight + (count - 1) * L.rowSpacing) or 0
     local totalH = indH + listH
-    local startY = math.max(100, math.min(340, L.centerY - totalH / 2))
-    return startY, totalH
+    local startY = math.min(340, L.centerY - totalH / 2)
+    if bottom then
+        startY = math.min(startY, bottom - totalH)
+    end
+    return math.max(100, startY), totalH
 end
 
 -- Computes 3D overhead voice icon size in pixels based on camera distance

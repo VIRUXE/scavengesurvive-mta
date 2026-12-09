@@ -48,10 +48,46 @@ return function(ctx)
         return row
     end
 
+    -- The rows the search box lets through: a row whose label holds the text, under its header row (a row with
+    -- `empty`) when at least one of its group does.
+    local function visibleRows(st)
+        local text = st.filter and guiGetText(st.filter):lower() or ""
+        if text == "" then
+            return st.rows
+        end
+        local out, header = {}, nil
+        for _, row in ipairs(st.rows) do
+            if row.empty then
+                header = row
+            elseif tostring(row.label):lower():find(text, 1, true) then
+                if header then
+                    out[#out + 1] = header
+                    header = nil
+                end
+                out[#out + 1] = row
+            end
+        end
+        return out
+    end
+
+    -- selects the first row that can be chosen, so Enter in the search box acts on it
+    local function selectFirst(st)
+        for i, row in ipairs(st.shown) do
+            if not row.empty then
+                guiGridListSetSelectedItem(st.grid, i - 1, 1)
+                return
+            end
+        end
+    end
+
     local function showBase(st)
         st.options = nil
         guiSetText(st.window, st.title)
-        fill(st.grid, st.rows)
+        st.shown = visibleRows(st)
+        fill(st.grid, st.shown)
+        if st.filter then
+            selectFirst(st)
+        end
         guiSetText(st.left, st.buttons[1])
         guiSetText(st.right, st.buttons[2])
     end
@@ -86,7 +122,7 @@ return function(ctx)
             end
             return
         end
-        local row = selectedRow(st, st.rows)
+        local row = selectedRow(st, st.shown)
         if not row then
             return
         end
@@ -107,7 +143,8 @@ return function(ctx)
         triggerServerEvent("staffListClosed", localPlayer, key)
     end
 
-    function M.listOpen(key, title, rows, buttons)
+    -- opts.filter (a string) adds a search box above the grid, pre-filled with it
+    function M.listOpen(key, title, rows, buttons, opts)
         if list then
             destroyElement(list.window)
             list = nil
@@ -115,7 +152,10 @@ return function(ctx)
             ctx.cursor(1)
         end
         local win = window(title, LIST_W, LIST_H)
-        local grid = guiCreateGridList(10, 25, LIST_W - 20, LIST_H - 75, false, win)
+        local search = type(opts) == "table" and type(opts.filter) == "string"
+        local top = search and 58 or 25
+        local grid = guiCreateGridList(10, top, LIST_W - 20, LIST_H - 50 - top, false, win)
+        local filter = search and guiCreateEdit(10, 25, LIST_W - 20, 28, opts.filter, false, win) or nil
         guiGridListAddColumn(grid, "", 0.93)
         guiGridListSetSortingEnabled(grid, false)
         local left = guiCreateButton(LIST_W / 2 - BTN_W - 10, LIST_H - 40, BTN_W, BTN_H, "", false, win)
@@ -128,9 +168,19 @@ return function(ctx)
             left = left,
             right = right,
             rows = rows or {},
+            filter = filter,
             buttons = { tostring(buttons and buttons[1] or "Options"), tostring(buttons and buttons[2] or "Close") },
         }
         showBase(list)
+        if filter then
+            guiBringToFront(filter)
+            addEventHandler("onClientGUIChanged", filter, function()
+                if list and not list.options then
+                    showBase(list)
+                end
+            end, false)
+            addEventHandler("onClientGUIAccepted", filter, listLeft, false)
+        end
         addEventHandler("onClientGUIClick", left, listLeft, false)
         addEventHandler("onClientGUIClick", right, listRight, false)
         addEventHandler("onClientGUIDoubleClick", grid, listLeft, false)

@@ -69,6 +69,9 @@ local function rollKnockout(victim, knockMult, bodypart, by)
         km = km * 0.4
     end
     local chance = wound.knockoutChance(km, bodypart, st.wounds, st.bleed)
+    if exports.character:hasDrug(victim, "Heroin") then
+        chance = chance * 0.5 -- the nod: a hit is half as likely to drop you
+    end
     if math.random() * 100 < chance then
         local koMs = wound.knockoutDuration(knockMult, bodypart, st.wounds, st.bleed, st.hp)
         if koMs > 0 then
@@ -114,6 +117,12 @@ local function nonFirearm(victim, attacker, weapon, loss)
     if getElementData(victim, "staff.duty") == true then
         return
     end
+    -- just moved by a staff teleport or seat warp (staff ctx.teleportGrace): a ram or fall then is the warp not
+    -- having synced yet (a moving vehicle running into the ped), not something that happened to the character
+    local grace = getElementData(victim, "staff.teleportGrace")
+    if (weapon == 49 or weapon == 50 or weapon == 54) and grace and getTickCount() < grace then
+        return
+    end
     local ctx = {}
     local credit
     if weapon == 49 or weapon == 50 then
@@ -135,7 +144,7 @@ local function nonFirearm(victim, attacker, weapon, loss)
     if w.hp <= 0 and w.bleed <= 0 then
         return
     end
-    exports.character:applyWound(victim, w.bleed, w.hp, credit or false, w.cause)
+    exports.character:applyWound(victim, w.bleed, w.hp, credit or false, w.cause, w.wound and w.bodypart or nil)
     rollKnockout(victim, w.knockMult, w.bodypart, credit)
     report(victim, w.bleed, w.hp, w.bodypart)
     if credit and log.enabled("debug") then
@@ -289,7 +298,8 @@ net.handler("weaponHitReported", function(victim, attacker, weapon, bodypart, lo
         end
     end
     local hp = wound.hpLoss(bleed)
-    exports.character:applyWound(victim, bleed, hp, attacker, wound.killCause(weapon)) -- the body's reason (#139)
+    -- the body's reason (#139)
+    exports.character:applyWound(victim, bleed, hp, attacker, wound.killCause(weapon), bodypart)
     rollKnockout(victim, knockMult, bodypart, attacker)
     report(victim, bleed, hp, bodypart)
     if bodypart == 9 then

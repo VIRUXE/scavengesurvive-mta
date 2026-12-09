@@ -1,6 +1,6 @@
 # Code Hunt & Puzzles
 
-Scattered around the map are gates, doors and locked places that open only when you solve something: find the pieces of a code, bring a missing part, or follow a clue. All of them use the same kind of **button**: a spot in the world that shows its prompt in the key list when you are within 1.5 m of it (*Activate*, *Enter*, *Use the lift*, ...). Press the interact key (`F`) there. If an item lies closer to you than the button, `F` picks the item up instead, so step right up to the button. Doors and gates are the same for everyone: what one player opens is open for all.
+Scattered around the map are gates, doors and locked places that open only when you solve something: find the pieces of a code, bring a missing part, or follow a clue. All of them use the same kind of **button**: a spot in the world that shows its prompt in the key list when you are within 1.5 m of it (*Activate*, *Enter*, *Use the lift*, ...). Press the interact key (`F`) there, or `E` at a button that works a door or gate (*Activate*), as at every door. If an item lies closer to you than a button, `F` picks the item up instead, so step right up to the button. Doors and gates are the same for everyone: what one player opens is open for all.
 
 ## Gates and doors
 
@@ -30,7 +30,7 @@ A Hack Interface does nothing here (it only works at [Area 69](Area-69)). Anyone
 A gate and a door guard the radio station on the summit of Mount Chiliad.
 
 - The gate's button (*Activate*) opens it, and it stays open until pressed again.
-- The door's keypad is dead: `F` at the door (*Use*) with empty hands only says *The keypad seems broken*. A **Fuse Box** lies a few metres away. Hold it and press `F` at the door: the fuse box is used up, the keypad has power, and from then on `F` at the door opens and closes it.
+- The door's keypad is dead: `F` at the door (*Use*) with empty hands only says *The keypad seems broken*. A **[Fuse Box](Fuse-Box)** lies a few metres away, on the ground beside the wrecked pickup under the lean-to. Look for a beige metal box with a red main breaker and a high-voltage label. Hold it and press `F` at the door: the fuse box is used up, the keypad has power, and from then on `F` at the door opens and closes it.
 - Hold the **Battery** that lies there instead and the keypad shorts out: a shower of sparks, the keypad drops off its mount, and the door is dead until the server restarts.
 - Any other item in hand does nothing at the door.
 
@@ -52,6 +52,14 @@ The quarry door leads into a cave world of its own. It holds no loot points, but
 - At the far end of the metro tunnels a ladder (*Climb up the ladder*) comes out of a hatch in Ganton, Los Santos; the hatch is a *Climb down the ladder* button for the way back.
 - A door marked *Locked* in the metro tunnels never opens.
 
+## The abattoir in the sky
+
+High above the bay north-east of Easter Bay Airport floats a copy of the Sindacco abattoir: a sealed hall with a walkway between two railed pits full of junk, a ladder standing in each pit. Nothing outside shows it is there.
+
+- The way in is the guard booth at the foot of the airport's control tower, by the helipads: press `F` at its shut glass door (*Go inside*).
+- The way out is the door at the end of the walkway, between the barrels (*Leave*), which puts you back outside the booth.
+- As with the caves, you are held still for a second after each jump. Walls and roof are solid all round, so there is no other way in or out.
+
 ## Tips
 
 - The puzzle parts must be the ones from their own spot: a Fuse Box, Battery, Hard Drive or Key from elsewhere does not count. If one goes missing the world puts it back at the next server restart.
@@ -62,4 +70,4 @@ The quarry door leads into a cave world of its own. It holds no loot points, but
 
 The puzzle sites above ground.
 
-<a href="https://raw.githubusercontent.com/wiki/VIRUXE/scavengesurvive-mta/images/map/puzzles.png" target="_blank" rel="noopener noreferrer" title="View full-size map; Ctrl/Cmd-click or middle-click to open in a new tab"><img src="https://raw.githubusercontent.com/wiki/VIRUXE/scavengesurvive-mta/images/map/puzzles.png" alt="Map"></a>
+<a href="images/map/puzzles.png" target="_blank" rel="noopener noreferrer" title="View full-size map; Ctrl/Cmd-click or middle-click to open in a new tab"><img src="images/map/puzzles.png" alt="Map"></a>

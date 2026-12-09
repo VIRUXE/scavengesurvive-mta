@@ -8,7 +8,8 @@ return function(ctx)
 
     local function file(p, reason)
         local sql = "INSERT INTO bug_reports (name, account_id, reason) VALUES (?, ?, ?)"
-        local params = { ctx.name(p), ctx.accountId(p), reason:sub(1, logic.BUG_REASON_MAX), n = 3 }
+        -- cut in characters, not bytes: half a Cyrillic letter is invalid UTF-8 and the INSERT fails
+        local params = { ctx.name(p), ctx.accountId(p), utf8.sub(reason, 1, logic.BUG_REASON_MAX), n = 3 }
         db.exec(sql, params, function(ok, r, _, insertId)
             log.event("staff.bugReported", {
                 player = r,
@@ -21,6 +22,19 @@ return function(ctx)
             end
             ctx.sayLang(r, "BUGREPORTSU")
             ctx.msgStaff(1, " >  %s#FFFF00 reported bug %s", ctx.name(r), reason)
+            if getResourceFromName("discordchat") then
+                pcall(function()
+                    exports.discordchat:sendStaffLog(
+                        string.format(
+                            ":beetle: **Bug #%d** from **%s** · <t:%d:F>\n%s",
+                            insertId,
+                            ctx.name(r),
+                            getRealTime().timestamp,
+                            params[3]
+                        )
+                    )
+                end)
+            end
         end, p)
     end
 

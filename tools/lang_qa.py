@@ -23,9 +23,9 @@ RESOURCES = ROOT / "resources" / "[scavengesurvive]"
 # shown to players untranslated on purpose: placeholder types and bare calibre numbers
 NAME_SKIP = {"NULL", "<null>", "VEHICLE_WEAPON", ""}
 CALIBRE_RE = re.compile(r"[.\d]+(?:mm)?")
-CODES = ["en", "es", "fr", "pt", "ptbr", "ru", "ro", "id", "bhs", "cs"]
+CODES = ["en", "es", "fr", "pt", "ptbr", "ru", "ro", "id", "bhs", "cs", "lv", "ary", "sr"]
 NAMES = {"en": "English", "es": "Español", "fr": "Français", "pt": "Português", "ptbr": "Português do Brasil",
-         "ru": "Russian", "ro": "Romanian", "id": "Indonesian", "bhs": "Bosanski-Hrvatski-Srpski", "cs": "Čeština"}
+         "ru": "Russian", "ro": "Romanian", "id": "Indonesian", "bhs": "Bosanski-Hrvatski-Srpski", "cs": "Čeština", "lv": "Latviešu", "ary": "Darija", "sr": "Srpski"}
 LINE_RE = re.compile(r'^\s{4}(?:([A-Za-z_][A-Za-z0-9_]*)|\["((?:[^"\\]|\\.)*)"\])\s*=\s*"((?:[^"\\]|\\.)*)",\s*$')
 PLACEHOLDER_RE = re.compile(r"%(?:\d+\$)?[-+ #0]*\d*(?:\.\d+)?([a-zA-Z%])")
 LEFTOVER_RE = re.compile(r"~[a-zA-Z]~|\{C_[A-Z]+\}|%P|~k~")
@@ -206,7 +206,8 @@ def english_names() -> list[str]:
     types = (GENERATED / "item_types.lua").read_text(encoding="utf-8")
     for line in types.splitlines():
         if line.startswith("M.byUname."):
-            m = re.search(r', name = "((?:[^"\\\\]|\\\\.)*)", price', line)
+            # a vehicle salvage part's name is its partName template with the vehicle's name put in (lib lang.lua)
+            m = re.search(r'partName = "([^"]*)"', line) or re.search(r', name = "((?:[^"\\\\]|\\\\.)*)", price', line)
             if m:
                 add(unescape(m.group(1)))
             m = re.search(r'categoryData = \{[^}]*\bname = "([^"]*)"', line)

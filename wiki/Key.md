@@ -3,7 +3,7 @@
 
 ![Key](images/items/11746_doorkey1.png)
 
-*Can be combined with a Motor to make a locksmith kit for locking vehicles.*
+*Tap \[F\] at the driver's side of the vehicle it was cut for, or the bike its padlock locks, to lock or unlock it. With a Motor it makes a Locksmith Kit at a Workbench.*
 
 | Property | Value |
 |:--|:--|
@@ -15,7 +15,7 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 1.3 % |
+| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 0.9 % |
 
 - Crafted, see below.
 
@@ -23,6 +23,7 @@
 
 **Made by**
 
+- By hand: [Locksmith Kit](Locksmith-Kit) (kept) + [Padlock](Padlock) (kept)
 - On the ground with a [Screwdriver](Screwdriver) (kept), 18.5 s: [Key](Key) + [Motor](Motor) + [Key](Key) (kept)
 
 **Used in**
@@ -36,4 +37,4 @@ Worth 1 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Code Hunt & Puzzles](Code-Hunt-and-Puzzles), [Constructing](Constructing), [Controls](Controls), [HUD](HUD), [Inventory](Inventory), [Repairing & Locks](Repairing-and-Locks), [Vehicles](Vehicles), [Workbench](Workbench), [World & Zones](World-and-Zones)
+[Car Batteries & Starters](Car-Batteries-and-Starters), [Code Hunt & Puzzles](Code-Hunt-and-Puzzles), [Combining](Combining), [Constructing](Constructing), [Controls](Controls), [Getting Started](Getting-Started), [HUD](HUD), [Inventory](Inventory), [Repairing & Locks](Repairing-and-Locks), [Vehicles](Vehicles), [Workbench](Workbench), [World & Zones](World-and-Zones)

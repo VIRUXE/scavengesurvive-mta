@@ -8,7 +8,7 @@ Short answers to the questions new players ask, with the page that has the long 
 
 **How do I change my password?** `/changepass <old> <new>`; the new one is 4 to 32 characters. See [Commands](Commands).
 
-**Can I rebind the keys?** Yes: `F`, `N`, `Y`, `H` and `R` are ordinary key binds (`interact`, `dropitem`, `putaway`, `inventory`, `reloadweapon`) and the on-screen key list follows your bindings. Sit, hands up, aimshout, lock and hitch use GTA's own controls, so rebinding those changes them too. See [Controls](Controls).
+**Can I rebind the keys?** Yes: `F`, `N`, `Y`, `I` and `R` are ordinary key binds (`interact`, `dropitem`, `putaway`, `inventory`, `reloadweapon`) and the on-screen key list follows your bindings. Sit, hands up, aimshout, lock and hitch use GTA's own controls, so rebinding those changes them too. See [Controls](Controls).
 
 **Why was I kicked?** Most often ping: more than 400 ms (500 ms while 10 or fewer players are online) for 10 seconds in a row. Minimising or unfocusing the game for more than 60 seconds kicks as well, and so does moving a parked vehicle from outside or flooding the server with requests. See [Fair Play](Fair-Play).
 
@@ -16,19 +16,19 @@ Short answers to the questions new players ask, with the page that has the long 
 
 ## Playing
 
-**How do I open the inventory?** `H`. Six slots, the Health Status panel and six gear tiles. See [Inventory](Inventory).
+**How do I open the inventory?** `I`. Six slots, the Health Status panel and six gear tiles. See [Inventory](Inventory).
 
 **Is there permadeath?** Yes. One character; at 0 health everything you held, wore and carried drops around a body and your next character starts on a beach with nothing but an Antiseptic Bandage. Skills die with the character; the account, password and language stay. See [Death](Death).
 
 **Can I log out to escape a fight?** No. Quitting within 30 seconds of being hit by a player who is still online kills your character where it stood, exactly like a death. See [Combat Log](Combat-Log).
 
-**Do my items survive a server restart?** Yes. Everything in the world, in containers, in trunks, in tents and on your character is kept; the world comes back as it was. See [Loot & Respawn](Loot-and-Respawn).
+**Do my items survive a server restart?** Yes. Everything in the world, in containers, in trunks and on your character is kept; the world comes back as it was. See [Loot & Respawn](Loot-and-Respawn).
 
 **I spawned with nothing. Where is my bag?** New characters get no bag: your first character holds a Combat Knife, every one after a death an Antiseptic Bandage, and that is all. Bags are loot; hold one and press `Y` to wear it. See [Containers & Bags](Containers-and-Bags).
 
 **I caught a fish and cannot put it away.** A Fish is size 9 and never fits the 6-slot inventory. Carry it in your hands, or put it in a bag of nine slots or more (Backpack, Medium Bag, Large Backpack, Parachute Bag, Travel Rucksack), a trunk or a box. See [Fishing](Fishing) and [Item Sizes](Item-Sizes).
 
-**Where is my armour bar?** There is none on the HUD. A worn vest shows its points only in the inventory's `TORSO` tile, `ARMOUR (73)`. See [Armour](Armour).
+**Where is my armour bar?** It sits just above the health bar while you wear a vest; the exact points are in the inventory's `TORSO` tile, `ARMOUR (73)`. See [Armour](Armour).
 
 **The key list does not mention the trunk, repairs, the engine or the lights.** It never does: `F` at the rear of a vehicle opens the trunk and `F` with a tool at the bonnet repairs all the same, and `Y` and `N` work the engine and lights from the driver's seat. See [Controls](Controls) and [HUD](HUD).
 
@@ -54,13 +54,15 @@ Short answers to the questions new players ask, with the page that has the long 
 
 ## The world
 
-**Why does no loot appear where I stand?** Loot never spawns within 150 m of a player; a point only rolls while someone is 150 to 400 m away, and then waits about an hour before it rolls again. See [Loot & Respawn](Loot-and-Respawn).
+**Why does no loot appear where I stand?** Loot never spawns within 150 m of a player. New loot lands every 5 minutes at random points across each zone, and a point that rolled waits 3 to 9 hours before it rolls again, so a looted street stays bare for a while. See [Loot & Respawn](Loot-and-Respawn).
 
 **Why is there so little loot lately?** Everything alive counts against each zone's capacity: items on the ground, in boxes, in trunks and in players' bags. A big stockpile slows the respawn for the whole server. See [Loot & Respawn](Loot-and-Respawn).
 
 **How long does loot stay on the ground?** 120 minutes if nobody touches it, a dead player's items included. Picking an item up resets that. See [Loot & Respawn](Loot-and-Respawn).
 
-**My parked car disappeared.** A vehicle driven away from its spawn point and not used for 3 days is removed with everything in its trunk. Getting in, opening the trunk or hitching it counts as use. A wrecked vehicle vanishes 30 seconds after it blows up. See [Vehicles](Vehicles) and [Loot & Respawn](Loot-and-Respawn).
+**My parked car disappeared.** A vehicle driven away from its spawn point and not used for 3 days is removed with everything in its trunk. Getting in, opening the trunk or hitching it counts as use, a trailer is safe for as long as it stays hitched, and a vehicle with a custom lock (Locksmith Kit or Lock and Chain) is never removed; `/lock` alone does not protect it. A wrecked vehicle vanishes 30 seconds after it blows up. See [Vehicles](Vehicles) and [Loot & Respawn](Loot-and-Respawn).
+
+**I got stuck and can't move.** If you stand somewhere with too little room over your head to stand up (getting off a bike under a low ledge, for instance) and stay put for 5 seconds, you are moved to the nearest open ground within 25 m, and a chat line tells you so. The vehicle you just got off comes along when it is still within 10 m and under the same low cover: it is parked on the nearest flat, open spot with room for it. Crouching under something low does not count. Anywhere else, use `/report` or ask the staff on [Discord](Discord).
 
 **Where do I spawn?** At one of 14 spots at the water's edge, never the same one twice in a row. The map is on [Death](Death).
 

@@ -111,7 +111,7 @@ def samp_ide() -> dict[int, tuple[str, str]]:
 
 
 def stage(models: set[int], gta: Path, work: Path) -> tuple[list[dict], list[str]]:
-    from tools.extract_samp_models import is_samp_model, read_img_entry, read_img_index
+    from tools.extract_samp_models import RETEXTURED, SAMP_MODELS, is_samp_model, read_img_entry, read_img_index
 
     archives = {n: gta / p for n, p in [("samp", "SAMP/SAMP.img"), ("gta3", "models/gta3.img"), ("gta_int", "models/gta_int.img"), ("cutscene", "models/cutscene.img"), ("player", "models/player.img")] if (gta / p).is_file()}
     indexes = {n: read_img_index(p) for n, p in archives.items()}
@@ -149,12 +149,24 @@ def stage(models: set[int], gta: Path, work: Path) -> tuple[list[dict], list[str
                 txds.append(f["txd"])
             elif "txdModel" in f and f["txdModel"] in van and fetch(van[f["txdModel"]][1], ".txd", d / (van[f["txdModel"]][1] + ".txd")):
                 txds.append(van[f["txdModel"]][1])
+        elif model in RETEXTURED:
+            # Render the installed mesh and repaint together, as the client loads them.
+            dff = sam[model][0]
+            txd = RETEXTURED[model]
+            for filename in (f"{dff}.dff", f"{txd}.txd"):
+                (d / filename).write_bytes((SAMP_MODELS / "files" / filename).read_bytes())
+            txds.append(txd)
         else:
             dff, txd = sam.get(model) if is_samp_model(model) and model in sam else van.get(model, (None, None))
             if not dff or not fetch(dff, ".dff", d / (dff + ".dff")):
                 problems.append(f"{model}: dff {dff} not found")
                 continue
-            if fetch(txd, ".txd", d / (txd + ".txd")):
+            if model == 1242:
+                # The live prop resource imports this repaint into the native model.
+                repaint = RES / "prop_models" / "files" / "special_armour.txd"
+                (d / repaint.name).write_bytes(repaint.read_bytes())
+                txds.append(repaint.stem)
+            elif fetch(txd, ".txd", d / (txd + ".txd")):
                 txds.append(txd)
             else:
                 problems.append(f"{model}: txd {txd} not found (untextured)")
@@ -163,6 +175,8 @@ def stage(models: set[int], gta: Path, work: Path) -> tuple[list[dict], list[str
 
 
 EFFECT_TEXTURES = {"laserbeam64x64", "laserbeam64x64a"}
+# faces an icon leaves out by model: the toxic cloud masks' head straps (tools/make_props.py), so the icon shows the mask
+ICON_HIDDEN = {20310: {"mp_snow"}, 20311: {"cj_black_rub2"}}
 
 
 class CaseDict(dict):
@@ -226,7 +240,13 @@ def recolour_vehicle(meshes):
 def build_in_blender(jobs_file: Path, out_dir: Path, size: int):
     import bmesh
     import bpy
-    from mathutils import Vector
+    from math import pi
+    from mathutils import Matrix, Vector
+    from tools.port_hats import HATS, SAMP_HAT_TEXTURES
+
+    hat_models = set(SAMP_HAT_TEXTURES) | {hat["model"] for hat in HATS}
+    # Most hats use head-bone space with +X towards the crown. These four are Z-up.
+    upright_hats = {18636, 18961, 19066, 19352}
 
     jobs = json.loads(jobs_file.read_text())
     for job in jobs:
@@ -237,7 +257,8 @@ def build_in_blender(jobs_file: Path, out_dir: Path, size: int):
         scn = bpy.context.scene
         scn.render.engine = "BLENDER_WORKBENCH"
         scn.render.resolution_x = scn.render.resolution_y = size
-        scn.render.film_transparent = False
+        scn.render.film_transparent = True  # PNGs keep alpha (Discord #spawns embeds, sheets composite them)
+        scn.render.image_settings.color_mode = "RGBA"
         scn.display.shading.light = "STUDIO"
         scn.display.shading.color_type = "TEXTURE"
         scn.display.shading.show_cavity = False
@@ -259,8 +280,9 @@ def build_in_blender(jobs_file: Path, out_dir: Path, size: int):
         lost = sorted({n.label for o in meshes for sl in o.material_slots if sl.material and sl.material.node_tree for n in sl.material.node_tree.nodes if n.type == "TEX_IMAGE" and not n.image and n.label.lower() not in EFFECT_TEXTURES})
         if lost:
             print("RENDER missing", job["model"], job["dff"], ",".join(lost))
+        hidden = EFFECT_TEXTURES | ICON_HIDDEN.get(job["model"], set())
         for o in meshes:  # effect geometry (a laser's beam) would shrink the item to a speck
-            drop = [i for i, sl in enumerate(o.material_slots) if sl.material and sl.material.node_tree and any(n.type == "TEX_IMAGE" and n.label.lower() in EFFECT_TEXTURES for n in sl.material.node_tree.nodes)]
+            drop = [i for i, sl in enumerate(o.material_slots) if sl.material and sl.material.node_tree and any(n.type == "TEX_IMAGE" and n.label.lower() in hidden for n in sl.material.node_tree.nodes)]
             if drop:
                 bm = bmesh.new()
                 bm.from_mesh(o.data)
@@ -269,6 +291,11 @@ def build_in_blender(jobs_file: Path, out_dir: Path, size: int):
                 bm.free()
         if job.get("vehicle"):
             meshes = recolour_vehicle(meshes)
+            bpy.context.view_layer.update()
+        is_hat = job["model"] in hat_models and not job.get("vehicle")
+        if is_hat and job["model"] not in upright_hats:
+            for obj in meshes:
+                obj.matrix_world = Matrix.Rotation(-pi / 2, 4, "Y") @ obj.matrix_world
             bpy.context.view_layer.update()
         pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
         if not pts:
@@ -284,6 +311,12 @@ def build_in_blender(jobs_file: Path, out_dir: Path, size: int):
         cam.data.ortho_scale = diag * 1.15
         cam.data.clip_start, cam.data.clip_end = 0.001, diag * 20
         direction = Vector((1.0, 1.0, 0.75) if job.get("vehicle") else (1.0, -1.0, 0.75)).normalized()
+        if job["model"] == 20327:  # Fuse Box: read the door and the cut cables behind its top edge
+            direction = Vector((0.42, -0.60, 1.45)).normalized()
+        if job["model"] == 20330:  # Scrap Machine: its front (+Y) with the chute, the controls and the motor
+            direction = Vector((-1.0, 1.0, 0.75)).normalized()
+        if is_hat and job["model"] not in upright_hats:
+            direction = Vector((0.85, 1.3, 0.58)).normalized()
         cam.location = mid + direction * diag * 3
         cam.rotation_euler = (mid - cam.location).to_track_quat("-Z", "Y").to_euler()
         scn.render.filepath = str(out_dir / job["file"])
@@ -306,8 +339,8 @@ def sheets(items: list[dict], out: Path, cols=4, rows=3, cell=384):
         d = ImageDraw.Draw(sheet)
         for i, it in enumerate(chunk):
             x, y = (i % cols) * cell, (i // cols) * (cell + 40)
-            im = Image.open(out / it["file"]).convert("RGB").resize((cell, cell))
-            sheet.paste(im, (x, y))
+            im = Image.open(out / it["file"]).convert("RGBA").resize((cell, cell))
+            sheet.paste(im, (x, y), im)
             d.text((x + 8, y + cell + 8), it["label"][:40], fill=(235, 235, 235), font=font)
         p = out / f"sheet_{n}.png"
         sheet.save(p)

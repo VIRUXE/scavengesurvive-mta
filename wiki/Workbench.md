@@ -10,13 +10,15 @@ A workbench is a work table with a 16-slot container. It is where the complex it
 
 1. Put the ingredients inside the workbench (it opens like a box, see [Containers & Bags](Containers-and-Bags)). It must hold exactly the ingredients of one recipe and nothing else; any stray item means no recipe matches.
 2. Equip the tool the recipe asks for ([Screwdriver](Tools) or [Hammer](Tools)).
-3. Stand at the workbench and press the interact key (`F`), or type `/craft`. If the contents match no recipe, the workbench simply opens.
+3. Stand at the workbench and press the interact key (`F`), or type `/craft`. If the contents match no recipe, you are told so and the workbench opens.
 4. You turn to the bench and work for 3.6 seconds per ingredient (shortened by [skill](Skills)). Taking an item out of the bench while you work cancels the craft.
 5. The ingredients are used up and the result lies on top of the workbench.
 
 <!-- shot:shot-crafting-window -->
 
 Making things trains the skill named after the result.
+
+The two-item [Combining](Combining) recipes work here too, with any building tool in hand: their kept items (a Knife, a Locksmith Kit, a re-keyed Padlock) stay in the bench and only the result lies on top.
 
 ## Finding and building one
 

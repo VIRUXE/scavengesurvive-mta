@@ -9,6 +9,7 @@ M.DEFENCES = {
     TallFrame = true,
     MetalFrame = true,
     CorPanel = true,
+    RustyMetal = true,
     CrateDoor = true,
 }
 
@@ -52,11 +53,13 @@ function M.isInsidePlotPole(px, py, poleX, poleY, radius)
 end
 
 -- Building a defence (upstream StartBuildingDefence / ConvertItemToDefenceItem). The item type's `defence`
--- (DefineDefenceItem, generated into data) holds the rotation it stands at and lies at; a Screwdriver stands it up,
--- a Hammer lays it down, both after a 10 s hold shortened by the Construction skill.
+-- (DefineDefenceItem, generated into data) holds the rotation it stands at and lies at. Only a Hammer builds one
+-- (upstream: a Screwdriver stood it up, a Hammer laid it down); the player picks the pose in the interaction chooser.
+-- The build takes a 10 s hold shortened by the Construction skill.
 M.BUILD_MS = 10000
 M.REMOVE_MS = 10000
-M.TOOL_POSE = { Screwdriver = "vertical", Hammer = "horizontal" }
+M.BUILD_TOOL = "Hammer"
+M.POSES = { vertical = true, horizontal = true }
 
 -- the `defence` table a world item's data carries once built, or nil (data as fromJSON gives it: either the table
 -- or the table wrapped in a one-element array)
@@ -88,15 +91,18 @@ function M.pivotOffset(def, rx, ry, rz)
 end
 
 -- The row a lying item becomes when built: the vertical pose is raised by zOffset, and the pose's rz is added to the
--- heading together with the type's rest rotz, so the client draws the object at (rx, ry, rz) as stored. The hinge
--- stays where the lying item's origin was (upstream), so a re-pivoted door's row moves by its rotated pivot.
--- def = type.defence, restRz = type.rotz; returns x, y, z, rz and the state to store as data.defence.
-function M.build(def, pose, x, y, z, rz, restRz)
+-- item's heading, so the client draws the object at (rx, ry, rz) as stored. The type's rest rotz is not part of it
+-- (upstream ConvertItemToDefenceItem adds the pose's rz to the item's own rz, which never held the rest rotation):
+-- adding it stood a Rusty Corrugated Metal sheet and a Door, the two types with a rest rotz, a quarter turn off
+-- the way they lay. The hinge stays where the lying item's origin was (upstream), so a re-pivoted door's row moves
+-- by its rotated pivot.
+-- def = type.defence; returns x, y, z, rz and the state to store as data.defence.
+function M.build(def, pose, x, y, z, rz)
     local rot = def[pose]
     if pose == "vertical" then
         z = z + (def.zOffset or 0)
     end
-    rz = ((rz or 0) + (restRz or 0) + rot[3]) % 360
+    rz = ((rz or 0) + rot[3]) % 360
     local dx, dy, dz = M.pivotOffset(def, rot[1], rot[2], rz)
     return x + dx, y + dy, z + dz, rz, { active = true, pose = pose, rx = rot[1], ry = rot[2] }
 end
@@ -108,14 +114,14 @@ local function poseRotation(def, state)
 end
 
 -- the reverse of build: the lying item's x, y, z and heading (its origin back on the hinge)
-function M.unbuild(def, state, x, y, z, rz, restRz)
+function M.unbuild(def, state, x, y, z, rz)
     local rx, ry = poseRotation(def, state)
     local dx, dy, dz = M.pivotOffset(def, rx, ry, rz)
     x, y, z = x - dx, y - dy, z - dz
     if state.pose == "vertical" then
         z = z - (def.zOffset or 0)
     end
-    return x, y, z, ((rz or 0) - (restRz or 0) - def[state.pose][3]) % 360
+    return x, y, z, ((rz or 0) - def[state.pose][3]) % 360
 end
 
 -- Toggling a built defence between vertical and horizontal poses (upstream MoveDefence / motor movement), about the
@@ -167,6 +173,24 @@ function M.toggleCovering(state)
     end
     newState.covered = state.covered ~= true or nil
     return newState
+end
+
+-- Who may put the covering on or take it off (not upstream, where anyone could): only the character that
+-- built the frame (state.owner, stamped by the server when it is built; a frame built before that has none and the
+-- first player to use it from below claims it), and only from below the roof, never standing on it. The covering is
+-- drawn 2.6 m above the frame's origin and the frame is 4.1 m tall, so a player inside has their position (pelvis) at
+-- or below origin - 0.5 and one on the roof at about origin + 3.6.
+M.COVERING_REACH_Z = 1.5
+
+-- true, or false and the toast code saying why not
+function M.coveringAccess(state, cid, pz, z)
+    if state.owner ~= nil and tonumber(state.owner) ~= tonumber(cid) then
+        return false, "DEFENCE_NOT_OWNER"
+    end
+    if (pz or 0) >= (z or 0) + M.COVERING_REACH_Z then
+        return false, "DEFENCE_ROOF_BELOW"
+    end
+    return true
 end
 
 -- A crowbar, motor, or keypad only works from the defence's back side (upstream _InteractDefenceWithItem): the angle

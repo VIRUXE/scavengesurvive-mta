@@ -3,7 +3,7 @@
 -- Node relay, see docs/runbooks/discord-bridge.md). Only global chat and player connection events cross.
 
 local function loadFile(path)
-    local f = fileOpen(path, true)
+    local f = assert(fileOpen(path, true), "discordchat: cannot open " .. path)
     local src = fileRead(f, fileGetSize(f))
     fileClose(f)
     return assert(loadstring(src, "=discordchat/" .. path))()
@@ -29,11 +29,6 @@ end
 local function getStaffChannel()
     local val = get("staffChannel")
     return (type(val) == "string" and val ~= "") and val or "1563498523507425421"
-end
-
-local function getGeneralChannel()
-    local val = get("generalChannel")
-    return (type(val) == "string" and val ~= "") and val or "general"
 end
 
 local function getDeathsChannel()
@@ -62,18 +57,37 @@ addEventHandler("characterDeathLogged", root, function(playerName, cause, killer
     call(res, "send", "staff.log", { text = text, channel = getDeathsChannel() })
 end)
 
+local spawnImages = loadFile("shared/spawn_images.lua")
+
+local function calibreName(id)
+    return exports.data:calibreName(id)
+end
+
+local function getSpawnsChannel()
+    local val = get("spawnsChannel")
+    return (type(val) == "string" and val ~= "") and val or "1572010791199055962"
+end
+
+local function spawnImageBase()
+    local base = get("spawnImageBase")
+    return (type(base) == "string" and base ~= "") and base or "https://dl.scavengesurvive-reborn.com/images/"
+end
+
+local function postSpawn(res, embed)
+    if embed then
+        call(res, "send", "spawn.post", { channel = getSpawnsChannel(), embed = embed })
+    end
+end
+
+-- #spawns: one embed per vehicle or loot item, the region only (no coordinates).
 addEventHandler("vehicleRefillSpawned", root, function()
     local res = bridge()
     if not res or not isElement(source) then
         return
     end
+    local x, y, z = getElementPosition(source)
     local vt = exports.data:vehicleType(getElementData(source, "vehicles.type"))
-    local x, y = getElementPosition(source)
-    local zone = logic.cityAt(x, y)
-    local packet, payload = logic.vehicleSpawnPayload(vt and vt.name, zone, getGeneralChannel())
-    if packet and payload then
-        call(res, "send", packet, payload)
-    end
+    postSpawn(res, logic.vehicleSpawnEmbed(vt, getZoneName(x, y, z, true)))
 end)
 
 function logItemSpawn(playerName, itemUname, itemId, zone)
@@ -112,14 +126,21 @@ addEventHandler("globalChatSent", root, function(text)
     end
 end)
 
-addEventHandler("onPlayerJoin", root, function()
+-- Posted once auth knows the player's language (the join line shows it).
+addEventHandler("playerJoinAnnounced", root, function(code)
     local res = bridge()
     if not res then
         return
     end
     local name = getPlayerName(source)
+    local langName = exports.data:languageName(code)
     for _, channel in ipairs({ getJoinPartChannel(), getInGameChatChannel() }) do
-        local payload = logic.joinPayload(name, channel)
+        local payload = logic.joinPayload(name, channel, langName)
+        -- seconds from connect to every client resource running (auth's auth.loadS); absent if still loading
+        local loadS = getElementData(source, "auth.loadS")
+        if payload and type(loadS) == "number" then
+            payload.load = loadS
+        end
         if payload then
             call(res, "send", "player.join", payload)
         end
@@ -129,6 +150,10 @@ end)
 addEventHandler("onPlayerQuit", root, function(quitType, reason, responsible)
     local res = bridge()
     if not res then
+        return
+    end
+    -- never announced as joined (left the login dialog, failed login): no leave line either; bans still post
+    if quitType ~= "Banned" and getElementData(source, "auth.joinAnnounced") ~= true then
         return
     end
     local respName = false
@@ -194,5 +219,6 @@ addEventHandler("lootSpawned", root, function(spawnId, _, spawnedItems)
             getRealTime().timestamp
         )
         call(res, "send", "staff.log", { text = text, channel = channel })
+        postSpawn(res, logic.itemSpawnEmbed(def, item.u, region, spawnImages, spawnImageBase(), calibreName))
     end
 end)

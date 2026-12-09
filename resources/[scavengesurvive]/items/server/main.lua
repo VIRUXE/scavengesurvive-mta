@@ -14,8 +14,11 @@ local diff = loadFile("shared/logic/diff.lua")
 local ammo = loadFile("shared/logic/ammo.lua")
 local apparel = loadFile("shared/logic/apparel.lua")
 local armourLogic = loadFile("shared/logic/armour.lua")
+local masksLogic = loadFile("shared/logic/masks.lua")
+local gogglesLogic = loadFile("shared/logic/goggles.lua")
 local skins = loadFile("shared/logic/skins.lua")
 apparel.skins = skins
+apparel.bodies = loadFile("shared/logic/bodies.lua")
 local clothes = loadFile("shared/logic/clothes.lua")
 local cooking = loadFile("shared/logic/cooking.lua")
 local liquids = loadFile("shared/logic/liquids.lua")
@@ -41,9 +44,13 @@ local state = {
     settings = {}, -- gamemode settings map (db.settings)
     sent = {}, -- player -> set of world item ids the client shows; nil until the character spawned
     held = {}, -- player -> { id, uname, hp, data } in hand
+    holdCancel = {}, -- player -> function undoing the timed hold (tent, harvest) the interact key let go of
     worn = {}, -- player -> { id, uname, hp, data } bag on the back
     hat = {}, -- player -> { id, uname, hp, data } worn hat
     mask = {}, -- player -> { id, uname, hp, data } worn mask
+    eyes = {}, -- player -> { id, uname, hp, data } worn goggles (server/goggles.lua)
+    eyesOn = {}, -- player -> true while those goggles are switched on
+    torchOn = {}, -- player -> true while the Flashlight in the hand is switched on (server/flashlight.lua)
     armour = {}, -- player -> { id, uname, hp, data } worn armour
     holster = {}, -- player -> { id, uname, hp, data } holstered weapon
     parachute = {}, -- player -> { id, uname, hp, data } worn parachute (server/parachute.lua)
@@ -81,6 +88,7 @@ end
 
 local hands
 local armourDurability
+local maskWear
 
 -- every refusal a player sees goes through here; one that contradicts the hand in memory reloads it (hands.resyncIf)
 local function toast(player, code)
@@ -98,8 +106,16 @@ local OWNED_SQL = "SELECT i.type_uname AS uname, i.data, i.container_id FROM ite
     .. "WHERE i.id = ? AND (i.holder_char_id = ? OR c.owner_char_id = ? OR owner.holder_char_id = ? "
     .. "OR i.container_id = ?)"
 
-local world =
-    loadFile("server/world.lua")({ db = db, state = state, geometry = geometry, diff = diff, charId = charId })
+local world = loadFile("server/world.lua")({
+    db = db,
+    net = net,
+    log = log,
+    state = state,
+    geometry = geometry,
+    diff = diff,
+    charId = charId,
+    clientData = small.clientData,
+})
 
 -- Deletes an item the player owns (held, in their inventory or worn bag). cb(ok) runs only while the player exists.
 -- reason is the item.destroyed log reason (used, broken, ...); by names the calling resource of an export.
@@ -154,12 +170,17 @@ end
 
 -- upstream player/disallow-actions.pwn IsBadInteract: cuffed, on staff duty, knocked out or hands up; such a player
 -- picks nothing up, opens no inventory or container, takes nothing out of one and uses nothing
-local function isBadInteract(player)
+local function isStaffOnDuty(player)
+    local staffRes = getResourceFromName("staff")
+    return staffRes ~= false and getResourceState(staffRes) == "running" and exports.staff:isOnDuty(player) == true
+end
+
+-- ignoreDuty: only what keeps anyone's hands off the world (knocked out, hands up), not staff duty
+local function isBadInteract(player, ignoreDuty)
     if isIncapacitated(player) or exports.character:isHandsUp(player) then
         return true
     end
-    local staffRes = getResourceFromName("staff")
-    return staffRes ~= false and getResourceState(staffRes) == "running" and exports.staff:isOnDuty(player) == true
+    return not ignoreDuty and isStaffOnDuty(player)
 end
 
 hands = loadFile("server/hands.lua")({
@@ -167,10 +188,13 @@ hands = loadFile("server/hands.lua")({
     net = net,
     state = state,
     geometry = geometry,
+    small = small,
     ammo = ammo,
     liquids = liquids,
     apparel = apparel,
     armour = armourLogic,
+    masks = masksLogic,
+    goggles = gogglesLogic,
     type = itemType,
     defaultAmmo = defaultAmmo,
     charId = charId,
@@ -179,12 +203,27 @@ hands = loadFile("server/hands.lua")({
     destroy = destroy,
     isIncapacitated = isIncapacitated,
     isBadInteract = isBadInteract,
+    isStaffOnDuty = isStaffOnDuty,
     isKnockedOut = isKnockedOut,
     isPlayerCuffed = isPlayerCuffed,
     setPlayerCuffed = setPlayerCuffed,
+    clientItem = small.clientItem,
+    tornBagModel = small.tornBagModel,
+})
+
+-- a sealed box (a bin bag the world filled) is torn open and spills what it holds on the ground
+local spillSrv = loadFile("server/spill.lua")({
+    db = db,
+    state = state,
+    spill = loadFile("shared/logic/spill.lua"),
+    world = world,
+    charId = charId,
+    isBadInteract = isBadInteract,
+    log = log,
 })
 
 local containers = loadFile("server/containers.lua")({
+    spill = spillSrv,
     small = small,
     db = db,
     net = net,
@@ -208,6 +247,40 @@ armourCtx.sendInventory = function(player)
     return sendInventory(player)
 end
 armourDurability = loadFile("server/armour.lua")(armourCtx)
+maskWear = loadFile("server/masks.lua")({
+    state = state,
+    hands = hands,
+    destroy = destroy,
+    world = world,
+    masks = masksLogic,
+    toast = toast,
+    log = log,
+    sendInventory = function(player)
+        return containers.refreshInventory(player)
+    end,
+})
+local gogglesWear = loadFile("server/goggles.lua")({
+    net = net,
+    state = state,
+    hands = hands,
+    goggles = gogglesLogic,
+    charId = charId,
+    toast = toast,
+    log = log,
+    isBadInteract = isBadInteract,
+    sendInventory = function(player)
+        return containers.refreshInventory(player)
+    end,
+})
+loadFile("server/flashlight.lua")({
+    net = net,
+    state = state,
+    hands = hands,
+    flashlight = loadFile("shared/logic/flashlight.lua"),
+    charId = charId,
+    log = log,
+    isBadInteract = isBadInteract,
+})
 local fixed = loadFile("server/fixed.lua")({ db = db, world = world, log = util.log })
 local cookingCtx = { db = db, state = state, type = itemType, toast = toast, world = world, hands = hands }
 cookingCtx.cooking = cooking
@@ -215,7 +288,7 @@ local cookers = loadFile("server/cooking.lua")(cookingCtx)
 hands.setCooking(cookers)
 -- the held items' ammo, batched (hands.queueData)
 setTimer(hands.flushData, 5000, 0)
-local medical = loadFile("server/medical.lua")({ db = db, state = state, destroy = destroy })
+local medical = loadFile("server/medical.lua")({ db = db, state = state, destroy = destroy, sendHeld = hands.sendHeld })
 local function isOnDuty(player)
     local staffRes = getResourceFromName("staff")
     return staffRes ~= false and getResourceState(staffRes) == "running" and exports.staff:isOnDuty(player) == true
@@ -230,7 +303,7 @@ local function writeHeldData(player, itemId, data)
     local held = state.held[player]
     if held and held.id == itemId then
         held.data = data
-        triggerClientEvent(player, "heldItemChanged", player, held)
+        hands.sendHeld(player, held)
     end
 end
 local drinking = loadFile("server/drinking.lua")({
@@ -240,6 +313,19 @@ local drinking = loadFile("server/drinking.lua")({
     toast = toast,
     writeHeldData = writeHeldData,
 })
+-- the interact key released (or the player walked off) during a tent or harvest hold: its timer was never tracked
+-- anywhere else, so each hold leaves a function that undoes it
+net.handler("holdActionCancelRequested", function(player)
+    local undo = state.holdCancel[player]
+    if not undo then
+        return
+    end
+    state.holdCancel[player] = nil
+    undo()
+    setPedAnimation(player)
+    triggerClientEvent(player, "vehicleHoldStopped", player)
+end, { rate = 5 })
+
 -- the interact key released during a treatment or a drink (items/client/main.lua)
 net.handler("treatmentCancelRequested", function(player)
     medical.cancel(player)
@@ -255,6 +341,7 @@ local clothesInstance = loadFile("server/clothes.lua")({
     toast = toast,
     sendInventory = containers.sendInventory,
     openContainerId = containers.openContainerId,
+    sendHeld = hands.sendHeld,
 })
 containers.setClothes(clothesInstance)
 -- seed bags and plant pots (#142)
@@ -271,6 +358,23 @@ local garden = loadFile("server/gardening.lua")({
     updateHeldData = function(player, data)
         return updateHeldData(player, data)
     end,
+})
+-- the Flood Light: a Tool Battery in it or a Generator near lights the room it stands in
+local floodLight = loadFile("server/floodlight.lua")({
+    db = db,
+    net = net,
+    state = state,
+    toast = toast,
+    world = world,
+    hands = hands,
+    destroy = destroy,
+    charId = charId,
+    decodeData = hands.decodeData,
+    updateHeldData = function(player, data)
+        return updateHeldData(player, data)
+    end,
+    flood = loadFile("shared/logic/floodlight.lua"),
+    machines = machines,
 })
 -- notes, signs, dice, the locator, the stun gun and the molotov (#136)
 local smallItems = loadFile("server/smallitems.lua")({
@@ -298,6 +402,7 @@ local smallItems = loadFile("server/smallitems.lua")({
         return hands.dropHeld(player, opts)
     end,
     garden = garden,
+    floodlight = floodLight,
 })
 hands.setSmall(smallItems)
 -- the Parachute: worn, it is GTA's parachute weapon
@@ -313,8 +418,39 @@ local parachute = loadFile("server/parachute.lua")({
 })
 hands.setParachute(parachute)
 containers.setParachute(parachute)
+
+-- A Grenade, Tear Gas, Molotov or Remote Bomb leaves the hand as GTA's projectile, which the server never sees
+-- (onPlayerWeaponFire is only for shots): the thrower's client reports it (client/main.lua) and the item thrown is
+-- destroyed, so it no longer sits in the hand to be dropped or thrown again. One item is one throw: the weapon is given
+-- one round. A thrown Remote Bomb leaves GTA's own detonator (weapon 40) with the client, which sets it off.
+local THROWN_WEAPONS = { [16] = true, [17] = true, [18] = true, [39] = true }
+net.handler("heldItemThrown", function(player, weapon)
+    local held = state.held[player]
+    local t = held and itemType(held.uname)
+    local w = t and t.category == "weapon" and t.categoryData and t.categoryData.baseWeapon
+    if not held or held.thrown or not THROWN_WEAPONS[w] or w ~= weapon or isPedDead(player) then
+        return
+    end
+    held.thrown = true -- the destroy is under way: a second report for the same throw is ignored
+    destroy(held.id, player, nil, "thrown")
+end, { rate = 5 })
 -- the Fishing Rod (#141)
 loadFile("server/fishing.lua")({ db = db, net = net, state = state, toast = toast, world = world, fishing = fishing })
+-- the Generator's engine, its fuel burn and the Extension Cords from it into a building's mains (power)
+local generators = loadFile("server/generators.lua")({
+    db = db,
+    net = net,
+    state = state,
+    toast = toast,
+    world = world,
+    hands = hands,
+    charId = charId,
+    decodeData = hands.decodeData,
+    updateHeldData = function(player, data)
+        return updateHeldData(player, data)
+    end,
+    machines = machines,
+})
 -- the scrap machine, the refining machine and the water purifier (#145)
 local machinesSrv = loadFile("server/machines.lua")({
     db = db,
@@ -329,6 +465,8 @@ local machinesSrv = loadFile("server/machines.lua")({
     liquids = liquids,
     decodeData = hands.decodeData,
     charId = charId,
+    isBadInteract = isBadInteract,
+    generators = generators,
 })
 hands.setMachines(machinesSrv)
 containers.setMachines(machines, liquids)
@@ -375,6 +513,10 @@ loadFile("server/use.lua")({
     apparel = apparel,
     wear = containers.wear,
     openSide = containers.openSide,
+    masks = masksLogic,
+    maskWear = maskWear,
+    goggles = gogglesLogic,
+    gogglesWear = gogglesWear,
 })
 
 addEventHandler("onResourceStart", resourceRoot, function()
@@ -387,6 +529,8 @@ addEventHandler("onResourceStart", resourceRoot, function()
     fixed.start()
     machinesSrv.start()
     vendingSrv.start()
+    floodLight.start()
+    generators.start()
     -- restart: every spawned character gets its held item and worn bag back and a fresh world projection
     for _, p in ipairs(getElementsByType("player")) do
         if charId(p) then
@@ -441,7 +585,7 @@ addEventHandler("itemMoved", root, function(_, from, to)
             local level = math.floor(small.carBatteryCharge(item.id, item.data) + 0.5)
             -- a loot battery keeps the level it showed from here on: the vehicle reads it from the item's data
             if not small.hasCarBatteryCharge(item.data) then
-                hands.syncHeldData(source, item, { charge = level })
+                hands.syncHeldData(source, item, { charge = level, capacity = small.carBatteryCapacity(item.id) })
             end
             triggerClientEvent(source, "toastShown", source, string.format("BATTERY_LEVEL:%d", level))
         end
@@ -456,6 +600,7 @@ addEventHandler("itemMoved", root, function(_, from, to)
 end)
 
 addEventHandler("onPlayerQuit", root, function()
+    hands.dropOnQuit(source) -- before clearHeld: what lies in the hands falls to the floor
     hands.clearHeld(source)
     hands.setWorn(source, nil)
     hands.clearGear(source)
@@ -471,11 +616,6 @@ addEventHandler("onResourceStop", resourceRoot, function()
         hands.setWorn(p, nil)
     end
 end)
-
-function getHeld(player)
-    local item = state.held[player]
-    return item and { id = item.id, uname = item.uname, hp = item.hp, data = item.data } or false
-end
 
 function refreshPlayer(player)
     if not isElement(player) then
@@ -644,9 +784,9 @@ function forgetWorldItem(itemId)
     end
 end
 
-function dropHeld(player)
+function dropHeld(player, action)
     if hands and hands.dropHeld then
-        return hands.dropHeld(player)
+        return hands.dropHeld(player, { action = action })
     end
     return false
 end
@@ -677,11 +817,14 @@ function destroyContainerItem(itemId, reason)
     return true
 end
 
-function getHeld(player)
+-- export: the item in hand ({ id, uname, hp, data } or false). Other resources' servers read its real data (a key's
+-- code); forClient = true gives the copy a client may be sent instead (smallitems.clientItem: no codes).
+function getHeld(player, forClient)
     if not isElement(player) then
         return false
     end
-    return state.held[player] or false
+    local item = state.held[player] or false
+    return forClient and small.clientItem(item) or item
 end
 
 function setHeld(player, item)
@@ -706,7 +849,9 @@ function clearHeld(player)
     if not isElement(player) then
         return false
     end
-    hands.clearHeld(player)
+    -- setHeld(nil), not hands.clearHeld: only it tells the owner's client that the hands are empty. Without it
+    -- the client went on holding a Tow Bar the server had fitted, and F did nothing until the hands changed again.
+    hands.setHeld(player, nil)
     return true
 end
 
@@ -755,8 +900,9 @@ function containerChanged(containerId)
 end
 
 -- export: the side container the player has open and still in reach (trunk, box, tent, crate), or false
-function getOpenContainerId(player)
-    return isElement(player) and containers.openContainerId(player) or false
+-- plain: false for a take-only snack machine or a machine's container (crafting's combine)
+function getOpenContainerId(player, plain)
+    return isElement(player) and containers.openContainerId(player, plain) or false
 end
 
 -- export: the container is about to go (a supply crate replaced by the next drop): closes it for whoever has it open
@@ -792,13 +938,29 @@ function armourHit(player, bleed, penetration)
     return armourDurability.hit(player, bleed, tonumber(penetration) or 0)
 end
 
--- weapons: a headshot knocks the hat and mask off (hands.popGear, #137)
+-- export (toxic): the player breathed gas of this strength (0..1) for dt seconds; the worn mask wears and the
+-- share of the gas it kept out is returned, 0..1 (0 without a mask)
+function maskBreathed(player, concentration, dt)
+    if not isElement(player) then
+        return 0
+    end
+    return maskWear.breathed(player, tonumber(concentration) or 0, tonumber(dt) or 0)
+end
+
+-- export: the item a player wears in a slot ("hat", "mask", "eyes", "armour", "holster") as { id, uname, data }, or
+-- false
+function getGear(player, slot)
+    local item = isElement(player) and state[slot] and state[slot][player]
+    return item and { id = item.id, uname = item.uname, data = item.data } or false
+end
+
+-- weapons: a headshot knocks the hat, the goggles and the mask off (hands.popGear, #137)
 function popHeadgear(player)
     if not isElement(player) then
         return false
     end
     local any = false
-    for _, slot in ipairs({ "hat", "mask" }) do
+    for _, slot in ipairs({ "hat", "eyes", "mask" }) do
         if hands.popGear(player, slot) then
             any = true
         end
@@ -825,6 +987,32 @@ function updateHeldData(player, nextData)
     item.data = nextData
     hands.publishAmmo(player, item)
     hands.queueData(item)
-    triggerClientEvent(player, "heldItemChanged", player, item)
+    hands.sendHeld(player, item)
     return true
+end
+
+-- world/server/trees.lua: petrol a held Chainsaw burns while felling; the units left, false without one in hand
+function burnHeldFuel(player, units)
+    if not isElement(player) then
+        return false
+    end
+    return hands.burnFuel(player, units)
+end
+
+-- crafting/server/export.lua: the machines, cooking and gathering recipes of the /recipes window in a language
+-- (code, e.g. "pt"), from the same shared/logic/production.lua the client window reads
+local production = loadFile("shared/logic/production.lua")
+function getProductionRecipesIn(code)
+    return production.build({
+        tr = function(english)
+            return exports.data:translate(code, english)
+        end,
+        unames = exports.data:itemTypes(),
+        itemType = itemType,
+        machines = machines,
+        cooking = cooking,
+        gardening = gardening,
+        small = small,
+        fishing = fishing,
+    })
 end

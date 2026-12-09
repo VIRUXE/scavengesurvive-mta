@@ -8,17 +8,19 @@ addEvent("characterStatsChanged", false)
 addEvent("characterItemsDropped", false)
 addEvent("tutorialCharacterDied", false) -- the tutorial character would have died; the tutorial resource ends it
 addEvent("itemCreated", false) -- items' event, triggered by death.lua for the body (#139)
+addEvent("vehicleRescued", false) -- vehicles' event; ground.lua carries a vehicle out with a wedged player
 
 -- client to server (handlers registered with net.handler)
 addEvent("respawnRequested", true)
+addEvent("characterSkillsRequested", true) -- the client's skill rows, sent again (client/skills.lua)
 addEvent("groundSurfaceReported", true)
 addEvent("playerJumped", true)
+addEvent("playerClimbed", true) -- a wall or ladder climbed, from character's client and world's ladders
 addEvent("sitRequested", true)
 addEvent("standRequested", true)
 addEvent("handsUpRequested", true)
 addEvent("aimShoutRequested", true)
 addEvent("bloodPoolsRequested", true)
-addEvent("inventoryOpenRequested", true) -- handled by items (the Skills list's Back)
 
 -- server to client / client-local
 addEvent("characterStatsSynced", true)
@@ -31,8 +33,9 @@ addEvent("skillGained", true)
 addEvent("characterNoticeShown", true)
 addEvent("drugSkyEnded", true)
 addEvent("poseChanged", true)
+addEvent("customMovePlayed", true) -- a one-off custom animation (/flipkick) every client plays on that player
 addEvent("bloodPoolDropped", true)
 addEvent("bloodPoolsSynced", true)
 addEvent("bloodPoolsCleared", true)
 addEvent("uiListActionSelected", false)
-addEvent("sampModelsChanged", false) -- fired by the models resource on every client
+addEvent("customModelsChanged", false) -- fired by the model resources on every client

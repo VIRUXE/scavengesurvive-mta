@@ -27,7 +27,7 @@
       <a href="mta.html" data-i18n="nav.mta">Why MTA</a>
       <a href="media.html" data-i18n="nav.media">Media</a>
       <a href="servers.html" data-i18n="nav.servers">Servers</a>
-      <a href="https://github.com/VIRUXE/scavengesurvive-mta/wiki" rel="noopener" data-i18n="nav.wiki">Wiki</a>
+      <a href="https://wiki.scavengesurvive-reborn.com/" rel="noopener" data-i18n="nav.wiki">Wiki</a>
       <a href="https://github.com/VIRUXE/scavengesurvive-mta" rel="noopener">GitHub</a>
       <div class="lang-switch" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="pt" aria-pressed="false">PT</button></div>
     </nav>
@@ -45,8 +45,8 @@
     <h1>Scavenge<br>&amp; Survive <span class="ember" data-i18n="hero.reborn">Reborn</span></h1>
     <p class="hero__lead" data-i18n="hero.lead">One alive character. Every item is a physical object on the ground. Wounds bleed. Death drops it all. Southclaws' SA-MP gamemode, rebuilt from the ground up for Multi Theft Auto in Lua on MariaDB, with everything the original promised and a decade of things it never could do.</p>
     <div class="hero__actions">
-      <a class="btn btn--ember" href="mtasa://185.103.74.67:22003" data-i18n="hero.join">Join the server</a>
-      <a class="btn btn--ghost" href="https://github.com/VIRUXE/scavengesurvive-mta/wiki/Getting-Started" rel="noopener" data-i18n="hero.wiki">Read the first hour</a>
+      <a class="btn btn--ember" href="mtasa://sv.scavengesurvive-reborn.com" data-i18n="hero.join">Join the server</a>
+      <a class="btn btn--ghost" href="https://wiki.scavengesurvive-reborn.com/Getting-Started/" rel="noopener" data-i18n="hero.wiki">Read the first hour</a>
       <a class="btn btn--ghost" href="changes.html" data-i18n="hero.changes">What changed</a>
     </div>
     <div class="hero__strip" data-reveal>
@@ -77,7 +77,7 @@
       <div class="rule tilt" data-n="02" data-reveal style="--d:80ms">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-5 9 5-9 5z"/><path d="M3 9v7l9 5 9-5V9"/><path d="M12 14v7"/></svg>
         <h3 data-i18n="rules.2.t">Everything is an item</h3>
-        <p data-i18n="rules.2.p">No menus full of abstract inventory. A pistol, a bandage, a crate, a car door: all of it lies on the ground as a real object, can be picked up, dropped, stolen, put in a trunk or buried in a safebox.</p>
+        <p data-i18n="rules.2.p">No menus full of abstract inventory. A pistol, a bandage, a crate, a car door: all of it lies on the ground as a real object, can be picked up, dropped, stolen, put in a trunk or buried in a safebox. Everything near you, from a door to a wheel, opens from one contextual action menu.</p>
       </div>
       <div class="rule tilt" data-n="03" data-reveal style="--d:160ms">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
@@ -129,7 +129,7 @@
           <li data-i18n="feat.building.1">Walls, floors, doors and keypads anywhere in the world.</li>
           <li data-i18n="feat.building.2">A plot pole claims the 20 metres around it.</li>
           <li data-i18n="feat.building.3">Explosives pass through stacked walls: a fort is only as strong as its skin.</li>
-          <li data-i18n="feat.building.4">Safeboxes and tents keep your things while you are gone.</li>
+          <li data-i18n="feat.building.4">Safeboxes keep your things while you are gone.</li>
         </ul></div>
       </article>
       <article class="slate tilt" data-reveal>
@@ -221,7 +221,7 @@
           <li><span>Flint County</span><span>≈500 <span data-i18n="world.pts">pts</span></span></li>
           <li><span>Tierra Robada</span><span>≈180 <span data-i18n="world.pts">pts</span></span></li>
         </ul>
-        <p class="small muted" style="margin:14px 0 0" data-i18n="world.more">Full detail: <a href="https://github.com/VIRUXE/scavengesurvive-mta/wiki/World-and-Zones" rel="noopener">World &amp; Zones</a> and <a href="https://github.com/VIRUXE/scavengesurvive-mta/wiki/Loot-and-Respawn" rel="noopener">Loot &amp; Respawn</a> on the wiki.</p>
+        <p class="small muted" style="margin:14px 0 0" data-i18n="world.more">Full detail: <a href="https://wiki.scavengesurvive-reborn.com/World-and-Zones/" rel="noopener">World &amp; Zones</a> and <a href="https://wiki.scavengesurvive-reborn.com/Loot-and-Respawn/" rel="noopener">Loot &amp; Respawn</a> on the wiki.</p>
       </aside>
     </div>
   </div>
@@ -303,10 +303,11 @@
       <h2 data-i18n="drv.title">Cars are machines now</h2>
       <p class="lead" data-i18n="drv.lead">The original had fuel, locks and a bonnet to repair. Reborn opens the bonnet properly: a battery that drains and recharges, a starter motor with a life of its own, a dashboard that tells you which of them just let you down, and bodywork you can take off and sell.</p>
     </div>
-    <div class="grid grid-3">
+    <div class="grid grid-4">
       <div class="fcard tilt" data-reveal><h3 data-i18n="drv.1.t">The dashboard</h3><p data-i18n="drv.1.p">BAT, CHK, FUEL and LGT lamps, a segmented tacho and a voltmeter in the HUD's own style. Turn the key: a flat battery clicks, a wrecked engine grinds, an empty tank cranks evenly, a start does the bulb check and the needle catches.</p></div>
       <div class="fcard tilt" data-reveal style="--d:80ms"><h3 data-i18n="drv.2.t">Batteries and starters</h3><p data-i18n="drv.2.p">Parked cars lose charge, lights left on drain it fast, driving puts it back. The battery comes out from under the bonnet, so does a dead starter. A Starter Motor lasts 60 to 400 starts; 2 % of cars spawn with one that is already gone.</p></div>
-      <div class="fcard tilt" data-reveal style="--d:160ms"><h3 data-i18n="drv.3.t">Salvage and armour</h3><p data-i18n="drv.3.p">Twelve Bobcat parts, good or bad, come off with a Wrench and go back on in an empty slot; crashes knock them loose. The Airstream hitches to anything and takes welded metal panels, 180 kg and 8 % acceleration each, until an angle grinder takes them off.</p></div>
+      <div class="fcard tilt" data-reveal style="--d:160ms"><h3 data-i18n="drv.3.t">Salvage and armour</h3><p data-i18n="drv.3.p">Twelve Bobcat parts, good or bad, come off with a Ratchet and go back on in an empty slot; crashes knock them loose. The Airstream hitches to anything and takes welded metal panels, 180 kg and 8 % acceleration each, until an angle grinder takes them off.</p></div>
+      <div class="fcard tilt" data-reveal style="--d:240ms"><h3 data-i18n="drv.4.t">Wheels and tyres</h3><p data-i18n="drv.4.p">Every lug nut is modelled at the wheel: pick each one with a Tyre Wrench and hold to run it along its stud, to take a wheel off or fit one. A burst tyre comes off as a flat wheel, and styled wheels fit. The engine bay opens with a hold of F, and the repair names the tool it needs.</p></div>
     </div>
     <div class="grid grid-2" style="margin-top:28px">
       <div class="ph ph--wide" data-ph="shot-dashboard" data-brief="The driver's dashboard, lamps lit"></div>
@@ -315,6 +316,24 @@
     <div class="grid grid-2" style="margin-top:28px">
       <figure class="card" data-lightbox="drv" data-full="assets/img/shots/bobcat-parts-1.webp" data-caption="The twelve Bobcat salvage parts, good and bad"><img src="assets/img/shots/bobcat-parts-1-700.webp" alt="The twelve Bobcat salvage parts, good and bad" loading="lazy"><figcaption data-kind="Render" data-i18n="drv.f1">The twelve Bobcat salvage parts, good and bad</figcaption></figure>
       <figure class="card" data-lightbox="drv" data-full="assets/img/places/airstream-road.webp" data-caption="The towable Airstream on the Fort Carson road"><img src="assets/img/places/airstream-road-800.webp" alt="The towable Airstream on the Fort Carson road" loading="lazy"><figcaption data-kind="Place" data-i18n="drv.f2">The towable Airstream on the Fort Carson road</figcaption></figure>
+      <figure class="card" data-lightbox="drv" data-full="assets/img/shots/action-menu.webp" data-caption="The contextual action menu at an open engine bay (Portuguese client)"><img src="assets/img/shots/action-menu-800.webp" alt="The contextual action menu at an open engine bay (Portuguese client)" loading="lazy"><figcaption data-kind="Screenshot" data-i18n="drv.f3">The contextual action menu at an open engine bay (Portuguese client)</figcaption></figure>
+      <figure class="card" data-lightbox="drv" data-full="assets/img/shots/wheels-stock.webp" data-caption="Stock wheels as loot items: inflated and flat, in five styles"><img src="assets/img/shots/wheels-stock-676.webp" alt="Stock wheels as loot items: inflated and flat, in five styles" loading="lazy"><figcaption data-kind="Screenshot" data-i18n="drv.f4">Stock wheels as loot items: inflated and flat, in five styles</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FIRST HOURS ===== -->
+<section class="section" id="welcome">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow" data-i18n="wel.eyebrow">New in Reborn</p>
+      <h2 data-i18n="wel.title">Easy to start, easy to talk</h2>
+      <p class="lead" data-i18n="wel.lead">Dying every few hours is the game. Being lost on the beach does not have to be, and neither does a language you do not share with the player who just shot you.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="fcard tilt" data-reveal><h3 data-i18n="wel.1.t">A guided first hour</h3><p data-i18n="wel.1.p">A new character is walked through the basics step by step, and it stays on until you finish: pick a bag up off the ground, find the Bobcat, and change a tyre with the lug nuts. You do not need the wiki to survive the beach.</p></div>
+      <div class="fcard tilt" data-reveal style="--d:80ms"><h3 data-i18n="wel.2.t">Chat in your language</h3><p data-i18n="wel.2.p">Chat lines are translated into each reader's language, using the conversation so far as context. The join line shows the language of whoever just woke up, so you know how to answer.</p></div>
+      <div class="fcard tilt" data-reveal style="--d:160ms"><h3 data-i18n="wel.3.t">One email, once</h3><p data-i18n="wel.3.p">Registration asks for an email address and mails you a 6-digit code. Nobody is admitted until it is typed back; the code lasts 15 minutes, and one address can back at most three accounts.</p></div>
     </div>
   </div>
 </section>
@@ -383,20 +402,20 @@
       <div class="steps">
         <div class="step"><h3 data-i18n="join.1.t">GTA: San Andreas 1.0 for PC</h3><p class="muted" data-i18n="join.1.p">The original 2005 release. The Definitive Edition does not work with any San Andreas multiplayer, and newer Steam builds are downgraded with a community patch.</p></div>
         <div class="step"><h3 data-i18n="join.2.t">Install Multi Theft Auto 1.6</h3><p class="muted" data-i18n="join.2.p">A free client from <a href="https://multitheftauto.com" rel="noopener">multitheftauto.com</a>, separate from SA-MP: both can live on the same game. No MTA account is needed.</p></div>
-        <div class="step"><h3 data-i18n="join.3.t">Connect and pick a name</h3><p class="muted" data-i18n="join.3.p">Your nickname is your account: 1 to 22 characters, a password of at least 4. Pick a language, accept the welcome text, and you are on the sand with a knife.</p></div>
+        <div class="step"><h3 data-i18n="join.3.t">Connect and pick a name</h3><p class="muted" data-i18n="join.3.p">Your nickname is your account: 1 to 22 characters, a password of at least 4, and an email address you confirm with a mailed 6-digit code. Pick a language, accept the welcome text, and you are on the sand with a knife.</p></div>
       </div>
-      <p class="small muted" data-i18n="join.more">Step by step on the wiki: <a href="https://github.com/VIRUXE/scavengesurvive-mta/wiki/Joining-the-Server" rel="noopener">Joining the Server</a> and <a href="https://github.com/VIRUXE/scavengesurvive-mta/wiki/Getting-Started" rel="noopener">Getting Started</a>.</p>
+      <p class="small muted" data-i18n="join.more">Step by step on the wiki: <a href="https://wiki.scavengesurvive-reborn.com/Joining-the-Server/" rel="noopener">Joining the Server</a> and <a href="https://wiki.scavengesurvive-reborn.com/Getting-Started/" rel="noopener">Getting Started</a>.</p>
     </div>
     <div class="server" data-reveal>
       <div class="server__name"><span class="status"></span>Scavenge &amp; Survive Reborn</div>
-      <div class="server__addr"><span>185.103.74.67:22003</span><button data-copy="185.103.74.67:22003" data-i18n="copy">Copy</button></div>
+      <div class="server__addr"><span>sv.scavengesurvive-reborn.com</span><button data-copy="sv.scavengesurvive-reborn.com" data-i18n="copy">Copy</button></div>
       <dl>
         <dt data-i18n="servers.players">Players</dt><dd data-live-players>—</dd>
         <dt data-i18n="servers.lang">Language</dt><dd data-i18n="join.srv.lang">English, with ten interface languages</dd>
         <dt data-i18n="servers.region">Region</dt><dd data-i18n="join.srv.region">Europe</dd>
-        <dt data-i18n="servers.rules">Rules</dt><dd><a href="https://github.com/VIRUXE/scavengesurvive-mta/wiki/Fair-Play" rel="noopener" data-i18n="join.srv.rules">Fair Play</a></dd>
+        <dt data-i18n="servers.rules">Rules</dt><dd><a href="https://wiki.scavengesurvive-reborn.com/Fair-Play/" rel="noopener" data-i18n="join.srv.rules">Fair Play</a></dd>
       </dl>
-      <div class="row"><a class="btn btn--ember" href="mtasa://185.103.74.67:22003" data-i18n="join.now">Join now</a><a class="btn btn--ghost" href="servers.html" data-i18n="join.servers">All servers</a></div>
+      <div class="row"><a class="btn btn--ember" href="mtasa://sv.scavengesurvive-reborn.com" data-i18n="join.now">Join now</a><a class="btn btn--ghost" href="servers.html" data-i18n="join.servers">All servers</a></div>
     </div>
   </div>
 </section>
@@ -408,11 +427,11 @@
     <div>
       <h4 data-i18n="foot.play">Play</h4>
       <ul>
-        <li><a href="mtasa://185.103.74.67:22003" data-i18n="foot.join">Join the server</a></li>
+        <li><a href="mtasa://sv.scavengesurvive-reborn.com" data-i18n="foot.join">Join the server</a></li>
         <li><a href="servers.html" data-i18n="nav.servers">Servers</a></li>
-        <li><a href="https://github.com/VIRUXE/scavengesurvive-mta/wiki/Getting-Started" rel="noopener" data-i18n="foot.start">Getting Started</a></li>
-        <li><a href="https://github.com/VIRUXE/scavengesurvive-mta/wiki/Fair-Play" rel="noopener" data-i18n="foot.rules">Fair Play</a></li>
-        <li><a href="https://github.com/VIRUXE/scavengesurvive-mta/wiki" rel="noopener" data-i18n="foot.wiki">The wiki</a></li>
+        <li><a href="https://wiki.scavengesurvive-reborn.com/Getting-Started/" rel="noopener" data-i18n="foot.start">Getting Started</a></li>
+        <li><a href="https://wiki.scavengesurvive-reborn.com/Fair-Play/" rel="noopener" data-i18n="foot.rules">Fair Play</a></li>
+        <li><a href="https://wiki.scavengesurvive-reborn.com/" rel="noopener" data-i18n="foot.wiki">The wiki</a></li>
       </ul>
     </div>
     <div>
@@ -423,6 +442,7 @@
         <li><a href="changes.html" data-i18n="nav.changes">What changed</a></li>
         <li><a href="mta.html" data-i18n="nav.mta">Why MTA</a></li>
         <li><a href="media.html" data-i18n="nav.media">Media</a></li>
+        <li><a href="#" data-consent-manage data-i18n="consent.manage">Cookie settings</a></li>
       </ul>
     </div>
     <div>

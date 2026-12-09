@@ -4,7 +4,7 @@
 
 Medical items stop bleeding, close wounds, cure infections and apply [drugs](Drugs). Hold the item and hold `F`: a progress bar runs, and letting go cancels it. If another player stands within 1.5 m of you, you treat them; otherwise you treat yourself. Pills are always taken by yourself.
 
-![Dirty Bandage](images/items/11747_bandage1.png) ![Antiseptic Bandage](images/items/11748_bandagepack1.png) ![Medkit](images/items/11736_medicalsatchel1.png) ![Doctor's Bag](images/items/11738_mediccase1.png) ![Pills](images/items/2709_pain_killer.png) ![Injector](images/items/2711_tatoo_needle.png)
+![Dirty Bandage](images/items/20299_dirty_bandage.png) ![Antiseptic Bandage](images/items/20298_bandage.png) ![Medkit](images/items/20296_medkit.png) ![Doctor's Bag](images/items/20297_doctor_bag.png) ![Pills](images/items/20283_pills.png) ![Injector](images/items/2711_tatoo_needle.png)
 
 ## Treatment time
 
@@ -23,8 +23,8 @@ The [Medical skill](Skills) shortens the bandage, medkit and bag times. The trea
 | Dirty Bandage | 2 | Reduces the bleed rate and is used up. One time in three the wound becomes infected. Does nothing when there is no bleeding. |
 | Antiseptic Bandage | 2 | Reduces the bleed rate like a bandage and cures a [wound infection](Infection). Used up if it did either. A character created after a death starts with one (see [Death](Death)). |
 | Medkit | 1 | Reduces the bleed rate and closes wounds: 1 to 2 on yourself, 2 to 3 on someone else. Used up. |
-| Doctor's Bag | 3 | Stops the bleeding completely, cures wound infection and closes wounds: 1 to 2 on yourself, 3 to 5 on someone else. Has up to 3 charges and is used up with the last one. Each charge also applies the bag's drug (antibiotic, painkiller, morphine or adrenaline). |
-| Pills | 1 | Antibiotics cure a food infection and, half the time, a wound infection. Painkillers give 10 health. LSD is a hallucinogen. The type is shown in the name, for example `Pills (LSD)`. |
+| Doctor's Bag | 3 | Stops the bleeding completely, cures wound infection and closes wounds: 1 to 2 on yourself, 3 to 5 on someone else. Has up to 3 charges and is used up with the last one. Each charge also applies the bag's drug (antibiotic, painkiller, morphine or adrenaline). A bag of antibiotics also cures a food infection. |
+| Pills | 1 | Antibiotics cure a food infection and, half the time, a wound infection, and keep trying both while the drug lasts. Painkillers give 10 health. LSD is a hallucinogen. The type is shown in the name, for example `Pills (LSD)`. |
 | Injector | 1 | Morphine, adrenaline or heroin, shown in the name. Adrenaline wakes a knocked-out player (not yourself). Afterwards the injector is empty, and an empty injector injects air. |
 
 ## How much a bandage helps

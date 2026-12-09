@@ -36,7 +36,7 @@ return function(ctx)
             return nil
         end
         setElementRotation(obj, rx, ry, rz)
-        local minX, minY, minZ, maxX, maxY, maxZ = getElementBoundingBox(obj)
+        local minX, minY, minZ, maxX, maxY, maxZ = models.bounds(obj)
         local m = getElementMatrix(obj)
         destroyElement(obj)
         if not minX or not m then
@@ -130,7 +130,7 @@ return function(ctx)
 
     -- the models resource (re)started or stopped: SA-MP model ids are reassigned, so measurements and references
     -- taken under the old ids are dropped (the inventory renderer resolves and hands over fresh ids each frame)
-    addEventHandler("sampModelsChanged", root, function()
+    addEventHandler("customModelsChanged", root, function()
         M.hide()
         frames = {}
     end)

@@ -1,13 +1,13 @@
 # Inventory
 
-Open the inventory with `H` (rebindable in MTA's key settings). It is the screen where you manage everything you carry.
+Open the inventory with `I` (rebindable in MTA's key settings). It is the screen where you manage everything you carry.
 
 ## Layout
 
 - **Centre:** a list of the items in your inventory, titled `Inventory (used/size)`. Each row reads `[size]Name`; free slots read `<Empty>`.
 - **Left:** the Health Status panel: a wound count for each of seven body parts (Head, Torso, Arm R, Arm L, Groin, Leg R, Leg L), red where you were last hit; `Bleed` (red unless it reads 0.00); `Hunger` in percent (yellow under 50, red under 20); `Food Infect` and `Wound Infect` when you have an [infection](Infection); each active [drug](Drugs); and, in the footer, your chance of being knocked unconscious by the next wound.
-- **Right:** six gear tiles, `HEAD`, `FACE`, `HAND`, `HOLSTER`, `TORSO` and `BACK`, each with a live, turning 3D model of the item in it and its name below (`<EMPTY>` otherwise). The `HAND` tile shows what you hold with its size, such as `(03) MEAT (UNCOOKED)`; `TORSO` shows the armour's points, `ARMOUR (73)`. Click a filled tile to take the item off, click an empty tile while holding a matching item to put it on, click `HAND` to put the held item away, and click `BACK` to switch to the contents of the worn bag. See [Clothes & Hats](Clothes-and-Hats), [Armour](Armour) and [Holster](Holster).
-- Extra rows at the bottom of the list: your worn bag (`Small Bag >`, `Backpack >` ...), `Skills` (see [Skills](Skills)) and `Radio` (see [Radio](Radio)). Opening a vehicle trunk or a container shows its contents next to yours, with `My Inventory >` to switch back.
+- **Right:** seven gear tiles, `HEAD`, `FACE`, `EYES` (for [goggles](Goggles)), `HAND`, `HOLSTER`, `TORSO` and `BACK`, each with a live, turning 3D model of the item in it and its name below (`<EMPTY>` otherwise). The `HAND` tile shows what you hold with its size, such as `(03) MEAT (UNCOOKED)`; `TORSO` shows the armour's points, `ARMOUR (73)`. Click a filled tile to take the item off, click an empty tile while holding a matching item to put it on, click `HAND` to put the held item away, and click `BACK` to switch to the contents of the worn bag. See [Clothes & Hats](Clothes-and-Hats), [Armour](Armour) and [Holster](Holster).
+- Extra rows at the bottom of the list: your worn bag (`Small Bag >`, `Backpack >` ...). There is no fixed `Radio` row any more: a radio in your inventory has *Radio settings* and *Turn on* / *Turn off* on its own row (see [Radio](Radio)). Opening a vehicle trunk or a container shows its contents next to yours, with `My Inventory >` to switch back.
 
 <!-- shot:shot-inventory -->
 
@@ -30,11 +30,13 @@ You hold one item at a time. Press `F` to pick up the nearest item within 2 m in
 | `N` with empty hands | Take off a worn parachute, otherwise your worn bag, into your hands |
 | `Y` with empty hands | Draw your holstered weapon |
 
+Dropping or planting a held item checks the space around its model against walls, the ground and vehicles. Other items are no obstacle: a panel can be laid down touching or crossing one already built, so it can be built right beside it, as long as you can see the spot. A long item (a panel, a gate) goes 1 m ahead first, and only further out when that spot is blocked. When there is no clear spot nearby, you keep the item in your hands. On disconnect, the server also keeps it there if it cannot verify a clear spot.
+
 If the item fits in neither the inventory nor the bag you keep it in your hands and are told that extra slots are required.
 
 ## Big items
 
-Some items are carried in both hands, with a lifting animation and a carry pose: wheels, the boxes, crates, cartons and bin bags found around the map, metal panels and doors, the BBQ, the Welder, the Generator, the Gas Cylinder, the Plant Pot, the Dice, a Tent Pack, a Campfire, a body and a few others. They never go into your inventory or a bag (*Too big to put away, it goes in a vehicle or a box*), and you cannot get into a vehicle while holding one. Drop it, hand it over, or put it in a trunk or box with `Y` while that container's list is open.
+Some items are carried in both hands, with a lifting animation and a carry pose: wheels, the boxes, crates, cartons and bin bags found around the map, metal panels and doors, the BBQ, the Welder, the Generator, the Gas Cylinder, the Plant Pot, the Dice, a Campfire, a body and a few others. They never go into your inventory or a bag (*Too big to put away, it goes in a vehicle or a box*), and you cannot get into a vehicle while holding one. Drop it, hand it over, or put it in a trunk or box with `Y` while that container's list is open.
 
 ## Handing items over
 
@@ -57,7 +59,7 @@ Some names carry their state: food reads `(Cooked)` or `(Uncooked)`; a drink `Bo
 
 ## Items on the ground
 
-![A Hotdog on the ground with its label](images/screens/world-item-hotdog.jpg)
+![A Hotdog on the ground with its label](images/world-item-hotdog.jpg)
 
 Items lying in the world are shown within 150 m of you. Within 4 m each shows its name as a yellow label (bigger within 3 m), hidden while a wall stands between you and it; a built defence shows its hit points from 10 m, and a Sign's text can be read from 25 m. Picking an item up shows a tip about it for 20 seconds; `/tooltips` turns the tips off and on.
 

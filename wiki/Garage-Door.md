@@ -3,7 +3,7 @@
 
 ![Garage Door](images/items/19908_a51building2grgdoor.png)
 
-*Use screwdriver with this to construct a permanent wall, or a hammer to construct a permanent floor, hold \[F\] to build.*
+*This item has no use yet.*
 
 | Property | Value |
 |:--|:--|

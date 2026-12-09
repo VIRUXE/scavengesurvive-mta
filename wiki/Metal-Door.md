@@ -3,7 +3,7 @@
 
 ![Metal Door](images/items/18553_count_ammundoor.png)
 
-*Use screwdriver with this to construct a permanent wall, or a hammer to construct a permanent floor, hold \[F\] to build.*
+*Lay this down, then press \[F\] at it with a Hammer and choose to build it standing up (a wall) or lying flat (a floor).*
 
 | Property | Value |
 |:--|:--|

@@ -88,6 +88,12 @@ local BUTTONS = {
     { id = "lockupKeypad", -2493.90112, 313.94443, 29.72062, 0, "Interact", owner = "puzzles" },
     { id = "lockupOut", -2499.1262, 315.1892, 29.4147, 0, "Go inside", owner = "puzzles", to = "lockupIn" },
     { id = "lockupIn", -2499.1262, 318.6712, 1036.9948, 0, "Leave", to = "lockupOut" },
+    -- the port's own: upstream's SF/Brokenfac.map builds a copy of GTA's Sindacco abattoir up in the sky over the bay
+    -- north-east of the SF airport, closed on every side and linked to nothing; the guard booth by the airport's
+    -- control tower (its door already shut by COLFIX's model 10150) leads up to it, and the painted door at the end of
+    -- the abattoir's walkway back down
+    { id = "abattoirOut", -1232.9, 55.35, 14.13, 0, "Go inside", to = "abattoirIn" },
+    { id = "abattoirIn", -921.0, 280.3, 1014.15, 0, "Leave", to = "abattoirOut" },
 }
 
 local DOORS = {

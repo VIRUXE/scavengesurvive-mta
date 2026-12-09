@@ -8,7 +8,6 @@ Every item has a **size** between 1 and 20. The size is the number of slots the 
 |:--|--:|
 | Your inventory (pockets) | 6 slots |
 | A worn bag | 6 to 19 slots, see [Containers & Bags](Containers-and-Bags) |
-| A pitched [tent](Tent) | 16 slots |
 | A box, crate or locker in the world | 2 to 16 slots, see [Containers & Bags](Containers-and-Bags) |
 | A machine's container | 12 slots, see [Machines](Machines) |
 
@@ -29,18 +28,18 @@ Five items of each size; the [Item Catalogue](Item-Catalogue) lists every item w
 
 | Size | Items | Examples |
 |--:|--:|:--|
-| 1 | 127 | [.308 Rounds](308-Rounds), [Accelerometer](Accelerometer), [Apple Juice](Apple-Juice), [Banana](Banana), [Bandana](Bandana-BandanaBl) |
-| 2 | 72 | [.357 Rounds](357-Rounds-Ammo357), [.50 Rounds](50-Rounds-Ammo50), [9mm Rounds](9mm-Rounds-Ammo9mm), [Advanced Keypad](Advanced-Keypad), [Antiseptic Bandage](Antiseptic-Bandage) |
-| 3 | 34 | [5.56 Rounds](556-Rounds-Ammo556), [7.62 Rounds](762-Rounds), [Angle Grinder](Angle-Grinder), [Baseball Bat](Baseball-Bat), [Big Ass Sword](Big-Ass-Sword) |
-| 4 | 24 | [Armour](Armour), [Backpack](Backpack), [Broom](Broom), [Cardboard Box](Cardboard-Box), [Carton](Carton) |
-| 5 | 21 | [AK-47](AK47), [Campfire](Campfire), [Chainsaw](Chainsaw), [Dice](Dice), [Gas Bottle](Gas-Bottle) |
-| 6 | 16 | [BBQ](BBQ), [Big Crate](Big-Crate), [Fishing Rod](Fishing-Rod), [Heatseeker](Heatseeker), [Large Box](Large-Box) |
+| 1 | 149 | [.308 Rounds](308-Rounds), [Accelerometer](Accelerometer), [Apple Juice](Apple-Juice), [Banana](Banana), [Bandana](Bandana-BandanaBl) |
+| 2 | 74 | [.357 Rounds](357-Rounds-Ammo357), [.50 Rounds](50-Rounds-Ammo50), [9mm Rounds](9mm-Rounds-Ammo9mm), [Advanced Keypad](Advanced-Keypad), [Antiseptic Bandage](Antiseptic-Bandage) |
+| 3 | 36 | [5.56 Rounds](556-Rounds-Ammo556), [7.62 Rounds](762-Rounds), [Angle Grinder](Angle-Grinder), [Baseball Bat](Baseball-Bat), [Big Ass Sword](Big-Ass-Sword) |
+| 4 | 26 | [Armour](Armour), [Backpack](Backpack), [Broom](Broom), [Cardboard Box](Cardboard-Box), [Carton](Carton) |
+| 5 | 51 | [AK-47](AK47), [Alloy Wheel](Alloy-Wheel), [Alloy Wheel (Flat)](Alloy-Wheel-Flat), [Campfire](Campfire), [Chainsaw](Chainsaw) |
+| 6 | 444 | [BBQ](BBQ), [Big Crate](Big-Crate), [Boombox](Boombox), [Field Radio](Field-Radio), [Fishing Rod](Fishing-Rod) |
 | 7 | 4 | [Flamer](Flamer), [Minigun](Minigun), [Sledgehammer](Sledgehammer), [Tool Box](Tool-Box) |
-| 8 | 5 | [Barstool](Barstool), [Generator](Generator), [Insulated Panel](Insulated-Panel), [Shield](Shield), [Small Amp](Small-Amp) |
+| 8 | 6 | [Barstool](Barstool), [Flood Light](Flood-Light), [Generator](Generator), [Insulated Panel](Insulated-Panel), [Shield](Shield) |
 | 9 | 4 | [Crate Door](Crate-Door), [Fish](Fish), [Metal Door](Metal-Door), [Plank](Plank) |
-| 10 | 7 | [Corrugated Metal](Corrugated-Metal), [Insulated Doorway](Insulated-Doorway), [Metal Gate](Metal-Gate), [Metal Panel](Metal-Panel-MetPanel), [Ship Door](Ship-Door) |
+| 10 | 10 | [Antenna Mast](Antenna-Mast), [Corrugated Metal](Corrugated-Metal), [Insulated Doorway](Insulated-Doorway), [Metal Gate](Metal-Gate), [Metal Panel](Metal-Panel-MetPanel) |
 | 11 | 2 | [Small Metal Panel](Small-Metal-Panel), [Wood Ramp](Wood-Ramp) |
 | 12 | 7 | [Cupboard](Cupboard), [Gun Case](Gun-Case), [Locker](Locker), [Refining Machine](Refining-Machine), [Scrap Machine](Scrap-Machine) |
 | 14 | 4 | [Desk](Desk), [Garage Door](Garage-Door), [Metal Frame](Metal-Frame), [Table](Table) |
-| 20 | 1 | [Large Frame](Large-Frame) |
+| 20 | 2 | [Large Frame](Large-Frame), [Snack Machine](Snack-Machine) |
 <!-- /table:sizes -->

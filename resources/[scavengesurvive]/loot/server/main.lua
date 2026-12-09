@@ -1,17 +1,20 @@
 local db = loadstring(exports.lib:getModule("db"), "=lib/db.lua")()
 local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
 local util = loadstring(exports.lib:getModule("util"), "=lib/util.lua")()
-local spawnGuard = loadstring(exports.lib:getModule("spawn_guard"), "=lib/spawn_guard.lua")().new()
 local budget = loadstring(exports.lib:getModule("budget"), "=lib/budget.lua")()
 local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
+local geom = loadstring(exports.lib:getModule("geom"), "=lib/geom.lua")()
 local function loadFile(path)
-    local f = fileOpen(path, true)
+    local f = assert(fileOpen(path, true), "loot: cannot open " .. path)
     local src = fileRead(f, fileGetSize(f))
     fileClose(f)
     return assert(loadstring(src, "=loot/" .. path))()
 end
 local roll = loadFile("shared/logic/roll.lua")
+local itemRest = loadFile("shared/item_rest.lua")
+local settle = loadFile("shared/logic/settle.lua")
 local dropsLogic = loadFile("shared/logic/drops.lua")
+local lockupLogic = loadFile("shared/logic/lockup.lua")
 local settings = {}
 local tableCache = {}
 local busy = {}
@@ -19,12 +22,14 @@ local warnedTables = {}
 local allowance = {} -- zone -> items the zone may still spawn (cache of world_budget.allowance between refill ticks)
 local refillTimer = nil
 local budgetBusy = true -- serialize placement and refill; startup loads the persisted budget first
+local fillWorld -- the refill's placement over the whole map, after rollSpawn below
 local vendingTick -- the snack machines' budget tick, with stockContainer below
 
--- Per-zone carrying capacity: enabled points × items_per_point × cap_multiplier.
+-- Per-zone carrying capacity: enabled points × items_per_point × cap_multiplier. House points (weight 60, three times
+-- the usual 20) count three times, so their richer rolls do not take loot from the rest of the zone.
 -- New zones earn their first allowance on the refill tick; restarts never mint supply.
 local UPSERT_BUDGETS = "INSERT INTO world_budget (category, zone, cap, remainder, allowance) "
-    .. "SELECT 'loot', zone, ROUND(COUNT(*) * ? * ?), 0, 0 "
+    .. "SELECT 'loot', zone, ROUND(SUM(IF(weight >= 60, 3, 1)) * ? * ?), 0, 0 "
     .. "FROM loot_spawns WHERE enabled = 1 GROUP BY zone "
     .. "ON DUPLICATE KEY UPDATE cap = VALUES(cap), allowance = LEAST(allowance, VALUES(cap))"
 
@@ -58,8 +63,8 @@ local function scaledCap(cap, scale)
     return math.floor((tonumber(cap) or 0) * scale + 0.5)
 end
 
--- Unspent refill expires at the next tick. Banking it lets an unexplored area release hours of
--- supply in seconds. On restart, retain at most one interval (never award fresh allowance).
+-- Unspent refill expires at the next tick (fillWorld spends each tick's allowance as soon as it is granted). On
+-- restart, retain at most one interval (never award fresh allowance).
 local function loadAllowances(cb)
     db.query(SELECT_BUDGETS, { setting("loot.count_carried", 1) }, function(rows)
         if not rows then
@@ -93,7 +98,8 @@ local function loadAllowances(cb)
     end)
 end
 
--- The ADR 0001 refill tick: each zone earns spawns in proportion to its deficit, never beyond it.
+-- The ADR 0001 refill tick: each zone earns spawns in proportion to its deficit, never beyond it, and fillWorld
+-- places them at once.
 local function refillTick()
     if budgetBusy then
         return
@@ -131,6 +137,7 @@ local function refillTick()
                 allowance = {}
             end
             budgetBusy = false
+            fillWorld()
         end)
         vendingTick(scale, interval)
         log.event("loot.refillSummary", {
@@ -145,27 +152,63 @@ local function refillTick()
     end)
 end
 
--- A character ID is installed before spawnPlayer finishes. Wait for the first settled
--- non-origin position before allowing that player to activate lazy loot placement.
-local function playerReady(player)
-    if not exports.character:getCharacterId(player) or isPedDead(player) then
+-- Maintenance refill: grant every zone its whole deficit and place it at once through fillWorld, which still
+-- enforces point cooldowns, occupied points, and distance from players. The fill is quiet (no lootSpawned per
+-- point, so discordchat does not post thousands of item respawns); loot.refilledManually logs the total.
+function refillNow()
+    if budgetBusy then
         return false
     end
-    local x, y, z = getElementPosition(player)
-    return spawnGuard.ready(player, getTickCount(), x, y, z)
+    budgetBusy = true
+    db.query(SELECT_BUDGETS, { setting("loot.count_carried", 1) }, function(rows)
+        if not rows then
+            budgetBusy = false
+            return
+        end
+        local scale = budget.playerScale(onlinePlayers(), setting("loot.player_scale", 0.25))
+        local pending, granted = #rows, 0
+        if pending == 0 then
+            budgetBusy = false
+            return
+        end
+        for _, row in ipairs(rows) do
+            local cap = scaledCap(row.cap, scale)
+            local deficit = math.max(cap - (tonumber(row.alive) or 0), 0)
+            db.exec(
+                "UPDATE world_budget SET allowance = ? WHERE category = 'loot' AND zone = ?",
+                { deficit, row.zone },
+                function(ok)
+                    if ok then
+                        allowance[row.zone] = deficit
+                        granted = granted + deficit
+                    end
+                    pending = pending - 1
+                    if pending == 0 then
+                        budgetBusy = false
+                        fillWorld(function(placed)
+                            log.event(
+                                "loot.refilledManually",
+                                { granted = granted, placed = placed or 0, scale = scale }
+                            )
+                        end, true)
+                    end
+                end
+            )
+        end
+    end)
+    return true
 end
-addEventHandler("onPlayerSpawn", root, function()
-    spawnGuard.reset(source, getTickCount())
-end)
-addEventHandler("onPlayerQuit", root, function()
-    spawnGuard.forget(source)
-end)
 
+-- Players in the overworld (interior 0, dimension 0, where every loot point is): loot never appears within
+-- world.min_player_distance of one of them. A player in the tutorial's dimension or inside an interior stands near
+-- no loot point, whatever their coordinates say.
 local function playerPositions()
     local out = {}
     for _, p in ipairs(getElementsByType("player")) do
-        local x, y = getElementPosition(p)
-        out[#out + 1] = { x = x, y = y }
+        if getElementDimension(p) == 0 and getElementInterior(p) == 0 then
+            local x, y = getElementPosition(p)
+            out[#out + 1] = { x = x, y = y }
+        end
     end
     return out
 end
@@ -183,6 +226,7 @@ local drops = loadFile("server/drops.lua")({
     util = util,
     roll = roll,
     drops = dropsLogic,
+    lockup = lockupLogic,
     lootTable = lootTable,
     log = log,
     settings = function()
@@ -190,10 +234,136 @@ local drops = loadFile("server/drops.lua")({
     end,
 })
 
--- One spawn's roll for loot_roll: { s = id, cd = cooldown seconds, items = { { u, data, x, y, z, rz } } }, or nil
--- for a spawn whose loot table is unknown (disabled instead).
-local function rollSpawn(s)
-    local tbl = lootTable(s.table_name)
+-- An item type whose mesh sa-geom has no shape for: laid as upstream did, 0.1032 m up plus its modelz
+local UNSHAPED = { 0.1032, 0, 0, 0, 0, 0.4, 0.4 }
+
+-- Variety: uname -> { n, t }, how many of the type loot spawned lately (n decays with loot.repeat_halflife_minutes
+-- from time t); roll.pick weighs each pick by roll.repeatFactor so the same few types do not fill the map.
+local recentSpawns = {}
+local function repeatFactorFn()
+    local k = setting("loot.repeat_k", 2)
+    local halfLife = setting("loot.repeat_halflife_minutes", 90) * 60
+    if k <= 0 or halfLife <= 0 then
+        return nil
+    end
+    local now = getRealTime().timestamp
+    return function(uname)
+        local r = recentSpawns[uname]
+        return roll.repeatFactor(r and roll.decay(r.n, r.t, now, halfLife) or 0, k)
+    end
+end
+local function countSpawn(uname)
+    local now = getRealTime().timestamp
+    local halfLife = setting("loot.repeat_halflife_minutes", 90) * 60
+    local r = recentSpawns[uname]
+    recentSpawns[uname] = { n = (r and roll.decay(r.n, r.t, now, halfLife) or 0) + 1, t = now }
+end
+
+-- An item lies as its shape comes to rest, not level on whatever sticks out of it (a door on its wing mirror): the
+-- first time a type is laid the server takes the mesh its clients draw from the model pack that holds it (the pack's
+-- modelDff export: a resource reads only its own files) and works out how it tips from its rest rotation
+-- (shared/logic/settle.lua). Types on the game's own models have no file here and lie as declared.
+local MODEL_PACKS = { "samp_models", "hat_models", "door_models", "prop_models", "box_models", "car_part_models" }
+local NO_SETTLE = { Dice = true } -- lies on the face it rolled (items/client/world.lua)
+local shapes = {}
+
+local function modelDff(model)
+    for _, name in ipairs(MODEL_PACKS) do
+        local res = getResourceFromName(name)
+        if res and getResourceState(res) == "running" then
+            for _, fn in ipairs(getResourceExportedFunctions(res) or {}) do
+                if fn == "modelDff" then
+                    local ok, bytes = pcall(function()
+                        return exports[name]:modelDff(model)
+                    end)
+                    if ok and type(bytes) == "string" then
+                        return bytes
+                    end
+                end
+            end
+        end
+    end
+    return nil
+end
+
+local function itemShape(uname, def)
+    local model = def and tonumber(def.model)
+    if not model or NO_SETTLE[uname] then
+        return nil, itemRest[uname]
+    end
+    if shapes[uname] == nil then
+        local bytes = modelDff(model)
+        if bytes then
+            local ok, pose, bounds = pcall(function()
+                local mesh = settle.mesh(bytes)
+                if mesh then
+                    return settle.pose(mesh, def.rotx, def.roty, def.rotz)
+                end
+            end)
+            if not ok then
+                util.log(
+                    "loot",
+                    "warn",
+                    "%s: mesh of model %s not read (%s)",
+                    uname,
+                    tostring(def.model),
+                    tostring(pose)
+                )
+            end
+            shapes[uname] = { pose = ok and pose, bounds = ok and bounds }
+        elseif itemRest[uname] then
+            shapes[uname] = {}
+        end
+    end
+    local shape = shapes[uname]
+    return shape and shape.pose, itemRest[uname] or (shape and shape.bounds)
+end
+
+-- An item laid flush at origin (x, y, z) with heading rz on a surface of normal (nx, ny; nil when level), as
+-- roll.layAt / roll.settle lay it, in the pose its shape tips into there: its origin moves along the normal by what
+-- its rest height changes, and its heading and normal become those of the tipped pose. Returns x, y, z, rz, nx, ny,
+-- unchanged for a type that lies well as declared.
+local function settleByShape(uname, def, rest, x, y, z, rz, nx, ny)
+    local pose = rest and itemShape(uname, def)
+    if not pose then
+        return x, y, z, rz, nx, ny
+    end
+    local sx, sy = nx or 0, ny or 0
+    local sz = math.sqrt(math.max(0, 1 - sx * sx - sy * sy))
+    local rise = pose.base - (rest[1] or 0)
+    local lrz, lnx, lny = settle.lay(pose, rz, nx, ny)
+    return x + sx * rise, y + sy * rise, z + sz * rise, lrz, lnx, lny
+end
+
+-- A bin bag rolled as loot comes as the map's own do (world/server/boxes.lua): tied shut with rubbish inside, torn
+-- open by the first player to open it (items/server/spill.lua). Its contents ride in its data as { fill = { types } },
+-- which loot_roll turns into the items inside and a sealed container. JSON text, or nil for any other type.
+local function sealedFill(uname, def)
+    if def.category ~= "safebox" or not (def.categoryData and def.categoryData.fill) then
+        return nil
+    end
+    local world = getResourceFromName("world")
+    if not world or getResourceState(world) ~= "running" then
+        return nil
+    end
+    local fill = exports.world:sealedBoxFill(uname)
+    if type(fill) ~= "table" or #fill == 0 then
+        return nil
+    end
+    return toJSON({ fill = fill }, true):sub(2, -2)
+end
+
+-- One spawn's roll for loot_roll: { s = id, cd = cooldown seconds, items = { { u, data, x, y, z, rz, nx, ny } } },
+-- or nil for a spawn whose loot table is unknown (disabled instead). `placed` holds the footprints already on the
+-- ground around (the batch so far and items lying nearby). Try the loaded world's collision first, then the
+-- measured slots if an item has no fit or the world is unavailable. `leaning` counts items placed on other loot.
+local function rollSpawn(s, placed)
+    -- now and then a point rolls a related table instead of its own (roll.CROSS_TABLES)
+    local tableName = roll.crossTable(s.table_name, math.random, setting("loot.cross_table_multiplier", 1.0))
+    if not lootTable(tableName) then
+        tableName = s.table_name
+    end
+    local tbl = lootTable(tableName)
     if not tbl then
         -- disable the spawn so it is never re-selected; warn once per table name
         if not warnedTables[s.table_name] then
@@ -204,35 +374,81 @@ local function rollSpawn(s)
         return nil
     end
     local mult = setting("loot.spawn_multiplier", 1.0)
-    local unames = roll.pick(tbl, s.size, s.weight, mult, math.random)
+    -- a rooftop point (loot_spawns.rooftop, tools/loot_rooftops.py) never rolls the types of roll.ROOF_BANNED
+    local banned = tonumber(s.rooftop) == 1 and roll.ROOF_BANNED or nil
+    local unames = roll.pick(tbl, s.size, s.weight, mult, math.random, banned, repeatFactorFn())
     -- the zone pays for this roll (loot_roll spends it); a roll bigger than what is left is trimmed
     local left = allowance[s.zone] or 0
     while #unames > left do
         unames[#unames] = nil
     end
     allowance[s.zone] = left - #unames
-    local items = {}
+    -- the ground under every slot of the point (loot_spawns.ground, tools/spawn_ground.py)
+    local ground = type(s.ground) == "string" and fromJSON(s.ground) or nil
+    if type(ground) ~= "table" or type(ground.s) ~= "table" then
+        ground = nil
+    else
+        ground.z = tonumber(ground.z) or s.z
+    end
+    local liveGround = (tonumber(s.interior) or 0) == 0
+        and (tonumber(s.dimension) or 0) == 0
+        and geom.ready()
+        and (ground or { z = s.z, s = {} })
+    local items, leaning = {}, 0
     for i, uname in ipairs(unames) do
         local def = exports.data:itemType(uname)
         if def then
-            local ang = math.rad(i * (360 / #unames))
-            local cal = def.categoryData and def.categoryData.calibre
-            local ammoTypes = cal and exports.data:ammoTypesForCalibre(cal) or nil
-            local medical = roll.MEDICAL_DATA[uname] and exports.character:medicalLootData(uname)
-            items[#items + 1] = {
+            local item = {
                 u = uname,
-                data = medical or roll.initialItemData(def, s.table_name, ammoTypes, math.random), -- JSON text or nil
-                x = s.x + math.cos(ang) * 0.6,
-                y = s.y + math.sin(ang) * 0.6,
-                z = s.z + 0.1032,
+                data = initialData(def, tableName), -- JSON text or nil
                 rz = math.random(0, 359),
             }
+            item.data = item.data or sealedFill(uname, def)
+            local pose, rest = itemShape(uname, def)
+            local modelz = rest and (def.modelz or 0) or 0
+            local x, y, z, rz, nx, ny, lean
+            if liveGround and rest then
+                x, y, z, rz, nx, ny = roll.placeWorldItem(
+                    s.x,
+                    s.y,
+                    liveGround,
+                    #unames,
+                    i,
+                    pose and pose.bounds or rest,
+                    modelz,
+                    item.rz,
+                    placed,
+                    geom,
+                    settle.boxClear
+                )
+                if x and pose then
+                    rz, nx, ny = settle.lay(pose, rz, nx, ny)
+                end
+            end
+            if not x and ground then
+                x, y, z, rz, nx, ny, lean =
+                    roll.placeItem(s.x, s.y, ground, #unames, i, rest or UNSHAPED, modelz, math.random, placed)
+                if x then
+                    x, y, z, rz, nx, ny = settleByShape(uname, def, rest, x, y, z, rz, nx, ny)
+                end
+            end
+            if not x then -- no measured ground: as upstream, on a ring at the point's height
+                local ang = math.rad(i * (360 / #unames))
+                x, y, z, rz = s.x + math.cos(ang) * 0.6, s.y + math.sin(ang) * 0.6, s.z + 0.1032, item.rz
+                placed[#placed + 1] = roll.footprint(x, y, s.z, rz, rest or UNSHAPED)
+            end
+            item.x, item.y, item.z, item.rz, item.nx, item.ny = x, y, z, rz, nx, ny
+            items[#items + 1] = item
+            countSpawn(uname)
+            if lean then
+                leaning = leaning + 1
+            end
         end
     end
     -- the point cools down from the roll: loot.cooldown_minutes ± jitter before it may roll again
     local base = setting("loot.cooldown_minutes", 360) * 60
     local secs = budget.cooldown(base, setting("loot.cooldown_jitter", 0.5), math.random)
-    return { s = s.id, cd = secs, items = items }
+    return { s = s.id, cd = secs, items = items, leaning = leaning }
 end
 
 -- A Heart Shaped Box that loot spawns comes with these inside (upstream item/heartshapedbox.pwn, #143): after a
@@ -284,16 +500,26 @@ function pickItem(tableName)
     if not def then
         return nil, nil
     end
+    return def.uname, initialData(def, tostring(tableName))
+end
+
+-- The starting data (JSON text or nil) loot gives an item of this type: medical rolls, a random liquid fill, a
+-- partial magazine. `unameOrDef` is a type name or its definition; dev's /additem picker asks for it by name.
+function initialData(unameOrDef, tableName)
+    local def = type(unameOrDef) == "table" and unameOrDef or exports.data:itemType(unameOrDef)
+    if not def then
+        return nil
+    end
     local cal = def.categoryData and def.categoryData.calibre
     local ammoTypes = cal and exports.data:ammoTypesForCalibre(cal) or nil
     local medical = roll.MEDICAL_DATA[def.uname] and exports.character:medicalLootData(def.uname)
-    return def.uname, medical or roll.initialItemData(def, tostring(tableName), ammoTypes, math.random)
+    return medical or roll.initialItemData(def, tableName, ammoTypes, math.random)
 end
 
--- Stocks a vehicle's glovebox container with up to `count` items rolled from tableName (small items only, the table
--- decides); one that does not fit is skipped. Returns the number rolled; loot.gloveboxStocked follows with how many
--- went in.
-function stockGlovebox(containerId, tableName, count)
+-- Stocks a vehicle's trunk or glovebox container with up to `count` items rolled from tableName (the glovebox's
+-- table holds small items only); one that does not fit is skipped. Returns the number rolled;
+-- loot.vehicleContainerStocked follows with how many went in.
+function stockVehicleContainer(containerId, tableName, count)
     containerId, count = tonumber(containerId), math.floor(tonumber(count) or 0)
     if not containerId or count < 1 then
         return 0
@@ -309,7 +535,10 @@ function stockGlovebox(containerId, tableName, count)
     local function place(i)
         local r = rolled[i]
         if not r then
-            return log.event("loot.gloveboxStocked", { container_id = containerId, rolled = #rolled, items = placed })
+            return log.event(
+                "loot.vehicleContainerStocked",
+                { container_id = containerId, rolled = #rolled, items = placed }
+            )
         end
         db.call("item_create_in_container", { r.uname, containerId }, function(res)
             if res and res.ok then
@@ -321,7 +550,7 @@ function stockGlovebox(containerId, tableName, count)
                 util.log(
                     "loot",
                     "warn",
-                    "glovebox %d: %s not added (%s)",
+                    "vehicle container %d: %s not added (%s)",
                     containerId,
                     r.uname,
                     res and res.code or "db"
@@ -334,9 +563,174 @@ function stockGlovebox(containerId, tableName, count)
     return #rolled
 end
 
--- Rolls due spawns inside a box around (x, y): spawns are due when next_roll_at has passed and no item from the
--- previous roll remains in the world; the zone must still have allowance and no player may be within
--- world.min_player_distance of the point. Every roll of the batch goes to the DB in one loot_roll call.
+-- Rolls the due points in `rows` (loot_spawns rows: due when next_roll_at has passed and no item of the previous roll
+-- is left) while their zone has allowance and no player is within world.min_player_distance, and places the batch
+-- with one loot_roll call. done(ok, spots, items): ok false when the call failed (the caller reloads the allowance),
+-- spots and items what was placed. A quiet batch emits no lootSpawned. The caller holds budgetBusy.
+-- Include loot near the expanded placement search, with room for slot offsets and both item footprints.
+local NEAR = roll.WORLD_SEARCH_RADIUS + 6.5
+local function lyingNear(rows, cb)
+    local polys = {}
+    for _, s in ipairs(rows) do
+        polys[#polys + 1] = string.format(
+            "((%g %g,%g %g,%g %g,%g %g,%g %g))",
+            s.x - NEAR,
+            s.y - NEAR,
+            s.x + NEAR,
+            s.y - NEAR,
+            s.x + NEAR,
+            s.y + NEAR,
+            s.x - NEAR,
+            s.y + NEAR,
+            s.x - NEAR,
+            s.y - NEAR
+        )
+    end
+    if #polys == 0 then
+        return cb({})
+    end
+    local sql = "SELECT i.type_uname, i.x, i.y, i.z, i.rz, i.ground_nx, i.ground_ny"
+        .. " FROM world_items_pos p JOIN items i ON i.id = p.item_id "
+        .. "WHERE ST_Contains(ST_GeomFromText('MULTIPOLYGON("
+        .. table.concat(polys, ",")
+        .. ")'), p.pos) AND IFNULL(i.interior, 0) = 0 AND IFNULL(i.dimension, 0) = 0"
+    db.query(sql, {}, function(lying)
+        local placed = {}
+        for _, r in ipairs(lying or {}) do
+            local x, y, z = tonumber(r.x), tonumber(r.y), tonumber(r.z)
+            if x and y and z then
+                -- its stored z is its origin less its type's modelz; its top face lies as it lies
+                local def = exports.data:itemType(r.type_uname)
+                local rest = itemRest[r.type_uname] or select(2, itemShape(r.type_uname, def))
+                placed[#placed + 1] = roll.lyingFootprint(
+                    x,
+                    y,
+                    z + (def and def.modelz or 0),
+                    tonumber(r.rz) or 0,
+                    rest,
+                    r.ground_nx,
+                    r.ground_ny
+                )
+            end
+        end
+        cb(placed)
+    end)
+end
+
+-- Where an item dropped by hand comes to rest (items/server/hands.lua): on the ground at (x, y) (height gz, slope
+-- normal snx, sny, from the server's world) with heading rz, flush as loot lies, and when its footprint lands on items
+-- already lying there (`lying`: rows of type_uname, x, y, z, rz, ground_nx, ground_ny) it settles on their top faces as
+-- they lie, as a rigid flat body would (roll.settle). Things taller than a metre are stepped around, not climbed.
+-- With `byShape` it then tips into the pose its shape rests in there (settleByShape), which can turn its heading.
+-- Returns z, nx, ny (false when flat), the heading and the box a tipped pose fills ({ bounds, rz, nx, ny }, false
+-- when it lies as declared), or false for a type without rest data.
+local CLIMB_MAX = 1.0
+
+-- an item type's rest data (shared/item_rest.lua: { base, cx, cy, class, longX, sx, sy, sz }), false without any
+function restData(uname)
+    return itemRest[uname] or false
+end
+
+function restPose(uname, x, y, gz, snx, sny, rz, lying, byShape)
+    local rest = itemRest[uname]
+    x, y, gz, rz = tonumber(x), tonumber(y), tonumber(gz), tonumber(rz)
+    if not rest or not x or not y or not gz or not rz then
+        return false
+    end
+    local def = exports.data:itemType(uname)
+    local placed = {}
+    for _, r in ipairs(type(lying) == "table" and lying or {}) do
+        local other = itemRest[r.type_uname]
+        local ox, oy, oz = tonumber(r.x), tonumber(r.y), tonumber(r.z)
+        if other and ox and oy and oz and (other[8] or 0) <= CLIMB_MAX then
+            -- its stored z is its origin less its type's modelz; its top face lies as it lies (tilted by its normal)
+            local odef = exports.data:itemType(r.type_uname)
+            local fp = roll.lyingFootprint(
+                ox,
+                oy,
+                oz + (odef and odef.modelz or 0),
+                tonumber(r.rz) or 0,
+                other,
+                r.ground_nx,
+                r.ground_ny
+            )
+            if fp.top - gz <= CLIMB_MAX then -- a pile grows no taller than that either
+                placed[#placed + 1] = fp
+            end
+        end
+    end
+    local slot = { 0, 0, gz, tonumber(snx) or 0, tonumber(sny) or 0 }
+    local _, _, z, _, nx, ny = roll.settle(x, y, slot, rest, def and def.modelz or 0, rz, false, placed)
+    -- A tipped pose fills another box than the rest row: its own bounds, at the heading and normal it had before
+    -- it tipped. Whoever checks the spot for room (items' drop) probes that box, not the row turned by the tilt.
+    local box = false
+    if byShape then
+        local pose = itemShape(uname, def)
+        if pose then
+            box = { pose.bounds, rz, nx or 0, ny or 0 }
+        end
+        _, _, z, rz, nx, ny = settleByShape(uname, def, rest, x, y, z, rz, nx, ny)
+    end
+    return z, nx or false, ny or false, rz, box
+end
+
+local function placeRollsAmong(rows, done, quiet, placed)
+    local players, minDist = playerPositions(), setting("world.min_player_distance", 150)
+    local rolls, zoneOf, leaning = {}, {}, 0
+    for _, s in ipairs(rows) do
+        local clear = (allowance[s.zone] or 0) > 0 and budget.clearOfPlayers(s.x, s.y, players, minDist)
+        if clear and not busy[s.id] then
+            local r = rollSpawn(s, placed)
+            leaning = leaning + (r and r.leaning or 0)
+            if r then
+                busy[s.id] = true
+                zoneOf[s.id] = s.zone
+                rolls[#rolls + 1] = r
+            end
+        end
+    end
+    if #rolls == 0 then
+        return done(true, 0, 0)
+    end
+    local started = getTickCount()
+    -- an item left untouched on its point lies loot.point_despawn_minutes (corpses keep loot.despawn_minutes)
+    local despawn = setting("loot.point_despawn_minutes", 1440)
+    db.call("loot_roll", { toJSON(rolls), despawn }, function(res, sent)
+        local zoneSeen, zoneCount, itemCount = {}, 0, 0
+        for _, r in ipairs(sent) do
+            busy[r.s] = nil
+            itemCount = itemCount + #r.items
+            local zone = zoneOf[r.s]
+            if zone and not zoneSeen[zone] then
+                zoneSeen[zone] = true
+                zoneCount = zoneCount + 1
+            end
+        end
+        local line =
+            { zones = zoneCount, spots = #sent, items = itemCount, leaning = leaning, ms = getTickCount() - started }
+        if not res or not res.ok then
+            line.ok, line.code = false, res and res.code or "DB_ERROR"
+            log.event("loot.rolled", line, "warn")
+            return done(false, 0, 0)
+        end
+        log.event("loot.rolled", line)
+        if not quiet then
+            for _, r in ipairs(sent) do
+                triggerEvent("lootSpawned", resourceRoot, r.s, #r.items, r.items)
+            end
+        end
+        fillLoveBoxes(sent)
+        done(true, #sent, itemCount)
+    end, rolls)
+end
+
+local function placeRolls(rows, done, quiet)
+    lyingNear(rows, function(placed)
+        placeRollsAmong(rows, done, quiet, placed)
+    end)
+end
+
+-- Rolls the due points inside a box around (x, y) (the dev /rollloot), with the guards of the world fill.
 function rollNear(x, y, radius, onDone)
     if budgetBusy then
         if onDone then
@@ -352,7 +746,8 @@ function rollNear(x, y, radius, onDone)
         end
     end
     local batch = setting("loot.roll_batch", 300)
-    local sql = "SELECT s.id, s.x, s.y, s.z, s.zone, s.table_name, s.weight, s.size FROM loot_spawns s "
+    local sql = "SELECT s.id, s.x, s.y, s.z, s.zone, s.table_name, s.weight, s.size, s.rooftop, s.ground, s.interior, s.dimension "
+        .. "FROM loot_spawns s "
         .. "JOIN loot_spawn_state st ON st.spawn_id = s.id WHERE s.enabled = 1 AND st.next_roll_at <= NOW() "
         .. "AND NOT EXISTS (SELECT 1 FROM items i WHERE i.loot_spawn_id = s.id) "
         .. string.format(
@@ -371,54 +766,87 @@ function rollNear(x, y, radius, onDone)
         )
     db.query(sql, {}, function(rows)
         if not rows then
-            finish()
-            return
+            return finish()
         end
-        local players, minDist = playerPositions(), setting("world.min_player_distance", 150)
-        local rolls, zoneOf = {}, {}
-        for _, s in ipairs(rows) do
-            local clear = (allowance[s.zone] or 0) > 0 and budget.clearOfPlayers(s.x, s.y, players, minDist)
-            if clear and not busy[s.id] then
-                local r = rollSpawn(s)
-                if r then
-                    busy[s.id] = true
-                    zoneOf[s.id] = s.zone
-                    rolls[#rolls + 1] = r
-                end
+        placeRolls(rows, function(ok)
+            if ok then
+                return finish()
             end
-        end
-        if #rolls == 0 then
-            finish()
-            return
-        end
-        local started = getTickCount()
-        db.call("loot_roll", { toJSON(rolls), setting("loot.despawn_minutes", 120) }, function(res, done)
-            local zoneSeen, zoneCount, itemCount = {}, 0, 0
-            for _, r in ipairs(done) do
-                busy[r.s] = nil
-                itemCount = itemCount + #r.items
-                local zone = zoneOf[r.s]
-                if zone and not zoneSeen[zone] then
-                    zoneSeen[zone] = true
-                    zoneCount = zoneCount + 1
-                end
-            end
-            local line = { zones = zoneCount, spots = #done, items = itemCount, ms = getTickCount() - started }
-            if not res or not res.ok then
-                loadAllowances(onDone) -- restore reservations from the rolled-back transaction
-                line.ok, line.code = false, res and res.code or "DB_ERROR"
-                log.event("loot.rolled", line, "warn")
-                return
-            end
-            log.event("loot.rolled", line)
-            for _, r in ipairs(done) do
-                triggerEvent("lootSpawned", resourceRoot, r.s, #r.items, r.items)
-            end
-            fillLoveBoxes(done)
-            finish()
-        end, rolls)
+            loadAllowances(onDone) -- restore reservations from the rolled-back transaction
+        end)
     end)
     return true
+end
+
+-- Due points of one zone in random order, from anywhere in the zone, weighted by roll.DRAW_WEIGHTS: the smallest
+-- exponential key -LOG(1 - RAND()) / weight comes first, so a point of weight 20 is drawn 20 times as readily.
+local DUE_IN_ZONE = "SELECT s.id, s.x, s.y, s.z, s.zone, s.table_name, s.weight, s.size, s.rooftop, s.ground, s.interior, s.dimension "
+    .. "FROM loot_spawns s "
+    .. "JOIN loot_spawn_state st ON st.spawn_id = s.id WHERE s.enabled = 1 AND s.zone = ? "
+    .. "AND st.next_roll_at <= NOW() AND NOT EXISTS (SELECT 1 FROM items i WHERE i.loot_spawn_id = s.id) "
+    .. "ORDER BY -LOG(1 - RAND()) / "
+    .. roll.drawWeightSql("s.table_name")
+    .. " LIMIT %d"
+
+-- The refill's placement (ADR 0001 point 4, correction of 2026-11-12): every zone spends its allowance on due points
+-- drawn at random from the whole zone, never near a player, zone after zone. Most points roll fewer items than they
+-- could, many none, so a zone draws a few points per item it is owed, and draws again until its allowance is spent or
+-- a draw rolls no point. onDone(items placed) follows; a quiet fill (refillNow) emits no lootSpawned.
+function fillWorld(onDone, quiet)
+    if budgetBusy then
+        if onDone then
+            onDone(0)
+        end
+        return false
+    end
+    budgetBusy = true
+    local zones = {}
+    for zone, left in pairs(allowance) do
+        if left > 0 then
+            zones[#zones + 1] = zone
+        end
+    end
+    local i, placed = 1, 0
+    local function step()
+        local zone = zones[i]
+        if not zone then
+            budgetBusy = false
+            if onDone then
+                onDone(placed)
+            end
+            return
+        end
+        local left = allowance[zone] or 0
+        if left <= 0 then
+            i = i + 1
+            return step()
+        end
+        local limit = math.floor(math.min(setting("loot.roll_batch", 300), left * 4 + 10))
+        db.query(string.format(DUE_IN_ZONE, limit), { zone }, function(rows)
+            if not rows or #rows == 0 then
+                i = i + 1
+                return step()
+            end
+            placeRolls(rows, function(ok, spots, items)
+                if not ok then
+                    return loadAllowances(onDone) -- restore reservations from the rolled-back transaction
+                end
+                placed = placed + items
+                if spots == 0 then
+                    i = i + 1
+                end
+                step()
+            end, quiet)
+        end)
+    end
+    step()
+    return true
+end
+
+-- Maintenance: place the allowance there is now instead of waiting for the next refill tick. false while a
+-- placement or refill is running.
+function rollWorldNow()
+    return fillWorld()
 end
 
 -- The snack machines' own budget (world/server/vending.lua through stockContainer), apart from the loot points': per
@@ -535,6 +963,32 @@ local overlay = loadFile("server/overlay.lua")({
     end,
 })
 
+-- The types with a server limit (data lootLimits: the Satellite Phone) and how many of each exist, for the roll
+-- (roll.setLive). Counted before the first fill and every LIMIT_COUNT_MS after: items die and leave between counts.
+local LIMIT_COUNT_MS = 60000
+
+local function countLimited(done)
+    local names = {}
+    for uname in pairs(exports.data:lootLimits() or {}) do
+        names[#names + 1] = "'" .. uname:gsub("[^%w_]", "") .. "'"
+    end
+    if #names == 0 then
+        roll.setLive({})
+        return done and done()
+    end
+    local sql = "SELECT type_uname, COUNT(*) AS n FROM items WHERE type_uname IN ("
+        .. table.concat(names, ",")
+        .. ") GROUP BY type_uname"
+    db.query(sql, {}, function(rows)
+        local counts = {}
+        for _, r in ipairs(rows or {}) do
+            counts[r.type_uname] = tonumber(r.n) or 0
+        end
+        roll.setLive(counts)
+        return done and done()
+    end)
+end
+
 addEventHandler("onResourceStart", resourceRoot, function()
     if not db.connect("loot") then
         return
@@ -543,10 +997,13 @@ addEventHandler("onResourceStart", resourceRoot, function()
         settings = map
         drops.start()
         overlay.start()
-        local perPoint, mult = setting("loot.items_per_point", 2.0), setting("loot.cap_multiplier", 0.05)
+        local perPoint, mult = setting("loot.items_per_point", 2.0), setting("loot.cap_multiplier", 0.25)
         db.exec(UPSERT_BUDGETS, { perPoint, mult }, function()
-            loadAllowances()
+            loadAllowances(function()
+                countLimited(fillWorld)
+            end)
         end)
+        setTimer(countLimited, LIMIT_COUNT_MS, 0)
         if isTimer(refillTimer) then
             killTimer(refillTimer)
         end
@@ -585,29 +1042,7 @@ function dropStatus()
     return drops.status()
 end
 
--- Visit every player sequentially so asynchronous reservations cannot overlap or starve
--- everyone after the first player in the list.
-setTimer(function()
-    local players = getElementsByType("player")
-    local index = 0
-    local function nextPlayer()
-        index = index + 1
-        local p = players[index]
-        if not p then
-            return
-        end
-        if not isElement(p) or not playerReady(p) then
-            return nextPlayer()
-        end
-        local x, y = getElementPosition(p)
-        rollNear(x, y, 400, nextPlayer)
-    end
-    nextPlayer()
-end, 15000, 0)
-
-addEventHandler("playerZoneEntered", root, function()
-    if playerReady(source) then
-        local x, y = getElementPosition(source)
-        rollNear(x, y, 400)
-    end
-end)
+-- world's code hunt, on every new code: a new haul in the SF lockup's stash
+function stockLockup()
+    return drops.stockLockup()
+end

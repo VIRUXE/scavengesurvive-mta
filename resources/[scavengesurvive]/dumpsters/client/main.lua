@@ -44,7 +44,7 @@ end
 
 addEventHandler("onClientResourceStart", resourceRoot, function()
     local bodyModel, e1 = ldr.loadModel({ dff = "dumpster_body", txd = "dumpster_body", dist = 150 })
-    local lidModel, e2 = ldr.loadModel({ dff = "dumpster_lid", txd = "dumpster_lid", dist = 150 })
+    local lidModel, e2 = ldr.loadModel({ dff = "dumpster_lid", txd = "dumpster_body", dist = 150 }) -- same textures as the body
     if not bodyModel or not lidModel then
         return outputDebugString("dumpsters: models not loaded: " .. tostring(e1 or e2), 1)
     end
@@ -112,4 +112,25 @@ function tryOpenDumpster()
     end
     triggerServerEvent("dumpsterOpenRequested", localPlayer, i)
     return true
+end
+
+local interactionLang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
+function interactionActions()
+    if isPedInVehicle(localPlayer) then
+        return {}
+    end
+    local x, y, z = getElementPosition(localPlayer)
+    local i = logic.nearest(spots, x, y, z, logic.OPEN_REACH)
+    if not i then
+        return {}
+    end
+    return {
+        {
+            id = "dumpster:" .. i,
+            label = interactionLang.text("Open dumpster"),
+            event = "dumpsterOpenRequested",
+            target = i,
+            element = state[i] and state[i].body or nil, -- hud outlines the selected entry's object in the world
+        },
+    }
 end

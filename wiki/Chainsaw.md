@@ -17,7 +17,7 @@
 | Source | Where | Share of the table |
 |:--|:--|--:|
 | World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 0.1 % |
-| Supply drop "Industrial Supplies" | 36 drop points | 2.1 % |
+| Supply drop "Industrial Supplies" | 36 drop points | 2.0 % |
 
 ## Crafting
 
@@ -29,4 +29,4 @@ Worth 5 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Campfire & BBQ](Campfire-and-BBQ), [Loot & Respawn](Loot-and-Respawn), [Melee Weapons](Melee-Weapons), [Skills](Skills), [Trees & Wood](Trees-and-Wood)
+[Campfire & BBQ](Campfire-and-BBQ), [FAQ](FAQ), [Getting Started](Getting-Started), [Loot & Respawn](Loot-and-Respawn), [Melee Weapons](Melee-Weapons), [Skills](Skills), [Trees & Wood](Trees-and-Wood)

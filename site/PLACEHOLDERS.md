@@ -16,7 +16,7 @@ pipeline in `tools/` (`render_scenes.py`, `render_places.py`, `render_item_model
 | id | What to capture | How | Used on |
 | --- | --- | --- | --- |
 | `shot-hero-gameplay` | Third-person fight at dusk near a fort wall, tracers visible, HUD on, no chat box | rcon screenshot, two clients, `setTime` to dusk | index gallery, wiki HUD |
-| `shot-inventory` | The `H` inventory: body preview, six gear tiles with their 3D previews, a bag and a pistol equipped | rcon `key <player> inventory` then screenshot | index gallery, wiki Inventory |
+| `shot-inventory` | The `I` inventory: body preview, six gear tiles with their 3D previews, a bag and a pistol equipped | rcon `key <player> inventory` then screenshot | index gallery, wiki Inventory |
 | `shot-dashboard` | Driver's dashboard with BAT and FUEL lit, engine running, night, headlights on | `exports.hud:dashboardPreview` over `clua` | index driving, wiki Drivers Dashboard |
 | `shot-keypad` | The 12-key dx keypad on a Metal Door, one digit entered | build a door with keypad, press `F` | wiki Keypads |
 | `shot-radio-panel` | The dx radio panel open, a frequency set, radio in hand | `additem Radio`, open the panel | wiki Radio |
@@ -34,6 +34,7 @@ pipeline in `tools/` (`render_scenes.py`, `render_places.py`, `render_item_model
 | `shot-combat-tracers` | Three tracers crossing a street at night, muzzle flash visible | two clients, night | index gallery, wiki Firearms |
 | `shot-login-language` | The first-login language window with the ten languages | fresh account | wiki Languages |
 | `shot-chat-radio` | Local, global and radio lines in the chat box, the radio panel open | two clients | wiki Chat |
+| `shot-drive-in-night` | The Fort Carson drive-in at night from the lot: a film on the screen, the beam overhead, a Generator by the hut | `additem Generator`, `GasCan`, `ExtensionCord`, clock at 23:00 | wiki Drive-In Cinema |
 
 ## Blender renders (`render-*`)
 

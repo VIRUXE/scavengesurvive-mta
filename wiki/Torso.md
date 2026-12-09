@@ -12,7 +12,6 @@
 | Hit points | 6 |
 | Carried in both hands | yes |
 | Long pick-up | yes |
-| Wear slot | Armour |
 
 ## Where to find it
 
@@ -28,4 +27,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Clothes and Hats](Clothes-and-Hats), [Death](Death), [Health](Health), [Inventory](Inventory), [Small Items](Small-Items)
+[Clothes & Hats](Clothes-and-Hats), [Death](Death), [Inventory](Inventory), [Small Items](Small-Items)

@@ -6,6 +6,7 @@
 --   Dice: a drop rolls them on and stores the face that landed up;
 --   Locator: used with a Mobile Phone lying there it syncs to it, used alone it says how far that phone is;
 --   Stun Gun: used with a Tool Battery it charges, a fist hit with it (weapons resource) knocks the target out;
+--   Electronic Lock Pick Kit: used with a Tool Battery lying there it charges, by the battery's share of 5 locks;
 --   Molotov: a Petrol Can used with an Empty Molotov pours 0.5 L and the bottle becomes a Molotov.
 --   Shield: used from the hand it is planted standing in front of the player (weapons stops the shots it covers);
 --   HerpDerp: used, one of 25 random animations;
@@ -14,8 +15,9 @@
 --   Torso (the body a death leaves, #139): a tap of the interact key investigates it (bodyInspectRequested), a Knife
 --     used on it holds 3 s and takes one raw Meat, once, within a day.
 -- ctx = { db, net, state, type, charId, toast, destroy, destroyWorldItem, world, updateHeldData, decodeData,
---         small, liquids, sendInventory, ownedSql, dropHeld, garden } built by server/main.lua; garden
---         (server/gardening.lua, #142) takes the Plant Pot pairs first.
+--         small, liquids, sendInventory, ownedSql, dropHeld, garden, floodlight } built by server/main.lua; garden
+--         (server/gardening.lua, #142) takes the Plant Pot pairs first, floodlight (server/floodlight.lua) the Tool
+--         Battery into a Flood Light.
 return function(ctx)
     local db, net, state = ctx.db, ctx.net, ctx.state
     local itemType, charId, toast = ctx.type, ctx.charId, ctx.toast
@@ -104,6 +106,87 @@ return function(ctx)
         end)
     end, { rate = 5 })
 
+    -- Combination Padlock ---------------------------------------------------------------------------------------
+    -- It comes open with a code of its own on its dials (the items_combo_code trigger). Use opens a close-up of it
+    -- (client/combo.lua) where the dials turn and the shackle is pushed, and every move comes back as
+    -- comboPadlockActed(itemId, action, dials), checked here against the item that was opened:
+    --   set   (open) the code becomes what the dials show, as a real resettable padlock's does;
+    --   push  (open) the shackle goes down and it is shut; (shut) it springs open if the dials show the code, else
+    --         it stays shut. The client never has the code;
+    --   leave the close-up is gone: the dials stay where they were turned (scrambled, or still on the code).
+
+    local openCombos = {} -- player -> { itemId, openContainerId }
+
+    function M.useComboPadlock(player, itemId, data, _, openContainerId)
+        openCombos[player] = { itemId = itemId, openContainerId = openContainerId }
+        local shut = small.comboShut(data)
+        triggerClientEvent(
+            player,
+            "comboPadlockOpened",
+            player,
+            itemId,
+            shut,
+            small.comboDials(data),
+            not shut and small.comboCode(data) or nil
+        )
+    end
+
+    -- fn(player, fromHand, data) with the padlock the player opened, still theirs
+    local function withOpenCombo(player, itemId, fn)
+        local open = openCombos[player]
+        local cid = charId(player)
+        if not open or open.itemId ~= itemId or not cid then
+            return
+        end
+        local held = state.held[player]
+        if held and held.id == itemId then
+            return fn(player, true, held.data)
+        end
+        db.one(ctx.ownedSql, { itemId, cid, cid, cid, open.openContainerId or -1 }, function(row, c)
+            if isElement(c.player) and row and row.uname == "ComboPadlock" then
+                fn(c.player, false, decodeData(row.data))
+            end
+        end, { player = player })
+    end
+
+    net.handler("comboPadlockActed", function(player, itemId, action, dials)
+        itemId, dials = tonumber(itemId), small.fourDigits(dials)
+        if not itemId or not dials then
+            return
+        end
+        withOpenCombo(player, itemId, function(pl, fromHand, data)
+            local code = small.comboCode(data) or "0000"
+            local shut = small.comboShut(data)
+            local nextData = { combo = code, dials = dials, shut = shut and 1 or nil }
+            if action == "leave" then
+                openCombos[pl] = nil
+            elseif action == "set" then
+                if shut then
+                    return
+                end
+                nextData.combo = dials
+                triggerClientEvent(pl, "comboPadlockChanged", pl, itemId, false, nil, dials)
+                log.event("item.codeSet", { player = pl, item_id = itemId, uname = "ComboPadlock", ok = true })
+                toast(pl, "PADLOCK_CODE_SET")
+            elseif action == "push" then
+                if not shut then
+                    nextData.shut = 1
+                elseif dials == code then
+                    nextData.shut = nil
+                else
+                    return triggerClientEvent(pl, "comboPadlockChanged", pl, itemId, true, false)
+                end
+                local opened = nextData.shut == nil
+                local line = { player = pl, item_id = itemId, uname = "ComboPadlock", shut = opened and 0 or 1 }
+                log.event("item.lockToggled", line)
+                triggerClientEvent(pl, "comboPadlockChanged", pl, itemId, not opened, true, opened and code or nil)
+            else
+                return
+            end
+            writeData(pl, itemId, nextData, fromHand)
+        end)
+    end, { rate = 10 })
+
     -- Sign ------------------------------------------------------------------------------------------------------
 
     local SIGN_ROW = "SELECT id, data, x, y, z, interior, dimension FROM items WHERE id = ? AND type_uname = 'Sign' "
@@ -151,27 +234,6 @@ return function(ctx)
             ctx.world.resendEverywhere(row.id)
         end, { player = player, text = clean })
     end, { rate = 5 })
-
-    -- Dice ------------------------------------------------------------------------------------------------------
-
-    -- hands.dropHeld's hook: the dice roll DICE_THROW on from the drop point and land on a random face
-    function M.onDropped(_, item, x, y, _, rz)
-        if item.uname ~= "Dice" then
-            return
-        end
-        local face = small.rollDice()
-        local lx, ly = small.diceLanding(x, y, rz)
-        db.exec(
-            "UPDATE items SET x = ?, y = ?, rz = ?, data = ? WHERE id = ? AND x IS NOT NULL",
-            { lx, ly, math.random(0, 359), encode({ face = face }), item.id },
-            function(ok, c)
-                if ok then
-                    ctx.world.resendEverywhere(c.id)
-                end
-            end,
-            { id = item.id }
-        )
-    end
 
     -- Locator ---------------------------------------------------------------------------------------------------
 
@@ -292,6 +354,40 @@ return function(ctx)
         return true
     end
 
+    -- an Electronic Lock Pick Kit in hand on a Tool Battery lying in reach: the battery goes, then the kit charges
+    -- (only once the battery is really gone, so one picked up meanwhile charges nothing)
+    local function chargeLockpick(player, held, row)
+        local nextData, code = small.lockpickRecharge(held.data, decodeData(row.data))
+        if not nextData then
+            toast(player, code)
+            log.event("items.lockpickCharged", {
+                player = player,
+                item_id = held.id,
+                battery_id = row.id,
+                ok = false,
+                code = code,
+            })
+            return true
+        end
+        ctx.destroyWorldItem(row.id, "used", false, function(gone)
+            local cur = isElement(player) and state.held[player]
+            if not gone or not cur or cur.id ~= held.id then
+                return
+            end
+            ctx.updateHeldData(player, nextData)
+            setPedAnimation(player, "BOMBER", "BOM_Plant_In", 450, false, false, true, false)
+            toast(player, "LOCKPICKCHARGED")
+            log.event("items.lockpickCharged", {
+                player = player,
+                item_id = held.id,
+                battery_id = row.id,
+                ok = true,
+                charges = code,
+            })
+        end)
+        return true
+    end
+
     local function pourMolotov(player, held, row)
         local ok, nextData = small.pourMolotov(liquids, itemType(held.uname), held.data)
         if not ok then
@@ -388,7 +484,8 @@ return function(ctx)
         local label = lang.textFor(player, "Harvesting")
         triggerClientEvent(player, "vehicleHoldStarted", player, label, small.HARVEST_MS)
         setPedAnimation(player, "BOMBER", "BOM_Plant_Loop", small.HARVEST_MS, true, false, false, false)
-        setTimer(function(pl, bodyId)
+        local harvestTimer = setTimer(function(pl, bodyId)
+            state.holdCancel[pl] = nil
             if not isElement(pl) then
                 return
             end
@@ -403,6 +500,11 @@ return function(ctx)
                 end
             end, { player = pl })
         end, small.HARVEST_MS, 1, player, row.id)
+        state.holdCancel[player] = function()
+            if isTimer(harvestTimer) then
+                killTimer(harvestTimer)
+            end
+        end
         return true
     end
 
@@ -448,6 +550,13 @@ return function(ctx)
     -- the world item unames a held uname reaches for (hands.lua targetsFor)
     function M.targets(uname)
         local list = ctx.garden and ctx.garden.targets(uname) or nil
+        local lights = ctx.floodlight and ctx.floodlight.targets(uname)
+        if lights then
+            list = list or {}
+            for _, u in ipairs(lights) do
+                list[#list + 1] = u
+            end
+        end
         local byWorld = PAIRS[uname]
         if not byWorld then
             return list
@@ -462,6 +571,14 @@ return function(ctx)
     function M.interact(player, held, row)
         if ctx.garden and ctx.garden.interact(player, held, row) then
             return true
+        end
+        -- a Tool Battery into a Flood Light (server/floodlight.lua)
+        if ctx.floodlight and ctx.floodlight.interact(player, held, row) then
+            return true
+        end
+        -- not a PAIRS entry: the kit's reach stays every item (a locked crate is picked), a battery is only one
+        if held and held.uname == small.LOCKPICK_UNAME and row.uname == small.TOOL_BATTERY_UNAME then
+            return chargeLockpick(player, held, row)
         end
         local fn = held and PAIRS[held.uname] and PAIRS[held.uname][row.uname]
         if not fn then
@@ -488,6 +605,7 @@ return function(ctx)
 
     addEventHandler("onPlayerQuit", root, function()
         openNotes[source] = nil
+        openCombos[source] = nil
         openSigns[source] = nil
     end)
 

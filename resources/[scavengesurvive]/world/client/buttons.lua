@@ -12,8 +12,8 @@ local buttons = loadFile("shared/logic/buttons.lua", "=world/buttons.lua")
 local doors = loadFile("shared/logic/doors.lua", "=world/doors.lua")
 local puzzles = loadFile("shared/logic/puzzles.lua", "=world/puzzles.lua")
 local area69 = loadFile("shared/logic/area69.lua", "=world/area69.lua")
-local data = loadFile("data/puzzles.lua", "=world/puzzles_data.lua")
 local models = loadstring(exports.lib:getModule("models"), "=lib/models.lua")()
+local standins = loadstring(exports.lib:getModule("standins"), "=lib/standins.lua")()
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 
 local reg = buttons.new()
@@ -191,43 +191,198 @@ local function near()
     return b
 end
 
--- features.lua: the interact key's first stop after ladders and ziplines
+-- a button that moves a door or a gate (its label "Activate", "Activate door" or "Activate gate"): pressed with the
+-- engine-bay key (E), as every door is, through the interaction chooser's door entry
+local function isDoorButton(b)
+    return b[5]:sub(1, 8) == "Activate"
+end
+
+-- features.lua: the interact key's first stop after ladders and ziplines (door buttons are E's)
 function buttonInteract()
     local b = viewing and reg.byId.ranchPc or near()
-    if not b then
+    if not b or (b ~= reg.byId.ranchPc and isDoorButton(b)) then
         return false
     end
     triggerServerEvent("buttonPressed", localPlayer, b.id)
     return true
 end
 
--- features.lua nearbyFeature(): "button:<label>" for hud's F line
+-- Doors hauled on a chain (doors.lua M.HAULED): holding the engine-bay key (E) at one asks the server to haul it,
+-- letting go stops it; the server moves every client's copy (doorHaulMoved). Sounds out of GTA's collision sounds
+-- (genrl bank 32, its GENRL_COLLISIONS): the chain rattling at each pull (the wire-fence rattles), the door scraping
+-- on its runners while it moves (the metal scrape loop) and a solid metal clunk as it comes to rest at either end.
+local COLLISIONS, SCRAPE, CLUNK = 32, 2, 65
+local RATTLES = { 69, 70, 71 }
+local HAUL_MS = 560 -- one pull of the hand chain (CASINO slot_plyr's stroke)
+local hauledById, hauledObjects, hauledSounds = {}, {}, {}
+local haulingId = nil -- the door this client holds the chain of
+for _, d in ipairs(doors.HAULED) do
+    hauledById[d.id] = d
+end
+
+local function sfx(sound, x, y, z, volume, speed, looped)
+    local s = playSFX3D("genrl", COLLISIONS, sound, x, y, z, looped or false)
+    if s then
+        setSoundMaxDistance(s, 50)
+        setSoundVolume(s, volume)
+        setSoundSpeed(s, speed)
+    end
+    return s
+end
+
+local function stopHauledSound(id)
+    local playing = hauledSounds[id]
+    hauledSounds[id] = nil
+    if playing then
+        if isElement(playing.scrape) then
+            stopSound(playing.scrape)
+        end
+        if isTimer(playing.rattle) then
+            killTimer(playing.rattle)
+        end
+    end
+end
+
+local function hauledSound(id, kind)
+    local d, obj = hauledById[id], hauledObjects[id]
+    stopHauledSound(id)
+    local x, y, z = getElementPosition(obj)
+    local fast = kind == "fall"
+    local scrape = sfx(SCRAPE, x, y, z, fast and 0.16 or 0.1, fast and 1.1 or 0.6, true)
+    if scrape then
+        attachElements(scrape, obj)
+    end
+    local rattle
+    if not fast then
+        local c = d.chain
+        local function pull()
+            sfx(RATTLES[math.random(#RATTLES)], c[1], c[2], c[3], 0.2, 0.9 + math.random() * 0.2)
+        end
+        pull()
+        rattle = setTimer(pull, HAUL_MS, 0)
+    end
+    hauledSounds[id] = { scrape = scrape, rattle = rattle }
+end
+
+addEventHandler("doorHaulMoved", resourceRoot, function(id, t0, t1, ms, kind)
+    local d, obj = hauledById[id], hauledObjects[id]
+    if not d or not isElement(obj) then
+        return
+    end
+    local wasMoving = hauledSounds[id] ~= nil
+    stopHauledSound(id)
+    local from, to = doors.hauledPose(d, t0), doors.hauledPose(d, t1)
+    drawPose(obj, from)
+    if ms > 0 and t0 ~= t1 then
+        moveObject(obj, ms, to[1], to[2], to[3], to[4] - from[4], to[5] - from[5], to[6] - from[6])
+        hauledSound(id, kind)
+    elseif wasMoving and (t1 <= 0.001 or t1 >= 0.999) then
+        local x, y, z = getElementPosition(obj)
+        sfx(CLUNK, x, y, z, t1 <= 0.001 and 0.35 or 0.28, 0.85)
+    end
+end)
+
+-- the hauled door whose chain is in reach, or nil
+local function hauledNear()
+    if isPedDead(localPlayer) or getPedOccupiedVehicle(localPlayer) or getElementDimension(localPlayer) ~= 0 then
+        return nil
+    end
+    local x, y, z = getElementPosition(localPlayer)
+    for _, d in ipairs(doors.HAULED) do
+        local r = d.reach
+        if getDistanceBetweenPoints3D(x, y, z, r[1], r[2], r[3]) <= doors.HAUL_REACH then
+            return d
+        end
+    end
+    return nil
+end
+
+local function haulKey(key)
+    local bound = getKeyBoundToCommand("enginebay")
+    return key == string.lower(bound or "e")
+end
+
+addEventHandler("onClientKey", root, function(key, press)
+    if not haulKey(key) then
+        return
+    end
+    if press then
+        local d = not haulingId and not isCursorShowing() and not isMTAWindowActive() and hauledNear()
+        if d then
+            haulingId = d.id
+            triggerServerEvent("doorHaulStarted", localPlayer, d.id)
+        end
+    elseif haulingId then
+        haulingId = nil
+        triggerServerEvent("doorHaulStopped", localPlayer)
+    end
+end)
+
+-- features.lua nearbyFeature(): "button:<label>" for hud's F line, "door:<label>" for its E line
 function buttonNear()
     local b = near()
-    return b and ("button:" .. b[5]) or nil
+    if b then
+        return (isDoorButton(b) and "door:" or "button:") .. b[5]
+    end
+    local d = hauledNear()
+    return d and ("hold:" .. d.label) or nil
 end
 
 addEventHandler("onClientResourceStart", resourceRoot, function()
-    for _, o in ipairs(data.objects) do
-        place(o[1], { o[2], o[3], o[4], o[5], o[6], o[7] }, o[8])
-    end
+    -- the puzzles' static objects are the server's (server/main.lua): swap in this client's SA-MP models
+    standins.track(resourceRoot)
     for _, list in ipairs({ doors.PROPS, puzzles.PROPS }) do
         for _, p in ipairs(list) do
             place(p[1], { p[2], p[3], p[4], p[5], p[6], p[7] }, p[8])
         end
     end
+    for _, r in ipairs(doors.REMOVALS) do
+        removeWorldModel(r[1], r[2], r[3], r[4], r[5])
+    end
     for _, id in ipairs(reg.doorIds) do
         local d = reg.doors[id]
         doorObjects[id] = place(d.model, d.closed, d.world)
     end
+    for _, d in ipairs(doors.HAULED) do
+        hauledObjects[d.id] = place(d.model, d.closed, d.world)
+    end
+    triggerServerEvent("doorHaulStateRequested", localPlayer)
     keypad = place(puzzles.KEYPAD.model, puzzles.KEYPAD.pos, 0)
     screen = place(puzzles.SCREEN.model, puzzles.SCREEN.pos, 0)
     triggerServerEvent("buttonsStateRequested", localPlayer)
 end)
 
 addEventHandler("onClientResourceStop", resourceRoot, function()
+    for id in pairs(hauledById) do
+        stopHauledSound(id)
+    end
+    for _, r in ipairs(doors.REMOVALS) do
+        restoreWorldModel(r[1], r[2], r[3], r[4], r[5])
+    end
     if viewing then
         setCameraTarget(localPlayer)
         toggleAllControls(true, true, false)
     end
 end)
+
+-- The shared chooser lists a reachable button alongside world items, without the legacy item priority.
+function buttonInteractionActions()
+    if isPedDead(localPlayer) or getPedOccupiedVehicle(localPlayer) then
+        return {}
+    end
+    local x, y, z = getElementPosition(localPlayer)
+    local b = buttons.buttonAt(reg, x, y, z, getElementDimension(localPlayer), hidden)
+    if not b then
+        return {}
+    end
+    return {
+        {
+            id = "button:" .. b.id,
+            label = lang.text(b[5]),
+            event = "buttonPressed",
+            target = b.id,
+            pos = { b[1], b[2], b[3] },
+            door = isDoorButton(b) or nil, -- the engine-bay key's (E)
+        },
+    }
+end

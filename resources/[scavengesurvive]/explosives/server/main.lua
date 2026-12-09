@@ -1,3 +1,4 @@
+-- luacheck: read globals getTimerDetails
 local spatial = loadstring(exports.lib:getModule("spatial"), "=lib/spatial.lua")()
 local db = loadstring(exports.lib:getModule("db"), "=lib/db.lua")()
 local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
@@ -26,7 +27,8 @@ end
 db.connect("explosives")
 
 local activeArming = {} -- player -> { itemId, timer }
-local pendingArm = {} -- player -> { itemId, trigger }
+local plantIntent = {} -- player -> item id while waiting for placement
+local timedFuses = {} -- itemId -> timer
 local activeProx = {} -- colshape -> { itemId, x, y, z }
 local proxByItem = {} -- itemId -> colshape
 local lastArmTick = {} -- player -> tick
@@ -79,8 +81,18 @@ local function toast(player, code)
     end
 end
 
+local function warnLiveFuse(player, itemId)
+    local fuse = timedFuses[itemId]
+    if not isTimer(fuse) then
+        return false
+    end
+    local remaining = getTimerDetails(fuse)
+    toast(player, ("TIMED_FUSE_HELD:%d"):format(math.max(1, math.ceil(remaining / 1000))))
+    return true
+end
+
 local function cancelArming(player)
-    pendingArm[player] = nil
+    plantIntent[player] = nil
     local a = activeArming[player]
     if not a then
         return
@@ -182,8 +194,11 @@ local function finishArming(player, itemId, trigger, uname)
     })
     if trigger == logic.TRIGGERS.TIMED then
         outputServerLog(string.format("[EXPLOSIVE] Time bomb %d placed by %s", itemId, getPlayerName(player)))
-        toast(player, "ARMEDBOMB5S")
-        setTimer(detonateItem, logic.TIMED_FUSE_MS, 1, itemId)
+        timedFuses[itemId] = setTimer(function(id)
+            timedFuses[id] = nil
+            detonateItem(id)
+        end, logic.TIMED_FUSE_MS, 1, itemId)
+        toast(player, ("TIMED_FUSE_ARMED:%d"):format(math.ceil(logic.TIMED_FUSE_MS / 1000)))
     elseif trigger == logic.TRIGGERS.PROXIMITY then
         outputServerLog(string.format("[EXPLOSIVE] Prox bomb %d placed by %s", itemId, getPlayerName(player)))
         toast(player, "PROXMIARMED")
@@ -195,29 +210,36 @@ local function finishArming(player, itemId, trigger, uname)
     end
 end
 
-addEventHandler("itemMoved", root, function(itemId, from, to)
+addEventHandler("itemMoved", root, function(itemId, from, to, action, uname)
     local player = source
     if not isElement(player) then
         return
     end
-    local pending = pendingArm[player]
-    if pending and pending.itemId == itemId and from == "held" and to == "world" then
-        pendingArm[player] = nil
+    if to == "held" then
+        warnLiveFuse(player, itemId)
+    end
+    if action == "plant" and from == "held" and to == "world" and plantIntent[player] == itemId then
+        plantIntent[player] = nil
+        local t = itemType(uname)
+        if not t or not t.explosive then
+            return
+        end
         setPedAnimation(player, "BOMBER", "BOM_Plant_Loop", -1, true, false, false, false)
         toast(player, "ARMINGBOMB")
-        local timer = setTimer(finishArming, logic.ARM_HOLD_MS, 1, player, itemId, pending.trigger, pending.uname)
+        local timer = setTimer(finishArming, logic.ARM_HOLD_MS, 1, player, itemId, t.explosive.trigger, uname)
         activeArming[player] = { itemId = itemId, timer = timer }
     end
 end)
 
-local function startArming(player, heldItem, trigger)
+local function startArming(player, heldItem)
     if not isElement(player) or not heldItem then
         return
     end
-    pendingArm[player] = { itemId = heldItem.id, trigger = trigger, uname = heldItem.uname }
-    local ok = exports.items:dropHeld(player)
-    if not ok then
-        pendingArm[player] = nil
+    if warnLiveFuse(player, heldItem.id) then
+        return
+    end
+    if exports.items:dropHeld(player, "plant") then
+        plantIntent[player] = heldItem.id
     end
 end
 
@@ -370,7 +392,9 @@ detonateItem = function(itemId)
                             end
                             if logic.isItemInRange(px, py, pz, x, y, z, preset.bleedRange) then
                                 addVictim(p)
-                                exports.character:applyWound(p, preset.bleedRate, preset.hpLoss, nil, "Explosion")
+                                -- upstream damage-explosive.pwn: the torso or either leg
+                                local part = math.random() < 0.5 and 3 or (math.random() < 0.5 and 8 or 7)
+                                exports.character:applyWound(p, preset.bleedRate, preset.hpLoss, nil, "Explosion", part)
                             end
                         end
                     end
@@ -663,7 +687,7 @@ addEventHandler("itemUseAttempted", root, function(itemId, uname)
         local isHeld = held and held.id == itemId
 
         if isHeld then
-            startArming(player, held, t.explosive.trigger)
+            startArming(player, held)
         else
             -- If in a container and trigger is MOTION, toggle arm/disarm
             if t.explosive.trigger == logic.TRIGGERS.MOTION then

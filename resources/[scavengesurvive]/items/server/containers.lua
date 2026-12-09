@@ -6,7 +6,6 @@ return function(ctx)
     local apparel = ctx.apparel
     local small = ctx.small
     local world = ctx.world
-    local refreshPlayer = ctx.refreshPlayer
     local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")() -- titles in the player's language
     local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
     local isIncapacitated = ctx.isIncapacitated
@@ -119,9 +118,11 @@ return function(ctx)
         return M.openContainerId(player) and activeContainer[player] or nil
     end
 
-    function M.openContainerId(player)
+    -- plain: nil for a snack machine (take-only) or a machine's container, where only a take or the machine's own
+    -- items belong (a combine there would drop its result in)
+    function M.openContainerId(player, plain)
         local cont = activeContainer[player]
-        if not cont then
+        if not cont or (plain and (cont.takeOnly or cont.machine)) then
             return nil
         end
         if not inReach(player, cont) then
@@ -491,6 +492,7 @@ return function(ctx)
                 payload.trunkContainerId = side.containerId
                 payload.containerWorldItemId = not side.carryable and not side.takeOnly and side.worldItemId or false
                 payload.takeOnly = side.takeOnly or nil
+                payload.machine = side.machine and true or nil -- no Combine in a machine's container
                 -- a bag or box lying on the ground: a hold of the interact key picks it up (the tutorial's tip)
                 payload.carryable = side.carryable and side.worldItemId and true or nil
             end
@@ -525,7 +527,7 @@ return function(ctx)
                         uname = r.uname,
                         hp = r.hp,
                         category = r.category,
-                        data = itData,
+                        data = small.clientData(itData), -- no codes: someone else's padlock can lie in a box
                     }
                     into.cap.used = into.cap.used + (tonumber(r.isize) or 1)
                     -- an armed motion mine goes off when the bag, box or trunk it lies in is opened (not on a refresh
@@ -544,13 +546,16 @@ return function(ctx)
             if triggered then
                 return
             end
+            local clientItem = small.clientItem
             payload.gear = {
-                hat = state.hat and state.hat[c.player] or false,
-                mask = state.mask and state.mask[c.player] or false,
-                armour = state.armour and state.armour[c.player] or false,
-                holster = state.holster and state.holster[c.player] or false,
+                hat = clientItem(state.hat and state.hat[c.player] or false),
+                mask = clientItem(state.mask and state.mask[c.player] or false),
+                eyes = clientItem(state.eyes and state.eyes[c.player] or false),
+                armour = clientItem(state.armour and state.armour[c.player] or false),
+                holster = clientItem(state.holster and state.holster[c.player] or false),
+                parachute = clientItem(state.parachute and state.parachute[c.player] or false),
             }
-            payload.held = state.held and state.held[c.player] or false
+            payload.held = clientItem(state.held and state.held[c.player] or false)
             triggerClientEvent(c.player, "inventoryOpened", c.player, payload)
             if not c.how and payload.trunkContainerId then
                 M.refreshViewers(payload.trunkContainerId, c.player)
@@ -559,6 +564,11 @@ return function(ctx)
     end
     M.sendInventory = function(player)
         return sendInventory(player)
+    end
+    -- the same, for a change the player did not make by hand (a worn mask wearing out): the client only updates an
+    -- inventory it is already showing, instead of opening one
+    M.refreshInventory = function(player)
+        return sendInventory(player, "viewer")
     end
 
     -- every other player with containerId open is sent its contents again
@@ -741,6 +751,54 @@ return function(ctx)
     end)
 
     -- opts (server/machines.lua): kind, size, title and machine (its kind) for a container the type does not describe
+    -- Locked boxes (the lockpick resource plays the lock out; the result comes back on lockpickSessionEnded).
+    local boxWork = {} -- lock key -> container id
+    local CROWBAR_TIER = 2
+    local function boxLock(player, itemRow, cRow, tier, pos)
+        local res = getResourceFromName("lockpick")
+        local held = state.held[player]
+        local uname = held and held.uname
+        if not res or getResourceState(res) ~= "running" or not pos then
+            return toast(player, "CONTAINERLOCKED")
+        end
+        local key = "box:" .. tostring(itemRow.id)
+        local spec = { lockKey = key, seed = cRow.id, x = pos.x, y = pos.y, z = pos.z + 0.3 }
+        local started, code
+        if uname == "LockpickKit" or uname == "LockBreaker" then
+            spec.tier, spec.title = tier, lang.textFor(player, "Picking the lock")
+            started, code = exports.lockpick:startSession(player, spec)
+        elseif uname == "Crowbar" and tier <= CROWBAR_TIER then
+            spec.level, spec.tool, spec.title = tier, "Crowbar", lang.textFor(player, "Forcing the hasp")
+            started, code = exports.lockpick:startForce(player, spec)
+        else
+            return toast(player, tier <= CROWBAR_TIER and "CONTAINERLOCKED" or "CONTAINERLOCKEDHARD")
+        end
+        if started then
+            boxWork[key] = cRow.id
+        elseif code == "BUSY" then
+            toast(player, "LOCKPICKBUSY")
+        elseif code == "FLAT" then
+            toast(player, "LOCKPICKFLAT")
+        elseif code == "WALL" then
+            toast(player, "LOCKPICKREACH")
+        end
+    end
+
+    addEvent("lockpickSessionEnded", false)
+    addEventHandler("lockpickSessionEnded", root, function(key, result)
+        local containerId = boxWork[key]
+        if not containerId then
+            return
+        end
+        boxWork[key] = nil
+        if result ~= "opened" and result ~= "forced" then
+            return
+        end
+        db.exec("UPDATE containers SET sealed = 0 WHERE id = ? AND sealed >= 10", { containerId })
+        log.event("container.lockOpened", { player = source, container_id = containerId, via = result })
+        toast(source, "CONTAINERUNLOCKED")
+    end)
+
     function M.openWorldContainer(player, itemRow, opts)
         if not isElement(player) or not itemRow or isBadInteract(player) then
             return
@@ -750,9 +808,6 @@ return function(ctx)
             return
         end
         local uname = itemRow.uname
-        if uname == "TentPack" and M.isPacking(itemRow.id) then
-            return toast(player, "TENT_PACKING")
-        end
         if uname == LOCKER and itemRow.x then
             -- port deviation (#143): the door has to face the player; one already counted in keeps it open
             if lockerBy[player] ~= itemRow.id then
@@ -764,7 +819,6 @@ return function(ctx)
             end
             lockerEnter(player, itemRow.id)
         end
-        local isTent = (uname == "TentPack")
         local t = itemType(uname)
         local isBag = t and t.category == "bag"
         opts = opts or {}
@@ -773,21 +827,34 @@ return function(ctx)
         if t and t.categoryData and t.categoryData.takeOnly and not opts.takeOnly then
             return
         end
-        local csize = opts.size
-            or (isTent and 16 or (t and t.categoryData and (t.categoryData.bag_size or t.categoryData.size) or 8))
-        local ckind = opts.kind or (isTent and "tent" or (isBag and "bag" or "safebox"))
-        local title = opts.title or (isTent and lang.textFor(player, "Tent") or lang.itemName(uname, player))
+        local csize = opts.size or (t and t.categoryData and (t.categoryData.bag_size or t.categoryData.size) or 8)
+        local ckind = opts.kind or (isBag and "bag" or "safebox")
+        local title = opts.title or lang.itemName(uname, player)
         local pos = itemRow.x and itemRow.y and itemRow.z and { x = itemRow.x, y = itemRow.y, z = itemRow.z }
         -- a bag or box is picked up with a hold of the interact key, contents and all (upstream), not from its list
         local carryable = (isBag or (t and t.category == "safebox")) and not opts.machine and not opts.takeOnly or false
 
         db.one(
-            "SELECT id, size, kind FROM containers WHERE owner_item_id = ? "
-                .. "AND kind IN ('bag', 'safebox', 'tent', 'supply') LIMIT 1",
+            "SELECT id, size, kind, sealed FROM containers WHERE owner_item_id = ? "
+                .. "AND kind IN ('bag', 'safebox', 'supply') LIMIT 1",
             { itemRow.id },
             function(cRow, c)
                 if not isElement(c.player) then
                     return
+                end
+                -- a sealed box (a bin bag as the world left it) is torn open where it lies and spills what it
+                -- holds (server/spill.lua); one carried has to be put down first
+                -- a box with a lock on it (world boxes: sealed = 10 + tier): a Lock Pick Kit picks it, a Crowbar forces
+                -- a simple one, and anything else is told so. Opened once, it stays open.
+                local lockTier = cRow and (tonumber(cRow.sealed) or 0) >= 10 and tonumber(cRow.sealed) - 10
+                if lockTier then
+                    return boxLock(c.player, c.itemRow, cRow, lockTier, c.pos)
+                end
+                if cRow and tonumber(cRow.sealed) == 1 and ctx.spill then
+                    if not c.pos then
+                        return toast(c.player, "BAGSEALED")
+                    end
+                    return ctx.spill.tear(c.player, c.itemRow)
                 end
                 if cRow then
                     activeContainer[c.player] = {
@@ -960,177 +1027,6 @@ return function(ctx)
         end, { player = player, itemId = itemId })
     end, { rate = 3 })
 
-    -- Pitching and packing a TentPack. Reached from hands.lua (interact on the world item while holding a
-    -- Hammer or Crowbar) and from the remote events below; both paths re-check the held tool, the distance
-    -- and the row before the 3 s hold completes.
-    local function pitchTent(player, itemId)
-        local cid = charId(player)
-        itemId = tonumber(itemId)
-        if not cid or not itemId then
-            return
-        end
-        local held = state.held[player]
-        if not held or held.uname ~= "Hammer" then
-            return
-        end
-        local px, py, pz = getElementPosition(player)
-        db.one(
-            "SELECT id, type_uname AS uname, data, x, y, z FROM items "
-                .. "WHERE id = ? AND container_id IS NULL AND holder_char_id IS NULL",
-            { itemId },
-            function(row, c)
-                if not isElement(c.player) or not row or row.uname ~= "TentPack" then
-                    return
-                end
-                local d = getDistanceBetweenPoints3D(px, py, pz, row.x, row.y, row.z)
-                if d > 3.0 then
-                    return
-                end
-                local label = lang.textFor(c.player, "Pitching tent")
-                triggerClientEvent(c.player, "vehicleHoldStarted", c.player, label, 3000)
-                setTimer(function(pl, itId, rx, ry, rz)
-                    if not isElement(pl) then
-                        return
-                    end
-                    local curHeld = state.held[pl]
-                    if not curHeld or curHeld.uname ~= "Hammer" then
-                        return
-                    end
-                    local curPx, curPy, curPz = getElementPosition(pl)
-                    if getDistanceBetweenPoints3D(curPx, curPy, curPz, rx, ry, rz) > 3.5 then
-                        return
-                    end
-                    -- the pitched data and the tent's container in one transaction (tent_pitch), while it still lies
-                    -- in the world
-                    db.call("tent_pitch", { itId }, function(res, c2)
-                        if not res or not res.ok then
-                            return isElement(c2.player) and toast(c2.player, res and res.code or "DB_ERROR")
-                        end
-                        if world then
-                            world.resendEverywhere(c2.itemId)
-                        end
-                        if isElement(c2.player) then
-                            if refreshPlayer then
-                                refreshPlayer(c2.player)
-                            end
-                            toast(c2.player, "TENT_PITCHED")
-                        end
-                    end, { player = pl, itemId = itId })
-                end, 3000, 1, c.player, row.id, row.x, row.y, row.z)
-            end,
-            { player = player }
-        )
-    end
-
-    -- tent item id -> the player packing it, from the start of the 3 s hold until it is packed or the pack fails:
-    -- nobody opens it meanwhile (an open would make a fresh container that the pack then hides inside the tent)
-    local packing = {}
-    M.isPacking = function(itemId)
-        local p = packing[itemId]
-        if p and not isElement(p) then
-            packing[itemId] = nil
-            return false
-        end
-        return p ~= nil
-    end
-
-    local function dismantleTent(player, itemId)
-        local cid = charId(player)
-        itemId = tonumber(itemId)
-        if not cid or not itemId then
-            return
-        end
-        local held = state.held[player]
-        if not held or held.uname ~= "Crowbar" then
-            return
-        end
-        local px, py, pz = getElementPosition(player)
-        db.one(
-            "SELECT i.id, i.type_uname AS uname, i.data, i.x, i.y, i.z, c.id AS cont_id "
-                .. "FROM items i LEFT JOIN containers c ON c.owner_item_id = i.id "
-                .. "WHERE i.id = ? AND i.container_id IS NULL AND i.holder_char_id IS NULL",
-            { itemId },
-            function(row, c)
-                if not isElement(c.player) or not row or row.uname ~= "TentPack" then
-                    return
-                end
-                local d = getDistanceBetweenPoints3D(px, py, pz, row.x, row.y, row.z)
-                if d > 3.0 then
-                    return
-                end
-                local function startDismantle()
-                    if M.isPacking(row.id) then
-                        return toast(c.player, "TENT_PACKING")
-                    end
-                    packing[row.id] = c.player
-                    local label = lang.textFor(c.player, "Packing tent")
-                    triggerClientEvent(c.player, "vehicleHoldStarted", c.player, label, 3000)
-                    setTimer(function(pl, itId, cId, rx, ry, rz)
-                        local function abort()
-                            if packing[itId] == pl then
-                                packing[itId] = nil
-                            end
-                        end
-                        if not isElement(pl) then
-                            return abort()
-                        end
-                        local curHeld = state.held[pl]
-                        if not curHeld or curHeld.uname ~= "Crowbar" then
-                            return abort()
-                        end
-                        local curPx, curPy, curPz = getElementPosition(pl)
-                        if getDistanceBetweenPoints3D(curPx, curPy, curPz, rx, ry, rz) > 3.5 then
-                            return abort()
-                        end
-                        -- tent_pack: its container goes only while empty (someone may have put something in during
-                        -- the hold: the tent then stays up) and the tent reads as packed, in one transaction
-                        db.call("tent_pack", { itId }, function(res, c3)
-                            abort()
-                            if not res or not res.ok then
-                                return isElement(c3.player) and toast(c3.player, res and res.code or "DB_ERROR")
-                            end
-                            closeViewers(function(cont)
-                                return cont.worldItemId == itId or (cId and cont.containerId == cId)
-                            end)
-                            if world then
-                                world.resendEverywhere(itId)
-                            end
-                            if isElement(c3.player) then
-                                if refreshPlayer then
-                                    refreshPlayer(c3.player)
-                                end
-                                toast(c3.player, "TENT_PACKED")
-                            end
-                        end, { player = pl })
-                    end, 3000, 1, c.player, row.id, row.cont_id, row.x, row.y, row.z)
-                end
-                if row.cont_id then
-                    db.one(
-                        "SELECT COUNT(*) AS cnt FROM items WHERE container_id = ?",
-                        { row.cont_id },
-                        function(cntRow, c2)
-                            if not isElement(c2.player) then
-                                return
-                            end
-                            if cntRow and (cntRow.cnt or 0) > 0 then
-                                return toast(c2.player, "TENT_NOT_EMPTY")
-                            end
-                            startDismantle()
-                        end,
-                        { player = c.player }
-                    )
-                else
-                    startDismantle()
-                end
-            end,
-            { player = player }
-        )
-    end
-
-    M.pitchTent, M.dismantleTent = pitchTent, dismantleTent
-    net.handler("tentPitchRequested", pitchTent, { rate = 3 })
-    net.handler("tentDismantleRequested", dismantleTent, { rate = 3 })
-
     addEventHandler("onPlayerQuit", root, function()
         activeContainer[source] = nil
     end)
@@ -1147,8 +1043,9 @@ return function(ctx)
     end, { rate = 3 })
 
     -- container_take checks the reach itself (the character's inventory, worn or held bag, or the side container
-    -- they have open, while nobody carries it) and hands back the item row: one round trip
-    net.handler("itemTakeRequested", function(player, itemId)
+    -- they have open, while nobody carries it) and hands back the item row: one round trip.
+    -- after "drop" is the inventory's Drop: inventory-dialog put the row in the hand and called PlayerDropItem
+    net.handler("itemTakeRequested", function(player, itemId, after)
         local cid = charId(player)
         itemId = tonumber(itemId)
         if not cid or not itemId or isBadInteract(player) then
@@ -1185,7 +1082,10 @@ return function(ctx)
             triggerEvent("itemMoved", c.player, c.itemId, "container", "held")
             sideChanged(c.side, p.container_id)
             sendInventory(c.player)
-        end, { player = player, itemId = itemId, side = activeContainer[player] })
+            if c.drop then
+                hands.requestDrop(c.player)
+            end
+        end, { player = player, itemId = itemId, side = activeContainer[player], drop = after == "drop" })
     end, { rate = 5 })
 
     net.handler("itemContainerMoveRequested", function(player, itemId, target)

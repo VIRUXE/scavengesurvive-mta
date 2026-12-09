@@ -7,14 +7,14 @@ Presence shows nothing, or the bridge has to be set up on another host.
 
 | Piece | Where | Notes |
 | --- | --- | --- |
-| `discordchat` (this repo) | `resources/[scavengesurvive]/discordchat` | relays `/g` global chat to `#in-game-chat` and join/quit/kick/ban/nickchange activity to `#join-part` (`1564285345426833608`); `chat` raises `globalChatSent`, Discord lines arrive through `exports.chat:sendGlobalExternal` as `[Discord] name: text`; a vehicle the refill tick spawns (`vehicleRefillSpawned`) is announced in `general` (setting `generalChannel`) with its city |
+| `discordchat` (this repo) | `resources/[scavengesurvive]/discordchat` | relays `/g` global chat to `#in-game-chat` and join/quit/kick/ban/nickchange activity to `#join-part` (`1564285345426833608`); every saved `/bug` report goes to `#staff` (`staffChannel`) through `sendStaffLog`; `chat` raises `globalChatSent`, Discord lines arrive through `exports.chat:sendGlobalExternal` as `[Discord] name: text`; a vehicle the refill tick spawns (`vehicleRefillSpawned`) is announced in `general` (setting `generalChannel`) with its city |
 | `presence` (this repo) | `resources/[scavengesurvive]/presence` | Rich Presence; `*appId` / `*joinUrl` settings in its `meta.xml` |
 | `discord` (third party, MIT) | `$DM/resources/[discord]/discord`, not in git | transport from [botder/mtasa-discord-bot](https://github.com/botder/mtasa-discord-bot); its `discord-events` resource is not installed (it relays every chat mode); `config.xml` holds the channel name and the shared passphrase |
 | `ml_sockets.so` 1.4 | `$MTA/x64/modules/`, `<module src="ml_sockets.so"/>` in `mtaserver.conf` | from `nightly.mtasa.com/files/modules/64/`; loads only at server start |
 | Node relay | `$MTA/discord-relay`, systemd `mta-discord-relay.service` (user `mta`, `/usr/bin/node`) | `src/` of the same repo; deps via `pnpm install --prod`; `config.json` (mode 600) holds the bot token, guild id and passphrase |
 
 Discord side: application and bot **Scavenge & Survive** (id `1564023462010429470`) in the Developer Portal,
-Message Content intent on, invited with View Channels + Send Messages + Read Message History. It talks only in
+Message Content and Server Members intents on, invited with View Channels + Send Messages + Read Message History. It talks only in
 the guild set in `config.json` (it leaves any other) and only in the channel named there.
 
 Local changes to the vendored relay (reapply after an upstream update): the socket server listens on
@@ -22,7 +22,7 @@ Local changes to the vendored relay (reapply after an upstream update): the sock
 text never pings; `Bot.sendMessageTo` and `Bot.getChannel` resolve channels by ID or name; `PlayerEventHandler` routes
 join/quit/kick/ban/nickchange activity to `joinPartChannel` (`1564285345426833608`); `ChatMessageHandler` routes
 `staff.log` and messages with `channel` to `staffChannel` (`1563498523507425421`) or the specified channel;
-`Bot._channelCreate` no longer deletes every new channel (upstream compared discord.js 14's numeric channel types against `"text"`).
+`library/RoleGreeter.js` (started from `app.js` when `config.json` has `roleGreeting`) pings a member in `#br-huehuehue` the first time they get the `br` role, with a pt-BR welcome and how to connect (ids kept in `/var/lib/mta-discord-relay/role-greetings.json`; `Bot.js` adds the `GuildMembers` intent and the `GuildMember` partial); `library/SlashCommands.js` (started from `app.js` when `config.json` has `slashCommands`; guild slash commands `/connect`, `/ip`, `/wiki`, `/site`, `/rules`, `/help` and `/recipe` with pt-BR descriptions, answering in Portuguese in the channel named by `slashCommands.ptChannel` (`br-huehuehue`) and in English elsewhere; registered with `guild.commands.set` on every start, and the bot needs the `applications.commands` scope: error 50001 in the journal means re-invite it with that scope); `library/Recipes.js` answers `/recipe` (autocomplete, an embed, a button per ingredient with a recipe of its own) from `crafting/recipes.json`, which the `crafting` resource (`server/export.lua`) writes in the clone whenever `crafting` or `items` starts, with every text in every game language (`ptbr` in the pt channel); the relay re-reads it when its mtime changes, `slashCommands.recipesFile` overrides the path, and the item pictures are the wiki's `images/items/*.webp`; the bot logs in with the privileged Server Members and Message Content intents, which must both be on in the Developer Portal (`Used disallowed intents` in the journal otherwise); `Bot._channelCreate` no longer deletes every new channel (upstream compared discord.js 14's numeric channel types against `"text"`).
 
 ## Check
 
@@ -35,6 +35,8 @@ join/quit/kick/ban/nickchange activity to `joinPartChannel` (`156428534542683360
 ## Fix
 
 - Relay down: `systemctl restart mta-discord-relay`; the `discord` resource reconnects by itself (15 s).
+- `/recipe` answers *The recipe list is not available right now*: `crafting/recipes.json` is missing or unreadable;
+  `rr crafting` writes it again (`ls -l` it in the clone's `resources/[scavengesurvive]/crafting/`).
 - Token revoked or leaked: Developer Portal > Bot > Reset Token (needs the owner's MFA), put it in
   `discord-relay/config.json`, restart the relay.
 - Channel renamed: change both `config.json` (`bots[0].channel`) and `[discord]/discord/config.xml`, restart the

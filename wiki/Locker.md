@@ -31,4 +31,4 @@ Worth 12 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Constructing](Constructing), [Containers & Bags](Containers-and-Bags), [Tools](Tools)
+[Changes from the Original](Changes-from-the-Original), [Constructing](Constructing), [Containers & Bags](Containers-and-Bags), [Tools](Tools)

@@ -14,13 +14,22 @@
     <script src="server/main.lua" type="server"/>
     <script src="client/main.lua" type="client"/>
     <file src="shared/logic/geometry.lua"/>
-    <file src="shared/logic/diff.lua"/>
     <file src="shared/logic/ammo.lua"/>
     <file src="shared/logic/apparel.lua"/>
-    <file src="shared/logic/armour.lua"/>
-    <file src="server/armour.lua"/>
+    <file src="shared/logic/masks.lua"/>
+    <file src="client/breath.lua"/>
+    <file src="sounds/breath_cloth.wav"/>
+    <file src="sounds/breath_dust.wav"/>
+    <file src="sounds/breath_respirator.wav"/>
+    <file src="sounds/breath_gasmask.wav"/>
+    <file src="sounds/breath_wheeze.wav"/>
+    <file src="shared/logic/goggles.lua"/>
+    <file src="client/goggles.lua"/>
+    <file src="client/goggles_night.fx"/>
+    <file src="client/goggles_thermal.fx"/>
     <file src="shared/logic/carry.lua"/>
     <file src="shared/logic/skins.lua"/>
+    <file src="shared/logic/bodies.lua"/>
     <file src="shared/logic/clothes.lua"/>
     <file src="shared/logic/preview.lua"/>
     <file src="shared/logic/tent.lua"/>
@@ -29,31 +38,31 @@
     <file src="shared/logic/gas.lua"/>
     <file src="shared/logic/smallitems.lua"/>
     <file src="shared/logic/fishing.lua"/>
-    <file src="server/fishing.lua"/>
+    <file src="shared/logic/production.lua"/>
     <file src="shared/logic/gardening.lua"/>
-    <file src="server/gardening.lua"/>
-    <file src="server/smallitems.lua"/>
-    <file src="server/parachute.lua"/>
     <file src="client/parachute.lua"/>
     <file src="shared/logic/machines.lua"/>
-    <file src="server/machines.lua"/>
+    <file src="shared/logic/floodlight.lua"/>
+    <file src="client/floodlight.lua"/>
+    <file src="shared/logic/flashlight.lua"/>
+    <file src="client/flashlight.lua"/>
+    <file src="client/power.lua"/>
     <file src="shared/logic/furniture.lua"/>
     <file src="shared/logic/firework.lua"/>
     <file src="client/firework.lua"/>
-    <file src="server/furniture.lua"/>
     <file src="shared/logic/vending.lua"/>
-    <file src="server/vending.lua" download="false"/>
     <file src="client/vending.lua"/>
     <file src="client/text.lua"/>
+    <file src="client/combo.lua"/>
     <file src="client/models.lua"/>
-    <file src="server/cooking.lua"/>
-    <file src="server/fixed.lua"/>
-    <file src="server/drinking.lua"/>
-    <file src="server/cuffs.lua"/>
     <file src="client/preview.lua"/>
     <file src="client/world.lua"/>
+    <file src="client/placement.lua"/>
     <file src="client/replace.fx"/>
     <file src="client/tint.fx"/>
+    <file src="client/retexture.fx"/>
+    <file src="client/textures/burntlog_bark.png"/>
+    <file src="client/textures/burntlog_end.png"/>
     <file src="client/attach.lua"/>
     <file src="client/inventory.lua"/>
     <export function="getHeld" type="server"/>
@@ -73,9 +82,12 @@
     <export function="openSupplyContainer" type="server"/>
     <export function="closeContainer" type="server"/>
     <export function="updateHeldData" type="server"/>
+    <export function="burnHeldFuel" type="server"/>
     <export function="meleeHit" type="server"/>
     <export function="popHeadgear" type="server"/>
     <export function="armourHit" type="server"/>
+    <export function="maskBreathed" type="server"/>
+    <export function="getGear" type="server"/>
     <export function="createStartingItems" type="server"/>
     <export function="refreshPlayer" type="server"/>
     <export function="resendWorldItem" type="server"/>
@@ -89,6 +101,12 @@
     <export function="dropHeld" type="server"/>
     <export function="isFemaleSkin" type="server"/>
     <export function="rollSpawnSkin" type="server"/>
+    <export function="getProductionRecipesIn" type="server"/>
+    <export function="setWorldHidden" type="client"/>
+    <export function="getWorldModel" type="client"/>
+    <export function="buildWorldRow" type="client"/>
+    <export function="destroyWorldRow" type="client"/>
+    <export function="destroyWorldRows" type="client"/>
     <export function="setAttachPreview" type="client"/>
     <export function="getAttachConfig" type="client"/>
     <export function="nearbyCooker" type="client"/>
@@ -99,5 +117,12 @@
     <export function="worldObjectsOfType" type="client"/>
     <export function="heldObjectOf" type="client"/>
     <export function="nearestItemDistance" type="client"/>
-    <export function="blockedItemsNear" type="client"/>
+    <export function="pickupCandidates" type="client"/>
+    <export function="canCarryWorldItem" type="client"/>
+    <export function="nearbyCrowbarTarget" type="client"/>
+    <export function="itemObject" type="client"/>
+    <export function="interactionActions" type="client"/>
+    <export function="getProductionRecipes" type="client"/>
+    <export function="maskLegs" type="client"/>
+    <export function="maskProtection" type="client"/>
 </meta>

@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS `accounts` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(24) NOT NULL,
   `password_hash` char(60) NOT NULL,
+  `email` varchar(254) DEFAULT NULL,
+  `email_verified_at` datetime DEFAULT NULL,
   `admin_level` tinyint(4) NOT NULL DEFAULT 0,
   `lang` varchar(8) DEFAULT NULL,
   `tooltips` tinyint(1) NOT NULL DEFAULT 1,
@@ -23,7 +25,8 @@ CREATE TABLE IF NOT EXISTS `accounts` (
   `tutorial_done` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_accounts_name` (`name`),
-  KEY `ix_accounts_serial` (`last_serial`)
+  KEY `ix_accounts_serial` (`last_serial`),
+  KEY `ix_accounts_email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci WITH SYSTEM VERSIONING;
 
 CREATE TABLE IF NOT EXISTS `anticheat_field_logs` (
@@ -86,6 +89,22 @@ CREATE TABLE IF NOT EXISTS `bug_reports` (
   KEY `ix_bug_reports_created` (`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
+CREATE TABLE IF NOT EXISTS `character_track` (
+  `char_id` int(11) NOT NULL,
+  `account_id` int(11) NOT NULL,
+  `at` datetime(1) NOT NULL,
+  `x` float NOT NULL,
+  `y` float NOT NULL,
+  `z` float NOT NULL,
+  `interior` tinyint(4) NOT NULL DEFAULT 0,
+  `dimension` int(11) NOT NULL DEFAULT 0,
+  `vehicle` smallint(6) DEFAULT NULL,
+  `vehicle_seat` tinyint(3) unsigned DEFAULT NULL,
+  PRIMARY KEY (`char_id`,`at`),
+  KEY `ix_character_track_account_at` (`account_id`,`at`),
+  KEY `ix_character_track_at` (`at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
 CREATE TABLE IF NOT EXISTS `characters` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `account_id` int(11) NOT NULL,
@@ -95,28 +114,31 @@ CREATE TABLE IF NOT EXISTS `characters` (
   `hp` float NOT NULL DEFAULT 100,
   `armour` float NOT NULL DEFAULT 0,
   `food` float NOT NULL DEFAULT 80,
+  `thirst` float NOT NULL DEFAULT 80,
   `bleed` float NOT NULL DEFAULT 0,
   `wounds` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`wounds`)),
   `skills` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`skills`)),
   `infection` tinyint(3) unsigned NOT NULL DEFAULT 0,
   `drugs` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`drugs`)),
+  `toxic` float NOT NULL DEFAULT 0,
   `x` float NOT NULL,
   `y` float NOT NULL,
   `z` float NOT NULL,
   `rz` float NOT NULL DEFAULT 0,
   `interior` tinyint(4) NOT NULL DEFAULT 0,
   `dimension` int(11) NOT NULL DEFAULT 0,
-  `radio_freq` float NOT NULL DEFAULT 98.12,
   `chat_mode` tinyint(4) NOT NULL DEFAULT 0,
   `inventory_container_id` int(11) DEFAULT NULL,
   `spawned_at` datetime NOT NULL DEFAULT current_timestamp(),
   `died_at` datetime DEFAULT NULL,
+  `alive_s` int(10) unsigned NOT NULL DEFAULT 0,
   `death_cause` varchar(32) DEFAULT NULL,
   `killer_char_id` int(11) DEFAULT NULL,
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_characters_alive_account` (`alive_account`),
   KEY `ix_characters_account` (`account_id`),
+  KEY `ix_characters_alive_s` (`alive_s`),
   CONSTRAINT `fk_characters_account` FOREIGN KEY (`account_id`) REFERENCES `accounts` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
@@ -136,8 +158,9 @@ CREATE TABLE IF NOT EXISTS `connection_log` (
 
 CREATE TABLE IF NOT EXISTS `containers` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `kind` enum('inventory','bag','safebox','tent','vehicle','supply','glovebox') NOT NULL,
+  `kind` enum('inventory','bag','safebox','vehicle','supply','glovebox') NOT NULL,
   `size` tinyint(4) NOT NULL,
+  `sealed` tinyint(1) NOT NULL DEFAULT 0,
   `owner_char_id` int(11) DEFAULT NULL,
   `owner_item_id` int(11) DEFAULT NULL,
   `owner_vehicle_id` int(11) DEFAULT NULL,
@@ -149,12 +172,55 @@ CREATE TABLE IF NOT EXISTS `containers` (
   CONSTRAINT `fk_containers_owner_vehicle` FOREIGN KEY (`owner_vehicle_id`) REFERENCES `vehicles` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
+CREATE TABLE IF NOT EXISTS `email_outbox` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `account_id` int(11) DEFAULT NULL,
+  `to_addr` varchar(254) NOT NULL,
+  `subject` varchar(255) NOT NULL,
+  `body` text NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `sent_at` datetime DEFAULT NULL,
+  `attempts` int(11) NOT NULL DEFAULT 0,
+  `last_error` varchar(512) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ix_email_outbox_pending` (`sent_at`,`attempts`),
+  KEY `ix_email_outbox_account` (`account_id`),
+  CONSTRAINT `fk_email_outbox_account` FOREIGN KEY (`account_id`) REFERENCES `accounts` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
 CREATE TABLE IF NOT EXISTS `felled_trees` (
   `tree_key` varchar(48) NOT NULL,
   `felled_at` datetime NOT NULL DEFAULT current_timestamp(),
   `regrow_at` datetime NOT NULL,
   PRIMARY KEY (`tree_key`),
   KEY `idx_felled_trees_regrow` (`regrow_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `game_log` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `at` datetime(3) NOT NULL,
+  `level` varchar(5) NOT NULL,
+  `resource` varchar(32) NOT NULL,
+  `kind` varchar(64) NOT NULL,
+  `account_id` int(11) DEFAULT NULL,
+  `character_id` int(11) DEFAULT NULL,
+  `vehicle_id` int(11) DEFAULT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `data` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`data`)),
+  PRIMARY KEY (`id`),
+  KEY `ix_game_log_kind` (`kind`,`at`),
+  KEY `ix_game_log_character` (`character_id`,`at`),
+  KEY `ix_game_log_account` (`account_id`,`at`),
+  KEY `ix_game_log_vehicle` (`vehicle_id`,`at`),
+  KEY `ix_game_log_item` (`item_id`,`at`),
+  KEY `ix_game_log_at` (`at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `item_ground_snap` (
+  `item_id` int(11) NOT NULL,
+  `z` float NOT NULL,
+  PRIMARY KEY (`item_id`),
+  CONSTRAINT `fk_item_ground_snap_item` FOREIGN KEY (`item_id`) REFERENCES `items` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `item_types` (
@@ -186,7 +252,7 @@ CREATE TABLE IF NOT EXISTS `items` (
   `container_id` int(11) DEFAULT NULL,
   `slot` tinyint(4) DEFAULT NULL,
   `holder_char_id` int(11) DEFAULT NULL,
-  `holder_kind` enum('held','holster','bag','hat','mask','armour','parachute') DEFAULT NULL,
+  `holder_kind` enum('held','holster','bag','hat','mask','armour','parachute','eyes') DEFAULT NULL,
   `loot_spawn_id` int(11) DEFAULT NULL,
   `loot_zone` varchar(8) DEFAULT NULL,
   `despawn_at` datetime DEFAULT NULL,
@@ -228,10 +294,51 @@ CREATE TABLE IF NOT EXISTS `loot_spawns` (
   `dimension` int(11) NOT NULL DEFAULT 0,
   `zone` varchar(8) NOT NULL,
   `enabled` tinyint(1) NOT NULL DEFAULT 1,
+  `rooftop` tinyint(1) NOT NULL DEFAULT 0,
   `pos` point NOT NULL,
+  `ground` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`ground`)),
   PRIMARY KEY (`id`),
   SPATIAL KEY `sp_loot_spawns_pos` (`pos`),
   KEY `ix_loot_spawns_zone` (`zone`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `power_sites` (
+  `id` varchar(32) NOT NULL,
+  `lever_on` tinyint(1) NOT NULL DEFAULT 0,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `replay_chunk` (
+  `char_id` int(11) NOT NULL,
+  `t0` datetime(3) NOT NULL,
+  `n` smallint(6) NOT NULL,
+  `data` mediumblob NOT NULL,
+  PRIMARY KEY (`char_id`,`t0`),
+  KEY `ix_replay_chunk_t0` (`t0`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `replay_event` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `at` datetime(3) NOT NULL,
+  `kind` varchar(48) NOT NULL,
+  `char_id` int(11) DEFAULT NULL,
+  `other_char_id` int(11) DEFAULT NULL,
+  `account_id` int(11) DEFAULT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `vehicle_id` int(11) DEFAULT NULL,
+  `x` float DEFAULT NULL,
+  `y` float DEFAULT NULL,
+  `z` float DEFAULT NULL,
+  `interior` tinyint(4) NOT NULL DEFAULT 0,
+  `dimension` int(11) NOT NULL DEFAULT 0,
+  `sig` char(16) NOT NULL,
+  `data` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`data`)),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `ux_replay_event_sig` (`sig`),
+  KEY `ix_replay_event_at` (`at`),
+  KEY `ix_replay_event_char_at` (`char_id`,`at`),
+  KEY `ix_replay_event_other_at` (`other_char_id`,`at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `reports` (
@@ -277,6 +384,22 @@ CREATE TABLE IF NOT EXISTS `staff_actions` (
   KEY `ix_staff_actions_action` (`action`,`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
+CREATE TABLE IF NOT EXISTS `staff_places` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(32) NOT NULL,
+  `x` double NOT NULL,
+  `y` double NOT NULL,
+  `z` double NOT NULL,
+  `interior` tinyint(3) unsigned NOT NULL DEFAULT 0,
+  `dimension` int(11) NOT NULL DEFAULT 0,
+  `created_by` int(11) DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `ux_staff_places_name` (`name`),
+  KEY `fk_staff_places_account` (`created_by`),
+  CONSTRAINT `fk_staff_places_account` FOREIGN KEY (`created_by`) REFERENCES `accounts` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
 CREATE TABLE IF NOT EXISTS `supply_drop_points` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(32) NOT NULL,
@@ -304,6 +427,90 @@ CREATE TABLE IF NOT EXISTS `vehicle_events` (
   KEY `ix_vehicle_events_vehicle` (`vehicle_id`,`at`),
   KEY `ix_vehicle_events_character` (`character_id`,`at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `vehicle_ghost_viewers` (
+  `ghost_id` int(11) NOT NULL,
+  `character_id` int(11) NOT NULL,
+  `shown_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`ghost_id`,`character_id`),
+  KEY `ix_vehicle_ghost_viewers_char` (`character_id`,`shown_at`),
+  CONSTRAINT `fk_vehicle_ghost_viewers_ghost` FOREIGN KEY (`ghost_id`) REFERENCES `vehicle_ghosts` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `vehicle_ghosts` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `vehicle_id` int(11) NOT NULL,
+  `type_uname` varchar(32) DEFAULT NULL,
+  `model` smallint(6) NOT NULL,
+  `x` float NOT NULL,
+  `y` float NOT NULL,
+  `z` float NOT NULL,
+  `rx` float NOT NULL DEFAULT 0,
+  `ry` float NOT NULL DEFAULT 0,
+  `rz` float NOT NULL DEFAULT 0,
+  `interior` tinyint(4) NOT NULL DEFAULT 0,
+  `dimension` int(11) NOT NULL DEFAULT 0,
+  `colors` varchar(255) DEFAULT NULL,
+  `key_code` int(11) DEFAULT NULL,
+  `reason` enum('exploded','sunk') NOT NULL,
+  `last_driver` varchar(64) DEFAULT NULL,
+  `nearby` text DEFAULT NULL,
+  `holders` text DEFAULT NULL,
+  `at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `ix_vehicle_ghosts_at` (`at`),
+  KEY `ix_vehicle_ghosts_vehicle` (`vehicle_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `vehicle_removals` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `vehicle_id` int(11) DEFAULT NULL,
+  `type_uname` varchar(32) DEFAULT NULL,
+  `reason` varchar(16) NOT NULL,
+  `actor` varchar(24) DEFAULT NULL,
+  `x` float DEFAULT NULL,
+  `y` float DEFAULT NULL,
+  `z` float DEFAULT NULL,
+  `count` int(11) NOT NULL DEFAULT 1,
+  `at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `ix_vehicle_removals_vehicle` (`vehicle_id`,`at`),
+  KEY `ix_vehicle_removals_at` (`at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `vehicle_spawn_poses` (
+  `spawn_id` int(11) NOT NULL,
+  `model` smallint(6) NOT NULL,
+  `flip` tinyint(4) NOT NULL,
+  `x` float NOT NULL,
+  `y` float NOT NULL,
+  `z` float NOT NULL,
+  `rx` float NOT NULL,
+  `ry` float NOT NULL,
+  `rz` float NOT NULL,
+  PRIMARY KEY (`spawn_id`,`model`,`flip`),
+  CONSTRAINT `fk_vehicle_spawn_poses_spawn` FOREIGN KEY (`spawn_id`) REFERENCES `vehicle_spawns` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `vehicle_spawn_removed` (
+  `spawn_id` int(11) NOT NULL,
+  `model` smallint(6) NOT NULL,
+  `type_uname` varchar(32) NOT NULL,
+  `reason` varchar(16) NOT NULL COMMENT 'blocked, propped or steep (tools/spawn_ground.py)',
+  `detail` varchar(255) NOT NULL DEFAULT '',
+  `ground_z` float DEFAULT NULL COMMENT 'ground under the point (for the spawncheck overlay)',
+  `box_x0` float DEFAULT NULL,
+  `box_x1` float DEFAULT NULL,
+  `box_y0` float DEFAULT NULL,
+  `box_y1` float DEFAULT NULL,
+  `box_h` float DEFAULT NULL COMMENT 'the type''s box: rect in its own frame, height, origin above its bottom',
+  `box_base` float DEFAULT NULL,
+  `block_x` float DEFAULT NULL,
+  `block_y` float DEFAULT NULL,
+  `block_z` float DEFAULT NULL COMMENT 'where the first obstacle was found',
+  PRIMARY KEY (`spawn_id`,`model`),
+  CONSTRAINT `fk_vehicle_spawn_removed_spawn` FOREIGN KEY (`spawn_id`) REFERENCES `vehicle_spawns` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci COMMENT='Vehicle types that fit a spawn point neither way: the point never rolls them';
 
 CREATE TABLE IF NOT EXISTS `vehicle_spawn_state` (
   `spawn_id` int(11) NOT NULL,
@@ -340,27 +547,43 @@ CREATE TABLE IF NOT EXISTS `vehicles` (
   `x` float NOT NULL,
   `y` float NOT NULL,
   `z` float NOT NULL,
+  `rx` float NOT NULL DEFAULT 0,
+  `ry` float NOT NULL DEFAULT 0,
   `rz` float NOT NULL DEFAULT 0,
+  `colors` varchar(64) DEFAULT NULL,
   `health` float NOT NULL DEFAULT 1000,
   `fuel` float NOT NULL DEFAULT 0,
   `locked` tinyint(1) NOT NULL DEFAULT 0,
+  `lock_grade` tinyint(4) NOT NULL DEFAULT 1,
+  `trunk_grade` tinyint(4) NOT NULL DEFAULT 1,
+  `ignition` tinyint(4) NOT NULL DEFAULT 0,
+  `handbrake` tinyint(1) DEFAULT NULL,
   `key_code` int(11) DEFAULT NULL,
   `keypad_code` char(4) DEFAULT NULL,
   `trailer_id` int(11) DEFAULT NULL,
+  `towbar` tinyint(1) NOT NULL DEFAULT 0,
+  `rope_tow_id` int(11) DEFAULT NULL,
   `damage` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`damage`)),
   `carmour` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`carmour`)),
   `gas_bottles` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`gas_bottles`)),
+  `radio` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`radio`)),
   `left_spawn` tinyint(1) NOT NULL DEFAULT 0,
   `last_used_at` datetime DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `battery` float DEFAULT NULL,
   `battery_since` int(10) unsigned DEFAULT NULL,
+  `battery_state` tinyint(3) unsigned NOT NULL DEFAULT 2,
+  `battery_capacity` tinyint(3) unsigned DEFAULT NULL,
   `starter` smallint(5) unsigned DEFAULT NULL,
+  `starter_state` tinyint(3) unsigned NOT NULL DEFAULT 2,
   `transient` tinyint(1) NOT NULL DEFAULT 0,
+  `sunk` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   KEY `ix_vehicles_spawn` (`spawn_id`),
   KEY `fk_vehicles_trailer` (`trailer_id`),
+  KEY `fk_vehicles_rope_tow` (`rope_tow_id`),
+  CONSTRAINT `fk_vehicles_rope_tow` FOREIGN KEY (`rope_tow_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_vehicles_spawn` FOREIGN KEY (`spawn_id`) REFERENCES `vehicle_spawns` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_vehicles_trailer` FOREIGN KEY (`trailer_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
@@ -395,7 +618,7 @@ CREATE TABLE IF NOT EXISTS `world_budget` (
 
 CREATE TABLE IF NOT EXISTS `world_crates` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `kind` enum('supply','cache') NOT NULL,
+  `kind` enum('supply','cache','lockup') NOT NULL,
   `container_id` int(11) NOT NULL,
   `x` float NOT NULL,
   `y` float NOT NULL,
@@ -405,6 +628,15 @@ CREATE TABLE IF NOT EXISTS `world_crates` (
   UNIQUE KEY `uq_world_crates_container` (`container_id`),
   KEY `ix_world_crates_kind` (`kind`),
   CONSTRAINT `fk_world_crates_container` FOREIGN KEY (`container_id`) REFERENCES `containers` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `world_dumpsters` (
+  `spot` smallint(6) NOT NULL,
+  `container_id` int(11) NOT NULL,
+  `filled_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`spot`),
+  UNIQUE KEY `uq_world_dumpsters_container` (`container_id`),
+  CONSTRAINT `fk_world_dumpsters_container` FOREIGN KEY (`container_id`) REFERENCES `containers` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `world_items_pos` (
@@ -441,54 +673,6 @@ BEGIN
       SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('item_id', CAST(p_item_id AS SIGNED)) AS payload;
     END IF;
   END IF;
-END//
-
-CREATE OR REPLACE PROCEDURE `bobcat_part_install`(IN p_vehicle INT, IN p_item INT, IN p_char INT, IN p_uname VARCHAR(32), IN p_current INT, IN p_damage LONGTEXT)
-main: BEGIN
-  DECLARE v_found INT DEFAULT 0;
-  DECLARE v_model INT DEFAULT 0;
-  DECLARE v_locked INT DEFAULT 0;
-  DECLARE v_path VARCHAR(32);
-  DECLARE v_state INT;
-  DECLARE v_missing INT;
-  DECLARE v_base VARCHAR(32);
-  DECLARE v_good BOOLEAN;
-  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
-  IF JSON_TYPE(p_damage) = 'ARRAY' THEN
-    SET p_damage = JSON_EXTRACT(p_damage,'$[0]');
-  END IF;
-  SET v_good = RIGHT(p_uname,4) = 'Good';
-  SET v_base = LEFT(p_uname, CHAR_LENGTH(p_uname) - IF(v_good,4,3));
-  SET v_path = CASE v_base WHEN 'BobcatTailgate' THEN '$.tailgate' WHEN 'BobcatHood' THEN '$.hood'
-    WHEN 'BobcatLeftDoor' THEN '$.doors[0]' WHEN 'BobcatRightDoor' THEN '$.doors[1]'
-    WHEN 'BobcatFrontBumper' THEN '$.panels[5]' WHEN 'BobcatRearBumper' THEN '$.panels[6]' END;
-  SET v_missing = IF(v_base IN ('BobcatFrontBumper','BobcatRearBumper'),3,4);
-  SET v_state = IF(v_good,0,2);
-  IF v_path IS NULL OR (NOT v_good AND RIGHT(p_uname,3) <> 'Bad') OR JSON_VALID(p_damage) <> 1
-    OR p_current IS NULL OR p_current < 0 OR p_current > v_missing
-    OR (v_good AND p_current < IF(v_missing=4,2,1)) OR (NOT v_good AND p_current <> v_missing) THEN
-    SELECT 0 AS ok, 'NO_IMPROVEMENT' AS code, NULL AS payload;
-    LEAVE main;
-  END IF;
-  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
-  START TRANSACTION;
-  SELECT COUNT(*), MAX(model), MAX(locked) INTO v_found,v_model,v_locked FROM vehicles WHERE id=p_vehicle FOR UPDATE;
-  IF v_found <> 1 OR v_model <> 422 OR v_locked <> 0 THEN
-    ROLLBACK;
-    SELECT 0 AS ok, 'NO_BOBCAT' AS code, NULL AS payload;
-    LEAVE main;
-  END IF;
-  SELECT COUNT(*) INTO v_found FROM items WHERE id=p_item AND type_uname=p_uname
-    AND holder_char_id=p_char AND holder_kind='held' AND hitpoints>0 FOR UPDATE;
-  IF v_found <> 1 THEN
-    ROLLBACK;
-    SELECT 0 AS ok, 'NOT_HELD' AS code, NULL AS payload;
-    LEAVE main;
-  END IF;
-  DELETE FROM items WHERE id=p_item;
-  UPDATE vehicles SET damage=JSON_SET(p_damage,v_path,CAST(v_state AS SIGNED)),last_used_at=NOW() WHERE id=p_vehicle;
-  COMMIT;
-  SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('state',CAST(v_state AS SIGNED)) AS payload;
 END//
 
 CREATE OR REPLACE PROCEDURE `campfire_burn_out`(IN p_cooker_id INT, IN p_log_uname VARCHAR(32), IN p_spots JSON)
@@ -644,7 +828,7 @@ END//
 
 CREATE OR REPLACE PROCEDURE `character_create`(
   IN p_account_id INT, IN p_skin SMALLINT, IN p_x FLOAT, IN p_y FLOAT, IN p_z FLOAT, IN p_rz FLOAT,
-  IN p_hp FLOAT, IN p_food FLOAT, IN p_bleed FLOAT)
+  IN p_hp FLOAT, IN p_food FLOAT, IN p_bleed FLOAT, IN p_thirst FLOAT)
 BEGIN
   DECLARE v_char INT;
   DECLARE v_cont INT;
@@ -652,8 +836,8 @@ BEGIN
   SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
   START TRANSACTION;
   UPDATE characters SET alive = 0, died_at = IFNULL(died_at, NOW()) WHERE account_id = p_account_id AND alive = 1;
-  INSERT INTO characters (account_id, skin, hp, food, bleed, x, y, z, rz)
-    VALUES (p_account_id, p_skin, p_hp, p_food, p_bleed, p_x, p_y, p_z, p_rz);
+  INSERT INTO characters (account_id, skin, hp, food, bleed, thirst, x, y, z, rz)
+    VALUES (p_account_id, p_skin, p_hp, p_food, p_bleed, p_thirst, p_x, p_y, p_z, p_rz);
   SET v_char = LAST_INSERT_ID();
   INSERT INTO containers (kind, size, owner_char_id) VALUES ('inventory', 6, v_char);
   SET v_cont = LAST_INSERT_ID();
@@ -756,16 +940,29 @@ BEGIN
   START TRANSACTION;
   UPDATE characters c
     JOIN JSON_TABLE(p_rows, '$[0][*]' COLUMNS (
-      id INT PATH '$.id', hp FLOAT PATH '$.hp', food FLOAT PATH '$.food', bleed FLOAT PATH '$.bleed',
+      id INT PATH '$.id', hp FLOAT PATH '$.hp', food FLOAT PATH '$.food', thirst FLOAT PATH '$.thirst', bleed FLOAT PATH '$.bleed',
       x FLOAT PATH '$.x', y FLOAT PATH '$.y', z FLOAT PATH '$.z', rz FLOAT PATH '$.rz',
       interior INT PATH '$.interior', dimension INT PATH '$.dimension',
-      skills LONGTEXT PATH '$.skills', infection INT PATH '$.infection', drugs LONGTEXT PATH '$.drugs')) j ON j.id = c.id
-    SET c.hp = j.hp, c.food = j.food, c.bleed = j.bleed, c.x = j.x, c.y = j.y, c.z = j.z, c.rz = j.rz,
+      skills LONGTEXT PATH '$.skills', infection INT PATH '$.infection', drugs LONGTEXT PATH '$.drugs', wounds LONGTEXT PATH '$.wounds', toxic FLOAT PATH '$.toxic', alive_add INT PATH '$.alive_add')) j ON j.id = c.id
+    SET c.hp = j.hp, c.food = j.food, c.thirst = COALESCE(j.thirst, c.thirst), c.bleed = j.bleed, c.x = j.x, c.y = j.y, c.z = j.z, c.rz = j.rz,
       c.interior = COALESCE(j.interior, c.interior), c.dimension = COALESCE(j.dimension, c.dimension),
       c.skills = COALESCE(j.skills, c.skills), c.infection = COALESCE(j.infection, c.infection),
-      c.drugs = COALESCE(j.drugs, c.drugs)
+      c.drugs = COALESCE(j.drugs, c.drugs), c.wounds = COALESCE(j.wounds, c.wounds), c.toxic = COALESCE(j.toxic, c.toxic),
+      c.alive_s = c.alive_s + IFNULL(j.alive_add, 0)
     WHERE c.alive = 1;
   SET v_n = ROW_COUNT();
+  -- trail points the server buffered since the last flush (staff dashboard); "ago" is milliseconds before now,
+  -- so the game server and the database need no shared clock
+  INSERT IGNORE INTO character_track (char_id, account_id, at, x, y, z, interior, dimension, vehicle, vehicle_seat)
+    SELECT c.id, c.account_id, NOW(1) - INTERVAL (p.ago * 1000) MICROSECOND, p.x, p.y, p.z, p.interior, p.dimension,
+      NULLIF(p.vehicle, 0), NULLIF(p.seat, -1)
+    FROM JSON_TABLE(p_rows, '$[0][*]' COLUMNS (
+      id INT PATH '$.id',
+      NESTED PATH '$.path[*]' COLUMNS (
+        ago INT PATH '$[0]', x FLOAT PATH '$[1]', y FLOAT PATH '$[2]', z FLOAT PATH '$[3]',
+        interior INT PATH '$[4]', dimension INT PATH '$[5]', vehicle INT PATH '$[6]', seat INT PATH '$[7]'))) p
+    JOIN characters c ON c.id = p.id
+    WHERE p.x IS NOT NULL;
   COMMIT;
   SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('updated', CAST(v_n AS SIGNED)) AS payload;
 END//
@@ -918,6 +1115,7 @@ BEGIN
   DECLARE v_dst_slot INT DEFAULT 0;
 
   DECLARE v_item_size INT DEFAULT 1;
+  DECLARE v_take_only INT DEFAULT 0;
 
   DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
   SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
@@ -953,6 +1151,8 @@ BEGIN
     END IF;
     IF v_dst_owner_item IS NOT NULL THEN
       SELECT holder_char_id INTO v_dst_owner_holder FROM items WHERE id = v_dst_owner_item FOR UPDATE;
+      SELECT IFNULL(JSON_VALUE(t.category_data, '$.takeOnly') = 'true', 0) INTO v_take_only
+        FROM items o JOIN item_types t ON t.uname = o.type_uname WHERE o.id = v_dst_owner_item;
     END IF;
 
     SELECT t.size INTO v_item_size FROM items i JOIN item_types t ON t.uname = i.type_uname WHERE i.id = p_item_id;
@@ -963,6 +1163,9 @@ BEGIN
     ELSEIF v_dst_owner_item = p_item_id THEN
       ROLLBACK;
       SELECT 0 AS ok, 'SELF_CONTAINMENT' AS code, NULL AS payload;
+    ELSEIF v_take_only THEN
+      ROLLBACK;
+      SELECT 0 AS ok, 'TAKE_ONLY' AS code, NULL AS payload;
     ELSEIF NOT (
       p_char_id IS NOT NULL AND (
         v_src_owner_char <=> p_char_id
@@ -1078,6 +1281,7 @@ BEGIN
   DECLARE v_item_size INT DEFAULT 1;
   DECLARE v_held INT DEFAULT 0;
   DECLARE v_slot INT DEFAULT 0;
+  DECLARE v_take_only INT DEFAULT 0;
   DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
   SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
   START TRANSACTION;
@@ -1089,6 +1293,8 @@ BEGIN
   IF v_owner_item IS NOT NULL THEN
     SELECT holder_char_id, container_id, x INTO v_owner_holder, v_owner_container, v_owner_x
       FROM items WHERE id = v_owner_item FOR UPDATE;
+    SELECT IFNULL(JSON_VALUE(t.category_data, '$.takeOnly') = 'true', 0) INTO v_take_only
+      FROM items o JOIN item_types t ON t.uname = o.type_uname WHERE o.id = v_owner_item;
   END IF;
   IF v_size IS NULL OR v_held = 0 THEN
     ROLLBACK;
@@ -1096,12 +1302,15 @@ BEGIN
   ELSEIF v_owner_item = p_item_id THEN
     ROLLBACK;
     SELECT 0 AS ok, 'SELF_CONTAINMENT' AS code, NULL AS payload;
+  ELSEIF v_take_only THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'TAKE_ONLY' AS code, NULL AS payload;
   ELSEIF NOT (
     v_owner_char <=> p_char_id
     OR v_owner_holder <=> p_char_id
     OR v_owner_vehicle IS NOT NULL
     OR v_kind = 'supply'
-    OR (v_kind IN ('safebox', 'tent', 'bag') AND v_owner_item IS NOT NULL AND v_owner_holder IS NULL AND v_owner_container IS NULL)
+    OR (v_kind IN ('safebox', 'bag') AND v_owner_item IS NOT NULL AND v_owner_holder IS NULL AND v_owner_container IS NULL)
   ) THEN
     ROLLBACK;
     SELECT 0 AS ok, 'NOT_OWNER' AS code, NULL AS payload;
@@ -1122,6 +1331,53 @@ BEGIN
       COMMIT;
       SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('slot', CAST(v_slot AS SIGNED), 'container_id', CAST(p_container_id AS SIGNED)) AS payload;
     END IF;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `container_spill`(IN p_item_id INT, IN p_rows JSON, IN p_despawn_s INT)
+BEGIN
+  -- A sealed box lying in the world (a bin bag the world filled, item_create_many) torn open: everything inside
+  -- goes to the ground around it and the seal is gone, so it opens like any box from then on; the box's data gets
+  -- torn = 1, which is how clients know to draw it torn open. p_rows is MTA's
+  -- toJSON of [{id, x, y, z, rz, nx, ny}] worked out by items/server/spill.lua (hence '$[0][*]'); an item of the
+  -- box the list lacks lands on the box's own spot. They take the box's interior and dimension and, with
+  -- p_despawn_s > 0, despawn after that many seconds unless picked up (item_pickup clears it, ev_despawn_items).
+  DECLARE v_cont INT DEFAULT NULL;
+  DECLARE v_sealed TINYINT DEFAULT NULL;
+  DECLARE v_x FLOAT DEFAULT NULL;
+  DECLARE v_y FLOAT;
+  DECLARE v_z FLOAT;
+  DECLARE v_int INT;
+  DECLARE v_dim INT;
+  DECLARE v_n INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT id, sealed INTO v_cont, v_sealed FROM containers WHERE owner_item_id = p_item_id FOR UPDATE;
+  SELECT x, y, z, interior, dimension INTO v_x, v_y, v_z, v_int, v_dim FROM items
+    WHERE id = p_item_id AND x IS NOT NULL AND holder_char_id IS NULL AND holder_kind IS NULL
+      AND container_id IS NULL FOR UPDATE;
+  IF v_cont IS NULL OR v_sealed IS NULL OR v_sealed = 0 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_SEALED' AS code, NULL AS payload;
+  ELSEIF v_x IS NULL THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_IN_WORLD' AS code, NULL AS payload;
+  ELSE
+    UPDATE items i
+      LEFT JOIN JSON_TABLE(p_rows, '$[0][*]' COLUMNS (
+        id INT PATH '$.id', x FLOAT PATH '$.x', y FLOAT PATH '$.y', z FLOAT PATH '$.z', rz FLOAT PATH '$.rz',
+        nx FLOAT PATH '$.nx', ny FLOAT PATH '$.ny')) j ON j.id = i.id
+      SET i.container_id = NULL, i.slot = NULL,
+        i.x = IFNULL(j.x, v_x), i.y = IFNULL(j.y, v_y), i.z = IFNULL(j.z, v_z), i.rz = IFNULL(j.rz, RAND() * 360),
+        i.ground_nx = j.nx, i.ground_ny = j.ny, i.interior = v_int, i.dimension = v_dim,
+        i.despawn_at = IF(p_despawn_s > 0, NOW() + INTERVAL p_despawn_s SECOND, NULL)
+      WHERE i.container_id = v_cont;
+    SET v_n = ROW_COUNT();
+    UPDATE containers SET sealed = 0 WHERE id = v_cont;
+    UPDATE items SET data = JSON_SET(IFNULL(NULLIF(data, ''), '{}'), '$.torn', 1) WHERE id = p_item_id;
+    COMMIT;
+    SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('spilled', CAST(v_n AS SIGNED)) AS payload;
   END IF;
 END//
 
@@ -1247,11 +1503,12 @@ END//
 CREATE OR REPLACE PROCEDURE `craft_combine`(
   IN p_char_id INT, IN p_held_id INT, IN p_other_id INT, IN p_open_container_id INT,
   IN p_consume_held TINYINT, IN p_consume_other TINYINT,
-  IN p_result_uname VARCHAR(32), IN p_result_data LONGTEXT)
+  IN p_result_uname VARCHAR(32), IN p_result_data LONGTEXT, IN p_kept_id INT, IN p_kept_data LONGTEXT)
 BEGIN
   -- crafting/server/main.lua combineRequested: the item in hand with one in the inventory, worn bag or open side
   -- container; the used-up ones go and the result appears in the hand (the held one consumed) or in the other's
-  -- container, all in one transaction: no half craft when an input moved meanwhile
+  -- container, all in one transaction: no half craft when an input moved meanwhile. p_kept_id, a kept input
+  -- (the held or the other one), takes p_kept_data in the same transaction (a padlock's new lock code)
   DECLARE v_held INT DEFAULT 0;
   DECLARE v_cont INT DEFAULT NULL;
   DECLARE v_slot INT DEFAULT NULL;
@@ -1309,6 +1566,10 @@ BEGIN
             VALUES (p_result_uname, v_hp, p_result_data, v_cont, v_new_slot);
           SET v_item = LAST_INSERT_ID();
         END IF;
+      END IF;
+      IF v_item IS NOT NULL AND p_kept_id IS NOT NULL
+          AND ((p_kept_id = p_held_id AND p_consume_held = 0) OR (p_kept_id = p_other_id AND p_consume_other = 0)) THEN
+        UPDATE items SET data = p_kept_data WHERE id = p_kept_id;
       END IF;
       IF v_item IS NOT NULL THEN
         IF v_cat IN ('bag', 'safebox') THEN
@@ -1458,6 +1719,69 @@ BEGIN
   END IF;
 END//
 
+CREATE OR REPLACE PROCEDURE `craft_workbench_combine`(
+  IN p_container_id INT, IN p_consumed JSON, IN p_kept JSON, IN p_result_uname VARCHAR(32), IN p_result_data LONGTEXT,
+  IN p_rekey_id INT, IN p_rekey_data LONGTEXT,
+  IN p_x FLOAT, IN p_y FLOAT, IN p_z FLOAT, IN p_rz FLOAT, IN p_interior TINYINT, IN p_dimension INT)
+BEGIN
+  -- crafting/server/main.lua tryWorkbenchCraft: a by-hand (combine) recipe laid in a Workbench. The used-up parts
+  -- (p_consumed) go, the kept ones (p_kept) stay in the bench, p_rekey_id among them takes p_rekey_data (a padlock's
+  -- new lock code), and the result lies on the bench with p_result_data, in one transaction; a part taken out
+  -- meanwhile makes it SET_CHANGED and nothing is touched. What is left closes up in slot order.
+  DECLARE v_consumed INT DEFAULT 0;
+  DECLARE v_kept INT DEFAULT 0;
+  DECLARE v_rows INT DEFAULT 0;
+  DECLARE v_found INT DEFAULT 0;
+  DECLARE v_cat VARCHAR(16) DEFAULT NULL;
+  DECLARE v_bag_size INT DEFAULT NULL;
+  DECLARE v_hp SMALLINT DEFAULT 5;
+  DECLARE v_item INT DEFAULT NULL;
+  DECLARE v_cont INT DEFAULT NULL;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SELECT uname, category, container_size, max_hitpoints INTO p_result_uname, v_cat, v_bag_size, v_hp
+    FROM item_types WHERE uname = p_result_uname;
+  SET v_consumed = IFNULL(JSON_LENGTH(p_consumed), 0);
+  SET v_kept = IFNULL(JSON_LENGTH(p_kept), 0);
+  IF v_cat IS NULL THEN
+    SELECT 0 AS ok, 'UNKNOWN_TYPE' AS code, NULL AS payload;
+  ELSE
+    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+    START TRANSACTION;
+    IF NOT EXISTS (SELECT 1 FROM containers WHERE id = p_container_id FOR UPDATE) THEN
+      ROLLBACK;
+      SELECT 0 AS ok, 'CONTAINER_NOT_FOUND' AS code, NULL AS payload;
+    ELSE
+      -- joins on the id lists, not IN (subquery): the latter scans the whole items table
+      SELECT COUNT(*) INTO v_found FROM items i JOIN JSON_TABLE(IFNULL(p_kept, '[]'), '$[*]' COLUMNS (id INT PATH '$')) j
+        ON j.id = i.id WHERE i.container_id = p_container_id FOR UPDATE;
+      DELETE i FROM items i JOIN JSON_TABLE(IFNULL(p_consumed, '[]'), '$[*]' COLUMNS (id INT PATH '$')) j
+        ON j.id = i.id WHERE i.container_id = p_container_id;
+      SET v_rows = ROW_COUNT();
+      IF v_rows <> v_consumed OR v_found <> v_kept OR v_consumed + v_kept = 0 THEN
+        ROLLBACK;
+        SELECT 0 AS ok, 'SET_CHANGED' AS code, JSON_OBJECT('found', CAST(v_rows + v_found AS SIGNED),
+          'needed', CAST(v_consumed + v_kept AS SIGNED)) AS payload;
+      ELSE
+        SET @bench_slot := -1;
+        UPDATE items SET slot = (@bench_slot := @bench_slot + 1) WHERE container_id = p_container_id ORDER BY slot ASC;
+        IF p_rekey_id IS NOT NULL THEN
+          UPDATE items SET data = p_rekey_data WHERE id = p_rekey_id AND container_id = p_container_id;
+        END IF;
+        INSERT INTO items (type_uname, hitpoints, data, x, y, z, rz, interior, dimension)
+          VALUES (p_result_uname, v_hp, p_result_data, p_x, p_y, p_z, p_rz, p_interior, p_dimension);
+        SET v_item = LAST_INSERT_ID();
+        IF v_cat IN ('bag', 'safebox') THEN
+          INSERT INTO containers (kind, size, owner_item_id) VALUES (v_cat, IFNULL(v_bag_size, 8), v_item);
+          SET v_cont = LAST_INSERT_ID();
+        END IF;
+        COMMIT;
+        SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('item_id', CAST(v_item AS SIGNED), 'container_id', CAST(v_cont AS SIGNED),
+          'consumed', CAST(v_rows AS SIGNED)) AS payload;
+      END IF;
+    END IF;
+  END IF;
+END//
+
 CREATE OR REPLACE PROCEDURE `explosion_damage`(IN p_rows JSON)
 BEGIN
   DECLARE v_rows JSON;
@@ -1527,6 +1851,36 @@ BEGIN
     "destroyed", JSON_QUERY(v_destroyed, "$"),
     "damaged", JSON_QUERY(v_damaged, "$")
   ) AS payload;
+END//
+
+CREATE OR REPLACE PROCEDURE `floodlight_drain`(
+  IN p_lights LONGTEXT, IN p_gens LONGTEXT)
+BEGIN
+  
+  
+  
+  DECLARE v_lights INT DEFAULT 0;
+  DECLARE v_gens INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  UPDATE items i
+    JOIN JSON_TABLE(p_lights, '$[*]' COLUMNS (
+      l INT PATH '$.l', o LONGTEXT PATH '$.o', d LONGTEXT PATH '$.d')) j ON j.l = i.id
+    SET i.data = j.d
+    WHERE i.type_uname = 'FloodLight' AND i.x IS NOT NULL AND IFNULL(i.data, '') = j.o;
+  SET v_lights = ROW_COUNT();
+  UPDATE items i
+    JOIN JSON_TABLE(p_gens, '$[*]' COLUMNS (g INT PATH '$.g', f DECIMAL(10, 4) PATH '$.f')) j ON j.g = i.id
+    SET i.data = JSON_SET(i.data,
+      IF(JSON_VALUE(i.data, '$.machine.fuel') IS NULL, '$[0].machine.fuel', '$.machine.fuel'),
+      GREATEST(0, CAST(JSON_VALUE(i.data,
+        IF(JSON_VALUE(i.data, '$.machine.fuel') IS NULL, '$[0].machine.fuel', '$.machine.fuel')) AS DECIMAL(10, 2)) - j.f))
+    WHERE i.type_uname = 'Generator' AND i.x IS NOT NULL;
+  SET v_gens = ROW_COUNT();
+  COMMIT;
+  SELECT 1 AS ok, 'OK' AS code,
+    JSON_OBJECT('lights', CAST(v_lights AS SIGNED), 'generators', CAST(v_gens AS SIGNED)) AS payload;
 END//
 
 CREATE OR REPLACE PROCEDURE `furniture_display_put`(IN p_char_id INT, IN p_item_id INT, IN p_case_id INT, IN p_size INT)
@@ -1618,6 +1972,9 @@ BEGIN
   END IF;
 END//
 
+CREATE OR REPLACE PROCEDURE `game_log_write`(IN p_rows LONGTEXT)
+BEGIN INSERT INTO game_log (at, level, resource, kind, account_id, character_id, vehicle_id, item_id, data) SELECT FROM_UNIXTIME(jt.ms / 1000), jt.level, jt.resource, jt.kind, jt.account_id, jt.character_id, jt.vehicle_id, jt.item_id, jt.data FROM JSON_TABLE(p_rows, '$[*]' COLUMNS (ms BIGINT PATH '$.ms', level VARCHAR(5) PATH '$.level', resource VARCHAR(32) PATH '$.resource', kind VARCHAR(64) PATH '$.kind', account_id INT PATH '$.account_id' NULL ON EMPTY, character_id INT PATH '$.character_id' NULL ON EMPTY, vehicle_id INT PATH '$.vehicle_id' NULL ON EMPTY, item_id INT PATH '$.item_id' NULL ON EMPTY, data LONGTEXT FORMAT JSON PATH '$.data')) jt; SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('n', CAST(ROW_COUNT() AS SIGNED)) AS payload; END//
+
 CREATE OR REPLACE PROCEDURE `gas_bottle_mount`(IN p_vehicle_id INT, IN p_item_id INT, IN p_slot VARCHAR(1), IN p_char_id INT)
 BEGIN
   -- one Gas Bottle from the character's hands onto a trailer's A-frame mount ('l' or 'r', vehicles/server/gasbottles.lua):
@@ -1699,6 +2056,37 @@ BEGIN
       SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('item_id', CAST(v_item AS SIGNED), 'gas', v_gas, 'hp', CAST(v_hp AS SIGNED)) AS payload;
     END IF;
   END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `generator_burn`(IN p_gens LONGTEXT)
+BEGIN
+  
+  
+  DECLARE v_gens INT DEFAULT 0;
+  DECLARE v_empty INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  UPDATE items i
+    JOIN JSON_TABLE(p_gens, '$[*]' COLUMNS (g INT PATH '$.g', f DECIMAL(12, 6) PATH '$.f')) j ON j.g = i.id
+    SET i.data = JSON_SET(i.data,
+      IF(JSON_VALUE(i.data, '$.machine.fuel') IS NULL, '$[0].machine.fuel', '$.machine.fuel'),
+      GREATEST(0, CAST(JSON_VALUE(i.data,
+        IF(JSON_VALUE(i.data, '$.machine.fuel') IS NULL, '$[0].machine.fuel', '$.machine.fuel')) AS DECIMAL(12, 6)) - j.f))
+    WHERE i.type_uname = 'Generator' AND i.x IS NOT NULL;
+  SET v_gens = ROW_COUNT();
+  UPDATE items i
+    JOIN JSON_TABLE(p_gens, '$[*]' COLUMNS (g INT PATH '$.g')) j ON j.g = i.id
+    SET i.data = JSON_REMOVE(i.data,
+      IF(JSON_VALUE(i.data, '$.machine.running') IS NULL, '$[0].machine.running', '$.machine.running'))
+    WHERE i.type_uname = 'Generator' AND i.x IS NOT NULL
+      AND COALESCE(JSON_VALUE(i.data, '$.machine.running'), JSON_VALUE(i.data, '$[0].machine.running')) IS NOT NULL
+      AND CAST(COALESCE(JSON_VALUE(i.data, '$.machine.fuel'), JSON_VALUE(i.data, '$[0].machine.fuel'), 0)
+        AS DECIMAL(12, 6)) <= 0;
+  SET v_empty = ROW_COUNT();
+  COMMIT;
+  SELECT 1 AS ok, 'OK' AS code,
+    JSON_OBJECT('generators', CAST(v_gens AS SIGNED), 'emptied', CAST(v_empty AS SIGNED)) AS payload;
 END//
 
 CREATE OR REPLACE PROCEDURE `item_create`(
@@ -1821,8 +2209,9 @@ END//
 CREATE OR REPLACE PROCEDURE `item_create_many`(IN p_items JSON)
 BEGIN
   -- MariaDB 13.1 FORMAT JSON extracts each box and its nested contents in one pass over the batch.
-  -- MTA wraps [{u, x, y, z, rz, i, c = [content types]}] in an outer array. Keep input and content slot order;
-  -- create only known generic/safebox types, in dimension 0 with no despawn, atomically as before.
+  -- MTA wraps [{u, x, y, z, rz, i, c = [content types], s}] in an outer array. Keep input and content slot order;
+  -- create only known generic/safebox types, in dimension 0 with no despawn, atomically as before. s = 1 seals a
+  -- box that got contents (a bin bag): the first player to open it tears it open (container_spill).
   DECLARE v_done INT DEFAULT 0;
   DECLARE v_made INT DEFAULT 0;
   DECLARE v_inside INT DEFAULT 0;
@@ -1836,14 +2225,16 @@ BEGIN
   DECLARE v_rz FLOAT;
   DECLARE v_int INT;
   DECLARE v_contents LONGTEXT;
+  DECLARE v_sealed INT;
   DECLARE v_item INT;
   DECLARE v_cont INT;
+  DECLARE v_rows INT;
   DECLARE boxes CURSOR FOR
-    SELECT t.uname, t.category, t.container_size, t.max_hitpoints, j.x, j.y, j.z, j.rz, j.interior, j.contents
+    SELECT t.uname, t.category, t.container_size, t.max_hitpoints, j.x, j.y, j.z, j.rz, j.interior, j.contents, j.sealed
     FROM JSON_TABLE(p_items, '$[0][*]' COLUMNS (
       ord FOR ORDINALITY, u VARCHAR(32) COLLATE utf8mb4_uca1400_ai_ci PATH '$.u',
       x FLOAT PATH '$.x', y FLOAT PATH '$.y', z FLOAT PATH '$.z', rz FLOAT PATH '$.rz',
-      interior INT PATH '$.i', contents LONGTEXT FORMAT JSON PATH '$.c')) j
+      interior INT PATH '$.i', contents LONGTEXT FORMAT JSON PATH '$.c', sealed INT PATH '$.s')) j
     JOIN item_types t ON t.uname = j.u
     WHERE t.category IN ('generic', 'safebox')
     ORDER BY j.ord;
@@ -1853,7 +2244,7 @@ BEGIN
   START TRANSACTION;
   OPEN boxes;
   box_loop: LOOP
-    FETCH boxes INTO v_u, v_cat, v_size, v_hp, v_x, v_y, v_z, v_rz, v_int, v_contents;
+    FETCH boxes INTO v_u, v_cat, v_size, v_hp, v_x, v_y, v_z, v_rz, v_int, v_contents, v_sealed;
     IF v_done THEN LEAVE box_loop; END IF;
     INSERT INTO items (type_uname, hitpoints, data, x, y, z, rz, interior, dimension, loot_spawn_id, loot_zone, despawn_at)
       VALUES (v_u, v_hp, NULL, v_x, v_y, v_z, v_rz, v_int, 0, NULL, NULL, NULL);
@@ -1867,7 +2258,12 @@ BEGIN
         FROM JSON_TABLE(IFNULL(v_contents, '[]'), '$[*]' COLUMNS (
           n FOR ORDINALITY, u VARCHAR(32) COLLATE utf8mb4_uca1400_ai_ci PATH '$')) j
         JOIN item_types t ON t.uname = j.u;
-      SET v_inside = v_inside + ROW_COUNT();
+      SET v_rows = ROW_COUNT();
+      SET v_inside = v_inside + v_rows;
+      -- 1: a bin bag tied shut (torn open, it spills); 10 + tier: a box with a lock on it (the lockpick resource)
+      IF v_sealed >= 1 AND v_rows > 0 THEN
+        UPDATE containers SET sealed = v_sealed WHERE id = v_cont;
+      END IF;
     END IF;
   END LOOP;
   CLOSE boxes;
@@ -1956,14 +2352,14 @@ BEGIN
 END//
 
 CREATE OR REPLACE PROCEDURE `item_drop`(IN p_item_id INT, IN p_char_id INT, IN p_x FLOAT, IN p_y FLOAT, IN p_z FLOAT,
-  IN p_rz FLOAT, IN p_interior TINYINT, IN p_dimension INT)
+  IN p_rz FLOAT, IN p_interior TINYINT, IN p_dimension INT, IN p_nx FLOAT, IN p_ny FLOAT)
 BEGIN
   DECLARE v_rows INT DEFAULT 0;
   DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
   SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
   START TRANSACTION;
   UPDATE items SET holder_char_id = NULL, holder_kind = NULL, x = p_x, y = p_y, z = p_z, rz = p_rz,
-    interior = p_interior, dimension = p_dimension
+    ground_nx = p_nx, ground_ny = p_ny, interior = p_interior, dimension = p_dimension
     WHERE id = p_item_id AND holder_char_id = p_char_id AND holder_kind = 'held';
   SET v_rows = ROW_COUNT();
   IF v_rows = 0 THEN
@@ -2036,6 +2432,38 @@ BEGIN
   END IF;
 END//
 
+CREATE OR REPLACE PROCEDURE `item_replace_held`(IN p_char_id INT, IN p_old_id INT, IN p_type_uname VARCHAR(32), IN p_data LONGTEXT)
+BEGIN
+  DECLARE v_hp INT DEFAULT NULL;
+  DECLARE v_item INT DEFAULT 0;
+  DECLARE v_old INT DEFAULT 0;
+  DECLARE v_alive INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SELECT max_hitpoints INTO v_hp FROM item_types WHERE uname = p_type_uname;
+  IF v_hp IS NULL THEN
+    SELECT 0 AS ok, 'UNKNOWN_TYPE' AS code, NULL AS payload;
+  ELSE
+    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+    START TRANSACTION;
+    SELECT COUNT(*) INTO v_alive FROM characters WHERE id = p_char_id AND alive = 1 FOR UPDATE;
+    SELECT COUNT(*) INTO v_old FROM items WHERE id = p_old_id AND holder_char_id = p_char_id AND holder_kind = 'held' FOR UPDATE;
+    IF v_alive = 0 THEN
+      ROLLBACK;
+      SELECT 0 AS ok, 'NO_CHARACTER' AS code, NULL AS payload;
+    ELSEIF v_old = 0 THEN
+      ROLLBACK;
+      SELECT 0 AS ok, 'NOT_HELD' AS code, NULL AS payload;
+    ELSE
+      DELETE FROM items WHERE id = p_old_id;
+      INSERT INTO items (type_uname, hitpoints, data, holder_char_id, holder_kind)
+        VALUES (p_type_uname, v_hp, p_data, p_char_id, 'held');
+      SET v_item = LAST_INSERT_ID();
+      COMMIT;
+      SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('item_id', CAST(v_item AS SIGNED)) AS payload;
+    END IF;
+  END IF;
+END//
+
 CREATE OR REPLACE PROCEDURE `item_transfer_world`(
   IN p_char_id INT, IN p_held_id INT, IN p_world_id INT,
   IN p_held_data JSON, IN p_world_data JSON,
@@ -2088,7 +2516,7 @@ BEGIN
   DECLARE v_slot INT DEFAULT 0;
   DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
 
-  IF p_holder_kind NOT IN ('hat', 'mask', 'armour', 'holster', 'bag', 'parachute') THEN
+  IF p_holder_kind NOT IN ('hat', 'mask', 'eyes', 'armour', 'holster', 'bag', 'parachute') THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Invalid holder_kind for item_unwear';
   END IF;
 
@@ -2164,7 +2592,7 @@ BEGIN
   DECLARE v_held INT DEFAULT 0;
   DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
 
-  IF p_holder_kind NOT IN ('hat', 'mask', 'armour', 'holster', 'bag', 'parachute') THEN
+  IF p_holder_kind NOT IN ('hat', 'mask', 'eyes', 'armour', 'holster', 'bag', 'parachute') THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Invalid holder_kind for item_wear';
   END IF;
 
@@ -2261,19 +2689,19 @@ END//
 
 CREATE OR REPLACE PROCEDURE `loot_roll`(IN p_rolls JSON, IN p_despawn_minutes INT)
 BEGIN
-  -- p_rolls: MTA's toJSON of [{s = spawn id, cd = cooldown seconds, items = [{u, data (JSON text or nil), x, y, z, rz}]}],
+  -- p_rolls: MTA's toJSON of [{s = spawn id, cd = cooldown seconds, items = [{u, data (JSON text or nil), x, y, z, rz, nx?, ny? (ground normal, tools/spawn_ground.py)}]}],
   -- wrapped in an outer array; one transaction places every item (bags get their container, the trigger the
-  -- world position), spends each zone's allowance and cools every point.
+  -- world position, a sealed box its contents), spends each zone's allowance and cools every point.
   DECLARE v_n INT DEFAULT 0;
   DECLARE v_first INT DEFAULT 0;
   DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
   SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
   START TRANSACTION;
-  INSERT INTO items (type_uname, hitpoints, data, x, y, z, rz, interior, dimension, loot_spawn_id, loot_zone, despawn_at)
-    SELECT j.u, t.max_hitpoints, j.data, j.x, j.y, j.z, j.rz, s.interior, s.dimension, s.id, s.zone, NOW() + INTERVAL p_despawn_minutes MINUTE
+  INSERT INTO items (type_uname, hitpoints, data, x, y, z, rz, ground_nx, ground_ny, interior, dimension, loot_spawn_id, loot_zone, despawn_at)
+    SELECT j.u, t.max_hitpoints, j.data, j.x, j.y, j.z, j.rz, j.nx, j.ny, s.interior, s.dimension, s.id, s.zone, NOW() + INTERVAL p_despawn_minutes MINUTE
     FROM JSON_TABLE(p_rolls, '$[0][*]' COLUMNS (sid INT PATH '$.s', NESTED PATH '$.items[*]' COLUMNS (
       u VARCHAR(32) COLLATE utf8mb4_uca1400_ai_ci PATH '$.u', data LONGTEXT PATH '$.data', x FLOAT PATH '$.x', y FLOAT PATH '$.y', z FLOAT PATH '$.z',
-      rz FLOAT PATH '$.rz'))) j
+      rz FLOAT PATH '$.rz', nx FLOAT PATH '$.nx', ny FLOAT PATH '$.ny'))) j
     JOIN loot_spawns s ON s.id = j.sid
     JOIN item_types t ON t.uname = j.u;
   SET v_n = ROW_COUNT();
@@ -2286,6 +2714,22 @@ BEGIN
     JOIN item_types t ON t.uname = i.type_uname
     WHERE v_n > 0 AND t.category IN ('bag', 'safebox')
       AND NOT EXISTS (SELECT 1 FROM containers c WHERE c.owner_item_id = i.id);
+  -- a box rolled with its contents in its data ({"fill": [types]}, a bin bag's rubbish: loot/server/main.lua
+  -- sealedFill) gets them inside and comes sealed (container_spill), and its data is cleared
+  INSERT INTO items (type_uname, hitpoints, container_id, slot)
+    SELECT t.uname, t.max_hitpoints, c.id, f.n - 1
+    FROM JSON_TABLE(p_rolls, '$[0][*]' COLUMNS (sid INT PATH '$.s')) j
+    JOIN items i ON i.loot_spawn_id = j.sid AND i.id >= v_first AND JSON_EXISTS(i.data, '$.fill')
+    JOIN containers c ON c.owner_item_id = i.id
+    JOIN JSON_TABLE(i.data, '$.fill[*]' COLUMNS (n FOR ORDINALITY,
+      u VARCHAR(32) COLLATE utf8mb4_uca1400_ai_ci PATH '$')) f
+    JOIN item_types t ON t.uname = f.u
+    WHERE v_n > 0;
+  UPDATE items i
+    JOIN JSON_TABLE(p_rolls, '$[0][*]' COLUMNS (sid INT PATH '$.s')) j ON i.loot_spawn_id = j.sid
+    JOIN containers c ON c.owner_item_id = i.id
+    SET c.sealed = 1, i.data = NULL
+    WHERE v_n > 0 AND i.id >= v_first AND JSON_EXISTS(i.data, '$.fill');
   UPDATE world_budget b
     JOIN (SELECT s.zone, COUNT(*) AS n
           FROM JSON_TABLE(p_rolls, '$[0][*]' COLUMNS (sid INT PATH '$.s', NESTED PATH '$.items[*]' COLUMNS (
@@ -2383,6 +2827,138 @@ BEGIN
   END IF;
 END//
 
+CREATE OR REPLACE PROCEDURE `radio_drain`(IN p_rows LONGTEXT)
+BEGIN
+  DECLARE v_rows INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  UPDATE items i
+    JOIN JSON_TABLE(p_rows, '$[*]' COLUMNS (
+      id INT PATH '$.id', o LONGTEXT PATH '$.o', d LONGTEXT PATH '$.d')) j ON j.id = i.id
+    SET i.data = j.d
+    WHERE i.type_uname IN ('Boombox', 'FieldRadio', 'Radio', 'SatellitePhone') AND IFNULL(i.data, '') = j.o;
+  SET v_rows = ROW_COUNT();
+  COMMIT;
+  SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('drained', CAST(v_rows AS SIGNED)) AS payload;
+END//
+
+CREATE OR REPLACE PROCEDURE `replay_chunks`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3))
+BEGIN
+  SELECT CAST(UNIX_TIMESTAMP(t0) * 1000 AS SIGNED) AS t0_ms, n, CAST(UNCOMPRESS(data) AS CHAR) AS data
+  FROM replay_chunk
+  WHERE char_id = p_char_id AND t0 >= p_from - INTERVAL 40 SECOND AND t0 <= p_to
+  ORDER BY t0;
+END//
+
+CREATE OR REPLACE PROCEDURE `replay_chunk_save`(IN p_rows JSON)
+BEGIN
+  DECLARE v_n INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  INSERT IGNORE INTO replay_chunk (char_id, t0, n, data)
+    SELECT j.id, NOW(3) - INTERVAL (j.ago * 1000) MICROSECOND, j.n, COMPRESS(j.data)
+    FROM JSON_TABLE(p_rows, '$[0][*]' COLUMNS (
+      id INT PATH '$.id', ago INT PATH '$.ago', n INT PATH '$.n', data LONGTEXT PATH '$.data')) j
+    JOIN characters c ON c.id = j.id;
+  SET v_n = ROW_COUNT();
+  COMMIT;
+  SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('saved', CAST(v_n AS SIGNED)) AS payload;
+END//
+
+CREATE OR REPLACE PROCEDURE `replay_events`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3),
+  IN p_radius FLOAT, IN p_limit INT)
+BEGIN
+  CALL replay_trail_cells(p_char_id, p_from, p_to, p_radius, 1);
+  SELECT e.id, CAST(UNIX_TIMESTAMP(e.at) * 1000 AS SIGNED) AS t_ms, e.kind, e.char_id, e.other_char_id, e.account_id,
+    e.item_id, e.vehicle_id, e.x, e.y, e.z, e.interior, e.dimension, CAST(e.data AS CHAR) AS data
+  FROM replay_event e
+  WHERE e.at >= p_from AND e.at <= p_to
+    AND (e.char_id = p_char_id OR e.other_char_id = p_char_id
+      OR (e.x IS NOT NULL AND e.kind NOT LIKE 'chat.%' AND e.kind NOT LIKE 'session.%' AND EXISTS (
+        SELECT 1 FROM replay_cells c
+        WHERE c.cx = FLOOR(e.x / p_radius) AND c.cy = FLOOR(e.y / p_radius) AND c.tb = FLOOR(UNIX_TIMESTAMP(e.at) / 10))))
+  ORDER BY e.at, e.id
+  LIMIT p_limit;
+  DROP TEMPORARY TABLE IF EXISTS replay_cells;
+END//
+
+CREATE OR REPLACE PROCEDURE `replay_event_save`(IN p_rows JSON)
+BEGIN
+  DECLARE v_n INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  INSERT IGNORE INTO replay_event (at, kind, char_id, other_char_id, account_id, item_id, vehicle_id, x, y, z, interior, dimension, sig, data)
+    SELECT IF(j.at_s IS NOT NULL, j.at_s, NOW(3) - INTERVAL (IFNULL(j.ago, 0) * 1000) MICROSECOND),
+      j.kind, j.char_id, j.other_char_id, j.account_id, j.item_id, j.vehicle_id, j.x, j.y, j.z,
+      IFNULL(j.interior, 0), IFNULL(j.dimension, 0), j.sig, j.data
+    FROM JSON_TABLE(p_rows, '$[0][*]' COLUMNS (
+      at_s VARCHAR(32) PATH '$.at', ago INT PATH '$.ago', kind VARCHAR(48) PATH '$.kind',
+      char_id INT PATH '$.char', other_char_id INT PATH '$.other', account_id INT PATH '$.account',
+      item_id INT PATH '$.item', vehicle_id INT PATH '$.vehicle', x FLOAT PATH '$.x', y FLOAT PATH '$.y', z FLOAT PATH '$.z',
+      interior INT PATH '$.int', dimension INT PATH '$.dim', sig CHAR(16) PATH '$.sig',
+      data LONGTEXT FORMAT JSON PATH '$.data')) j;
+  SET v_n = ROW_COUNT();
+  COMMIT;
+  SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('saved', CAST(v_n AS SIGNED)) AS payload;
+END//
+
+CREATE OR REPLACE PROCEDURE `replay_nearby`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3), IN p_radius FLOAT)
+BEGIN
+  CALL replay_trail_cells(p_char_id, p_from, p_to, p_radius, 1);
+  SELECT c.id, a.name, c.skin, a.admin_level, a.id AS account_id, COUNT(*) AS points,
+    CAST(UNIX_TIMESTAMP(MIN(t.at)) * 1000 AS SIGNED) AS first_ms, CAST(UNIX_TIMESTAMP(MAX(t.at)) * 1000 AS SIGNED) AS last_ms
+  FROM character_track t
+    JOIN replay_cells r ON r.cx = FLOOR(t.x / p_radius) AND r.cy = FLOOR(t.y / p_radius) AND r.tb = FLOOR(UNIX_TIMESTAMP(t.at) / 10)
+    JOIN characters c ON c.id = t.char_id
+    JOIN accounts a ON a.id = c.account_id
+  WHERE t.at >= p_from AND t.at <= p_to AND t.char_id <> p_char_id
+  GROUP BY c.id, a.name, c.skin, a.admin_level, a.id
+  ORDER BY points DESC
+  LIMIT 24;
+  DROP TEMPORARY TABLE IF EXISTS replay_cells;
+END//
+
+CREATE OR REPLACE PROCEDURE `replay_track`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3))
+BEGIN
+  SELECT CAST(UNIX_TIMESTAMP(at) * 1000 AS SIGNED) AS t_ms, x, y, z, interior, dimension, vehicle, vehicle_seat
+  FROM character_track
+  WHERE char_id = p_char_id AND at >= p_from AND at <= p_to
+  ORDER BY at;
+END//
+
+CREATE OR REPLACE PROCEDURE `replay_trail_cells`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3),
+  IN p_radius FLOAT, IN p_timed TINYINT)
+BEGIN
+  DROP TEMPORARY TABLE IF EXISTS replay_cells;
+  CREATE TEMPORARY TABLE replay_cells (cx INT NOT NULL, cy INT NOT NULL, tb BIGINT NOT NULL, PRIMARY KEY (cx, cy, tb)) ENGINE=MEMORY;
+  INSERT IGNORE INTO replay_cells (cx, cy, tb)
+    SELECT FLOOR(s.x / p_radius) + a.d, FLOOR(s.y / p_radius) + b.d,
+      IF(p_timed, FLOOR(UNIX_TIMESTAMP(s.at) / 10) + c.d, 0)
+    FROM character_track s
+      JOIN (SELECT -1 AS d UNION ALL SELECT 0 UNION ALL SELECT 1) a
+      JOIN (SELECT -1 AS d UNION ALL SELECT 0 UNION ALL SELECT 1) b
+      JOIN (SELECT -1 AS d UNION ALL SELECT 0 UNION ALL SELECT 1) c
+    WHERE s.char_id = p_char_id AND s.at BETWEEN p_from - INTERVAL 10 SECOND AND p_to + INTERVAL 10 SECOND;
+END//
+
+CREATE OR REPLACE PROCEDURE `replay_world`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3),
+  IN p_radius FLOAT, IN p_limit INT)
+BEGIN
+  CALL replay_trail_cells(p_char_id, p_from, p_to, p_radius, 0);
+  SELECT i.id, i.type_uname, i.x, i.y, i.z, i.rz, i.interior, i.dimension, CAST(i.data AS CHAR) AS data, i.container_id,
+    CAST(UNIX_TIMESTAMP(i.row_start) * 1000 AS SIGNED) AS t_on_ms,
+    IF(i.row_end > NOW(6) + INTERVAL 1 YEAR, NULL, CAST(UNIX_TIMESTAMP(i.row_end) * 1000 AS SIGNED)) AS t_off_ms
+  FROM items FOR SYSTEM_TIME FROM p_from TO p_to AS i
+  WHERE i.x IS NOT NULL AND i.holder_char_id IS NULL AND EXISTS (
+    SELECT 1 FROM replay_cells c WHERE c.cx = FLOOR(i.x / p_radius) AND c.cy = FLOOR(i.y / p_radius) AND c.tb = 0)
+  ORDER BY i.id, i.row_start
+  LIMIT p_limit;
+  DROP TEMPORARY TABLE IF EXISTS replay_cells;
+END//
+
 CREATE OR REPLACE PROCEDURE `staff_ban`(IN p_name VARCHAR(24), IN p_account_id INT, IN p_ip VARCHAR(45), IN p_serial CHAR(32),
                                       IN p_reason VARCHAR(128), IN p_by_account_id INT, IN p_by_name VARCHAR(24), IN p_seconds INT)
 BEGIN
@@ -2465,58 +3041,6 @@ BEGIN
   END IF;
 END//
 
-CREATE OR REPLACE PROCEDURE `tent_pack`(IN p_item_id INT)
-BEGIN
-
-
-  DECLARE v_type VARCHAR(32) DEFAULT NULL;
-  DECLARE v_cont INT DEFAULT NULL;
-  DECLARE v_inside INT DEFAULT 0;
-  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
-  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
-  START TRANSACTION;
-
-  SELECT type_uname INTO v_type FROM items WHERE id = p_item_id AND x IS NOT NULL FOR UPDATE;
-  SELECT id INTO v_cont FROM containers WHERE owner_item_id = p_item_id FOR UPDATE;
-  IF v_cont IS NOT NULL THEN
-    SELECT COUNT(*) INTO v_inside FROM items WHERE container_id = v_cont FOR UPDATE;
-  END IF;
-  IF NOT (v_type <=> 'TentPack') THEN
-    ROLLBACK;
-    SELECT 0 AS ok, 'NOT_IN_WORLD' AS code, NULL AS payload;
-  ELSEIF v_inside > 0 THEN
-    ROLLBACK;
-    SELECT 0 AS ok, 'TENT_NOT_EMPTY' AS code, NULL AS payload;
-  ELSE
-    IF v_cont IS NOT NULL THEN
-      DELETE FROM containers WHERE id = v_cont;
-    END IF;
-    UPDATE items SET data = NULL WHERE id = p_item_id;
-    COMMIT;
-    SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('container_id', CAST(v_cont AS SIGNED)) AS payload;
-  END IF;
-END//
-
-CREATE OR REPLACE PROCEDURE `tent_pitch`(IN p_item_id INT)
-BEGIN
-
-  DECLARE v_type VARCHAR(32) DEFAULT NULL;
-  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
-  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
-  START TRANSACTION;
-  SELECT type_uname INTO v_type FROM items WHERE id = p_item_id AND x IS NOT NULL FOR UPDATE;
-  IF NOT (v_type <=> 'TentPack') THEN
-    ROLLBACK;
-    SELECT 0 AS ok, 'NOT_IN_WORLD' AS code, NULL AS payload;
-  ELSE
-    UPDATE items SET data = '{"pitched":true}' WHERE id = p_item_id;
-    INSERT INTO containers (kind, size, owner_item_id) VALUES ('tent', 16, p_item_id)
-      ON DUPLICATE KEY UPDATE size = 16;
-    COMMIT;
-    SELECT 1 AS ok, 'OK' AS code, NULL AS payload;
-  END IF;
-END//
-
 CREATE OR REPLACE PROCEDURE `tutorial_cleanup`(IN p_char_id INT, IN p_dimension INT)
 BEGIN
   DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
@@ -2540,14 +3064,41 @@ BEGIN
   START TRANSACTION;
   UPDATE vehicles v
     JOIN JSON_TABLE(p_rows, '$[0][*]' COLUMNS (
-      id INT PATH '$.id', x FLOAT PATH '$.x', y FLOAT PATH '$.y', z FLOAT PATH '$.z', rz FLOAT PATH '$.rz',
+      id INT PATH '$.id', x FLOAT PATH '$.x', y FLOAT PATH '$.y', z FLOAT PATH '$.z',
+      rx FLOAT PATH '$.rx' DEFAULT '0' ON EMPTY, ry FLOAT PATH '$.ry' DEFAULT '0' ON EMPTY, rz FLOAT PATH '$.rz',
       health FLOAT PATH '$.health', fuel FLOAT PATH '$.fuel', locked TINYINT PATH '$.locked',
       damage LONGTEXT PATH '$.damage', battery FLOAT PATH '$.battery', battery_since INT UNSIGNED PATH '$.since')) j ON j.id = v.id
-    SET v.x = j.x, v.y = j.y, v.z = j.z, v.rz = j.rz, v.health = j.health, v.fuel = j.fuel, v.locked = j.locked,
+    SET v.x = j.x, v.y = j.y, v.z = j.z, v.rx = j.rx, v.ry = j.ry, v.rz = j.rz, v.health = j.health, v.fuel = j.fuel, v.locked = j.locked,
         v.damage = COALESCE(j.damage,v.damage), v.battery = j.battery, v.battery_since = j.battery_since;
   SET v_n = ROW_COUNT();
   COMMIT;
   SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('updated', CAST(v_n AS SIGNED)) AS payload;
+END//
+
+CREATE OR REPLACE PROCEDURE `vehicle_ghost_add`(
+  IN p_vehicle_id INT, IN p_type_uname VARCHAR(32), IN p_model SMALLINT,
+  IN p_x FLOAT, IN p_y FLOAT, IN p_z FLOAT, IN p_rx FLOAT, IN p_ry FLOAT, IN p_rz FLOAT,
+  IN p_interior TINYINT, IN p_dimension INT, IN p_colors VARCHAR(255), IN p_key_code INT,
+  IN p_reason VARCHAR(16), IN p_last_driver VARCHAR(64), IN p_nearby TEXT, IN p_holders TEXT,
+  IN p_viewers LONGTEXT)
+BEGIN
+  -- A lost keyed vehicle's ghost and who sees it, in one go. p_viewers: JSON array of {"char": id, "online": 0|1};
+  -- an online viewer is shown it in this session (shown_at now), an offline one at their next login (NULL).
+  DECLARE v_id INT;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  INSERT INTO vehicle_ghosts (vehicle_id, type_uname, model, x, y, z, rx, ry, rz, interior, dimension, colors,
+    key_code, reason, last_driver, nearby, holders)
+  VALUES (p_vehicle_id, p_type_uname, p_model, p_x, p_y, p_z, p_rx, p_ry, p_rz, p_interior, p_dimension, p_colors,
+    p_key_code, p_reason, p_last_driver, p_nearby, p_holders);
+  SET v_id = LAST_INSERT_ID();
+  INSERT IGNORE INTO vehicle_ghost_viewers (ghost_id, character_id, shown_at)
+    SELECT v_id, j.char_id, IF(j.online = 1, NOW(), NULL)
+    FROM JSON_TABLE(IFNULL(p_viewers, '[]'), '$[*]' COLUMNS (char_id INT PATH '$.char', online INT PATH '$.online')) j
+    WHERE j.char_id IS NOT NULL;
+  COMMIT;
+  SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('ghost_id', CAST(v_id AS SIGNED)) AS payload;
 END//
 
 CREATE OR REPLACE PROCEDURE `vehicle_parts_detached`(IN p_vehicle INT, IN p_damage LONGTEXT, IN p_items JSON)
@@ -2651,7 +3202,7 @@ main: BEGIN
     SELECT 0 AS ok, 'NO_VEHICLE' AS code, NULL AS payload;
     LEAVE main;
   END IF;
-  SELECT COUNT(*) INTO v_found FROM items WHERE type_uname = 'Wrench' AND holder_char_id = p_char AND holder_kind = 'held' AND hitpoints > 0 FOR UPDATE;
+  SELECT COUNT(*) INTO v_found FROM items WHERE type_uname = 'Ratchet' AND holder_char_id = p_char AND holder_kind = 'held' AND hitpoints > 0 FOR UPDATE;
   IF v_found < 1 THEN
     ROLLBACK;
     SELECT 0 AS ok, 'NO_TOOL' AS code, NULL AS payload;
@@ -2662,6 +3213,164 @@ main: BEGIN
   SET v_id = LAST_INSERT_ID();
   COMMIT;
   SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('id', CAST(v_id AS SIGNED)) AS payload;
+END//
+
+CREATE OR REPLACE PROCEDURE `vehicle_rope_tie`(IN p_tower_id INT, IN p_towed_id INT, IN p_item_id INT, IN p_char_id INT)
+BEGIN
+  
+  
+  
+  DECLARE v_found INT DEFAULT 0;
+  DECLARE v_busy INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT COUNT(*) INTO v_found FROM vehicles WHERE id IN (p_tower_id, p_towed_id) ORDER BY id FOR UPDATE;
+  IF p_tower_id = p_towed_id OR v_found < 2 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NO_VEHICLE' AS code, NULL AS payload;
+  ELSE
+    SELECT COUNT(*) INTO v_busy FROM vehicles
+      WHERE (id = p_tower_id AND (rope_tow_id IS NOT NULL OR trailer_id IS NOT NULL))
+         OR rope_tow_id = p_towed_id
+         OR (id = p_towed_id AND rope_tow_id = p_tower_id);
+    IF v_busy > 0 THEN
+      ROLLBACK;
+      SELECT 0 AS ok, 'ROPED' AS code, NULL AS payload;
+    ELSE
+      SELECT COUNT(*) INTO v_found FROM items
+        WHERE id = p_item_id AND type_uname = 'Rope' AND holder_char_id = p_char_id AND holder_kind = 'held' FOR UPDATE;
+      IF v_found = 0 THEN
+        ROLLBACK;
+        SELECT 0 AS ok, 'NO_ITEM' AS code, NULL AS payload;
+      ELSE
+        DELETE FROM items WHERE id = p_item_id;
+        UPDATE vehicles SET rope_tow_id = p_towed_id WHERE id = p_tower_id;
+        COMMIT;
+        SELECT 1 AS ok, 'OK' AS code, NULL AS payload;
+      END IF;
+    END IF;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `vehicle_rope_untie`(
+  IN p_tower_id INT, IN p_char_id INT,
+  IN p_x FLOAT, IN p_y FLOAT, IN p_z FLOAT, IN p_interior TINYINT, IN p_dimension INT)
+BEGIN
+  
+  
+  DECLARE v_found INT DEFAULT 0;
+  DECLARE v_rope INT DEFAULT NULL;
+  DECLARE v_alive INT DEFAULT 0;
+  DECLARE v_held INT DEFAULT 0;
+  DECLARE v_item INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT COUNT(*), MAX(rope_tow_id) INTO v_found, v_rope FROM vehicles WHERE id = p_tower_id FOR UPDATE;
+  IF v_found = 0 OR v_rope IS NULL THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NO_ROPE' AS code, NULL AS payload;
+  ELSEIF p_char_id IS NULL THEN
+    INSERT INTO items (type_uname, hitpoints, x, y, z, rz, interior, dimension)
+      SELECT uname, max_hitpoints, p_x, p_y, p_z, 0, p_interior, p_dimension FROM item_types WHERE uname = 'Rope';
+    SET v_item = LAST_INSERT_ID();
+    UPDATE vehicles SET rope_tow_id = NULL WHERE id = p_tower_id;
+    COMMIT;
+    SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('item_id', CAST(v_item AS SIGNED), 'held', 0) AS payload;
+  ELSE
+    SELECT COUNT(*) INTO v_alive FROM characters WHERE id = p_char_id AND alive = 1 FOR UPDATE;
+    SELECT COUNT(*) INTO v_held FROM items WHERE holder_char_id = p_char_id AND holder_kind = 'held' FOR UPDATE;
+    IF v_alive = 0 THEN
+      ROLLBACK;
+      SELECT 0 AS ok, 'NO_CHARACTER' AS code, NULL AS payload;
+    ELSEIF v_held > 0 THEN
+      ROLLBACK;
+      SELECT 0 AS ok, 'HANDS_FULL' AS code, NULL AS payload;
+    ELSE
+      INSERT INTO items (type_uname, hitpoints, holder_char_id, holder_kind)
+        SELECT uname, max_hitpoints, p_char_id, 'held' FROM item_types WHERE uname = 'Rope';
+      SET v_item = LAST_INSERT_ID();
+      UPDATE vehicles SET rope_tow_id = NULL WHERE id = p_tower_id;
+      COMMIT;
+      SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('item_id', CAST(v_item AS SIGNED), 'held', 1) AS payload;
+    END IF;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `vehicle_towbar_fit`(IN p_vehicle_id INT, IN p_item_id INT, IN p_char_id INT)
+BEGIN
+  
+  
+  DECLARE v_found INT DEFAULT 0;
+  DECLARE v_towbar INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT COUNT(*), MAX(towbar) INTO v_found, v_towbar FROM vehicles WHERE id = p_vehicle_id FOR UPDATE;
+  IF v_found = 0 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NO_VEHICLE' AS code, NULL AS payload;
+  ELSEIF v_towbar = 1 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'HAS_TOWBAR' AS code, NULL AS payload;
+  ELSE
+    SELECT COUNT(*) INTO v_found FROM items
+      WHERE id = p_item_id AND type_uname = 'TowBar' AND holder_char_id = p_char_id AND holder_kind = 'held' FOR UPDATE;
+    IF v_found = 0 THEN
+      ROLLBACK;
+      SELECT 0 AS ok, 'NO_ITEM' AS code, NULL AS payload;
+    ELSE
+      DELETE FROM items WHERE id = p_item_id;
+      UPDATE vehicles SET towbar = 1 WHERE id = p_vehicle_id;
+      COMMIT;
+      SELECT 1 AS ok, 'OK' AS code, NULL AS payload;
+    END IF;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `vehicle_towbar_remove`(IN p_vehicle_id INT, IN p_char_id INT)
+BEGIN
+  
+  DECLARE v_found INT DEFAULT 0;
+  DECLARE v_towbar INT DEFAULT 0;
+  DECLARE v_rope INT DEFAULT NULL;
+  DECLARE v_trailer INT DEFAULT NULL;
+  DECLARE v_alive INT DEFAULT 0;
+  DECLARE v_held INT DEFAULT 0;
+  DECLARE v_item INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT COUNT(*), MAX(towbar), MAX(rope_tow_id), MAX(trailer_id) INTO v_found, v_towbar, v_rope, v_trailer
+    FROM vehicles WHERE id = p_vehicle_id FOR UPDATE;
+  IF v_found = 0 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NO_VEHICLE' AS code, NULL AS payload;
+  ELSEIF v_towbar = 0 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NO_TOWBAR' AS code, NULL AS payload;
+  ELSEIF v_rope IS NOT NULL OR v_trailer IS NOT NULL THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'TOWING' AS code, NULL AS payload;
+  ELSE
+    SELECT COUNT(*) INTO v_alive FROM characters WHERE id = p_char_id AND alive = 1 FOR UPDATE;
+    SELECT COUNT(*) INTO v_held FROM items WHERE holder_char_id = p_char_id AND holder_kind = 'held' FOR UPDATE;
+    IF v_alive = 0 THEN
+      ROLLBACK;
+      SELECT 0 AS ok, 'NO_CHARACTER' AS code, NULL AS payload;
+    ELSEIF v_held > 0 THEN
+      ROLLBACK;
+      SELECT 0 AS ok, 'HANDS_FULL' AS code, NULL AS payload;
+    ELSE
+      INSERT INTO items (type_uname, hitpoints, holder_char_id, holder_kind)
+        SELECT uname, max_hitpoints, p_char_id, 'held' FROM item_types WHERE uname = 'TowBar';
+      SET v_item = LAST_INSERT_ID();
+      UPDATE vehicles SET towbar = 0 WHERE id = p_vehicle_id;
+      COMMIT;
+      SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('item_id', CAST(v_item AS SIGNED)) AS payload;
+    END IF;
+  END IF;
 END//
 
 CREATE OR REPLACE PROCEDURE `weapon_unload`(
@@ -2699,6 +3408,18 @@ BEGIN
   END IF;
 END//
 
+CREATE OR REPLACE TRIGGER `items_combo_code` BEFORE INSERT ON `items` FOR EACH ROW
+BEGIN
+  -- a Combination Padlock comes open with a code of its own on its dials, as a new one does: every way an item is
+  -- made (loot, box fills, drops, staff) passes here, so none of them hands out a padlock nobody can open. Data in either
+  -- JSON shape ({...} or MTA's [{...}]) that already holds a code keeps it.
+  IF NEW.type_uname = 'ComboPadlock'
+      AND JSON_VALUE(COALESCE(NEW.data, '{}'), '$.combo') IS NULL
+      AND JSON_VALUE(COALESCE(NEW.data, '{}'), '$[0].combo') IS NULL THEN
+    SET NEW.data = JSON_OBJECT('combo', LPAD(FLOOR(RAND() * 10000), 4, '0'));
+  END IF;
+END//
+
 CREATE OR REPLACE TRIGGER items_ground_reset BEFORE UPDATE ON items FOR EACH ROW
 BEGIN
   IF NOT (OLD.x <=> NEW.x AND OLD.y <=> NEW.y AND OLD.z <=> NEW.z)
@@ -2726,10 +3447,19 @@ BEGIN
   END IF;
 END//
 
+CREATE OR REPLACE EVENT `ev_character_track_purge` ON SCHEDULE EVERY 1 DAY STARTS '2026-11-12 04:00:00' ON COMPLETION NOT PRESERVE ENABLE DO DELETE FROM character_track WHERE at < NOW() - INTERVAL 30 DAY//
+
 CREATE OR REPLACE EVENT `ev_despawn_items` ON SCHEDULE EVERY 1 MINUTE STARTS '2026-10-25 12:32:28' ON COMPLETION NOT PRESERVE ENABLE DO DELETE FROM items WHERE despawn_at IS NOT NULL AND despawn_at < NOW() AND x IS NOT NULL//
 
 CREATE OR REPLACE EVENT `ev_expire_bans` ON SCHEDULE EVERY 1 MINUTE STARTS '2026-10-25 12:32:28' ON COMPLETION NOT PRESERVE ENABLE DO UPDATE bans SET active = 0 WHERE active = 1 AND expires_at IS NOT NULL AND expires_at < NOW()//
 
-CREATE OR REPLACE EVENT `ev_item_history` ON SCHEDULE EVERY 1 HOUR STARTS '2026-10-25 12:32:28' ON COMPLETION NOT PRESERVE ENABLE DO DELETE HISTORY FROM items BEFORE SYSTEM_TIME NOW() - INTERVAL 7 DAY//
+CREATE OR REPLACE EVENT `ev_item_history` ON SCHEDULE EVERY 1 HOUR STARTS '2026-10-25 12:32:28' ON COMPLETION NOT PRESERVE ENABLE DO DELETE HISTORY FROM items BEFORE SYSTEM_TIME NOW() - INTERVAL 14 DAY//
+
+CREATE OR REPLACE EVENT `ev_replay_purge` ON SCHEDULE EVERY 1 DAY STARTS '2026-11-24 04:10:00' ON COMPLETION NOT PRESERVE ENABLE DO BEGIN
+  DELETE FROM replay_chunk WHERE t0 < NOW() - INTERVAL 14 DAY;
+  DELETE FROM replay_event WHERE at < NOW() - INTERVAL 30 DAY;
+END//
+
+CREATE OR REPLACE EVENT `game_log_prune` ON SCHEDULE EVERY 1 HOUR STARTS '2026-11-29 19:05:10' ON COMPLETION NOT PRESERVE ENABLE DO DELETE FROM game_log WHERE at < NOW() - INTERVAL 90 DAY LIMIT 50000//
 
 DELIMITER ;

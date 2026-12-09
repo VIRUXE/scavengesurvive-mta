@@ -1,0 +1,220 @@
+{
+  "tool": "ChatGPT image generation (chatgpt.com); two textures from Codex built-in ImageGen",
+  "source_txd_sha256": "18f8a90614aeba60a6b91251fec5c1c3dda97927d2dbf0b1c159e92badd98ef8",
+  "sheets": {
+    "deck": {
+      "reference_size": [
+        1024,
+        1024
+      ],
+      "reference_sha256": "c946c28d46982be71506ec5a5c6a5d8e1f026a97af3c0a0b00d6f63b7c316ed7",
+      "generated_size": [
+        1254,
+        1254
+      ],
+      "generated_sha256": "5a615cb23b6f1304b7440a9b06b6b84f14e5742dff04915120b71e7aff058f75",
+      "prompt": "Generate an image: repaint this exact registered GTA San Andreas game texture contact sheet at high resolution. Output a square image, four equal square tiles in the same 2x2 layout as the attached sheet. Preserve the solid vivid magenta gutters, all tile edges and UV coordinates literally; every object must stay in the same pixel rectangle. Flat diffuse texture plates viewed straight-on. Keep the original muted palette, luminosity and San Andreas painted realism. Upper left is an intricate boat UV atlas: keep every stripe, little fitting and panel in its exact rectangle: brown wooden deck planks with caulking, glazed hatch, tiny red extinguisher, round porthole/throttle detail, blue-grey tufted cushions, the grey-white rumpled sail strip, brushed chrome fittings and gauges along the bottom. Replace blocky edges and blur with fine painted material detail. Upper right: keep the black field and the solid purple field exactly; redraw the propeller in the same position and size as three dark tarnished bronze blades. Lower left is a flat repeating silver-grey riveted ship headlining panel: keep rivet layout and grey values, fine brushed enamel, no new borders. Lower right is warm vertical wooden sole planks: keep the exact board widths and seams, add real wood grain and restrained patina. No scene, perspective, labels, watermark, added objects, directional lighting or white border."
+    },
+    "joinery": {
+      "reference_size": [
+        1024,
+        1024
+      ],
+      "reference_sha256": "ae5c0902135d03763da19bca992aaf54f1fd7a42ddcd12fa1f8a1f8bd4d70238",
+      "generated_size": [
+        1254,
+        1254
+      ],
+      "generated_sha256": "b20d7219601f18f0a140c1a202e33d09b048234283e48fe62d4f1d8d066a50be",
+      "prompt": "Generate an image: a new, separate repaint of this attached sheet (ignore the previous one). Redraw this registered flat two-tile reference sheet of GTA San Andreas yacht interior texture art at high resolution. Square image; keep the magenta registration background and the two vertical tiles exactly where they are, same size and margins. Exact straight-on UV mapping. Left tile: warm reddish brown mahogany joinery veneer, all grain vertical, keep the original subtle colour changes and the horizontal boundary across the middle; repaint with tight natural grain, pores and light lengthwise varnish wear, no planks or frame. Right tile: the retro cooker texture with its flattened panels stacked vertically, keep exactly these silhouettes and coordinates: top silver knob strip, dull cyan-grey enamel hob with FOUR dark spiral coil rings in their 2x2 arrangement, thin handle, blue-grey oven front with one black rectangular window, lower drawer with a second handle, black kick recess. Crisp small controls, enamel highlights, fine metal grain, light wear. Keep the original flat values, colours, panel boundaries and number and placement of controls. No writing, additions, change of composition, background, perspective or drop shadow."
+    },
+    "berth": {
+      "reference_size": [
+        1024,
+        512
+      ],
+      "reference_sha256": "c758e0e319923eeda25ca49a0c67ebd08003438a4a523eef8d76666fe8d765e0",
+      "generated_size": [
+        1774,
+        887
+      ],
+      "generated_sha256": "fb3e19c6eaef26fcc4b6264ccef93b356923fa2d0817109d27b9a0fa8fb70056",
+      "prompt": "Generate an image: a new, separate repaint of this attached sheet only. Landscape 2:1, same proportions as the attached image. It is a flat swatch of 1990s yacht berth mattress ticking for a GTA San Andreas diffuse texture. Keep the exact placement, width and count of all six horizontal medium-blue stripes, their alternating spacing, the warm ivory ground, the small faded blue-grey woven motifs inside the bands, and the narrow solid magenta border on every edge. Sharpen the blurred patterns into small woven floral/leaf and geometric repeats that follow their silhouettes, fine cotton twill yarn, tiny weave irregularities, matte surface, subdued palette and the original values. Flat orthographic scan that tiles left-right and top-bottom once the magenta border is removed. No perspective, folds, quilting, lettering, objects or extra graphics."
+    },
+    "deck_codex": {
+      "reference_size": [
+        1024,
+        1024
+      ],
+      "reference_sha256": "c946c28d46982be71506ec5a5c6a5d8e1f026a97af3c0a0b00d6f63b7c316ed7",
+      "generated_size": [
+        1254,
+        1254
+      ],
+      "generated_sha256": "b72928e3a9a51d7dc09861419b9f302f57e437f95ae2ca4897b375b97b3f45fc",
+      "prompt": "Repaint this exact registered GTA San Andreas game texture contact sheet at high resolution. Output square 1024x1024, four equal square tiles in the same 2x2 layout. Preserve the solid vivid magenta gutters, all tile edges and UV coordinates literally; every object must fit the same pixel rectangle. Flat diffuse texture plates viewed directly straight-on. Keep the original muted palette, luminosity, and San Andreas painted realism. Upper left is an intricate boat UV atlas, keep every stripe, little fitting and panel in its exact rectangle: brown subtle wooden deck planks and caulking, glazed hatch, tiny red extinguisher, circular throttle detail, blue-grey cushions, ragged grey-white strip, brushed chrome fittings and gauges. Replace blocky edges and blur with fine painted material detail. Upper right is a FIXED propeller and purple decal RGB mask tile; preserve the exact shape position and all solid fields, define the three tiny propeller blades in dark tarnished bronze. Lower left is a flat repeating silver-grey riveted ship headlining panel: preserve rivet layout, fine brushed enamel, quiet stipple and grey values, no new panel borders. Lower right warm narrow vertical wooden sole planks, preserve exact board widths and seams, add subtle real longitudinal wood pores, restrained patina. No scene, perspective, labels, watermark, added objects, directional lights or surrounding white border.",
+      "tool": "Codex built-in ImageGen"
+    }
+  },
+  "textures": [
+    {
+      "native": "marquis92interior128",
+      "original_size": [
+        128,
+        128
+      ],
+      "alpha": false,
+      "sheet": "deck",
+      "reference_rect": [
+        16,
+        16,
+        496,
+        496
+      ],
+      "painted_rect": [
+        20,
+        20,
+        607,
+        607
+      ],
+      "registration_pixels_removed": 83,
+      "png_sha256": "c551f16bea65f4af60be182b39be66ff9ba30c706b8371f97c1ba4f29ff29a91"
+    },
+    {
+      "native": "marquis92decal64",
+      "original_size": [
+        64,
+        64
+      ],
+      "alpha": true,
+      "sheet": "deck_codex",
+      "reference_rect": [
+        528,
+        16,
+        1008,
+        496
+      ],
+      "painted_rect": [
+        647,
+        19,
+        1234,
+        607
+      ],
+      "registration_pixels_removed": 0,
+      "png_sha256": "08058aef5503be0c01344a2e10ca0b0259366ac5103862ebd82b9180b221d1a1"
+    },
+    {
+      "native": "Bdup2_wood",
+      "original_size": [
+        128,
+        256
+      ],
+      "alpha": false,
+      "sheet": "joinery",
+      "reference_rect": [
+        16,
+        32,
+        496,
+        992
+      ],
+      "painted_rect": [
+        20,
+        40,
+        607,
+        1214
+      ],
+      "registration_pixels_removed": 0,
+      "png_sha256": "b3fd8ae45d6167595f36bd377ee1b9cd1e4b9e2624b1be7423d95b2e3b334d19"
+    },
+    {
+      "native": "Strip_wood",
+      "original_size": [
+        128,
+        128
+      ],
+      "alpha": false,
+      "sheet": "deck",
+      "reference_rect": [
+        528,
+        528,
+        1008,
+        1008
+      ],
+      "painted_rect": [
+        647,
+        647,
+        1234,
+        1234
+      ],
+      "registration_pixels_removed": 2,
+      "png_sha256": "632a3e3c9172973a12a9a7551b6c28e889eae6b220bdb164c352a3c752fd583c"
+    },
+    {
+      "native": "CJ_MATRESS2",
+      "original_size": [
+        128,
+        64
+      ],
+      "alpha": false,
+      "sheet": "berth",
+      "reference_rect": [
+        16,
+        8,
+        1008,
+        504
+      ],
+      "painted_rect": [
+        24,
+        16,
+        1750,
+        871
+      ],
+      "registration_pixels_removed": 1101,
+      "png_sha256": "13bd7f87d04f65fae0d70261fa103f88747ff6b1233042fdccd2aa07657e5ba6"
+    },
+    {
+      "native": "stove_1",
+      "original_size": [
+        128,
+        256
+      ],
+      "alpha": false,
+      "sheet": "joinery",
+      "reference_rect": [
+        528,
+        32,
+        1008,
+        992
+      ],
+      "painted_rect": [
+        647,
+        40,
+        1234,
+        1215
+      ],
+      "registration_pixels_removed": 638,
+      "png_sha256": "121a029c27fece3d963d03f78decb80e4f56e7c21da242e2fb8a2c6424abd08c"
+    },
+    {
+      "native": "sf_ship_ceiling",
+      "original_size": [
+        128,
+        128
+      ],
+      "alpha": false,
+      "png_sha256": "8a308f34d117b998afe679f83c546219a25b19a1b2d5f121ff76e9b04c99e14d",
+      "generator": "tools/marquis_cabin/paint.py"
+    },
+    {
+      "native": "cabin_glass",
+      "original_size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "new": true,
+      "generator": "tools/marquis_cabin/paint.py",
+      "png_sha256": "5beafbcdda2684702e8a132fb7df314c75962abf8b20375c1914857926e17a45"
+    }
+  ]
+}

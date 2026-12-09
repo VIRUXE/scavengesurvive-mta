@@ -14,7 +14,7 @@ Other items called Pizza: [Pizza (`Pizza`)](Pizza-Pizza).
 | Hit points | 3 |
 | Bites | 6 |
 | Food per bite | 18.5 |
-| Can be cooked | yes |
+| Can be cooked | no |
 | Infects when raw | no |
 
 ## Where to find it
@@ -22,7 +22,7 @@ Other items called Pizza: [Pizza (`Pizza`)](Pizza-Pizza).
 | Source | Where | Share of the table |
 |:--|:--|--:|
 | World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 0.2 % |
-| Vehicle trunks, civilian | The trunks of 31 vehicle types (BF Injection, Blista Compact, Bloodring Banger, Clover, Comet and 26 more) | 0.2 % |
+| Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 0.2 % |
 
 ## Crafting
 
@@ -34,4 +34,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Food and Drink](Food-and-Drink)
+[Food & Drink](Food-and-Drink)

@@ -3,7 +3,7 @@
 
 ![Metal Panel](images/items/20301_imcmptrkdrl_las_def.png)
 
-*Use screwdriver with this to construct a permanent wall, or a hammer to construct a permanent floor, hold \[F\] to build.*
+*Lay this down, then press \[F\] at it with a Hammer and choose to build it standing up (a wall) or lying flat (a floor).*
 
 Other items called Metal Panel: [Metal Panel (`MetalFrame`)](Metal-Panel-MetalFrame).
 
@@ -19,9 +19,9 @@ Other items called Metal Panel: [Metal Panel (`MetalFrame`)](Metal-Panel-MetalFr
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 0.4 % |
-| Vehicle trunks, industrial | The trunks of 14 vehicle types (Articulated, Baggage, Bobcat, Boxville, Coastguard and 9 more) | 0.4 % |
-| Supply drop "Industrial Supplies" | 36 drop points | 6.2 % |
+| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 1.0 % |
+| Vehicle trunks, industrial | The trunks of 39 vehicle types (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A and 34 more) | 0.3 % |
+| Supply drop "Industrial Supplies" | 36 drop points | 5.9 % |
 
 ## Crafting
 

@@ -1,0 +1,7 @@
+<meta>
+    <info author="scavengesurvive-mta" name="school_bus" type="script" description="Addon School Bus mesh on a requested model id"/>
+    <min_mta_version server="1.6.0" client="1.6.0-9.21695"/>
+    <script src="client.lua" type="client"/>
+    <file src="files/schoolbus.txd"/>
+    <file src="files/schoolbus.dff"/>
+</meta>

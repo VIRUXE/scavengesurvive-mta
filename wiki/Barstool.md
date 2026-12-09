@@ -3,7 +3,7 @@
 
 ![Barstool](images/items/1805_cj_barstool.png)
 
-*Furniture: press \[F\] with an item in hand to put it on top, and with empty hands to take it back, a Welder burns 2.2 kg of it per weld.*
+*Furniture: press \[F\] with an item in hand to put it on top, and with empty hands to take it back.*
 
 | Property | Value |
 |:--|:--|

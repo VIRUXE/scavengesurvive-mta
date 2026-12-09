@@ -3,7 +3,7 @@
 
 ![Mailbox](images/items/3407_ce_mailbox1.png)
 
-*This item has no use yet.*
+*This is a melee weapon.*
 
 | Property | Value |
 |:--|:--|

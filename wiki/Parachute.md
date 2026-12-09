@@ -11,7 +11,7 @@ Hold the Parachute and press `Y` (or `F`). It leaves your hands and goes on your
 - you cannot put it on while you wear a bag (*You can't wear a parachute while you are wearing a bag*), and
 - while the parachute is on, you cannot put a bag on (*You can't wear a bag while you are wearing a parachute*).
 
-So a parachute and a bag share the one place on your back; take one off before the other goes on. The parachute does not show in the inventory's gear tiles.
+So a parachute and a bag share the one place on your back; take one off before the other goes on. The parachute is drawn on your back (other players see it too) and fills the BACK tile of the inventory.
 
 ## Taking it off
 

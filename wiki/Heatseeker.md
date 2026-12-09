@@ -3,7 +3,7 @@
 
 ![Heatseeker](images/items/360_heatseek.png)
 
-*Press \[R\] to reload and hold \[N\] to remove ammo.*
+*Press \[F\] at an ammo tin on the ground to load it, press \[Y\] to holster and hold \[N\] to remove ammo.*
 
 | Property | Value |
 |:--|:--|

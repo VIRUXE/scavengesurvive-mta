@@ -4,7 +4,7 @@ local rpc = loadstring(exports.lib:getModule("rpc"), "=lib/rpc.lua")()
 local util = loadstring(exports.lib:getModule("util"), "=lib/util.lua")()
 local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
 local function loadFile(path)
-    local f = fileOpen(path, true)
+    local f = assert(fileOpen(path, true), "character: cannot open " .. path)
     local src = fileRead(f, fileGetSize(f))
     fileClose(f)
     return assert(loadstring(src, "=character/" .. path))()
@@ -22,7 +22,7 @@ local bleeding = loadFile("shared/logic/bleeding.lua")
 
 -- Every spawned character, shared with the tick and death modules (they capture this table).
 local state = {
-    byPlayer = {}, -- player -> { id, hp, food, bleed, wounds, infection, drugs, skills, skillsDirty, dirty, dead, ... }
+    byPlayer = {}, -- player -> character stats, skills, inventory and persistence state
     byId = {}, -- character id -> player
     lastSpawn = {}, -- player -> last spawnpoint index (no two spawns in a row at the same place)
     creating = {}, -- players with a character_create in flight
@@ -32,6 +32,37 @@ local state = {
     knockout = {}, -- player -> { untilTick, timer }
     cuffed = {}, -- player -> true
 }
+-- online seconds of a life: its stored count plus this session's, frozen once it died. The clock runs only while
+-- aliveTick is set: staff duty pauses it (st.aliveBase keeps what it had counted, fractions included).
+function state.aliveSeconds(st)
+    if st.aliveFinal then
+        return st.aliveFinal
+    end
+    local running = st.aliveTick and (getTickCount() - st.aliveTick) / 1000 or 0
+    return math.floor((st.aliveBase or 0) + running)
+end
+
+-- seconds counted since the last save, marked saved: the database adds them to alive_s rather than taking this
+-- server's total, so a correction made there (staff) holds while the character is loaded
+function state.aliveUnsaved(st)
+    local now = state.aliveSeconds(st)
+    local delta = math.max(0, now - (st.aliveSaved or now))
+    st.aliveSaved = now
+    return delta
+end
+
+-- pause (on duty) or resume the life clock
+function state.aliveClock(st, run)
+    if st.aliveFinal or (st.aliveTick ~= nil) == run then
+        return
+    end
+    if run then
+        st.aliveTick = getTickCount()
+    else
+        st.aliveBase = (st.aliveBase or 0) + (getTickCount() - st.aliveTick) / 1000
+        st.aliveTick = nil
+    end
+end
 local CUFF_CONTROLS = {
     "fire",
     "aim_weapon",
@@ -87,7 +118,26 @@ tickCtx.bleeding = bleeding
 tickCtx.blood = loadFile("server/blood.lua")({ bleeding = bleeding, net = net })
 tickCtx.die = death.die
 local tick = loadFile("server/tick.lua")(tickCtx)
-local medicalCtx = { medical = medical, state = state, sendStats = tick.sendStats }
+loadFile("server/ground.lua")({ log = log, state = state, onDuty = onDuty }) -- under-map rescue on foot
+
+-- Staff duty: full hp and no bleeding while it lasts (nothing harms an on-duty player, so it stays there). The
+-- character's own hp and bleed are kept in st.dutyKeep, are what every save writes meanwhile (a quit or crash on duty
+-- is no free heal) and come back when duty ends. Wounds stay as they were; the frozen tick leaves them alone.
+local function dutyStats(player, st, on)
+    if on and not st.dutyKeep then
+        st.dutyKeep = { hp = st.hp, bleed = st.bleed }
+        st.hp, st.bleed = 100, 0
+    elseif not on and st.dutyKeep then
+        st.hp, st.bleed = st.dutyKeep.hp, st.dutyKeep.bleed
+        st.dutyKeep = nil
+    else
+        return
+    end
+    st.dirty = true
+    setElementHealth(player, math.max(1, st.hp))
+    tick.sendStats(player, false)
+end
+local medicalCtx = { medical = medical, survival = survival, state = state, sendStats = tick.sendStats }
 medicalCtx.wake = function(p)
     return wakeUpPlayer(p)
 end
@@ -123,6 +173,7 @@ tickCtx.travel = loadFile("server/travel.lua")({
     isKnockedOut = function(p)
         return isKnockedOut(p)
     end,
+    onDuty = onDuty,
 })
 
 -- The client's watch turns red while the combat-log window is open (upstream IsPlayerCombatLogging reads the
@@ -170,26 +221,47 @@ local function spawnFromRow(player, row, isNew)
         accountId = row.account_id,
         hp = row.hp,
         food = row.food,
+        thirst = tonumber(row.thirst) or 80,
         bleed = row.bleed,
-        wounds = survival.loadWounds(row.bleed, isNew),
+        wounds = survival.decodeWounds(
+            not isNew and type(row.wounds) == "string" and fromJSON("[" .. row.wounds .. "]") or nil,
+            row.bleed,
+            isNew
+        ),
         skills = loadSkills(row.skills),
         infection = medical.decodeInfection(row.infection),
         drugs = loadDrugs(row.drugs),
+        crashMs = 0, -- adrenaline's come-down; not saved (server/medical.lua)
+        toxic = tonumber(row.toxic) or 0, -- poison level 0..100 (shared/logic/survival.lua)
         dirty = false,
         born = tonumber(row.born) or getRealTime().timestamp, -- unix time the character was created (death age)
+        -- seconds this life spent online before this session (characters.alive_s) and the tick the session's count
+        -- started at: the ranking counts a life only while its player is connected
+        aliveBase = tonumber(row.alive_s) or 0,
+        aliveSaved = tonumber(row.alive_s) or 0, -- the count as of the last save (state.aliveUnsaved)
+        aliveTick = getTickCount(), -- nil while paused (staff duty, set right after the spawn below)
         inventoryContainerId = row.inventory_container_id,
-        lastSent = { hp = -1, food = -1, bleed = -1 },
+        lastSent = { hp = -1, food = -1, thirst = -1, bleed = -1, wounds = -1 },
     }
     state.byPlayer[player], state.byId[row.id] = st, player
+    state.aliveClock(st, not onDuty(player))
     combatlog.reset(state.combat, player)
     sendCombatWindow(player, 0)
     clearStatuses(player, true)
-    spawnPlayer(player, row.x, row.y, row.z, row.rz, row.skin, row.interior or 0, row.dimension or 0)
+    -- A restart of this resource reloads everyone still playing. One already sitting in a vehicle (vehicles' own
+    -- restart handoff may have seated them first) keeps the seat: spawnPlayer would pull them out onto the road.
+    -- One not seated yet spawns as usual and the handoff seats them after.
+    if isNew or isPedDead(player) or not getPedOccupiedVehicle(player) then
+        spawnPlayer(player, row.x, row.y, row.z, row.rz, row.skin, row.interior or 0, row.dimension or 0)
+    end
     if getElementData(player, "auth.reauthProtection") then
         setElementFrozen(player, true)
     end
     exports.staff:reapplyDutySkin(player)
     setElementHealth(player, math.max(1, st.hp))
+    if onDuty(player) then
+        dutyStats(player, st, true)
+    end
     setCameraTarget(player, player)
     fadeCamera(player, true)
     triggerEvent("characterSpawned", player, row.id, isNew)
@@ -221,7 +293,7 @@ local function createAndSpawn(player, accountId, stats)
     -- upstream spawn.pwn picked from seven skins per gender; the port rolls every clothes type of the gender with
     -- its spawn chance (items/shared/logic/clothes.lua, #76), so a rare SWAT or Morgan Freeman spawn is possible
     local skin = exports.items:rollSpawnSkin(rngInt(2) == 2)
-    local params = { accountId, skin, x, y, z, rz, stats.hp, stats.food, stats.bleed }
+    local params = { accountId, skin, x, y, z, rz, stats.hp, stats.food, stats.bleed, stats.thirst }
     db.call("character_create", params, function(res, ctx)
         state.creating[ctx.player] = nil
         if not isElement(ctx.player) then
@@ -248,6 +320,7 @@ local function createAndSpawn(player, accountId, stats)
             inventory_container_id = res.payload.inventory_container_id,
             hp = stats.hp,
             food = stats.food,
+            thirst = stats.thirst,
             bleed = stats.bleed,
             x = x,
             y = y,
@@ -267,8 +340,10 @@ local function loadOrCreate(player, accountId)
         return
     end
     db.one(
-        "SELECT id, account_id, hp, food, bleed, skills, infection, drugs, x, y, z, rz, skin, interior, dimension,"
-            .. " inventory_container_id, UNIX_TIMESTAMP(spawned_at) AS born"
+        "SELECT id, account_id, hp, food, thirst, bleed, wounds, skills, infection, drugs, toxic, x, y, z, rz,"
+            .. " skin,"
+            .. " interior, dimension,"
+            .. " inventory_container_id, alive_s, UNIX_TIMESTAMP(spawned_at) AS born"
             .. " FROM characters WHERE account_id = ? AND alive = 1",
         { accountId },
         function(row, ctx)
@@ -306,6 +381,14 @@ end)
 
 addEventHandler("playerAuthenticated", root, function(accountId)
     loadOrCreate(source, accountId)
+end)
+
+-- a (re)started client asks for its skills: the ones sent at spawn are lost when the server side starts first
+net.handler("characterSkillsRequested", function(player)
+    local st = state.byPlayer[player]
+    if st then
+        sendSkills(player, st)
+    end
 end)
 
 net.handler("respawnRequested", function(player)
@@ -403,6 +486,29 @@ function getCharacterId(player)
     return st and st.id or false
 end
 
+-- Seconds the player's character has been alive while online and off staff duty, this session included; false
+-- without one. Also returns whether it is dead (its count stopped at the death, st.aliveFinal) and whether its clock
+-- is paused (on duty).
+function getAliveSeconds(player)
+    local st = state.byPlayer[player]
+    if not st then
+        return false
+    end
+    return state.aliveSeconds(st), st.dead == true, st.aliveTick == nil
+end
+
+-- staff duty takes the character out of the game: its time alive stops counting until duty ends
+addEventHandler("onElementDataChange", root, function(key)
+    if key ~= "staff.duty" or getElementType(source) ~= "player" then
+        return
+    end
+    local st = state.byPlayer[source]
+    if st and not st.dead then
+        state.aliveClock(st, not onDuty(source))
+        dutyStats(source, st, onDuty(source))
+    end
+end)
+
 function getPlayerByCharacterId(id)
     return state.byId[id] or false
 end
@@ -417,7 +523,15 @@ function getStats(player)
     if not st then
         return false
     end
-    return { hp = st.hp, food = st.food, bleed = st.bleed, wounds = st.wounds, infection = st.infection }
+    return {
+        hp = st.hp,
+        food = st.food,
+        thirst = st.thirst,
+        bleed = st.bleed,
+        wounds = #st.wounds,
+        woundParts = survival.woundsPerPart(st.wounds),
+        infection = st.infection,
+    }
 end
 
 -- Treatment (#94): items calls treatPlayer at the end of a medical, pill or injector hold; returns
@@ -440,6 +554,11 @@ function medicalLootData(uname)
     return medical.lootData(uname, math.random) or false
 end
 
+-- The drugs, pills and injections a medical item can hold ({ drugs, pills, injections }), for dev's item picker.
+function medicalChoices()
+    return { drugs = medical.BAG_DRUGS, pills = medical.PILLS, injections = medical.INJECTIONS }
+end
+
 function setInfection(player, kind, on)
     local st = state.byPlayer[player]
     if on == true and onDuty(player) then
@@ -460,7 +579,7 @@ end
 
 function modifyStat(player, key, delta)
     local st = state.byPlayer[player]
-    if not st or (key ~= "hp" and key ~= "food" and key ~= "bleed") then
+    if not st or (key ~= "hp" and key ~= "food" and key ~= "thirst" and key ~= "bleed") then
         return false
     end
     if getElementData(player, "auth.reauthProtection") then
@@ -473,8 +592,9 @@ function modifyStat(player, key, delta)
     local hi = key == "bleed" and 1 or 100
     st[key] = math.max(0, math.min(hi, st[key] + delta))
     st.dirty = true
-    if key == "bleed" and delta > 0 then
-        st.wounds = st.wounds + 1
+    -- a stat edit is not a wound (upstream SetPlayerBleedRate), but bleeding with none stops on the next tick
+    if key == "bleed" and delta > 0 and #st.wounds == 0 then
+        survival.addWound(st.wounds, 3, delta, "stat", getRealTime().timestamp)
     end
     if key == "hp" then
         setElementHealth(player, math.max(1, st.hp))
@@ -495,9 +615,10 @@ local function changeSkill(player, st, name, amount)
     return amount
 end
 
+-- nothing is learnt on staff duty (the character is out of the game); setSkill, a staff command, still works
 function gainSkill(player, name, mult)
     local st = state.byPlayer[player]
-    if not st or st.dead then
+    if not st or st.dead or onDuty(player) then
         return false
     end
     local amount = skills.gain(st.skills, name, mult)
@@ -523,22 +644,57 @@ function skillTimeModifier(player, ms, name)
     return st and skills.timeModifier(st.skills, ms, name) or ms
 end
 
+-- Breathed gas (the toxic resource, once a tick for a player in the cloud): amount is the dose after the mask and
+-- the shelter; the character's Poison Resistance takes its share off, and grows by a step for every
+-- TOXIC_SKILL_EVERY points taken. Returns the new poison level.
+local TOXIC_SKILL, TOXIC_SKILL_EVERY = "PoisonResistance", 10
+function addToxic(player, amount)
+    local st = state.byPlayer[player]
+    amount = tonumber(amount)
+    if not st or st.dead or not amount or amount <= 0 then
+        return st and st.toxic or 0
+    end
+    if onDuty(player) or getElementData(player, "auth.reauthProtection") then
+        return st.toxic
+    end
+    local taken
+    st.toxic, taken = survival.addToxic(st.toxic, amount, skills.value(st.skills, TOXIC_SKILL))
+    st.dirty = true
+    st.toxicLearnt = (st.toxicLearnt or 0) + taken
+    while st.toxicLearnt >= TOXIC_SKILL_EVERY do
+        st.toxicLearnt = st.toxicLearnt - TOXIC_SKILL_EVERY
+        gainSkill(player, TOXIC_SKILL, 1)
+    end
+    return st.toxic
+end
+
+function getToxic(player)
+    local st = state.byPlayer[player]
+    return st and st.toxic or 0
+end
+
 function killCharacter(player, cause, killer)
     return death.die(player, cause, killer)
 end
 
-function applyWound(player, bleedAdd, hpLoss, killer, cause)
+-- bodypart (GTA's 3-9) records a wound on the character (upstream PlayerInflictWound); without one the damage
+-- (fire, drowning) only costs hp and bleed. A wound past survival.MAX_WOUNDS kills, as upstream did.
+function applyWound(player, bleedAdd, hpLoss, killer, cause, bodypart)
     local st = state.byPlayer[player]
     if not st or st.dead or getElementData(player, "auth.reauthProtection") or onDuty(player) then
         return false
     end
     bleedAdd = math.max(0, tonumber(bleedAdd) or 0)
     hpLoss = math.max(0, tonumber(hpLoss) or 0)
-    -- only a bleeding wound counts: the survival tick stops bleeding at wounds == 0
-    if bleedAdd > 0 then
-        st.bleed = math.min(1.0, st.bleed + bleedAdd)
-        st.wounds = st.wounds + 1
+    if bodypart then
+        if not survival.addWound(st.wounds, bodypart, bleedAdd, cause, getRealTime().timestamp) then
+            hpLoss = st.hp
+        end
+    elseif bleedAdd > 0 and #st.wounds == 0 then
+        -- bleeding with no wound stops on the next tick (survival.tick)
+        survival.addWound(st.wounds, 3, bleedAdd, cause, getRealTime().timestamp)
     end
+    st.bleed = math.min(1.0, st.bleed + bleedAdd)
     st.hp = math.max(0, st.hp - hpLoss)
     st.dirty = true
     local byPlayer = isElement(killer) and getElementType(killer) == "player" and killer ~= player
@@ -552,6 +708,34 @@ function applyWound(player, bleedAdd, hpLoss, killer, cause)
         death.die(player, cause or "killed", isElement(killer) and killer or false)
     end
     return true
+end
+
+-- Staff /heal: full hp, no bleed, every wound removed at once (a Medkit or Doctor's Bag takes a few, the oldest first)
+-- and no wound infection, and a knockout is ended. On duty it heals the character's own hp and bleed kept in
+-- st.dutyKeep too, or duty's end would put the old ones back. Returns how many wounds there were, or false without a
+-- living character.
+function healCharacter(player)
+    local st = state.byPlayer[player]
+    if not st or st.dead then
+        return false
+    end
+    local n = #st.wounds
+    for i = n, 1, -1 do
+        st.wounds[i] = nil
+    end
+    st.hp, st.bleed = 100, 0
+    if st.dutyKeep then
+        st.dutyKeep.hp, st.dutyKeep.bleed = 100, 0
+    end
+    st.infection.wound = false
+    st.toxic = 0
+    st.dirty = true
+    setElementHealth(player, 100)
+    tick.sendStats(player, true)
+    if isKnockedOut(player) then
+        wakeUpPlayer(player)
+    end
+    return n
 end
 
 function wakeUpPlayer(player)

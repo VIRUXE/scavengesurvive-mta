@@ -1,8 +1,10 @@
 -- Server side of the machines (shared/logic/machines.lua; upstream itemtype/machine.pwn): a tap of F on one opens
 -- its 12-slot container (or says how long the cook has left), a hold opens the Start dialog, or refuels it while a
--- Petrol Can is in hand; a cook is a timer resumed from the item data on a restart and finished by the
--- machine_finish procedure, which swaps the container's contents in one call.
--- ctx = { db, net, state, type, toast, world, hands, containers, machines, liquids, decodeData, charId }
+-- Petrol Can is in hand (the Generator: the tap tells its fuel, an empty-handed hold lifts it); a cook is a timer
+-- resumed from the item data on a restart and finished by the machine_finish procedure, which swaps the container's
+-- contents in one call.
+-- ctx = { db, net, state, type, toast, world, hands, containers, machines, liquids, decodeData, charId,
+-- isBadInteract }
 -- built by server/main.lua.
 return function(ctx)
     local db, net, state, world, hands = ctx.db, ctx.net, ctx.state, ctx.world, ctx.hands
@@ -10,6 +12,7 @@ return function(ctx)
     local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
     local machines, liquids, itemType, toast, decodeData =
         ctx.machines, ctx.liquids, ctx.type, ctx.toast, ctx.decodeData
+    local isBadInteract = ctx.isBadInteract
     local M = {}
     local cookTimers = {} -- item id -> timer
     local refuels = {} -- player -> { row, held, fuel, amount, timer }
@@ -171,12 +174,16 @@ return function(ctx)
     -- The interact key -----------------------------------------------------------------------------------------
 
     -- hands.lua itemPickupRequested: a tap on a machine. true when the row is a machine. A Generator is no container:
-    -- an empty-handed tap lifts it like any item.
+    -- the tap starts or stops its engine (server/generators.lua) and the hold lifts it (machineMenuRequested).
     function M.interact(player, _, _, row)
-        if not machines.isMachine(row.uname) or machines.kind(row.uname) == "generator" then
+        if not machines.isMachine(row.uname) then
             return false
         end
         local st = machines.state(decodeData(row.data))
+        if machines.kind(row.uname) == "generator" then
+            ctx.generators.toggle(player, row)
+            return true
+        end
         if st.cooking then
             text(player, "MACHPROCESS", machines.timeText(machines.remainingMs(st, now()), trFor(player)))
             return true
@@ -226,6 +233,9 @@ return function(ctx)
             hands.syncHeldData(player, cur, { amount = r.amount, liquid = machines.PETROL })
         end
         write(r.row, { fuel = r.fuel, cooking = nil })
+        if r.kind == "generator" and isElement(player) then
+            text(player, "GENFUEL", r.fuel, machines.GEN_TANK)
+        end
     end
 
     local function refuelTick(player)
@@ -238,7 +248,7 @@ return function(ctx)
             return stopRefuel(player, true)
         end
         local done
-        r.fuel, r.amount, done = machines.refuelStep(r.fuel, r.amount)
+        r.fuel, r.amount, done = machines.refuelStep(r.fuel, r.amount, r.kind)
         r.moved = true
         if done then
             stopRefuel(player, true)
@@ -247,9 +257,10 @@ return function(ctx)
 
     local function startRefuel(player, row, st, held, amount)
         stopRefuel(player, true)
-        refuels[player] = { row = row, held = held, fuel = st.fuel, amount = amount, moved = false }
+        local kind = machines.kind(row.uname)
+        refuels[player] = { row = row, held = held, fuel = st.fuel, amount = amount, moved = false, kind = kind }
         refuels[player].timer = setTimer(refuelTick, machines.REFUEL_TICK_MS, 0, player)
-        triggerClientEvent(player, "machineRefuelStarted", player, machines.refuelMs(st.fuel))
+        triggerClientEvent(player, "machineRefuelStarted", player, machines.refuelMs(st.fuel, kind))
         text(player, "REFUELLING")
     end
 
@@ -261,11 +272,21 @@ return function(ctx)
             end
             local held = state.held[p]
             local amount = held and machines.petrolIn(itemType(held.uname), held.data, liquids)
+            local generator = machines.kind(row.uname) == "generator"
+            if amount and generator and st.running then
+                return text(p, "GENRUNNING")
+            end
             if amount then
                 return startRefuel(p, row, st, held, amount)
             end
-            if machines.kind(row.uname) == "generator" then
-                return text(p, "GENFUEL", st.fuel, machines.MAX_FUEL)
+            if generator then
+                if held then
+                    return text(p, "GENFUEL", st.fuel, machines.GEN_TANK)
+                end
+                if isBadInteract(p) then
+                    return
+                end
+                return hands.pickup(p, ctx.charId(p), row)
             end
             triggerClientEvent(p, "machineMenuShown", p, row.id, machines.kind(row.uname), st.fuel)
         end)

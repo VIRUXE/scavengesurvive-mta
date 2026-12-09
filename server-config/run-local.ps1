@@ -61,6 +61,10 @@ $text = Set-ConfValue $text "scriptdebugloglevel" "3"
 $text = Set-ConfValue $text "voice" "1" # built-in voice chat; stock voice_samplerate=1 (16 kHz) and voice_quality=4 kept
 $text = Set-ConfValue $text "servername" "Scavenge and Survive (dev)"
 $text = Set-ConfValue $text "ase" "0" # dev server with open dev commands: never advertise it on the master list
+# server-side collision (docs/runbooks/server-collision.md), when a 32-bit build of sa-geom's ml_sageom.dll is in place
+if (Test-Path -LiteralPath (Join-Path $Dm "modules\ml_sageom.dll")) {
+    $text = [regex]::Replace($text, '(?m)^</config>', { param($m) '    <module src="ml_sageom.dll"/>' + "`r`n" + $m.Value })
+}
 [IO.File]::WriteAllText($conf, $text, $Utf8)
 
 # (e) junction the resource group into the server
@@ -129,6 +133,17 @@ $la = New-AclElement "acl" ([ordered]@{ name = "ScavengeSurviveLogs" })
 [void]$la.AppendChild((New-AclElement "right" ([ordered]@{ name = "function.fetchRemote"; access = "true" })))
 [void]$root.InsertBefore($lg, $default)
 [void]$root.InsertBefore($la, $default)
+# (f4) sageom (sa-geom's companion resource, when installed): it hooks every resource's object calls to mirror them into
+# the server's collision module, and reads the .col files the model resources hand it (replaceCOL)
+foreach ($node in @($root.SelectNodes('group[@name="SaGeom"] | acl[@name="SaGeom"]'))) { [void]$root.RemoveChild($node) }
+$gg = New-AclElement "group" ([ordered]@{ name = "SaGeom" })
+[void]$gg.AppendChild((New-AclElement "acl" ([ordered]@{ name = "SaGeom" })))
+[void]$gg.AppendChild((New-AclElement "object" ([ordered]@{ name = "resource.sageom" })))
+$ga = New-AclElement "acl" ([ordered]@{ name = "SaGeom" })
+[void]$ga.AppendChild((New-AclElement "right" ([ordered]@{ name = "function.addDebugHook"; access = "true" })))
+[void]$ga.AppendChild((New-AclElement "right" ([ordered]@{ name = "general.ModifyOtherObjects"; access = "true" })))
+[void]$root.InsertBefore($gg, $default)
+[void]$root.InsertBefore($ga, $default)
 $admin = $root.SelectSingleNode('group[@name="Admin"]')
 if (-not $admin) { throw "acl.xml has no Admin group" }
 if (-not $admin.SelectSingleNode('object[@name="resource.dev"]')) {

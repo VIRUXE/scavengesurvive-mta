@@ -27,4 +27,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Containers & Bags](Containers-and-Bags), [Furniture](Furniture)
+[Changes from the Original](Changes-from-the-Original), [Containers & Bags](Containers-and-Bags), [FAQ](FAQ), [Firearms](Firearms), [Furniture](Furniture)

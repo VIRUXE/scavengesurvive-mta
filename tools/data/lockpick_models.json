@@ -1,0 +1,323 @@
+{
+  "units": "metres",
+  "up_axis": "+Z",
+  "placement": {
+    "lock_axis": "+Y from the front face",
+    "lock_cutaway_side": "+X",
+    "pin_stations_y": [
+      0.006,
+      0.014,
+      0.022,
+      0.03,
+      0.038,
+      0.046,
+      0.054
+    ],
+    "ignition_barrel_axis": "+Y into the barrel. Rotate +90 degrees around Z to fit the shroud.",
+    "dial_axis": "+Z",
+    "tool_insertion_axis": "+Y at the pivots",
+    "wiring_axis": "Wire starts at the loom face and extends towards -Y",
+    "spring_seat_z": 0.0242,
+    "pin_preview_rest_z": 0.006
+  },
+  "models": {
+    "lock_body": {
+      "file": "lock_body.dff",
+      "directory": "resources/[scavengesurvive]/lockpick/files",
+      "txd": "lockpick.txd",
+      "bounding_box": {
+        "min": [
+          -0.013,
+          0.0,
+          -0.013
+        ],
+        "max": [
+          0.0,
+          0.06,
+          0.027
+        ]
+      },
+      "origin": "Plug axis at the front face",
+      "triangle_count": 404,
+      "textures": [
+        "lp_tarnished_brass"
+      ]
+    },
+    "lock_plug": {
+      "file": "lock_plug.dff",
+      "directory": "resources/[scavengesurvive]/lockpick/files",
+      "txd": "lockpick.txd",
+      "bounding_box": {
+        "min": [
+          -0.008035,
+          0.0,
+          -0.008
+        ],
+        "max": [
+          -3.5e-05,
+          0.06,
+          0.008
+        ]
+      },
+      "origin": "Rotation axis at the front face",
+      "triangle_count": 364,
+      "textures": [
+        "lp_tarnished_brass"
+      ]
+    },
+    "lock_pin": {
+      "file": "lock_pin.dff",
+      "directory": "resources/[scavengesurvive]/lockpick/files",
+      "txd": "lockpick.txd",
+      "bounding_box": {
+        "min": [
+          -0.0016671,
+          -0.00171,
+          0.0
+        ],
+        "max": [
+          0.0016671,
+          0.00171,
+          0.0085
+        ]
+      },
+      "origin": "Bottom tip of the key pin",
+      "triangle_count": 194,
+      "textures": [
+        "lp_tarnished_brass",
+        "Alumox64b"
+      ]
+    },
+    "lock_spring": {
+      "file": "lock_spring.dff",
+      "directory": "resources/[scavengesurvive]/lockpick/files",
+      "txd": "lockpick.txd",
+      "bounding_box": {
+        "min": [
+          -0.0015323,
+          -0.0016044,
+          -0.010007
+        ],
+        "max": [
+          0.0016297,
+          0.0016053,
+          3.7e-06
+        ]
+      },
+      "origin": "Top end. The coil extends along -Z",
+      "triangle_count": 546,
+      "textures": [
+        "Alumox64b"
+      ]
+    },
+    "pick": {
+      "file": "pick.dff",
+      "directory": "resources/[scavengesurvive]/lockpick/files",
+      "txd": "lockpick.txd",
+      "bounding_box": {
+        "min": [
+          -0.002,
+          -0.13,
+          -0.0063
+        ],
+        "max": [
+          0.002,
+          0.0,
+          0.00145
+        ]
+      },
+      "origin": "Hook tip",
+      "triangle_count": 60,
+      "textures": [
+        "Alumox64b",
+        "CJ_RUBBER"
+      ]
+    },
+    "wrench": {
+      "file": "wrench.dff",
+      "directory": "resources/[scavengesurvive]/lockpick/files",
+      "txd": "lockpick.txd",
+      "bounding_box": {
+        "min": [
+          -0.00115,
+          -0.011,
+          -0.09
+        ],
+        "max": [
+          0.00115,
+          0.0,
+          0.00075
+        ]
+      },
+      "origin": "End seated in the keyway",
+      "triangle_count": 40,
+      "textures": [
+        "Alumox64b"
+      ]
+    },
+    "dial_wheel": {
+      "file": "dial_wheel.dff",
+      "directory": "resources/[scavengesurvive]/lockpick/files",
+      "txd": "lockpick.txd",
+      "bounding_box": {
+        "min": [
+          -0.009,
+          -0.0085595,
+          -0.0027
+        ],
+        "max": [
+          0.009,
+          0.0085595,
+          0.0027
+        ]
+      },
+      "origin": "Wheel centre on its Z axis",
+      "triangle_count": 120,
+      "textures": [
+        "Alumox64b",
+        "lp_dial_marks"
+      ]
+    },
+    "column_shroud": {
+      "file": "column_shroud.dff",
+      "directory": "resources/[scavengesurvive]/lockpick/files",
+      "txd": "ignition.txd",
+      "bounding_box": {
+        "min": [
+          -0.1045,
+          -0.103,
+          -0.031
+        ],
+        "max": [
+          0.0055,
+          0.077,
+          0.015
+        ]
+      },
+      "origin": "Ignition barrel hole centre. Barrel faces +X",
+      "triangle_count": 464,
+      "textures": [
+        "CJ_blackplastic"
+      ]
+    },
+    "ign_barrel": {
+      "file": "ign_barrel.dff",
+      "directory": "resources/[scavengesurvive]/lockpick/files",
+      "txd": "ignition.txd",
+      "bounding_box": {
+        "min": [
+          -0.0120956,
+          0.0,
+          -0.0120956
+        ],
+        "max": [
+          0.0120956,
+          0.032,
+          0.0120956
+        ]
+      },
+      "origin": "Centre of the keyway face",
+      "triangle_count": 372,
+      "textures": [
+        "Alumox64b",
+        "CJ_RUBBER"
+      ]
+    },
+    "ign_barrel_bust": {
+      "file": "ign_barrel_bust.dff",
+      "directory": "resources/[scavengesurvive]/lockpick/files",
+      "txd": "ignition.txd",
+      "bounding_box": {
+        "min": [
+          -0.0120956,
+          0.0,
+          -0.0120956
+        ],
+        "max": [
+          0.0120956,
+          0.032,
+          0.0120956
+        ]
+      },
+      "origin": "Centre of the keyway face",
+      "triangle_count": 460,
+      "textures": [
+        "Alumox64b",
+        "CJ_RUBBER"
+      ]
+    },
+    "wire": {
+      "file": "wire.dff",
+      "directory": "resources/[scavengesurvive]/lockpick/files",
+      "txd": "ignition.txd",
+      "bounding_box": {
+        "min": [
+          -0.0039526,
+          -0.1114262,
+          -0.0378469
+        ],
+        "max": [
+          0.0076168,
+          0.0001279,
+          0.0015354
+        ]
+      },
+      "origin": "End entering the loom",
+      "triangle_count": 188,
+      "textures": [
+        "white",
+        "lp_bare_copper"
+      ]
+    },
+    "wire_loom": {
+      "file": "wire_loom.dff",
+      "directory": "resources/[scavengesurvive]/lockpick/files",
+      "txd": "ignition.txd",
+      "bounding_box": {
+        "min": [
+          -0.011,
+          0.0,
+          -0.0097493
+        ],
+        "max": [
+          0.011,
+          0.046,
+          0.0097493
+        ]
+      },
+      "origin": "Centre of the face the wires leave",
+      "triangle_count": 276,
+      "textures": [
+        "CJ_blackplastic",
+        "CJ_RUBBER",
+        "lp_bare_copper"
+      ]
+    },
+    "manual_lockpick_kit": {
+      "file": "manual_lockpick_kit.dff",
+      "directory": "resources/[scavengesurvive]/prop_models/files",
+      "txd": "manual_lockpick_kit.txd",
+      "bounding_box": {
+        "min": [
+          -0.09,
+          -0.045,
+          -0.0
+        ],
+        "max": [
+          0.09,
+          0.0433467,
+          0.0225662
+        ]
+      },
+      "origin": "Centre of the footprint at the underside",
+      "triangle_count": 512,
+      "textures": [
+        "CJ_CANVAS",
+        "ab_leather_strips",
+        "Alumox64b"
+      ],
+      "col": "manual_lockpick_kit.col",
+      "model_id": 20326
+    }
+  }
+}

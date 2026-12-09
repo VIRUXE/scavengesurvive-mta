@@ -3,7 +3,7 @@
 
 ![Ship Door](images/items/20303_freight_sfw_door_def.png)
 
-*Use screwdriver with this to construct a permanent wall, or a hammer to construct a permanent floor, hold \[F\] to build.*
+*Lay this down, then press \[F\] at it with a Hammer and choose to build it standing up (a wall) or lying flat (a floor).*
 
 | Property | Value |
 |:--|:--|
@@ -18,8 +18,8 @@
 | Source | Where | Share of the table |
 |:--|:--|--:|
 | World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 0.1 % |
-| Vehicle trunks, industrial | The trunks of 14 vehicle types (Articulated, Baggage, Bobcat, Boxville, Coastguard and 9 more) | 0.1 % |
-| Supply drop "Industrial Supplies" | 36 drop points | 2.1 % |
+| Vehicle trunks, industrial | The trunks of 39 vehicle types (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A and 34 more) | 0.1 % |
+| Supply drop "Industrial Supplies" | 36 drop points | 2.0 % |
 
 ## Crafting
 
