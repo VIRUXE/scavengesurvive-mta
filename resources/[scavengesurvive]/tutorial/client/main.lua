@@ -574,9 +574,27 @@ function checklistShown()
     return active and not invOpen and (done or stage >= 1) or false
 end
 
+-- The camera behind the newcomer, looking at the Bobcat: the first thing they see is the truck. A frame later, so the
+-- server's setCameraTarget has landed (the point form needs the camera already on the local player).
+local function faceBobcat()
+    setTimer(function()
+        local v = logic.VEHICLE
+        setCameraTarget(localPlayer)
+        setCameraTarget(v.x, v.y, v.z)
+    end, 50, 1)
+end
+
 addEventHandler("tutorialStarted", root, function()
     active, done, invOpen, startedAt = true, false, false, getTickCount()
     stage, hint, tool = 0, nil, nil
+    faceBobcat()
+end)
+
+-- respawned in the room after a death
+addEventHandler("onClientPlayerSpawn", localPlayer, function()
+    if active then
+        faceBobcat()
+    end
 end)
 
 -- the server's guide: a step finished is cheered

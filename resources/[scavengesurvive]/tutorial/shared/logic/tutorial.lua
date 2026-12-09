@@ -19,7 +19,8 @@ M.DRIVEN_KMH = 5
 -- The origin is at the centre of the floor. Match the inner dimensions in tools/build_tutorial_room.py.
 M.ROOM = { x = 1080, y = 2130, z = 300, half = 30, height = 12 }
 local room = M.ROOM
-M.SPAWN = { x = 1078.36194, y = 2139.40771, z = room.z + 0.8, rz = 180.0 }
+-- rz is set below, once the Bobcat's position is known: the newcomer starts facing it
+M.SPAWN = { x = 1078.36194, y = 2139.40771, z = room.z + 0.8 }
 
 -- upstream's kit: uname, position, random heading, data. Upstream laid the tools and wheels in a line right in front
 -- of the Bobcat; here the bonnet opens with empty hands and F there would pick a tool up instead, so everything but
@@ -49,6 +50,13 @@ M.VEHICLE = {
     tires = { 0, 1, 1, 0 },
     loot = { "world_civilian", 5 },
 }
+
+-- The MTA heading (z rotation, degrees) that faces from one point towards another.
+function M.headingTo(fromX, fromY, toX, toY)
+    return (-math.deg(math.atan2(toX - fromX, toY - fromY))) % 360
+end
+
+M.SPAWN.rz = M.headingTo(M.SPAWN.x, M.SPAWN.y, M.VEHICLE.x, M.VEHICLE.y)
 
 function M.inRoom(x, y, z)
     return math.abs(x - room.x) <= room.half
