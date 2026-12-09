@@ -15,9 +15,11 @@ Drowning leaves no wound: every mouthful costs up to 10 health and knocks you ou
 
 Every wound shows as action text, `Wounded: <body part>  -N hp`, with `(bleeding)` when it added to your bleed rate; the inventory's Health Status panel counts your wounds per body part.
 
-Wounds do not heal by themselves. They make a knockout more likely (see [Health](Health)) and slow how fast a bleed clots. A Medkit or Doctor's Bag removes wounds.
+Wounds do not heal by themselves. They make a knockout more likely (see [Health](Health)) and slow how fast a bleed clots. A Medkit or Doctor's Bag removes wounds, the oldest first: you cannot pick a body part to treat, so a leg wound goes once the wounds taken before it are gone.
 
-Only the bleed rate is saved when you log out. If you log back in still bleeding you come back with one wound.
+You can carry at most 32 wounds. A 33rd kills you, however much health you have left.
+
+Your wounds are saved with your character: logging out does not heal them. Dying clears them.
 
 ## Bleed rate
 
@@ -50,7 +52,7 @@ Hold the interact key (`F`) with the item in your hands, on yourself or on a pla
 | Medkit | reduces the rate and removes wounds |
 | Doctor's Bag | stops the bleed completely and removes wounds |
 
-![Dirty Bandage](images/items/11747_bandage1.png) ![Antiseptic Bandage](images/items/11748_bandagepack1.png) ![Medkit](images/items/11736_medicalsatchel1.png) ![Doctor's Bag](images/items/11738_mediccase1.png)
+![Dirty Bandage](images/items/20299_dirty_bandage.png) ![Antiseptic Bandage](images/items/20298_bandage.png) ![Medkit](images/items/20296_medkit.png) ![Doctor's Bag](images/items/20297_doctor_bag.png)
 
 A bandage cuts a small bleed almost to nothing and a heavy one only a little, so a bad bleed needs several bandages or a Medkit. A rate under 0.005 counts as stopped. A bandage is used up when it works; if there is no bleed it is not spent.
 

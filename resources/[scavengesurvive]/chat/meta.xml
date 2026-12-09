@@ -1,5 +1,5 @@
 <meta>
-    <info author="scavengesurvive-mta" type="script" name="chat" description="Chat modes (local, global, radio, admin), flood mute, radio panel" version="0.1.0"/>
+    <info author="scavengesurvive-mta" type="script" name="chat" description="Chat modes (local, global, radio, admin), flood mute, chat translation; the radio resource says who hears the radio" version="0.1.0"/>
     <min_mta_version server="1.6.0" client="1.6.0"/>
     <include resource="lib"/>
     <include resource="data"/>
@@ -10,10 +10,12 @@
     <script src="shared/events.lua" type="shared"/>
     <script src="server/main.lua" type="server"/>
     <script src="client/main.lua" type="client"/>
+    <script src="client/help.lua" type="client"/>
+    <script src="client/modehint.lua" type="client"/>
     <file src="shared/logic/chat.lua"/>
-    <export function="getRadio" type="server"/>
+    <file src="shared/logic/help.lua"/>
+    <file src="shared/logic/tips.lua"/>
     <export function="setChatMode" type="server"/>
     <export function="sendAs" type="server"/>
     <export function="sendGlobalExternal" type="server"/>
-    <export function="radioOpen" type="client"/>
 </meta>

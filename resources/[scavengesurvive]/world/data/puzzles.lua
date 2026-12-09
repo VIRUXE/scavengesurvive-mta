@@ -341,7 +341,7 @@ return {
     -- { uname, x, y, z, rz, puzzle, tag }: the puzzle items, put back by the world resource
     fixtures = {
         { "Battery", -2316.15, -1646.64, 483.43, 32.04, "mtchill", "mtchill.ch_battery" },
-        { "Fusebox", -2315.67, -1644.89, 483.06, 262.98, "mtchill", "mtchill.ch_fusebox" },
+        { "Fusebox", -2314.4, -1644.3, 482.71, 262.98, "mtchill", "mtchill.ch_fusebox" },
         { "Key", -2813.96, -1530.55, 140.97, 25.0, "ranch", "ranch.QuarryDoorKey" },
         { "HardDrive", -693.1787, 942.0, 15.93, 37.5, "ranch", "ranch.RanchHdd" },
     },

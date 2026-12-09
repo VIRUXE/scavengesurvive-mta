@@ -6,11 +6,21 @@
 
 ## Wearing it
 
+The vest has a sharper charcoal fabric texture with visible weave, reinforced seams and worn straps.
+
 Hold the Armour and press `F`, choose `Wear` on it in the [inventory](Inventory), or click the empty `TORSO` tile while holding it. Click the tile to take it off again; putting on a second piece swaps the first one out. Other players see the vest on your character. It drops on the ground with everything else when you die or use `/dropall`.
+
+The vest is sized to the skin wearing it: every skin's torso is measured from its model, so a slim woman wears a narrower, flatter vest than a heavy man, at the same height below the shoulders.
+
+## Special Armour
+
+![Special Armour](images/items/1242_bodyarmour.png)
+
+Special Armour can turn up at military loot points and, more rarely, at police loot points. The San Fierro code lockup stash also contains Special Armour, a slate-blue vest with **100 to 149** starting points. It wears in the same torso slot and follows the same damage rules.
 
 ## Points
 
-Every piece of Armour has between **25 and 99 points**, rolled when it is made or found. The number is shown in the `TORSO` tile's caption, for example `ARMOUR (73)`. It only ever goes down.
+Every piece of Armour has between **25 and 99 points**, rolled when it is made or found. A bar just above the health bar on the [HUD](HUD) shows them (full from 100), and the exact number is in the `TORSO` tile's caption, for example `ARMOUR (73)`. It only ever goes down.
 
 ## What it stops
 

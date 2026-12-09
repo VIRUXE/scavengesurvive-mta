@@ -3,7 +3,7 @@
 
 ![Crowbar](images/items/18634_gtasacrowbar1.png)
 
-*Use this to break defences and tents.*
+*Use this to take down defences from the back, dismantle crafted constructions, break standard vehicle locks and pry unwelded panels off a trailer.*
 
 | Property | Value |
 |:--|:--|
@@ -16,15 +16,15 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 5.2 % |
-| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 4.5 % |
-| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 2.4 % |
-| World loot, survivor | 825 spawn points: 227 in San Fierro, 225 in Los Santos, 113 in Las Venturas, 85 in Red County, 77 in Flint County, 66 in Bone County, 32 in Tierra Robada; also the trunks of 9 vehicle types (APC-30, Bandito, Doomride, Freeway, Roadpain and 4 more) | 2.0 % |
-| Vehicle trunks, military | The trunks of 4 vehicle types (Barracks, Launch, Patriot, Rhino) | 11.8 % |
-| Vehicle trunks, police | The trunks of 5 vehicle types (Enforcer, FBI Truck, HPV1000, Police Car, Ranger) | 8.2 % |
-| Vehicle trunks, industrial | The trunks of 14 vehicle types (Articulated, Baggage, Bobcat, Boxville, Coastguard and 9 more) | 2.8 % |
-| Vehicle trunks, civilian | The trunks of 31 vehicle types (BF Injection, Blista Compact, Bloodring Banger, Clover, Comet and 26 more) | 2.4 % |
-| Supply drop "Food and Medical" | 36 drop points | 3.9 % |
+| World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 4.5 % |
+| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 3.1 % |
+| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 1.7 % |
+| World loot, survivor | 825 spawn points: 227 in San Fierro, 225 in Los Santos, 113 in Las Venturas, 85 in Red County, 77 in Flint County, 66 in Bone County, 32 in Tierra Robada; also the trunks of 22 vehicle types (APC-30, Bandito, Berkley RC Van, Doomride, Freeway and 17 more) | 1.6 % |
+| Vehicle trunks, military | The trunks of 6 vehicle types (Barracks, Hunter, Hydra, Launch, Patriot and 1 more) | 11.1 % |
+| Vehicle trunks, police | The trunks of 9 vehicle types (Enforcer, FBI Rancher, FBI Truck, HPV1000, Police Car and 4 more) | 7.9 % |
+| Vehicle trunks, industrial | The trunks of 39 vehicle types (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A and 34 more) | 2.6 % |
+| Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 2.3 % |
+| Supply drop "Food and Medical" | 36 drop points | 3.5 % |
 
 ## Crafting
 
@@ -38,4 +38,4 @@ Worth 1 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Constructing](Constructing), [Defences](Defences), [Furniture](Furniture), [HUD](HUD), [Keypads](Keypads), [Machines](Machines), [Melee Weapons](Melee-Weapons), [Repairing & Locks](Repairing-and-Locks), [Skills](Skills), [Tent](Tent), [Tools](Tools), [Vehicle Armour](Vehicle-Armour), [Workbench](Workbench)
+[Constructing](Constructing), [Containers & Bags](Containers-and-Bags), [Defences](Defences), [Furniture](Furniture), [Getting Started](Getting-Started), [HUD](HUD), [Keypads](Keypads), [Machines](Machines), [Melee Weapons](Melee-Weapons), [Repairing & Locks](Repairing-and-Locks), [Skills](Skills), [Tools](Tools), [Trailers & Towing](Trailers-and-Towing), [Vehicle Armour](Vehicle-Armour), [Workbench](Workbench)

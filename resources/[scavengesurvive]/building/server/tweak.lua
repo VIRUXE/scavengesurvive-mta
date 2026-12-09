@@ -2,13 +2,14 @@
 -- origin, every click re-read from the row and written back as one autocommitted UPDATE (the items triggers keep
 -- world_items_pos in step), the world item re-sent to the clients that see it. The tweak ends with Done, or when
 -- the builder quits, dies, gets into a vehicle or starts anything that moves an item (hud/client/keys.lua ends it
--- before dropping, putting away or opening the inventory, as upstream's hooks did).
--- ctx = { db, net, util, defences, tweak, decodeData, toast, DEFENCE_ROW }
+-- before dropping, putting away or opening the inventory, as upstream's hooks did). A tweak that moved the item
+-- logs one building.nudged when it ends, with where it stood before and after.
+-- ctx = { db, net, util, log, defences, tweak, decodeData, toast, DEFENCE_ROW, touchesDefence }
 return function(ctx)
     local db, net, util = ctx.db, ctx.net, ctx.util
     local defences, tweak = ctx.defences, ctx.tweak
     local decodeData, toast = ctx.decodeData, ctx.toast
-    local tweaks = {} -- player -> { id, uname, ox, oy, oz, interior, dimension, arrow }
+    local tweaks = {} -- player -> { id, uname, ox, oy, oz, orz, x, y, z, rz, arrow, lift, moved }
     local M = {}
 
     local function lang(player)
@@ -24,9 +25,7 @@ return function(ctx)
     end
 
     -- the heading of a row's front (the arrow's direction), from the stored rz less its built pose
-    local function headingOf(row)
-        local t = itemType(row.type_uname)
-        local st = defences.state(decodeData(row.data))
+    local function headingOf(row, t, st)
         return tweak.heading(row.rz, t and t.defence, st and st.pose)
     end
 
@@ -49,9 +48,15 @@ return function(ctx)
             ox = row.x,
             oy = row.y,
             oz = row.z,
-            interior = row.interior or 0,
-            dimension = row.dimension or 0,
+            orz = row.rz,
+            x = row.x,
+            y = row.y,
+            z = row.z,
+            rz = row.rz,
+            int = row.interior or 0,
+            dim = row.dimension or 0,
             arrow = arrow == true,
+            lift = arrow == true and tweak.canLift(row.type_uname),
         }
         util.log("building", "info", "[TWEAK] %s tweaks item %d (%s)", getPlayerName(player), row.id, row.type_uname)
         local labels = { move = text(player, "ITEMTWKBTNM"), edit = text(player, "ITEMTWKBTNE") }
@@ -63,9 +68,10 @@ return function(ctx)
             row.x,
             row.y,
             row.z,
-            headingOf(row),
+            headingOf(row, itemType(row.type_uname), defences.state(decodeData(row.data))),
             arrow == true,
-            labels
+            labels,
+            tweaks[player].lift
         )
         exports.ui:showTip(player, text(player, arrow and "TIPTWEAKDEF" or "TIPTWEAKITM"), false, 10000)
         return true
@@ -78,6 +84,24 @@ return function(ctx)
             return false
         end
         tweaks[player] = nil
+        if tw.moved then
+            ctx.log.event("building.nudged", {
+                player = isElement(player) and player or nil,
+                item_id = tw.id,
+                uname = tw.uname,
+                defence = tw.arrow,
+                from_x = tw.ox,
+                from_y = tw.oy,
+                from_z = tw.oz,
+                from_rz = tw.orz,
+                x = tw.x,
+                y = tw.y,
+                z = tw.z,
+                rz = tw.rz,
+                int = tw.int,
+                dim = tw.dim,
+            })
+        end
         if not isElement(player) then
             return true
         end
@@ -97,13 +121,14 @@ return function(ctx)
         return true
     end
 
-    -- Players inside the item's no-go sphere: the tweaker is told to step away, the others that they are in the way.
-    local function blocked(player, tw, row)
+    -- Tell nearby players who block the proposed change.
+    function M.blocked(player, row, blocks, actorMessage)
+        local interior, dimension = row.interior or 0, row.dimension or 0
         local any = false
         for _, p in ipairs(getElementsByType("player")) do
-            if getElementInterior(p) == tw.interior and getElementDimension(p) == tw.dimension then
+            if getElementInterior(p) == interior and getElementDimension(p) == dimension then
                 local px, py, pz = getElementPosition(p)
-                if tweak.blocks(px, py, pz, row.x, row.y, row.z) then
+                if blocks(px, py, pz) then
                     any = true
                     if p ~= player then
                         toast(p, "ITEMTWKBLOC")
@@ -112,35 +137,48 @@ return function(ctx)
             end
         end
         if any then
-            toast(player, "ITEMTWKMOVE")
+            toast(player, actorMessage or "ITEMTWKMOVE")
         end
         return any
     end
 
     local function step(player, tw, row, action)
-        if blocked(player, tw, row) then
-            return
-        end
-        local heading = headingOf(row)
-        local nx, ny, nh = tweak.apply(action, row.x, row.y, heading)
-        if not tweak.inRange(nx, ny, tw.ox, tw.oy) then
+        local t = itemType(row.type_uname)
+        local st = defences.state(decodeData(row.data))
+        local heading = headingOf(row, t, st)
+        local nx, ny, nh, dz = tweak.apply(action, row.x, row.y, heading)
+        local nz = row.z + dz
+        local range = tw.arrow and tweak.DEFENCE_RANGE or tweak.MAX_RANGE
+        if not tweak.inRange(nx, ny, tw.ox, tw.oy, range) or not tweak.inLift(nz, tw.oz) then
             return toast(player, "ITEMTWKTFAR")
         end
         local nrz = ((row.rz or 0) + (nh - heading)) % 360
+        local blocks
+        if t and st then
+            blocks = ctx.touchesDefence(row, t.model, st, nx, ny, nz, nrz)
+        else
+            blocks = function(px, py, pz)
+                return tweak.blocks(px, py, pz, row.x, row.y, row.z)
+            end
+        end
+        if M.blocked(player, row, blocks) then
+            return
+        end
         db.exec(
-            "UPDATE items SET x = ?, y = ?, rz = ? WHERE id = ? AND x IS NOT NULL "
+            "UPDATE items SET x = ?, y = ?, z = ?, rz = ? WHERE id = ? AND x IS NOT NULL "
                 .. "AND container_id IS NULL AND holder_char_id IS NULL",
-            { nx, ny, nrz, row.id },
+            { nx, ny, nz, nrz, row.id },
             function(ok, c)
                 if not ok then
                     return M.commit(c.player)
                 end
                 exports.items:resendWorldItem(c.id)
+                c.tw.x, c.tw.y, c.tw.z, c.tw.rz, c.tw.moved = c.x, c.y, c.z, c.rz, true
                 if isElement(c.player) and tweaks[c.player] and tweaks[c.player].id == c.id then
                     triggerClientEvent(c.player, "itemTweakUpdated", c.player, c.id, c.x, c.y, c.z, c.heading)
                 end
             end,
-            { player = player, id = row.id, x = nx, y = ny, z = row.z, heading = nh }
+            { player = player, tw = tw, id = row.id, x = nx, y = ny, z = nz, rz = nrz, heading = nh }
         )
     end
 
@@ -152,7 +190,7 @@ return function(ctx)
         if action == "done" then
             return M.commit(player)
         end
-        if not tweak.ACTIONS[action] then
+        if not tweak.ACTIONS[action] or ((action == "up" or action == "down") and not tw.lift) then
             return
         end
         db.one(ctx.DEFENCE_ROW, { tw.id }, function(row, c)

@@ -348,6 +348,8 @@ def export_source(src, objs, rest, parts):
         sig = o.get("wbox_sig")
         if not sig or sig not in by_sig or by_sig[sig]["sigs"][0] != sig:
             continue
+        if by_sig[sig].get("made"):  # its files are another tool's (the bin bags, tools/make_bags.py)
+            continue
         p = parts[sig]
         a = math.radians(-p["yaw"])
         c, s = math.cos(a), math.sin(a)

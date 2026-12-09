@@ -146,6 +146,10 @@ function M.treat(uname, data, patient, self, rng, rngInt)
         local charges = type(data) == "table" and tonumber(data.charges) or 0
         local drug = type(data) == "table" and data.drug or nil
         r.drug = M.isDrug(drug) and drug or nil
+        -- the bag's own cure is the wound; an Antibiotic charge also ends a food infection, as the pills do
+        if r.drug == "Antibiotic" then
+            r.infect.food = false
+        end
         r.used = true
         if charges > 1 then
             r.data = { charges = charges - 1, drug = drug }
@@ -251,13 +255,14 @@ function M.decodeInfection(v)
 end
 
 -- The camera shake infection.pwn drives through the drunk level: 5000 for a while, then off; it shakes again
--- after 500 x hp ms and settles after 100 x (120 - hp) ms. Morphine, Adrenaline and Air hold it off.
--- Returns the drunk level to set, or nil to leave it, given the current one and the ms since the last change.
+-- after 500 x hp ms and settles after 100 x (120 - hp) ms. Morphine, Adrenaline, Air, Painkill and Antibiotic
+-- hold it off, and so does LSD. Returns the drunk level to set, or nil to leave it, given the current one and
+-- the ms since the last change.
 function M.infectionShake(infection, drugs, hp, drunk, sinceMs)
     if not (infection.food or infection.wound) then
         return nil
     end
-    if drugs.Morphine or drugs.Adrenaline or drugs.Air then
+    if drugs.Morphine or drugs.Adrenaline or drugs.Air or drugs.Painkill or drugs.Antibiotic or drugs.Lsd then
         return nil
     end
     if drunk == 0 then
@@ -266,24 +271,157 @@ function M.infectionShake(infection, drugs, hp, drunk, sinceMs)
     return sinceMs > 100 * (120 - hp) and 0 or nil
 end
 
--- The drunk level drugs hold (drugfx.pwn, bleed.pwn), or nil when none does.
+-- The drunk level drugs hold (drugfx.pwn, bleed.pwn), in the client's upstream units (it divides by 200, capped
+-- at 255). Air, then Morphine, then Heroin. Nil when none does.
 function M.drugDrunk(drugs)
     if drugs.Air then
         return 100000
     end
     if drugs.Morphine then
-        return 2200
+        return 8000
+    end
+    if drugs.Heroin then
+        return 4500
     end
 end
 
--- The sky LSD and Heroin force (drugfx.pwn): { hour, minute, weather } or nil.
+-- The sky LSD and Heroin force. 21 and 22 are the game's extra-colour weathers (eWeatherType, the slots missions
+-- use for an unnatural grade). { hour, minute, weather } or nil. LSD wins when both are up.
 function M.drugSky(drugs)
     if drugs.Lsd then
-        return { 22, 3, 33 }
+        return { 22, 3, 21 }
     end
     if drugs.Heroin then
-        return { 22, 30, 33 }
+        return { 1, 0, 22 }
     end
+end
+
+-- While Antibiotic is up, every 30 s it tries the infections again. True when this tick crossed a boundary and
+-- the drug is still up (wearing off is not a dose).
+M.ANTIBIOTIC_ROLL_MS = 30000
+
+function M.antibioticCrossed(before, after)
+    before, after = tonumber(before), tonumber(after)
+    if not before or not after or after <= 0 then
+        return false
+    end
+    -- A dose starts on an exact multiple of the step, so compare the ms just under each end. The first
+    -- second of a dose is not a roll; the one that lands on the next multiple is.
+    local step = M.ANTIBIOTIC_ROLL_MS
+    return math.floor((before - 1) / step) ~= math.floor((after - 1) / step)
+end
+
+-- infect = { food, wound } booleans to set. Food clears on half of the rolls, a wound on a quarter. rng() in [0,1).
+function M.antibioticRoll(infection, rng)
+    local infect = {}
+    infection = infection or {}
+    if infection.food and rng() < 0.5 then
+        infect.food = false
+    end
+    if infection.wound and rng() < 0.25 then
+        infect.wound = false
+    end
+    return infect
+end
+
+-- Adrenaline's come-down, in memory only (a relog drops it). The client counts this down from the stats sync.
+M.CRASH_MS = 20000
+M.CRASH_SWAY = 2400 -- upstream units: the client divides by 200, so the camera sway is 12
+
+-- What the client draws, from CPostEffects (colour filter, heat haze, grain) and the timecycle grade.
+-- drugs = { [name] = ms }, crashMs left on the come-down, nowMs the client's clock (the LSD pulse).
+-- A false channel means "put the game's own value back". haze is the setHeatHaze argument list.
+-- grain and blur are 0..255 (0 puts them back). drunk is the sway in upstream units, or nil.
+function M.picture(drugs, crashMs, nowMs)
+    drugs = drugs or {}
+    local crash = (tonumber(crashMs) or 0) > 0 and not drugs.Adrenaline
+    local p = {
+        weather = M.drugSky(drugs),
+        gradient = false,
+        filter = false,
+        haze = false,
+        grain = 0,
+        blur = 0,
+        sun = false,
+        illumination = false,
+        sprites = false,
+        fog = false,
+        farClip = false,
+        drunk = M.drugDrunk(drugs),
+    }
+    if drugs.Air then
+        p.grain = math.max(p.grain, 180)
+        p.blur = math.max(p.blur, 80)
+    end
+    if drugs.Heroin then
+        p.grain = math.max(p.grain, 80)
+        p.blur = math.max(p.blur, 40)
+        p.fog = 50
+        p.farClip = 180
+    end
+    if drugs.Morphine then
+        p.blur = math.max(p.blur, 50)
+    end
+    if crash then
+        p.grain = math.max(p.grain, 60)
+        p.blur = math.max(p.blur, 30)
+        p.farClip = p.farClip and math.min(p.farClip, 250) or 250
+        if not p.drunk then
+            p.drunk = M.CRASH_SWAY
+        end
+    end
+    -- HeatHazeFXInit's presets: Air is type 0 (chunky blocks), LSD type 4 (a jumping horizontal tear),
+    -- Heroin type 1 (wide slow bands). Air wins, then LSD, then Heroin.
+    if drugs.Air then
+        p.haze = { 80, 0, 12, 18, 47, 47, 50, 50 }
+    elseif drugs.Lsd then
+        p.haze = { 150, 1, 5, 8, 60, 24, 62, 24 }
+    elseif drugs.Heroin then
+        p.haze = { 32, 0, 6, 10, 100, 52, 100, 60 }
+    end
+    if drugs.Lsd then
+        p.sun = 2
+    elseif drugs.Adrenaline and not crash then
+        p.sun = 1.5
+    end
+    if drugs.Adrenaline and not crash then
+        p.illumination = 1.2
+        p.sprites = 1.5
+    end
+    -- Colour filter, strongest first. Two additive passes (CPostEffects::ColourFilter). LSD pulses over 8 s.
+    local wave = 0.5 + 0.5 * math.sin(((tonumber(nowMs) or 0) % 8000) / 8000 * math.pi * 2)
+    if drugs.Air then
+        p.filter = { 140, 160, 180, 50, 80, 90, 110, 30 }
+    elseif drugs.Lsd then
+        local a = math.floor(25 + 55 * wave)
+        p.filter = {
+            math.floor(40 + 140 * wave),
+            math.floor(30 + 50 * (1 - wave)),
+            math.floor(180 - 120 * wave),
+            a,
+            math.floor(160 - 100 * wave),
+            math.floor(40 + 140 * wave),
+            math.floor(60 + 80 * (1 - wave)),
+            math.floor(a * 0.65),
+        }
+        p.gradient = {
+            math.floor(40 + 140 * wave),
+            20,
+            math.floor(150 - 90 * wave),
+            math.floor(20 + 40 * (1 - wave)),
+            10,
+            math.floor(70 + 50 * wave),
+        }
+    elseif drugs.Morphine then
+        p.filter = { 180, 140, 80, 35, 120, 80, 40, 20 }
+    elseif drugs.Heroin then
+        p.filter = { 90, 60, 70, 40, 40, 20, 30, 25 }
+    elseif drugs.Adrenaline and not crash then
+        p.filter = { 200, 200, 180, 25, 160, 160, 140, 15 }
+    elseif drugs.Antibiotic then
+        p.filter = { 160, 190, 210, 20, 120, 150, 180, 12 }
+    end
+    return p
 end
 
 -- brightness.pwn: Painkill and Adrenaline hide the low-HP darkness.

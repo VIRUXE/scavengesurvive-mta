@@ -9,7 +9,26 @@
 --   vanilla door cut out as a leaf of its own that swings, hung in every trailer of the world (the upright vanilla
 --   placements listed in trailers.lua, and the ones the maps resource builds, found once it has built them).
 -- * the houses (houses.lua, tools/house_shells): the Fort Carson houses des_bighus01-03 (models 3305-3303), rooms
---   behind their front, porch and side doors (and 01's garage behind its side door), each door a leaf that swings.
+--   behind their front, porch and side doors (and 01's garage behind its side door), each door a leaf that swings;
+--   the Bone County farmhouse des_farmhouse1_ (16280), four rooms behind its porch and back doors;
+--   the desert concrete house conhoos2 (3241), three rooms behind its porch door;
+--   the Verdant Meadows airstrip office des_byoffice (16326), its ground floor holding the game's own interior
+--   (airfieldhus1/2, fitted inside it) and furnished with the same stock props, its vanilla locked door
+--   (Gen_doorEXT03) removed and hung again as a leaf that swings.
+--   the Fort Carson motel des_nmot_02 (16673): a room behind each of the 24 doors painted on its two blocks, ground
+--   floor and gallery, and one in its office, all hung with the same leaf; front and back windows glazed.
+--   the Las Brujas saloon des_westsaloon_01 (16051): the bar room behind its double front door (two leaves), a
+--   stair up the south wall, a front room and a loft under the roof; the six front windows glazed.
+--   the Shady Cabin logcabinn01 (18259) is not a shell of the vanilla model but a new one on its footprint: round
+--   log walls, framed and glazed windows, a roof on rafters, a stone chimney and fireplace, the porch, deck and
+--   lean-to rebuilt, its lighting baked; the vanilla log walls (18258, a model of their own) are removed.
+--   the Chiliad log cabin logcabinn (18267) the same way (round logs, tin roof on rafters, chimney, the east porch,
+--   deck and ramp, the west stoop, the north lean-to; its log walls 18230 removed), wearing the Shady Cabin's
+--   dictionary; the two copies upstream's maps place (Flint County, the island off the south coast) get their
+--   doors once the maps have built them.
+-- * Harry Plums' warehouse burgalrystore_SFS (11092, tools/house_shells/harry_plums.py): its vanilla skin with a hollow
+--   COL (the lower sashes of its windows open to climb through, the roof and its lantern solid) and its window glass
+--   redrawn smashed. Its loading door is world's (world/shared/logic/doors.lua), worked by a hand chain.
 local function readLua(path)
     local f = fileOpen(path, true)
     local src = fileRead(f, fileGetSize(f))
@@ -25,6 +44,7 @@ local UPRIGHT = 0.999
 
 local replaced = {} -- vanilla model -> true once its COL and DFF are replaced
 local doorModels = {} -- vanilla trailer model -> requested model id of its door leaf
+local mapHouses = {} -- vanilla model of a house the maps place copies of -> { id = its leaf's model, house = its row }
 local requested = {} -- requested ids, freed on stop
 local doors = {} -- door objects created
 local hung = {} -- building or placement key -> true, so a trailer gets one door
@@ -69,6 +89,8 @@ local function requestDoor(name, txd)
     end
     keep[#keep + 1], keep[#keep + 2] = c, d
     engineSetModelLODDistance(id, 100)
+    -- a glazed leaf (the farmhouse's) draws its glass after what stands behind it
+    engineSetModelFlag(id, "draw_last", true)
     return id
 end
 
@@ -86,12 +108,17 @@ local function hangCabinDoors(id, x, y, z, rz)
     end
 end
 
--- A house's doors: one leaf model, hung at each of its hinges (x, y, z, rz in the model's frame).
+-- A house's doors: one leaf model, hung at each of its hinges (x, y, z, rz in the model's frame). The vanilla objects
+-- it removes and the stock props it is furnished with are the server's (server/main.lua).
 local function hangHouseDoors(id, house, x, y, z, rz)
     local a = math.rad(rz)
     local c, s = math.cos(a), math.sin(a)
+    local function at(p)
+        return x + p[1] * c - p[2] * s, y + p[1] * s + p[2] * c, z + p[3]
+    end
     for _, h in ipairs(house.hinges) do
-        local obj = createObject(id, x + h[1] * c - h[2] * s, y + h[1] * s + h[2] * c, z + h[3], 0, 0, rz + h[4])
+        local hx, hy, hz = at(h)
+        local obj = createObject(id, hx, hy, hz, 0, 0, rz + h[4])
         if obj then
             doors[#doors + 1] = obj
         end
@@ -110,8 +137,42 @@ local function hangDoor(model, x, y, z, rz)
     end
 end
 
+-- The doors of a house the maps built (a building, or an object beyond the building limit), which may stand tilted:
+-- each hinge and the leaf's heading are carried through the copy's matrix.
+local function hangMapHouseDoors(entry, element)
+    local m = getElementMatrix(element) -- rows: right, forward, up, position
+    local right, fwd, up, pos = m[1], m[2], m[3], m[4]
+    for _, h in ipairs(entry.house.hinges) do
+        local x = pos[1] + right[1] * h[1] + fwd[1] * h[2] + up[1] * h[3]
+        local y = pos[2] + right[2] * h[1] + fwd[2] * h[2] + up[2] * h[3]
+        local z = pos[3] + right[3] * h[1] + fwd[3] * h[2] + up[3] * h[3]
+        local obj = createObject(entry.id, x, y, z)
+        if obj then
+            local a = math.rad(h[4])
+            local c, s = math.cos(a), math.sin(a)
+            setElementMatrix(obj, {
+                { c * right[1] + s * fwd[1], c * right[2] + s * fwd[2], c * right[3] + s * fwd[3], 0 },
+                { c * fwd[1] - s * right[1], c * fwd[2] - s * right[2], c * fwd[3] - s * right[3], 0 },
+                { up[1], up[2], up[3], 0 },
+                { x, y, z, 1 },
+            })
+            doors[#doors + 1] = obj
+        end
+    end
+end
+
 local function hangMapDoors()
     local count = 0
+    for _, kind in ipairs({ "building", "object" }) do
+        for _, e in ipairs(getElementsByType(kind)) do
+            local entry = mapHouses[getElementModel(e)]
+            if entry and not hung[e] then
+                hung[e] = true
+                hangMapHouseDoors(entry, e)
+                count = count + 1
+            end
+        end
+    end
     for _, b in ipairs(getElementsByType("building")) do
         local model = getElementModel(b)
         if doorModels[model] and not hung[b] then
@@ -131,6 +192,17 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
     local westrn = engineLoadTXD("files/des_westrn9.txd", true)
     if westrn and replaceModel(3250, "des_westrn9", westrn, "des_westrn9") then
         outputDebugString("house_shell: open des_westrn9_ model 3250 loaded", 3)
+    end
+    local plumsTxd, plumsCol =
+        engineLoadTXD("files/burgalrystore_sfs.txd", true), engineLoadCOL("files/burgalrystore_sfs.col")
+    if plumsTxd and plumsCol and engineReplaceCOL(plumsCol, 11092) then
+        replaced[11092] = true
+        keep[#keep + 1], keep[#keep + 2] = plumsTxd, plumsCol
+        if not engineImportTXD(plumsTxd, 11092) then
+            outputDebugString("house_shell: failed to import burgalrystore_sfs.txd", 1)
+        end
+    else
+        outputDebugString("house_shell: failed to load burgalrystore_sfs", 1)
     end
     local txd = engineLoadTXD("files/trailers.txd", true)
     if not txd then
@@ -168,12 +240,20 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
     else
         outputDebugString("house_shell: failed to load the log cabins", 1)
     end
+    local houseTxds = {} -- dictionary name -> TXD: a house may wear another one's
     for _, house in ipairs(houses) do
-        local houseTxd = engineLoadTXD("files/" .. house.dff .. ".txd", true)
+        local name = house.txd or house.dff
+        local houseTxd = houseTxds[name] or engineLoadTXD("files/" .. name .. ".txd", true)
         if houseTxd and replaceModel(house.model, house.dff, houseTxd, house.dff) then
-            keep[#keep + 1] = houseTxd
+            if not houseTxds[name] then
+                houseTxds[name] = houseTxd
+                keep[#keep + 1] = houseTxd
+            end
             engineSetModelFlag(house.model, "draw_last", true)
             local id = requestDoor(house.door, houseTxd)
+            if id and house.maps then
+                mapHouses[house.model] = { id = id, house = house }
+            end
             for _, p in ipairs(house.placements) do
                 if id then
                     hangHouseDoors(id, house, p[1], p[2], p[3], p[4])

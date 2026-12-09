@@ -15,6 +15,34 @@ return {
         { -1055.5986, -719.3712, 32.0078, 54.7115, 180.0, "fc" },
         { -1013.4467, -719.3651, 32.0078, 54.7115, 180.0, "fc" },
         { 1177.6424, -1305.6337, 13.9241, 29.0859, 0.0, "lv" },
+        -- the capitol tower's lift shaft: garage past the lobby to floor 4, to floor 6, through the stuck car, to the
+        -- machine room
+        -- (topExit: the landing sits across a gap, and the stuck car leaves no headroom to hop under it;
+        -- landings: the garage, the lobby, the car's floor and the open door on floor 10, reached by letting go
+        -- beside them; baseReach also holds beside a landing)
+        {
+            1180.11,
+            -1181.03,
+            19.5441,
+            50.1041,
+            90.0,
+            "ls",
+            baseReach = 1.7,
+            topExit = { 1179.20, -1181.03, 49.3041 },
+            landings = { { 1178.86, -1181.03, 20.1 }, { 1179.20, -1181.03, 33.7041 } },
+        },
+        { 1180.11, -1179.28, 48.8041, 60.5041, 90.0, "ls", topExit = { 1179.20, -1179.28, 59.7041 } },
+        {
+            1180.41,
+            -1181.38,
+            59.2441,
+            65.5541,
+            90.0,
+            "ls",
+            topExit = { 1179.20, -1181.08, 64.9041 },
+            landings = { { 1181.31, -1181.18, 62.15 } },
+        },
+        { 1180.11, -1179.28, 64.3541, 89.5741, 90.0, "ls", landings = { { 1179.20, -1179.28, 80.5041 } } },
         { -2208.4399, 646.6311, 53.93, 63.7599, 90.7508, "sf" },
         { -1736.4494, -445.9549, 1.9609, 14.1484, 270.7138, "sf" },
         { -1182.6258, 60.4429, 1.9609, 14.1484, 134.2914, "sf" },

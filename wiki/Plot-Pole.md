@@ -3,7 +3,7 @@
 
 ![Plot Pole](images/items/3221_drv_in_spkrs.png)
 
-*Use a screwdriver with this to set it up as a plot pole.*
+*Lay it down to mark a 20 m plot zone around it, a Crowbar takes it down again.*
 
 | Property | Value |
 |:--|:--|
@@ -29,4 +29,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Constructing](Constructing), [Defences](Defences), [Tools](Tools)
+[Constructing](Constructing), [Defences](Defences), [FAQ](FAQ), [Tools](Tools), [Trailers & Towing](Trailers-and-Towing)

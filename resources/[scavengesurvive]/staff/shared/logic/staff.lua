@@ -180,6 +180,57 @@ function staff.findPlayer(query, players)
     return nil, "NOT_FOUND"
 end
 
+-- Finds one named place for /tp: exact name (case-insensitive), then a unique prefix, then a unique substring.
+-- places = { { name = "Grove Street", ... }, ... }. Returns place | nil, code ("OK", "NO_QUERY", "AMBIGUOUS",
+-- "NOT_FOUND").
+function staff.matchPlace(query, places)
+    if type(query) ~= "string" or query == "" then
+        return nil, "NO_QUERY"
+    end
+    local q = query:lower()
+    local prefix, sub = {}, {}
+    for _, e in ipairs(places) do
+        local n = e.name:lower()
+        if n == q then
+            return e, "OK"
+        end
+        if n:sub(1, #q) == q then
+            prefix[#prefix + 1] = e
+        elseif n:find(q, 1, true) then
+            sub[#sub + 1] = e
+        end
+    end
+    local pool = #prefix > 0 and prefix or sub
+    if #pool == 1 then
+        return pool[1], "OK"
+    end
+    return nil, #pool > 1 and "AMBIGUOUS" or "NOT_FOUND"
+end
+
+-- The /tp picker's rows: header rows (empty, greyed) over each source's places, `id` the place's key. Saved places
+-- carry Teleport / Delete actions. places = { { key, name, source }, ... } in display order; sources lists the
+-- headers.
+function staff.placeRows(places, sources)
+    local rows = {}
+    for _, source in ipairs(sources) do
+        local first = true
+        for _, p in ipairs(places) do
+            if p.source == source.id then
+                if first then
+                    rows[#rows + 1] = { id = "", label = "-- " .. source.title .. " --", empty = true }
+                    first = false
+                end
+                local row = { id = p.key, label = p.name }
+                if source.actions then
+                    row.actions = { { id = "go", label = "Teleport" }, { id = "del", label = "Delete" } }
+                end
+                rows[#rows + 1] = row
+            end
+        end
+    end
+    return rows
+end
+
 -- Splits a command line into words; the tail from index `from` is re-joined as free text.
 function staff.words(args)
     local out = {}
@@ -478,6 +529,23 @@ function staff.panelCommands(reg, level)
     return out
 end
 
+-- The /acmds window's filter: the commands whose name, usage or help contains the text (case-insensitive,
+-- plain match), in their order; a blank filter keeps them all.
+function staff.filterCommands(commands, text)
+    local needle = staff.trim(text):lower()
+    if needle == "" then
+        return commands
+    end
+    local out = {}
+    for _, c in ipairs(commands) do
+        local hay = (c.name .. " " .. c.usage .. " " .. c.help):lower()
+        if hay:find(needle, 1, true) then
+            out[#out + 1] = c
+        end
+    end
+    return out
+end
+
 -- Bug reports (upstream admin/bug-report.pwn). /issues lists the oldest 32 as "name: reason", the reason cut to the
 -- 31 characters upstream's list buffer held and marked "[...]" when it ran that long.
 staff.BUG_REASON_MAX = 128
@@ -488,8 +556,8 @@ function staff.bugRows(bugs)
     local rows = {}
     for _, b in ipairs(bugs) do
         local reason = tostring(b.reason or "")
-        local label = tostring(b.name or "") .. ": " .. reason:sub(1, 31)
-        if #reason >= 31 then
+        local label = tostring(b.name or "") .. ": " .. utf8.sub(reason, 1, 31)
+        if utf8.len(reason) >= 31 then
             label = label .. "[...]"
         end
         rows[#rows + 1] = { id = b.id, label = label }

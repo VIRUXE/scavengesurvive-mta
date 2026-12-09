@@ -13,7 +13,7 @@ You have one character. When its [health](Health) reaches 0 it dies for good: ev
 ## What happens when you die
 
 1. Your character falls. A second and a half later the **death screen** comes up: the camera rises slowly over the body for half a minute while the screen darkens, with `YOU ARE DEAD!` and a `>Play Again<` button in the middle. The rest of the HUD is hidden.
-2. Everything you held, wore and carried drops where you fell: the item in your hands, your bag (with everything in it), your hat, mask and [armour](Armour), and every item of your inventory. They land in a ring of 9 spots 1.5 m around the body, one every 40 degrees, each facing a random way; a tenth item shares the first spot, and so on. A **Clothes** item holding the clothes you died in lies 1 m to the east of the body (see [Clothes & Hats](Clothes-and-Hats)).
+2. Everything you held, wore and carried drops where you fell: the item in your hands, your bag (with everything in it), your hat, mask and [armour](Armour), and every item of your inventory. They land in a ring of 9 spots 1.5 m around the body, one every 40 degrees, each facing a random way; a tenth item shares the first spot, and so on. A spot behind a wall is pulled in to 1 m, then 0.5 m from the body, and onto the body itself if even that is walled off, so dying against a wall never puts your items inside it or on its other side. Dying in the air, shot down in a helicopter or killed in a fall, drops the body and everything on the first ground under you, or on the water over it, never in the sky. A **Clothes** item holding the clothes you died in lies 1 m to the east of the body (see [Clothes & Hats](Clothes-and-Hats)).
 3. A **body** is left where you died: a Torso item carrying your name and the cause of death (below).
 4. Dropped items disappear after 120 minutes if nobody picks them up, like any loot (see [Loot & Respawn](Loot-and-Respawn)). Anyone can take them, including whoever killed you. Your blood trail stays behind for a while too.
 
@@ -46,7 +46,8 @@ With a **Combat Knife** in hand, `F` on the body **harvests** it: a 3 second hol
 | Drowning | They drowned. |
 | Bleeding out, or run over by a driver | They bled to death. |
 | Starvation | They starved to death. |
-| Anything else (the Air drug, a crash with nobody at the wheel) | They died for an unknown reason. |
+| The Air drug, from an empty injector | Foam at the mouth and a needle mark: they injected air. |
+| Anything else (a crash with nobody at the wheel) | They died for an unknown reason. |
 
 ## Your next character
 
@@ -65,6 +66,6 @@ Nothing else carries over: no items, no skills. Your account, language and passw
 
 The beaches a new character can wake up on.
 
-<a href="https://raw.githubusercontent.com/wiki/VIRUXE/scavengesurvive-mta/images/map/spawns.png" target="_blank" rel="noopener noreferrer" title="View full-size map; Ctrl/Cmd-click or middle-click to open in a new tab"><img src="https://raw.githubusercontent.com/wiki/VIRUXE/scavengesurvive-mta/images/map/spawns.png" alt="Map"></a>
+<a href="images/map/spawns.png" target="_blank" rel="noopener noreferrer" title="View full-size map; Ctrl/Cmd-click or middle-click to open in a new tab"><img src="images/map/spawns.png" alt="Map"></a>
 
 See also [Health](Health), [Combat Log](Combat-Log) and [Getting Started](Getting-Started).

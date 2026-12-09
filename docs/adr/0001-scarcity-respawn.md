@@ -17,8 +17,9 @@ must come back, but slowly, and never beyond what the world can carry.
 One mechanism for loot items and vehicles: a carrying capacity per category with refill proportional to the
 deficit, per-point cooldowns, and placement away from players.
 
-1. **Cap (carrying capacity).** `cap = initial_roll × cap_multiplier` (setting, default 1.0). Vehicles: the size
-   of the first roll over the 2,017 points (about 80). Loot: per zone, the item count the seed produced on its
+1. **Cap (carrying capacity).** `cap = initial_roll × cap_multiplier` (vehicles default 3.0, so the fleet target is
+   three times the first roll; loot default 0.15). Vehicles: the size
+   of the first roll over the 2,017 points (about 80, cap about 240). Loot: per zone, the item count the seed produced on its
    first roll. Everything alive counts: world items, items in containers, items players carry, vehicles players
    parked. Hoarding reduces what respawns for everyone.
 2. **Refill proportional to the deficit, with a floor.** Every `refill_interval` (5 min): `deficit = cap − alive`;
@@ -125,7 +126,52 @@ baseline, and quitting clears it. Check with `lua tests/lua/spawn_guard_test.lua
 With `cap = points × items_per_point` (22,958 items) and lazy materialisation plus despawn keeping only 300–700
 loot items alive, the deficit sat at about 98 % of the cap: every tick granted about 187 items, all spent around
 whoever was online, so the budget never refused a roll and only the 30–90 minute point cooldown limited loot.
-Prod now runs `loot.cap_multiplier = 0.05` (cap 1,149) and `loot.cooldown_minutes = 360` (a rolled point waits
+Prod now runs `loot.cap_multiplier = 0.15` (three times the 0.05 cap) and `loot.cooldown_minutes = 360` (a rolled point waits
 3–9 h). The refill tick and the startup clamp scale each zone's cap by
 `budget.playerScale(players, loot.player_scale)` = 1 + 0.25 per player with a character after the first (32 players:
 8.75×), so a full server refills faster than a solo one while each player's share still shrinks as it fills.
+
+
+## Correction (2026-11-12): place the refill across the whole zone
+
+Lazy materialisation kept the map empty. Points rolled only inside the 400 m box around a player, at least 150 m
+from every player, and the paced allowance (about 20 items per tick for the whole map, at one player) was spent
+there or expired. Whatever rolled despawned after `loot.despawn_minutes` (120). Of the 2,518 items rolled from
+2026-11-05 to 2026-11-12, 2,487 despawned untouched and 27 were picked up; the staff map showed 22 items on loot
+points out of a cap of 3,473. The roller also ignored dimensions: the tutorial puts new players at
+(1078, 2139) in a private dimension, and every tutorial rolled the overworld points around that spot (on
+2026-11-12 the only player online spawned in San Fierro, and the loot rolled for them landed in Las Venturas).
+
+Now the refill tick hands each zone's allowance straight to `fillWorld`, which draws due points at random from the
+whole zone (`ORDER BY RAND()`, a few per item owed, drawing again until the allowance is spent or a draw rolls
+nothing) and rolls them through `loot_roll`. The 150 m exclusion holds for players in the overworld only
+(interior 0, dimension 0, where every loot point is). The per-player 15 s scan and the `playerZoneEntered` roll are
+gone; `rollNear` stays for the dev `/rollloot`. Startup places what `loadAllowances` keeps. `refillNow` places the
+whole deficit at once and quietly (no `lootSpawned`, so discordchat posts no item respawns; `loot.refilledManually`
+logs the total). `rollWorldNow` places the current allowance.
+
+An item left untouched on the point that rolled it lies `loot.point_despawn_minutes` (1440) before it despawns;
+`loot.despawn_minutes` (120) is now only the corpse's. Cap, refill rate, floor, cooldowns and the count of carried
+items are unchanged. Modelled at one player with today's stock: the points hold about 240 items after an hour,
+1,000 after 6 h and level off between 1,800 and 2,300 after a day; with the 2 h despawn the same fill would level
+off at about 400.
+
+## Correction (2026-11-20): rebalance from a week of pickups
+
+A week after the whole-zone fill the world sat at 82 % of its cap (3,199 of 3,883 items), 2,521 of them on 2,199 of
+the 11,674 points: one point in five held anything, nearly always a single item. About 2,200 items rolled a day and
+players (26 accounts in the week) took 1–5 % of them; the rest despawned after a day. Supply was never the limit,
+only how thinly the cap spread. The 252 medical, police and military points held 37 items between them, the same thin
+share as any street point.
+
+- **Quantity.** `loot.cap_multiplier` 0.15 → 0.25 (cap about 6,470 at one player): about one point in three holds
+  something. Refill rate, floor, cooldown and despawn are unchanged.
+- **Distribution.** The refill draws due points weighted by `roll.DRAW_WEIGHTS` instead of uniformly: medical, police
+  and military points 20, survivor points 2, the rest 1 (`ORDER BY -LOG(1 - RAND()) / weight`). A special point rolls
+  soon after it falls due, so with its own low spawn weight (8–10: about one roll in three leaves anything) it holds
+  loot about half the time instead of one time in ten; a looted one still waits out its 3–9 h cooldown.
+- **Mix** (`data/generated/loot_tables.lua`, the four `world_*` tables that feed points). Types nobody took in the
+  week are cut by a third to a half (plant pots, extinguishers, golf clubs, burger boxes, truck caps, notes, phones,
+  satchels and the like); building parts and containers, taken 10–47 % of the time they appeared (panels, gates,
+  crate doors, boxes, keypads, grinders, motors), are raised; firearms in `world_civilian` drop by about 40 %, so guns
+  come from the police and military points the draw now favours.

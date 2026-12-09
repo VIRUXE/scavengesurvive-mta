@@ -3,9 +3,17 @@
 -- foot, not knocked out or cuffed, standing still for a sit) and plays the animation so everyone sees it; the
 -- shout is the line /aimshout stored for the session, sent as the player's local chat.
 -- ctx = { net, state, poses, isKnockedOut, isPlayerCuffed, lang } built by server/main.lua.
+local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
+local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
+
+-- lang:begin
+local HANDS_TIP = "Your hands are up. Crouch to lower them."
+local TIP_FOOTER = "Type /tooltips to toggle these messages"
+-- lang:end
+
 return function(ctx)
     local net, state, poses = ctx.net, ctx.state, ctx.poses
-    local posed = {} -- player -> "sitting" | "handsUp"
+    local posed = {} -- player -> "sitting" | "lying" | "handsUp"
     local sitTimers = {} -- player -> timer for the loop after PARKSIT_M_IN
     local shouts = {} -- player -> text
     local lastShout = {} -- player -> tick
@@ -41,18 +49,39 @@ return function(ctx)
             setPedAnimation(player, a[1], a[2], -1, false, false, false, false)
         elseif key == "handsUp" then
             setPedAnimation(player, a[1], a[2], -1, false, false, false, true)
+        elseif key == "lay" then
+            -- a custom IFP block does not sync from a server setPedAnimation: every client plays it from this
+            -- element data (client/poses.lua), also for players who stream in or join later
+            setElementData(player, poses.CUSTOM_POSE_KEY, key, "broadcast", "deny")
+        elseif key == "layOut" then
+            setElementData(player, poses.CUSTOM_POSE_KEY, false, "broadcast", "deny")
+            setPedAnimation(player, a[1], a[2], -1, false, false, false, false)
         else
             setPedAnimation(player)
         end
     end
 
     -- upstream played the hands-up animation frozen and position-locked, so the player stood still until the hands
-    -- came down again; sprint and crouch stay on, they lower the hands
+    -- came down again; sprint and crouch stay on: crouch lowers the hands (client/poses.lua), and so does the
+    -- animation ending some other way, so the controls never stay off once the hands look down (2026-11-15, a
+    -- player stood stuck with no animation and no idea that only sprint and crouch together undid it)
     local HOLD_CONTROLS = { "forwards", "backwards", "left", "right", "jump", "enter_exit" }
     local function hold(player, on)
         for _, ctrl in ipairs(HOLD_CONTROLS) do
             toggleControl(player, ctrl, not on)
         end
+        if on then
+            exports.ui:showTip(player, lang.textFor(player, HANDS_TIP), lang.textFor(player, TIP_FOOTER), 8000)
+        else
+            exports.ui:hideTip(player)
+        end
+    end
+
+    local function logPose(player, from, to, reason)
+        log.event(
+            "character.poseChanged",
+            { player = player, from = from or "standing", to = to or "standing", reason = reason }
+        )
     end
 
     local function stopSitTimer(player)
@@ -76,6 +105,12 @@ return function(ctx)
             if was == "handsUp" then
                 hold(player, false)
             end
+            if was == "lying" then
+                setElementData(player, poses.CUSTOM_POSE_KEY, false, "broadcast", "deny")
+            end
+            if was then
+                logPose(player, was, nil, "cleared")
+            end
             triggerClientEvent(player, "poseChanged", player, false)
         end
     end
@@ -84,17 +119,20 @@ return function(ctx)
         if not able(player) then
             return
         end
-        if action ~= "stand" and not still(player) then
+        local lowering = action == "hands" and posed[player] == "handsUp"
+        if action ~= "stand" and not lowering and not still(player) then
             return
         end
-        local nextPose, anim = poses.next(posed[player], action)
+        local was = posed[player]
+        local nextPose, anim = poses.next(was, action)
         if not anim then
             return
         end
         stopSitTimer(player)
-        if (posed[player] == "handsUp") ~= (nextPose == "handsUp") then
+        if (was == "handsUp") ~= (nextPose == "handsUp") then
             hold(player, nextPose == "handsUp")
         end
+        logPose(player, was, nextPose, action)
         posed[player] = nextPose
         play(player, anim)
         triggerClientEvent(player, "poseChanged", player, nextPose or false)
@@ -111,6 +149,30 @@ return function(ctx)
     net.handler("handsUpRequested", function(player)
         request(player, "hands")
     end, { rate = 4 })
+
+    -- /lay lies down on the spot (a custom animation, files/poses.ifp); /lay again, crouch, sprint or jump gets up
+    addCommandHandler("lay", function(player)
+        if getElementType(player) == "player" then
+            request(player, "lay")
+        end
+    end)
+
+    -- /flipkick plays the flip kick once (files/poses.ifp, played in place). Like /lay it needs a free, still,
+    -- unposed character; every client plays it on that player itself, because a custom block never syncs from a
+    -- server setPedAnimation.
+    local moveUntil = {} -- player -> tick the current one-off move ends
+    addCommandHandler("flipkick", function(player)
+        if getElementType(player) ~= "player" or not able(player) or posed[player] or not still(player) then
+            return
+        end
+        local now = getTickCount()
+        if moveUntil[player] and now < moveUntil[player] then
+            return
+        end
+        moveUntil[player] = now + poses.FLIP_KICK_MS
+        log.event("character.movePlayed", { player = player, move = "flipKick" })
+        triggerClientEvent(root, "customMovePlayed", player, "flipKick")
+    end)
 
     net.handler("aimShoutRequested", function(player)
         local text = shouts[player]
@@ -155,6 +217,9 @@ return function(ctx)
         for player, p in pairs(posed) do
             if p == "handsUp" and isElement(player) then
                 hold(player, false)
+            elseif p == "lying" and isElement(player) then
+                setElementData(player, poses.CUSTOM_POSE_KEY, false, "broadcast", "deny")
+                setPedAnimation(player)
             end
         end
     end)
@@ -162,6 +227,7 @@ return function(ctx)
     addEventHandler("onPlayerQuit", root, function()
         stopSitTimer(source)
         posed[source] = nil
+        moveUntil[source] = nil
         shouts[source] = nil
         lastShout[source] = nil
     end)

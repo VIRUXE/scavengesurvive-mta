@@ -1,11 +1,11 @@
 # Skills
 
-Skills make the actions you repeat faster. Each skill is a value from 0 to 1, shown in the inventory under `Skills` (open the inventory with `H`, then choose `Skills`).
+Skills make the actions you repeat faster. Each skill is a value from 0 to 1, shown at the bottom right of the screen as its name and a thin white bar that fills as the skill grows (the ten highest when you have more than ten).
 
 ## How skills work
 
 - **Skills persist.** They are saved with your character (about every 10 seconds while they change, and when you log out), so they survive logging out and server restarts. Only death resets them: a new character starts with no skills.
-- A skill appears in your list after the first finished action, starting from 0. Finishing an action shows a `+Repair` style notice for five seconds.
+- A skill's bar appears after the first finished action, starting from 0. Finishing an action shows a `+Repair` style notice for five seconds.
 - Every time you **finish** an action tied to a skill, the skill closes 2 % of the gap to 1: the new value is `old + 0.02 x (1 - old)`. Early actions count the most, later ones less and less.
 - Every time you **start** such an action, its time is cut by half of the skill: `time x (1 - 0.5 x skill)`. At 1.0 a 3 second job takes 1.5 seconds. Nothing is ever faster than half time.
 - You can hold up to 50 different skills.
@@ -20,7 +20,7 @@ Skills make the actions you repeat faster. Each skill is a value from 0 to 1, sh
 
 ## Levels
 
-The list shows each skill with its level, coloured by level (for example `Repair (Novice)`):
+Each skill has a level by its value:
 
 | Level | Skill value |
 |:--|:--|
@@ -41,7 +41,10 @@ Times are the base time and what it becomes at skill 1.0.
 | Medical | healing with a Dirty Bandage, Antiseptic Bandage, Medkit or Doctor's Bag, on yourself or another player (pills and injections do not count; see [Bleeding & Wounds](Bleeding-and-Wounds)) | the heal hold, 4 s to 2 s; reviving a knocked-out player, 6 s to 3 s |
 | Fishing | a bite that lands on your line | the wait for a bite (30 to 120 s) is cut by up to half, and the chance a bite lands a fish rises from 30 % to 65 % |
 | Forestry | felling a tree with a Chainsaw | cutting speed: at 1.0 a tree takes half the time |
+| Hotwiring | hotwiring a loom or putting one back; the same vehicle teaches once in 30 minutes | at Intermediate the wires show their colours, from Experienced dead ends are greyed out, and the twisted wires of a hotwired vehicle catch more often (70% to 95%). See [Repairing and Locks](Repairing-and-Locks) |
+| Lockpicking | picking a lock open (and, a little, a try that set at least one pin); the same lock teaches once in 30 minutes | a steadier hand: the tension may sit higher, a pin stays at its click longer, picks wear less and set pins take longer to fall. See [Repairing and Locks](Repairing-and-Locks) |
 | Endurance | covering distance on foot, see below | a running or sprinting jump goes further: its speed is multiplied by `1 + 1.3 x skill`, up to 2.3 times |
+| Strength | [pushing a vehicle](Vehicles#pushing) at least 3 m (a full gain from 15 m); climbing: every 5th wall or fence climbed over, or every 15 m climbed up ladders (at most one climbing gain per 10 s) | the push's speed: 0.8 m/s untrained, up to 1.8 m/s at 1.0, before health and the vehicle's weight; the heaviest vehicle you can push: 3000 kg untrained, up to 10,000 kg at 1.0 |
 | An item's name | [crafting](Constructing) that item, on the ground or at a [workbench](Workbench) | the same recipe next time: the build hold on the ground, or the workbench's 3.6 s per ingredient; the Crowbar takedown of that item is also shortened, without training |
 
 ### Endurance

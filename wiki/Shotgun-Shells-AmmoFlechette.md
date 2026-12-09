@@ -24,7 +24,7 @@ Other items called Shotgun Shells: [Shotgun Shells (`AmmoBuck`)](Shotgun-Shells-
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 1.2 % |
+| World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 1.1 % |
 | Supply drop "Military Weapons" | 36 drop points; also the weapon caches (186 in San Fierro) | 8.3 % |
 | Supply drop "Low Grade Weapons" | 36 drop points | 8.2 % |
 

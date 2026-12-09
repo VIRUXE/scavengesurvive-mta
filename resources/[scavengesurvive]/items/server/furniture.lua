@@ -2,7 +2,8 @@ local spatial = loadstring(exports.lib:getModule("spatial"), "=lib/spatial.lua")
 -- Server side of the furniture (#148, shared/logic/furniture.lua has the offsets): the interact key with an item in
 -- hand puts it on a Desk, Table, Barstool or Small Table, or into an empty Gun Case or Cupboard, which then shows it
 -- (furniture_display_put); with empty hands it takes the shown item back (furniture_display_take) or whatever lies
--- on top. Furniture itself is never picked up (hands.pickup asks blocksPickup).
+-- on top; with nothing shown or on top, the furniture itself goes to the hands (port deviation: upstream's
+-- OnPlayerPickUpItem breaks for furniture, which only a Crowbar took down).
 -- ctx = { db, state, type, toast, world, hands, furniture, decodeData, charId } built by server/main.lua.
 return function(ctx)
     local db, state, world, hands, furniture = ctx.db, ctx.state, ctx.world, ctx.hands, ctx.furniture
@@ -19,13 +20,53 @@ return function(ctx)
         log.event(kind, fields)
     end
 
-    function M.blocksPickup(uname)
+    function M.is(uname)
         return furniture.is(uname)
     end
 
+    -- the rest data of an item type (loot's item_rest.lua), nil without it or while loot is down
+    local function restData(uname)
+        local loot = getResourceFromName("loot")
+        if not loot or getResourceState(loot) ~= "running" then
+            return nil
+        end
+        return exports.loot:restData(uname) or nil
+    end
+
+    -- the item's footprint centred on the furniture's top and lying flush on it, or on what already lies there
+    -- (exports.loot:restPose stacks it like a drop); without rest data, upstream's offset
+    local ON_TOP_SQL = "SELECT i.type_uname, i.x, i.y, i.z, i.rz, i.ground_nx, i.ground_ny FROM world_items_pos p "
+        .. "JOIN items i ON i.id = p.item_id WHERE "
     local function putOnTop(player, row)
-        local x, y, z, rz = furniture.onTop(row)
-        hands.dropHeld(player, { at = { x = x, y = y, z = z, rz = rz } })
+        local held = state.held[player]
+        if not held then
+            return
+        end
+        local fRest, iRest = restData(row.uname), restData(held.uname)
+        local fDef, iDef = ctx.type(row.uname), ctx.type(held.uname)
+        local x, y, top, rz = furniture.onTop(row, fRest, fDef and fDef.modelz, iRest)
+        if not (fRest and iRest) then
+            return hands.dropHeld(player, { at = { x = x, y = y, z = top, rz = rz } })
+        end
+        local flush = top + iRest[1] - (iDef and iDef.modelz or 0)
+        local f = string.format
+        local sql = ON_TOP_SQL
+            .. spatial.bounds(tonumber(f("%f", x)), tonumber(f("%f", y)), tonumber(f("%f", furniture.ON_TOP_REACH)))
+            .. f(" AND i.z > %f AND IFNULL(i.interior, 0) = %d", (row.z or 0) + 0.1, row.interior or 0)
+            .. f(" AND IFNULL(i.dimension, 0) = %d AND i.id <> %d", row.dimension or 0, held.id)
+        db.query(sql, {}, function(rows)
+            if not isElement(player) or state.held[player] ~= held then
+                return
+            end
+            local lying = {}
+            for _, r in ipairs(rows or {}) do
+                if not furniture.is(r.type_uname) then
+                    lying[#lying + 1] = r
+                end
+            end
+            local z = exports.loot:restPose(held.uname, x, y, top, 0, 0, rz, lying) or flush
+            hands.dropHeld(player, { at = { x = x, y = y, z = z, rz = rz } })
+        end)
     end
 
     local function putInCase(player, cid, held, row)
@@ -68,6 +109,9 @@ return function(ctx)
                 via = "display",
                 character_id = cid,
             })
+            if res and res.code == "EMPTY" and isElement(c.player) and not state.held[c.player] then
+                return hands.pickup(c.player, cid, c.row) -- nothing shown: the case itself
+            end
             if not res or not res.ok then
                 return
             end
@@ -84,15 +128,15 @@ return function(ctx)
                 triggerEvent("itemMoved", c.player, item.id, "container", "held")
                 world.syncPlayer(c.player)
             end)
-        end, { player = player, caseId = row.id, caseUname = row.uname })
+        end, { player = player, caseId = row.id, caseUname = row.uname, row = row })
     end
 
     -- empty hands at a desk or table: the highest item lying on it (same x/y as the furniture, so the nearest item
-    -- is a tie the furniture can win)
-    local function takeFromTop(player, cid, row)
+    -- is a tie the furniture can win), else the furniture itself
+    local function takeFromTop(player, cid, row, ids, radius)
         local f = string.format
-        local sql = "SELECT i.id, i.type_uname AS uname, i.hitpoints AS hp, i.data FROM world_items_pos p "
-            .. "JOIN items i ON i.id = p.item_id WHERE "
+        local sql = "SELECT i.id, i.type_uname AS uname, i.hitpoints AS hp, i.data, i.x, i.y, i.z,"
+            .. " i.interior, i.dimension FROM world_items_pos p JOIN items i ON i.id = p.item_id WHERE "
             .. spatial.bounds(
                 tonumber(f("%f", row.x)),
                 tonumber(f("%f", row.y)),
@@ -101,18 +145,25 @@ return function(ctx)
             .. f(" AND ST_Distance(p.pos, POINT(%f, %f)) <= %f", row.x, row.y, furniture.ON_TOP_REACH)
             .. f(" AND i.z > %f AND IFNULL(i.interior, 0) = %d", (row.z or 0) + 0.1, row.interior or 0)
             .. f(" AND IFNULL(i.dimension, 0) = %d", row.dimension or 0)
+            .. " AND i.id IN ("
+            .. table.concat(ids, ", ")
+            .. ")"
             .. " AND i.type_uname NOT IN ('"
             .. table.concat(furniture.unames(), "', '")
             .. "') ORDER BY i.z DESC LIMIT 1"
         db.one(sql, {}, function(top)
-            if top and isElement(player) and not state.held[player] then
-                hands.pickup(player, cid, top)
+            if not isElement(player) or ctx.charId(player) ~= cid or state.held[player] then
+                return
+            end
+            local target = top or row
+            if world.inPickupReach(player, target, radius, ctx.type(target.uname)) then
+                hands.pickup(player, cid, target)
             end
         end)
     end
 
     -- The interact key on a world item (hands.lua itemPickupRequested). true = handled here.
-    function M.interact(player, cid, held, row)
+    function M.interact(player, cid, held, row, ids, radius)
         if not furniture.is(row.uname) then
             return false
         end
@@ -126,7 +177,7 @@ return function(ctx)
         elseif display then
             takeFromCase(player, cid, row)
         else
-            takeFromTop(player, cid, row)
+            takeFromTop(player, cid, row, ids, radius)
         end
         return true
     end
@@ -134,15 +185,18 @@ return function(ctx)
     -- an item in hand whose nearest world item was not furniture (an item already lying on a table is a tie with
     -- it, or the item looks for targets of its own): the nearest furniture in reach takes it, else the hands are
     -- full (quiet: say nothing)
-    function M.interactNear(player, cid, held, radius, quiet)
-        local x, y = getElementPosition(player)
+    function M.interactNear(player, cid, held, radius, ids, quiet)
+        if #ids == 0 then
+            return not quiet and toast(player, "HANDS_FULL")
+        end
+        local x, y, z = getElementPosition(player)
         local int, dim = getElementInterior(player), getElementDimension(player)
-        local sql = world.findNearestSql(x, y, radius, int, dim, furniture.unames())
+        local sql = world.findNearestSql(x, y, radius, int, dim, furniture.unames(), { z = z, ids = ids })
         db.one(sql, {}, function(row)
             if not isElement(player) or not state.held[player] or state.held[player].id ~= held.id then
                 return
             end
-            if not row then
+            if not row or not world.inPickupReach(player, row, radius, ctx.type(row.uname)) then
                 return not quiet and toast(player, "HANDS_FULL")
             end
             M.interact(player, cid, held, row)

@@ -1,5 +1,5 @@
 <meta>
-    <info author="scavengesurvive-mta" type="script" name="staff" description="Staff commands by level (CEGUI panel and dialogs), reports, bans, whitelist, mute, freeze, spectate, duty" version="0.1.0"/>
+    <info author="scavengesurvive-mta" type="script" name="staff" description="Staff commands by level (CEGUI panel, dialogs and vehicle manager), reports, bans, whitelist, mute, freeze, spectate, duty" version="0.1.0"/>
     <min_mta_version server="1.6.0" client="1.6.0"/>
     <include resource="lib"/>
     <include resource="data"/>
@@ -7,25 +7,24 @@
     <include resource="character"/>
     <include resource="maps"/>
     <include resource="loot"/>
+    <include resource="wind"/>
+    <include resource="toxic"/>
     <include resource="world"/>
     <script src="shared/events.lua" type="shared"/>
     <script src="server/main.lua" type="server"/>
     <script src="client/main.lua" type="client"/>
     <file src="client/dialogs.lua"/>
     <file src="client/panel.lua"/>
+    <file src="client/commands.lua"/>
+    <file src="client/vehicles.lua"/>
     <file src="shared/logic/staff.lua"/>
-    <file src="server/moderation.lua"/>
-    <file src="server/bans.lua"/>
-    <file src="server/reports.lua"/>
-    <file src="server/bugs.lua"/>
-    <file src="server/duty.lua"/>
-    <file src="server/ghosts.lua"/>
-    <file src="server/fields.lua"/>
+    <file src="shared/data/places.lua"/>
     <export function="getLevel" type="server"/>
     <export function="getMotd" type="server"/>
     <export function="isOnDuty" type="server"/>
     <export function="reapplyDutySkin" type="server"/>
     <export function="isFrozen" type="server"/>
+    <export function="getSpectateTarget" type="server"/>
     <export function="notifyStaff" type="server"/>
     <export function="autoBan" type="server"/>
     <export function="isMuted" type="server"/>

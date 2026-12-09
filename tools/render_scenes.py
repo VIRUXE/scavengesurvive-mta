@@ -209,7 +209,7 @@ SCENES = {
         "light": "overcast",
         "ground": "dirt",
         "items": [
-            {"uname": "ScrapMachine", "at": (-3.4, 0, 0), "yaw": 10},
+            {"uname": "ScrapMachine", "at": (-3.4, -0.3, 0), "yaw": 200},
             {"uname": "RefineMachine", "at": (-1.3, 0.2, 0), "yaw": -5},
             {"uname": "WaterMachine", "at": (1.3, 0, 0), "yaw": 185},
             {"uname": "Generator", "at": (3.3, -0.2, 0), "yaw": -20},

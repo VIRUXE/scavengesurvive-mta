@@ -113,7 +113,7 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
       - Equip `CowboyHat` / `ArmyHelmet` / `Mask` / `Bandana` / `Armour`: visible attached on head/face/spine bones with upstream offsets.
       - Body damage protection: Torso damage bleed reduced by 50% when wearing `Armour`; Head shot knockout chance reduced by 60% when wearing a helmet/hat.
     - **Body preview & Gear tiles**:
-      - Press **Tab** / open inventory: left Body Panel shows Health status, individual bodypart wound counts (Head, Torso, Arms, Groin, Legs) in red when injured, Bleeding status, Hunger %, and unconsciousness chance formula.
+      - Press **Tab** / open inventory: left Body Panel shows Health status, individual bodypart wound counts (Head, Torso, Arms, Groin, Legs) in red when injured, Bleeding status, Hunger % and Thirst %, and unconsciousness chance formula.
       - Right side displays 6 Gear Tiles (`HEAD`, `FACE`, `HAND`, `HOLSTER`, `TORSO`, `BACK`). Clicking an equipped tile takes off the item into hands/inventory; clicking an empty tile with matching held item wears it; clicking `BACK` navigates directly to worn bag. Wearable items in inventory also have a `Wear` option.
     - **Safeboxes & Tents as persistent containers**:
       - World safeboxes (`SmallBox`, `MediumBox`, `LargeBox`, `Locker`, `ToolBox`, `Capsule`, `Suitcase`, etc.): Press **F** near a world safebox to open its persistent container dialog; transfer items between hands and box. When empty, `[Pick up container]` option in dialog allows picking up the box into hands.
@@ -135,7 +135,7 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
     - **Defences, Keypads and Plot Poles**:
       - Defences (`LargeFrame`, `Door`, `MetalGate`): Press **F** on an unlocked door/gate to swing it open (+90 deg rotation) with 5-second auto-latch closing.
       - Keypad security: Hold `Keypad` item and press **F** on defence: installs keypad and opens 12-key Keypad UI to set 4-digit code. Interacting with locked defence opens Keypad UI: enter 4-digit code with mouse/numpad, press `>` (Enter); correct code grants access and swings door open for 5 seconds; wrong code plays error sound.
-      - `LockBreaker` & `HackDevice`: Hold `LockBreaker` on locked door -> 10s break action removes lock. Hold `HackDevice` on keypad -> 8s bypass timer swings door open.
+      - `LockBreaker` & `HackDevice`: `LockpickKit` or `LockBreaker` at a locked door -> the pin tumbler minigame; opened, the lock is left whole and its key still fits. `Screwdriver` -> the forcing minigame; the lock never works again. Hold `HackDevice` on keypad -> 8s bypass timer swings door open.
       - `PlotPole`: Placing `PlotPole` creates 20m claimed territory colshape: entering displays `PLOTPOLEENT` action text; leaving displays `PLOTPOLEEXT`.
       - Tweaking (#133, step 36): building a defence or constructing an item on the ground opens the tweak pad.
 22. **Staff & Ops** (#41, #42, #43, #44). Give A level 4 (`UPDATE accounts SET admin_level = 4 WHERE name = 'A'`,
@@ -144,7 +144,7 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
     immunity, the kick request and the MOTD on login still need the second PC). Driving A by script: replies are read
     with `rcon.ps1 chat A`, since screenshots never include the chat box.
     - a. **Boot and gate.** `scripts.log` has no `Access denied` for `staff`; B types `/acmds` and gets MTA's unknown
-      command notice; A's `/acmds` opens the CEGUI list with the Lead, Administrator, Moderator and Game Master groups.
+      command notice; A's `/acmds` opens the command window with the Lead, Administrator, Moderator and Game Master sections.
       B presses P: nothing opens; A presses P: the staff panel lists the same commands; picking `/goto` shows a
       player field with B in the picker, Run with it blank says `Fill in player.`, with B picked it teleports (on
       duty) and the reply shows in the panel's output box; Escape closes the panel.
@@ -278,11 +278,13 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
     - c. **Cooldowns.** `SELECT COUNT(*) FROM vehicle_spawn_state WHERE next_roll_at > NOW()` equals the vehicles rolled
       (6 h ± 33 %). Drive one more than 100 m from its point: within a minute its row has `left_spawn = 1` and its
       point gets a fresh `next_roll_at`.
-    - d. **Loot allowance.** Loot a point empty and stand there: it does not re-roll for its cooldown (60 min ± 50 %),
+    - d. **Loot allowance.** Loot a point empty and stand there: it does not re-roll for its cooldown (360 min ± 50 %),
       and the `[loot] refill` line shows `alive` unchanged (the carried items still count: `items.loot_zone` keeps the
-      zone after pickup). Nothing rolls within 150 m of any player: walk away and back after the cooldown, the point
-      refilled while you were out of range, provided the zone's allowance (`exports.loot:lootAllowances()` through
-      `rcon.ps1 lua`) was above 0.
+      zone after pickup). Every refill tick is followed by `loot.rolled` lines that place the zone allowances at
+      random due points across each zone, wherever the players are, none within 150 m of a player in the overworld
+      (a player in the tutorial or an interior blocks nothing); `exports.loot:lootAllowances()` through `rcon.ps1 lua`
+      reads 0 again right after the tick. An item left on its point has `despawn_at` 1440 minutes after its roll
+      (`loot.point_despawn_minutes`), a corpse's items 120 (`loot.despawn_minutes`).
     - e. **One call per batch** (#78). `rcon.ps1 lua return exports.loot:rollNear(2000, -1500, 600)` with nobody
       near: one `loot_roll` call places the batch, the `ls` row of `world_budget` loses exactly the items created,
       every new bag or safebox has its `containers` row, and
@@ -322,12 +324,13 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
       ground, and the look survives `rr items`.
 31. **Skills** (#93). One client.
     - a. **Gain.** Repair a damaged car at the bonnet with the right tool: green `+Repair` at the bottom centre for
-      5 s. Inventory > `Skills` lists `Repair (Novice)` in yellow; Back returns to the inventory, Close shuts it.
-    - b. **Time.** `/setskill Repair 1`, then repair again: the bar runs 1.5 s instead of 3 s and the list shows
-      `Repair (Master)` in pink. Workbench and ground construction train the skill named after the result's uname:
-      `/setskill <result uname> 1` halves that recipe's hold, and the list shows the item type's name.
-    - c. **Persistence.** Reconnect, or `rr character` (flush on stop): the list is unchanged
-      (`SELECT skills FROM characters WHERE alive = 1`). Die and respawn: `No skills yet`.
+      5 s. A `Repair` row appears bottom right: the name and a thin white bar filled to the skill (the inventory has
+      no `Skills` row any more).
+    - b. **Time.** `/setskill Repair 1`, then repair again: the bar runs 1.5 s instead of 3 s and the HUD's `Repair`
+      bar is full. Workbench and ground construction train the skill named after the result's uname:
+      `/setskill <result uname> 1` halves that recipe's hold, and its bar shows the item type's name.
+    - c. **Persistence.** Reconnect, or `rr character` (flush on stop): the bars are unchanged
+      (`SELECT skills FROM characters WHERE alive = 1`). Die and respawn: no skill bars.
 32. **Treatment, infection and drugs** (#94). a-g one client, h two clients (A treats B). `/additem` gives the
     zeroed data (`Pills (Antibiotics)`, `Injector (Empty)`, a Doctor's Bag without charges); the other pills and
     injections come from loot (`/rollloot` near a loot spot, or a supply crate). The holds need **F** physically held
@@ -342,8 +345,8 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
       (1-2 on yourself); the Doctor's Bag also stops the bleed, gives its drug and shows one charge less.
     - d. **Painkiller.** `/sethp 30` (the screen darkens), use `Pills (Painkiller)`: a 1 s bar, `Taken Painkill`,
       hp +10, the darkness gone while Health Status lists `Painkill` in yellow.
-    - e. **LSD.** Use `Pills (LSD)`: the sky turns to 22:03 with weather 33 and stays there; after 300 s
-      `Lsd has worn off` and the server's weather and clock come back.
+    - e. **LSD.** Use `Pills (LSD)`: the sky turns to 22:03 with weather 21 (extra colours), the grade pulses
+      and the picture tears sideways; after 300 s `Lsd has worn off` and the server's weather and clock come back.
     - f. **Food infection.** Eat a `Meat (Uncooked)`: 70 % of its food, and Health Status lists `Food Infect`; the
       camera wobbles now and then (cooking: step 33). `Pills (Antibiotics)` cures it (and the wound infection half
       the time).
@@ -400,7 +403,7 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
       in the inventory, **F** says `It is empty`); a looted Bottle, Can Drink, Milk Carton or Apple Juice reads
       `(Water 0.4/0.50)`-style with a random level, and a looted Petrol Can `(Petrol 13.2/20.00)` rather than a
       fixed amount. Hold **F** with a filled Bottle: the drinking animation and a 1 s hold bar repeat, the label
-      drops 0.2 L per sip, the hunger bar rises per sip (Milk 2.1, Water 0.5), letting go stops it, and the last sip
+      drops 0.2 L per sip, the thirst bar rises per sip (Water 12, Milk 8 and 4 hunger), letting go stops it, and the last sip
       ends with `It is empty`. Drinking from a Petrol Can lowers food (-8 per sip, as upstream).
     - b. **Carry items and vehicles (#120).** Holding a `Wheel` or `SmallBox`, try to enter any vehicle: entry is
       refused with `Put that down before getting in`; drop it and enter normally.
@@ -414,9 +417,9 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
     - f. **Holster (#123).** Holding a holsterable weapon (`M9Pistol`, `DesertEagle`, `AK47Rifle`), press **Y** to
       holster it with its holster animation (300 ms for thigh pistols, 800 ms for back rifles); hands become empty.
       With empty hands and a holstered weapon, HUD displays `Y Draw weapon` and pressing **Y** equips it.
-36. **Tweaking a built item** (#133, upstream `item-tweak.pwn`). One client; `/additem CrateDoor`, `/additem Screwdriver`,
+36. **Tweaking a built item** (#133, upstream `item-tweak.pwn`). One client; `/additem CrateDoor`,
     `/additem Hammer`, two `/additem RefinedMetal`, four `/additem WoodLog`.
-    - a. Drop the Crate Door, hold the Screwdriver and press **F** on it: after the build hold, `Defence built` and a pad
+    - a. Drop the Crate Door, hold the Hammer, press **F** on it and pick `Build standing up`: after the build hold, `Defence built` and a pad
       of eight buttons appears at the right of the screen (`L`, `R`, `^`, `<`, `>`, `v`, `Edit: [LALT]`, `Done`), a
       yellow arrow lies on the door pointing at its front (the side a Crowbar cannot take it down from), and the help
       tip says to move away from the item and press LALT for the mouse (if `/tooltips` is on).
@@ -604,10 +607,11 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
     - c. A Fire Lighter with no box near still builds a Campfire from three Wood Logs.
 50. **Weapon overheat** (#151, upstream `char/overheat.pwn`). One client, a Rhino (spawn chance 0.01: find one with
     `lua` over `getElementsByType("vehicle")` for model 432, or move a spawned vehicle's row to 432).
-    - a. Get in as the driver: an empty red bar sits low in the middle of the screen. Get out: it goes.
-    - b. Engine on, fire the cannon once: the bar jumps to half and drains over 2 s. Two shots close together:
-      `Overheating!` over the bar. Three within about a second: a small explosion goes off at the tank and the bar
-      starts empty. The Rhino is explosion-proof in GTA, so it survives (upstream's blast does the same).
+    - a. Get in as the driver: the dashboard has a `GUN` temperature gauge beside the fuel gauge and an `OVHT`
+      caption at the end of the row (an APC-30 has neither).
+    - b. Engine on, fire the cannon once: the needle jumps to half and sinks over 2 s. Two shots close together:
+      `OVHT` flashes red. Three within about a second: a small explosion goes off at the tank and the needle
+      starts from cold. The Rhino is explosion-proof in GTA, so it survives (upstream's blast does the same).
     - c. Engine off: firing adds nothing.
 51. **No item actions while unable** (#152, upstream `player/disallow-actions.pwn`). One client.
     - a. Put the hands up (#140). **F** at an item on the floor, the inventory key, a held item's use, a bag on the

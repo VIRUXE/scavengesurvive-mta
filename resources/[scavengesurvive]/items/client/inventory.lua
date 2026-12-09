@@ -11,6 +11,8 @@ return function(ctx)
     local gardening = ctx and ctx.gardening -- shared/logic/gardening.lua: what a bag of Seeds holds
     local liquids = ctx and ctx.liquids -- shared/logic/liquids.lua: "(Water 0.4/0.50)" on liquid containers
     local gas = ctx and ctx.gas -- shared/logic/gas.lua: "(6.3/11 kg)" on a Gas Bottle
+    local masks = ctx and ctx.masks -- shared/logic/masks.lua: "(filter 63%)" on a mask
+    local goggles = ctx and ctx.goggles -- shared/logic/goggles.lua: "(battery 63%)" on goggles
     local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")() -- names in the player's language
     -- lang:begin
     local MESSAGES = {
@@ -30,6 +32,8 @@ return function(ctx)
         GAVE_ITEM = "You handed it over",
         GOT_ITEM = "You were handed an item",
         ATE = "You ate it",
+        NOT_HUNGRY = "You are not hungry",
+        NOT_THIRSTY = "You are not thirsty",
         DB_ERROR = "Server error",
         NOT_OWNER = "Not yours",
         NOT_OWNED = "Not yours",
@@ -76,14 +80,17 @@ return function(ctx)
         GLOVEBOX_SMALL = "Only small items fit in the glovebox",
         TRUNK_SHUT = "Open the trunk first",
         DOORLOCKED = "Door is locked",
-        LOCKUSECROW = "This vehicle is locked, maybe you could break it with a crowbar",
+        LOCKUSECROW = "This vehicle is locked. Pick the lock, or force it with a Screwdriver",
         LOCKCUSTOML = "This vehicle has a custom lock, you need a key to open it",
-        LOCKBREAKNO = "This lock is reinforced, a crowbar will not work",
         LOCKNODOORS = "This vehicle does not have doors to lock",
         LOCKALREADY = "This vehicle already has a lock",
         LOCKCHNDOOR = "A lock and chain only fits a vehicle without doors, use a Locksmith Kit",
-        LOCKCHNOKEY = "That lock and chain has no key. Combine it with a Locksmith Kit.",
-        LOCKCHCUT = "That lock and chain is already cut",
+        LOCKCHNOKEY = "That lock and chain has no key.",
+        LOCKCHNREKEY = "The padlock is locked onto the chain and can't be re-keyed.",
+        LOCKCHN_LOCKED = "Locked with the lock and chain.",
+        LOCKPADNOKEY = "That padlock has no key. Use a Locksmith Kit on it first.",
+        COMBOSHUT = "Open the padlock first: its shackle goes through the chain.",
+        PADLOCK_CODE_SET = "Code set.",
         LOCKVNOLOCK = "This vehicle does not have a lock",
         LOCKKEYNCUT = "This key is not cut for any lock",
         LOCKKEYNFIT = "This key does not fit this lock",
@@ -91,7 +98,31 @@ return function(ctx)
         LOCKED = "Vehicle locked",
         UNLOCKED = "Vehicle unlocked",
         LOCKBROKEN = "Lock broken",
-        DOORARMOURED = "The door is armoured, a crowbar will not work",
+        DOORARMOURED = "The door is armoured: its lock cannot be reached",
+        LOCKBUSTED = "This lock has been forced. It does not lock any more",
+        LOCKBUSTDONE = "Lock forced. It will never lock again",
+        TRUNKBUSTDONE = "Trunk lock forced. The trunk will never lock again",
+        LOCKBUSTNO = "There is nothing here for a Screwdriver to turn",
+        LOCKPICKKEYPAD = "A keypad only yields to an Electronic Lock Pick Kit",
+        LOCKPICKBUSY = "Someone is already working on this lock",
+        LOCKPICKFLAT = "The Electronic Lock Pick Kit is flat: press [F] at a Tool Battery with it in hand",
+        LOCKPICKFULL = "The Electronic Lock Pick Kit is already fully charged",
+        LOCKPICKCHARGED = "Electronic Lock Pick Kit charged",
+        LOCKPICKREACH = "You cannot reach the lock from here",
+        SCREWDRIVERSPENT = "The Screwdriver's tip is twisted off",
+        CONTAINERLOCKED = "It is locked. A Lock Pick Kit opens it, or a Crowbar forces the hasp",
+        CONTAINERLOCKEDHARD = "It is locked, and too well for a Crowbar. It takes a Lock Pick Kit",
+        CONTAINERUNLOCKED = "The lock is off. Open it",
+        NO_KEY = "No key. With a Lock Pick Kit or a Screwdriver in hand, hold the engine key to work on the ignition",
+        IGN_NEED_SCREWDRIVER = "The ignition has been forced: only a Screwdriver turns it now",
+        IGN_SPARK = "The wires spark. Twist them again",
+        IGN_BUSTDONE = "Ignition forced. Any Screwdriver starts it now, and no key ever will",
+        IGN_HOTWIRED = "Hotwired. Twist the wires to start it from now on",
+        IGN_CUTTING = "Cutting a key to the ignition barrel...",
+        KEY_CRAFTED_HOTWIRED = "Key cut. It will not start the engine until the wiring is put back",
+        IGN_RESTORED = "The wiring is back as it was. A key works again",
+        IGN_FUSED = "A fuse blew in this loom. Give it a few minutes",
+        IGN_NEED_COVER = "You need a Screwdriver in hand to pry the column cover off",
         GASB_MOUNTED = "You mounted the gas bottle",
         GASB_REMOVED = "You took the gas bottle off",
         GASB_SLOTFULL = "There is a bottle on that mount already",
@@ -126,23 +157,38 @@ return function(ctx)
         NO_BATTERY_IN = "There is no battery under the bonnet",
         BATTERY_ALREADY = "There is already a battery under the bonnet",
         BONNET_SHUT = "Open the bonnet first",
+        COWL_LOCKED = "The engine cover is locked: unlock the vehicle first",
+        COWL_SHUT = "Open the engine cover first",
         BATTERY_FITTED = "Battery fitted",
+        BATTERY_PLACED = "Battery placed loose: tighten it with a Ratchet",
+        BATTERY_UNBOLTED = "Battery unbolted: the car will not start until you tighten it",
+        BATTERY_TIGHTENED = "Battery tightened",
         STARTER_BAD = "The engine won't turn over: the starter motor is dead",
         STARTER_OK = "The starter motor works, there is nothing to replace",
         STARTER_ENGINE_ON = "Switch the engine off first",
         STARTER_FITTED = "Starter motor replaced",
+        STARTER_PLACED = "Starter motor placed loose: tighten it with a Ratchet",
+        STARTER_REMOVED = "Starter motor taken out",
+        STARTER_IN = "The starter motor is still in",
+        STARTER_UNBOLTED = "Starter motor unbolted: the car will not start until you tighten it",
+        STARTER_TIGHTENED = "Starter motor tightened",
+        TIGHTEN_BATTERY = "Tighten the battery: the car will not start",
+        TIGHTEN_STARTER = "Tighten the starter motor: the car will not start",
+        ENGINE_RATCHET = "You need a Ratchet",
         GRIND_NOBATTERY = "The Angle Grinder needs a charged Tool Battery in your inventory or bag",
         GRIND_NODISC = "The Angle Grinder needs a Grinding Disc in your inventory or bag",
         GRIND_CUT = "The panel's welds are cut through and it comes off",
         KEY_CRAFTED = "Key crafted",
         REFUELLED = "Refuelled",
         REPAIRED = "Vehicle repaired",
-        PART_NOT_HERE = "Stand by that part of an unlocked, parked vehicle with its engine off",
-        PART_SLOT_TAKEN = "There is a part there already. Take it off with a Tyre Wrench first",
+        PART_NOT_HERE = "Stand by the matching part of an unlocked, parked vehicle",
+        PART_SLOT_TAKEN = "There is a part there already. Take it off with a Ratchet first",
         PART_MISSING = "There is no part left there to take off",
-        PART_WRENCH = "Hold a Tyre Wrench to take a body part off",
+        PART_WRENCH = "Hold a Ratchet to take a body part off",
+        PUSH_TOO_HEAVY = "Too heavy to push. A higher Strength skill moves heavier vehicles.",
+        PUSH_HANDBRAKE = "The handbrake is on. Get in and release it first.",
         PART_REMOVED = "Body part taken off",
-        PART_INSTALLED = "Body part fitted loosely, tighten it with a Wrench or it will shake off",
+        PART_INSTALLED = "Body part fitted loosely, tighten it with a Ratchet or it will shake off",
         PART_SECURED = "Body part tightened",
         PART_FAILED = "Could not change the body part, your items are kept",
         TANKFULL = "Tank is full",
@@ -155,10 +201,6 @@ return function(ctx)
         TRAILER_DETACHED = "Trailer detached",
         VEH_FULL_REPAIR = "Vehicle is already fully repaired",
         CONTAINER_NOT_EMPTY = "Container is not empty",
-        TENT_PITCHED = "Pitched tent",
-        TENT_PACKED = "Packed tent",
-        TENT_NOT_EMPTY = "The tent must be empty to pack it away",
-        TENT_PACKING = "Someone is packing this tent",
         PICKED_UP = "Picked up",
         CRAFTED = "Crafted",
         DECONSTRUCTED = "Deconstructed",
@@ -169,11 +211,19 @@ return function(ctx)
         KEYPAD_INSTALLED = "Keypad installed",
         ACCESS_GRANTED = "Access granted",
         WRONG_PASSCODE = "Incorrect passcode",
+        LOCKUP_OPEN = "Unlocked: the lockup's door lets you in now",
         DOOR_OPENED = "Opened",
         DOOR_CLOSED = "Closed",
         DEFENCE_BUILT = "Defence built",
         DEFENCE_REMOVED = "Defence removed",
+        DEFENCE_NO_DROP_SPACE = "No clear space nearby. Make room before removing this defence.",
+        DEFENCE_CHANGED = "The defence changed while you worked on it. Try again.",
+        ITEM_NO_DROP_SPACE = "No clear space to place this item.",
+        ITEM_WALL_BLOCKED = "Blocked by a wall. Move around to reach the item.",
         DEFENCE_FRONT = "You can only remove a defence from the inside",
+        DEFENCE_NOT_OWNER = "Only whoever built this frame can open or close its roof",
+        DEFENCE_ROOF_BELOW = "Open or close the roof from below it",
+        DEFENCE_ADJUST_OWNER = "Only its builder can adjust this",
         DEFNOTMOVAB = "You cannot install a motor on that type of defence",
         DEFINSTMOTO = "Motor installed to defence",
         DEFNEEDMOTO = "You must install a motor before installing a keypad!",
@@ -185,6 +235,14 @@ return function(ctx)
         LOCATORDIS = "Unable to trace the mobile phone",
         LOCATORSYNC = "Locator synced, you can now locate the phone.",
         STUNGUNCHAR = "Stun Gun Charged",
+        MASK_SPENT = "Your mask is used up and falls apart",
+        FILTER_SPENT = "Your mask's filter is spent",
+        FILTER_FITTED = "Fresh filter fitted",
+        FILTER_NO_MASK = "Wear a respirator or a gas mask to fit a filter",
+        GOGGLES_FLAT = "The goggles' battery is flat: use a Tool Battery from your hand to change it",
+        GOGGLES_BATTERY = "Battery changed: the old one is in your hand",
+        GOGGLES_NO_GAIN = "The battery in the goggles holds as much as this one",
+        GOGGLES_TOOL_FLAT = "That Tool Battery is flat",
         STUNGUNOUTC = "Out of charge",
         MOLOPOURBOT = "Fuel poured in bottle",
         FUELNOTPETR = "Fuel can does not contain petrol",
@@ -202,6 +260,7 @@ return function(ctx)
         POTNOACPLNT = "Pot doesn't contain an active plant.",
         POTNOTGROWN = "The plant has not fully grown yet.",
         LOCKERFRONT = "Open the locker from the front, facing its door",
+        BAGSEALED = "Put the bag down to tear it open",
         BODYHARVEST = "The body has already been harvested of the edible (tasty) parts",
         ITEMTWKFINI = "Tweaking finished",
         ITEMTWKMOVE = "Cannot move item with players nearby",
@@ -215,6 +274,7 @@ return function(ctx)
     local SLOT_NAMES = {
         hat = "HEAD",
         mask = "FACE",
+        eyes = "EYES",
         held = "HAND",
         holster = "HOLSTER",
         armour = "TORSO",
@@ -223,17 +283,12 @@ return function(ctx)
     -- lang:end
     local view = "inventory" -- which dialog is up: "inventory", "bag" or "trunk"
     local last = nil -- the last payload, re-rendered when the view switches
-    local charStats = { hp = 100, food = 100, bleed = 0, wounds = 0 }
-    local lastHitPart = nil
+    local charStats = { hp = 100, food = 100, thirst = 100, bleed = 0, wounds = 0 }
 
     addEventHandler("characterStatsSynced", root, function(s)
         if s then
             charStats = s
         end
-    end)
-
-    addEventHandler("woundInflicted", root, function(_, _, bodypart)
-        lastHitPart = bodypart
     end)
 
     addEventHandler("heldItemChanged", root, function()
@@ -259,15 +314,32 @@ return function(ctx)
         if type(code) == "string" then
             ground, passes = code:match("^GRIND_PASS:(%d+):(%d+)$")
         end
+        local combo = type(code) == "string" and code:match("^LOCKCHN_COMBO:(%d%d%d%d)$")
+        local made = type(code) == "string" and code:match("^COMBOCHAIN_MADE:(%d%d%d%d)$")
         local charge = type(code) == "string" and code:match("^BATTERY_LEVEL:(%d+)$")
-        local msg = charge and lang.format("Car Battery: %d%%", tonumber(charge) or 0)
+        local fuseArmed = type(code) == "string" and code:match("^TIMED_FUSE_ARMED:(%d+)$")
+        local fuseHeld = type(code) == "string" and code:match("^TIMED_FUSE_HELD:(%d+)$")
+        local needTool = type(code) == "string" and code:match("^NEEDANOTOOL:(%w+)$")
+        local toolType = needTool and lang.itemType(needTool)
+        local msg = combo and lang.format("Locked. Your combination is %s. Remember it: nothing else opens it.", combo)
+            or made and lang.format("Lock and chain made. Its combination is %s: write it down.", made)
+            or charge and lang.format("Car Battery: %d%%", tonumber(charge) or 0)
+            or fuseArmed and lang.format("Live explosive! Detonates within %d s. Move away.", tonumber(fuseArmed))
+            or fuseHeld and lang.format(
+                "Fuse still burning! Drop it and move away. Detonates within %d s.",
+                tonumber(fuseHeld)
+            )
+            or needTool and lang.format(
+                "You need a %s to continue repairing this vehicle",
+                toolType and toolType.name or needTool
+            )
             or n and lang.format("Transferred %d rounds", tonumber(n) or 0)
             or dist and lang.format("Distance: %.3f", tonumber(dist) or 0) -- upstream DISTANCEVAL
             or ground and lang.format("Grinding: %s of %s passes cut", ground, passes)
             or MESSAGES[code] and lang.text(MESSAGES[code])
             or upstreamLine(code)
             or tostring(code)
-        exports.ui:actionTextShow(msg, 3000)
+        exports.ui:actionTextShow(msg, (combo or made) and 10000 or 3000)
     end)
 
     local function itemType(uname)
@@ -299,16 +371,28 @@ return function(ctx)
             name = small.codeLabel(name, it.data)
         elseif small and it.uname == "StunGun" then
             name = small.stunLabel(name, it.data)
+        elseif small and it.uname == small.LOCKPICK_UNAME then
+            name = small.lockpickLabel(name, it.data)
         elseif small and it.uname == "Battery" then
-            name = small.carBatteryLabel(name, small.carBatteryCharge(it.id, it.data))
+            name = small.carBatteryLabel(
+                name,
+                small.carBatteryCharge(it.id, it.data),
+                small.carBatteryCapacity(it.id, it.data)
+            )
         elseif small and it.uname == "Key" then
             name = small.keyLabel(name, it.data, vehicleTypeByModel)
-        elseif small and it.uname == "WheelLock" then
+        elseif small and (it.uname == "WheelLock" or it.uname == "Padlock") then
             name = small.lockLabel(name, it.data)
+        elseif small and it.uname == "ComboPadlock" then
+            name = small.comboLabel(name, it.data)
         elseif gardening and it.uname == gardening.BAG then
             name = gardening.seedLabel(name, gardening.seedsFor(it.id, it.data))
         elseif gas and it.uname == gas.UNAME then
             name = gas.label(name, it.data)
+        elseif masks and masks.spec(it.uname) then
+            name = masks.label(name, it.uname, it.data, lang.text)
+        elseif goggles and goggles.spec(it.uname) then
+            name = goggles.label(name, it.uname, it.data, lang.text)
         elseif cooking and cooking.isFood(t) then
             name = cooking.label(t, name, it.data)
         elseif liquids and liquids.isContainer(t) then
@@ -320,23 +404,56 @@ return function(ctx)
         return string.format("[%02d]%s", t and t.size or 1, name)
     end
 
-    -- Use acts on an item that is not in hand only for these (server/use.lua, the `fromHand == false` paths): food is
-    -- eaten, Clothes change, a Note is read, a Locator traces, a HerpDerp is played. Everything else (drinks, treatments,
-    -- tools, explosives, the phone) needs to be Equipped first and is used with the interact key, so it gets no Use row.
-    local INVENTORY_USABLE = { Clothes = true, Note = true, Locator = true, HerpDerp = true }
+    -- Only these types and food handle Use from the inventory (server/use.lua).
+    -- Other items are equipped and used with the interact key.
+    local INVENTORY_USABLE = { Clothes = true, Note = true, Locator = true, HerpDerp = true, ComboPadlock = true }
     local function usableFromInventory(uname, t)
         return INVENTORY_USABLE[uname] == true or (t ~= nil and t.category == "food")
     end
 
+    -- the radio resource's device logic, read on first use (radio may start after items): false while unreadable
+    local radioDevices = nil
+    local function radioKindOf(uname)
+        if radioDevices == nil then
+            local f = fileOpen(":radio/shared/logic/devices.lua", true)
+            if not f then
+                return nil
+            end
+            local src = fileRead(f, fileGetSize(f))
+            fileClose(f)
+            local chunk = src and loadstring(src, "=radio/devices.lua")
+            radioDevices = chunk and chunk() or false
+        end
+        return radioDevices and radioDevices.kindOfItem(uname) or nil
+    end
+    local radioOn = {} -- item id -> switched on, for the rows' "Turn on" / "Turn off"
+
+    -- a radio carried in the inventory or the bag: its settings panel and its power switch (radio resource)
+    local function radioActions(it, actions)
+        if view == "trunk" or not radioKindOf(it.uname) then
+            return
+        end
+        local on = radioDevices.data(it.data).on == 1
+        radioOn[tostring(it.id)] = on
+        actions[#actions + 1] = { id = "radio:settings", label = lang.text("Radio settings") }
+        actions[#actions + 1] = { id = "radio:power", label = on and lang.text("Turn off") or lang.text("Turn on") }
+    end
+
     -- "[%02d]%s": the type size then the name, one "<Empty>" per free slot
-    -- side: the side container (trunk, box, crate): Combine only works on the player's own inventory and bag
-    local function rowsFor(list, cap, moveActions, emptyAction, side)
+    -- side: the side container is take-only (a snack machine) or a machine's, where Combine is not offered
+    -- droppable: the inventory list, whose rows offer Drop after Equip and Use as inventory-dialog's did (a container's
+    -- list had Equip / Move to inventory only)
+    local function rowsFor(list, cap, moveActions, emptyAction, side, droppable)
         local rows = {}
         for _, it in ipairs(list or {}) do
             local t = itemType(it.uname)
             local actions = { { id = "take", label = lang.text("Equip") } }
             if usableFromInventory(it.uname, t) then
                 actions[#actions + 1] = { id = "use", label = lang.text("Use") }
+            end
+            radioActions(it, actions)
+            if droppable then
+                actions[#actions + 1] = { id = "drop", label = lang.text("Drop") }
             end
             if (apparel and apparel.isWearable(it.uname)) or it.uname == "Clothes" then
                 actions[#actions + 1] = { id = "wear", label = lang.text("Wear") }
@@ -396,7 +513,7 @@ return function(ctx)
                     and not p.takeOnly
                     and { id = "put_held:trunk", label = lang.format("Store in %s", tname) }
                 or nil
-            rows = rowsFor(p.trunk, p.capacity.trunk, moveActions, emptyAction, true)
+            rows = rowsFor(p.trunk, p.capacity.trunk, moveActions, emptyAction, p.takeOnly or p.machine)
             rows[#rows + 1] = { id = "nav:inventory", label = lang.text("My Inventory") .. " >" }
             if p.bag then
                 rows[#rows + 1] = { id = "nav:bag", label = bname .. " >" }
@@ -436,16 +553,15 @@ return function(ctx)
                     and last.held
                     and { id = "put_held:inventory", label = lang.text("Store in Inventory") }
                 or nil
-            rows = rowsFor(p.inventory, p.capacity.inv, #moveActions > 0 and moveActions or nil, emptyAction)
+            rows = rowsFor(p.inventory, p.capacity.inv, #moveActions > 0 and moveActions or nil, emptyAction, nil, true)
             if p.bag then
                 rows[#rows + 1] = { id = "nav:bag", label = bname .. " >" }
             end
             if p.trunk then
                 rows[#rows + 1] = { id = "nav:trunk", label = tname .. " >" }
             end
-            -- upstream's extra list items (AddInventoryListItem): radio.pwn adds "Radio", skills.pwn "Skills"
-            rows[#rows + 1] = { id = "extra:radio", label = lang.text("Radio") }
-            rows[#rows + 1] = { id = "extra:skills", label = lang.text("Skills") }
+            -- upstream's extra list items (AddInventoryListItem): radio.pwn's "Radio" is gone, a radio is an item
+            -- with its own "Radio settings" now; skills.pwn's "Skills" is the HUD's skill bars (hud/client/main.lua)
         end
         if refresh then
             return exports.ui:listUpdate("inventory", rows, title)
@@ -492,18 +608,17 @@ return function(ctx)
                 local itId = tonumber(string.match(rowId, "^action:pickup_container:(%d+)$"))
                 triggerServerEvent("containerPickupRequested", localPlayer, itId)
                 return exports.ui:listClose()
-            elseif rowId == "extra:radio" then
-                exports.ui:listClose()
-                return exports.chat:radioOpen()
-            elseif rowId == "extra:skills" then
-                exports.ui:listClose()
-                return exports.character:skillsOpen()
             end
             if last then
                 open(last)
             end
         elseif actionId == "take" then
             triggerServerEvent("itemTakeRequested", localPlayer, rowId)
+            quietUntil = getTickCount() + CLOSE_QUIET_MS
+            exports.ui:listClose()
+        elseif actionId == "drop" then
+            -- into the hand, then the drop key's drop (server/containers.lua)
+            triggerServerEvent("itemTakeRequested", localPlayer, rowId, "drop")
             quietUntil = getTickCount() + CLOSE_QUIET_MS
             exports.ui:listClose()
         elseif actionId == "use" then
@@ -526,6 +641,18 @@ return function(ctx)
             triggerServerEvent("itemPutAwayRequested", localPlayer, "inventory")
         elseif actionId == "combine" then
             triggerServerEvent("combineRequested", localPlayer, rowId)
+        elseif actionId == "radio:settings" then
+            exports.ui:listClose()
+            exports.radio:panelOpen("item:" .. tostring(rowId))
+        elseif actionId == "radio:power" then
+            -- the server answers with a refreshed inventory, whose row then reads the other way
+            triggerServerEvent(
+                "radioSettingChanged",
+                localPlayer,
+                "item:" .. tostring(rowId),
+                "on",
+                not radioOn[tostring(rowId)]
+            )
         end
     end)
 
@@ -538,7 +665,8 @@ return function(ctx)
     end
 
     -- Tiles: a title bar on top of a see-through square (the preview model shows through, upstream filled the
-    -- tile 0xFFFFFF08) and a caption below, two columns by three rows to the right of the dialog.
+    -- tile 0xFFFFFF08) and a caption below, two columns by three rows to the right of the dialog, and the goggles'
+    -- tile (the port's own slot) in a third column beside the head and the face.
     local TILE_TITLE_H, TILE_CAPTION_H = 14, 20
     local function getLayout()
         local sw, sh = guiGetScreenSize()
@@ -559,10 +687,17 @@ return function(ctx)
         return {
             { id = "hat", name = SLOT_NAMES.hat, item = gear.hat, col = 0, row = 0 },
             { id = "mask", name = SLOT_NAMES.mask, item = gear.mask, col = 1, row = 0 },
+            { id = "eyes", name = SLOT_NAMES.eyes, item = gear.eyes, col = 2, row = 0 },
             { id = "held", name = SLOT_NAMES.held, item = last.held, col = 0, row = 1 },
             { id = "holster", name = SLOT_NAMES.holster, item = gear.holster, col = 1, row = 1 },
             { id = "armour", name = SLOT_NAMES.armour, item = gear.armour, col = 0, row = 2 },
-            { id = "bag", name = SLOT_NAMES.bag, item = last.capacity and last.capacity.bag, col = 1, row = 2 },
+            {
+                id = "bag",
+                name = SLOT_NAMES.bag,
+                item = (last.capacity and last.capacity.bag) or gear.parachute,
+                col = 1,
+                row = 2,
+            },
         }
     end
 
@@ -584,6 +719,12 @@ return function(ctx)
         if sl.id == "armour" and type(sl.item.data) == "table" and sl.item.data.ap then
             name = string.format("%s (%d)", name, sl.item.data.ap)
         end
+        if sl.id == "mask" and masks then
+            name = masks.label(name, sl.item.uname, sl.item.data, lang.text)
+        end
+        if sl.id == "eyes" and goggles then
+            name = goggles.label(name, sl.item.uname, sl.item.data, lang.text)
+        end
         return string.upper(name)
     end
 
@@ -597,6 +738,12 @@ return function(ctx)
         if infection.wound then
             extra[#extra + 1] = { lang.text("Wound Infect"), tocolor(255, 0, 0, 255) }
         end
+        -- poison from the toxic cloud: its level, amber while it only shows and red once it costs health
+        local toxic = math.floor((tonumber(charStats.toxic) or 0) + 0.5)
+        if toxic >= 1 then
+            local colour = toxic >= 40 and tocolor(255, 0, 0, 255) or tocolor(200, 220, 60, 255)
+            extra[#extra + 1] = { lang.format("Poison: %d%%", toxic), colour }
+        end
         local drugs = type(charStats.drugs) == "table" and charStats.drugs or {}
         -- lang:begin
         for _, name in ipairs({ "Antibiotic", "Painkill", "Lsd", "Air", "Morphine", "Adrenaline", "Heroin" }) do
@@ -605,10 +752,10 @@ return function(ctx)
                 extra[#extra + 1] = { lang.text(name), tocolor(255, 255, 0, 255) }
             end
         end
-        -- seven body parts, bleed and hunger, the status rows and the footer: the panel grows past its usual
+        -- seven body parts, bleed, hunger and thirst, the status rows and the footer: the panel grows past its usual
         -- height when every row would not fit (a stack of drugs dropped the last ones)
         local lineH = 13 * s
-        ph = math.max(ph, 22 * s + (9 + #extra) * lineH + 4 * s + 22 * s)
+        ph = math.max(ph, 22 * s + (10 + #extra) * lineH + 4 * s + 22 * s)
         drawPanel(px, py, pw, ph)
         dxDrawRectangle(px, py, pw, 18 * s, tocolor(50, 50, 50, 255))
         dxDrawText(
@@ -626,21 +773,24 @@ return function(ctx)
 
         local wounds = charStats.wounds or 0
         local bleed = charStats.bleed or 0
-        local food = charStats.food or 100
+        local food, thirst = charStats.food or 100, charStats.thirst or 100
+        -- the wounds the character carries on each body part (upstream GetPlayerWoundsPerBodypart): woundParts
+        -- counts torso, groin, left arm, right arm, left leg, right leg, head
+        local wp = type(charStats.woundParts) == "table" and charStats.woundParts or {}
+        local function on(i)
+            return tonumber(wp[i]) or 0
+        end
         -- lang:begin
         local parts = {
-            { name = "Head", count = (lastHitPart == 9 and 1 or 0) },
-            { name = "Torso", count = (lastHitPart == 3 and wounds or 0) },
-            { name = "Arm R", count = (lastHitPart == 6 and 1 or 0) },
-            { name = "Arm L", count = (lastHitPart == 5 and 1 or 0) },
-            { name = "Groin", count = (lastHitPart == 4 and 1 or 0) },
-            { name = "Leg R", count = (lastHitPart == 8 and 1 or 0) },
-            { name = "Leg L", count = (lastHitPart == 7 and 1 or 0) },
+            { name = "Head", count = on(7) },
+            { name = "Torso", count = on(1) },
+            { name = "Arm R", count = on(4) },
+            { name = "Arm L", count = on(3) },
+            { name = "Groin", count = on(2) },
+            { name = "Leg R", count = on(6) },
+            { name = "Leg L", count = on(5) },
         }
         -- lang:end
-        if wounds > 0 and lastHitPart == nil then
-            parts[2].count = wounds
-        end
 
         local startY = py + 22 * s
         for i, pt in ipairs(parts) do
@@ -663,22 +813,31 @@ return function(ctx)
         local bleeding = string.format("%.2f", bleed) ~= "0.00"
         local bleedCol = bleeding and tocolor(255, 60, 60, 255) or tocolor(50, 220, 50, 255)
         dxDrawText(bleedText, px + 8 * s, statusY, px + pw, statusY + lineH, bleedCol, 0.85 * s, "default-bold")
-        local foodCol = food < 20 and tocolor(255, 60, 60, 255)
-            or (food < 50 and tocolor(255, 200, 50, 255) or tocolor(50, 220, 50, 255))
-        dxDrawText(
+        local function needCol(v)
+            return v < 20 and tocolor(255, 60, 60, 255)
+                or (v < 50 and tocolor(255, 200, 50, 255) or tocolor(50, 220, 50, 255))
+        end
+        local needs = {
             lang.format("Hunger: %d%%", math.floor(food)),
-            px + 8 * s,
-            statusY + lineH,
-            px + pw,
-            statusY + lineH * 2,
-            foodCol,
-            0.85 * s,
-            "default-bold"
-        )
+            lang.format("Thirst: %d%%", math.floor(thirst)),
+        }
+        for i, text in ipairs(needs) do
+            local y = statusY + lineH * i
+            dxDrawText(
+                text,
+                px + 8 * s,
+                y,
+                px + pw,
+                y + lineH,
+                needCol(i == 1 and food or thirst),
+                0.85 * s,
+                "default-bold"
+            )
+        end
 
         local footerY = py + ph - 18 * s
         for i, row in ipairs(extra) do
-            local y = statusY + lineH * (i + 1)
+            local y = statusY + lineH * (i + 2)
             dxDrawText(row[1], px + 8 * s, y, px + pw, y + lineH, row[2], 0.85 * s, "default-bold")
         end
         dxDrawRectangle(px, footerY, pw, 18 * s, tocolor(50, 50, 50, 255))
@@ -786,6 +945,14 @@ return function(ctx)
             end
             view = "inventory"
             last = nil
+        end
+    end)
+
+    -- a restart of items forgets on the server who has a trunk open (the lid could then be shut on a viewer), while
+    -- the list lives in ui and would stay up: it goes with the resource
+    addEventHandler("onClientResourceStop", resourceRoot, function()
+        if last then
+            exports.ui:listClose()
         end
     end)
 end

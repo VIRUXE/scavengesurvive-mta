@@ -9,7 +9,7 @@ Scavenge & Survive is a PvP survival game on a decayed San Andreas, where suppli
 > **New here?** Read [Getting Started](Getting-Started): your first hour, step by step.
 >
 > - [Account & Login](Account-and-Login): registering, passwords, the language window.
-> - [Controls](Controls): the keys (`F` interact, `N` drop, `Y` put away, `H` inventory, `R` reload).
+> - [Controls](Controls): the keys (`F` interact, `N` drop, `Y` put away, `I` inventory, `R` reload).
 > - [HUD](HUD): what the screen shows and what it leaves out.
 > - [FAQ](FAQ): short answers to the questions new players ask.
 >
@@ -19,7 +19,7 @@ Scavenge & Survive is a PvP survival game on a decayed San Andreas, where suppli
 
 The whole of San Andreas is open, divided into seven zones that decide how much loot each region holds; there are no safe areas. See [World & Zones](World-and-Zones) for the zones, the loot and the weather, and [Loot & Respawn](Loot-and-Respawn) for how the world refills.
 
-<a href="https://raw.githubusercontent.com/wiki/VIRUXE/scavengesurvive-mta/images/map/overview.png" target="_blank" rel="noopener noreferrer" title="View full-size map; Ctrl/Cmd-click or middle-click to open in a new tab"><img src="https://raw.githubusercontent.com/wiki/VIRUXE/scavengesurvive-mta/images/map/overview.png" alt="Everything on one map"></a>
+<a href="World-and-Zones#the-map" title="Open the interactive map: every layer, drag and zoom"><img src="images/map/overview.png" alt="Everything on one map"></a>
 
 ## What changed from the original
 
@@ -57,6 +57,7 @@ This is a port of Southclaws' Scavenge & Survive for SA-MP, and the game is the 
 - [Holster](Holster)
 - [Clothes & Hats](Clothes-and-Hats)
 - [Masks](Masks)
+- [Goggles](Goggles)
 - [Armour](Armour)
 - [Aimshout](Aimshout)
 - [Surrender & Disarm](Surrender-and-Disarm)
@@ -76,7 +77,6 @@ This is a port of Southclaws' Scavenge & Survive for SA-MP, and the game is the 
 - [Fireworks](Fireworks)
 - [Defences](Defences)
 - [Keypads](Keypads)
-- [Tent](Tent)
 - [Campfire & BBQ](Campfire-and-BBQ)
 - [Furniture](Furniture)
 - [Parachute](Parachute)
@@ -103,7 +103,7 @@ This is a port of Southclaws' Scavenge & Survive for SA-MP, and the game is the 
 - [Vehicle Armour](Vehicle-Armour)
 - [Driver's Dashboard](Drivers-Dashboard)
 - [Car Batteries & Starters](Car-Batteries-and-Starters)
-- [Bobcat Salvage Parts](Bobcat-Salvage-Parts)
+- [Vehicle Salvage Parts](Vehicle-Salvage-Parts)
 - [Trailers & Towing](Trailers-and-Towing)
 
 ### World

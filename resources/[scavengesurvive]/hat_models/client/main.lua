@@ -1,12 +1,12 @@
 -- Hats cut off skins (hats.lua, written by tools/extract_ped_models.py --hats): static objects under the
--- port's own model ids (tools/port_hats.py, 20001+), textured from the base skin's TXD (#77) and using beanie1.col
+-- port's own model ids (tools/port_hats.py, 20001+), each with its own repainted TXD and using beanie1.col
 -- (copied into hat_models/files/ so no resource reads another's files).
 local loader = loadstring(exports.lib:getModule("model_loader"), "=lib/model_loader.lua")()
 
 local ids = {} -- port model id -> allocated MTA model
 local ldr = loader.new()
 
-addEvent("sampModelsChanged", false)
+addEvent("customModelsChanged", false)
 
 addEventHandler("onClientResourceStart", resourceRoot, function()
     local count, failed = 0, {}
@@ -23,12 +23,12 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
     if #failed > 0 then
         outputDebugString(("hat_models: %d loaded, failed: %s"):format(count, table.concat(failed, ", ")), 2)
     end
-    triggerEvent("sampModelsChanged", root)
+    triggerEvent("customModelsChanged", root)
 end)
 
 addEventHandler("onClientResourceStop", resourceRoot, function()
     ids = {}
-    triggerEvent("sampModelsChanged", root)
+    triggerEvent("customModelsChanged", root)
     ldr.freeAll()
 end)
 

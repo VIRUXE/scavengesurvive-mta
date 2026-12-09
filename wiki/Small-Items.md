@@ -62,7 +62,7 @@ A death leaves a **Torso** (size 6, carried in both hands) where the player fell
 
 ## Camera, Spray Paint and Extinguisher
 
-In your hands these are GTA's own camera (24 shots, no film to reload it with; its zoom is handy for scouting), spray can and fire extinguisher (100 charges each). Spraying a player does nothing to them. See [Firearms](Firearms) for the Camera's row.
+In your hands these are GTA's own camera (24 shots, no film to reload it with; its zoom is handy for scouting), spray can and fire extinguisher (100 charges each). A can keeps the charge it has left and nothing refills it: used up, it shows as Empty and stays in your hand as the item. Spraying a player does nothing to them. See [Firearms](Firearms) for the Camera's row.
 
 ## Christmas Hat
 

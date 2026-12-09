@@ -22,7 +22,7 @@ There are five types. A type only drops while enough players are online, and eac
 
 | Type | Players needed | Interval | Random extra | Contents |
 |:--|--:|--:|--:|:--|
-| Food and Medical | 3 | 15 min | up to 10 min | Tools (wrench, screwdriver, hammer, crowbar), petrol cans, lighters, wood, seeds, tents, plant pots, food and drink, bags and backpacks, medkits, antiseptic bandages, doctor's bags, pills |
+| Food and Medical | 3 | 15 min | up to 10 min | Tools (wrench, screwdriver, hammer, crowbar), petrol cans, lighters, wood, seeds, plant pots, food and drink, bags and backpacks, medkits, antiseptic bandages, doctor's bags, pills |
 | Low Grade Weapons | 4 | 40 min | up to 20 min | Knives, bats, pistols, shotguns, Mac 10, M77-RM rifle and their ammunition |
 | Military Weapons | 6 | 70 min | up to 30 min | Pistols, shotguns, MP5, M16, AK-47, rifles, sniper rifle, RPG, flamer, minigun and heavy ammunition |
 | Industrial Supplies | 5 | 33 min | up to 15 min | Chainsaws, boxes, electronics (car battery, fuse box, sensors, keypad, motor, receiver), metal panels, gates and doors, wood ramps, gas bottles, angle grinder, tool battery, grinding discs |
@@ -51,9 +51,9 @@ A weapons cache is a crate of military gear that appears at once on the ground, 
 - A new cache is made every 25 to 35 minutes while no other cache is active and at least 4 players are online. It never appears within 500 m of a player.
 - The server sends three chat signals, 200 seconds apart:
 
-  > [EBS]: WEAPONS CACHE SIGNAL: BEARING: 142.0DEG DISTANCE: 612.3M
+  > [EBS]: WEAPONS CACHE SIGNAL: BEARING: 142.0DEG DISTANCE: 612.3M FROM: DOHERTY
 
-  The bearing is in degrees clockwise from north, the distance in metres, measured from a reference point that is not named. Use more than one signal to work out where it is.
+  The bearing is in degrees clockwise from north, the distance in metres, measured from a reference point in the area the line names. Use more than one signal to work out where it is, see [Weapons Caches](Weapons-Caches).
 - The crate carries a floating *Weapon Cache* label, holds 22 to 32 items from the Military Weapons table and opens like a supply crate (`F`, 32 slots).
 - Like the supply crate, a cache stays until the next cache replaces it, and the same spot is not used twice within 24 hours.
 
@@ -66,4 +66,4 @@ A weapons cache is a crate of military gear that appears at once on the ground, 
 
 Supply drop landing points (stars) and weapon cache spots (dots).
 
-<a href="https://raw.githubusercontent.com/wiki/VIRUXE/scavengesurvive-mta/images/map/drops.png" target="_blank" rel="noopener noreferrer" title="View full-size map; Ctrl/Cmd-click or middle-click to open in a new tab"><img src="https://raw.githubusercontent.com/wiki/VIRUXE/scavengesurvive-mta/images/map/drops.png" alt="Map"></a>
+<a href="images/map/drops.png" target="_blank" rel="noopener noreferrer" title="View full-size map; Ctrl/Cmd-click or middle-click to open in a new tab"><img src="images/map/drops.png" alt="Map"></a>

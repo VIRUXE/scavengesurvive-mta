@@ -25,4 +25,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Area 69](Area-69), [Code Hunt & Puzzles](Code-Hunt-and-Puzzles), [Scavenge & Survive Reborn](Home), [Inventory](Inventory), [Keypads](Keypads), [Ladders & Ziplines](Ladders-and-Ziplines), [Small Items](Small-Items), [World & Zones](World-and-Zones)
+[Area 69](Area-69), [Code Hunt & Puzzles](Code-Hunt-and-Puzzles), [Getting Started](Getting-Started), [Scavenge & Survive Reborn](Home), [Inventory](Inventory), [Keypads](Keypads), [Ladders & Ziplines](Ladders-and-Ziplines), [Languages](Languages), [Small Items](Small-Items), [World & Zones](World-and-Zones)

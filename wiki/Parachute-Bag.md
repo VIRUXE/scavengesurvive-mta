@@ -32,4 +32,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Combining](Combining), [Containers & Bags](Containers-and-Bags), [Fishing](Fishing), [Parachute](Parachute)
+[Combining](Combining), [Containers & Bags](Containers-and-Bags), [FAQ](FAQ), [Fishing](Fishing), [Parachute](Parachute)

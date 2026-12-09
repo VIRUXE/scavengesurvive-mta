@@ -3,7 +3,7 @@
 
 ![Red Panel](images/items/11713_fireextpanel1.png)
 
-*Use screwdriver with this to construct a permanent wall, or a hammer to construct a permanent floor, hold \[F\] to build.*
+*This item has no use yet, but a Scrap Machine breaks it down into Scrap Metal.*
 
 | Property | Value |
 |:--|:--|

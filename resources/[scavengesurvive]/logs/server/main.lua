@@ -1,7 +1,9 @@
--- Pushes the structured game log to Loki (docs/superpowers/specs/2026-11-04-logging-loki-design.md). Other resources
--- call the `write` export through lib's log module; this resource buffers the lines in memory, groups them per label
--- set and POSTs them to <url>/loki/api/v1/push every flush_ms. A failed push keeps the batch and retries with backoff;
--- the buffer is bounded, the oldest lines go first and the loss is reported once Loki answers again.
+-- Writes the structured game log to MariaDB (table game_log, procedure game_log_write). Other resources call the
+-- `write` export through lib's log module; this resource buffers the lines in memory and writes up to BATCH_SIZE of
+-- them in one procedure call every flush_ms (one commit, not one per line). A failed write keeps the batch and
+-- retries with backoff; the buffer is bounded, the oldest lines go first and the loss is reported once the database
+-- answers again. It uses a connection of its own and never the lib db module's logging, so a database fault cannot
+-- feed lines back into the buffer it is trying to write.
 local function loadFile(path)
     local f = fileOpen(path, true)
     local src = fileRead(f, fileGetSize(f))
@@ -11,6 +13,8 @@ end
 
 local batch = loadFile("shared/logic/batch.lua")
 local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
+local db = loadstring(exports.lib:getModule("db"), "=lib/db.lua")()
+local WRITE_SQL = "CALL game_log_write(?)"
 
 local HEARTBEAT_MS = 60000
 local CLOCK_SYNC_MS = 3600000
@@ -26,6 +30,7 @@ local buf, head, tail = {}, 1, 0
 local dropped = 0
 local inflight = false
 local backoffS = 0
+local failures = 0
 local retryAt = 0
 local outageSince = nil
 local lastReport = -math.huge
@@ -42,17 +47,10 @@ end
 
 local function readConfig()
     cfg = {
-        url = setting("url", ""):gsub("/+$", ""),
-        tenant = setting("tenant", ""),
-        user = setting("user", ""),
-        pass = setting("pass", ""),
-        bearer = setting("bearer", ""),
-        host = setting("host", "mta"),
-        env = setting("env", "dev"),
         flushMs = math.max(200, tonumber(setting("flush_ms", "1000")) or 1000),
         maxLines = math.max(500, tonumber(setting("max_lines", "20000")) or 20000),
+        push = true,
     }
-    cfg.push = cfg.url:find("^https?://") ~= nil
 end
 
 local function syncClock()
@@ -72,7 +70,7 @@ local function enqueue(level, resource, kind, line, meta)
     seq = seq + 1
     tail = tail + 1
     buf[tail] = {
-        ns = batch.timestamp(nowMs(), seq),
+        ms = nowMs(),
         line = line,
         level = level,
         resource = resource,
@@ -114,14 +112,15 @@ end
 
 local flush
 
-local function onResult(entries, info)
-    local verdict = batch.classify(info)
-    if verdict == "ok" then
+-- ok: the procedure answered. Anything else keeps the batch and backs off; there is no "refused" case to drop, a
+-- batch the database cannot take (a bad row) is dropped after it has failed three times so it cannot block the rest.
+local function onResult(entries, ok)
+    if ok then
         local wasDown = outageSince ~= nil
         local outageS = wasDown and math.floor((getTickCount() - outageSince) / 1000) or 0
-        backoffS, retryAt, outageSince = 0, 0, nil
+        backoffS, retryAt, outageSince, failures = 0, 0, nil, 0
         if wasDown then
-            console("push recovered after %d s", outageS)
+            console("write recovered after %d s", outageS)
         end
         if dropped > 0 then
             emit("warn", "system.logDropped", { dropped = dropped, outage_s = outageS })
@@ -132,51 +131,73 @@ local function onResult(entries, info)
         end
         return
     end
-    local status = type(info) == "table" and tonumber(info.statusCode) or 0
-    if verdict == "drop" then
-        console("Loki refused a batch of %d lines (HTTP %d), dropped", #entries, status)
+    failures = failures + 1
+    if failures >= 3 and #entries > 0 then
+        console("a batch of %d lines failed %d times, dropped", #entries, failures)
+        dropped = dropped + #entries
+        failures = 0
         return
     end
     requeue(entries)
     outageSince = outageSince or getTickCount()
-    backoffS = verdict == "config" and batch.BACKOFF_MAX_S or batch.nextBackoff(backoffS)
+    backoffS = batch.nextBackoff(backoffS)
     retryAt = getTickCount() + backoffS * 1000
     if getTickCount() - lastReport >= REPORT_EVERY_MS then
         lastReport = getTickCount()
-        console(
-            "push to %s failed (%s), %d lines queued, retry in %d s",
-            cfg.url,
-            status > 0 and ("HTTP " .. status) or "no connection",
-            count(),
-            backoffS
-        )
+        console("write to game_log failed, %d lines queued, retry in %d s", count(), backoffS)
     end
 end
 
--- force: the final flush on stop, which ignores a request in flight and the backoff
+local function jstr(s)
+    return '"'
+        .. tostring(s):gsub('[%c"\\]', function(c)
+            return c == '"' and '\\"' or c == "\\" and "\\\\" or string.format("\\u%04x", c:byte())
+        end)
+        .. '"'
+end
+
+local function row(e)
+    local m = e.meta or {}
+    local parts = {
+        '"ms":' .. string.format("%d", e.ms),
+        '"level":' .. jstr(e.level),
+        '"resource":' .. jstr(e.resource:sub(1, 32)),
+        '"kind":' .. jstr(e.kind:sub(1, 64)),
+    }
+    for _, key in ipairs({ "account_id", "character_id", "vehicle_id", "item_id" }) do
+        local n = tonumber(m[key])
+        if n then
+            parts[#parts + 1] = '"' .. key .. '":' .. string.format("%d", n)
+        end
+    end
+    parts[#parts + 1] = '"data":' .. e.line
+    return "{" .. table.concat(parts, ",") .. "}"
+end
+
+-- force: the final flush on stop, which ignores a write in flight and the backoff
 function flush(force)
-    if not cfg.push or count() == 0 then
+    if count() == 0 or not db.conn then
         return
     end
     if not force and (inflight or getTickCount() < retryAt) then
         return
     end
     local n = math.min(count(), batch.BATCH_SIZE)
-    local entries = {}
+    local entries, rows = {}, {}
     for i = 1, n do
         entries[i] = buf[head]
+        rows[i] = row(entries[i])
         buf[head] = nil
         head = head + 1
     end
-    local options = batch.pushOptions(cfg, batch.body(entries, cfg))
     inflight = true
-    local sent = fetchRemote(cfg.url .. "/loki/api/v1/push", options, function(_, info)
+    local sent = dbQuery(function(qh)
         inflight = false
-        onResult(entries, info)
-    end)
+        onResult(entries, dbPoll(qh, 0) ~= false)
+    end, {}, db.conn, WRITE_SQL, "[" .. table.concat(rows, ",") .. "]")
     if not sent then
         inflight = false
-        onResult(entries, nil)
+        onResult(entries, false)
     end
 end
 
@@ -250,14 +271,12 @@ end
 addEventHandler("onResourceStart", resourceRoot, function()
     readConfig()
     syncClock()
-    if cfg.push then
-        console("pushing to %s (%s), host %s, env %s", cfg.url, batch.describeAuth(cfg), cfg.host, cfg.env)
-        flushTimer = setTimer(flush, cfg.flushMs, 0)
-    elseif cfg.url ~= "" then
-        console("url %q is not an http(s) URL: nothing is pushed", cfg.url)
+    if db.connect("logs") then
+        console("writing to game_log every %d ms", cfg.flushMs)
     else
-        console("no url set: nothing is pushed (set *logs.url in local.settings.xml)")
+        console("no database connection: lines are buffered and retried")
     end
+    flushTimer = setTimer(flush, cfg.flushMs, 0)
     setTimer(syncClock, CLOCK_SYNC_MS, 0)
     setTimer(heartbeat, HEARTBEAT_MS, 0)
     heartbeat()

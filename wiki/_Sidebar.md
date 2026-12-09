@@ -28,6 +28,8 @@
 - [Holster](Holster)
 - [Clothes & Hats](Clothes-and-Hats)
 - [Masks](Masks)
+- [Goggles](Goggles)
+- [Toxic Cloud](Toxic-Cloud)
 - [Armour](Armour)
 - [Aimshout](Aimshout)
 - [Surrender & Disarm](Surrender-and-Disarm)
@@ -46,7 +48,6 @@
 - [Fireworks](Fireworks)
 - [Defences](Defences)
 - [Keypads](Keypads)
-- [Tent](Tent)
 - [Campfire & BBQ](Campfire-and-BBQ)
 - [Furniture](Furniture)
 - [Parachute](Parachute)
@@ -71,7 +72,7 @@
 - [Vehicle Armour](Vehicle-Armour)
 - [Driver's Dashboard](Drivers-Dashboard)
 - [Car Batteries & Starters](Car-Batteries-and-Starters)
-- [Bobcat Salvage Parts](Bobcat-Salvage-Parts)
+- [Vehicle Salvage Parts](Vehicle-Salvage-Parts)
 - [Trailers & Towing](Trailers-and-Towing)
 
 **World**
@@ -83,3 +84,4 @@
 - [Area 69](Area-69)
 - [Code Hunt & Puzzles](Code-Hunt-and-Puzzles)
 - [Ladders & Ziplines](Ladders-and-Ziplines)
+- [Drive-In Cinema](Drive-In-Cinema)

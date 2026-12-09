@@ -29,4 +29,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Constructing](Constructing), [Food and Drink](Food-and-Drink), [Machines](Machines), [Small Items](Small-Items)
+[Constructing](Constructing), [FAQ](FAQ), [Food & Drink](Food-and-Drink), [Machines](Machines), [Small Items](Small-Items)

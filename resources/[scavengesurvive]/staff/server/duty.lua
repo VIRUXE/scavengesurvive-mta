@@ -5,6 +5,7 @@
 -- flag freezes its stats and makes it immune to all damage (character and weapons check staff.duty) until
 -- character exposes a suspend/resume export.
 local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
+local geom = assert(loadstring(exports.lib:getModule("geom"), "=lib/geom.lua"))()
 return function(ctx)
     local db, logic, state = ctx.db, ctx.logic, ctx.state
     local M = {}
@@ -25,7 +26,9 @@ return function(ctx)
     end
 
     local function setDutyWeather(p, onDuty)
-        triggerClientEvent(p, "dutyWeatherChanged", resourceRoot, onDuty and 0 or exports.world:getWeather())
+        -- a weather the player was given in the /weather window outranks the duty sky
+        local own = exports.world:getPlayerWeather(p)
+        triggerClientEvent(p, "dutyWeatherChanged", resourceRoot, own or (onDuty and 0 or exports.world:getWeather()))
     end
 
     -- Duty staff get clear Los Santos weather locally. Keep it in place when the shared world weather rolls.
@@ -41,15 +44,29 @@ return function(ctx)
         end
     end)
 
-    local function dutyOn(p)
+    -- the server side of going on duty; what the client shows for it is sent by sendDutyView
+    local function dutyState(p)
         local skin = getElementModel(p)
         state.duty[p] = { skin = skin }
         setElementData(p, "staff.duty", true, "broadcast", "deny")
-        setDutyWeather(p, true)
         setElementModel(p, logic.dutySkin(exports.items:isFemaleSkin(skin)))
+        state.nametags[p] = true
+    end
+
+    local function sendDutyView(p)
+        setDutyWeather(p, true)
         setNametags(p, true)
         ctx.ghosts.sendTo(p)
-        ctx.say(p, " >  You are now on duty: immune to all damage, survival stats frozen, name tags on.")
+        ctx.esp.sendTo(p)
+    end
+
+    local function dutyOn(p)
+        dutyState(p)
+        sendDutyView(p)
+        ctx.say(
+            p,
+            " >  You are now on duty: full health, immune to all damage, stats frozen, name tags and city lights on."
+        )
         ctx.msgStaff(1, " >  %s went on duty", getPlayerName(p))
         log.event("staff.dutyChanged", { player = p, on = true })
         ctx.log(p, "duty_on")
@@ -68,6 +85,7 @@ return function(ctx)
         end
         setNametags(p, false)
         ctx.ghosts.hideFor(p)
+        ctx.esp.sendTo(p)
         log.event("staff.dutyChanged", { player = p, on = false, silent = silent == true })
         if not silent then
             ctx.say(p, " >  You are off duty.")
@@ -81,7 +99,7 @@ return function(ctx)
         level = 2,
         playerOnly = true,
         usage = "/duty",
-        help = "Toggle staff duty (immune to all damage, stats frozen, name tags, duty skin)",
+        help = "Toggle staff duty (immune to all damage, stats frozen, name tags, city lights, duty skin)",
         needsDb = false,
         fn = function(p)
             if state.spectating[p] then
@@ -95,8 +113,18 @@ return function(ctx)
         end,
     })
 
+    -- Takes `who` out of their vehicle. A pilot's aircraft in flight stays frozen where it is rather than falling:
+    -- /takeback seats them again and the vehicles resource lets it go once the engine is up.
+    local function vacate(who, veh)
+        if getVehicleOccupant(veh) == who then
+            exports.vehicles:holdAirborneVehicle(veh)
+        end
+        removePedFromVehicle(who)
+    end
+
     local function teleport(who, toX, toY, toZ, interior, dimension, onFoot)
         local veh = getPedOccupiedVehicle(who)
+        ctx.teleportGrace(who)
         setElementInterior(who, interior or 0)
         setElementDimension(who, dimension or 0)
         if veh and getVehicleOccupant(veh) == who and not onFoot then
@@ -105,14 +133,18 @@ return function(ctx)
             setElementPosition(veh, toX, toY, toZ)
         else
             if veh then
-                removePedFromVehicle(who)
+                vacate(who, veh)
             end
             setElementPosition(who, toX, toY, toZ)
         end
     end
 
     local function seatInto(who, veh, seat)
-        removePedFromVehicle(who)
+        ctx.teleportGrace(who)
+        local own = getPedOccupiedVehicle(who)
+        if own then
+            vacate(who, own)
+        end
         setElementInterior(who, getElementInterior(veh))
         setElementDimension(who, getElementDimension(veh))
         warpPedIntoVehicle(who, veh, seat)
@@ -137,11 +169,12 @@ return function(ctx)
         end
     end
 
-    -- Asks `p` whether the vehicle goes along when `who` is driving; fn(withVehicle) runs at once for anyone else.
+    -- Asks `p` whether the vehicle goes along when `who` is driving; fn(withVehicle) runs at once with false for
+    -- anyone else (nothing to take along, so a free seat in the destination vehicle may be used).
     local function askVehicle(p, who, fn)
         local veh = getPedOccupiedVehicle(who)
         if not (veh and getVehicleOccupant(veh) == who) then
-            return fn(true)
+            return fn(false)
         end
         local body = "You are driving. Take your vehicle along?"
         if who ~= p then
@@ -152,12 +185,38 @@ return function(ctx)
         end)
     end
 
-    local function teleportToPlayer(who, target, withVehicle)
+    -- Where someone brought next to a staff member in the air (flying on duty, a helicopter) lands instead of falling
+    -- from there: the first surface (or water) under the spot, LIFT over it. The spot itself when it already has
+    -- ground within NEAR metres under it, or when the server's world cannot tell (lib geom.lua: main world only).
+    local GROUND_NEAR, GROUND_LIFT = 3, 1.0
+    local function landingZ(x, y, z, interior, dimension)
+        if interior ~= 0 or dimension ~= 0 or not geom.ready() or geom.below(x, y, z, 0.5, GROUND_NEAR) then
+            return z
+        end
+        local hz = geom.below(x, y, z, 0.5, z + 100)
+        local wz = geom.water(x, y)
+        -- the surface even when it is a little above the spot: a swimming staff member is just under it, and the sea
+        -- bed below would put the player 40 m down (Kaija, 2026-11-29)
+        if wz and (not hz or wz > hz) then
+            hz = wz
+        end
+        return hz and hz + GROUND_LIFT or z
+    end
+
+    local function teleportToPlayer(who, target, withVehicle, land)
         local x, y, z = getElementPosition(target)
         local _, _, rz = getElementRotation(target)
         local rad = math.rad(rz)
         local tx, ty = x - math.sin(rad) * 1.5, y + math.cos(rad) * 1.5
-        teleport(who, tx, ty, z + 0.5, getElementInterior(target), getElementDimension(target), not withVehicle)
+        local interior, dimension = getElementInterior(target), getElementDimension(target)
+        local tz = z + 0.5
+        if land then
+            tz = landingZ(tx, ty, tz, interior, dimension)
+        end
+        teleport(who, tx, ty, tz, interior, dimension, not withVehicle)
+        local veh = getPedOccupiedVehicle(who)
+        local moved = (withVehicle and veh and getVehicleOccupant(veh) == who) and veh or who
+        setElementVelocity(moved, 0, 0, 0)
     end
 
     -- First empty seat of a vehicle (the driver's seat counts only when nobody is in it), or nil.
@@ -209,9 +268,10 @@ return function(ctx)
 
     ctx.command({
         name = "get",
+        aliases = { "bring" },
         level = 2,
         playerOnly = true,
-        usage = "/get <player>",
+        usage = "/get (or /bring) <player>",
         help = "Teleport a player to you (on duty)",
         needsDb = false,
         fn = function(p, args, lvl)
@@ -232,7 +292,7 @@ return function(ctx)
                 if seat and not withVehicle then
                     seatInto(target, veh, seat)
                 else
-                    teleportToPlayer(target, p, withVehicle)
+                    teleportToPlayer(target, p, withVehicle, true)
                 end
                 ctx.say(p, " >  You have teleported %s", getPlayerName(target))
                 ctx.sayLang(target, "TELEPORTEDY", getPlayerName(p))
@@ -268,7 +328,7 @@ return function(ctx)
                 return ctx.say(p, " >  Nothing to take back.")
             end
             local e = table.remove(list, idx)
-            if e.veh and e.seat and isElement(e.veh) and e.seat > 0 and not getVehicleOccupant(e.veh, e.seat) then
+            if e.veh and e.seat and isElement(e.veh) and not getVehicleOccupant(e.veh, e.seat) then
                 seatInto(e.who, e.veh, e.seat)
             else
                 teleport(e.who, e.x, e.y, e.z, e.interior, e.dimension)
@@ -284,10 +344,9 @@ return function(ctx)
 
     ctx.command({
         name = "gotopos",
-        aliases = { "tp" },
         level = 2,
         playerOnly = true,
-        usage = "/gotopos (or /tp) <x> <y> <z>",
+        usage = "/gotopos <x> <y> <z>",
         help = "Teleport to coordinates (with or without commas)",
         needsDb = false,
         fn = function(p, args, lvl)
@@ -315,25 +374,158 @@ return function(ctx)
         end,
     })
 
-    -- Spectate: camera on the target, the staff member parked frozen and invisible where they stood.
-    local function spectate(p, target)
+    -- /tp: named places (landmarks, game spots, places staff saved; server/places.lua) or coordinates
+    local function coords(place)
+        return string.format("%.1f, %.1f, %.1f", place.x, place.y, place.z)
+    end
+
+    local function goToPlace(p, place)
+        askVehicle(p, p, function(withVehicle)
+            if not isElement(p) then
+                return
+            end
+            remember(p, p)
+            teleport(p, place.x, place.y, place.z, place.interior, place.dimension, not withVehicle)
+            ctx.say(p, " >  Teleported to %s", place.name)
+            ctx.log(p, "tp", nil, nil, place.name .. " (" .. coords(place) .. ")")
+        end)
+    end
+
+    local openPlaces
+
+    -- a saved place goes by its creator or a level 4+ staff member
+    local function deletePlace(p, place, lvl)
+        if place.source ~= "saved" then
+            return ctx.say(p, " >  %s is not a saved place.", place.name)
+        end
+        if place.created_by ~= ctx.accountId(p) and lvl < 4 then
+            return ctx.say(p, " >  Only its creator or level 4 and above can delete %s.", place.name)
+        end
+        ctx.places.delete(place, function(ok)
+            if not ok then
+                return ctx.say(p, " >  Could not delete %s.", place.name)
+            end
+            ctx.say(p, " >  Deleted the saved place %s.", place.name)
+            ctx.log(p, "tpdel", nil, nil, place.name .. " (" .. coords(place) .. ")")
+            if isElement(p) then
+                openPlaces(p, "")
+            end
+        end)
+    end
+
+    function openPlaces(p, query)
+        ctx.openList(p, "tp", "Teleport", ctx.places.rows(), { "Go", "Close" }, function(rowId, actionId)
+            local lvl = ctx.level(p)
+            local place = ctx.places.byKey(rowId)
+            if not place or needsDuty(p, lvl) then
+                return
+            end
+            if actionId == "del" then
+                return deletePlace(p, place, lvl)
+            end
+            ctx.closeList(p)
+            goToPlace(p, place)
+        end, nil, { filter = query or "" })
+    end
+
+    ctx.command({
+        name = "tp",
+        level = 2,
+        playerOnly = true,
+        usage = "/tp [place | x y z | save <name> | del <name>]",
+        help = "Teleport to a named place (a list without arguments) or coordinates; save and delete places (on duty)",
+        needsDb = false,
+        fn = function(p, args, lvl)
+            if needsDuty(p, lvl) then
+                return
+            end
+            if #args == 0 then
+                return openPlaces(p, "")
+            end
+            local rest = table.concat(args, " ", 2)
+            if args[1]:lower() == "save" then
+                if not state.ready then
+                    return ctx.say(p, " >  The database is unavailable; try again shortly.")
+                end
+                return ctx.places.save(p, rest, function(ok, result)
+                    if not isElement(p) then
+                        return
+                    end
+                    if not ok then
+                        local why = {
+                            BAD_NAME = "Give a name of up to 32 characters that is not a number.",
+                            TAKEN = "A place with that name exists already.",
+                        }
+                        return ctx.say(p, " >  Could not save: %s", why[result] or "database error.")
+                    end
+                    ctx.say(p, " >  Saved %s at %s.", result.name, coords(result))
+                    ctx.log(p, "tpsave", nil, nil, result.name .. " (" .. coords(result) .. ")")
+                end)
+            end
+            if args[1]:lower() == "del" then
+                local place, code = ctx.places.find(rest)
+                if not place then
+                    return ctx.say(p, " >  %s saved place '%s'.", code == "AMBIGUOUS" and "More than one" or "No", rest)
+                end
+                return deletePlace(p, place, lvl)
+            end
+            local query = table.concat(args, " ")
+            if not query:find("[^%d%s,%.%-%+]") then
+                local nums = {}
+                for n in query:gmatch("[-+]?%d+%.?%d*") do
+                    nums[#nums + 1] = tonumber(n)
+                end
+                if #nums < 3 then
+                    return ctx.say(p, " >  Usage: /tp <x> <y> <z>")
+                end
+                return goToPlace(p, {
+                    name = string.format("%.1f, %.1f, %.1f", nums[1], nums[2], nums[3]),
+                    x = nums[1],
+                    y = nums[2],
+                    z = nums[3],
+                    interior = getElementInterior(p),
+                    dimension = getElementDimension(p),
+                })
+            end
+            local place, code = ctx.places.find(query)
+            if place then
+                return goToPlace(p, place)
+            end
+            ctx.say(p, " >  %s place matches '%s'.", code == "AMBIGUOUS" and "More than one" or "No", query)
+            openPlaces(p, query)
+        end,
+    })
+
+    -- the staff member parked frozen and invisible where they stood, in the target's world, camera on the target
+    local function park(p, target)
+        setElementFrozen(p, true)
+        setElementAlpha(p, 0)
+        setElementCollisionsEnabled(p, false)
+        setElementDimension(p, getElementDimension(target))
+        setElementInterior(p, getElementInterior(target))
+        setCameraTarget(p, target)
+    end
+
+    -- Spectate: camera on the target, the staff member parked frozen and invisible where they stood. `quiet` leaves
+    -- out the client's banner (a restart handoff: the client asks for it once its staff script runs).
+    local function spectate(p, target, quiet)
         local s = state.spectating[p]
         if not s then
             local x, y, z = getElementPosition(p)
             s = { x = x, y = y, z = z, interior = getElementInterior(p), dimension = getElementDimension(p) }
             state.spectating[p] = s
-            setElementFrozen(p, true)
-            setElementAlpha(p, 0)
-            setElementCollisionsEnabled(p, false)
-            setNametags(p, true)
+            state.nametags[p] = true
+            if not quiet then
+                setNametags(p, true)
+            end
         end
         s.viewFocus = nil
         s.target = target
         s.viewKeys, s.viewInventory, s.viewWeather = nil, nil, nil
-        setElementDimension(p, getElementDimension(target))
-        setElementInterior(p, getElementInterior(target))
-        setCameraTarget(p, target)
-        triggerClientEvent(p, "spectateChanged", p, target)
+        park(p, target)
+        if not quiet then
+            triggerClientEvent(p, "spectateChanged", p, target)
+        end
         triggerClientEvent(target, "spectateViewRequested", resourceRoot)
         ctx.util.log("staff", "info", "%s watches %s", getPlayerName(p), getPlayerName(target))
     end
@@ -489,6 +681,58 @@ return function(ctx)
             end
         end
     end)
+
+    -- A character restart respawns everyone (spawnPlayer, camera back on the player): a watcher is parked again.
+    addEventHandler("characterSpawned", root, function()
+        local s = state.spectating[source]
+        if s and isElement(s.target) then
+            park(source, s.target)
+        end
+    end)
+
+    -- Restart handoff (this resource restarts with character, which every gameplay resource includes): the stop
+    -- still takes everyone off duty and back from spectating, so a staff resource stopped for good leaves nobody
+    -- immune or parked invisible, but first leaves both in the player's own element data, which outlives the
+    -- resource; the start puts them back without a word and the client asks for its side (staffStateRequested).
+    local HANDOFF_KEY, HANDOFF_TTL_S = "staff.handoff", 120
+
+    function M.saveHandoff(p)
+        local s = state.spectating[p]
+        if state.duty[p] or s then
+            local h = { at = getRealTime().timestamp, duty = state.duty[p] ~= nil, target = s and s.target or false }
+            setElementData(p, HANDOFF_KEY, h, false)
+        end
+    end
+
+    function M.takeHandoff(p)
+        local h = getElementData(p, HANDOFF_KEY)
+        if not h then
+            return
+        end
+        removeElementData(p, HANDOFF_KEY)
+        if type(h) ~= "table" or getRealTime().timestamp - (tonumber(h.at) or 0) > HANDOFF_TTL_S then
+            return
+        end
+        if h.duty and not state.duty[p] then
+            dutyState(p)
+            log.event("staff.dutyChanged", { player = p, on = true, restored = true })
+        end
+        if isElement(h.target) and h.target ~= p then
+            spectate(p, h.target, true)
+        end
+    end
+
+    ctx.net.handler("staffStateRequested", function(player)
+        if state.duty[player] then
+            sendDutyView(player)
+        elseif state.nametags[player] then
+            setNametags(player, true)
+        end
+        local s = state.spectating[player]
+        if s and isElement(s.target) then
+            triggerClientEvent(player, "spectateChanged", player, s.target)
+        end
+    end, { rate = 1 })
 
     ctx.command({
         name = "nametags",
@@ -668,26 +912,8 @@ return function(ctx)
         help = "This list",
         needsDb = false,
         fn = function(p, _, lvl)
-            local rows = {
-                {
-                    id = "panel",
-                    label = "P or /staffpanel opens the staff panel with a form per command",
-                    empty = true,
-                },
-            }
-            for _, group in ipairs(logic.commandsFor(ctx.reg, lvl)) do
-                rows[#rows + 1] = {
-                    id = "lvl" .. group.level,
-                    label = string.format("%s (level %d)", group.name, group.level),
-                    empty = true,
-                }
-                for _, c in ipairs(group.commands) do
-                    rows[#rows + 1] = { id = c.name, label = string.format("%s - %s", c.usage, c.help) }
-                end
-            end
-            ctx.openList(p, "acmds", "Staff commands", rows, { "Close", "Close" }, function()
-                ctx.closeList(p)
-            end)
+            -- the client draws the reference window (client/commands.lua) from the panel's command list
+            triggerClientEvent(p, "staffCommandsShown", p, logic.panelCommands(ctx.reg, lvl))
         end,
     })
 
@@ -754,6 +980,134 @@ return function(ctx)
             ctx.say(p, done and " >  Weapons cache placed." or " >  Refused: %s", tostring(why))
             if done then
                 ctx.log(p, "weaponcache", nil, nil, string.format("%.1f, %.1f, %.1f", x, y, z))
+            end
+        end,
+    })
+
+    -- The toxic cloud on demand; the toxic resource owns the mechanics.
+    ctx.command({
+        name = "toxic",
+        level = 4,
+        usage = "/toxic [here|cross [site]|sites|stop]",
+        help = "The toxic cloud: where it is; form one over you, send one over the map or a named offshore site, "
+            .. "list the sites, or end it",
+        needsDb = false,
+        fn = function(p, args)
+            local word = (args[1] or ""):lower()
+            local compass = { "east", "north-east", "north", "north-west", "west", "south-west", "south", "south-east" }
+            if word == "here" or word == "cross" then
+                local x, y, site
+                if word == "here" then
+                    x, y = getElementPosition(p)
+                else
+                    site = args[2] and table.concat(args, " ", 2) or nil
+                end
+                local done, why = exports.toxic:startCloud(x, y, "staff request", site)
+                ctx.say(p, done and " >  A toxic cloud is forming." or " >  Refused: %s", tostring(why))
+                if done then
+                    ctx.log(p, "toxiccloud", nil, nil, site and (word .. " " .. site) or word)
+                end
+            elseif word == "sites" then
+                local maps = getResourceFromName("maps")
+                local ok, sites = false, nil
+                if maps and getResourceState(maps) == "running" then
+                    ok, sites = pcall(function()
+                        return exports.maps:offshoreSites()
+                    end)
+                end
+                if not ok or type(sites) ~= "table" or #sites == 0 then
+                    return ctx.say(p, " >  No offshore sites (maps is not running or has no offshoreSites yet).")
+                end
+                local names = {}
+                for i, s in ipairs(sites) do
+                    names[i] = tostring(s.name)
+                end
+                table.sort(names)
+                -- chat drops long lines: a few names a line
+                for i = 1, #names, 8 do
+                    ctx.say(p, " >  %s", table.concat(names, ", ", i, math.min(i + 7, #names)))
+                end
+            elseif word == "stop" then
+                local done = exports.toxic:stopCloud("staff request")
+                ctx.say(p, done and " >  The toxic cloud is gone." or " >  No toxic cloud is in the air.")
+                if done then
+                    ctx.log(p, "toxiccloud", nil, nil, word)
+                end
+            else
+                local cloud, wait = exports.toxic:cloudStatus()
+                if cloud then
+                    local heading = tonumber(cloud.heading) or 0
+                    local where = compass[math.floor(((heading % 360) + 22.5) / 45) % 8 + 1]
+                    ctx.say(
+                        p,
+                        " >  Toxic cloud head at %.0f, %.0f (radius %d m), moving %s (%.0f deg) at %.1f m/s.",
+                        cloud.x,
+                        cloud.y,
+                        cloud.radius,
+                        where,
+                        heading,
+                        tonumber(cloud.speed) or 0
+                    )
+                    ctx.say(
+                        p,
+                        " >  Target %s, over %s, about %d min left%s. /toxic stop ends it.",
+                        tostring(cloud.target or "-"),
+                        (tonumber(cloud.over) or 1) >= 0.5 and "land" or "sea",
+                        math.ceil((cloud.left_s or 0) / 60),
+                        cloud.ending and " (fading)" or ""
+                    )
+                else
+                    ctx.say(
+                        p,
+                        " >  No toxic cloud; the next may form in %d min. /toxic here|cross [site]|sites",
+                        (wait or 0) / 60
+                    )
+                end
+            end
+        end,
+    })
+
+    -- The wind: where it blows and how hard; pin it for a while or let it drift again. The wind resource owns it.
+    ctx.command({
+        name = "wind",
+        level = 4,
+        usage = "/wind [<heading 0-360> <strength 0-1.5> [minutes] | auto]",
+        help = "The wind: show it; pin it (heading it blows towards, strength, minutes) or let it drift again",
+        needsDb = false,
+        fn = function(p, args)
+            local word = (args[1] or ""):lower()
+            if word == "auto" then
+                local done = exports.wind:clearWind()
+                ctx.say(p, done and " >  The wind drifts on its own again." or " >  The wind was not pinned.")
+                if done then
+                    ctx.log(p, "wind", nil, nil, "auto")
+                end
+            elseif word ~= "" then
+                local heading, strength = tonumber(args[1]), tonumber(args[2])
+                if not heading or not strength or heading < 0 or heading > 360 or strength < 0 or strength > 1.5 then
+                    return ctx.say(p, " >  Usage: /wind [<heading 0-360> <strength 0-1.5> [minutes] | auto]")
+                end
+                local done, why = exports.wind:setWind(heading, strength, tonumber(args[3]))
+                ctx.say(p, done and " >  The wind is pinned." or " >  Refused: %s", tostring(why))
+                if done then
+                    ctx.log(p, "wind", nil, nil, string.format("%.0f %.2f %s", heading, strength, args[3] or ""))
+                end
+            else
+                local heading, strength, pinned = exports.wind:getWind()
+                if not heading then
+                    return ctx.say(p, " >  The wind is not running.")
+                end
+                local names =
+                    { "east", "north-east", "north", "north-west", "west", "south-west", "south", "south-east" }
+                local where = names[math.floor(((heading % 360) + 22.5) / 45) % 8 + 1]
+                ctx.say(
+                    p,
+                    " >  The wind blows towards %s (%.0f deg) at strength %.2f%s. /wind <heading> <strength> | auto",
+                    where,
+                    heading,
+                    strength,
+                    pinned and ", pinned" or ""
+                )
             end
         end,
     })

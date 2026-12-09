@@ -21,7 +21,7 @@ To take something off, click its tile in the inventory. It goes into your hands,
 
 ## Hats and helmets
 
-There are 24 wearable hats and helmets. All go on the head slot and can be worn on any skin. Fifteen are ordinary hats; nine are headgear taken from the clothes of GTA's own characters (sheriff, firefighter, pilot, biker, ...), which exist as hats you can pick up and wear on any other skin.
+There are 29 wearable hats and helmets. All go on the head slot and can be worn on any skin. Twenty are ordinary hats; nine are headgear taken from the clothes of GTA's own characters (sheriff, firefighter, pilot, biker, ...), which exist as hats you can pick up and wear on any other skin.
 
 | | Hat | Size | Found |
 |:--|:--|--:|:--|
@@ -40,6 +40,11 @@ There are 24 wearable hats and helmets. All go on the head slot and can be worn 
 | ![](images/items/19553_strawhat1.png) | Straw Hat | 1 | loot |
 | ![](images/items/19528_witcheshat1.png) | Witches Hat | 1 | loot |
 | ![](images/items/19558_pizzahat1.png) | Pizza Hat | 1 | loot |
+| ![](images/items/18645_motorcyclehelmet1.png) | Flamed Helmet | 1 | civilian loot, civilian vehicles |
+| ![](images/items/18976_motorcyclehelmet2.png) | Motocross Helmet | 1 | civilian loot, civilian vehicles |
+| ![](images/items/18977_motorcyclehelmet3.png) | Red Motorcycle Helmet | 1 | civilian loot, civilian vehicles |
+| ![](images/items/18978_motorcyclehelmet4.png) | White Motorcycle Helmet | 1 | civilian loot, civilian vehicles |
+| ![](images/items/18979_motorcyclehelmet5.png) | Purple Motorcycle Helmet | 1 | civilian loot, civilian vehicles |
 | ![](images/items/20001_csher_hat.png) | Sheriff's Hat | 1 | police loot, police vehicles |
 | ![](images/items/20002_lafd1_hat.png) | Fire Helmet | 1 | industrial loot, industrial vehicles |
 | ![](images/items/20003_hmogar_hat.png) | Gardener's Hat | 1 | civilian loot |
@@ -86,6 +91,6 @@ A Clothes item holds a skin (a set of clothes). Using one changes your character
 
 You can only use Clothes of your own gender (`Male ...` or `Female ...` in the item name; the name also shows the type, such as Civilian, Cop or Military). Your skin is saved with your character.
 
-The server has 29 sets of clothes (15 male, 14 female): several civilian looks plus Mechanic, Biker, Cop, Military, S.W.A.T., Triad, Country, Indian, Business and a few rare ones. A new character spawns in one of them, picked at random between male and female and weighted towards the civilian looks, so the rarer ones (S.W.A.T., Military, Business) seldom appear. Every skin wears hats, masks, Armour and bags correctly.
+Every human character in GTA San Andreas is a set of clothes, 310 in all (227 male, 83 female), CJ included. Most are civilians; the rest are Criminal, Cop, Medic, Firefighter, Military, S.W.A.T., Mechanic, Biker, Country, Indian, Business and the gangs (Grove Street, Ballas, Vagos, Aztecas, Rifa, Da Nang, Triad, Mafia). A new character spawns in one of them, picked at random between male and female and weighted towards the civilians: criminals turn up half as often, gang members, cops, medics and firefighters about a third as often, and the story characters (CJ, Sweet, Big Smoke, Tenpenny, Catalina and the rest, each labelled by the side they are on) only now and then. Every skin wears hats, masks, Armour and bags fitted to its own body.
 
-Clothes items also turn up as loot. Each one holds one of these 29 sets, chosen when it is created. When you die, a Clothes item holding the skin you died in lies next to your body, so a killer can take your look. See also [Item Catalogue](Item-Catalogue).
+Clothes items also turn up as loot. Each one holds one of these sets, chosen when it is created. When you die, a Clothes item holding the skin you died in lies next to your body, so a killer can take your look. See also [Item Catalogue](Item-Catalogue).

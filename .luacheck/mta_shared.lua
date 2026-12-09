@@ -15,7 +15,7 @@ return { read_globals = {
     "toJSON", "fromJSON", "split", "gettok", "utf8", "getPlayerName", "getPlayerSerial", "getPlayerIP",
     "getPlayerPing", "getPedWeapon", "getPedTotalAmmo", "getPedAmmoInClip", "getPedOccupiedVehicle", "isPedDead",
     "getPedArmor", "setPedArmor", "setPedAnimation", "getElementVelocity", "setElementVelocity", "getElementParent",
-    "getElementChildren", "fileOpen", "fileRead", "fileClose", "fileGetSize", "fileExists", "get", "set",
+    "getElementChildren", "fileOpen", "fileRead", "fileClose", "fileGetSize", "fileExists", "fileCreate", "get", "set",
     "createBlip", "createMarker", "createPickup", "getElementByID", "setElementID", "getElementID", "getElementAlpha",
     "setElementAlpha", "setElementFrozen", "isElementFrozen", "setElementCollisionsEnabled", "getElementBoundingBox",
     "getPlayerFromName", "getElementsWithinRange", "getRootElement", "getPedSkin", "setPedSkin", "getPlayerCount",

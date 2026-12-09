@@ -8,13 +8,15 @@ local log = assert(loadstring(exports.lib:getModule("log"), "=lib/log.lua"))()
 db.connect("building")
 
 local function loadModule(path)
-    local f = fileOpen(path, true)
+    local f = assert(fileOpen(path, true), "building: cannot open " .. path)
     local src = fileRead(f, fileGetSize(f))
     fileClose(f)
     return assert(loadstring(src, "=building/" .. path))()
 end
 
 local defences = loadModule("shared/logic/defences.lua")
+local collisionModels = loadModule("server/defence_collision_models.lua")
+local touchesDefence = loadModule("server/defence_collision.lua")(collisionModels)
 local plotPoleColshapes = {} -- itemId -> colshape
 local activeBreaks = {} -- player -> timer
 local movingDefences = {} -- itemId -> timer
@@ -25,8 +27,35 @@ local passFails = {} -- player -> fail count
 local lastPassEntry = {} -- player -> timestamp (tick count)
 local keypadTries = {} -- player -> { defence id, wrong codes since the last right one }
 
-local DEFENCE_ROW = "SELECT id, type_uname, data, x, y, z, rz, interior, dimension FROM items "
+local DEFENCE_ROW = "SELECT id, type_uname, data, x, y, z, rz, ground_nx, ground_ny, interior, dimension FROM items "
     .. "WHERE id = ? AND container_id IS NULL AND holder_char_id IS NULL"
+
+local geom = assert(loadstring(exports.lib:getModule("geom"), "=lib/geom.lua"))()
+
+-- A defence lying flat (built so, or opened by a Motor) lies on the slope under it, as a dropped item does: the
+-- ground's normal goes into the built state as gnx / gny, which the items client tilts it by. The row's own
+-- ground_nx / ground_ny cannot carry it: the items_ground_reset trigger clears them whenever the row's z moves, which
+-- standing a defence up and every Motor toggle do. Main world only (the server's own world, lib geom.lua), only when
+-- that ground is within reach of where the panel lies (not a built floor under it); a standing defence keeps none.
+-- A face steeper than 45 degrees is not ground a panel lies on but the edge of a wall, kerb or skirting the probe
+-- grazed (a sheet opened against a room's wall leaned at 45 degrees while the cap clamped that edge): it lies level.
+local TILT_MAX = math.sin(math.rad(45))
+local function setGroundTilt(st, x, y, z, int, dim)
+    st.gnx, st.gny = nil, nil
+    if st.pose ~= "horizontal" or (int or 0) ~= 0 or (dim or 0) ~= 0 then
+        return st
+    end
+    local gz, nx, ny = geom.below(x, y, z, 1.0, 2.5)
+    if not gz or math.abs(gz - z) > 0.6 or nx * nx + ny * ny < 0.0025 then
+        return st
+    end
+    if nx * nx + ny * ny > TILT_MAX * TILT_MAX then
+        return st
+    end
+    st.gnx = math.floor(nx * 10000 + 0.5) / 10000
+    st.gny = math.floor(ny * 10000 + 0.5) / 10000
+    return st
+end
 
 local function charId(player)
     return exports.character:getCharacterId(player)
@@ -70,6 +99,7 @@ local function cancelBreak(player)
         killTimer(activeBreaks[player])
         if isElement(player) then
             setPedAnimation(player)
+            triggerClientEvent(player, "itemHoldTargetsCleared", player)
         end
     end
     activeBreaks[player] = nil
@@ -125,11 +155,13 @@ local tweak = loadModule("server/tweak.lua")({
     db = db,
     net = net,
     util = util,
+    log = log,
     defences = defences,
     tweak = loadModule("shared/logic/tweak.lua"),
     decodeData = decodeData,
     toast = toast,
     DEFENCE_ROW = DEFENCE_ROW,
+    touchesDefence = touchesDefence,
 })
 
 local function isPasscodeUnset(passcode)
@@ -157,9 +189,35 @@ local function isPlayerNearDefence(player, row, maxDist)
     return true
 end
 
-local function holdDefenceAction(player, row, tool, label, ms, finish)
+-- How far a player's chest (px, py, pz + 0.5) is from a built defence: to the nearest point of its model's bounds
+-- (a Rusty Corrugated Metal sheet is 3.8 m wide, its middle may be 3 m from a player standing against its end),
+-- never more than the distance from the player to its origin. The object's rotation is ZXY, as in
+-- defence_collision.lua; a lying defence's ground tilt is left out.
+local function defenceDistance(row, t, st, px, py, pz)
+    local centre = getDistanceBetweenPoints3D(px, py, pz, row.x, row.y, row.z)
+    local shape = t and collisionModels[t.model]
+    if not shape or not st then
+        return centre
+    end
+    local ax, ay, az = math.rad(st.rx or 0), math.rad(st.ry or 0), math.rad(row.rz or 0)
+    local sx, cx, sy, cy, sz, cz = math.sin(ax), math.cos(ax), math.sin(ay), math.cos(ay), math.sin(az), math.cos(az)
+    local dx, dy, dz = px - row.x, py - row.y, pz + 0.5 - row.z
+    local x1, y1 = dx * cz + dy * sz, -dx * sz + dy * cz
+    local y2, z2 = y1 * cx + dz * sx, -y1 * sx + dz * cx
+    local mx, my, mz = x1 * cy - z2 * sy, y2, x1 * sy + z2 * cy
+    local b = shape.bounds
+    local ex = math.max(b[1] - mx, mx - b[4], 0)
+    local ey = math.max(b[2] - my, my - b[5], 0)
+    local ez = math.max(b[3] - mz, mz - b[6], 0)
+    return math.min(centre, math.sqrt(ex * ex + ey * ey + ez * ez))
+end
+
+-- distance(player): how far the player is from the defence when the hold ends (the Crowbar's defenceDistance);
+-- without it the distance to the row's origin
+local function holdDefenceAction(player, row, tool, label, ms, finish, distance)
     cancelBreak(player)
     triggerClientEvent(player, "vehicleHoldStarted", player, label, ms)
+    triggerClientEvent(player, "itemHoldTargetsShown", player, { row.id }, ms) -- the defence stays outlined
     setPedAnimation(player, "COP_AMBIENT", "COPBROWSE_LOOP", -1, true, false, false, false)
     activeBreaks[player] = setTimer(function(pl, itemId, x, y, z)
         activeBreaks[pl] = nil
@@ -171,7 +229,8 @@ local function holdDefenceAction(player, row, tool, label, ms, finish)
             return
         end
         local px, py, pz = getElementPosition(pl)
-        if getDistanceBetweenPoints3D(px, py, pz, x, y, z) > 3.5 then
+        local far = distance and distance(pl) or getDistanceBetweenPoints3D(px, py, pz, x, y, z)
+        if far > 3.5 then
             return
         end
         db.one(DEFENCE_ROW, { itemId }, function(cur, c)
@@ -218,7 +277,7 @@ local function moveDefence(itemId, player)
 
             -- otherwise toggle pose vertical<->horizontal
             local newX, newY, newZ, newRz, newSt = defences.toggle(t.defence, st, row.x, row.y, row.z, row.rz)
-            d.defence = newSt
+            d.defence = setGroundTilt(newSt, newX, newY, newZ, itemInt, itemDim)
             db.exec(
                 "UPDATE items SET x = ?, y = ?, z = ?, rz = ?, data = ? WHERE id = ? AND x IS NOT NULL",
                 { newX, newY, newZ, newRz, encodeData(d), row.id },
@@ -235,21 +294,68 @@ end
 
 -- upstream largeframe.pwn: the covering goes on or comes off; it is part of the built state, so it stays across a
 -- restart (upstream's OnDefenceLoad) and goes with the defence when a Crowbar takes it down
-local function toggleCovering(itemId)
-    db.one(DEFENCE_ROW, { itemId }, function(row)
+-- Only its builder, from below the roof (defences.coveringAccess); the row is read again so the owner is current, and
+-- a frame with no owner yet (built before owners were stored) becomes the user's.
+local function toggleCovering(itemId, player, cid)
+    db.one(DEFENCE_ROW, { itemId }, function(row, c)
         local d = row and decodeData(row.data)
         local st = d and defences.state(d)
-        if not st then
+        if not st or not isElement(c.player) then
             return
         end
+        local _, _, pz = getElementPosition(c.player)
+        local ok, code = defences.coveringAccess(st, c.cid, pz, row.z)
+        if not ok then
+            log.event("building.coverDenied", defenceLine(row, { player = c.player, code = code }))
+            return toast(c.player, code)
+        end
         d.defence = defences.toggleCovering(st)
+        local claimed = d.defence.owner == nil
+        d.defence.owner = d.defence.owner or c.cid
         db.exec("UPDATE items SET data = ? WHERE id = ?", { encodeData(d), row.id }, function()
             exports.items:resendWorldItem(row.id)
+            local fields = { player = c.player, covered = d.defence.covered == true, claimed = claimed or nil }
+            log.event("building.covered", defenceLine(row, fields))
         end)
-    end)
+    end, { player = player, cid = cid })
 end
 
-local function handleDefenceInteract(player, row)
+local function staffOnDuty(player)
+    local res = getResourceFromName("staff")
+    return res and getResourceState(res) == "running" and exports.staff:isOnDuty(player) == true
+end
+
+-- Nothing is done to a defence through a wall (user decision 2026-11-30): no takedown, no Motor or Keypad fitted, no
+-- keypad used. A Crowbar reaches a panel sunk a little behind a surface (items' client check), which also let it
+-- work through a whole wall from the room behind the panel's back. A wall here is a surface seen from both ends
+-- of the line from the player's chest to the panel, WALL_THICK or more apart (a house wall's two faces are 15 cm
+-- apart); a panel sunk into one face, or behind a window's single collision plane, is not behind a wall. Main
+-- world only, and never when the server's world is not loaded.
+local WALL_THICK = 0.08
+local function behindWall(player, row)
+    if (row.interior or 0) ~= 0 or (row.dimension or 0) ~= 0 or not geom.ready() then
+        return false
+    end
+    local px, py, pz = getElementPosition(player)
+    local sz = pz + 0.5
+    for _, height in ipairs({ 0.15, 0.6 }) do
+        local tz = row.z + height
+        local ax, ay, az = geom.ray(px, py, sz, row.x, row.y, tz)
+        if not ax then
+            return false
+        end
+        local bx, by, bz = geom.ray(row.x, row.y, tz, px, py, sz)
+        if not bx or getDistanceBetweenPoints3D(ax, ay, az, bx, by, bz) < WALL_THICK then
+            return false
+        end
+    end
+    return true
+end
+
+-- mode "door" (the engine-bay key, E) moves a defence with a motor, behind its keypad's code; "use" (the interact key,
+-- F) fits a Motor or a Keypad from behind and puts a Large Frame's covering on or takes it off
+local function handleDefenceInteract(player, row, mode)
+    local door = mode == "door"
     local cid = charId(player)
     if not cid then
         return
@@ -264,6 +370,10 @@ local function handleDefenceInteract(player, row)
         return
     end
 
+    if behindWall(player, row) then
+        return toast(player, "ITEM_WALL_BLOCKED")
+    end
+
     local held = exports.items:getHeld(player)
     local tool = held and held.uname
 
@@ -271,7 +381,7 @@ local function handleDefenceInteract(player, row)
     local isBehind = defences.isBehind(t.defence, row.rz, row.x, row.y, px, py, st.pose)
 
     -- 1. Installing a Motor: works only from the back side
-    if tool == "Motor" and isBehind then
+    if not door and tool == "Motor" and isBehind then
         if not t.defence.movable then
             return toast(player, "DEFNOTMOVAB")
         end
@@ -302,7 +412,7 @@ local function handleDefenceInteract(player, row)
     end
 
     -- 2. Installing a Keypad or AdvancedKeypad: works only from the back side
-    if (tool == "Keypad" or tool == "AdvancedKeypad") and isBehind then
+    if not door and (tool == "Keypad" or tool == "AdvancedKeypad") and isBehind then
         if not st.motor then
             return toast(player, "DEFNEEDMOTO")
         end
@@ -336,16 +446,33 @@ local function handleDefenceInteract(player, row)
         return
     end
 
-    -- 3. Interacting (empty hand / any other item, or Motor/Keypad from front)
-    if defences.isCoverable(row.type_uname or row.uname) then
-        toggleCovering(row.id)
+    -- 3. Interacting (empty hand / any other item, or Motor/Keypad from front): F works the covering, E the door
+    if not door then
+        if defences.isCoverable(row.type_uname or row.uname) then
+            toggleCovering(row.id, player, cid)
+        end
+        return
     end
     if not st.motor then
         -- Without a motor, interacting does nothing beyond upstream (no swing)
         return
     end
 
-    if st.keypad then
+    if st.keypad and staffOnDuty(player) then
+        -- staff on duty open a keypad's defence without its code (and never set one on a keypad that has none);
+        -- every such opening is a staff_actions row
+        log.event("building.keypadBypassed", defenceLine(row, { player = player }))
+        pcall(function()
+            exports.staff:logAction(
+                getPlayerName(player),
+                "defence_open",
+                tostring(row.type_uname or row.uname),
+                string.format("id=%s pos=%.1f,%.1f,%.1f", tostring(row.id), row.x or 0, row.y or 0, row.z or 0)
+            )
+        end)
+        toast(player, "DEFMOVINGIT")
+        moveDefence(row.id, player)
+    elseif st.keypad then
         if isPasscodeUnset(st.passcode) then
             -- keypad installed and no passcode set (nil, "", "0000", or 0) -> setup UI
             pendingSetup[player] = row.id
@@ -365,8 +492,14 @@ end
 -- Makes a lying item a built defence (upstream ConvertItemToDefenceItem): the pose's rotation and height, no despawn
 -- timer, no longer a loot spawn's item; done(x, y, z, rz, data) once the row is written
 local function activateDefence(row, t, pose, done, player)
-    local x, y, z, rz, st = defences.build(t.defence, pose, row.x, row.y, row.z, row.rz, t.rotz)
+    local x, y, z, rz, st = defences.build(t.defence, pose, row.x, row.y, row.z, row.rz)
+    st = setGroundTilt(st, x, y, z, row.interior, row.dimension)
+    if tweak.blocked(player, row, touchesDefence(row, t.model, st, x, y, z, rz), "ITEMTWKBLOC") then
+        return
+    end
     local d = decodeData(row.data)
+    -- the builder's character: only they work a Large Frame's covering (defences.coveringAccess)
+    st.owner = player and isElement(player) and charId(player) or nil
     d.defence = st
     local sql = "UPDATE items SET x = ?, y = ?, z = ?, rz = ?, data = ?, despawn_at = NULL, loot_spawn_id = NULL "
         .. "WHERE id = ? AND x IS NOT NULL"
@@ -380,13 +513,13 @@ local function activateDefence(row, t, pose, done, player)
 end
 
 -- Building and taking down defences (upstream StartBuildingDefence and the crowbar in _InteractDefenceWithItem).
--- Reached from items' interact key with a Hammer, Screwdriver or Crowbar in hand next to a defence item. Both re-check
--- the tool, the distance and the row when the hold ends, so walking off or swapping tools cancels.
-function buildDefence(player, itemId)
+-- A build comes from the interaction chooser's "Build standing up" / "Build lying flat" entries with a Hammer in hand
+-- (defenceBuildRequested), a takedown from items' interact key with a Crowbar. Both re-check the tool, the distance
+-- and the row when the hold ends, so walking off or swapping tools cancels.
+function buildDefence(player, itemId, pose)
     local tool = heldUname(player)
-    local pose = defences.TOOL_POSE[tool]
     itemId = tonumber(itemId)
-    if not charId(player) or not pose or not itemId then
+    if not charId(player) or tool ~= defences.BUILD_TOOL or not defences.POSES[pose] or not itemId then
         return
     end
     db.one(DEFENCE_ROW, { itemId }, function(row, c)
@@ -447,9 +580,108 @@ function tweakItem(player, itemId, pose)
     return true
 end
 
+-- The nudge pad again on a defence that already stands (not upstream, where a defence built off the mark was taken
+-- down and built again): the interaction chooser's "Adjust" entry with a Hammer in hand. Only the character that
+-- built it (state.owner) or staff on duty: anyone else could walk somebody's wall aside, so a defence from before
+-- owners were stored is nobody's to adjust. The pad starts from where the defence stands now.
+local function adjustDefence(player, itemId)
+    itemId = tonumber(itemId)
+    local cid = charId(player)
+    if not cid or heldUname(player) ~= defences.BUILD_TOOL or not itemId or tweak.isTweaking(player) then
+        return
+    end
+    db.one(DEFENCE_ROW, { itemId }, function(row, c)
+        if not row or not isElement(c.player) then
+            return
+        end
+        local t = exports.data:itemType(row.type_uname)
+        local st = t and t.defence and defences.state(decodeData(row.data))
+        if not st or not isPlayerNearDefence(c.player, row, 10.0) then
+            return
+        end
+        local px, py, pz = getElementPosition(c.player)
+        local code
+        if defenceDistance(row, t, st, px, py, pz) > 3.0 then
+            return
+        elseif behindWall(c.player, row) then
+            code = "ITEM_WALL_BLOCKED"
+        elseif movingDefences[row.id] then
+            code = "DEFMOVINGIT"
+        elseif tonumber(st.owner) ~= c.cid and not staffOnDuty(c.player) then
+            code = "DEFENCE_ADJUST_OWNER"
+        end
+        log.event("building.adjusted", defenceLine(row, { player = c.player, ok = code == nil, code = code }))
+        if code then
+            return toast(c.player, code)
+        end
+        tweak.start(c.player, row, true)
+    end, { player = player, cid = cid })
+end
+
 function finishTweak(player)
     return tweak.commit(player)
 end
+
+-- A completed crowbar action asks the existing client drop search for a clear spot; in the main world the server
+-- also checks it against walls in its own world (lib geom.lua). Never fall back to the old wall position if the
+-- search fails or the client disappears.
+local removalSpots = {}
+local function clearRemovalSpot(player)
+    local pending = removalSpots[player]
+    if pending and isTimer(pending.timer) then
+        killTimer(pending.timer)
+    end
+    removalSpots[player] = nil
+    return pending
+end
+addEventHandler("onPlayerQuit", root, function()
+    clearRemovalSpot(source)
+end)
+net.handler("defenceRemovalSpotChosen", function(player, id, x, y, z, nx, ny)
+    local pending = clearRemovalSpot(player)
+    if not pending or id ~= pending.id then
+        return
+    end
+    local px, py, pz = getElementPosition(player)
+    if
+        type(x) ~= "number"
+        or type(y) ~= "number"
+        or x ~= x
+        or y ~= y
+        or type(z) ~= "number"
+        or not (z >= pz - 4 and z <= pz + 2)
+        or type(nx) ~= "number"
+        or type(ny) ~= "number"
+        or nx ~= nx
+        or ny ~= ny
+        or nx * nx + ny * ny > 1.001
+        or (x - px) ^ 2 + (y - py) ^ 2 < 0.4
+        or (x - px) ^ 2 + (y - py) ^ 2 > 6.6
+    then
+        return toast(player, "DEFENCE_NO_DROP_SPACE")
+    end
+    local row = pending.row
+    if
+        not charId(player)
+        or heldUname(player) ~= "Crowbar"
+        or getElementInterior(player) ~= (row.interior or 0)
+        or getElementDimension(player) ~= (row.dimension or 0)
+        or pending.distance(player) > 3
+    then
+        return
+    end
+    -- a wall between the player's chest and the spot at ground height, low and a little higher (items' drop check)
+    local sz, gz = pz + 0.5, pz - 0.9
+    if
+        (row.interior or 0) == 0
+        and (row.dimension or 0) == 0
+        and geom.clear(px, py, sz, x, y, gz + 0.15) == false
+        and geom.clear(px, py, sz, x, y, gz + 0.6) == false
+    then
+        return toast(player, "DEFENCE_NO_DROP_SPACE")
+    end
+    pending.finish(x, y, z, nx, ny)
+end, { rate = 5 })
 
 function removeDefence(player, itemId)
     itemId = tonumber(itemId)
@@ -466,12 +698,25 @@ function removeDefence(player, itemId)
         if not (t and t.defence and st) then
             return
         end
-        local px, py, pz = getElementPosition(c.player)
-        if getDistanceBetweenPoints3D(px, py, pz, row.x, row.y, row.z) > 3.0 then
+        local px, py = getElementPosition(c.player)
+        local function distance(pl)
+            local x, y, z = getElementPosition(pl)
+            return defenceDistance(row, t, st, x, y, z)
+        end
+        if distance(c.player) > 3.0 then
             return
         end
         if not defences.isBehind(t.defence, row.rz, row.x, row.y, px, py, st.pose) then
             return toast(c.player, "DEFENCE_FRONT")
+        end
+        -- nothing is taken down through a wall, whoever built it (user decision 2026-11-30)
+        if behindWall(c.player, row) then
+            log.event(
+                "building.removed",
+                defenceLine(row, { player = c.player, ok = false, code = "ITEM_WALL_BLOCKED" }),
+                "warn"
+            )
+            return toast(c.player, "ITEM_WALL_BLOCKED")
         end
         local ms = exports.character:skillTimeModifier(c.player, defences.REMOVE_MS, "Construction")
         local label = lang.formatFor(c.player, "Removing %s", lang.itemName(t.uname, c.player))
@@ -485,25 +730,76 @@ function removeDefence(player, itemId)
                 killTimer(movingDefences[cur.id])
                 movingDefences[cur.id] = nil
             end
-            local x, y, z, rz = defences.unbuild(t.defence, curSt, cur.x, cur.y, cur.z, cur.rz, t.rotz)
-            curData.defence = nil
-            curData.keypad = nil
-            curData.passcode = nil
-            db.exec(
-                "UPDATE items SET x = ?, y = ?, z = ?, rz = ?, data = ? WHERE id = ? AND x IS NOT NULL",
-                { x, y, z, rz, encodeData(curData), cur.id },
-                function()
-                    exports.items:resendWorldItem(cur.id)
+            clearRemovalSpot(pl)
+            local pending = { id = cur.id, row = cur, distance = distance }
+            removalSpots[pl] = pending
+            pending.timer = setTimer(function()
+                if removalSpots[pl] == pending then
+                    clearRemovalSpot(pl)
                     if isElement(pl) then
-                        toast(pl, "DEFENCE_REMOVED")
+                        toast(pl, "DEFENCE_NO_DROP_SPACE")
                     end
                 end
+            end, 3000, 1)
+            local _, _, _, rz = defences.unbuild(t.defence, curSt, cur.x, cur.y, cur.z, cur.rz)
+            pending.finish = function(x, y, z, nx, ny)
+                curData.defence = nil
+                curData.keypad = nil
+                curData.passcode = nil
+                -- Compare the original row so a concurrent move/removal cannot overwrite a newer state. x, y, z are
+                -- 32-bit FLOAT columns: an exact = never matches the value read back, so they compare within 1 cm.
+                db.exec(
+                    "UPDATE items SET x = ?, y = ?, z = ?, rz = ?, ground_nx = ?, ground_ny = ?, data = ? WHERE id = ? "
+                        .. "AND ABS(x - ?) < 0.01 AND ABS(y - ?) < 0.01 AND ABS(z - ?) < 0.01 AND data = ? "
+                        .. "AND holder_char_id IS NULL AND container_id IS NULL",
+                    { x, y, z, rz, nx, ny, encodeData(curData), cur.id, cur.x, cur.y, cur.z, cur.data },
+                    function(ok, _, affected)
+                        if not ok or affected ~= 1 then
+                            if isElement(pl) then
+                                toast(pl, "DEFENCE_CHANGED")
+                            end
+                            log.event(
+                                "building.removed",
+                                defenceLine(
+                                    cur,
+                                    { player = pl, ok = false, code = ok and "DEFENCE_CHANGED" or "DB_ERROR" }
+                                ),
+                                "warn"
+                            )
+                            return
+                        end
+                        exports.items:resendWorldItem(cur.id)
+                        if isElement(pl) then
+                            toast(pl, "DEFENCE_REMOVED")
+                        end
+                        log.event(
+                            "building.removed",
+                            defenceLine(cur, { player = pl, rz = cur.rz, drop_x = x, drop_y = y, drop_z = z })
+                        )
+                    end
+                )
+            end
+            triggerClientEvent(
+                pl,
+                "itemDropSpotRequested",
+                pl,
+                cur.id,
+                false,
+                { uname = cur.type_uname, rest = exports.loot:restData(cur.type_uname), rz = rz }
             )
-            -- upstream's [CROWBAR] line, kept so a wrongly broken base can be put back
-            log.event("building.removed", defenceLine(cur, { player = pl, rz = cur.rz }))
-        end)
+        end, distance)
     end, { player = player })
 end
+
+-- the interaction chooser's build entries (items' interactionActions with a Hammer in hand): pose is "vertical"
+-- (standing up) or "horizontal" (lying flat)
+net.handler("defenceBuildRequested", function(player, itemId, pose)
+    buildDefence(player, itemId, pose)
+end, { rate = 3 })
+
+net.handler("defenceAdjustRequested", function(player, itemId)
+    adjustDefence(player, itemId)
+end, { rate = 3 })
 
 net.handler("buildingInteractRequested", function(player, itemId)
     local cid = charId(player)
@@ -719,8 +1015,8 @@ function isInsideAnyPlotPole(x, y)
     return false
 end
 
-function interactDefence(player, row)
-    return handleDefenceInteract(player, row)
+function interactDefence(player, row, mode)
+    return handleDefenceInteract(player, row, mode)
 end
 
 util.log("building", "info", "building system initialized")

@@ -3,7 +3,7 @@
 
 ![Metal Panel](images/items/19843_metalpanel1.png)
 
-*Use screwdriver with this to construct a permanent wall, or a hammer to construct a permanent floor, hold \[F\] to build.*
+*Used for crafting.*
 
 Other items called Metal Panel: [Metal Panel (`MetPanel`)](Metal-Panel-MetPanel).
 
@@ -29,6 +29,7 @@ Not found as loot.
 **Used in**
 
 - [Locker](Locker) (2 used up)
+- [Antenna Mast](Antenna-Mast) (1 used up)
 - [Gas Cylinder](Gas-Cylinder) (1 used up)
 
 ## Scrap

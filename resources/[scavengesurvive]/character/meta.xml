@@ -15,39 +15,46 @@
     <script src="client/travel.lua" type="client"/>
     <script src="client/poses.lua" type="client"/>
     <script src="client/blood.lua" type="client"/>
-    <file src="shared/logic/survival.lua"/>
-    <file src="shared/logic/spawnpoints.lua"/>
-    <file src="shared/logic/combatlog.lua"/>
-    <file src="shared/logic/drop.lua"/>
-    <file src="shared/logic/skills.lua"/>
+    <script src="client/hunger.lua" type="client"/>
+    <file src="client/hunger.fx"/>
+    <file src="files/growl.ogg"/>
+    <file src="files/thirst_swallow1.wav"/>
+    <file src="files/thirst_swallow2.wav"/>
+    <file src="files/thirst_smack.wav"/>
+    <file src="files/thirst_throat.wav"/>
+    <file src="files/poses.ifp"/>
     <file src="shared/logic/medical.lua"/>
+    <file src="shared/logic/hunger.lua"/>
+    <file src="shared/logic/wounds.lua"/>
     <file src="shared/logic/travel.lua"/>
-    <file src="shared/logic/bodies.lua"/>
-    <file src="server/travel.lua"/>
     <file src="shared/logic/poses.lua"/>
-    <file src="server/poses.lua"/>
     <file src="shared/logic/bleeding.lua"/>
-    <file src="server/blood.lua"/>
+    <file src="shared/logic/drop.lua"/>
     <export function="getCharacterId" type="server"/>
     <export function="restartCharacter" type="server"/>
     <export function="getPlayerByCharacterId" type="server"/>
+    <export function="getAliveSeconds" type="server"/>
     <export function="getInventoryContainerId" type="server"/>
     <export function="getStats" type="server"/>
     <export function="modifyStat" type="server"/>
     <export function="killCharacter" type="server"/>
+    <export function="addToxic" type="server"/>
+    <export function="getToxic" type="server"/>
     <export function="gainSkill" type="server"/>
     <export function="setSkill" type="server"/>
     <export function="getSkill" type="server"/>
     <export function="skillTimeModifier" type="server"/>
-    <export function="skillsOpen" type="client"/>
+    <export function="skillRows" type="client"/>
     <export function="treatPlayer" type="server"/>
     <export function="setInfection" type="server"/>
     <export function="applyDrug" type="server"/>
     <export function="hasDrug" type="server"/>
     <export function="treatmentHold" type="server"/>
     <export function="medicalLootData" type="server"/>
+    <export function="medicalChoices" type="server"/>
     <export function="medicalLabel" type="client"/>
     <export function="applyWound" type="server"/>
+    <export function="healCharacter" type="server"/>
     <export function="knockOutPlayer" type="server"/>
     <export function="wakeUpPlayer" type="server"/>
     <export function="isKnockedOut" type="server"/>

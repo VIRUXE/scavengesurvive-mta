@@ -559,30 +559,126 @@ return function(ctx)
         end,
     })
 
-    -- Not upstream (its level5.pwn /health only set the caller's own hp); restores hp to full and stops the bleeding
-    -- on the caller or a named player. Food is left alone.
+    -- Not upstream (its level5.pwn /health only set the caller's own hp); restores hp to full, stops the bleeding and
+    -- removes every wound and the wound infection and wakes a knockout, on the caller or a named player. Food is left
+    -- alone.
     ctx.command({
         name = "heal",
         level = 3,
         usage = "/heal [player]",
-        help = "Restore a player's health and stop their bleeding",
+        help = "Restore a player's health, stop their bleeding, remove their wounds and wake them from a knockout",
         needsDb = false,
         fn = function(p, args)
             local target = args[1] and ctx.target(p, args[1], true) or (not args[1] and p)
             if not target or not isElement(target) then
                 return
             end
-            local st = exports.character:getStats(target)
-            if not st then
+            local wounds = exports.character:healCharacter(target)
+            if not wounds then
                 return ctx.say(p, " >  %s has no living character.", getPlayerName(target))
             end
-            exports.character:modifyStat(target, "bleed", -st.bleed)
-            exports.character:modifyStat(target, "hp", 100 - st.hp)
-            ctx.say(p, " >  Healed %s", getPlayerName(target))
+            ctx.say(p, " >  Healed %s (%d wounds removed)", getPlayerName(target), wounds)
             if target ~= p then
                 ctx.say(target, " >  You were healed by staff.")
             end
             ctx.log(p, "heal", getPlayerName(target), ctx.accountId(target))
+        end,
+    })
+
+    -- Not upstream: set the food (/hunger) or thirst bar to 0-100 on the caller or a named player. Lowering it on an
+    -- on-duty player is refused by character's modifyStat, the same as any harm while on duty.
+    for _, c in ipairs({ { name = "hunger", stat = "food" }, { name = "thirst", stat = "thirst" } }) do
+        ctx.command({
+            name = c.name,
+            level = 3,
+            usage = "/" .. c.name .. " <0-100> [player]",
+            help = "Set a player's " .. c.stat .. " (100 is full)",
+            needsDb = false,
+            fn = function(p, args)
+                local v = tonumber(args[1])
+                if not v or v < 0 or v > 100 then
+                    return ctx.say(p, " >  Usage: /%s <0-100> [player]", c.name)
+                end
+                local target = args[2] and ctx.target(p, args[2], true) or (not args[2] and p)
+                if not target or not isElement(target) then
+                    return
+                end
+                local st = exports.character:getStats(target)
+                if not st then
+                    return ctx.say(p, " >  %s has no living character.", getPlayerName(target))
+                end
+                local now = exports.character:modifyStat(target, c.stat, v - st[c.stat])
+                ctx.say(
+                    p,
+                    " >  %s: %s set to %d",
+                    getPlayerName(target),
+                    c.stat,
+                    math.floor((tonumber(now) or v) + 0.5)
+                )
+                ctx.log(p, c.name, getPlayerName(target), ctx.accountId(target), tostring(v))
+            end,
+        })
+    end
+
+    -- Not upstream: deletes one world vehicle with its trunk, the only way a sunk one goes (vehicles/server/ground).
+    -- The world is blacked out for everyone but staff on duty (world/client/blackout.lua); this lights the city for the
+    -- caller only, off duty too, to look at something, until they toggle it again or reconnect.
+    local litFor = {}
+    ctx.command({
+        name = "lights",
+        level = 1,
+        playerOnly = true,
+        usage = "/lights",
+        help = "Toggle the city lights for yourself (the world is blacked out)",
+        needsDb = false,
+        fn = function(p)
+            litFor[p] = not litFor[p] or nil
+            triggerClientEvent(p, "playerBlackoutChanged", p, not litFor[p])
+            ctx.say(p, " >  City lights %s for you.", litFor[p] and "on" or "off")
+        end,
+    })
+    addEventHandler("onPlayerQuit", root, function()
+        litFor[source] = nil
+    end)
+
+    -- By database id (the on-duty ESP label shows it), else the one the caller sits in, else the nearest within 10 m.
+    ctx.command({
+        name = "delveh",
+        aliases = { "dv" },
+        level = 3,
+        usage = "/delveh [vehicle id]",
+        help = "Delete a vehicle (by id, the one you are in, or the nearest)",
+        needsDb = false,
+        fn = function(p, args)
+            local veh
+            if args[1] then
+                local id = tonumber(args[1])
+                veh = id and exports.vehicles:getVehicleById(id)
+                if not veh then
+                    return ctx.say(p, " >  No vehicle with id %s.", args[1])
+                end
+            elseif isElement(p) then
+                veh = getPedOccupiedVehicle(p)
+                if not veh then
+                    local x, y, z = getElementPosition(p)
+                    local best = 10
+                    for _, v in ipairs(getElementsWithinRange(x, y, z, best, "vehicle")) do
+                        local d = getDistanceBetweenPoints3D(x, y, z, getElementPosition(v))
+                        if d <= best and getElementDimension(v) == getElementDimension(p) then
+                            veh, best = v, d
+                        end
+                    end
+                end
+            end
+            if not veh then
+                return ctx.say(p, " >  Usage: /delveh [vehicle id] (or stand within 10 m of one)")
+            end
+            local id, name = exports.vehicles:deleteVehicle(veh, isElement(p) and p or nil)
+            if not id then
+                return ctx.say(p, " >  That vehicle is not a world vehicle.")
+            end
+            ctx.say(p, " >  Deleted %s #%d", name, id)
+            ctx.log(p, "delveh", nil, nil, string.format("%s #%d", name, id))
         end,
     })
 

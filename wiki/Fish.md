@@ -3,7 +3,7 @@
 
 ![Fish](images/items/19630_fish1.png)
 
-*FOOD ITEM.*
+*Cook and eat this for food value.*
 
 | Property | Value |
 |:--|:--|
@@ -19,8 +19,8 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 0.1 % |
-| Vehicle trunks, civilian | The trunks of 31 vehicle types (BF Injection, Blista Compact, Bloodring Banger, Clover, Comet and 26 more) | 0.1 % |
+| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 0.2 % |
+| Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 0.1 % |
 
 ## Crafting
 
@@ -32,4 +32,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Fishing](Fishing), [Food and Drink](Food-and-Drink)
+[FAQ](FAQ), [Fishing](Fishing), [Food & Drink](Food-and-Drink)

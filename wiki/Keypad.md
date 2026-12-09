@@ -3,7 +3,7 @@
 
 ![Keypad](images/items/19273_keypadnondynamic.png)
 
-*Hold \[F\] with this while at a constructed defence to turn it into a key-code protected door.*
+*Press \[F\] with this at the back of a constructed defence with a Motor installed to turn it into a key-code protected door.*
 
 | Property | Value |
 |:--|:--|
@@ -15,9 +15,9 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 1.3 % |
-| Vehicle trunks, industrial | The trunks of 14 vehicle types (Articulated, Baggage, Bobcat, Boxville, Coastguard and 9 more) | 1.2 % |
-| Supply drop "Industrial Supplies" | 36 drop points | 2.1 % |
+| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 2.3 % |
+| Vehicle trunks, industrial | The trunks of 39 vehicle types (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A and 34 more) | 1.1 % |
+| Supply drop "Industrial Supplies" | 36 drop points | 2.0 % |
 
 ## Crafting
 
@@ -31,4 +31,4 @@ Worth 1 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Defences](Defences), [Houses & Trailers](Houses-and-Trailers), [Keypads](Keypads), [Repairing & Locks](Repairing-and-Locks), [Workbench](Workbench)
+[Defences](Defences), [Getting Started](Getting-Started), [Houses & Trailers](Houses-and-Trailers), [Keypads](Keypads), [Repairing & Locks](Repairing-and-Locks), [Trailers & Towing](Trailers-and-Towing), [Workbench](Workbench)

@@ -16,7 +16,7 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 0.2 % |
+| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 0.4 % |
 
 ## Crafting
 
@@ -28,4 +28,4 @@ Worth 6 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Area 69](Area-69), [Fuel](Fuel), [Inventory](Inventory), [Machines](Machines), [Tools](Tools), [Vehicle Armour](Vehicle-Armour)
+[Area 69](Area-69), [Drive-In Cinema](Drive-In-Cinema), [Fuel](Fuel), [Inventory](Inventory), [Machines](Machines), [Radio](Radio), [Tools](Tools), [Trailers & Towing](Trailers-and-Towing), [Vehicle Armour](Vehicle-Armour)

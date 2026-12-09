@@ -30,4 +30,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Constructing](Constructing), [Machines](Machines), [World & Zones](World-and-Zones)
+[Constructing](Constructing), [FAQ](FAQ), [Machines](Machines), [World & Zones](World-and-Zones)

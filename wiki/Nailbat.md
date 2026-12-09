@@ -3,7 +3,7 @@
 
 ![Nailbat](images/items/2045_cj_bbat_nails.png)
 
-*This item has no use yet.*
+*This is a blunt melee weapon, useful for knocking players out.*
 
 | Property | Value |
 |:--|:--|
@@ -14,9 +14,7 @@
 
 ## Where to find it
 
-| Source | Where | Share of the table |
-|:--|:--|--:|
-| World loot, survivor | 825 spawn points: 227 in San Fierro, 225 in Los Santos, 113 in Las Venturas, 85 in Red County, 77 in Flint County, 66 in Bone County, 32 in Tierra Robada; also the trunks of 9 vehicle types (APC-30, Bandito, Doomride, Freeway, Roadpain and 4 more) | <0.1 % |
+Not found as loot.
 
 ## Crafting
 

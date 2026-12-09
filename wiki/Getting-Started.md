@@ -6,29 +6,40 @@ Your first hour on Scavenge & Survive, step by step. You have one character, eve
 
 Connect with the nickname you want to keep: your account *is* your nickname (1 to 22 characters). A window first asks for your **language**; pick one of the ten and press **Continue**. Then *Register For A New Account* asks for a password of 4 to 32 characters. **Accept** creates the account, logs you in and shows the welcome text, whose button counts down from 10 before you can close it. Next time the same name asks for the password: five wrong tries disconnect you for 10 minutes. See [Account & Login](Account-and-Login).
 
-![Register dialog](images/screens/auth-dialog-register.jpg)
+![Register dialog](images/auth-dialog-register.jpg)
+
+### The tutorial room
+
+A new account starts in a private, light-grey training room with tools, spare wheels, a Petrol Can and a damaged Bobcat. Follow the on-screen checklist and arrow to repair and drive it.
+
+First, a row of callouts points at the HUD one at a time: health and the weapon icon, the thirst and hunger [bars](HUD) above health, the key list, the [watch](Watch), the chat box, the radio, and finally `/help`. The chat callout explains that you start in global chat, that `/l` talks only to players within 40 m and `/r` goes out over a radio you carry, and that `/g`, `/l` or `/r` typed alone changes where `T` talks. The radio callout says radio chat needs a radio with a Tool Battery switched on, and that `R` or `/radio` opens it to tune. See [Chat](Chat) and [Radio](Radio).
+
+- **Refuel.** With the Petrol Can in hand, stand on the Bobcat's left side just behind the driver's door and ahead of the rear wheel. Face and look at the marked fuel cap, then hold `F` and stay still.
+- **Start the engine.** Pick up the Screwdriver, get into the driver's seat with `F`, then hold `Y`. Choose to hotwire the Bobcat or force its ignition barrel and follow the minigame prompts. Either success cranks the engine. To start again, hold `Y` with the Screwdriver in a forced barrel. For a hotwired Bobcat, hold `Y` to twist the wires and retry if they only spark. If you're still holding the Screwdriver, choose **Twist the wires to start** from the menu.
+
+Drive forward with `W` to finish, then type `/tutorial` to leave. See [Repairing & Locks](Repairing-and-Locks) for the controls and minigames you'll use on other vehicles.
 
 ## 2. You wake up on a beach
 
 Your character spawns at one of 14 spots at the water's edge, in random clothes. Your very first character has 90 health, 80 hunger and a **Combat Knife** in its hands; every character you make after a death starts with 100 health, 40 hunger and an **Antiseptic Bandage** instead. There is no bag, no map and nothing else: all you have is what you find. See [Death](Death).
 
-![Combat Knife](images/items/335_knifecur.png) ![Antiseptic Bandage](images/items/11748_bandagepack1.png)
+![Combat Knife](images/items/335_knifecur.png) ![Antiseptic Bandage](images/items/20298_bandage.png)
 
-<a href="https://raw.githubusercontent.com/wiki/VIRUXE/scavengesurvive-mta/images/map/spawns.png" target="_blank" rel="noopener noreferrer" title="View full-size map; Ctrl/Cmd-click or middle-click to open in a new tab"><img src="https://raw.githubusercontent.com/wiki/VIRUXE/scavengesurvive-mta/images/map/spawns.png" alt="The beaches a new character can wake up on"></a>
+<a href="images/map/spawns.png" target="_blank" rel="noopener noreferrer" title="View full-size map; Ctrl/Cmd-click or middle-click to open in a new tab"><img src="images/map/spawns.png" alt="The beaches a new character can wake up on"></a>
 
 ## 3. The screen
 
-Top right: the red health bar and the green hunger bar above it, the icon of what you hold with its rounds (`10/0`), and a column of yellow keys with white actions that tells you what `F`, `N`, `Y`, `H` and `R` do right now. Bottom left: the [watch](Watch), with your compass bearing, the time and your radio frequency. There is no radar, no map and no money. Green text near the centre gives tips (`/tooltips` turns them off). See [HUD](HUD) and [Controls](Controls).
+Top right: the red health bar and the green hunger bar above it, the icon of what you hold with its rounds (`10/0`), and a column of yellow keys with white actions that tells you what `F`, `N`, `Y`, `I` and `R` do right now. Bottom left: the [watch](Watch), with your compass bearing, and the time. There is no radar, no map and no money. Green text near the centre gives tips (`/tooltips` turns them off). See [HUD](HUD) and [Controls](Controls).
 
 ## 4. Pick things up
 
 Walk towards the coast road, into the first houses and yards. Items lie on the ground with a yellow label within 4 m. Tap `F` to take the nearest one into your hands, `Y` to put it away, `N` to drop it (or hand it to a player standing next to you). Bags, boxes and crates open on a tap and are picked up on a hold of `F`; the boxes lying around warehouses and yards are often already full. See [Inventory](Inventory) and [Containers & Bags](Containers-and-Bags).
 
-![A Hotdog on the ground with its label](images/screens/world-item-hotdog.jpg)
+![A Hotdog on the ground with its label](images/world-item-hotdog.jpg)
 
-## 5. The inventory on `H`
+## 5. The inventory on `I`
 
-`H` opens your inventory: six slots in the middle (every item takes as many slots as its [size](Item-Sizes)), the Health Status panel on the left (wounds, bleed, hunger, infections, drugs, knockout chance) and six gear tiles on the right: `HEAD`, `FACE`, `HAND`, `HOLSTER`, `TORSO`, `BACK`. Choose a row for **Equip**, **Use**, **Wear** or **Move to**. Big things (crates, wheels, panels, bodies) never go into the inventory: carry them in both hands or put them in a trunk or box. See [Inventory](Inventory).
+`I` opens your inventory: six slots in the middle (every item takes as many slots as its [size](Item-Sizes)), the Health Status panel on the left (wounds, bleed, hunger, infections, drugs, knockout chance) and six gear tiles on the right: `HEAD`, `FACE`, `HAND`, `HOLSTER`, `TORSO`, `BACK`. Choose a row for **Equip**, **Use**, **Wear** or **Move to**. Big things (crates, wheels, panels, bodies) never go into the inventory: carry them in both hands or put them in a trunk or box. See [Inventory](Inventory).
 
 ## 6. Eat and drink
 
@@ -56,19 +67,19 @@ Nearly every vehicle you find is damaged, almost out of fuel, and half the time 
 
 ## 10. Where the loot is
 
-The map is split into seven zones. The three cities hold most of the loot points (Los Santos about 4,000, San Fierro 3,200, Las Venturas 2,000), the countryside far fewer. Civilian points give tools, food, bags and pistols; industrial yards give tools, panels and petrol; medical, police and military points hold the good things and the crowds. Loot appears only 150 to 400 m away from any player, never in front of you, and a point refills about once an hour, so a busy street stays bare for a while. Supply drops are announced in chat and draw everyone. See [World & Zones](World-and-Zones), [Loot & Respawn](Loot-and-Respawn) and [Supply Drops](Supply-Drops).
+The map is split into seven zones. The three cities hold most of the loot points (Los Santos about 4,000, San Fierro 3,200, Las Venturas 2,000), the countryside far fewer. Civilian points give tools, food, bags and pistols; industrial yards give tools, panels and petrol; medical, police and military points hold the good things and the crowds. New loot lands at random points across each zone, never within 150 m of a player, and a point that rolled waits 3 to 9 hours before it rolls again, so a busy street stays bare for a while. Supply drops are announced in chat and draw everyone. See [World & Zones](World-and-Zones), [Loot & Respawn](Loot-and-Respawn) and [Supply Drops](Supply-Drops).
 
-<a href="https://raw.githubusercontent.com/wiki/VIRUXE/scavengesurvive-mta/images/map/loot.png" target="_blank" rel="noopener noreferrer" title="View full-size map; Ctrl/Cmd-click or middle-click to open in a new tab"><img src="https://raw.githubusercontent.com/wiki/VIRUXE/scavengesurvive-mta/images/map/loot.png" alt="Where the loot points are: the denser, the more spawn points nearby"></a>
+<a href="images/map/loot.png" target="_blank" rel="noopener noreferrer" title="View full-size map; Ctrl/Cmd-click or middle-click to open in a new tab"><img src="images/map/loot.png" alt="Where the loot points are: the denser, the more spawn points nearby"></a>
 
 ## 11. A first camp
 
-A **Tent Pack** pitched with a Hammer (3 seconds) is a camouflaged 16-slot store that survives server restarts; a Crowbar packs it up again once it is empty. Three Wood Logs lit with a Lighter make a **Campfire** that cooks one food in a minute and burns for 10 minutes; the logs come from felling a tree with a Chainsaw. A tent has no lock, so hide it. See [Tent](Tent), [Campfire & BBQ](Campfire-and-BBQ) and [Trees & Wood](Trees-and-Wood).
+Three Wood Logs lit with a Lighter make a **Campfire** that cooks one food in a minute and burns for 10 minutes; the logs come from felling a tree with a Chainsaw. See [Campfire & BBQ](Campfire-and-BBQ) and [Trees & Wood](Trees-and-Wood).
 
-![Tent Pack](images/items/1279_craigpackage.png) ![Campfire](images/items/19632_firewood1.png)
+![Campfire](images/items/19632_firewood1.png)
 
 ## 12. Locks, defences and keypads
 
-Walls and doors are **defences**: drop the panel, hold a Screwdriver (upright) or Hammer (flat) and hold `F` for 10 seconds; a Crowbar from the inside takes it down again. A **Motor** turns a panel into a door, and a **Keypad** on top locks it behind a 4-digit code. Vehicles take a Locksmith Kit and a Key; the walk-in Airstream trailer takes a keypad on its door too. Most of these parts are made at a [Workbench](Workbench). See [Defences](Defences), [Keypads](Keypads), [Repairing & Locks](Repairing-and-Locks) and [Constructing](Constructing).
+Walls and doors are **defences**: drop the panel, hold a Hammer, press `F` and choose to build it standing up or lying flat (10 seconds); a Crowbar from the inside takes it down again. A **Motor** turns a panel into a door, and a **Keypad** on top locks it behind a 4-digit code. Vehicles take a Locksmith Kit and a Key; the walk-in Airstream trailer takes a keypad on its door too. Most of these parts are made at a [Workbench](Workbench). See [Defences](Defences), [Keypads](Keypads), [Repairing & Locks](Repairing-and-Locks) and [Constructing](Constructing).
 
 ![Keypad](images/items/19273_keypadnondynamic.png)
 
@@ -78,7 +89,7 @@ At 0 health your character is dead for good. Everything it held, wore and carrie
 
 ## 14. Talk
 
-`T` opens the chat. `/l` is local (40 m), `/g` global (everyone, and the Discord channel), `/r` your radio frequency; type the command alone to switch, or with text to send one line. `/freq 101.3` tunes the radio and `/radio` opens its panel; push-to-talk voice follows the same rules. Set a line with `/aimshout` and shout it with aim and look-behind while you keep your gun up. Global lines are relayed to the community's Discord and lines typed there appear in game as `[Discord] name: text`. See [Chat](Chat), [Radio](Radio) and [Aimshout](Aimshout).
+`T` opens the chat. `/l` is local (40 m), `/g` global (everyone, and the Discord channel), `/r` a radio you carry (it needs a radio with a Tool Battery, switched on); type the command alone to switch, or with text to send one line. `/radio` opens the radio's panel and `/freq 101.3` tunes the radio in your hand; push-to-talk voice follows the same rules. Set a line with `/aimshout` and shout it with aim and look-behind while you keep your gun up. Global lines are relayed to the community's Discord and lines typed there appear in game as `[Discord] name: text`. See [Chat](Chat), [Radio](Radio) and [Aimshout](Aimshout).
 
 ## 15. Trouble
 

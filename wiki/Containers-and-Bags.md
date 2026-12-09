@@ -15,11 +15,20 @@ Storage comes in two kinds: **bags**, which you wear on your back, and **contain
 
 ## Containers in the world
 
-- Tap `F` within 2 m of a container to open it. Its list appears next to your inventory, titled with its name and `(used/slots)`: its rows offer `Move to Inventory` (and `Move to <bag>`), your own rows `Move to <container>`, and with something in your hands an `<Empty>` row offers `Store in <container>`; `Y` also puts the held item straight in. `Equip` takes an item out into your hands, so empty them first. The container stays yours to work only while you are within 4 m of it. What you leave inside is saved across server restarts.
+- Tap `F` within 2 m of a container to open it. Its list appears next to your inventory, titled with its name and `(used/slots)`: its rows offer `Move to Inventory` (and `Move to <bag>`), your own rows `Move to <container>`, and with something in your hands an `<Empty>` row offers `Store in <container>`; `Y` also puts the held item straight in. This works with any item in your hands, a Crowbar included: with one, the box it opens is outlined and the `F` line reads `Open · <box>`. `Equip` takes an item out into your hands, so empty them first. The container stays yours to work only while you are within 4 m of it. What you leave inside is saved across server restarts.
 - To pick a container up, hold `F` for half a second at it: it comes into your hands with everything inside. A bag lying on the ground works the same way: a tap opens it, a hold picks it up.
 - The boxes, crates, cartons and bin bags that are part of the map (in warehouses, yards and piles) are containers too, many already filled with loot. They are bulky: carried in both hands and never put in a bag or inventory ([Inventory](Inventory)). A spot that lost its box gets a new one after a while; see [Loot & Respawn](Loot-and-Respawn).
+- The **bin bags** among them (Bin Bag, Rubbish Bag, Trash Bag) come tied shut, and so do the ones that turn up as loot at civilian and industrial loot points. The first tap of `F` on one lying on the ground tears it open: you crouch over it for about two seconds while the bag shakes, then everything inside tumbles out onto the ground around it and the bag is left torn open. From then on it is an ordinary, empty container. A sealed bag in your hands has to be put down first (*Put the bag down to tear it open*), so you can carry one off and tear it open somewhere safer. Walk away before the two seconds are up and it stays sealed. What spilled and nobody picked up disappears after 30 minutes.
 - The **Locker** stands as tall as you and is solid. It opens only from its door side: stand in front of it facing it, no more than 60 degrees off either way, or you are told *Open the locker from the front, facing its door*. Everyone sees its door open while someone has it open.
 - The Cupboard and Gun Case are [furniture](Furniture), not boxes: each displays one item, put in and taken out with `F`. Desks and tables hold items on top. See [Furniture](Furniture).
+
+### Locked crates
+
+Some of the map's crates come with a lock on them: about six Weapon Crates in ten, and one ordinary crate in seven. A locked crate says so when you try to open it.
+
+- A [Lock Pick Kit](Repairing-and-Locks) held at the crate picks the lock, the same way a vehicle's is picked. An ordinary crate's lock is a simple 4-pin one; a Weapon Crate's has 6 pins and two spool pins.
+- A **Crowbar** forces the hasp of an ordinary crate, with the same two-part job a Screwdriver does on a car lock, and as loudly. A Weapon Crate's lock is too much for it.
+- Opened once, the crate stays open for everyone.
 
 ## Sizes
 
@@ -36,6 +45,7 @@ Storage comes in two kinds: **bags**, which you wear on your back, and **contain
 | Daypack | bag worn on the back | 8 | 3 |
 | Small Bag | bag worn on the back | 7 | 2 |
 | Heart Shaped Box | bag worn on the back | 6 | 1 |
+| Snack Machine | container placed in the world | 20 | 20 |
 | Locker | container placed in the world | 16 | 12 |
 | Workbench | container placed in the world | 16 | 12 |
 | Large Box | container placed in the world | 12 | 6 |
@@ -66,4 +76,4 @@ Storage comes in two kinds: **bags**, which you wear on your back, and **contain
 | Capsule | container placed in the world | 2 | 3 |
 <!-- /table:containers -->
 
-See also [Tent](Tent), which is a 16-slot container you pitch yourself, and [Machines](Machines).
+See also [Machines](Machines).

@@ -8,7 +8,7 @@ Area 69 is the fenced military base in the Bone County desert, north-east of For
 
 ## The doors
 
-Walk up to a door's button and press `F` (*Activate gate* or *Activate door*): a keypad opens. The right code opens the door, and it stays open for everyone until the next server restart; from then on its button does nothing. A wrong code says *Incorrect passcode*, and a keypad takes one try every 2 seconds. Two consoles are keypads as well: their code does not open a door but shows a list of codes.
+Walk up to a door's button and press `E` (*Activate gate* or *Activate door*), the key of every door: a keypad opens. The right code opens the door, and it stays open for everyone until the next server restart; from then on its button does nothing. A wrong code says *Incorrect passcode*, and a keypad takes one try every 2 seconds. Two consoles are keypads as well: their code does not open a door but shows a list of codes.
 
 The codes come in two sectors, each listed by one console:
 
@@ -35,7 +35,7 @@ The codes come in two sectors, each listed by one console:
 There are 9,000 possible codes and one try every 2 seconds, so guessing is hopeless. There are two ways in:
 
 - **The consoles.** Once a console's own code has been entered it lists the codes of its sector, and from then on `F` at the console shows the list again to anyone, no code needed. The consoles' codes are as random as the rest, so the first one has to be hacked.
-- **A Hack Interface.** Hold one and press `F` at any Area 69 keypad: the display runs through random numbers for 10 seconds, then 40 % of the time the right code goes in and the door opens (or the console unlocks). Otherwise the device sparks at your feet, costs you 5 health and knocks you out for 3 seconds. The Hack Interface is used up either way, and also when you type a code yourself while holding one. Walking away from the keypad while it works cancels the hack. A Hack Interface is made at a [Workbench](Workbench) from a Data Interface and a Flux Capacitor, and it works only on these keypads: not on keypads players fit to their own [defences](Keypads) and not at the code hunt's lockup ([Code Hunt & Puzzles](Code-Hunt-and-Puzzles)).
+- **A Hack Interface.** Hold one and press `E` at any Area 69 door button: the display runs through random numbers for 10 seconds, then 40 % of the time the right code goes in and the door opens (or the console unlocks). Otherwise the device sparks at your feet, costs you 5 health and knocks you out for 3 seconds. The Hack Interface is used up either way, and also when you type a code yourself while holding one. Walking away from the keypad while it works cancels the hack. A Hack Interface is made at a [Workbench](Workbench) from a Data Interface and a Flux Capacitor, and it works only on these keypads: not on keypads players fit to their own [defences](Keypads) and not at the code hunt's lockup ([Code Hunt & Puzzles](Code-Hunt-and-Puzzles)).
 
 ## The shaft
 

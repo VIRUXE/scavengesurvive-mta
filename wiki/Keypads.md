@@ -14,7 +14,7 @@ Leaving the code at `0000` keeps it unset: the next person to use the keypad is 
 
 ## Using it
 
-Press `F` on the defence. Type the code and press `>`: *Moving defence, please stand back*, and the defence swings open or shut like a door with a Motor but no keypad. A wrong code says *Incorrect passcode*.
+Press `E` on the defence. Type the code and press `>`: *Moving defence, please stand back*, and the defence swings open or shut like a door with a Motor but no keypad. A wrong code says *Incorrect passcode*.
 
 The screen has 12 buttons: the digits, `C` (delete the last digit) and `>` (enter). You can click them with the mouse, or type the digits on the keyboard or numpad and use `Backspace` and `Enter`. `Escape` closes it.
 

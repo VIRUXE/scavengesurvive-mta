@@ -1,0 +1,17 @@
+<meta>
+    <info author="scavengesurvive-mta" type="script" name="cinema" description="Drive-in projector huts run public-domain films off a Generator, the same moment for every player" version="0.1.0"/>
+    <min_mta_version server="1.6.0" client="1.6.0-9.21695"/>
+    <include resource="lib"/>
+    <script src="shared/events.lua" type="shared"/>
+    <script src="server/main.lua" type="server"/>
+    <script src="client/main.lua" type="client"/>
+    <file src="client/screen.fx"/>
+    <file src="data/films.lua"/>
+    <file src="data/sites.lua"/>
+    <file src="shared/logic/booth.lua"/>
+    <export function="interactionActions" type="client"/>
+    <export function="openProjector" type="client"/>
+    <settings>
+        <setting name="*filmBase" value="https://films.scavengesurvive-reborn.com/" friendlyname="Base URL of web/player.html and the film files (needs HTTP range requests)"/>
+    </settings>
+</meta>

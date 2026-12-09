@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey map</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="style.css?v=street-view-1">
+</head>
+<body>
+<header class="bar">
+  <h1 class="mark">Scavenge &amp; Survive survey</h1>
+  <p id="status" class="status" role="status" aria-live="polite">Connecting…</p>
+  <button id="railToggle" class="rail-toggle" type="button" aria-expanded="false" aria-controls="rail">Players</button>
+</header>
+
+<main class="stage">
+  <div id="map" aria-label="Map of San Andreas"></div>
+
+  <aside id="rail" class="rail" aria-label="Players and layers">
+    <section class="block">
+      <h2>Online <span id="onlineCount" class="count">0</span></h2>
+      <ul id="roster" class="roster"></ul>
+      <p id="rosterEmpty" class="empty">No one is online. Positions appear here as soon as someone spawns.</p>
+    </section>
+
+    <section class="block">
+      <h2>Layers</h2>
+      <label class="check"><input type="checkbox" id="layerPlayers" checked> Players and trails</label>
+      <ul id="trailLegend" class="trail-legend" aria-label="Player trail colours"></ul>
+      <p class="note trail-note">Riding: bikes, quads and passengers. Flying: aircraft, including passengers. Older vehicle traces may have no seat data.</p>
+      <label class="check"><input type="checkbox" id="layerLoot" checked> Loot spawns</label>
+      <div id="lootChips" class="chips" role="group" aria-label="Loot spawn filter"></div>
+      <p id="lootNote" class="note"></p>
+    </section>
+
+    <section class="block">
+      <h2>History</h2>
+      <button id="openSessions" class="btn" type="button">Past sessions</button>
+      <button id="openLootHistory" class="btn" type="button" aria-controls="lootHistory" aria-expanded="false">Loot timeline</button>
+    </section>
+  </aside>
+
+  <section id="sessions" class="sessions" hidden aria-label="Past sessions">
+    <form id="sessionForm" class="sessions-form">
+      <label class="field"><span>Player</span><input id="sessionName" type="search" autocomplete="off" placeholder="Name starts with…"></label>
+      <label class="field"><span>Within</span>
+        <select id="sessionDays"><option value="1">1 day</option><option value="7" selected>7 days</option><option value="30">30 days</option></select>
+      </label>
+      <button class="btn" type="submit">Search</button>
+      <button id="closeSessions" class="btn ghost" type="button">Close</button>
+    </form>
+    <ul id="sessionList" class="session-list"></ul>
+    <p id="sessionEmpty" class="empty" hidden>No sessions in that window.</p>
+  </section>
+
+  <section id="lootHistory" class="loot-history" hidden aria-label="Loot timeline">
+    <div class="history-heading">
+      <div><h2>Loot timeline</h2><p>Follow the loot through the world.</p></div>
+      <button id="closeLootHistory" class="btn ghost" type="button">Back to live</button>
+    </div>
+    <form id="lootHistoryForm" class="history-form">
+      <label class="field"><span>Window</span><select id="lootHistoryWindow">
+        <option value="3600">1 hour</option><option value="21600">6 hours</option>
+        <option value="86400" selected>24 hours</option><option value="604800">7 days</option>
+      </select></label>
+      <label class="field"><span>Ending at</span><input id="lootHistoryEnd" type="datetime-local" required></label>
+      <button id="loadLootHistory" class="btn" type="submit">Load</button>
+      <label class="field"><span>Zone</span><select id="lootHistoryZone"><option value="">All zones</option></select></label>
+      <label class="field"><span>Spawn</span><input id="lootHistorySpawn" type="number" min="1" step="1" placeholder="All"></label>
+    </form>
+    <p id="lootHistoryStatus" class="note history-status" role="status" aria-live="polite"></p>
+    <div id="lootHistoryBody" hidden>
+      <div id="lootHistoryTotals" class="history-totals"></div>
+      <div class="history-chart-wrap">
+        <div class="history-chart-key"><span class="spawned">Spawned</span><span class="removed">Removed</span></div>
+        <div id="lootHistoryChart" class="history-chart" role="img" aria-label="Loot spawned and removed over time"></div>
+        <div id="lootHistoryCursor" class="history-cursor"></div>
+      </div>
+      <input id="lootHistoryRange" class="history-range" type="range" min="0" max="1000" step="1" value="0" aria-label="Time in loot history">
+      <div class="history-playback">
+        <button id="lootHistoryPlay" class="btn" type="button">Play</button>
+        <label class="field"><span class="sr-only">Playback speed</span><select id="lootHistorySpeed">
+          <option value="60">1 min / sec</option><option value="600" selected>10 min / sec</option>
+          <option value="3600">1 hour / sec</option>
+        </select></label>
+        <output id="lootHistoryTime"></output>
+      </div>
+      <div class="history-events-heading">
+        <h3>Events <span id="lootHistoryEventCount" class="count"></span></h3>
+        <label class="field"><span class="sr-only">Event type</span><select id="lootHistoryKind">
+          <option value="">All events</option><option value="spawned">Spawned</option>
+          <option value="picked up">Picked up</option><option value="stored">Stored</option>
+          <option value="dropped">Dropped</option><option value="moved">Moved</option>
+          <option value="transferred">Transferred</option><option value="removed">Removed</option>
+          <option value="first recorded">First recorded</option>
+        </select></label>
+      </div>
+      <ol id="lootHistoryEvents" class="history-events"></ol>
+      <p id="lootHistoryEmpty" class="empty" hidden>No events in this window.</p>
+    </div>
+    <p class="note history-footnote">Outdoor loot points only. Empty points have no recorded loot at the selected time; past cooldowns and empty rolls are not recorded. “Removed” means the item was deleted; the reason is not recorded. Container contents are shown by their own location, not their container’s owner.</p>
+  </section>
+
+  <div id="scrub" class="scrub" hidden>
+    <button id="backToLive" class="btn" type="button">Back to live</button>
+    <p id="scrubNote" class="note scrub-note" hidden></p>
+    <input id="scrubRange" type="range" min="0" max="0" value="0" aria-label="Position along the session">
+    <output id="scrubLabel" class="scrub-label"></output>
+  </div>
+
+  <p id="coords" class="coords" aria-hidden="true"></p>
+
+  <section id="sv" class="sv" hidden aria-label="Street view">
+    <div id="svCanvas" class="sv-canvas"></div>
+    <div class="sv-hud">
+      <button id="svClose" class="btn" type="button">Back to map</button>
+      <label class="field"><span>Go to player</span><select id="svPlayer"><option value="">Choose…</option></select></label>
+      <label class="field"><span>Light</span><input id="svLight" type="range" min="0.8" max="3.5" step="0.05"></label>
+      <p id="svStatus" class="sv-status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="sv-help">Drag to look · W A S D to walk · Shift to run · R / F to rise or sink · click to go there · Esc to close</p>
+    <div id="svCard" class="sv-card popup" hidden></div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="app.js?v=street-view-1"></script>
+<script src="loot-history.js?v=1"></script>
+<script type="module" src="streetview.js?v=12"></script>
+</body>
+</html>

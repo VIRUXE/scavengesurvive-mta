@@ -6,6 +6,9 @@
 --
 -- The tutorial character is a real one (items and vehicles are database rows). character.realPosition keeps the
 -- dimension out of its saved position, tutorial.active stops its death, and tutorial_cleanup deletes what it holds.
+-- luacheck: globals isInTutorial
+-- luacheck: read_globals getVehicleDoorState getVehicleDoorOpenRatio getVehicleWheelStates getVehicleEngineState
+-- luacheck: read_globals getVehicleController removeElementData removePedFromVehicle setElementAngularVelocity
 local db = loadstring(exports.lib:getModule("db"), "=lib/db.lua")()
 local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
 local util = loadstring(exports.lib:getModule("util"), "=lib/util.lua")()
@@ -19,15 +22,23 @@ local function loadFile(path)
     return assert(loadstring(src, "=tutorial/" .. path))()
 end
 local logic = loadFile("shared/logic/tutorial.lua")
+local room, spawn = logic.ROOM, logic.SPAWN
 
+-- luacheck: push ignore 631
 -- lang:begin
-local GOAL = "To leave the tutorial, repair the Bobcat, fill its tank and drive it."
+local GOAL = "To leave the tutorial, repair the Bobcat, change its flat tyres, fill its tank and drive it."
 local COMPLETE = "Tutorial complete! Type /tutorial to leave it."
 local DONE = "You have already completed the tutorial."
-local DRIVE_TIP = "Tap Y to turn the key to ACC, hold Y to crank the engine. Press E for the glovebox."
+local ROOM_LOADING = "The tutorial room is still loading. If this persists, reconnect to try again."
+local DASHBOARD_TIP =
+    "The dashboard: BAT lights when the battery is low, CHK when the engine is damaged. The needle on the right shows the battery charge."
+local EXTRAS_TIP =
+    "Before you go: [F] at the back of a truck opens its trunk, [G] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."
 -- lang:end
+-- luacheck: pop
 
-local sessions = {} -- player -> { charId, accountId, dim, vehicle, ending, real = {...}, driveTimer, checkTimer }
+-- player -> { charId, accountId, dim, entered, vehicle, ending, real = {...}, extrasTimer, checkTimer, guide }
+local sessions = {}
 local completed = {} -- account id -> true once its tutorial is completed (accounts.tutorial_done)
 
 local function tipText(player, key)
@@ -39,6 +50,23 @@ local function tip(player, key, ms)
     if isElement(player) then
         exports.ui:showTip(player, tipText(player, key), false, ms or logic.TIP_MS, true)
     end
+end
+
+local function snapshot(player, v)
+    local held = exports.items:getHeld(player)
+    local vx, vy, vz = getElementVelocity(v)
+    return {
+        bonnetOpen = getVehicleDoorState(v, 0) == 4 or getVehicleDoorOpenRatio(v, 0) > 0.5,
+        health = getElementHealth(v),
+        wheels = { getVehicleWheelStates(v) },
+        fuel = exports.vehicles:getVehicleFuel(v),
+        engineOn = getVehicleEngineState(v),
+        ignition = exports.vehicles:getVehicleIgnitionState(v),
+        seated = getPedOccupiedVehicle(player) == v,
+        driver = getVehicleController(v) == player,
+        kmh = math.sqrt(vx * vx + vy * vy + vz * vz) * 180,
+        held = held and held.uname or nil,
+    }
 end
 
 local function onDuty(player)
@@ -108,11 +136,12 @@ local function createVehicle(player, s)
 end
 
 addEventHandler("vehicleTransientSpawned", root, function(owner)
-    local s = isElement(owner) and sessions[owner]
-    if not s then
-        return -- another resource's, or its tutorial ended while it was inserted (cleaned up below)
+    local dim = getElementDimension(source)
+    if dim < logic.DIMENSION_BASE or dim >= logic.DIMENSION_BASE + logic.DIMENSION_COUNT then
+        return
     end
-    if s.ending or isElement(s.vehicle) then
+    local s = isElement(owner) and sessions[owner]
+    if not s or s.dim ~= dim or s.ending or isElement(s.vehicle) then
         return exports.vehicles:destroyTransientVehicle(source)
     end
     s.vehicle, s.spawningSince = source, nil
@@ -122,12 +151,43 @@ local function accountOf(player)
     return exports.auth:getAccountId(player)
 end
 
+local function inRoom(element, dim)
+    return getElementDimension(element) == dim
+        and getElementInterior(element) == 0
+        and logic.inRoom(getElementPosition(element))
+end
+
+local function placeInRoom(element, position, dim)
+    setElementInterior(element, 0)
+    setElementPosition(element, position.x, position.y, position.z)
+    setElementRotation(element, 0, 0, position.rz)
+    setElementVelocity(element, 0, 0, 0)
+    setElementDimension(element, dim)
+end
+
+local function contain(player, s)
+    local v = s.vehicle
+    local recoverVehicle = isElement(v) and not inRoom(v, s.dim)
+    local occupied = getPedOccupiedVehicle(player)
+    if not inRoom(player, s.dim) or (recoverVehicle and occupied == v) then
+        if occupied then
+            removePedFromVehicle(player)
+        end
+        placeInRoom(player, spawn, s.dim)
+    end
+    if recoverVehicle then
+        placeInRoom(v, logic.VEHICLE, s.dim)
+        setElementAngularVelocity(v, 0, 0, 0)
+    end
+end
+
 local function revive(player, s)
     local stats = exports.character:getStats(player)
     if stats then
         -- hp first: modifyStat kills at 0
         exports.character:modifyStat(player, "hp", 100 - stats.hp)
         exports.character:modifyStat(player, "food", math.max(0, 80 - stats.food))
+        exports.character:modifyStat(player, "thirst", math.max(0, 80 - stats.thirst))
         exports.character:modifyStat(player, "bleed", -stats.bleed)
     end
     if isPedDead(player) then
@@ -156,21 +216,86 @@ local function checkCompleted(player, s)
         end
         return
     end
-    if s.ending or s.completed or not isElement(v) or getVehicleController(v) ~= player then
+    if s.ending or s.completed or not isElement(v) then
         return
     end
-    local vx, vy, vz = getElementVelocity(v)
-    local kmh = math.sqrt(vx * vx + vy * vy + vz * vz) * 180
-    if not logic.completed(getElementHealth(v), exports.vehicles:getVehicleFuel(v), getVehicleEngineState(v), kmh) then
+    -- a locked Bobcat cannot be opened again (nothing in the kit breaks a lock), so it never stays locked
+    if exports.vehicles:getVehicleLockState(v) > 0 then
+        exports.vehicles:setVehicleLockState(v, 0)
+    end
+    local snap = snapshot(player, v)
+    local step, hint, tool = logic.guide(snap)
+    local key = step .. "|" .. hint .. "|" .. (tool or "")
+    if s.guide ~= key then
+        s.guide = key
+        triggerClientEvent(player, "tutorialStepChanged", player, step, hint, tool)
+    end
+    if not snap.driver or not logic.completed(snap.health, snap.fuel, snap.engineOn, snap.kmh, snap.wheels) then
         return
     end
     s.completed = true
     completed[s.accountId] = true
     db.exec("UPDATE accounts SET tutorial_done = 1 WHERE id = ?", { s.accountId })
     triggerClientEvent(player, "tutorialCompleted", player)
-    exports.ui:showTip(player, lang.textFor(player, COMPLETE), false, logic.INTRO_MS, true)
+    exports.ui:showTip(player, lang.textFor(player, COMPLETE), false, logic.COMPLETE_MS, true)
+    s.extrasTimer = setTimer(function()
+        if sessions[player] == s and not s.ending then
+            exports.ui:showTip(player, lang.textFor(player, EXTRAS_TIP), false, logic.INTRO_MS, true)
+        end
+    end, logic.COMPLETE_MS, 1)
     log.event("tutorial.completed", { player = player, character_id = s.charId, account_id = s.accountId })
 end
+
+local function prepareRoom(player, s)
+    triggerClientEvent(player, "tutorialRoomPrepare", player, s.dim)
+end
+
+local function showTutorial(player, s)
+    s.guide = nil -- the next tick sends the step again
+    triggerClientEvent(player, "tutorialStarted", player)
+    if s.completed then
+        triggerClientEvent(player, "tutorialCompleted", player)
+    end
+end
+
+net.handler("tutorialRoomReady", function(player, dim)
+    local s = sessions[player]
+    if not s or s.ending or dim ~= s.dim or getElementDimension(player) ~= s.dim then
+        return
+    end
+    if s.entered then
+        return showTutorial(player, s)
+    end
+    s.entered = true
+    killTimer(s.prepareTimer)
+    placeInRoom(player, spawn, dim)
+    setElementData(player, "tutorial.room", {
+        dim = dim,
+        z = room.z,
+        minX = room.x - room.half,
+        minY = room.y - room.half,
+        maxX = room.x + room.half,
+        maxY = room.y + room.half,
+    }, "local", "deny")
+    revive(player, s)
+    setCameraTarget(player, player)
+    fadeCamera(player, true)
+    if not getElementData(player, "auth.reauthProtection") then
+        setElementFrozen(player, s.wasFrozen)
+    end
+    createKit(player, dim)
+    createVehicle(player, s)
+    -- A closure keeps the live session; MTA copies tables passed as timer arguments.
+    s.checkTimer = setTimer(function()
+        if not s.ending then
+            contain(player, s)
+            checkCompleted(player, s)
+        end
+    end, logic.CHECK_MS, 0)
+    showTutorial(player, s)
+    exports.ui:showTip(player, tipText(player, "TUTORINTROD"), false, logic.INTRO_MS, true)
+    log.event("tutorial.started", { player = player, character_id = s.charId, account_id = s.accountId, dim = dim })
+end, { rate = 2 })
 
 local function start(player, accountId)
     if sessions[player] or not isElement(player) then
@@ -189,25 +314,26 @@ local function start(player, accountId)
         charId = charId,
         accountId = accountId,
         dim = dim,
+        wasFrozen = isElementFrozen(player),
         real = { x, y, z, getElementInterior(player), getElementDimension(player) },
     }
     sessions[player] = s
     setElementData(player, "character.realPosition", s.real, "local")
-    setElementData(player, "tutorial.active", true, "local")
+    setElementData(player, "tutorial.active", true, "local", "deny")
+    -- The camera can stream the room while the player stays at their old coordinates.
+    setElementFrozen(player, true)
+    fadeCamera(player, false, 0)
     setElementInterior(player, 0)
     setElementDimension(player, dim)
-    setElementPosition(player, logic.SPAWN.x, logic.SPAWN.y, logic.SPAWN.z)
-    setElementRotation(player, 0, 0, logic.SPAWN.rz)
-    revive(player, s)
-    createKit(player, dim)
-    createVehicle(player, s)
-    -- a closure, not timer arguments: MTA copies a table passed to setTimer, and the copy never sees s.vehicle
-    s.checkTimer = setTimer(function()
-        checkCompleted(player, s)
-    end, logic.CHECK_MS, 0)
-    triggerClientEvent(player, "tutorialStarted", player)
-    exports.ui:showTip(player, tipText(player, "TUTORINTROD"), false, logic.INTRO_MS, true)
-    log.event("tutorial.started", { player = player, character_id = charId, account_id = accountId, dim = dim })
+    setCameraMatrix(player, room.x, room.y, room.z + 4, room.x, room.y - 1, room.z + 4)
+    s.prepareTimer = setTimer(function()
+        if not s.roomWaitShown then
+            s.roomWaitShown = true
+            outputChatBox(lang.textFor(player, ROOM_LOADING), player, 255, 220, 0)
+        end
+        prepareRoom(player, s)
+    end, logic.ROOM_RETRY_MS, 0)
+    prepareRoom(player, s)
     return true
 end
 
@@ -218,18 +344,23 @@ local function finish(player, reason)
         return false
     end
     s.ending = true
-    for _, timer in ipairs({ s.driveTimer, s.checkTimer }) do
+    for _, timer in pairs({ s.prepareTimer, s.checkTimer, s.extrasTimer }) do
         if isTimer(timer) then
             killTimer(timer)
         end
     end
     local gone = reason == "quit" or reason == "logout"
     if isElement(player) then
-        removeElementData(player, "character.realPosition")
-        removeElementData(player, "tutorial.active")
         if not gone then
+            if s.entered then
+                s.wasFrozen = isElementFrozen(player)
+            end
+            setElementFrozen(player, true)
+            fadeCamera(player, false, 0)
             triggerClientEvent(player, "tutorialEnded", player)
         end
+        removeElementData(player, "tutorial.room")
+        removeElementData(player, "tutorial.active")
     end
     if isElement(s.vehicle) then
         exports.vehicles:destroyTransientVehicle(s.vehicle)
@@ -237,9 +368,20 @@ local function finish(player, reason)
     local function restart()
         sessions[player] = nil
         if not gone and isElement(player) then
+            local x, y, z, int, dim = unpack(s.real)
+            setElementInterior(player, int)
+            setElementPosition(player, x, y, z)
+            setElementDimension(player, dim)
+            removeElementData(player, "character.realPosition")
+            if not getElementData(player, "auth.reauthProtection") then
+                setElementFrozen(player, s.wasFrozen)
+            end
             -- items clears its hands and gear on this event (character's /dropall raises it too)
             triggerEvent("characterItemsDropped", player, s.charId)
-            exports.character:restartCharacter(player)
+            if not exports.character:restartCharacter(player) then
+                setCameraTarget(player, player)
+                fadeCamera(player, true)
+            end
         end
     end
     log.event("tutorial.ended", {
@@ -277,7 +419,7 @@ end)
 -- Dying in the tutorial only revives the player there.
 addEventHandler("tutorialCharacterDied", root, function()
     local s = sessions[source]
-    if s and not s.ending then
+    if s and s.entered and not s.ending then
         revive(source, s)
     end
 end)
@@ -335,28 +477,21 @@ addEventHandler("itemHolstered", root, function()
     end
 end)
 
--- The first time the player drives the Bobcat, once its repair tip has been read: the key and the glovebox.
+-- The first time the player sits at the wheel of the Bobcat: what the dashboard in front of them says.
 addEventHandler("onVehicleEnter", root, function(player, seat)
     local s = sessions[player]
-    if not s or seat ~= 0 or source ~= s.vehicle or s.drove then
+    if not s or seat ~= 0 or source ~= s.vehicle or s.dashboardShown then
         return
     end
-    s.drove = true
-    s.driveTimer = setTimer(function()
-        if sessions[player] == s and not s.ending and getPedOccupiedVehicle(player) == s.vehicle then
-            exports.ui:showTip(player, lang.textFor(player, DRIVE_TIP), false, logic.TIP_MS, true)
-        end
-    end, logic.DRIVE_TIP_DELAY_MS, 1)
+    s.dashboardShown = true
+    exports.ui:showTip(player, lang.textFor(player, DASHBOARD_TIP), false, logic.TIP_MS, true)
 end)
 
--- A client whose script (re)started after the tutorial began missed tutorialStarted: send the state again.
+-- A client whose script started late (or restarted) builds the room before receiving the guide.
 net.handler("tutorialStateRequested", function(player)
     local s = sessions[player]
     if s and not s.ending then
-        triggerClientEvent(player, "tutorialStarted", player)
-        if s.completed then
-            triggerClientEvent(player, "tutorialCompleted", player)
-        end
+        prepareRoom(player, s)
     end
 end, { rate = 1 })
 

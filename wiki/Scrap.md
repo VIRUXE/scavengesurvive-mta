@@ -2,7 +2,7 @@
 
 Scrap Metal is the raw material for building. Many items that have no other use can be broken down into it in a [Scrap Machine](Machines), and a Refining Machine turns Scrap Metal into Refined Metal, the ingredient of workbenches, lockers, large frames and most other builds. See [Machines](Machines) and [Constructing](Constructing).
 
-![Scrap Metal](images/items/19941_goldbar1.png) ![Scrap Machine](images/items/920_y_generator.png)
+![Scrap Metal](images/items/20331_scrap_metal.png) ![Scrap Machine](images/items/20330_scrap_machine.png)
 
 ## How the Scrap Machine works
 
@@ -23,6 +23,7 @@ The table lists the pieces of Scrap Metal each item yields. Many items are worth
 | [Locker](Locker) | 12 |
 | [Ship Door](Ship-Door) | 12 |
 | [Corrugated Metal](Corrugated-Metal) | 9 |
+| [Rusty Corrugated Metal](Rusty-Corrugated-Metal) | 9 |
 | [Metal Frame](Metal-Frame) | 8 |
 | [Oil Drum](Oil-Drum) | 8 |
 | [Tool Box](Tool-Box) | 8 |
@@ -35,6 +36,7 @@ The table lists the pieces of Scrap Metal each item yields. Many items are worth
 | [Metal Gate](Metal-Gate) | 4 |
 | [Small Metal Panel](Small-Metal-Panel) | 4 |
 | [Armour](Armour) | 3 |
+| [Flood Light](Flood-Light) | 3 |
 | [Gas Cylinder](Gas-Cylinder) | 3 |
 | [Metal Panel (`MetPanel`)](Metal-Panel-MetPanel) | 3 |
 | [Sword](Sword) | 3 |
@@ -69,11 +71,14 @@ The table lists the pieces of Scrap Metal each item yields. Many items are worth
 | [Big Ass Sword](Big-Ass-Sword) | 1 |
 | [Camera](Camera) | 1 |
 | [Car Battery](Car-Battery) | 1 |
+| [Chain](Chain) | 1 |
 | [Combat Knife](Combat-Knife) | 1 |
+| [Combination Lock and Chain](Combination-Lock-and-Chain) | 1 |
+| [Combination Padlock](Combination-Padlock) | 1 |
 | [Crowbar](Crowbar) | 1 |
 | [Data Interface](Data-Interface) | 1 |
 | [Derpification Unit](Derpification-Unit) | 1 |
-| [Electronic Lockpick](Electronic-Lockpick) | 1 |
+| [Electronic Lock Pick Kit](Electronic-Lock-Pick-Kit) | 1 |
 | [Fishing Rod](Fishing-Rod) | 1 |
 | [Flare Gun](Flare-Gun) | 1 |
 | [Flashlight](Flashlight) | 1 |
@@ -100,6 +105,7 @@ The table lists the pieces of Scrap Metal each item yields. Many items are worth
 | [Lighter](Lighter) | 1 |
 | [Locator](Locator) | 1 |
 | [Lock and Chain](Lock-and-Chain) | 1 |
+| [Manual Lock Pick Kit](Manual-Lock-Pick-Kit) | 1 |
 | [Mobile Phone](Mobile-Phone) | 1 |
 | [Motion Sensor](Motion-Sensor) | 1 |
 | [Motor](Motor) | 1 |
@@ -109,20 +115,21 @@ The table lists the pieces of Scrap Metal each item yields. Many items are worth
 | [Power Supply](Power-Supply) | 1 |
 | [Radio](Radio) | 1 |
 | [Rake](Rake) | 1 |
+| [Ratchet](Ratchet) | 1 |
 | [Rockets](Rockets) | 1 |
 | [Screwdriver](Screwdriver) | 1 |
 | [Shotgun Shells (`AmmoBuck`)](Shotgun-Shells-AmmoBuck) | 1 |
 | [Shotgun Shells (`AmmoFlechette`)](Shotgun-Shells-AmmoFlechette) | 1 |
 | [Shotgun Shells (`AmmoHomeBuck`)](Shotgun-Shells-AmmoHomeBuck) | 1 |
 | [Sledgehammer](Sledgehammer) | 1 |
+| [Spanner](Spanner) | 1 |
 | [Spatula](Spatula) | 1 |
 | [Starter Motor](Starter-Motor) | 1 |
 | [Storage Unit](Storage-Unit) | 1 |
 | [Stun Gun](Stun-Gun) | 1 |
 | [Timer Device](Timer-Device) | 1 |
 | [Tool Battery](Tool-Battery) | 1 |
-| [Wrench (`Spanner`)](Wrench-Spanner) | 1 |
-| [Wrench (`Wrench`)](Wrench-Wrench) | 1 |
+| [Tyre Wrench](Tyre-Wrench) | 1 |
 <!-- /table:scrap -->
 
 ## Refining

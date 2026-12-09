@@ -1,7 +1,8 @@
 -- Removable body parts (doors, bonnet, boot, bumpers). A part fitted by hand sits loose and is shaken off by driving;
--- a Wrench secures it, and a Wrench takes a secured one off. A part a crash knocked off lands on the ground as a Bad
+-- a Ratchet secures it, and a Ratchet takes a secured one off. A part a crash knocked off lands on the ground as a Bad
 -- item. The slots per model are shared/logic/bodyparts.lua.
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
+local geom = assert(loadstring(exports.lib:getModule("geom"), "=lib/geom.lua"))()
 return function(ctx)
     local bp = ctx.bp
     local log, vehicleLine = ctx.log, ctx.vehicleLine
@@ -14,7 +15,7 @@ return function(ctx)
     local THROW_MAX = 12
 
     function M.isPart(uname)
-        return bp.partOf(uname) ~= nil
+        return bp.isPart(uname)
     end
 
     function M.busy(vehicle)
@@ -97,15 +98,20 @@ return function(ctx)
         end
     end
 
-    -- the vehicle is one a player may work on: a parked, unlocked, engine-off car of a model with slots
+    -- the slots table of a vehicle: its type's when that has its own (bodyparts.key), else its model's
+    local function partsKey(vehicle)
+        return bp.key(getElementModel(vehicle), getElementData(vehicle, "vehicles.type"))
+    end
+
+    -- the vehicle is one a player may work on: a parked, unlocked car of a model with slots (the engine may be running)
     local function workable(player, vehicle)
         if not isElement(player) or not isElement(vehicle) or not ctx.info[vehicle] then
             return false
         end
-        if not bp.MODELS[getElementModel(vehicle)] or isVehicleBlown(vehicle) or isPedDead(player) then
+        if not bp.MODELS[partsKey(vehicle)] or isVehicleBlown(vehicle) or isPedDead(player) then
             return false
         end
-        if getPedOccupiedVehicle(player) or getVehicleEngineState(vehicle) or ctx.info[vehicle].locked > 0 then
+        if getPedOccupiedVehicle(player) or ctx.info[vehicle].locked > 0 then
             return false
         end
         local sameDim = getElementDimension(player) == getElementDimension(vehicle)
@@ -196,17 +202,24 @@ return function(ctx)
 
     local WRENCH_ANIM = { "BOMBER", "BOM_Plant_Loop" }
 
-    -- A held part goes into the empty slot it belongs to, loose: a Wrench has to secure it.
+    -- the held part belongs on this vehicle, its slot is empty and the player stands at it: the tap fits it
+    -- (anything else at the rear is a part for the trunk)
+    function M.fits(player, vehicle, held)
+        local slot = bp.slotFor(held.uname, partsKey(vehicle))
+        return slot ~= nil
+            and workable(player, vehicle)
+            and atSlot(player, vehicle, slot)
+            and bp.condition(slot, state(vehicle, slot)) == "missing"
+    end
+
+    -- A held part goes into the empty slot it belongs to, loose: a Ratchet has to secure it.
     function M.install(player, vehicle, held)
-        local modelId, slot, good = bp.partOf(held.uname)
-        if not modelId or ctx.activeActions[player] or M.busy(vehicle) then
+        if not bp.isPart(held.uname) or ctx.activeActions[player] or M.busy(vehicle) then
             return
         end
-        if
-            not workable(player, vehicle)
-            or getElementModel(vehicle) ~= modelId
-            or not atSlot(player, vehicle, slot)
-        then
+        local modelId = getElementModel(vehicle)
+        local slot, good = bp.slotFor(held.uname, partsKey(vehicle))
+        if not slot or not workable(player, vehicle) or not atSlot(player, vehicle, slot) then
             return ctx.toast(player, "PART_NOT_HERE")
         end
         if bp.condition(slot, state(vehicle, slot)) ~= "missing" then
@@ -253,7 +266,7 @@ return function(ctx)
         hold(player, vehicle, slot, held, lang.textFor(player, "Fitting body part"), HOLD_MS, nil, ready, commit)
     end
 
-    -- Wrench on a loose part: tighten it, it no longer shakes off.
+    -- Ratchet on a loose part: tighten it, it no longer shakes off.
     local function secure(player, vehicle, slot, held)
         local function ready()
             local inf = ctx.info[vehicle]
@@ -285,7 +298,7 @@ return function(ctx)
         )
     end
 
-    -- Wrench on a secured part: unbolt it, it lands beside the slot as a Good or a Bad part item.
+    -- Ratchet on a secured part: unbolt it, it lands beside the slot as a Good or a Bad part item.
     local function unbolt(player, vehicle, slot, held, modelId)
         local function ready()
             local inf = ctx.info[vehicle]
@@ -294,13 +307,13 @@ return function(ctx)
         local function commit(action, cid)
             local inf = ctx.info[vehicle]
             local good = bp.condition(slot, state(vehicle, slot)) == "good"
-            local uname = bp.uname(modelId, slot, good)
+            local uname = bp.uname(partsKey(vehicle), slot, good)
             local dx, dy = bp.dropPoint(slot)
             local x, y = ctx.toWorld(getElementMatrix(vehicle), dx, dy, 0)
             local _, _, vz = getElementPosition(vehicle)
             local _, _, rz = getElementRotation(vehicle)
             local int, dim = getElementInterior(vehicle), getElementDimension(vehicle)
-            local z = vz - bp.MODELS[modelId].groundDrop
+            local z = vz - bp.MODELS[partsKey(vehicle)].groundDrop
             local args = { inf.id, cid, modelId, slot.path, slot.missing, uname, snapshotJson(vehicle) }
             for _, v in ipairs({ x, y, z, rz, int, dim }) do
                 args[#args + 1] = v
@@ -344,10 +357,10 @@ return function(ctx)
         )
     end
 
-    -- Hold F with a Wrench at a part: a loose one is tightened, a secured one is taken off.
+    -- Hold F with a Ratchet at a part: a loose one is tightened, a secured one is taken off.
     function M.remove(player, vehicle)
         local held = exports.items:getHeld(player)
-        if not held or held.uname ~= "Wrench" then
+        if not held or held.uname ~= "Ratchet" then
             return ctx.toast(player, "PART_WRENCH")
         end
         if ctx.activeActions[player] or M.busy(vehicle) then
@@ -358,7 +371,7 @@ return function(ctx)
         end
         local modelId = getElementModel(vehicle)
         local lx, ly = localPoint(player, vehicle)
-        local slot = lx and bp.nearestSlot(modelId, lx, ly)
+        local slot = lx and bp.nearestSlot(partsKey(vehicle), lx, ly)
         if not slot then
             return ctx.toast(player, "PART_NOT_HERE")
         end
@@ -376,8 +389,12 @@ return function(ctx)
         return math.sqrt(vx * vx + vy * vy + vz * vz) * 180
     end
 
-    -- where a part lands: its slot's drop point, carried ahead by the vehicle's momentum
-    local function landing(vehicle, def, slot)
+    -- where a part lands: its slot's drop point, carried ahead by the vehicle's momentum. In the main world it lands
+    -- on the first surface under that point, or the water over it (2026-12-06: parts knocked off a car in the air,
+    -- jumping or rolling, hung there at the car's height, a Huntley's bonnet 10 m up); elsewhere, or while the
+    -- server's world cannot tell, at the height of the vehicle's wheels.
+    local LAND_ABOVE, LAND_DEPTH = 1.0, 1500
+    local function landing(vehicle, def, slot, int, dim)
         local dx, dy = bp.dropPoint(slot)
         local x, y = ctx.toWorld(getElementMatrix(vehicle), dx, dy, 0)
         local vx, vy = getElementVelocity(vehicle)
@@ -387,13 +404,24 @@ return function(ctx)
             ox, oy = ox * THROW_MAX / far, oy * THROW_MAX / far
         end
         local _, _, vz = getElementPosition(vehicle)
-        return x + ox, y + oy, vz - def.groundDrop
+        x, y = x + ox, y + oy
+        if int == 0 and dim == 0 then
+            local gz = geom.below(x, y, vz, LAND_ABOVE, LAND_DEPTH)
+            local wz = geom.water(x, y)
+            if wz and wz < vz + LAND_ABOVE and (not gz or wz > gz) then
+                gz = wz
+            end
+            if gz then
+                return x, y, gz
+            end
+        end
+        return x, y, vz - def.groundDrop
     end
 
     -- Once a second. A slot gone since the last look was knocked off by a crash and drops a Bad item; a loose part is
     -- shaken off by driving and drops as it was, flung ahead; both are written with the vehicle's damage.
     function M.scan(vehicle, inf)
-        local def = bp.MODELS[getElementModel(vehicle)]
+        local def = bp.MODELS[partsKey(vehicle)]
         if not def or isVehicleBlown(vehicle) or M.busy(vehicle) then
             return
         end
@@ -437,13 +465,12 @@ return function(ctx)
         if #lost == 0 then
             return
         end
-        local modelId = getElementModel(vehicle)
         local _, _, rz = getElementRotation(vehicle)
         local int, dim = getElementInterior(vehicle), getElementDimension(vehicle)
         local rows = {}
         for _, entry in ipairs(lost) do
-            local x, y, z = landing(vehicle, def, entry.slot)
-            local u = bp.uname(modelId, entry.slot, entry.good)
+            local x, y, z = landing(vehicle, def, entry.slot, int, dim)
+            local u = bp.uname(partsKey(vehicle), entry.slot, entry.good)
             rows[#rows + 1] = { u = u, x = x, y = y, z = z, rz = rz, int = int, dim = dim }
         end
         inf.damage = M.snapshot(vehicle)

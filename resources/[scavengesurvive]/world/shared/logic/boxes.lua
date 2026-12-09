@@ -118,9 +118,11 @@ M.FILLS = {
         { "PlantPot", 2 },
         { "SeedBag", 2 },
         { "Spanner", 3 },
+        { "Ratchet", 3 },
         { "Flashlight", 3 },
         { "Padlock", 3 },
-        { "WheelLock", 2 },
+        { "ComboPadlock", 2 },
+        { "Chain", 2 },
         { "Fusebox", 2 },
         { "Headlight", 2 },
         { "Radio", 2 },
@@ -139,6 +141,7 @@ M.FILLS = {
         { "Hammer", 4 },
         { "Crowbar", 3 },
         { "Spanner", 5 },
+        { "Ratchet", 5 },
         { "Screwdriver", 5 },
         { "Wrench", 4 },
         { "Spade", 2 },
@@ -149,7 +152,8 @@ M.FILLS = {
         { "Battery", 6 },
         { "Briquettes", 5 },
         { "Padlock", 4 },
-        { "WheelLock", 3 },
+        { "ComboPadlock", 2 },
+        { "Chain", 3 },
         { "Fusebox", 3 },
         { "Headlight", 3 },
         { "Motor", 2 },
@@ -195,6 +199,33 @@ M.FILLS = {
         { "Medkit", 2 },
     },
 }
+
+-- the fills whose box comes sealed (item_create_many `s`): the first player to open it tears it open and what it
+-- holds spills on the ground around it (items/server/spill.lua)
+M.SEALED = { trash = true }
+-- the fills whose box may come with a lock on it (item_create_many `s` = LOCK_BASE + tier, the lockpick resource's
+-- tumbler tiers): a Lock Pick Kit opens it, a Crowbar forces one of tier CROWBAR_TIER or less
+M.LOCKED = { weapons = { chance = 0.6, tier = 4 }, crate = { chance = 0.15, tier = 2 } }
+M.LOCK_BASE = 10
+M.CROWBAR_TIER = 2
+
+-- the tier of the lock a container's `sealed` value stands for, or nil
+function M.lockTier(sealed)
+    sealed = tonumber(sealed) or 0
+    return sealed >= M.LOCK_BASE and sealed - M.LOCK_BASE or nil
+end
+
+-- the `s` a box of this fill spawns with: 1 sealed, LOCK_BASE + tier locked, nil open. random() is 0..1.
+function M.sealFor(fill, hasContents, random)
+    if M.SEALED[fill] then
+        return 1
+    end
+    local lock = M.LOCKED[fill]
+    if lock and hasContents and random() < lock.chance then
+        return M.LOCK_BASE + lock.tier
+    end
+    return nil
+end
 
 -- min-max rolls of FILLS[fill] that fit `capacity` together, or {} for an unknown fill; sizeOf(uname) is the item
 -- size, rng(a, b) an integer in [a, b]

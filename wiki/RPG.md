@@ -3,7 +3,7 @@
 
 ![RPG](images/items/359_rocketla.png)
 
-*Press \[R\] to reload and hold \[N\] to remove ammo.*
+*Press \[F\] at an ammo tin on the ground to load it, press \[Y\] to holster and hold \[N\] to remove ammo.*
 
 | Property | Value |
 |:--|:--|
@@ -20,7 +20,7 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 0.6 % |
+| World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 0.5 % |
 | Supply drop "Military Weapons" | 36 drop points; also the weapon caches (186 in San Fierro) | 3.2 % |
 
 ## Crafting
@@ -33,4 +33,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Ammunition](Ammunition), [Armour](Armour), [Firearms](Firearms), [Holster](Holster), [Supply Drops](Supply-Drops)
+[Ammunition](Ammunition), [Armour](Armour), [Firearms](Firearms), [Holster](Holster), [Supply Drops](Supply-Drops), [Weapons Caches](Weapons-Caches)

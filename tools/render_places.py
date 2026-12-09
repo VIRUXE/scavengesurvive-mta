@@ -75,6 +75,17 @@ PLACES = {
     "verdant-meadows": {"caption": "The Verdant Meadows airstrip drop point with a supply crate", "at": (373.17, 2511.17, 15.47), "camera": {"look_at": (373.0, 2511.0, 17.0), "azimuth": -40, "elevation": 12, "distance": 45, "lens": 35}, "light": "day", "items": SUPPLY_CRATE},
     "camp": {"caption": "A camp in a Flint County forest clearing at dusk", "at": (-1612.0, -2208.0, 35.0), "camera": {"look_at": (-1612.0, -2208.0, 1.0), "ground": True, "azimuth": -28, "elevation": 9, "distance": 16, "lens": 32}, "light": "dusk", "items": CAMP_ITEMS},
     "airstream-road": {"caption": "The towable Airstream on the Fort Carson road", "at": (-230.0, 1045.0, 19.7), "camera": {"look_at": (-230.0, 1042.0, 1.2), "ground": True, "azimuth": 60, "elevation": 12, "distance": 24, "lens": 35}, "light": "golden", "items": AIRSTREAM_ITEMS},
+    "workbench-bc1": {"caption": "A Workbench - Bone County: El Castillo del Diablo", "at": (-371.56595, 2235.98975, 41.43906), "camera": {"look_at": (-371.56595, 2235.98975, 42.44), "azimuth": 162, "elevation": 14, "distance": 14, "lens": 35}, "light": "day", "items": [{"uname": "Workbench", "at": (0.0, 0.0, 0.0), "yaw": 12.84}]},
+    "workbench-bc2": {"caption": "A Workbench - Bone County: open desert east of Fort Carson", "at": (318.60028, 1145.81543, 7.54844), "camera": {"look_at": (318.60028, 1145.81543, 8.55), "azimuth": -31, "elevation": 14, "distance": 14, "lens": 35}, "light": "day", "items": [{"uname": "Workbench", "at": (0.0, 0.0, 0.0), "yaw": -181.56007}]},
+    "workbench-bc3": {"caption": "A Workbench - Bone County: Hunter Quarry", "at": (585.17377, 873.72583, -43.51944), "camera": {"look_at": (585.17377, 873.72583, -42.52), "azimuth": 244, "elevation": 14, "distance": 14, "lens": 35}, "light": "day", "items": [{"uname": "Workbench", "at": (0.0, 0.0, 0.0), "yaw": 94.26003}]},
+    "workbench-fc1": {"caption": "A Workbench - Flint County: Angel Pine", "at": (-2176.33765, -2536.9563, 29.59808), "camera": {"look_at": (-2176.33765, -2536.9563, 30.6), "azimuth": -69, "elevation": 14, "distance": 14, "lens": 35}, "light": "day", "items": [{"uname": "Workbench", "at": (0.0, 0.0, 0.0), "yaw": -219.05981}]},
+    "workbench-fc2": {"caption": "A Workbench - Flint County: Flint Range", "at": (-392.98178, -1433.41199, 24.67424), "camera": {"look_at": (-392.98178, -1433.41199, 25.67), "azimuth": 150, "elevation": 14, "distance": 14, "lens": 35}, "light": "day", "items": [{"uname": "Workbench", "at": (0.0, 0.0, 0.0), "yaw": 0.0}]},
+    "workbench-fc3": {"caption": "A Workbench - Flint County: Beacon Hill", "at": (-372.71423, -1040.36572, 58.21876), "camera": {"look_at": (-372.71423, -1040.36572, 59.22), "azimuth": 245, "elevation": 14, "distance": 14, "lens": 35}, "light": "day", "items": [{"uname": "Workbench", "at": (0.0, 0.0, 0.0), "yaw": 95.58}]},
+    "workbench-ls": {"caption": "A Workbench - Los Santos: Willowfield", "at": (2458.86377, -1974.198, 12.45251), "camera": {"look_at": (2458.86377, -1974.198, 13.45), "azimuth": 60, "elevation": 32, "distance": 11, "lens": 35}, "light": "day", "items": [{"uname": "Workbench", "at": (0.0, 0.0, 0.0), "yaw": -91.14005}]},
+    "workbench-rc1": {"caption": "A Workbench - Red County: Blueberry Acres", "at": (94.44927, -168.05229, 1.55108), "camera": {"look_at": (94.44927, -168.05229, 2.55), "azimuth": -30, "elevation": 14, "distance": 14, "lens": 35}, "light": "day", "items": [{"uname": "Workbench", "at": (0.0, 0.0, 0.0), "yaw": -180.77998}]},
+    "workbench-rc2": {"caption": "A Workbench - Red County: Palomino Creek", "at": (2560.82031, 73.3939, 25.42815), "camera": {"look_at": (2560.82031, 73.3939, 26.43), "azimuth": 150, "elevation": 14, "distance": 14, "lens": 35}, "light": "day", "items": [{"uname": "Workbench", "at": (0.0, 0.0, 0.0), "yaw": 0.0}]},
+    "workbench-sf": {"caption": "A Workbench - San Fierro: Doherty", "at": (-2124.13916, 219.68687, 34.16147), "camera": {"look_at": (-2124.13916, 219.68687, 35.16), "azimuth": 22, "elevation": 14, "distance": 14, "lens": 35}, "light": "day", "items": [{"uname": "Workbench", "at": (0.0, 0.0, 0.0), "yaw": -128.63998}]},
+    "workbench-tr": {"caption": "A Workbench - Tierra Robada: open desert", "at": (-1513.5304, 1978.50232, 47.3566), "camera": {"look_at": (-1513.5304, 1978.50232, 48.36), "azimuth": 235, "elevation": 14, "distance": 14, "lens": 35}, "light": "day", "items": [{"uname": "Workbench", "at": (0.0, 0.0, 0.0), "yaw": 85.37996}]},
 }
 
 
@@ -140,12 +151,15 @@ def binary_ipl(data: bytes) -> list[tuple]:
     return entries
 
 
-def keep_world(entries: list[tuple], models: dict[int, dict]) -> list[tuple]:
-    """The entries of one IPL worth drawing by day in the open world: no interiors, no LOD twins, no night objects."""
-    twins = {e[10] for e in entries if e[10] >= 0}
+def keep_world(entries: list[tuple], models: dict[int, dict], twins: set[int] | None = None, everywhere: bool = False) -> list[tuple]:
+    """The entries of one IPL worth drawing by day in the open world: no interiors, no LOD twins, no night objects.
+    `twins` are the LOD entries' indices (default: the ones this list references); `everywhere` keeps interior 13, GTA's
+    "visible in every interior and outside" (Cranberry Station is placed that way)."""
+    if twins is None:
+        twins = {e[10] for e in entries if e[10] >= 0}
     out = []
     for i, e in enumerate(entries):
-        if i in twins or e[2] != 0:
+        if i in twins or e[2] not in ((0, 13) if everywhere else (0,)):
             continue
         m = models.get(e[0])
         name = (e[1] or (m["dff"] if m else "")).lower()
@@ -156,18 +170,24 @@ def keep_world(entries: list[tuple], models: dict[int, dict]) -> list[tuple]:
 
 
 def world_placements(gta: Path, models: dict[int, dict]) -> list[tuple]:
+    """Every text IPL with its binary streams from gta3.img (<name>_stream<n>.ipl). A stream entry's LOD index points into
+    its text IPL, never into the stream, so the text file's twins are the indices referenced by itself and its streams,
+    and a stream has none of its own (taking its indices as its own dropped ~2.8k real objects, terrain among them)."""
     from tools.extract_samp_models import read_img_entry, read_img_index
 
-    out = []
-    for path in sorted(glob.glob(str(gta / "data" / "maps" / "**" / "*.ipl"), recursive=True)):
-        out += keep_world(text_ipl(path), models)
+    texts = {Path(p).stem.lower(): text_ipl(p) for p in sorted(glob.glob(str(gta / "data" / "maps" / "**" / "*.ipl"), recursive=True))}
+    streams: dict[str, list[tuple]] = {}
     img = gta / "models" / "gta3.img"
-    index = read_img_index(img)
-    for name, entry in sorted(index.items()):
+    for name, entry in sorted(read_img_index(img).items()):
         if name.endswith(".ipl"):
             data = read_img_entry(img, entry)
             if data[:4] == b"bnry":
-                out += keep_world(binary_ipl(data), models)
+                streams.setdefault(name.rsplit("_stream", 1)[0], []).extend(binary_ipl(data))
+    out = []
+    for base in sorted(set(texts) | set(streams)):
+        text, stream = texts.get(base, []), streams.get(base, [])
+        out += keep_world(text, models, {e[10] for e in text + stream if e[10] >= 0}, everywhere=True)
+        out += keep_world(stream, models, set(), everywhere=True)
     return out
 
 

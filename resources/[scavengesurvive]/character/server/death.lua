@@ -1,12 +1,16 @@
 -- Death and /dropall: the character_death_drop / character_drop_all procedures, the kill animation and the death
 -- screen. ctx = { db, net, util, drop, state, bodies } built by server/main.lua; state.byPlayer / state.byId are
--- shared with it. Both drops put items on the ground and slope the player's client measured under each spot
--- (drop.lua). The body itself is a Torso item (shared/logic/bodies.lua, #139) created after the drop.
+-- shared with it. Both drops put items on the ground and slope measured under each spot (drop.lua): by the server's
+-- own world (lib geom.lua) in the main world, by the player's client elsewhere (interiors, house shells); a death in
+-- the air over the main world drops on the ground or water under it (landing). The body itself is a Torso item
+-- (shared/logic/bodies.lua, #139) created after the drop.
 return function(ctx)
     local db, net, util, drop, state, bodies = ctx.db, ctx.net, ctx.util, ctx.drop, ctx.state, ctx.bodies
     local log = ctx.log
     local M = {}
     local GROUND_WAIT_MS = 1000
+    local PROBE_ABOVE, PROBE_BELOW = 1.0, 6.0 -- as client/ground.lua: a floor under the feet wins over a ceiling
+    local geom = assert(loadstring(exports.lib:getModule("geom"), "=lib/geom.lua"))()
     local BODY_HP, BODY_DROP = 6, 0.9 -- the Torso type's hitpoints; items lie this far below the ped's origin
 
     -- upstream CreateGravestone: the Torso where the character died, named, with how they died
@@ -24,12 +28,14 @@ return function(ctx)
         end)
     end
 
-    -- Ground and slope under the drop spots: the client answers groundSurfaceReported, or after GROUND_WAIT_MS
-    -- (or at once when measure is false) every spot takes the fallback height. One question per player at a time.
+    -- Ground and slope under the drop spots. In the main world the server's world answers at once, whoever the player
+    -- is (a combat logger and a studio-held ped too). Elsewhere, or while that world is not ready, the client answers
+    -- groundSurfaceReported, or after GROUND_WAIT_MS (or at once when measure is false) every spot takes the fallback
+    -- height. One question per player at a time.
     local pending = {} -- player -> { id, spots, z, cb, timer }
     local nextId = 0
 
-    local function answer(player, hits)
+    local function answer(player, hits, moved)
         local q = pending[player]
         if not q then
             return
@@ -38,26 +44,67 @@ return function(ctx)
         if isTimer(q.timer) then
             killTimer(q.timer)
         end
-        q.cb(drop.settle(q.spots, hits, q.z))
+        q.cb(drop.settle(drop.applyMoved(q.spots, moved, q.x, q.y), hits, q.z))
     end
 
-    local function groundSpots(player, x, y, z, measure, cb)
+    -- as items' hand drop (server/hands.lua reachable): from the chest to the spot's floor, low or a little higher
+    local function walled(x, y, z)
+        local sz, gz = z + 0.5, z - BODY_DROP
+        return function(px, py)
+            return geom.clear(x, y, sz, px, py, gz + 0.15) == false and geom.clear(x, y, sz, px, py, gz + 0.6) == false
+        end
+    end
+
+    local function groundSpots(player, x, y, z, int, dim, measure, cb)
         answer(player, nil)
         local spots = drop.spots(x, y)
+        local room = isElement(player) and getElementData(player, "tutorial.room")
+        if type(room) == "table" and int == 0 and dim == room.dim then
+            drop.pullIn(spots, x, y, function(px, py)
+                return px <= room.minX or px >= room.maxX or py <= room.minY or py >= room.maxY
+            end)
+            return cb(drop.settle(spots, nil, room.z + drop.FLOOR_OFFSET))
+        end
+        if int == 0 and dim == 0 and geom.ready() then
+            drop.pullIn(spots, x, y, walled(x, y, z))
+            local hits = {}
+            for i, s in ipairs(spots) do
+                local hz, nx, ny, nz = geom.below(s[1], s[2], z, PROBE_ABOVE, PROBE_ABOVE + PROBE_BELOW)
+                hits[i] = hz and { hz, nx, ny, nz } or false
+            end
+            return cb(drop.settle(spots, hits, z))
+        end
         if not measure or not isElement(player) then
             return cb(drop.settle(spots, nil, z))
         end
         nextId = nextId + 1
-        local q = { id = nextId, spots = spots, z = z, cb = cb }
+        local q = { id = nextId, spots = spots, x = x, y = y, z = z, cb = cb }
         q.timer = setTimer(answer, GROUND_WAIT_MS, 1, player, nil)
         pending[player] = q
-        triggerClientEvent(player, "groundSurfaceRequested", player, q.id, spots, z)
+        triggerClientEvent(player, "groundSurfaceRequested", player, q.id, spots, x, y, z)
     end
 
-    net.handler("groundSurfaceReported", function(player, id, hits)
+    -- The height to drop from: z itself, unless the player died in the air over the main world (2026-12-06: Kaija shot
+    -- down in a Hunter, her gear and body left 17 m over Area 69). With nothing within PROBE_BELOW under them the
+    -- drop goes down to the first surface under them, or to the water over it, as if they stood there. Never up.
+    local LAND_DEPTH = 1500
+    local function landing(x, y, z, int, dim)
+        if int ~= 0 or dim ~= 0 or not geom.ready() or geom.below(x, y, z, PROBE_ABOVE, PROBE_ABOVE + PROBE_BELOW) then
+            return z
+        end
+        local level = geom.below(x, y, z, 0, LAND_DEPTH)
+        local wz = geom.water(x, y)
+        if wz and wz < z and (not level or wz > level) then
+            level = wz
+        end
+        return level and math.min(z, level + drop.FLOOR_OFFSET) or z
+    end
+
+    -- moved: the spots the client pulled in from walls (client/ground.lua), checked by drop.applyMoved
+    net.handler("groundSurfaceReported", function(player, id, hits, moved)
         local q = pending[player]
         if q and q.id == id and type(hits) == "table" then
-            answer(player, hits)
+            answer(player, hits, moved)
         end
     end)
 
@@ -76,7 +123,10 @@ return function(ctx)
             triggerEvent("tutorialCharacterDied", player, cause)
             return false
         end
+        local aliveAdd = state.aliveUnsaved(st)
+        st.aliveFinal = state.aliveSeconds(st) -- the life's online time stops here (the ranking)
         st.dead, st.hp = true, 0
+        db.exec("UPDATE characters SET alive_s = alive_s + ? WHERE id = ?", { aliveAdd, st.id })
         if state.clearStatuses then
             state.clearStatuses(player, not silent)
         end
@@ -90,6 +140,8 @@ return function(ctx)
             x, y, z, int, dim = real[1], real[2], real[3], real[4], real[5]
             measure = false
         end
+        local diedZ = z
+        z = landing(x, y, z, int, dim)
         local c = { player = player, st = st, charId = st.id, cause = cause, killer = killer, silent = silent }
         c.name = getPlayerName(player)
         triggerEvent(
@@ -100,7 +152,7 @@ return function(ctx)
             isElement(killer) and getElementType(killer) == "player" and getPlayerName(killer) or false
         )
         local _, _, rz = getElementRotation(player)
-        groundSpots(player, x, y, z, measure, function(spots)
+        groundSpots(player, x, y, z, int, dim, measure, function(spots)
             local ring, clothes = drop.split(spots)
             local params = { c.charId, x, y, z, int, dim, toJSON(ring, true), toJSON(clothes, true) }
             db.call("character_death_drop", params, function(res)
@@ -119,6 +171,7 @@ return function(ctx)
                     x = x,
                     y = y,
                     z = z,
+                    died_z = diedZ ~= z and diedZ or nil, -- in the air: where they died, z is where the drop went
                     int = int,
                     dim = dim,
                     age_s = c.st.born and math.max(0, getRealTime().timestamp - c.st.born) or nil,
@@ -194,7 +247,8 @@ return function(ctx)
         end
         local x, y, z = getElementPosition(player)
         local int, dim = getElementInterior(player), getElementDimension(player)
-        groundSpots(player, x, y, z, true, function(spots)
+        z = landing(x, y, z, int, dim)
+        groundSpots(player, x, y, z, int, dim, true, function(spots)
             local params = { st.id, toJSON((drop.split(spots)), true), int, dim }
             db.call("character_drop_all", params, function(res)
                 if not isElement(player) then

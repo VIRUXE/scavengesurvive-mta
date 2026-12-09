@@ -1,13 +1,26 @@
 -- Which MTA model an item type's object uses on this client: the SA-MP model loaded by the `samp_models` resource
 -- while it is running, otherwise the vanilla stand-in chosen by data/model_map.lua (type.mtaModel). Also owns the
--- per-colour tint shaders for item types whose DefineItemType colour is not -1 (#96).
--- Returns { FALLBACK, forType, forSamp, colourRgba, hasTint, applyTint, onChanged }.
+-- per-colour tint shaders for item types whose DefineItemType colour is not -1 (#96), and the lighting floor of the
+-- RELIT types, stock garage doors whose baked vertex colours leave them near black.
+-- Returns { FALLBACK, forType, forSamp, colourRgba, hasTint, applyTint, bounds, onChanged }.
 return function()
     local models = loadstring(exports.lib:getModule("models"), "=lib/models.lua")()
     local M = { FALLBACK = 1271 }
     local cache = {}
     local tintShaders = {} -- colour key -> shader, or false when the shader could not be created
     local refreshers = {}
+    -- item types whose stock model is too dark as a loose object (tint.fx Floor): the least vertex light they get
+    -- by day, falling to NIGHT_FLOOR as night falls so they do not glow through the blackout
+    local RELIT = { RustyMetal = true, CorPanel = true }
+    local DAY_FLOOR = 0.55
+    local NIGHT_FLOOR = 0.08
+    local relitShaders = {}
+    local retextureShaders = {} -- file .. unlit key -> shader, or false when it could not be created
+    -- Item types drawn with textures of the port's own instead of their colour: model texture name -> file. The
+    -- Burnt Log's colour is pure black (0xFF000000), which multiplied the firewood textures into a black silhouette.
+    local RETEXTURE = {
+        BurntLog = { firewood1 = "client/textures/burntlog_bark.png", firewood2 = "client/textures/burntlog_end.png" },
+    }
 
     -- SA-MP's DefineItemType colour is 0xAARRGGBB ("0xFF000000" for BurntLog, -1 when unset).
     function M.colourRgba(colour)
@@ -26,18 +39,63 @@ return function()
     end
 
     function M.hasTint(t)
-        return (t and M.colourRgba(t.colour)) ~= nil
+        return t ~= nil and (RELIT[t.uname] == true or RETEXTURE[t.uname] ~= nil or M.colourRgba(t.colour) ~= nil)
     end
 
-    local function tintShader(colour, unlit)
-        local key = tostring(colour) .. (unlit and ":unlit" or "")
+    local function retextureShader(file, unlit)
+        local key = file .. (unlit and ":unlit" or "")
+        if retextureShaders[key] == nil then
+            local shader = dxCreateShader("client/retexture.fx")
+            local tex = shader and dxCreateTexture(file, "dxt1", true)
+            if tex then
+                dxSetShaderValue(shader, "Tex", tex)
+                if unlit then
+                    dxSetShaderValue(shader, "Unlit", true)
+                end
+            elseif shader then
+                destroyElement(shader)
+                shader = nil
+            end
+            retextureShaders[key] = shader or false
+        end
+        return retextureShaders[key] or nil
+    end
+
+    -- GTA's own day/night balance (world/client/blackout.lua): night until 06:00, day from 07:00 to 20:00
+    local function nightBalance()
+        local h, m = getTime()
+        local t = h * 60 + m
+        if t < 360 or t >= 1260 then
+            return 1
+        elseif t < 420 then
+            return (420 - t) / 60
+        elseif t < 1200 then
+            return 0
+        end
+        return (t - 1200) / 60
+    end
+
+    local function currentFloor()
+        return DAY_FLOOR + (NIGHT_FLOOR - DAY_FLOOR) * nightBalance()
+    end
+
+    local function tintShader(t, unlit)
+        local relit = RELIT[t.uname] == true
+        local key = tostring(t.colour) .. (unlit and ":unlit" or "") .. (relit and ":relit" or "")
         if tintShaders[key] == nil then
-            local r, g, b, a = M.colourRgba(colour)
+            local r, g, b, a = M.colourRgba(t.colour)
+            if not r and relit then
+                r, g, b, a = 1, 1, 1, 1
+            end
             local shader = r and dxCreateShader("client/tint.fx") or nil
             if shader then
                 dxSetShaderValue(shader, "Colour", r, g, b, a)
                 if unlit then
                     dxSetShaderValue(shader, "Unlit", true)
+                end
+                if relit and not unlit then
+                    dxSetShaderValue(shader, "Floor", currentFloor())
+                    relitShaders[#relitShaders + 1] = shader
                 end
             end
             tintShaders[key] = shader or false
@@ -45,8 +103,25 @@ return function()
         return tintShaders[key] or nil
     end
 
+    setTimer(function()
+        local floor = currentFloor()
+        for _, shader in ipairs(relitShaders) do
+            dxSetShaderValue(shader, "Floor", floor)
+        end
+    end, 1000, 0)
+
     function M.applyTint(obj, t, unlit)
-        local shader = M.hasTint(t) and tintShader(t.colour, unlit) or nil
+        local swaps = t and RETEXTURE[t.uname]
+        if swaps then
+            for texName, file in pairs(swaps) do
+                local shader = retextureShader(file, unlit)
+                if shader and isElement(obj) then
+                    engineApplyShaderToWorldTexture(shader, texName, obj)
+                end
+            end
+            return
+        end
+        local shader = M.hasTint(t) and tintShader(t, unlit) or nil
         if shader and isElement(obj) then
             engineApplyShaderToWorldTexture(shader, "*", obj)
         end
@@ -77,12 +152,15 @@ return function()
         return M.forSamp(t.model) or t.mtaModel or M.FALLBACK
     end
 
+    -- an object's model-space box, corrected for MTA's shifted getElementBoundingBox (lib/models.lua)
+    M.bounds = models.bounds
+
     function M.onChanged(refresh)
         refreshers[#refreshers + 1] = refresh
     end
 
     -- a model resource (re)started or is stopping: every live object picks its model again
-    addEventHandler("sampModelsChanged", root, function()
+    addEventHandler("customModelsChanged", root, function()
         cache = {}
         for _, refresh in ipairs(refreshers) do
             refresh()

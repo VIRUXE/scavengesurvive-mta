@@ -3,7 +3,7 @@
 
 ![Hammer](images/items/18635_gtasahammer1.png)
 
-*Use this to repair vehicles by standing at the front and holding \[F\].*
+*Repairs the engine of a vehicle that is a bit broken: stand at the front and tap \[E\]. Open the bonnet first, if it has one.*
 
 | Property | Value |
 |:--|:--|
@@ -16,23 +16,25 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 5.4 % |
-| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 3.8 % |
-| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 1.9 % |
-| World loot, survivor | 825 spawn points: 227 in San Fierro, 225 in Los Santos, 113 in Las Venturas, 85 in Red County, 77 in Flint County, 66 in Bone County, 32 in Tierra Robada; also the trunks of 9 vehicle types (APC-30, Bandito, Doomride, Freeway, Roadpain and 4 more) | 1.9 % |
-| Vehicle trunks, military | The trunks of 4 vehicle types (Barracks, Launch, Patriot, Rhino) | 11.8 % |
-| Vehicle trunks, police | The trunks of 5 vehicle types (Enforcer, FBI Truck, HPV1000, Police Car, Ranger) | 7.8 % |
-| Vehicle trunks, industrial | The trunks of 14 vehicle types (Articulated, Baggage, Bobcat, Boxville, Coastguard and 9 more) | 3.8 % |
-| Vehicle trunks, civilian | The trunks of 31 vehicle types (BF Injection, Blista Compact, Bloodring Banger, Clover, Comet and 26 more) | 3.0 % |
-| Supply drop "Food and Medical" | 36 drop points | 5.0 % |
+| World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 4.7 % |
+| World loot, industrial | 2,431 spawn points: 791 in Los Santos, 406 in Las Venturas, 386 in San Fierro, 273 in Flint County, 270 in Red County, 233 in Bone County, 72 in Tierra Robada | 2.6 % |
+| World loot, survivor | 825 spawn points: 227 in San Fierro, 225 in Los Santos, 113 in Las Venturas, 85 in Red County, 77 in Flint County, 66 in Bone County, 32 in Tierra Robada; also the trunks of 22 vehicle types (APC-30, Bandito, Berkley RC Van, Doomride, Freeway and 17 more) | 1.4 % |
+| World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 1.4 % |
+| Vehicle trunks, military | The trunks of 6 vehicle types (Barracks, Hunter, Hydra, Launch, Patriot and 1 more) | 11.1 % |
+| Vehicle trunks, police | The trunks of 9 vehicle types (Enforcer, FBI Rancher, FBI Truck, HPV1000, Police Car and 4 more) | 7.5 % |
+| Vehicle trunks, industrial | The trunks of 39 vehicle types (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A and 34 more) | 3.6 % |
+| Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 3.0 % |
+| Supply drop "Food and Medical" | 36 drop points | 4.5 % |
 
 ## Crafting
 
 **Used in**
 
 - [Workbench](Workbench) (the tool, kept)
+- [Antenna Mast](Antenna-Mast) (the tool, kept)
 - [Metal Panel](Metal-Panel-MetalFrame) (the tool, kept)
 - [Gas Cylinder](Gas-Cylinder) (the tool, kept)
+- [Manual Lock Pick Kit](Manual-Lock-Pick-Kit) (the tool, kept)
 
 ## Scrap
 
@@ -40,4 +42,4 @@ Worth 1 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Constructing](Constructing), [Defences](Defences), [Furniture](Furniture), [Melee Weapons](Melee-Weapons), [Repairing & Locks](Repairing-and-Locks), [Tent](Tent), [Tools](Tools), [Trees & Wood](Trees-and-Wood), [Workbench](Workbench)
+[Constructing](Constructing), [Defences](Defences), [Furniture](Furniture), [Getting Started](Getting-Started), [Melee Weapons](Melee-Weapons), [Radio](Radio), [Repairing & Locks](Repairing-and-Locks), [Tent](Tent), [Tools](Tools), [Trees & Wood](Trees-and-Wood), [Workbench](Workbench)
