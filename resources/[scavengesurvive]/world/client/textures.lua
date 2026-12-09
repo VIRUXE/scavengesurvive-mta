@@ -3,6 +3,7 @@
 -- One model per stock dictionary that uses these replacements.
 -- GTA shares the imported texture with every model using that dictionary.
 local dictionaries = {
+    { "project2lae2_hd", { 3697 } }, -- project2lae2, shared comedprj1_la dictionary
     { "fort_carson_strip", { 16068 } }, -- diner block and motel sign share des_stownmots1
     { "des_yelrock", { 11522, 11506, 11535, 16187 } }, -- des_nw, des_nw2, des_sw, des_ne
     { "des_redrockmid", { 11522, 11532, 16172, 16097, 16109, 16175, 16192 } }, -- nw, sw, ne, n, se1, vegas join, cen
@@ -10,6 +11,8 @@ local dictionaries = {
 }
 local loaded = {}
 local wrecks = {}
+local CARPARK = 17633
+local carparkMesh
 local oldHut = nil -- CE_oldhut1 mesh
 local oldHutCol = false -- its collision was replaced, restored on stop even if the mesh failed
 
@@ -156,6 +159,24 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
             outputDebugString("world: failed to load " .. name, 2)
         end
     end
+    local carparkTXD = engineLoadTXD("files/apartment_courtyard.txd", false)
+    if carparkTXD and engineImportTXD(carparkTXD, CARPARK) then
+        loaded[#loaded + 1] = carparkTXD
+        local mesh = engineLoadDFF("files/lae2_ground08.dff")
+        if mesh and engineReplaceModel(mesh, CARPARK) then
+            carparkMesh = mesh
+        else
+            if mesh then
+                destroyElement(mesh)
+            end
+            outputDebugString("world: failed to replace carpark mesh", 2)
+        end
+    else
+        if carparkTXD then
+            destroyElement(carparkTXD)
+        end
+        outputDebugString("world: failed to import carpark textures", 2)
+    end
     loadWrecks()
     loadOldHut()
     loadProjHut()
@@ -169,6 +190,10 @@ addEventHandler("onClientResourceStop", resourceRoot, function()
         engineRestoreModel(model)
         engineResetModelLODDistance(model)
         destroyElement(mesh)
+    end
+    if carparkMesh then
+        engineRestoreModel(CARPARK)
+        destroyElement(carparkMesh)
     end
     if oldHut then
         engineRestoreModel(OLD_HUT)
