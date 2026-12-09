@@ -22,7 +22,8 @@ end
 -- Index of the ladder whose 1 m base circle holds (x, y) with z inside the usable span, or nil.
 function F.ladderAt(ladders, x, y, z)
     for i, l in ipairs(ladders) do
-        if dist2(x, y, l[1], l[2]) <= F.LADDER_RADIUS and z < l[4] + 2.0 and z > l[3] - 1.0 then
+        local reach = (z < l[3] + 1.0 and l.baseReach) or F.LADDER_RADIUS
+        if dist2(x, y, l[1], l[2]) <= reach and z < l[4] + 2.0 and z > l[3] - 1.0 then
             return i
         end
     end
