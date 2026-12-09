@@ -266,12 +266,14 @@ DERIVED = ("defences", "stretched")
 
 
 def defence_files(out_dir: Path, name: str = "defences") -> list[str]:
-    """DFF and COL files of the copies listed in <out_dir>/<name>.lua."""
+    """Model, collision and custom texture files listed in <out_dir>/<name>.lua."""
     manifest = out_dir / f"{name}.lua"
     if not manifest.is_file():
         return []
-    dffs = sorted(f"{dff}.dff" for dff in re.findall(r'dff = "([^"]+)"', manifest.read_text(encoding="ascii")))
-    return sorted(dffs + [dff[:-4] + ".col" for dff in dffs])
+    source = manifest.read_text(encoding="ascii")
+    dffs = re.findall(r'dff = "([^"]+)"', source)
+    txds = re.findall(r'txd = "([^"]+)"', source)
+    return sorted({f"{dff}.{ext}" for dff in dffs for ext in ("dff", "col")} | {f"{txd}.txd" for txd in txds})
 
 
 def derived_files(out_dir: Path) -> dict[str, list[str]]:
@@ -290,10 +292,12 @@ def render_meta(entries, derived=None) -> str:
         '    <script src="client/main.lua" type="client"/>',
         '    <file src="manifest.lua"/>',
     ]
-    lines += [f'    <file src="files/{name}"/>' for name in files_needed(entries)]
+    listed_files = set(files_needed(entries))
+    lines += [f'    <file src="files/{name}"/>' for name in sorted(listed_files)]
     for name, files in (derived or {}).items():
         lines.append(f'    <file src="{name}.lua"/>')
-        lines += [f'    <file src="files/{f}"/>' for f in files]
+        lines += [f'    <file src="files/{f}"/>' for f in files if f not in listed_files]
+        listed_files.update(files)
     lines += ['    <export function="resolve" type="client"/>']
     lines += ['    <export function="modelDff" type="server"/>']
     lines.append("</meta>")

@@ -545,6 +545,7 @@
     <file src="defences.lua"/>
     <file src="files/container_door_def.col"/>
     <file src="files/container_door_def.dff"/>
+    <file src="files/container_door_repaint.txd"/>
     <file src="files/freight_sfw_door_def.col"/>
     <file src="files/freight_sfw_door_def.dff"/>
     <file src="files/imcmptrkdrl_las_def.col"/>
