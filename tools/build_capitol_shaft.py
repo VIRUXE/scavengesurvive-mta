@@ -17,6 +17,7 @@ usage: python -m tools.build_capitol_shaft --exports <folder> [--gta <GTA:SA fol
 from __future__ import annotations
 
 import shutil
+import struct
 import sys
 from pathlib import Path
 
@@ -106,6 +107,40 @@ def rebuild(version: int, device: int, natives: list[bytes]) -> bytes:
     return struct.pack("<III", 0x16, len(body), version) + body
 
 
+def rw_chunks(data: bytes, start: int, end: int):
+    while start < end:
+        kind, size, _ = struct.unpack_from("<III", data, start)
+        yield kind, start + 12, start + 12 + size
+        start += 12 + size
+
+
+def fit_bounds(dff: Path, col: Path) -> None:
+    """Make the DFF's sphere and the COL's box and sphere hold every vertex of the model.
+
+    The game draws an object only while its collision bounds are in view, and Blender wrote bounds that hold the
+    collision mesh alone: the 55 m climb was drawn only when its one platform was on screen.
+    """
+    data = bytearray(dff.read_bytes())
+    clump = next(c for c in rw_chunks(data, 0, len(data)) if c[0] == 0x10)
+    geoms = next(c for c in rw_chunks(data, clump[1], clump[2]) if c[0] == 0x1A)
+    geom = next(c for c in rw_chunks(data, geoms[1], geoms[2]) if c[0] == 0x0F)
+    at = next(c for c in rw_chunks(data, geom[1], geom[2]) if c[0] == 0x01)[1]
+    flags, tris, verts, _ = struct.unpack_from("<IIII", data, at)
+    sets = (flags >> 16) & 0xFF or (2 if flags & 0x80 else 1 if flags & 4 else 0)
+    at += 16 + (verts * 4 if flags & 8 else 0) + verts * 8 * sets + tris * 8
+    xyz = struct.unpack_from(f"<{verts * 3}f", data, at + 24)
+    box = bytearray(col.read_bytes())
+    old = struct.unpack_from("<6f", box, 32)
+    lo = [min(min(xyz[k::3]), old[k]) for k in range(3)]
+    hi = [max(max(xyz[k::3]), old[k + 3]) for k in range(3)]
+    mid = [(a + b) / 2 for a, b in zip(lo, hi)]
+    radius = sum((b - m) ** 2 for b, m in zip(hi, mid)) ** 0.5
+    struct.pack_into("<4f", data, at, *mid, radius)
+    struct.pack_into("<10f", box, 32, *lo, *hi, *mid, radius)
+    dff.write_bytes(data)
+    col.write_bytes(box)
+
+
 def main(argv=None) -> int:
     import argparse
 
@@ -123,6 +158,7 @@ def main(argv=None) -> int:
     for name, _model in MODELS:
         for ext in ("dff", "col"):
             shutil.copyfile(args.exports / f"{name}.{ext}", FILES / f"{name}.{ext}")
+        fit_bounds(FILES / f"{name}.dff", FILES / f"{name}.col")
     for ext in ("dff", "col"):
         shutil.copyfile(args.exports / f"lsappartments1.{ext}", SAMP_FILES / f"lsappartments1.{ext}")
     count = build_txd(gta, FILES / f"{TXD}.txd")
