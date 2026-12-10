@@ -1229,7 +1229,9 @@ return function(ctx)
         if hidden then
             return
         end
-        local px, py, pz = getElementPosition(localPlayer)
+        local target = getCameraTarget()
+        local viewer = target and getElementType(target) == "player" and target or localPlayer
+        local px, py, pz = getElementPosition(viewer)
         local cx, cy, cz = getCameraMatrix()
         local now = getTickCount()
         local _, sh = guiGetScreenSize()

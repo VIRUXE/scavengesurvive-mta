@@ -16,7 +16,7 @@
 --           put on the nearest flat, open spot with room for its size (CAR_FOOTPRINT), away from where they were put.
 --   anything else (a jump, a fall through open air, a place the server's world does not know) is left alone.
 -- Main world only, never staff on duty. While the server's world is not ready (lib geom.lua) nothing is tested.
--- ctx = { log, state, onDuty }
+-- ctx = { log, state, onDuty }; the module adds ctx.landing (a spawn's saved place in the air, put on the ground)
 return function(ctx)
     local geom = assert(loadstring(exports.lib:getModule("geom"), "=lib/geom.lua"))()
     local lang = assert(loadstring(exports.lib:getModule("lang"), "=lib/lang.lua"))()
@@ -340,4 +340,33 @@ return function(ctx)
     end)
 
     setTimer(scan, SCAN_MS, 0)
+
+    -- A spawn at a saved place in the air: the seat of an aircraft the character dropped out of. They came back
+    -- 160 m up, fell, were knocked out and wounded (WinFast's Maverick, 2026-12-10). Nothing within AIR metres under
+    -- the place, ground further down and no water over that ground: the place moves down onto that ground, on a spot
+    -- with standing room (freeSpot when the point straight under it has none). Returns x, y, z to spawn at, or nil
+    -- to keep the saved place (inside, another dimension, the world not ready, a normal place).
+    local AIR = 3
+    function ctx.landing(x, y, z, int, dim)
+        x, y, z = tonumber(x), tonumber(y), tonumber(z)
+        if not (x and y and z) or (tonumber(int) or 0) ~= 0 or (tonumber(dim) or 0) ~= 0 or not geom.ready() then
+            return nil
+        end
+        if geom.below(x, y, z, 0.5, AIR) then
+            return nil
+        end
+        local floor = geom.below(x, y, z, 0.5, TOP)
+        local wz = floor and geom.water(x, y)
+        if not floor or (wz and wz > floor) then
+            return nil
+        end
+        if pedFits(x, y, floor) then
+            return x, y, floor + LIFT_FREE
+        end
+        local tx, ty, hz = freeSpot(x, y, floor, pedFits)
+        if tx then
+            return tx, ty, hz + LIFT_FREE
+        end
+        return x, y, floor + LIFT_FREE
+    end
 end

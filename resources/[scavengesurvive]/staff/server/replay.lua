@@ -1,11 +1,16 @@
 -- /replay: rebuild what one player did in a time range, for the viewer only (the replay resource does the work, see
 -- docs/superpowers/specs/2026-11-23-replay-design.md). Moderator level, on duty.
+-- /replay show <player> <from> [<to>|<length>] puts an online player in front of a replay of their own current
+-- character (a player view: nothing of anyone else, their character and vehicle held safe meanwhile);
+-- /replay show <player> stop ends it. The player can end it themselves too (Backspace, Stop).
 return function(ctx)
     local db = ctx.db
     local M = {}
 
     local USAGE = "/replay <player|#charId> <from> [<to>|<length>] | /replay stop | /replay list <player>"
-    local HELP = "Replay a player's movements and what they touched; times: 2026-11-18 19:15, 19:15, -2h, 30m"
+        .. " | /replay show <player> <from> [<to>|<length>] | /replay show <player> stop"
+    local HELP = "Replay a player's movements and what they touched, or show a player their own (show);"
+        .. " times: 2026-11-18 19:15, 19:15, -2h, 30m"
 
     local function running()
         local res = getResourceFromName("replay")
@@ -47,6 +52,53 @@ return function(ctx)
         end)
     end
 
+    -- /replay show <player> <from> [<to>|<length>] | /replay show <player> stop
+    local function show(p, args)
+        if not args[2] then
+            return ctx.say(p, " >  Usage: /replay show <player> <from> [<to>|<length>] | /replay show <player> stop")
+        end
+        local viewer = ctx.target(p, args[2], true)
+        if not viewer then
+            return
+        end
+        local name = getPlayerName(viewer)
+        if args[3] and args[3]:lower() == "stop" then
+            if not exports.replay:stopShowSession(p, viewer) then
+                return ctx.say(p, " >  %s is not watching a replay you can stop.", name)
+            end
+            ctx.log(p, "replay_show_stop", name, ctx.accountId(viewer), nil)
+            return
+        end
+        if not args[3] then
+            return ctx.say(p, " >  Usage: /replay show <player> <from> [<to>|<length>]")
+        end
+        local words = {}
+        for i = 3, #args do
+            words[#words + 1] = args[i]
+        end
+        local from, to = exports.replay:parseRange(words)
+        if not from then
+            return ctx.say(p, " >  %s", tostring(to))
+        end
+        local ok, why = exports.replay:showSession(p, viewer, { from = from, to = to })
+        if not ok then
+            return ctx.say(p, " >  Replay: %s", tostring(why))
+        end
+        ctx.log(
+            p,
+            "replay_show",
+            name,
+            ctx.accountId(viewer),
+            string.format(
+                "character %s, %s to %s",
+                tostring(exports.character:getCharacterId(viewer)),
+                os.date("%Y-%m-%d %H:%M", from),
+                os.date("%Y-%m-%d %H:%M", to)
+            )
+        )
+        ctx.say(p, " >  Replay for %s: loading their own character's replay...", name)
+    end
+
     ctx.command({
         name = "replay",
         level = 2,
@@ -66,6 +118,9 @@ return function(ctx)
             end
             if first == "list" then
                 return list(p, args[2])
+            end
+            if first == "show" then
+                return show(p, args)
             end
             if not args[1] or not args[2] then
                 return ctx.say(p, " >  Usage: %s", USAGE)

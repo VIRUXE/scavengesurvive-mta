@@ -12,9 +12,13 @@ return function(ctx)
         return (kind == "Helicopter" or kind == "Plane") and not isVehicleOnGround(v) and not isElementInWater(v)
     end
 
-    -- export (staff): true when the aircraft was airborne and is held now
-    function holdAirborneVehicle(vehicle)
-        if not isElement(vehicle) or not info[vehicle] or isElementFrozen(vehicle) or not airborne(vehicle) then
+    -- export (staff): true when the aircraft was airborne and is held now. force (dropseat.lua, a vehicle just loaded
+    -- from its row) skips the airborne test: the server has no ground contact for a vehicle no client has synced yet.
+    function holdAirborneVehicle(vehicle, force)
+        if not isElement(vehicle) or not info[vehicle] or isElementFrozen(vehicle) then
+            return false
+        end
+        if not force and not airborne(vehicle) then
             return false
         end
         held[vehicle] = { engine = getVehicleEngineState(vehicle) }
@@ -23,6 +27,15 @@ return function(ctx)
         setElementFrozen(vehicle, true)
         log.event("vehicle.airHeld", vehicleLine(vehicle, {}))
         return true
+    end
+
+    -- server/dropseat.lua lets a held aircraft go its own way when its pilot is back from a disconnect (the rotor spun
+    -- up first): it takes the hold over, so the release on the warp's onVehicleEnter below does not run as well.
+    -- Returns the hold ({ engine }) or nil when the aircraft was not held here.
+    function takeAirHold(vehicle)
+        local h = held[vehicle]
+        held[vehicle] = nil
+        return h
     end
 
     addEventHandler("onVehicleEnter", resourceRoot, function(_, seat)

@@ -1,5 +1,5 @@
 <meta>
-    <info author="scavengesurvive-mta" type="script" name="replay" description="Flight recorder and staff replay (/replay): what a player did in a time range, rebuilt in the world" version="0.1.0"/>
+    <info author="scavengesurvive-mta" type="script" name="replay" description="Flight recorder and replay (/replay, /replay show): what a player did in a time range, rebuilt in the world" version="0.1.0"/>
     <min_mta_version server="1.6.0" client="1.6.0"/>
     <include resource="lib"/>
     <include resource="auth"/>
@@ -9,6 +9,7 @@
     <script src="client/main.lua" type="client"/>
     <script src="client/pose.lua" type="client"/>
     <file src="client/world.lua"/>
+    <file src="client/shield.lua"/>
     <file src="client/actors.lua"/>
     <file src="client/camera.lua"/>
     <file src="client/ui.lua"/>
@@ -17,6 +18,9 @@
     <file src="shared/logic/timeline.lua"/>
     <export function="startSession" type="server"/>
     <export function="stopSession" type="server"/>
+    <export function="showSession" type="server"/>
+    <export function="stopShowSession" type="server"/>
+    <export function="getSessionView" type="server"/>
     <export function="isReplaying" type="server"/>
     <export function="getKinds" type="server"/>
     <export function="parseRange" type="server"/>
@@ -35,5 +39,8 @@
         <setting name="*max_range_s" value="10800" friendlyname="Longest replay range (s)"/>
         <!-- metres around the subject's trail where items, events and other players are replayed -->
         <setting name="*radius" value="120" friendlyname="Replay radius around the trail (m)"/>
+        <!-- /replay show: seconds the viewer and their vehicle stay damage-proof and untouchable (ghosted) once the
+             replay ends, so they can get away from anyone waiting for them; an aircraft gets its rotor spin-up on top -->
+        <setting name="*grace_s" value="15" friendlyname="Protection after a shown replay (s)"/>
     </settings>
 </meta>

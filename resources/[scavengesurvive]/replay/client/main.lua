@@ -3,6 +3,9 @@
 -- client/actors.lua (ghost peds and vehicles), client/world.lua (the items and defences as they were, through the
 -- items resource), client/camera.lua, client/ui.lua (CEGUI window + dx timeline). While a session runs the live
 -- items, vehicles and players are hidden for this client only; everything is restored on stop or resource stop.
+-- A player view (info.view == "player", /replay show) is a player watching their own character: one subject, no
+-- world items and no free camera (camera.setLocked), and the server owns the freeze of their ped
+-- (server/protect.lua). Every text is in the viewer's language (lib lang); the event labels arrive translated.
 local function loadFile(path)
     local f = fileOpen(path, true)
     local src = fileRead(f, fileGetSize(f))
@@ -10,10 +13,11 @@ local function loadFile(path)
     return assert(loadstring(src, "=replay/" .. path))()
 end
 
+local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 local interp = loadFile("shared/logic/interp.lua")
 local timeline = loadFile("shared/logic/timeline.lua")
 local actors = loadFile("client/actors.lua")({ interp = interp })
-local world = loadFile("client/world.lua")({ timeline = timeline })
+local world = loadFile("client/world.lua")({ timeline = timeline, lang = lang })
 local camera = loadFile("client/camera.lua")()
 
 local KIND_COLORS = {
@@ -35,6 +39,13 @@ local UI_TICK_MS = 250
 
 local session = nil -- the running replay, nil when none
 local ui
+-- /replay show's ghosting of a watching player and their vehicle, on every client (client/shield.lua)
+local shield = loadFile("client/shield.lua")({
+    lang = lang,
+    viewing = function()
+        return session ~= nil
+    end,
+})
 
 local function kindColor(kind)
     local custom = session and session.kinds and session.kinds[kind]
@@ -235,6 +246,9 @@ function actions.gotoTime(text)
 end
 
 function actions.setSubject(char)
+    if session.view == "player" or char == session.focus then
+        return -- a player view stays on the viewer's own character
+    end
     session.focus = char
     if not session.debug then
         triggerServerEvent("replaySubjectSwitchRequested", localPlayer, session.id, char)
@@ -448,12 +462,13 @@ addEventHandler("onClientRender", root, function()
     world.drawLabels(c.t)
     actors.drawTags(session.focus)
     local name = session.subjectName or "?"
-    ui.drawBanner(name .. "  " .. wallText(c.t) .. (c.playing and "" or "  (paused)"))
+    ui.drawBanner(name .. "  " .. wallText(c.t) .. (c.playing and "" or ("  " .. lang.text("(paused)"))))
     ui.drawTimeline(c, session.events, c.idle)
 end)
 
 -- ---------------------------------------------------------------- start / stop
 ui = loadFile("client/ui.lua")({
+    lang = lang,
     timeline = timeline,
     actions = actions,
     kindColor = kindColor,
@@ -483,6 +498,7 @@ local function startSession(info, debug)
         focus = info.subject and info.subject.char_id or nil,
         debug = debug or false,
         origin = info.origin,
+        view = info.view == "player" and "player" or "staff",
     }
     session.saved = {
         frozen = isElementFrozen(localPlayer),
@@ -491,7 +507,10 @@ local function startSession(info, debug)
     exports.items:setWorldHidden(true)
     hideLiveAll()
     toggleAllControls(false, true, false)
-    setElementFrozen(localPlayer, true)
+    if session.view ~= "player" then
+        setElementFrozen(localPlayer, true) -- a player view's freeze is the server's (server/protect.lua)
+    end
+    camera.setLocked(session.view == "player")
     ui.open(session)
     bindKeys(true)
     local o = info.origin or {}
@@ -514,8 +533,12 @@ function stopSession(reason)
     exports.items:destroyWorldRows()
     exports.items:setWorldHidden(false)
     restoreLive()
+    shield.refresh()
     toggleAllControls(true, true, true)
-    setElementFrozen(localPlayer, s.saved.frozen or false)
+    if s.view ~= "player" then
+        setElementFrozen(localPlayer, s.saved.frozen or false)
+    end
+    camera.setLocked(false)
     outputDebugString("[replay] session ended (" .. tostring(reason) .. ")")
 end
 
@@ -539,6 +562,7 @@ end)
 
 addEventHandler("onClientResourceStop", resourceRoot, function()
     stopSession("resource stopped")
+    shield.clear()
 end)
 
 -- the items resource restarted: its world builder lost our handles and the hidden flag

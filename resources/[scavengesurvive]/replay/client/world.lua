@@ -4,6 +4,7 @@
 -- are hidden for this client by items:setWorldHidden for the whole session.
 return function(ctx)
     local timeline = ctx.timeline
+    local lang = ctx.lang
     local M = {}
 
     local RADIUS = 260 -- metres around the focus that get drawn
@@ -109,8 +110,9 @@ return function(ctx)
                 if dx * dx + dy * dy + dz * dz < 144 then
                     local sx, sy = getScreenFromWorldPosition(e.x, e.y, e.z + 0.5, 0.1, false)
                     if sx then
+                        local name = lang.itemName(e.uname)
                         dxDrawText(
-                            e.uname,
+                            name,
                             sx + 1,
                             sy + 1,
                             sx + 1,
@@ -122,7 +124,7 @@ return function(ctx)
                             "bottom"
                         )
                         dxDrawText(
-                            e.uname,
+                            name,
                             sx,
                             sy,
                             sx,

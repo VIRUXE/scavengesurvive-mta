@@ -556,4 +556,21 @@ INSERT INTO loot_spawns (x,y,z,table_name,weight,size,interior,dimension,zone,po
 (-393.167,2203.598,44.182,'world_civilian',60.0,2,0,0,'bc',POINT(-393.167, 2203.598)),
 (-398.061,2204.216,44.182,'world_survivor',60.0,2,0,0,'bc',POINT(-398.061, 2204.216));
 
+-- The capitol tower's lift shaft (tools/build_capitol_shaft.py), not a shell: points on the floors players reach by
+-- its ladders (floor + 0.02, measured on the shaft's and the tower's COLs), better the higher the climb: the lobby
+-- landing, the floor 4 and floor 10 landings, the plank platform at floor 6, inside the stuck car and on its roof, the
+-- machine room on top. None in the pit, whose floor lies under the black water.
+INSERT INTO loot_spawns (x,y,z,table_name,weight,size,interior,dimension,zone,pos) VALUES
+(1178.3,-1180.6,32.731,'world_civilian',20.0,3,0,0,'ls',POINT(1178.3, -1180.6)),
+(1177.9,-1182.3,32.731,'world_industrial',15.0,3,0,0,'ls',POINT(1177.9, -1182.3)),
+(1178.3,-1180.6,48.34,'world_survivor',15.0,-1,0,0,'ls',POINT(1178.3, -1180.6)),
+(1181.9,-1182.3,58.763,'world_survivor',15.0,-1,0,0,'ls',POINT(1181.9, -1182.3)),
+(1181.75,-1181.55,61.101,'world_medical',30.0,-1,0,0,'ls',POINT(1181.75, -1181.55)),
+(1181.3,-1179.75,61.205,'world_survivor',25.0,4,0,0,'ls',POINT(1181.3, -1179.75)),
+(1181.75,-1181.75,63.718,'world_industrial',25.0,-1,0,0,'ls',POINT(1181.75, -1181.75)),
+(1178.3,-1179.6,79.532,'world_survivor',30.0,-1,0,0,'ls',POINT(1178.3, -1179.6)),
+(1181.4,-1182.4,87.794,'world_industrial',35.0,3,0,0,'ls',POINT(1181.4, -1182.4)),
+(1182.3,-1179,87.794,'world_industrial',35.0,3,0,0,'ls',POINT(1182.3, -1179)),
+(1178.8,-1181.6,87.794,'world_military',20.0,3,0,0,'ls',POINT(1178.8, -1181.6));
+
 INSERT IGNORE INTO loot_spawn_state (spawn_id, next_roll_at) SELECT id, NOW() FROM loot_spawns;

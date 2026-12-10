@@ -15,11 +15,35 @@ return function()
     local DAY_FLOOR = 0.55
     local NIGHT_FLOOR = 0.08
     local relitShaders = {}
-    local retextureShaders = {} -- file .. unlit key -> shader, or false when it could not be created
+    local retextureShaders = {} -- file and lighting mode -> shader, or false when it could not be created
     local WOOD_RAMP_DECK = "client/textures/woodramp_deck.png"
     -- Item types drawn with textures of the port's own instead of their colour: model texture name -> file. The
     -- Burnt Log's colour is pure black (0xFF000000), which multiplied the firewood textures into a black silhouette.
+    local CRATE_PLANKS = "client/textures/crate_planks.png"
     local RETEXTURE = {
+        BurntLog = { firewood1 = "client/textures/burntlog_bark.png", firewood2 = "client/textures/burntlog_end.png" },
+        CorPanel = { sanpedock97 = "client/textures/corrugated_steel.png" },
+        LargeBox = { Crate_B = "client/textures/large_box.png" },
+        MediumBox = { CJ_SLATEDWOOD = CRATE_PLANKS, guns_wood = "client/textures/medium_box_stencil.png" },
+        SmallBox = { CJ_SLATEDWOOD = CRATE_PLANKS },
+        WeaponCrate = {
+            SJMLAWEPCRAT1 = "client/textures/weapon_crate_planks.png",
+            SJMLAWEPCRAT2 = "client/textures/weapon_crate_stencil.png",
+        },
+        RefineMachine = {
+            CJ_GENERATOR3 = "client/textures/refining_machine_body.png",
+            CJ_Panel2 = "client/textures/refining_machine_controls.png",
+        },
+        GasCan = { redcan = "client/textures/petrol_can.png" },
+        Workbench = {
+            ["CJ_LIGHTWOOD(E)"] = "client/textures/workbench_timber.png",
+            cj_sheetmetal2 = "client/textures/workbench_steel.png",
+        },
+        RustyMetal = {
+            des_woodslats1 = "client/textures/rusty_panel_wood.png",
+            ws_corr_metal1 = "client/textures/rusty_panel_front.png",
+            drvin_back = "client/textures/rusty_panel_back.png",
+        },
         WoodPanel = { cratetop128 = WOOD_RAMP_DECK },
     }
 
@@ -43,33 +67,6 @@ return function()
         return t ~= nil and (RELIT[t.uname] == true or RETEXTURE[t.uname] ~= nil or M.colourRgba(t.colour) ~= nil)
     end
 
-    local function retextureShader(file, unlit)
-        local key = file .. (unlit and ":unlit" or "")
-        if retextureShaders[key] == nil then
-            local isRamp = file == WOOD_RAMP_DECK
-            local shader = dxCreateShader(isRamp and "client/woodramp.fx" or "client/retexture.fx")
-            local tex = shader and dxCreateTexture(file, "dxt1", true)
-            local edgeTex = isRamp and tex and dxCreateTexture("client/textures/woodramp_frame.png", "dxt1", true)
-            if tex and (not isRamp or edgeTex) then
-                dxSetShaderValue(shader, "Tex", tex)
-                if edgeTex then
-                    dxSetShaderValue(shader, "EdgeTex", edgeTex)
-                end
-                if unlit then
-                    dxSetShaderValue(shader, "Unlit", true)
-                end
-            elseif shader then
-                if tex then
-                    destroyElement(tex)
-                end
-                destroyElement(shader)
-                shader = nil
-            end
-            retextureShaders[key] = shader or false
-        end
-        return retextureShaders[key] or nil
-    end
-
     -- GTA's own day/night balance (world/client/blackout.lua): night until 06:00, day from 07:00 to 20:00
     local function nightBalance()
         local h, m = getTime()
@@ -86,6 +83,36 @@ return function()
 
     local function currentFloor()
         return DAY_FLOOR + (NIGHT_FLOOR - DAY_FLOOR) * nightBalance()
+    end
+
+    local function retextureShader(file, unlit, relit)
+        local key = file .. (unlit and ":unlit" or "") .. (relit and ":relit" or "")
+        if retextureShaders[key] == nil then
+            local isRamp = file == WOOD_RAMP_DECK
+            local shader = dxCreateShader(isRamp and "client/woodramp.fx" or "client/retexture.fx")
+            local tex = shader and dxCreateTexture(file, "dxt1", true)
+            local edgeTex = isRamp and tex and dxCreateTexture("client/textures/woodramp_frame.png", "dxt1", true)
+            if tex and (not isRamp or edgeTex) then
+                dxSetShaderValue(shader, "Tex", tex)
+                if edgeTex then
+                    dxSetShaderValue(shader, "EdgeTex", edgeTex)
+                end
+                if unlit then
+                    dxSetShaderValue(shader, "Unlit", true)
+                elseif relit then
+                    dxSetShaderValue(shader, "Floor", currentFloor())
+                    relitShaders[#relitShaders + 1] = shader
+                end
+            elseif shader then
+                if tex then
+                    destroyElement(tex)
+                end
+                destroyElement(shader)
+                shader = nil
+            end
+            retextureShaders[key] = shader or false
+        end
+        return retextureShaders[key] or nil
     end
 
     local function tintShader(t, unlit)
@@ -123,7 +150,7 @@ return function()
         local swaps = t and RETEXTURE[t.uname]
         if swaps then
             for texName, file in pairs(swaps) do
-                local shader = retextureShader(file, unlit)
+                local shader = retextureShader(file, unlit, RELIT[t.uname] == true)
                 if shader and isElement(obj) then
                     engineApplyShaderToWorldTexture(shader, texName, obj)
                 end

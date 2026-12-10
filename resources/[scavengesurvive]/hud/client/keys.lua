@@ -964,20 +964,9 @@ return function(ctx)
         executeCommandHandler("putaway")
     end)
     addEventHandler("onClientResourceStart", resourceRoot, function()
-        -- the inventory moved from upstream's H to I: move those binds
-        if string.lower(getKeyBoundToCommand("inventory") or "") == "h" then
-            unbindKey("h", "down", "inventory")
-            bindKey("i", "down", "inventory")
-        end
-        -- the glovebox was on E, which is the rudder in aircraft: move those binds to G
-        if string.lower(getKeyBoundToCommand("glovebox") or "") == "e" then
-            unbindKey("e", "down", "glovebox")
-            bindKey("g", "down", "glovebox")
-        end
+        -- MTA uses the original default key to reactivate a saved remap for this resource.
         for cmd, key in pairs(DEFAULTS) do
-            if not getKeyBoundToCommand(cmd) then
-                bindKey(key, "down", cmd)
-            end
+            bindKey(key, "down", cmd)
         end
     end)
 

@@ -88,6 +88,22 @@ return function(ctx)
         return true
     end
 
+    function M.inventoryViewText()
+        if not state or state.base.id ~= "inventory" then
+            return ""
+        end
+        local st = current()
+        local lines = { state.base.title }
+        if state.options then
+            lines[#lines + 1] = st.title
+        end
+        for i = st.scroll + 1, math.min(#st.rows, st.scroll + dialog.VISIBLE) do
+            local marker = i == st.selected and ">  " or "    "
+            lines[#lines + 1] = marker .. st.rows[i].label
+        end
+        return table.concat(lines, "\n")
+    end
+
     function M.isOpen()
         return state ~= nil
     end

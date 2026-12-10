@@ -9,12 +9,13 @@ Põe-te a menos de 1 m do pé da escada, em qualquer ponto desde um pouco abaixo
 - `F` outra vez larga-a.
 - Passar de qualquer das pontas durante mais de um segundo faz-te sair, para a frente no topo.
 
-Há 14 escadas:
+Há 18 escadas:
 
 | Onde | Escadas |
 |:--|:--|
 | Easter Bay Chemicals, Flint County (a fábrica química) | Nove: sete de 10 a 25 m e duas de quase 100 m na estrutura mais alta |
 | Mercado, Los Santos | Uma de 15 m |
+| Downtown, Los Santos | Quatro dentro do poço de elevador em ruínas da torre do capitólio, do átrio, passando por uma cabine presa, até à casa das máquinas no telhado; quanto mais alto sobes, melhor o loot nos patamares |
 | Chinatown, San Fierro | Uma de 10 m |
 | Aeroporto de Easter Bay, San Fierro | Três de 12 m: uma no lado sudoeste do aeroporto e duas à beira da água no lado leste |
 

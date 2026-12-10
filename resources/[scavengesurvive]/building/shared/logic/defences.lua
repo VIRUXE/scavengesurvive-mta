@@ -202,4 +202,10 @@ function M.isBehind(def, rz, x, y, px, py, pose)
     return angle > 90 and angle < 270
 end
 
+-- A defence lying flat comes down only from above (not upstream): a player whose position (pelvis) is below the
+-- panel's origin is under it. A panel on the ground has a player beside it about 1 m above its origin.
+function M.isBelowFlat(state, z, pz)
+    return state.pose == "horizontal" and (pz or 0) < (z or 0)
+end
+
 return M

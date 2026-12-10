@@ -815,6 +815,7 @@ return function(ctx)
                 p ~= player
                 and charId(p)
                 and not isPedDead(p)
+                and not getElementData(p, "replay.shield") -- watching a replay (/replay show): out of reach
                 and getElementInterior(p) == int
                 and getElementDimension(p) == dim
             then
@@ -1665,7 +1666,12 @@ return function(ctx)
         local int, dim = getElementInterior(player), getElementDimension(player)
         local best, bestDist = nil, GIVE_REACH
         for _, p in ipairs(getElementsByType("player")) do
-            if p ~= player and getElementInterior(p) == int and getElementDimension(p) == dim then
+            if
+                p ~= player
+                and getElementInterior(p) == int
+                and getElementDimension(p) == dim
+                and not getElementData(p, "replay.shield") -- watching a replay (/replay show): out of reach
+            then
                 local tx, ty, tz = getElementPosition(p)
                 local d = getDistanceBetweenPoints3D(px, py, pz, tx, ty, tz)
                 if d <= bestDist then

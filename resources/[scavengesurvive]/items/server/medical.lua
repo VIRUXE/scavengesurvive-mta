@@ -33,7 +33,13 @@ return function(ctx)
         local x, y, z = getElementPosition(player)
         local best, bestDist = player, NEXT_TO
         for _, p in ipairs(getElementsWithinRange(x, y, z, NEXT_TO, "player")) do
-            if p ~= player and not isPedDead(p) and not getPedOccupiedVehicle(p) then
+            -- a player shielded for a replay (/replay show) is nobody's patient
+            if
+                p ~= player
+                and not isPedDead(p)
+                and not getPedOccupiedVehicle(p)
+                and not getElementData(p, "replay.shield")
+            then
                 local px, py, pz = getElementPosition(p)
                 local d = getDistanceBetweenPoints3D(x, y, z, px, py, pz)
                 if d < bestDist and exports.character:getCharacterId(p) then

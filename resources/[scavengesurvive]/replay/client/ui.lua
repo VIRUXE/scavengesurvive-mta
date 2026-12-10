@@ -1,13 +1,19 @@
 -- The replay interface. CEGUI (like the staff tools) for the control window: play/pause, speed, camera mode, skip
 -- idle, go-to-time, subject switch, the event list (click a row to jump there) and Stop. dx only for what CEGUI
 -- cannot do: the REPLAY banner and the scrubbable timeline bar with coloured event ticks. Tab toggles the mouse
--- cursor (so the free camera keeps the mouse); the window and the input mode are undone on close.
--- ctx = { timeline, actions = { playPause, faster, slower, setCamera, setSkipIdle, gotoTime, setSubject, jumpTo, stop,
--- scrub }, kindColor(kind) -> r, g, b, wall(t) -> "HH:MM:SS" }
+-- cursor (so the free camera keeps the mouse); the window and the input mode are undone on close. Every text is in the
+-- viewer's language (lib lang); a player view (session.view == "player") gets no Free camera button.
+-- ctx = { lang, timeline, actions = { playPause, faster, slower, setCamera, setSkipIdle, gotoTime, setSubject, jumpTo,
+-- stop, scrub }, kindColor(kind) -> r, g, b, wall(t) -> "HH:MM:SS" }
 return function(ctx)
+    local lang = ctx.lang
     local timeline = ctx.timeline
     local act = ctx.actions
     local M = {}
+
+    -- lang:begin
+    local CAMERA_NAMES = { follow = "Follow", top = "Top", side = "Side", free = "Free" }
+    -- lang:end
 
     local W, H = 340, 620
     local MAX_ROWS = 700
@@ -96,42 +102,44 @@ return function(ctx)
             M.close()
         end
         local _, sh = guiGetScreenSize()
-        local win = guiCreateWindow(12, math.max(60, sh * 0.5 - H / 2), W, H, "Replay", false)
+        local win = guiCreateWindow(12, math.max(60, sh * 0.5 - H / 2), W, H, lang.text("Replay"), false)
         guiWindowSetSizable(win, false)
         ui = { window = win, session = session, subjects = {}, savedInput = guiGetInputMode(), lastText = "" }
         ui.time = label(win, 12, 26, W - 24, "00:00:00")
         guiSetFont(ui.time, "default-bold-small")
-        ui.play = button(win, 10, 50, 90, "Play", act.playPause)
+        ui.play = button(win, 10, 50, 90, lang.text("Play"), act.playPause)
         button(win, 106, 50, 30, "-", act.slower)
         ui.speed = guiCreateLabel(140, 55, 50, 20, "1x", false, win)
         button(win, 192, 50, 30, "+", act.faster)
-        button(win, 228, 50, 100, "Stop", act.stop)
+        button(win, 228, 50, 100, lang.text("Stop"), act.stop)
 
-        label(win, 12, 86, 60, "Camera")
+        label(win, 12, 86, 60, lang.text("View"))
+        local modes = session.view == "player" and { "follow", "top", "side" } or { "follow", "top", "side", "free" }
+        local bw = math.floor((W - 84) / #modes) - 3
         local x = 74
-        for _, m in ipairs({ "follow", "top", "side", "free" }) do
+        for _, m in ipairs(modes) do
             local name = m
-            button(win, x, 82, 60, name:sub(1, 1):upper() .. name:sub(2), function()
+            button(win, x, 82, bw, lang.text(CAMERA_NAMES[name]), function()
                 act.setCamera(name)
             end)
-            x = x + 63
+            x = x + bw + 3
         end
-        ui.skip = guiCreateCheckBox(12, 114, 150, 20, "Skip idle", false, false, win)
+        ui.skip = guiCreateCheckBox(12, 114, 200, 20, lang.text("Skip idle"), false, false, win)
         addEventHandler("onClientGUIClick", ui.skip, function(btn)
             if btn == "left" then
                 act.setSkipIdle(guiCheckBoxGetSelected(ui.skip))
             end
         end, false)
 
-        label(win, 12, 142, 60, "Go to")
+        label(win, 12, 142, 60, lang.text("Go to"))
         ui.gotoEdit = guiCreateEdit(74, 138, 150, 24, "", false, win)
         local function go()
             act.gotoTime(guiGetText(ui.gotoEdit))
         end
-        button(win, 230, 138, 98, "Go", go)
+        button(win, 230, 138, 98, lang.text("Go"), go)
         addEventHandler("onClientGUIAccepted", ui.gotoEdit, go, false)
 
-        label(win, 12, 172, 60, "Follow")
+        label(win, 12, 172, 60, lang.text("Player"))
         ui.subject = guiCreateComboBox(74, 168, W - 86, 120, "", false, win)
         addEventHandler("onClientGUIComboBoxAccepted", ui.subject, function()
             local idx = guiComboBoxGetSelected(ui.subject)
@@ -141,8 +149,8 @@ return function(ctx)
         end, false)
 
         ui.grid = guiCreateGridList(10, 200, W - 20, H - 250, false, win)
-        guiGridListAddColumn(ui.grid, "Time", 0.3)
-        guiGridListAddColumn(ui.grid, "Event", 0.62)
+        guiGridListAddColumn(ui.grid, lang.text("Time"), 0.3)
+        guiGridListAddColumn(ui.grid, lang.text("Event"), 0.62)
         guiGridListSetSortingEnabled(ui.grid, false)
         addEventHandler("onClientGUIClick", ui.grid, function(btn)
             if btn ~= "left" then
@@ -161,7 +169,9 @@ return function(ctx)
             H - 42,
             W - 24,
             36,
-            "Tab: mouse   Space: play   [ ]: speed   Arrows: step   PgUp/PgDn: event   C: camera   Backspace: stop",
+            lang.text(
+                "Tab: mouse   Space: play   [ ]: speed   Arrows: step   PgUp/PgDn: event   C: camera   Backspace: stop"
+            ),
             false,
             win
         )
@@ -198,7 +208,7 @@ return function(ctx)
             ui.lastText = text
             guiSetText(ui.time, text)
         end
-        guiSetText(ui.play, playing and "Pause" or "Play")
+        guiSetText(ui.play, playing and lang.text("Pause") or lang.text("Play"))
         guiSetText(ui.speed, string.format("%gx", speed))
         guiCheckBoxSetSelected(ui.skip, clock.skipIdle)
     end
@@ -217,7 +227,7 @@ return function(ctx)
         local w = 420
         dxDrawRectangle(sw / 2 - w / 2, 8, w, 28, tocolor(150, 20, 20, 210))
         dxDrawText(
-            "REPLAY  -  " .. text,
+            lang.text("REPLAY") .. "  -  " .. text,
             sw / 2 - w / 2,
             8,
             sw / 2 + w / 2,

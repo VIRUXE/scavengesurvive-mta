@@ -698,16 +698,28 @@ function removeDefence(player, itemId)
         if not (t and t.defence and st) then
             return
         end
-        local px, py = getElementPosition(c.player)
+        local px, py, pz = getElementPosition(c.player)
         local function distance(pl)
             local x, y, z = getElementPosition(pl)
             return defenceDistance(row, t, st, x, y, z)
+        end
+        -- a defence lying flat is never taken down from underneath it
+        local function refuseBelow(pl, cur, plz)
+            if not defences.isBelowFlat(st, cur.z, plz) then
+                return false
+            end
+            log.event("building.removed", defenceLine(cur, { player = pl, ok = false, code = "DEFENCE_BELOW" }), "warn")
+            toast(pl, "DEFENCE_BELOW")
+            return true
         end
         if distance(c.player) > 3.0 then
             return
         end
         if not defences.isBehind(t.defence, row.rz, row.x, row.y, px, py, st.pose) then
             return toast(c.player, "DEFENCE_FRONT")
+        end
+        if refuseBelow(c.player, row, pz) then
+            return
         end
         -- nothing is taken down through a wall, whoever built it (user decision 2026-11-30)
         if behindWall(c.player, row) then
@@ -724,6 +736,10 @@ function removeDefence(player, itemId)
             local curData = decodeData(cur.data)
             local curSt = defences.state(curData)
             if not curSt then
+                return
+            end
+            local _, _, curPz = getElementPosition(pl)
+            if refuseBelow(pl, cur, curPz) then
                 return
             end
             if movingDefences[cur.id] and isTimer(movingDefences[cur.id]) then

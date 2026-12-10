@@ -40,7 +40,13 @@ COL_FOURCCS = (b"COLL", b"COL2", b"COL3", b"COL4")
 # (all its UVs reach) repainted at 4x as 512x512, and its hikerbackpack1.dff has V scaled by 256/132 to match. Both
 # files already exist, so a run never copies the originals over them.
 # The armour vest and SWAT helmet use independent repaints of the swat atlas.
-RETEXTURED = {19515: "swatagrey", 19559: "hikerbackpack1", **SAMP_HAT_TEXTURES}
+RETEXTURED = {
+    19303: "metal_gate_repaint",
+    19515: "swatagrey",
+    19559: "hikerbackpack1",
+    19843: "metal_plate_repaint",
+    **SAMP_HAT_TEXTURES,
+}
 
 
 def is_samp_model(model: int) -> bool:

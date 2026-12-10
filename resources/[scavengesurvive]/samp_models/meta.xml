@@ -294,6 +294,8 @@
     <file src="files/mediccase1.col"/>
     <file src="files/mediccase1.dff"/>
     <file src="files/mediccase1.txd"/>
+    <file src="files/metal_gate_repaint.txd"/>
+    <file src="files/metal_plate_repaint.txd"/>
     <file src="files/metalfork1.col"/>
     <file src="files/metalfork1.dff"/>
     <file src="files/metalknife1.col"/>
@@ -303,7 +305,6 @@
     <file src="files/metallightbars1.dff"/>
     <file src="files/metalpanel1.col"/>
     <file src="files/metalpanel1.dff"/>
-    <file src="files/metalpanels.txd"/>
     <file src="files/microphone1.col"/>
     <file src="files/microphone1.dff"/>
     <file src="files/microphone1.txd"/>
@@ -352,7 +353,6 @@
     <file src="files/particle.txd"/>
     <file src="files/pd_jail_door02.col"/>
     <file src="files/pd_jail_door02.dff"/>
-    <file src="files/pd_jail_door02.txd"/>
     <file src="files/pilothat01.col"/>
     <file src="files/pilothat01.dff"/>
     <file src="files/pilothat01.txd"/>
@@ -550,6 +550,8 @@
     <file src="files/freight_sfw_door_def.dff"/>
     <file src="files/imcmptrkdrl_las_def.col"/>
     <file src="files/imcmptrkdrl_las_def.dff"/>
+    <file src="files/metal_panel_repaint.txd"/>
+    <file src="files/ship_door_repaint.txd"/>
     <file src="stretched.lua"/>
     <file src="files/sfhouse3w.col"/>
     <file src="files/sfhouse3w.dff"/>
