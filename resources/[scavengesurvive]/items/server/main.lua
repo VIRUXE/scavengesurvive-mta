@@ -620,6 +620,13 @@ addEventHandler("itemMoved", root, function(_, from, to)
     end
 end)
 
+-- staff on duty hold no GTA weapon (server/hands.lua armHeld); the staff resource sets the flag
+addEventHandler("onElementDataChange", root, function(key)
+    if key == "staff.duty" and getElementType(source) == "player" then
+        hands.dutyChanged(source)
+    end
+end)
+
 addEventHandler("onPlayerQuit", root, function()
     hands.dropOnQuit(source) -- before clearHeld: what lies in the hands falls to the floor
     hands.clearHeld(source)

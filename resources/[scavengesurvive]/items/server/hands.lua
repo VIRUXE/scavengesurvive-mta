@@ -377,6 +377,46 @@ return function(ctx)
         end
     end
 
+    -- GTA's weapon for a held weapon item of type t: its loaded rounds, or none when empty. Staff on duty hold no
+    -- GTA weapon at all (the item stays in hand, unseen); M.dutyChanged arms them again when duty ends.
+    local function armHeld(player, t, data)
+        local w = baseWeapon(t)
+        if not w then
+            return
+        end
+        if getElementData(player, "staff.duty") == true then
+            return takeWeapon(player, w)
+        end
+        local rounds = ammoFor(t, data)
+        if rounds > 0 then
+            giveWeapon(player, w, rounds, true)
+            if setWeaponAmmo then
+                setWeaponAmmo(player, w, rounds, rounds)
+            end
+        else
+            takeWeapon(player, w)
+            toast(player, "WEAPNOAMMOL")
+        end
+    end
+
+    -- staff.duty went on or off: drop or give back the GTA weapon of what is in hand (server/main.lua)
+    function M.dutyChanged(player)
+        local item = state.held[player]
+        if not item or not isElement(player) then
+            return
+        end
+        local t = itemType(item.uname)
+        local w = baseWeapon(t)
+        if not w then
+            return
+        end
+        if getElementData(player, "staff.duty") == true then
+            takeWeapon(player, w)
+        elseif ammoFor(t, item.data) > 0 then
+            armHeld(player, t, item.data)
+        end
+    end
+
     -- item = { id, uname, hp, data } or nil; client receives { id, uname, hp, data }
     function M.setHeld(player, item)
         M.clearHeld(player)
@@ -399,19 +439,7 @@ return function(ctx)
             -- Ammo first: the client decides the held model from items.ammo when items.held arrives.
             publishAmmo(player, item)
             publish(player, "items.held", item)
-            local w = baseWeapon(t)
-            if w then
-                local rounds = ammoFor(t, item.data)
-                if rounds > 0 then
-                    giveWeapon(player, w, rounds, true)
-                    if setWeaponAmmo then
-                        setWeaponAmmo(player, w, rounds, rounds)
-                    end
-                else
-                    takeWeapon(player, w)
-                    toast(player, "WEAPNOAMMOL")
-                end
-            end
+            armHeld(player, t, item.data)
         end
         M.sendHeld(player, item and { id = item.id, uname = item.uname, hp = item.hp, data = item.data } or false)
     end
@@ -420,19 +448,8 @@ return function(ctx)
         item.data = nextData
         publishAmmo(player, item)
         M.queueData(item)
-        local t = itemType(item.uname)
-        local w = baseWeapon(t)
-        if w and isElement(player) then
-            local rounds = ammoFor(t, nextData)
-            if rounds > 0 then
-                giveWeapon(player, w, rounds, true)
-                if setWeaponAmmo then
-                    setWeaponAmmo(player, w, rounds, rounds)
-                end
-            else
-                takeWeapon(player, w)
-                toast(player, "WEAPNOAMMOL")
-            end
+        if isElement(player) then
+            armHeld(player, itemType(item.uname), nextData)
         end
         M.sendHeld(player, { id = item.id, uname = item.uname, hp = item.hp, data = item.data })
     end
