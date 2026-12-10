@@ -169,7 +169,9 @@ The old form (`/additem <item> <dDiIfFsSbB specifiers> <values>`) still works as
 - Mutes cancel `onPlayerChat` and persist on the account (`accounts.muted`, `mute_until`), so a relog does not
   lift them.
 - `/duty` swaps to the upstream duty skin (217 male / 211 female), turns name tags on and sets element data
-  `staff.duty`; `weapons` ignores player hits on a victim with that flag. `character` fills hp to 100 and stops the
+  `staff.duty`; `weapons` ignores player hits on a victim with that flag, and fist hits (weapon 0: bare hands, custom
+  melee items, the stun gun) from an attacker with it. The staff client swallows the fire keys on foot with weapon 0
+  in hand, so staff on duty can shoot but not punch. `character` fills hp to 100 and stops the
   bleeding for the whole duty, keeps the character's own hp and bleed (what every save writes meanwhile, so a quit on
   duty heals nothing) and puts them back when duty ends.
 - Level 4 and above, on duty or not, get a chat line when any player leaves (`Name has left (Quit)`, or the kick/ban

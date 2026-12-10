@@ -238,6 +238,10 @@ net.handler("weaponHitReported", function(victim, attacker, weapon, bodypart, lo
     if exports.character:isKnockedOut(attacker) then
         return reject("warn", "knockedOut", attacker, victim, weapon)
     end
+    -- staff on duty may shoot but not punch (staff client swallows the fire key with nothing in hand)
+    if weapon == 0 and getElementData(attacker, "staff.duty") == true then
+        return reject("debug", "staffDutyFist", attacker, victim, weapon)
+    end
     if exports.character:isPlayerCuffed(attacker) then
         return reject("warn", "cuffed", attacker, victim, weapon)
     end
