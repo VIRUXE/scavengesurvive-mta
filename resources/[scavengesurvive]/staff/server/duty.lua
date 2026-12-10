@@ -33,6 +33,7 @@ return function(ctx)
 
     -- Duty staff get clear Los Santos weather locally. Keep it in place when the shared world weather rolls.
     addEventHandler("weatherChanged", root, function()
+        -- Global weather also reaches spectators. Reapply the target's next report.
         for _, s in pairs(state.spectating) do
             s.viewWeather = nil
         end
@@ -518,13 +519,14 @@ return function(ctx)
                 setNametags(p, true)
             end
         end
+        s.viewFocus = nil
         s.target = target
         s.viewKeys, s.viewInventory, s.viewWeather = nil, nil, nil
         park(p, target)
         if not quiet then
             triggerClientEvent(p, "spectateChanged", p, target)
-            triggerClientEvent(target, "spectateViewRequested", resourceRoot)
         end
+        triggerClientEvent(target, "spectateViewRequested", resourceRoot)
         ctx.util.log("staff", "info", "%s watches %s", getPlayerName(p), getPlayerName(target))
     end
 
@@ -629,10 +631,23 @@ return function(ctx)
         end
     end, { rate = 5 })
 
+    local focusByPlayer = setmetatable({}, { __mode = "k" })
+    local function rememberFocus(player, focused)
+        if type(focused) == "boolean" then
+            focusByPlayer[player] = focused
+        end
+    end
+    ctx.net.handler("spectateFocusReported", rememberFocus)
+
     -- Poll once per watched player, even when several staff share a target.
     setTimer(function()
         local requested = {}
-        for _, s in pairs(state.spectating) do
+        for watcher, s in pairs(state.spectating) do
+            local focused = focusByPlayer[s.target]
+            if focused ~= nil and focused ~= s.viewFocus then
+                s.viewFocus = focused
+                triggerClientEvent(watcher, "spectateFocusChanged", resourceRoot, s.target, focused)
+            end
             if isElement(s.target) and not requested[s.target] then
                 requested[s.target] = true
                 triggerClientEvent(s.target, "spectateViewRequested", resourceRoot)
@@ -640,15 +655,18 @@ return function(ctx)
         end
     end, 400, 0)
 
-    ctx.net.handler("spectateViewReported", function(player, keys, inventory, weather)
-        if type(weather) ~= "number" or weather < 0 or weather > 255 or weather ~= math.floor(weather) then
-            return
-        end
+    ctx.net.handler("spectateViewReported", function(player, keys, inventory, focused, weather)
+        rememberFocus(player, focused)
         if type(keys) ~= "string" or #keys > 4096 or type(inventory) ~= "string" or #inventory > 8192 then
             return
         end
+        if type(weather) ~= "number" or weather < 0 or weather > 255 or weather ~= math.floor(weather) then
+            return
+        end
         for watcher, s in pairs(state.spectating) do
-            if s.target == player and (keys ~= s.viewKeys or inventory ~= s.viewInventory or weather ~= s.viewWeather) then
+            if
+                s.target == player and (keys ~= s.viewKeys or inventory ~= s.viewInventory or weather ~= s.viewWeather)
+            then
                 s.viewKeys, s.viewInventory, s.viewWeather = keys, inventory, weather
                 triggerClientEvent(watcher, "spectateViewChanged", resourceRoot, player, keys, inventory, weather)
             end
