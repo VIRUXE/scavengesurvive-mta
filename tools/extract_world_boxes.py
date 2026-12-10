@@ -356,6 +356,15 @@ def export_source(src, objs, rest, parts):
         for v in o.data.vertices:
             x, y = v.co.x - p["centre"][0], v.co.y - p["centre"][1]
             v.co.x, v.co.y, v.co.z = x * c - y * s, x * s + y * c, v.co.z - p["base"]
+        if by_sig[sig]["uname"] == "CardboardBox":
+            from mathutils import Vector
+
+            # The source has inward-facing triangles on this closed box.
+            o.data.update()
+            inside = sum((v.co for v in o.data.vertices), Vector()) / len(o.data.vertices)
+            for face in o.data.polygons:
+                if face.normal.dot(face.center - inside) < 0:
+                    face.flip()
         o.data.update()
         write_model(o, part_file(by_sig[sig]), src)
     if rest:
