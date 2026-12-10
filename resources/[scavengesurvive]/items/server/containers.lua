@@ -1165,8 +1165,9 @@ return function(ctx)
         end
     end, { rate = 5 })
 
-    -- wears an item (inventory Wear action; F with it held, items use.lua); swaps what the slot holds
-    function M.wear(player, itemId)
+    -- wears an item (inventory Wear action; F with it held, items use.lua); swaps what the slot holds. quiet (staff
+    -- dressing a player, staffWearItem): no toast, and the inventory is only refreshed if it is open, never opened
+    function M.wear(player, itemId, quiet)
         local cid = charId(player)
         itemId = tonumber(itemId)
         if not cid or not itemId then
@@ -1237,7 +1238,7 @@ return function(ctx)
                                         hands.setHeld(c3.player, nil)
                                     end
                                 end
-                                sendInventory(c2.player)
+                                sendInventory(c2.player, quiet and "viewer" or nil)
                             end,
                             { player = c2.player }
                         )
@@ -1245,9 +1246,11 @@ return function(ctx)
                         if state.held[c2.player] and state.held[c2.player].id == c2.row.id then
                             hands.setHeld(c2.player, nil)
                         end
-                        sendInventory(c2.player)
+                        sendInventory(c2.player, quiet and "viewer" or nil)
                     end
-                    toast(c2.player, "EQUIPPED")
+                    if not quiet then
+                        toast(c2.player, "EQUIPPED")
+                    end
                 end, { player = c.player, row = row })
             end,
             { player = player, itemId = itemId, cid = cid, openContainerId = openContainerId }

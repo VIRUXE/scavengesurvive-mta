@@ -846,6 +846,16 @@ function staffDestroyItems(actor, ids, withContents, token)
     return staffItems.destroy(actor, ids, withContents, staffDone(token), callerName())
 end
 
+-- Puts an item the player carries (pockets, bag, hands) on in its gear slot, as the Wear action does, without opening
+-- their inventory or toasting: for staff dressing a player (the survivor package). The caller checks staff rights.
+function staffWearItem(player, itemId)
+    if not isElement(player) or getElementType(player) ~= "player" or not tonumber(itemId) then
+        return false
+    end
+    containers.wear(player, itemId, true)
+    return true
+end
+
 function staffLiveItem(itemId)
     return staffItems.live(itemId)
 end
