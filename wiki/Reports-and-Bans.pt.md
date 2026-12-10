@@ -5,7 +5,7 @@ O staff mantém o servidor jogável. Esta página trata de como os contactas, do
 ## O staff {#the-staff}
 `/admins` lista todas as contas de staff, o seu nível e quem está online neste momento. Níveis, do mais baixo ao mais alto: Game Master, Moderator, Administrator, Lead, Developer.
 
-Um membro do staff **em serviço** usa uma skin de staff fixa, não sofre dano de jogadores e vê uma etiqueta com nome, vida e distância sobre todos os jogadores. Fora de serviço joga como qualquer pessoa.
+Um membro do staff **em serviço** usa uma skin de staff fixa, não sofre dano de jogadores, não pode dar socos nem golpes com um item de corpo a corpo (as armas de fogo funcionam) e vê uma etiqueta com nome, vida e distância sobre todos os jogadores. Fora de serviço joga como qualquer pessoa.
 
 ## Denunciar um jogador {#reporting-a-player}
 `/report` sem nada a seguir abre um menu com quatro opções: um jogador que está online, o nome de um jogador (alguém offline), o jogador que te matou por último, ou o jogador mais próximo de ti. Escolhe uma, depois escreve o motivo (até 128 caracteres). Para saltar o menu:

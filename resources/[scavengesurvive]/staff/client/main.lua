@@ -66,6 +66,23 @@ addEventHandler("onClientKey", root, function(button, press)
     end
 end)
 
+-- Staff on duty may carry guns but do not punch: with nothing firing in hand (fists, or a custom melee item, which
+-- GTA also holds as weapon 0) on foot, the keys bound to fire are swallowed. weapons drops such hits server-side too.
+addEventHandler("onClientKey", root, function(button)
+    if
+        getElementData(localPlayer, "staff.duty") ~= true
+        or getPedWeapon(localPlayer) ~= 0
+        or getPedOccupiedVehicle(localPlayer)
+        or isCursorShowing()
+    then
+        return
+    end
+    local keys = getBoundKeys("fire")
+    if keys and keys[button] ~= nil then
+        cancelEvent()
+    end
+end)
+
 -- Spectate banner and arrow keys (upstream spectate.pwn: left/right switch target).
 local function cycleSpectate(dir)
     return function()
