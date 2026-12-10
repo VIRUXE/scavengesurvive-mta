@@ -93,6 +93,33 @@ function M.label(uname, name, data)
     return name
 end
 
+function M.needsTreatment(uname, data, patient)
+    local bleed = tonumber(patient.bleed) or 0
+    local wounds = (tonumber(patient.wounds) or 0) > 0
+    local infection = patient.infection or {}
+    local reducesBleed = bleed > 0 and M.reduceBleed(bleed) < bleed
+
+    if uname == "Bandage" then
+        return reducesBleed
+    elseif uname == "AntiSepBandage" then
+        return reducesBleed or infection.wound == true
+    elseif uname == "Medkit" then
+        return reducesBleed or wounds
+    elseif uname == "DoctorBag" then
+        return bleed > 0 or wounds or infection.wound == true
+            or (type(data) == "table" and data.drug == "Antibiotic" and infection.food == true)
+    elseif uname == "Pills" then
+        local pill = M.pill(data)
+        if pill == "Antibiotics" then
+            return infection.food == true or infection.wound == true
+        end
+        return pill == "LSD" or (tonumber(patient.hp) or 100) < 100
+    elseif uname == "AutoInjec" then
+        return M.injection(data) ~= "Empty"
+    end
+    return false
+end
+
 -- The end of a treatment hold. patient = { bleed, wounds, infection = { food, wound }, knockedOut };
 -- self = the healer treats themselves; rng() in [0,1) and rngInt(a, b) like math.random.
 -- Returns { used, consume, data, bleed, removeWounds, infect = { food, wound } (booleans to set), drug, hp, wake,
@@ -100,11 +127,15 @@ end
 -- { kind = "bleed" | "healed" | "infected", English format template, arguments... }.
 function M.treat(uname, data, patient, self, rng, rngInt)
     local r = { used = false, consume = false, infect = {}, messages = {} }
+    if not M.needsTreatment(uname, data, patient) then
+        return r
+    end
     local bleed = tonumber(patient.bleed) or 0
 
     local function cutBleed()
-        if bleed > 0 then
-            r.bleed = M.reduceBleed(bleed)
+        local reduced = M.reduceBleed(bleed)
+        if reduced < bleed then
+            r.bleed = reduced
             r.messages[#r.messages + 1] = { "bleed", tr("Reduced bleedrate from %f to %f"), bleed, r.bleed }
             return true
         end
@@ -137,10 +168,14 @@ function M.treat(uname, data, patient, self, rng, rngInt)
         r.consume = r.used
     elseif uname == "Medkit" then
         cutBleed()
-        healWounds(self and rngInt(1, 2) or rngInt(2, 3))
+        if patient.wounds and patient.wounds > 0 then
+            healWounds(self and rngInt(1, 2) or rngInt(2, 3))
+        end
         r.used, r.consume = true, true
     elseif uname == "DoctorBag" then
-        healWounds(self and rngInt(1, 2) or rngInt(3, 5))
+        if patient.wounds and patient.wounds > 0 then
+            healWounds(self and rngInt(1, 2) or rngInt(3, 5))
+        end
         r.bleed = 0
         r.infect.wound = false
         local charges = type(data) == "table" and tonumber(data.charges) or 0

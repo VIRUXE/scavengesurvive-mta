@@ -91,8 +91,7 @@ return function(ctx)
         st.crashMs = 0
     end
 
-    -- The end of a hold: applies the outcome to the patient and returns { used, consume, data } for items.
-    function M.treat(healer, patient, uname, data)
+    local function patientView(healer, patient)
         local st = state.byPlayer[patient]
         if
             not st
@@ -100,10 +99,28 @@ return function(ctx)
             or getElementData(patient, "auth.reauthProtection")
             or getElementData(healer, "auth.reauthProtection")
         then
+            return nil
+        end
+        return {
+            bleed = st.bleed,
+            wounds = #st.wounds,
+            infection = st.infection,
+            knockedOut = ctx.isKnockedOut(patient),
+            hp = st.hp,
+        }, st
+    end
+
+    function M.canStart(healer, patient, uname, data)
+        local view = patientView(healer, patient)
+        return view and medical.needsTreatment(uname, data, view)
+    end
+
+    -- Apply the outcome using the patient's current state.
+    function M.treat(healer, patient, uname, data)
+        local view, st = patientView(healer, patient)
+        if not view then
             return { used = false }
         end
-        local view = { bleed = st.bleed, wounds = #st.wounds, infection = st.infection }
-        view.knockedOut = ctx.isKnockedOut(patient)
         local r = medical.treat(uname, data, view, healer == patient, math.random, math.random)
         if not r.used then
             return { used = false }

@@ -568,7 +568,10 @@ function treatPlayer(healer, patient, uname, data)
 end
 
 -- The hold a treatment item starts on patient (nil when uname is not one), shortened by the healer's skill.
-function treatmentHold(healer, uname, patient)
+function treatmentHold(healer, uname, patient, data)
+    if not treatment.canStart(healer, patient, uname, data) then
+        return false
+    end
     local ms, skill = medical.holdFor(uname, isKnockedOut(patient))
     if not ms then
         return false

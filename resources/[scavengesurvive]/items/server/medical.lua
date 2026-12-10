@@ -133,7 +133,7 @@ return function(ctx)
             return
         end
         local patient = held.uname == "Pills" and player or patientFor(player)
-        local ms = exports.character:treatmentHold(player, held.uname, patient)
+        local ms = exports.character:treatmentHold(player, held.uname, patient, held.data)
         if not ms then
             return
         end
