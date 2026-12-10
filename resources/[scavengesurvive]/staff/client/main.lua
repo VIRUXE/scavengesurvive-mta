@@ -76,6 +76,23 @@ local function cycleSpectate(dir)
 end
 local mirrorKeys, mirrorInventory = "", ""
 
+local watchedFocus
+
+local function reportFocus(focused)
+    triggerServerEvent("spectateFocusReported", localPlayer, focused)
+end
+
+addEventHandler("onClientMTAFocusChange", root, reportFocus)
+addEventHandler("onClientResourceStart", resourceRoot, function()
+    reportFocus(isMTAWindowFocused())
+end)
+
+addEventHandler("spectateFocusChanged", resourceRoot, function(target, focused)
+    if target == spectating then
+        watchedFocus = focused
+    end
+end)
+
 function isSpectating()
     return isElement(spectating)
 end
@@ -84,7 +101,14 @@ addEventHandler("spectateViewRequested", resourceRoot, function()
     local hud, ui = getResourceFromName("hud"), getResourceFromName("ui")
     local keys = hud and getResourceState(hud) == "running" and exports.hud:currentKeyActionText() or ""
     local inventory = ui and getResourceState(ui) == "running" and exports.ui:inventoryViewText() or ""
-    triggerServerEvent("spectateViewReported", localPlayer, keys:sub(1, 4096), inventory:sub(1, 8192), (getWeather()))
+    triggerServerEvent(
+        "spectateViewReported",
+        localPlayer,
+        keys:sub(1, 4096),
+        inventory:sub(1, 8192),
+        isMTAWindowFocused(),
+        (getWeather())
+    )
 end)
 
 addEventHandler("spectateViewChanged", resourceRoot, function(target, keys, inventory, weather)
@@ -100,6 +124,7 @@ local cyclePrev, cycleNext = cycleSpectate("prev"), cycleSpectate("next")
 
 addEventHandler("spectateChanged", root, function(target)
     mirrorKeys, mirrorInventory = "", ""
+    watchedFocus = nil
     local was = spectating ~= nil
     spectating = isElement(target) and target or nil
     if spectating and not was then
@@ -338,6 +363,9 @@ local function drawSpectate()
     local hp = math.floor(getElementHealth(spectating))
     local how = getPedOccupiedVehicle(spectating) and "in vehicle" or "on foot"
     local text = string.format("Spectating %s   hp %d   %s", getPlayerName(spectating), hp, how)
+    if watchedFocus ~= nil then
+        text = text .. (watchedFocus and "   In game" or "   Tabbed out")
+    end
     shadowText(text, sw / 2, sh * 0.08, tocolor(255, 255, 0, 255), 1.6, "default-bold", "top")
     local scale = math.max(0.8, sh / 800)
     if mirrorKeys ~= "" then

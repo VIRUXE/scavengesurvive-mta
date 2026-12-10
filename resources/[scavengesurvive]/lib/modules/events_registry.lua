@@ -95,6 +95,8 @@ return {
     spectateViewRequested = true,
     spectateViewReported = true,
     spectateViewChanged = true,
+    spectateFocusReported = true,
+    spectateFocusChanged = true,
     spectateChanged = true,
     nametagsChanged = true,
     vehicleHoldStarted = true,
