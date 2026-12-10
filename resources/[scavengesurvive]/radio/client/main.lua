@@ -380,18 +380,20 @@ addEventHandler("uiDialogResponded", root, function(id, accepted, text)
     if id ~= DIALOG then
         return
     end
+    local f
+    if accepted and panel.open and not tuningLocked(entryByRef(panel.ref)) then
+        f = devices.parseFreq(text)
+        if not f then
+            return askFrequency()
+        end
+    end
     -- the Enter, Escape or click that answered the dialog must not reach the panel underneath this frame
     setTimer(function()
         panel.typing = false
     end, 50, 1)
-    if not accepted or not panel.open or tuningLocked(entryByRef(panel.ref)) then
-        return
+    if f then
+        send("freq", f)
     end
-    local f = devices.parseFreq(text)
-    if not f then
-        return askFrequency()
-    end
-    send("freq", f)
 end)
 
 -- cursor pixels -> canvas units, x measured from the canvas middle as the panel is
@@ -702,7 +704,7 @@ local function drawTab(w, hovered)
 end
 
 addEventHandler("onClientRender", root, function()
-    if not panel.open then
+    if not panel.open or panel.typing then
         return
     end
     local e = entryByRef(panel.ref)
