@@ -3358,12 +3358,14 @@ def render_props() -> str:
         "return {",
     ]
     from tools.bobcat_parts import PARTS
+    from tools.build_prison_roof_net import props_row as prison_roof_row
     from tools.make_vending import props_rows
     from tools.make_bags import props_rows as bag_rows
     from tools.make_carry_gear import props_rows as carry_rows
     from tools.stock_wheels import props_rows as wheel_rows
     from tools.vanilla_props import COPIES
     entries = PROPS_TABLE + PREBUILT + [dict(id=p["model"], name=p["asset"], dist=80, prop_txd="bobcat_parts") for p in PARTS] + COPIES + props_rows() + wheel_rows() + bag_rows() + carry_rows()
+    entries.append(prison_roof_row())
     def extra(p):  # a vanilla model whose physical properties it takes, IDE flags it is drawn with
         return "".join(f", {k} = {p[k]}" for k in ("parent", "ideFlags") if p.get(k) is not None)
 

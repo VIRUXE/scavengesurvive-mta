@@ -133,4 +133,5 @@ return {
     [20325] = { dff = "trashbag_open", txd = "binbags", dist = 120 },
     [20334] = { dff = "small_bag", txd = "small_bag", dist = 50 },
     [20335] = { dff = "walkie_talkie", txd = "walkie_talkie", dist = 40 },
+    [20345] = { dff = "prison_roof_net", txd = "prison_roof_net", dist = 300, ideFlags = 2097156 },
 }
