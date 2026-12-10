@@ -79,14 +79,80 @@ CREATE TABLE IF NOT EXISTS `bans` (
   KEY `ix_bans_expiry` (`active`,`expires_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci WITH SYSTEM VERSIONING;
 
+CREATE TABLE IF NOT EXISTS `bug_affected` (
+  `bug_id` int(11) NOT NULL,
+  `account_id` int(11) NOT NULL,
+  `character_id` int(11) DEFAULT NULL,
+  `x` float DEFAULT NULL,
+  `y` float DEFAULT NULL,
+  `z` float DEFAULT NULL,
+  `interior` int(11) DEFAULT NULL,
+  `dimension` int(11) DEFAULT NULL,
+  `context` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`context`)),
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`bug_id`,`account_id`),
+  KEY `ix_bug_affected_account` (`account_id`),
+  CONSTRAINT `fk_bug_affected_bug` FOREIGN KEY (`bug_id`) REFERENCES `bug_reports` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `bug_messages` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `bug_id` int(11) NOT NULL,
+  `account_id` int(11) DEFAULT NULL,
+  `name` varchar(24) NOT NULL,
+  `kind` varchar(8) NOT NULL,
+  `lang` varchar(8) DEFAULT NULL,
+  `body` text NOT NULL,
+  `body_en` text DEFAULT NULL,
+  `body_reporter` text DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `ix_bug_messages_bug` (`bug_id`,`id`),
+  CONSTRAINT `fk_bug_messages_bug` FOREIGN KEY (`bug_id`) REFERENCES `bug_reports` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
 CREATE TABLE IF NOT EXISTS `bug_reports` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(24) NOT NULL,
   `account_id` int(11) DEFAULT NULL,
-  `reason` varchar(128) NOT NULL,
+  `character_id` int(11) DEFAULT NULL,
+  `category` varchar(16) NOT NULL DEFAULT 'other',
+  `status` varchar(16) NOT NULL DEFAULT 'new',
+  `lang` varchar(8) DEFAULT NULL,
+  `source_lang` varchar(24) DEFAULT NULL,
+  `text` text NOT NULL,
+  `expected` text DEFAULT NULL,
+  `steps` text DEFAULT NULL,
+  `text_en` text DEFAULT NULL,
+  `expected_en` text DEFAULT NULL,
+  `steps_en` text DEFAULT NULL,
+  `translated` tinyint(1) NOT NULL DEFAULT 0,
+  `title_en` varchar(96) DEFAULT NULL,
+  `title_i18n` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`title_i18n`)),
+  `known` tinyint(1) NOT NULL DEFAULT 0,
+  `duplicate_of` int(11) DEFAULT NULL,
+  `assignee_account_id` int(11) DEFAULT NULL,
+  `assignee_name` varchar(24) DEFAULT NULL,
+  `x` float DEFAULT NULL,
+  `y` float DEFAULT NULL,
+  `z` float DEFAULT NULL,
+  `interior` int(11) DEFAULT NULL,
+  `dimension` int(11) DEFAULT NULL,
+  `context` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`context`)),
+  `has_shot` tinyint(1) NOT NULL DEFAULT 0,
+  `reporter_unread` tinyint(1) NOT NULL DEFAULT 0,
+  `staff_unread` tinyint(1) NOT NULL DEFAULT 1,
+  `affected` int(11) NOT NULL DEFAULT 1,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `closed_at` datetime DEFAULT NULL,
+  `discord_thread` varchar(24) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `ix_bug_reports_created` (`created_at`)
+  KEY `ix_bug_reports_created` (`created_at`),
+  KEY `ix_bug_reports_status` (`status`,`updated_at`),
+  KEY `ix_bug_reports_account` (`account_id`,`created_at`),
+  KEY `ix_bug_reports_known` (`known`,`status`),
+  KEY `ix_bug_reports_thread` (`discord_thread`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `character_track` (
@@ -704,6 +770,158 @@ BEGIN
       COMMIT;
       SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('item_id', CAST(p_item_id AS SIGNED)) AS payload;
     END IF;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `bug_file`(IN p_row LONGTEXT, IN p_gap_s INT, IN p_per_day INT, IN p_exempt TINYINT)
+BEGIN
+  DECLARE v_account INT DEFAULT JSON_VALUE(p_row, '$.account_id');
+  DECLARE v_recent INT DEFAULT 0;
+  DECLARE v_day INT DEFAULT 0;
+  DECLARE v_id INT;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  IF p_exempt = 0 AND v_account IS NOT NULL THEN
+    SELECT COALESCE(SUM(created_at > NOW() - INTERVAL p_gap_s SECOND), 0), COUNT(*) INTO v_recent, v_day
+      FROM bug_reports WHERE account_id = v_account AND created_at > NOW() - INTERVAL 1 DAY;
+  END IF;
+  IF v_recent > 0 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'TOO_SOON' AS code, NULL AS payload;
+  ELSEIF v_day >= p_per_day THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'DAILY_LIMIT' AS code, NULL AS payload;
+  ELSE
+    INSERT INTO bug_reports (name, account_id, character_id, category, lang, `text`, expected, steps,
+                             x, y, z, interior, dimension, context)
+    VALUES (JSON_VALUE(p_row, '$.name'), v_account, JSON_VALUE(p_row, '$.character_id'),
+            JSON_VALUE(p_row, '$.category'), JSON_VALUE(p_row, '$.lang'), JSON_VALUE(p_row, '$.text'),
+            NULLIF(JSON_VALUE(p_row, '$.expected'), ''), NULLIF(JSON_VALUE(p_row, '$.steps'), ''),
+            JSON_VALUE(p_row, '$.x'), JSON_VALUE(p_row, '$.y'), JSON_VALUE(p_row, '$.z'),
+            JSON_VALUE(p_row, '$.interior'), JSON_VALUE(p_row, '$.dimension'), JSON_QUERY(p_row, '$.context'));
+    SET v_id = LAST_INSERT_ID();
+    COMMIT;
+    SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('bug_id', CAST(v_id AS SIGNED)) AS payload;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `bug_message_add`(IN p_bug_id INT, IN p_account_id INT, IN p_name VARCHAR(24),
+                                            IN p_kind VARCHAR(8), IN p_lang VARCHAR(8), IN p_body TEXT)
+BEGIN
+  DECLARE v_owner INT;
+  DECLARE v_status VARCHAR(16);
+  DECLARE v_lang VARCHAR(8);
+  DECLARE v_found INT DEFAULT 0;
+  DECLARE v_reopened INT DEFAULT 0;
+  DECLARE v_id INT;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT 1, account_id, status, lang INTO v_found, v_owner, v_status, v_lang
+    FROM bug_reports WHERE id = p_bug_id FOR UPDATE;
+
+  SELECT COALESCE((SELECT lang FROM accounts WHERE id = v_owner), v_lang) INTO v_lang;
+  IF v_found = 0 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_FOUND' AS code, NULL AS payload;
+  ELSEIF p_kind = 'player' AND NOT (v_owner <=> p_account_id) THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_YOURS' AS code, NULL AS payload;
+  ELSE
+    IF p_kind = 'player' AND v_status IN ('fixed', 'wontfix', 'duplicate', 'invalid') THEN
+      INSERT INTO bug_messages (bug_id, account_id, name, kind, body) VALUES (p_bug_id, p_account_id, p_name, 'status', 'new');
+      SET v_reopened = 1;
+    END IF;
+    INSERT INTO bug_messages (bug_id, account_id, name, kind, lang, body, body_en)
+    VALUES (p_bug_id, p_account_id, p_name, p_kind, p_lang, p_body, IF(p_kind = 'player', NULL, p_body));
+    SET v_id = LAST_INSERT_ID();
+    UPDATE bug_reports
+       SET staff_unread = IF(p_kind = 'player', 1, staff_unread),
+           reporter_unread = IF(p_kind = 'staff', 1, reporter_unread),
+           status = IF(v_reopened = 1, 'new', status),
+           closed_at = IF(v_reopened = 1, NULL, closed_at),
+           updated_at = NOW()
+     WHERE id = p_bug_id;
+    COMMIT;
+    SELECT 1 AS ok, 'OK' AS code,
+           JSON_OBJECT('message_id', CAST(v_id AS SIGNED), 'reopened', CAST(v_reopened AS SIGNED),
+                       'owner', CAST(v_owner AS SIGNED), 'lang', v_lang) AS payload;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `bug_me_too`(IN p_bug_id INT, IN p_account_id INT, IN p_row LONGTEXT)
+BEGIN
+  DECLARE v_owner INT;
+  DECLARE v_found INT DEFAULT 0;
+  DECLARE v_already INT DEFAULT 0;
+  DECLARE v_affected INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT 1, account_id INTO v_found, v_owner FROM bug_reports
+   WHERE id = p_bug_id AND known = 1 AND status NOT IN ('fixed', 'wontfix', 'duplicate', 'invalid') FOR UPDATE;
+  SELECT COUNT(*) INTO v_already FROM bug_affected WHERE bug_id = p_bug_id AND account_id = p_account_id;
+  IF v_found = 0 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_KNOWN' AS code, NULL AS payload;
+  ELSEIF v_already > 0 OR v_owner <=> p_account_id THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'ALREADY' AS code, NULL AS payload;
+  ELSE
+    INSERT INTO bug_affected (bug_id, account_id, character_id, x, y, z, interior, dimension, context)
+    VALUES (p_bug_id, p_account_id, JSON_VALUE(p_row, '$.character_id'), JSON_VALUE(p_row, '$.x'),
+            JSON_VALUE(p_row, '$.y'), JSON_VALUE(p_row, '$.z'), JSON_VALUE(p_row, '$.interior'),
+            JSON_VALUE(p_row, '$.dimension'), JSON_QUERY(p_row, '$.context'));
+    UPDATE bug_reports SET affected = affected + 1, updated_at = NOW() WHERE id = p_bug_id;
+    SELECT affected INTO v_affected FROM bug_reports WHERE id = p_bug_id;
+    COMMIT;
+    SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('affected', CAST(v_affected AS SIGNED)) AS payload;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `bug_status_set`(IN p_bug_id INT, IN p_account_id INT, IN p_name VARCHAR(24),
+                                           IN p_status VARCHAR(16), IN p_duplicate_of INT)
+BEGIN
+  DECLARE v_owner INT;
+  DECLARE v_owner_name VARCHAR(24);
+  DECLARE v_old VARCHAR(16);
+  DECLARE v_found INT DEFAULT 0;
+  DECLARE v_other INT DEFAULT 0;
+  DECLARE v_closed INT DEFAULT p_status IN ('fixed', 'wontfix', 'duplicate', 'invalid');
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT 1, account_id, name, status INTO v_found, v_owner, v_owner_name, v_old
+    FROM bug_reports WHERE id = p_bug_id FOR UPDATE;
+  IF p_status = 'duplicate' THEN
+    SELECT COUNT(*) INTO v_other FROM bug_reports WHERE id = p_duplicate_of AND id <> p_bug_id;
+  END IF;
+  IF v_found = 0 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_FOUND' AS code, NULL AS payload;
+  ELSEIF p_status = 'duplicate' AND v_other = 0 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'BAD_DUPLICATE' AS code, NULL AS payload;
+  ELSEIF v_old = p_status THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'SAME' AS code, NULL AS payload;
+  ELSE
+    UPDATE bug_reports
+       SET status = p_status,
+           duplicate_of = IF(p_status = 'duplicate', p_duplicate_of, NULL),
+           closed_at = IF(v_closed, NOW(), NULL),
+           known = IF(p_status IN ('duplicate', 'invalid'), 0, known),
+           reporter_unread = 1,
+           staff_unread = 0,
+           updated_at = NOW()
+     WHERE id = p_bug_id;
+    INSERT INTO bug_messages (bug_id, account_id, name, kind, body)
+    VALUES (p_bug_id, p_account_id, p_name, 'status',
+            IF(p_status = 'duplicate', CONCAT('duplicate:', p_duplicate_of), p_status));
+    COMMIT;
+    SELECT 1 AS ok, 'OK' AS code,
+           JSON_OBJECT('old', v_old, 'owner', CAST(v_owner AS SIGNED), 'owner_name', v_owner_name) AS payload;
   END IF;
 END//
 

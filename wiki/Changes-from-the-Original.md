@@ -18,7 +18,7 @@ Scavenge & Survive Reborn is a port of Southclaws' Scavenge & Survive for SA-MP 
 - A **Discord bridge** and **Rich Presence** ([Discord](Discord)), and a **voice indicator** ([Voice](Voice)).
 - **Live 3D previews** of your gear in the inventory tiles ([Inventory](Inventory)).
 - **Item names translated** into every language ([Languages](Languages)).
-- `/report near`, `/report killer` and `/bug` ([Reports & Bans](Reports-and-Bans)).
+- `/report near` and `/report killer`, and a bug tracker behind `/bug`: guided reports in any language with an automatic snapshot and screenshot, a conversation per report, known issues, and a two-way link to the Discord `#issues` forum ([Reports & Bans](Reports-and-Bans)).
 
 ## Changed
 

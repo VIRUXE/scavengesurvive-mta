@@ -7,6 +7,7 @@ server-config/local.settings.xml
 server-config/run/
 # brackets are a character class in gitignore patterns; escape them
 resources/\[scavengesurvive\]/dev/screenshots/
+resources/\[scavengesurvive\]/staff/bugshots/
 resources/\[scavengesurvive\]/attachedit/attachedit-out.lua
 *.zip
 .luacheckcache

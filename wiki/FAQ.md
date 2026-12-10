@@ -68,7 +68,9 @@ Short answers to the questions new players ask, with the page that has the long 
 
 ## Staff and rules
 
-**How do I report someone?** `/report <name> [reason]`, `/report near` (the closest player within 100 m) or `/report killer` (whoever last killed you); `/report` alone opens a menu. `/bug` files a bug report. See [Reports & Bans](Reports-and-Bans).
+**How do I report someone?** `/report <name> [reason]`, `/report near` (the closest player within 100 m) or `/report killer` (whoever last killed you); `/report` alone opens a menu. See [Reports & Bans](Reports-and-Bans).
+
+**How do I report a bug?** Go where it happens and type `/bug`. Your position, vehicle and held item are sent with it, you can write in your own language, and the staff answer you inside that same window. See [Writing a good bug report](Reports-and-Bans#writing-a-good-bug-report).
 
 **How do I appeal a ban?** Contact a Moderator or above (`/admins` lists them, or the community's Discord) with the name you were banned under, the date and the reason shown. A shared-address catch is lifted and reissued against the right person. See [Reports & Bans](Reports-and-Bans).
 

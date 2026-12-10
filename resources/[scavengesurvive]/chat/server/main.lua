@@ -338,6 +338,40 @@ local function translateFor(speaker, modeName, format, text, players, rgb, relay
     end
 end
 
+-- export: translates a text that is not a chat line (staff's bug reports and their conversations) through the same
+-- translator, queue and pause. Returns whether the request left; the answer comes as the server-local event
+-- chatTextTranslated(token, ok, source, t) with t = { code = translation }, a language the text is already in
+-- left out. An export cannot take a callback, so the caller matches the token.
+function translateText(token, text, targets, speaker)
+    if type(text) ~= "string" or type(targets) ~= "table" or #targets == 0 then
+        return false
+    end
+    if getTickCount() < trPausedUntil or not tr.worthTranslating(text) then
+        return false
+    end
+    local options = {
+        method = "POST",
+        queueName = "chat-translate",
+        connectionAttempts = 1,
+        connectTimeout = 3000,
+        headers = { ["Content-Type"] = "application/json" },
+        postData = toJSON({ speaker = tostring(speaker or "?"), mode = "bug", text = text, targets = targets }, true),
+    }
+    local sent = fetchRemote(tr.URL, options, function(body, info)
+        local data = info and info.success and info.statusCode == 200 and fromJSON("[" .. tostring(body) .. "]")
+        if type(data) ~= "table" or type(data.t) ~= "table" then
+            translationFailed(info and info.statusCode or "network")
+            return triggerEvent("chatTextTranslated", root, token, false)
+        end
+        triggerEvent("chatTextTranslated", root, token, true, data.source, data.t)
+    end)
+    if not sent then
+        translationFailed("fetchRemote")
+        return false
+    end
+    return true
+end
+
 -- Delivers one message in a mode (0-3, or "me" for /me). Logged like upstream's [CHAT] lines.
 local function deliver(p, text, mode)
     local name = getPlayerName(p)

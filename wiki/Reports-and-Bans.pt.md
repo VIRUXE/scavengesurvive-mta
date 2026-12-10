@@ -19,7 +19,43 @@ Um membro do staff **em serviço** usa uma skin de staff fixa, não sofre dano d
 Sem um motivo na linha de comando, uma janela pede-o. *Denúncia enviada. Obrigado.* confirma-a; o staff vê-a logo se houver algum online e na sua lista de denúncias caso contrário, juntamente com o sítio onde tu (ou o jogador denunciado) estavam. Não te podes denunciar a ti próprio.
 
 ## Comunicar um bug {#reporting-a-bug}
-`/bug <descrição>` (ou só `/bug`, que abre uma janela) cria um relatório de bug de até 128 caracteres, que também é publicado no canal de Discord da equipa. `/issues` lista os relatórios de bug abertos e abre um; os Moderators e acima podem apagar um relatório a partir daí.
+`/bug` abre a janela de bugs (`/bug <texto>` abre-a com a descrição já preenchida). Tem três separadores:
+
+- **Comunicar um bug**: escolhe o tipo de bug, diz o que aconteceu, o que esperavas e como o fazer acontecer outra vez. Escreve na tua língua: cada relatório é traduzido para inglês para os programadores, e as respostas deles são traduzidas de volta para ti.
+- **Os meus relatórios**: todos os relatórios que enviaste, o estado de cada um e uma conversa com o staff só sobre esse bug. Uma resposta ou uma mudança de estado mostra uma dica no ecrã (e outra vez quando voltares a entrar), nunca uma linha no chat. Responder a um relatório fechado volta a abri-lo.
+- **Problemas conhecidos**: os bugs que o staff já conhece. Se um deles te acontecer, não o comuniques outra vez: vai até onde acontece e carrega em **Também me acontece**, que junta os teus dados a esse problema.
+
+Um relatório leva mais do que as tuas palavras. O sítio onde estás, o veículo em que estás sentado ou ao lado do qual estás, o item que tens nas mãos, o teu ping, FPS e os erros de script que o teu jogo deu nos últimos minutos ficam registados, e é tirada uma captura de ecrã no momento em que escreves `/bug` (desmarca a caixa se não a quiseres anexar). É por isso que a primeira regra é comunicar um bug **onde ele acontece**.
+
+### Escrever um bom relatório de bug {#writing-a-good-bug-report}
+
+| | Exemplo |
+|:--|:--|
+| Difícil de corrigir | *carro estragado arranjem* |
+| Fácil de corrigir | **O que aconteceu:** *Pus uma Bateria de Carro na Bobcat da bomba de gasolina de Dillimore e o motor continua sem pegar.* **Esperava:** *que o motor pegasse, a bateria mostra 80%.* **Passos:** *1. Abrir o capô. 2. Pôr a bateria. 3. Entrar e carregar na tecla do motor.* Enviado sentado nessa Bobcat. |
+
+- Um bug por relatório.
+- Diz o que fizeste, passo a passo.
+- Fica no sítio, senta-te no veículo ou segura o item.
+- Batoteiros vão para `/report`; ideias e recursos de banimentos vão para o Discord.
+
+Podes enviar um relatório por minuto e cinco por dia.
+
+### Estados {#statuses}
+
+| Estado | Significado |
+|:--|:--|
+| **Novo** | Ainda ninguém olhou para ele. |
+| **Confirmado** | O staff reproduziu-o; é um bug a sério. |
+| **Precisa de mais informação** | O staff perguntou-te algo: responde em Os meus relatórios. |
+| **A ser corrigido** | Um programador está a trabalhar nele. |
+| **Corrigido, testa outra vez** | A correção já está no servidor. Experimenta e diz no relatório se funciona. |
+| **Corrigido** | Feito. |
+| **Não vai ser corrigido**, **Duplicado**, **Não é um bug** | Fechado, com o motivo na conversa. |
+
+### O fórum do Discord {#the-discord-forum}
+
+Um bug confirmado ganha também uma publicação no fórum `#issues` do nosso Discord (a descrição em inglês e o teu nome, nunca a tua posição nem a captura de ecrã), com a etiqueta Open, Fixed - please retest ou Fixed conforme o estado muda. As mensagens que escreves no jogo aparecem nesse tópico, e o que o staff lá responde chega-te no jogo. Uma publicação que abras tu em `#issues` também se torna um relatório, mas sem os dados que o jogo regista, por isso comunicar no jogo é melhor.
 
 ## O que o staff pode fazer {#what-the-staff-can-do}
 | Ação | O que vês |

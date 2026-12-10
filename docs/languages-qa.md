@@ -37,21 +37,21 @@ None: the converter replaced every `~x~`, `{C_*}`, `~k~` and `%P` token.
 
 Item type, ammo kind, calibre, liquid and seed kind names, and the item UI's labels, messages and format templates, are English in the data and the code; lib's `lang` module shows them in the player's language from the hand-edited `data/generated/strings_<code>.lua` tables. The English texts are collected from the item data and the code (`tr("…")`, `L("…")`, `lang.text/format("…")`, `lang.textFor/formatFor(player, "…")` and `-- lang:begin` … `-- lang:end` blocks). A text a language lacks shows in English; one whose placeholders differ from English is formatted in English. Texts kept identical to English are model names, brands, acronyms and the like.
 
-English has 1675 texts.
+English has 1745 texts.
 
 | Code | Language | Missing (shown in English) | Kept as in English | Placeholder mismatches | Not in English (stale) |
 | --- | --- | ---: | ---: | ---: | ---: |
 | `es` | Español | 117 | 39 | 1 | 34 |
-| `fr` | Français | 119 | 63 | 1 | 34 |
-| `pt` | Português | 26 | 42 | 1 | 25 |
-| `ptbr` | Português do Brasil | 116 | 43 | 1 | 25 |
+| `fr` | Français | 119 | 65 | 1 | 34 |
+| `pt` | Português | 26 | 44 | 1 | 25 |
+| `ptbr` | Português do Brasil | 116 | 45 | 1 | 25 |
 | `ru` | Russian | 117 | 16 | 2 | 34 |
 | `ro` | Romanian | 178 | 44 | 2 | 29 |
 | `id` | Indonesian | 178 | 38 | 2 | 29 |
 | `bhs` | Bosanski-Hrvatski-Srpski | 178 | 40 | 2 | 29 |
 | `cs` | Čeština | 178 | 41 | 2 | 29 |
 | `lv` | Latviešu | 119 | 34 | 2 | 34 |
-| `ary` | Darija | 178 | 72 | 2 | 29 |
+| `ary` | Darija | 178 | 74 | 2 | 29 |
 | `sr` | Srpski | 138 | 46 | 0 | 19 |
 
 - `es` lacks: `Special Armour`, `Dust Mask`, `Half Respirator`, `Filter`, `Field Radio`, `Satellite Phone`, `Boombox`, `Radio Set`, `Antenna Mast`, `The lips are blue and the lungs burnt: they breathed poison gas.`, ` >  #AAAAAARecent global chat:`, `Use the projector`, `The projector has no power`, `Stop the projector`, `%s, %d min`, `Projector`, `Runs off a fuelled Generator within 8 metres or a building with the mains on. Two-way, it reaches further than any carried radio; in Broadcast mode your voice and radio lines go to everyone tuned to it.`, `Stand it within 6 metres of a Radio Set and the set reaches half as far again.`, `Poison Resistance`, `Goggles off`, `Goggles on`, `(Hold) Fit combination lock`, `Enter combination`, `Change goggles battery`, `Wear goggles`, `Saved combination: %s`, `Space: push the shackle down   R: save these digits as the code   Esc: done`, `Battery %d%%`, `Live explosive! Detonates within %d s. Move away.`, `Fuse still burning! Drop it and move away. Detonates within %d s.`, `Radio settings`, `Turn off`, `Turn on`, `Rename`, `Rename key`, `Name this key (leave blank to clear it):`, `Poison: %d%%`, `Your mask is used up and falls apart`, `Your mask's filter is spent`, `Fresh filter fitted` …

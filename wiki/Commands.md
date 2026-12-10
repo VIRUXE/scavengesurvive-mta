@@ -60,5 +60,5 @@ See [Reports & Bans](Reports-and-Bans) and [Fair Play](Fair-Play).
 | Command | What it does |
 |:--|:--|
 | `/report [name\|near\|killer] [reason]` | Reports a player to the staff. With no arguments a menu opens; `near` picks the closest player within 100 m, `killer` whoever last killed you. |
-| `/bug [description]` | Sends a bug report to the staff; without text a window asks for it. |
+| `/bug [description]` | Opens the bug window: report a bug, follow your reports and talk to the staff about them, see the known issues ([Reports & Bans](Reports-and-Bans)). |
 | `/issues` | Lists the bug reports and opens one. |

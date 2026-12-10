@@ -18,4 +18,5 @@
     <export function="setChatMode" type="server"/>
     <export function="sendAs" type="server"/>
     <export function="sendGlobalExternal" type="server"/>
+    <export function="translateText" type="server"/>
 </meta>

@@ -12,7 +12,7 @@ details); bans and warnings write theirs inside the `staff_ban` / `staff_warn` p
 | 3 | Administrator | `/di <radius>` (port-only: delete loose world items around you; needs duty below Developer, writes a `delete_items` row in `staff_actions`), `/additem [item] [options]` (alias `/spawnitem`, port-only: create items, alone it opens the Items window; moved here from `dev`, needs duty below Lead, see Item manager below), `/kit <name\|list>` (give or list a kit), `/itemgoto <id>`, `/itemdel <id> [all]`, `/itemhp <id> <hp>` and `/itemmove <id> <dest>` (port-only: go to, delete, set the condition of or move one item; each needs duty below Lead), `/whitelist`, `/ip`, `/setactive`, `/resetpassword`, `/adminlist`, `/heal [player]` (port-only: full hp, bleeding stopped, every wound and the wound infection removed, a knockout ended), `/hunger <0-100> [player]` and `/thirst <0-100> [player]` (port-only: set the food or thirst bar, 100 is full; lowering it on an on-duty player is refused), `/delveh [vehicle id]` (alias `/dv`, port-only: delete a vehicle and its trunk by id, the one you sit in or the nearest within 10 m; the only way a sunk vehicle goes), `/veh` alone (alias `/vehicle`: the vehicle manager window, see below), `/veh <name|model>` (spawn a vehicle in front of you, or in front of the player you spectate) and `/veh <get|goto|enter|owner|delete|respawn|reset|lock|unlock|removekey|destroy> [vehicle id]` (upstream `/vehicle`; the vehicle by id, the one you sit in or the nearest within 10 m; every action but `owner` and `history` needs duty below Lead (spawning does not); `owner` shows the vehicle's state, `reset` is `respawn`, and respawn refuses while an off-duty player stands by it), plus the port's own `/veh <history|unlockall|eject|flip|repair|refuel|engine|freeze|starter|trunk|glovebox> [vehicle id]`, `/veh <health|fuel> <n> [vehicle id]`, `/veh battery <charge|flat> [vehicle id]` and `/veh colour <a> <b> [vehicle id]` (`/veh help` lists them) |
 | 4 | Lead | `/players`, `/setadmin`, `/restart`, `/sc [type]` (supply crate here), `/wc` (weapons cache here), `/toxic` (where the toxic cloud is), `/toxic here` (form one over you), `/toxic cross [site]` (send one across the map, or over a named offshore site), `/toxic sites` (list the offshore sites), `/toxic stop` (end it), `/wind [heading strength [minutes] | auto]` (show the wind; pin it, heading 0-360 it blows towards, strength 0-1.5, 30 minutes unless given; `auto` lets it drift again), `/kit save <name> <items>`, `/kit snap <name> [player]` and `/kit del <name>` (write kits; the item commands above also lift their limits at this level, see Item manager) |
 | 5 | Developer | everything above, `/setskill <skill> <0-1> [player]`, `/knockout <ms> [player]` (0 wakes up); the debug toggles live in the `dev` resource (`/sethp`, `/setfood`, `/setbleed`, `/weather` (a window: weather, who, for how long), `/spawnveh`, `/rr`, `/move`, `/fly`) |
-| 0 | Player | `/report [name|near|killer] [reason]`, `/bug [description]`, `/issues` (level 2 deletes from the open report) |
+| 0 | Player | `/report [name|near|killer] [reason]`, `/bug [description]` (the bug window; level 1+ get its Triage tab, and `/bug <id> <status> [duplicate of]`, `/bug <id> translate`) |
 
 Durations (`/mute`, `/ban`): a bare number is seconds; `10m`, `2h`, `3d`, `2w`, `1mo` and the full words work;
 `forever`, `perm`, `0` or `-1` mean no expiry. Player arguments accept a unique prefix or substring of the name
@@ -134,6 +134,41 @@ The old form (`/additem <item> <dDiIfFsSbB specifiers> <values>`) still works as
   player holds, `/itemfind <type> [where]` lists a type (200 at most; where = world, loot, inv, bag, box, veh, supply,
   carried), `/itemhist <id|player|c:ID>` opens History, `/itemstats [type]` Economy.
 
+## Bug tracker (`/bug`)
+
+One window for everybody (`staff/client/bugs.lua`); the server sends the Triage tab's data to level 1+ only and checks
+the level again on every action.
+
+- **Report**: kind of bug (item, vehicle, world, combat, building, interface, crash, other) with a hint per kind, three
+  fields (what happened, 20 to 600 characters; expected; steps) and the screenshot tick box. The first time (no report
+  yet) a short guide is shown first; a report without steps gets one nudge before it is sent. Limits: one a minute,
+  five a day (not for level 3+), one message per 5 s.
+- **Snapshot** (server-side, `context` JSON): position, interior, dimension, zone, character, alive time, health, the
+  vehicle sat in or within 8 m, the held item, ping, client version, FPS and resolution, and the reporter's last
+  `client.scriptError` rows. The screenshot is taken when `/bug` is typed (before the window opens) and kept as
+  `staff/bugshots/<id>.jpg` only when the report is sent with the box ticked; shots of reports closed for 30 days are
+  deleted.
+- **Translation**: `chat`'s `translateText` export (the only `fetchRemote` caller) puts every report and player message
+  into English (`text_en`, `body_en`), staff replies into the reporter's language (`body_reporter`) and a known issue's
+  title into every language. With the translator down the original is shown and Translate retries.
+- **My reports**: the reporter's reports with status and the report's own conversation. A staff reply or status change
+  shows a tip (also 20 s after the next login while unread), never a chat line. A reply to a closed report reopens it.
+- **Known issues**: reports staff gave a title. "This happens to me too" stores that player's snapshot in
+  `bug_affected` and raises the count instead of filing a duplicate.
+- **Triage** (level 1+): filters and search, the English text (Original flips it), the snapshot, the conversation,
+  reply or internal note, canned questions, status (New, Confirmed, More information needed, Being fixed, Fixed please
+  retest, Fixed, Will not be fixed, Duplicate of #, Not a bug), Assign to me, Known issue, Go to (on duty),
+  Screenshot, Activity (the reporter's `game_log` around the report), Translate. Every action is a `staff_actions`
+  row (`bug_status`, `bug_assign`, `bug_known`, `bug_goto`).
+- **Discord**: `#staff` gets every new report, status change and reply. A report that reaches Confirmed, Being fixed,
+  Fixed please retest or Fixed gets a post in the public `#issues` forum (English description and reporter name only),
+  whose tag, title and archived state follow the report. Player and staff replies are mirrored into the thread; a
+  message there from an Admin or Moderator becomes a staff reply to the reporter, anyone else's an internal note; a tag
+  changed by hand changes the status; a post a member opens there becomes a report. The 43 posts the forum held on
+  2026-12-10 were imported with their conversations (`docs/runbooks/discord-bridge.md`).
+- Tables `bug_reports`, `bug_messages`, `bug_affected`; procedures `bug_file`, `bug_message_add`, `bug_status_set`,
+  `bug_me_too`. Log kinds `staff.bugReported`, `staff.bugReplied`, `staff.bugJoined`, `staff.bugShotsPruned`.
+
 ## Rules carried over from upstream
 
 - A staff member may act only on players of a **lower** level, or on themselves (`level1.pwn` "return 3").
@@ -214,7 +249,7 @@ The old form (`/additem <item> <dDiIfFsSbB specifiers> <values>`) still works as
 | --- | --- | --- |
 | `/ban [name]` bans the name as "Pending", then two input dialogs (reason, duration) | `/ban <name>` freezes an online target, opens the same two dialogs and bans once both are answered (Cancel, or the staff member leaving, unfreezes them); `/ban <name> <duration> <reason>` skips them | the target is stopped at once but Cancel leaves no half-made permanent ban behind; IP and serial are taken when the command is typed, so a target who quits meanwhile is still banned; durations take the port's units (`30m`, `3 days`, `forever`) |
 | `/report` menu with 4 modes and an input dialog | the same dialog chain, plus `/report <name\|near\|killer> [reason]` to skip the menu | port addition; `near` = closest player within 100 m not on duty, `killer` = the last player who killed you (upstream fell back to the last player who hit you) |
-| `/bug` opens an input dialog | the same dialog, plus `/bug <description>` to skip it; an empty description files nothing | port addition, like `/report` |
+| `/bug` opens an input dialog for one 128-character line; `/issues` lists every report to everybody and staff can only delete | `/bug` is a tracker (see Bug tracker below): guided form, snapshot, screenshot, translation, a conversation per report, statuses, known issues, the Discord forum. `/issues` is gone (its list is the Known issues tab) and nothing is deleted | a one-line report without context could rarely be acted on, and the reporter never heard back |
 | Duty logs the character out of the world (`Logout`) | character stays loaded, duty = damage immunity + skin + tags | `character` has no suspend/resume export yet; follow-up when that resource is reworked |
 | `/country`, `/allcountry` (GeoIP) | not ported | no GeoIP service; `/ip` shows IP and serial |
 | `/delete` (drop account) | not ported; `/setactive <name> 0` blocks the login instead | accounts are system-versioned; deletion is a DBA job |
@@ -233,13 +268,13 @@ The old form (`/additem <item> <dDiIfFsSbB specifiers> <values>`) still works as
 - `client/panel.lua` (the CEGUI staff panel, `P`), `client/dialogs.lua` (the CEGUI list and input dialogs),
   `client/main.lua` (cursor and input mode, spectate banner, name tags).
 - `server/main.lua`: level gate, action log, mutes, MOTD, list-dialog plumbing; `server/moderation.lua`,
-  `bans.lua`, `reports.lua`, `bugs.lua`, `duty.lua`, `fields.lua`: the commands (`fields.lua` writes `anticheat_fields` and
+  `bans.lua`, `reports.lua`, `bugs.lua` (the bug tracker, with `shared/logic/bugs.lua` and `client/bugs.lua`), `duty.lua`, `fields.lua`: the commands (`fields.lua` writes `anticheat_fields` and
   calls `exports.anticheat:refreshFields()`; the sweep itself is `anticheat/server/fields.lua`).
 - `resources/[scavengesurvive]/auth/shared/logic/access.lua`: ban query and whitelist decision (busted:
   `tests/lua/spec/auth_access_spec.lua`); `auth/server/main.lua` applies them on join and login.
 - `sql/schema.sql` (`bans`, `whitelist`, `reports`, `bug_reports`, `staff_actions`, `accounts.warnings/muted/mute_until`), procedures `staff_ban`, `staff_unban`, `staff_warn` and event `ev_expire_bans` in `sql/schema.sql`
   (pytest: `tests/sql/test_staff.py`).
-- ACL: `function.kickPlayer` and `function.restartResource` on the `ScavengeSurvive` ACL (`server-config/run-local.ps1`).
+- ACL: `function.kickPlayer`, `function.restartResource` and `function.takePlayerScreenShot` (the bug report's screenshot) on the `ScavengeSurvive` ACL (`server-config/run-local.ps1`).
 
 ## Names MTA owns: `/kick`, `/ban`, `/mute`, `/unmute`, `/restart`
 

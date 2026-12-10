@@ -5,6 +5,10 @@ addEvent("characterDied", false)
 addEvent("characterSpawned", false)
 -- items answers a staff export call: (token, ok, code, payload), handled in server/items.lua
 addEvent("itemStaffOpFinished", false)
+-- chat answers the translateText export: (token, ok, source, t), handled in server/bugs.lua
+addEvent("chatTextTranslated", false)
+-- discordchat passes on the Discord issues forum's packets: (packet, payload), handled in server/bugs.lua
+addEvent("discordBugPacketReceived", false)
 
 -- client to server (handlers registered with net.handler)
 addEvent("staffListActionSelected", true)
@@ -31,6 +35,14 @@ addEvent("staffItemHistoryRequested", true)
 addEvent("staffItemStatsRequested", true)
 addEvent("staffItemKitsRequested", true)
 addEvent("staffItemKitActionIssued", true)
+-- the bug tracker (/bug; server/bugs.lua)
+addEvent("bugReportSubmitted", true)
+addEvent("bugListRequested", true)
+addEvent("bugDetailRequested", true)
+addEvent("bugMessagePosted", true)
+addEvent("bugJoined", true) -- "This happens to me too" on a known issue
+addEvent("bugTriageActionIssued", true)
+addEvent("bugWindowClosed", true)
 
 -- server to client / client-local
 addEvent("playerBlackoutChanged", true) -- /lights; handled by world/client/blackout.lua
@@ -59,3 +71,10 @@ addEvent("staffItemInspected", true)
 addEvent("staffItemHistoryShown", true)
 addEvent("staffItemStatsShown", true)
 addEvent("staffItemKitsShown", true)
+-- the bug tracker (client/bugs.lua)
+addEvent("bugWindowShown", true)
+addEvent("bugReportAnswered", true)
+addEvent("bugListSent", true)
+addEvent("bugDetailSent", true)
+addEvent("bugActionAnswered", true)
+addEvent("bugShotSent", true)

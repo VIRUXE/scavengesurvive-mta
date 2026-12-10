@@ -93,7 +93,7 @@ At 0 health your character is dead for good. Everything it held, wore and carrie
 
 ## 15. Trouble
 
-`/report <name> [reason]`, `/report near` or `/report killer` sends a report to the staff, `/bug` a bug report, `/admins` shows who is on. The server itself kicks for high ping (above 400 ms for 10 seconds) and for tabbing out for more than 60 seconds, mutes chat floods for 30 seconds, and bans hacks on the spot. Three lines in one second is a flood. See [Reports & Bans](Reports-and-Bans) and [Fair Play](Fair-Play).
+`/report <name> [reason]`, `/report near` or `/report killer` sends a report to the staff, `/bug` opens the bug window (type it where the bug happens, see [Writing a good bug report](Reports-and-Bans#writing-a-good-bug-report)), `/admins` shows who is on. The server itself kicks for high ping (above 400 ms for 10 seconds) and for tabbing out for more than 60 seconds, mutes chat floods for 30 seconds, and bans hacks on the spot. Three lines in one second is a flood. See [Reports & Bans](Reports-and-Bans) and [Fair Play](Fair-Play).
 
 ## What next
 

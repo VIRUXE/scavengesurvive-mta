@@ -5,3 +5,5 @@ addEvent("vehicleRefillSpawned", false) -- triggered by vehicles when the refill
 addEvent("onDiscordPacket", false) -- triggered by the third-party discord resource, name is theirs
 
 addEvent("lootSpawned", false) -- successful scarcity-budget loot placements
+-- server-local: a bug.posted / bug.reply / bug.tagged packet from the Discord issues forum (staff handles it)
+addEvent("discordBugPacketReceived", false)

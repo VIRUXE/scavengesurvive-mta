@@ -6,6 +6,7 @@
     <script src="server/main.lua" type="server"/>
     <export function="logItemSpawn" type="server"/>
     <export function="sendStaffLog" type="server"/>
+    <export function="sendBugForum" type="server"/>
     <settings>
         <setting name="*itemRespawnsChannel" value="1567306210561237032" friendlyname="Discord channel for individual scarcity item respawns"/>
         <setting name="*joinPartChannel" value="1564285345426833608" friendlyname="Discord channel ID or name for join/part activity"/>

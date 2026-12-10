@@ -116,6 +116,18 @@ function sendStaffLog(text)
     return false
 end
 
+-- The bug tracker's forum mirror (staff/server/bugs.lua, the relay's library/BugForum.js): bug.post makes a forum
+-- post, bug.status sets its tag, title and archived state, bug.message adds a line to its thread.
+local BUG_PACKETS = { ["bug.post"] = true, ["bug.status"] = true, ["bug.message"] = true }
+function sendBugForum(packet, payload)
+    local res = bridge()
+    if not res or not BUG_PACKETS[packet] or type(payload) ~= "table" then
+        return false
+    end
+    call(res, "send", packet, payload)
+    return true
+end
+
 addEventHandler("globalChatSent", root, function(text)
     local res = bridge()
     if res and getElementType(source) == "player" then
@@ -181,7 +193,13 @@ addEventHandler("onPlayerChangeNick", root, function(previous, nick)
     end
 end)
 
+-- what the forum sends back (a post's thread id, a member's message in a bug thread, a tag changed by hand, a post
+-- a member opened on Discord)
+local BUG_ANSWERS = { ["bug.posted"] = true, ["bug.reply"] = true, ["bug.tagged"] = true, ["bug.opened"] = true }
 addEventHandler("onDiscordPacket", root, function(packet, payload)
+    if BUG_ANSWERS[packet] and type(payload) == "table" then
+        return triggerEvent("discordBugPacketReceived", root, packet, payload)
+    end
     if packet ~= "text.message" or type(payload) ~= "table" then
         return
     end

@@ -34,7 +34,8 @@ local TIPS = {
     "/l talks to players near you, /g to everyone, /r to your radio. /quiet hides global chat.",
     "Tune your radio with /freq (87.5 to 108.0). Players on the same frequency hear you on /r.",
     "Change your language any time with /lang. Other players' chat is translated for you too.",
-    "Someone breaking the rules? /report <name> tells the staff. Found a bug? Type /bug.",
+    "Someone breaking the rules? /report <name> tells the staff.",
+    "Found a bug? Stand where it happens and type /bug: your position is sent with the report.",
     "Don't want these tips? /tooltips turns them off, and on again.",
 }
 -- lang:end

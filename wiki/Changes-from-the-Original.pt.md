@@ -17,7 +17,7 @@ O Scavenge & Survive Reborn é uma adaptação do Scavenge & Survive do Southcla
 - Uma **ponte com o Discord** e **Rich Presence** ([Discord](Discord)), e um **indicador de voz** ([Voz](Voice)).
 - **Pré-visualizações 3D em direto** do teu equipamento nos mosaicos do inventário ([Inventário](Inventory)).
 - **Nomes dos itens traduzidos** para todos os idiomas ([Idiomas](Languages)).
-- `/report near`, `/report killer` e `/bug` ([Denúncias e banimentos](Reports-and-Bans)).
+- `/report near` e `/report killer`, e um registo de bugs atrás de `/bug`: relatórios guiados em qualquer língua com dados e captura de ecrã automáticos, uma conversa por relatório, problemas conhecidos e uma ligação nos dois sentidos ao fórum `#issues` do Discord ([Denúncias e banimentos](Reports-and-Bans)).
 
 ## Alterado {#changed}
 - Cada item é uma linha na base de dados: nada se perde num reinício, as gravações são imediatas, não há gravação automática de 60 segundos, nem reinício de 5 horas, nem novo sorteio ([Saque e reaparecimento](Loot-and-Respawn)).

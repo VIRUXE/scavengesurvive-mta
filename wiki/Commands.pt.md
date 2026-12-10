@@ -55,5 +55,5 @@ Vê [Denúncias e banimentos](Reports-and-Bans) e [Jogo limpo](Fair-Play).
 | Comando | O que faz |
 |:--|:--|
 | `/report [name\|near\|killer] [reason]` | Denuncia um jogador ao staff. Sem argumentos abre-se um menu; `near` escolhe o jogador mais próximo a menos de 100 m, `killer` quem te matou por último. |
-| `/bug [description]` | Envia um relatório de erro ao staff; sem texto, uma janela pede-o. |
+| `/bug [description]` | Abre a janela de bugs: comunicar um bug, seguir os teus relatórios e falar com o staff sobre eles, ver os problemas conhecidos ([Denúncias e banimentos](Reports-and-Bans)). |
 | `/issues` | Lista os relatórios de erro e abre um. |

@@ -1,5 +1,5 @@
 <meta>
-    <info author="scavengesurvive-mta" type="script" name="staff" description="Staff commands by level (CEGUI panel, dialogs and vehicle manager), reports, bans, whitelist, mute, freeze, spectate, duty" version="0.1.0"/>
+    <info author="scavengesurvive-mta" type="script" name="staff" description="Staff commands by level (CEGUI panel, dialogs and vehicle manager), reports, bans, whitelist, mute, freeze, spectate, duty, the bug tracker (/bug)" version="0.1.0"/>
     <min_mta_version server="1.6.0" client="1.6.0"/>
     <include resource="lib"/>
     <include resource="data"/>
@@ -20,7 +20,9 @@
     <file src="client/items.lua"/>
     <file src="client/items_inspect.lua"/>
     <file src="client/items_more.lua"/>
+    <file src="client/bugs.lua"/>
     <file src="shared/logic/staff.lua"/>
+    <file src="shared/logic/bugs.lua"/>
     <file src="shared/logic/item_contents.lua"/>
     <file src="shared/logic/item_resolve.lua"/>
     <file src="shared/logic/item_expr.lua"/>
@@ -44,6 +46,7 @@
     <aclrequest>
         <right name="function.kickPlayer" access="true"/>
         <right name="function.restartResource" access="true"/>
+        <right name="function.takePlayerScreenShot" access="true"/>
     </aclrequest>
     <export function="isSpectating" type="client"/>
 </meta>

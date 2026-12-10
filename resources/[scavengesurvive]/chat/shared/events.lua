@@ -3,6 +3,7 @@ addEvent("characterSpawned", false)
 addEvent("playerLoggedOut", false)
 addEvent("playerJoinAnnounced", false) -- player, language code: raised by auth once the language is known
 addEvent("globalChatSent", false)
+addEvent("chatTextTranslated", false) -- the answer to the translateText export: token, ok, source, t
 -- client to server (handlers registered with net.handler)
 addEvent("chatModeRequested", true)
 addEvent("chatModeQueried", true) -- the client started (or chat restarted): send it the current mode

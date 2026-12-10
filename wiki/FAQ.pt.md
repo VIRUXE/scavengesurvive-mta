@@ -63,7 +63,9 @@ Respostas curtas às perguntas que os jogadores novos fazem, com a página que t
 **Onde apareço?** Num de 14 pontos à beira da água, nunca o mesmo duas vezes seguidas. O mapa está em [Morte](Death).
 
 ## Equipa e regras {#staff-and-rules}
-**Como denuncio alguém?** `/report <nome> [motivo]`, `/report near` (o jogador mais próximo a menos de 100 m) ou `/report killer` (quem te matou por último); `/report` sozinho abre um menu. `/bug` envia um relatório de erro. Vê [Denúncias e banimentos](Reports-and-Bans).
+**Como denuncio alguém?** `/report <nome> [motivo]`, `/report near` (o jogador mais próximo a menos de 100 m) ou `/report killer` (quem te matou por último); `/report` sozinho abre um menu. Vê [Denúncias e banimentos](Reports-and-Bans).
+
+**Como comunico um bug?** Vai até onde acontece e escreve `/bug`. A tua posição, o veículo e o item que seguras vão com o relatório, podes escrever na tua língua, e o staff responde-te nessa mesma janela. Vê [Escrever um bom relatório de bug](Reports-and-Bans#writing-a-good-bug-report).
 
 **Como recorro de um banimento?** Contacta um Moderador ou superior (`/admins` lista-os, ou o Discord da comunidade) com o nome com que foste banido, a data e o motivo mostrado. Um banimento apanhado por partilha de endereço é levantado e reemitido contra a pessoa certa. Vê [Denúncias e banimentos](Reports-and-Bans).
 

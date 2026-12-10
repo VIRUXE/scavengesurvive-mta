@@ -623,13 +623,19 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
       ground, a vehicle's trunk: nothing happens. Stand up: all of them work again.
     - b. The same while `/knockout 5000` lasts, while cuffed and while on staff duty (`/duty`).
     - c. `/additem 0` and `/additem NULL` say `Item type 0 cannot be created`.
-52. **Bug reports** (#153, upstream `admin/bug-report.pwn`). One client; the `bug_reports` table must exist
-    (`sqltool apply`).
-    - a. `/bug`: the `Bug report` input dialog with upstream's text. Type a line of more than 31 characters and
-      Submit: the `BUGREPORTSU` line, and staff of level 1+ read ` >  <name> reported bug <text>`. `/bug door stuck`
-      files without the dialog.
-    - b. `/issues`: both reports, oldest first, the long one cut with `[...]`. Open one: reporter, reason and date.
-      At level 2+ Delete removes it and the list comes back without it; at level 0 or 1 only Back.
+52. **Bug tracker** (#153, upstream `admin/bug-report.pwn`, rebuilt 2026-12-10; `docs/staff-commands.md`). Two
+    clients, one of them staff.
+    - a. `/bug` as a player with no report yet: the guide, then the form with three tabs and no Triage. Pick Vehicle
+      while sitting in a car, write a report in Portuguese and send it: `Thank you! Your report is number N`, the row
+      has `text_en`, the vehicle in `context` and `staff/bugshots/N.jpg`; staff read ` >  <name> reported bug N`.
+    - b. `/bug` as staff: Triage shows it in English. Reply: the reporter gets the tip and reads the reply in their
+      language under My reports; their answer arrives in English. An internal note never reaches them.
+    - c. Give it a title (Known issue): it is listed under Known issues for the other client, whose "This happens to
+      me too" raises the count once (`You are already on that issue` the second time).
+    - d. Set Confirmed: a post appears in the Discord `#issues` forum tagged Open. A staff message in that thread
+      reaches the reporter; changing the tag to Fixed there sets the status in game. Set Fixed in game: the report
+      closes and the thread is archived; a reply from the reporter reopens it as New.
+    - e. A second report inside a minute (level below 3) is refused; `/issues` no longer exists.
 53. **World boxes are items** (`tools/world_boxes.py`). One client.
     - a. Interior 1 warehouse (about -825, 500, 1358): the box piles and pallet stacks look as before, the pallets
       stay. **F** at a carton picks it up with the carry animation; it does not go into the inventory; drop it
