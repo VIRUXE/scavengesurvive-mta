@@ -193,6 +193,9 @@
     <file src="files/power_supply.col"/>
     <file src="files/power_supply.dff"/>
     <file src="files/power_supply.txd"/>
+    <file src="files/prison_roof_net.col"/>
+    <file src="files/prison_roof_net.dff"/>
+    <file src="files/prison_roof_net.txd"/>
     <file src="files/ratchet.col"/>
     <file src="files/ratchet.dff"/>
     <file src="files/ratchet.txd"/>
