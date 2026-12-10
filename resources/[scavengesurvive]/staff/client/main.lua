@@ -66,15 +66,10 @@ addEventHandler("onClientKey", root, function(button, press)
     end
 end)
 
--- Staff on duty may carry guns but do not punch: with nothing firing in hand (fists, or a custom melee item, which
--- GTA also holds as weapon 0) on foot, the keys bound to fire are swallowed. weapons drops such hits server-side too.
+-- Staff on duty neither shoot nor punch: items holds no GTA weapon for them, and on foot the keys bound to fire are
+-- swallowed so the fists stay down too. weapons drops any hit from them server-side as well.
 addEventHandler("onClientKey", root, function(button)
-    if
-        getElementData(localPlayer, "staff.duty") ~= true
-        or getPedWeapon(localPlayer) ~= 0
-        or getPedOccupiedVehicle(localPlayer)
-        or isCursorShowing()
-    then
+    if getElementData(localPlayer, "staff.duty") ~= true or getPedOccupiedVehicle(localPlayer) or isCursorShowing() then
         return
     end
     local keys = getBoundKeys("fire")

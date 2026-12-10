@@ -6,7 +6,7 @@ The staff keep the server playable. This page covers how you reach them, what th
 
 `/admins` lists every staff account, its rank and who is online right now. Ranks, lowest to highest: Game Master, Moderator, Administrator, Lead, Developer.
 
-A staff member **on duty** wears a fixed staff skin, takes no damage from players, cannot punch or swing a melee item (guns still work) and sees a name tag with name, health and distance over every player. Off duty they play like anyone else.
+A staff member **on duty** wears a fixed staff skin, takes no damage from players, cannot shoot, punch or swing a weapon (what they hold stays in their hands and works again off duty) and sees a name tag with name, health and distance over every player. Off duty they play like anyone else.
 
 ## Reporting a player
 
