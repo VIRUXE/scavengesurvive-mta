@@ -205,3 +205,24 @@ Differences from the text above, so the client half reads the right thing:
 - Command: `/replay <player|#charId> <from> [<to>|<length>]`, `/replay stop`, `/replay list <player>`; staff
   level >= 2 and on duty. `/replay at` and `/replay follow` are client-side controls, not server subcommands.
 - Dev check without a viewer: `exports.replay:dryRun(target, fromUnix, toUnix)` then `exports.replay:getDryRun()` (JSON).
+
+## Appendix C — player view and translation (2026-12-08)
+
+- `/replay show <player> <from> [<to>|<length>]` (staff/server/replay.lua) calls `exports.replay:showSession(staff,
+  viewer, { from, to })`; the staff caller's level and duty are checked, the viewer needs none, and the subject is
+  forced to the viewer's own current character. `stopShowSession(staff, viewer)` ends it; `getSessionView(player)`
+  says "staff" or "player"; `dryRun(target, from, to, "player")` applies the player view's filters without a viewer.
+- A player view (`info.view = "player"`) sends no nearby characters, no world items and only the subject's own events
+  (no `staff.*`, nobody else's chat, no event `data`); the client has no free camera (`camera.setLocked`) and ignores
+  subject switches, and the server refuses `replaySubjectSwitchRequested` for it. `replayStopRequested` already only
+  ends the sender's own session, so the viewer can stop it.
+- Viewer safety (`replay/server/protect.lua`): `auth.reauthProtection` = true (what weapons and character already
+  honour: no damage, wounds, death, knockout, toxic, stat ticks or combat-log death), frozen, and `replay.shield`
+  element data on the player ("held", then "grace") and on their vehicle (the player): `client/shield.lua` ghosts both
+  on every client, `vehicles` drops requests on a shielded vehicle by anyone else (one wrapper round its `net`
+  table), `items` reaches no shielded player. The vehicle is held by `vehicles/server/replayhold.lua`
+  (`holdVehicleForReplay`, `releaseVehicleFromReplay`, `endVehicleReplayProof`). After the replay a grace of
+  `*grace_s` seconds keeps the protection, unfrozen.
+- Every viewer-facing text is translated: the UI through lib `lang` on the client, chat lines with
+  `lang.formatFor(viewer, ...)`, and the event label templates of `shared/logic/kinds.lua` (written inside `L(...)`)
+  translated for the viewer before `fill()`, item unames in `uname` / `world_uname` shown as item names.

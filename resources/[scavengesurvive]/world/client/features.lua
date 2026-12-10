@@ -62,7 +62,28 @@ local function reportClimb(ladder)
     end
 end
 
-local function exitLadder()
+-- The climb key is usually still held at the top of a ladder, and it walks where the camera points: in a lift
+-- shaft that is back into the drop. The controls come back once both climb keys are let go.
+local controlsTimer
+
+local function returnClimbControls(now)
+    if isTimer(controlsTimer) then
+        killTimer(controlsTimer)
+    end
+    if now or not (keyHeld("forwards") or keyHeld("backwards")) then
+        return setClimbControls(true)
+    end
+    controlsTimer = setTimer(function()
+        if onLadder or onZip then
+            killTimer(controlsTimer)
+        elseif not (keyHeld("forwards") or keyHeld("backwards")) then
+            killTimer(controlsTimer)
+            setClimbControls(true)
+        end
+    end, 50, 0)
+end
+
+local function exitLadder(now)
     if not onLadder then
         return
     end
@@ -70,8 +91,20 @@ local function exitLadder()
     reportClimb(onLadder)
     onLadder = nil
     setPedAnimation(localPlayer)
-    setClimbControls(true)
-    setElementRotation(localPlayer, 0, 0, l[5])
+    returnClimbControls(now)
+    setElementRotation(localPlayer, 0, 0, l[5], "default", true)
+    local _, _, z = getElementPosition(localPlayer)
+    -- a landing the hop cannot reach (a gap to cross, or no headroom to jump): stand the climber on it
+    local spot = l.topExit and z >= l[4] - 0.6 and l.topExit
+    for _, landing in ipairs(l.landings or {}) do
+        -- a floor the ladder passes: letting go beside it steps onto it
+        spot = spot or (math.abs(z - landing[3]) <= 1.0 and landing)
+    end
+    if spot then
+        setElementVelocity(localPlayer, 0, 0, 0)
+        setElementPosition(localPlayer, spot[1], spot[2], spot[3], false)
+        return
+    end
     setElementVelocity(localPlayer, F.ladderExitVelocity(l[5]))
 end
 
@@ -82,7 +115,7 @@ local function enterLadder(idx)
         exitZipline(false)
     end
     setPedAnimation(localPlayer)
-    setElementRotation(localPlayer, 0, 0, l[5])
+    setElementRotation(localPlayer, 0, 0, l[5], "default", true)
     setElementPosition(localPlayer, l[1], l[2], F.ladderEnterZ(l, z))
     setClimbControls(false)
     onLadder = { idx = idx, since = getTickCount(), animUp = false, climbed = 0, lastZ = F.ladderEnterZ(l, z) }
@@ -154,7 +187,7 @@ local function enterZipline(idx)
     local px, py, pz, angle = F.ziplineRiderPos(zl, t)
     setPedAnimation(localPlayer)
     setElementPosition(localPlayer, px, py, pz)
-    setElementRotation(localPlayer, 0, 0, angle)
+    setElementRotation(localPlayer, 0, 0, angle, "default", true)
     setPedAnimation(localPlayer, "PED", "CLIMB_IDLE", -1, true, false, false, true)
     setClimbControls(false)
     onZip = { idx = idx, t = t, mult = F.ZIP_SPEED_START, since = getTickCount() }
@@ -250,7 +283,7 @@ end)
 
 addEventHandler("onClientResourceStop", resourceRoot, function()
     if onLadder then
-        exitLadder()
+        exitLadder(true) -- the timer dies with the resource
     end
     if onZip then
         exitZipline(false)

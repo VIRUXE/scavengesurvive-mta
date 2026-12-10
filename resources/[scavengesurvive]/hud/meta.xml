@@ -54,4 +54,5 @@
     <export function="dashboardDesign" type="server"/>
     <export function="bottomSafeY" type="client"/>
     <export function="radioFaceShown" type="client"/>
+    <export function="currentKeyActionText" type="client"/>
 </meta>

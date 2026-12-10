@@ -1,8 +1,11 @@
 -- Replay cameras: follow (smoothed, behind the focus), top-down, side, and a free fly camera.
 -- Free fly: WASD + E/Q up/down, shift fast, mouse look while the cursor is hidden (Tab toggles it).
+-- Locked (a player view): no free camera, every mode stays on the subject, so the camera never wanders off it.
 return function()
     local M = {}
-    local MODES = { "follow", "top", "side", "free" }
+    local ALL_MODES = { "follow", "top", "side", "free" }
+    local LOCKED_MODES = { "follow", "top", "side" }
+    local MODES = ALL_MODES
     local mode = "follow"
     local pos = { 0, 0, 0 }
     local look = { 0, 0, 0 }
@@ -17,6 +20,13 @@ return function()
 
     function M.mode()
         return mode
+    end
+
+    function M.setLocked(on)
+        MODES = on and LOCKED_MODES or ALL_MODES
+        if on and mode == "free" then
+            mode = "follow"
+        end
     end
 
     function M.setMode(m)
@@ -90,7 +100,7 @@ return function()
         local dt = math.min(0.1, (now - lastTick) / 1000)
         lastTick = now
         setCameraInterior(int or 0)
-        if mode == "free" then
+        if mode == "free" and MODES == ALL_MODES then
             local speed = (getKeyState("lshift") and 40 or 8) * dt
             local ry, rp = math.rad(yaw), math.rad(pitch)
             local fx2, fy2, fz2 = math.sin(ry) * math.cos(rp), math.cos(ry) * math.cos(rp), math.sin(rp)

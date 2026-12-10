@@ -4,8 +4,13 @@ addEvent("replaySeekRequested", true)
 addEvent("replaySubjectSwitchRequested", true)
 addEvent("replayPoseReported", true) -- the recorder's client half: what the server cannot read (anim, aim, move state)
 
+-- weapons' hit report (weapons/server registers it with net.handler): replay listens too, an attack ends a viewer's
+-- grace (server/protect.lua)
+addEvent("weaponHitReported", true)
+
 -- server to client
 addEvent("replaySessionStarted", true)
+addEvent("replayGraceStarted", true) -- /replay show: the viewer's grace began; arg: seconds
 addEvent("replayChunkReceived", true)
 addEvent("replaySessionEnded", true)
 

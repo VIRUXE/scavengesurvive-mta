@@ -32,6 +32,7 @@ Sem um motivo na linha de comando, uma janela pede-o. *Denúncia enviada. Obriga
 | **Teletransportar** | O staff pode levar-te até eles ou ir ao local onde foi feita uma denúncia. |
 | **Curar** | *Foste curado pelo staff.* |
 | **Observar** | Nada: um membro do staff invisível pode estar a ver-te. Se falar no chat local ou por voz local, só tu o ouves. |
+| **Mostrar-te uma repetição** | Uma repetição da tua própria personagem num intervalo de tempo (por exemplo, para te mostrar como um carro saiu da pista): uma janela com reproduzir, pausa, velocidade, uma linha do tempo e a lista do que fizeste, na tua língua. Só te vês a ti e às tuas próprias ações, nenhum outro jogador. Entretanto, a tua personagem e o veículo onde estás ficam parados onde estão, ficam transparentes para todos e ninguém os pode ferir nem mexer neles. **Backspace** ou **Parar** termina-a quando quiseres. Depois ficas protegido durante 15 segundos para te afastares; atacar alguém ou entrar num veículo termina isso mais cedo. |
 | **Banir** | *Estás banido! Motivo: ...*, depois és desligado. |
 
 ## Banimentos {#bans}

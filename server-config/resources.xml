@@ -27,6 +27,7 @@
     <resource src="bobcat_camper" startup="1" protected="0"/>
     <resource src="marquis_cabin" startup="1" protected="0"/>
     <resource src="vehicles" startup="1" protected="0"/>
+    <resource src="realdriveby" startup="1" protected="0"/>
     <resource src="stove" startup="1" protected="0"/>
     <resource src="crafting" startup="1" protected="0"/>
     <resource src="building" startup="1" protected="0"/>

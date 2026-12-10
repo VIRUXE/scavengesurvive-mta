@@ -159,9 +159,8 @@ return function(ctx)
     end)
 
     addEventHandler("onClientResourceStart", resourceRoot, function()
-        if not getKeyBoundToCommand("goggles") then
-            bindKey(KEY, "down", "goggles")
-        end
+        -- MTA uses the original default key to reactivate a saved remap for this resource.
+        bindKey(KEY, "down", "goggles")
         -- under the HUD like hunger's screen effect, and after it
         addEventHandler("onClientHUDRender", root, draw, true, "low")
         vision = getElementData(localPlayer, "items.vision") or false

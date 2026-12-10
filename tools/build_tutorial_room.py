@@ -22,6 +22,7 @@ OUTPUT = ROOT / ".cache/tutorial-room"
 FILES = ROOT / "resources/[scavengesurvive]/tutorial/files"
 NAME = "tutorial_room"
 TEXTURE = "tutorial_room_tile"
+TILE_SOURCE = ROOT / "tools/data/tutorial_room/mp_cloth_vicfloor.png"
 RW_VERSION = 0x36003
 
 # Inner dimensions in metres, matching tutorial/shared/logic/tutorial.lua.
@@ -33,12 +34,16 @@ ROOM_TINT = (0.8, 0.8, 0.8)
 
 
 def make_tile():
-    # A seamless white void, like the Construct in The Matrix: no tile lines, no visible corners.
-    size = 64
-    rgba = np.full((size, size, 4), 255, dtype=np.uint8)
-    image = bpy.data.images.new(TEXTURE + ".png", size, size, alpha=False)
-    image.pixels.foreach_set((rgba[::-1].astype(np.float32) / 255).ravel())
-    image.update()
+    # GTA's own white marble floor from the Victim clothes shop (mp_cloth_vicfloor, intclothesa.txd in gta_int.img),
+    # found with gta-scout: light tiles with dark grout, seamless, 256x256.
+    image = bpy.data.images.load(str(TILE_SOURCE))
+    size = image.size[0]
+    assert image.size[1] == size and size & (size - 1) == 0, "The tile must be square, a power of two"
+    pixels = np.empty(size * size * 4, dtype=np.float32)
+    image.pixels.foreach_get(pixels)
+    rgba = (pixels.reshape(size, size, 4)[::-1] * 255).round().astype(np.uint8)
+    rgba[:, :, 3] = 255
+    image.name = TEXTURE + ".png"
     return image, rgba
 
 
@@ -140,7 +145,7 @@ def export_assets(obj, collision, pixels, target):
         clean_mesh=True, export_face_groups=False, file_name=str(target / (NAME + ".col")),
     ))
 
-    # Explicit mip levels, so the texture stays stable at a distance.
+    # Explicit mip levels keep the grout lines readable without shimmering while driving.
     native = txd.TextureNative()
     native.name = TEXTURE
     native.platform_id = txd.NativePlatformType.D3D9

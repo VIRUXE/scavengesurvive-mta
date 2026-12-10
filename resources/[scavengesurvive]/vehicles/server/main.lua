@@ -7,6 +7,41 @@ local spatial = loadstring(exports.lib:getModule("spatial"), "=lib/spatial.lua")
 -- luacheck: read_globals isVehicleOnGround isElementInWater pickupBeds
 local db = loadstring(exports.lib:getModule("db"), "=lib/db.lua")()
 local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
+-- /replay show (replay resource, server/protect.lua): a player watching a replay of their own character carries
+-- "replay.shield" ("held", then "grace" for a few seconds after), and so does their vehicle (its value is that player).
+-- Nobody acts on them: every request this resource takes (all go through this net table, modules get it in their ctx)
+-- is dropped when its sender is held, or sits in or names a shielded vehicle that is not their own. Ending something
+-- already under way (a hold action, a push, an open trunk, a torch, a nozzle) still goes through.
+do
+    local register = net.handler
+    local ENDINGS = {
+        holdActionCancelRequested = true,
+        trunkCloseRequested = true,
+        vehiclePushEnded = true,
+        weldTorchStowRequested = true,
+        jetNozzleHangUpRequested = true,
+    }
+    local function foreign(el, player)
+        local owner = isElement(el) and getElementType(el) == "vehicle" and getElementData(el, "replay.shield")
+        return owner ~= nil and owner ~= false and owner ~= player
+    end
+    net.handler = function(name, fn, opts)
+        if ENDINGS[name] then
+            return register(name, fn, opts)
+        end
+        return register(name, function(player, ...)
+            if getElementData(player, "replay.shield") == "held" or foreign(getPedOccupiedVehicle(player), player) then
+                return
+            end
+            for i = 1, select("#", ...) do
+                if foreign((select(i, ...)), player) then
+                    return
+                end
+            end
+            return fn(player, ...)
+        end, opts)
+    end
+end
 local util = loadstring(exports.lib:getModule("util"), "=lib/util.lua")()
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 local budget = loadstring(exports.lib:getModule("budget"), "=lib/budget.lua")()
@@ -1300,7 +1335,8 @@ local function tickSimulation()
                 inf.battery = battery.recharge(batteryLevel(inf), 1.0, kmh, inf.batteryCapacity)
                 inf.batterySince = unixNow()
             end
-            if vt and not vt.noEngine and (vt.maxFuel or 0) > 0 then
+            -- a vehicle held for a replay (server/replayhold.lua) burns nothing and does not stall
+            if vt and not vt.noEngine and (vt.maxFuel or 0) > 0 and not inf.replayHold then
                 local vx, vy, vz = getElementVelocity(v)
                 local speedKmh = math.sqrt(vx * vx + vy * vy + vz * vz) * 150
                 local newFuel = vlogic.fuelDrain(inf.fuel, vt.fuelConsumption, speedKmh, 1.0)
@@ -4765,6 +4801,34 @@ do
         log = log,
         vehicleLine = vehicleLine,
         holdMs = AIRCRAFT_HANDOFF_HOLD_MS,
+    })
+end
+
+-- The vehicle of a player watching a replay of their own character (/replay show), held and let go
+-- (server/replayhold.lua)
+do
+    local f = fileOpen("server/replayhold.lua", true)
+    local src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    assert(loadstring(src, "=vehicles/server/replayhold.lua"))()({
+        info = info,
+        log = log,
+        vehicleLine = vehicleLine,
+        holdMs = AIRCRAFT_HANDOFF_HOLD_MS,
+    })
+end
+
+-- A player who drops while driving, flying or riding gets the seat back when they return; an aircraft in the air
+-- waits for its pilot (server/dropseat.lua)
+do
+    local f = fileOpen("server/dropseat.lua", true)
+    local src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    assert(loadstring(src, "=vehicles/server/dropseat.lua"))()({
+        db = db,
+        info = info,
+        log = log,
+        vehicleLine = vehicleLine,
     })
 end
 

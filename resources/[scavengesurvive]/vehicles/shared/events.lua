@@ -3,6 +3,8 @@ addEvent("vehiclesSpawned", false)
 addEvent("vehicleRefillSpawned", false)
 addEvent("vehicleTransientSpawned", false) -- a spawnTransientVehicle vehicle exists (source); arg: its owner
 addEvent("vehicleRescued", false) -- under-map rescue, or the road-node snap put back (anticheat)
+addEvent("characterLeft", false) -- character's: a player quit, maybe seated (server/dropseat.lua keeps it)
+addEvent("characterSpawned", false) -- character's: back in the game (server/dropseat.lua seats them again)
 addEvent("itemDestroyed", false) -- triggered when a held item is used up here (a kit, a part), as items/crafting do
 addEvent("itemCreated", false) -- triggered when a key is cut
 

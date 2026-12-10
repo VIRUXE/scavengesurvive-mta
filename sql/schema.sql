@@ -127,6 +127,7 @@ CREATE TABLE IF NOT EXISTS `characters` (
   `rz` float NOT NULL DEFAULT 0,
   `interior` tinyint(4) NOT NULL DEFAULT 0,
   `dimension` int(11) NOT NULL DEFAULT 0,
+  `radio_freq` float NOT NULL DEFAULT 98.12,
   `chat_mode` tinyint(4) NOT NULL DEFAULT 0,
   `inventory_container_id` int(11) DEFAULT NULL,
   `spawned_at` datetime NOT NULL DEFAULT current_timestamp(),
@@ -170,6 +171,22 @@ CREATE TABLE IF NOT EXISTS `containers` (
   KEY `ix_containers_owner_char` (`owner_char_id`),
   CONSTRAINT `fk_containers_owner_item` FOREIGN KEY (`owner_item_id`) REFERENCES `items` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_containers_owner_vehicle` FOREIGN KEY (`owner_vehicle_id`) REFERENCES `vehicles` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `drop_seats` (
+  `character_id` int(11) NOT NULL,
+  `vehicle_id` int(11) NOT NULL,
+  `seat` tinyint(4) NOT NULL DEFAULT 0,
+  `airborne` tinyint(1) NOT NULL DEFAULT 0,
+  `x` float NOT NULL,
+  `y` float NOT NULL,
+  `z` float NOT NULL,
+  `live` tinyint(1) NOT NULL DEFAULT 0,
+  `at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`character_id`),
+  KEY `ix_drop_seats_vehicle` (`vehicle_id`),
+  KEY `ix_drop_seats_at` (`at`),
+  CONSTRAINT `fk_drop_seats_vehicle` FOREIGN KEY (`vehicle_id`) REFERENCES `vehicles` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `email_outbox` (
@@ -598,9 +615,9 @@ CREATE TABLE IF NOT EXISTS `vehicles` (
   KEY `ix_vehicles_spawn` (`spawn_id`),
   KEY `fk_vehicles_trailer` (`trailer_id`),
   KEY `fk_vehicles_rope_tow` (`rope_tow_id`),
-  CONSTRAINT `fk_vehicles_rope_tow` FOREIGN KEY (`rope_tow_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_vehicles_spawn` FOREIGN KEY (`spawn_id`) REFERENCES `vehicle_spawns` (`id`) ON DELETE SET NULL,
-  CONSTRAINT `fk_vehicles_trailer` FOREIGN KEY (`trailer_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL
+  CONSTRAINT `fk_vehicles_trailer` FOREIGN KEY (`trailer_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_vehicles_rope_tow` FOREIGN KEY (`rope_tow_id`) REFERENCES `vehicles` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `weapon_cache_points` (
@@ -1795,6 +1812,51 @@ BEGIN
       END IF;
     END IF;
   END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `drop_seat_save`(
+  IN p_character INT, IN p_vehicle INT, IN p_seat TINYINT, IN p_airborne TINYINT,
+  IN p_x FLOAT, IN p_y FLOAT, IN p_z FLOAT, IN p_ttl_s INT)
+BEGIN
+  -- The seat a character was in when they dropped (vehicles server/dropseat.lua): one row a character, one character
+  -- a seat (the latest drop takes it). Rows older than p_ttl_s seconds go in the same call. live = 0: a real drop,
+  -- not the snapshot of someone still seated (drop_seat_snapshot).
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  DELETE FROM drop_seats
+    WHERE at < NOW() - INTERVAL p_ttl_s SECOND
+      OR (vehicle_id = p_vehicle AND seat = p_seat AND character_id <> p_character);
+  INSERT INTO drop_seats (character_id, vehicle_id, seat, airborne, x, y, z, live, at)
+    VALUES (p_character, p_vehicle, p_seat, p_airborne, p_x, p_y, p_z, 0, NOW())
+    ON DUPLICATE KEY UPDATE vehicle_id = VALUES(vehicle_id), seat = VALUES(seat), airborne = VALUES(airborne),
+      x = VALUES(x), y = VALUES(y), z = VALUES(z), live = 0, at = VALUES(at);
+  COMMIT;
+  SELECT 1 AS ok, 'OK' AS code, NULL AS payload;
+END//
+
+CREATE OR REPLACE PROCEDURE `drop_seat_snapshot`(IN p_rows JSON, IN p_gone JSON)
+BEGIN
+  -- Every seated player's seat as live = 1 rows (vehicles server/dropseat.lua, every few seconds, changes only), so
+  -- a host reboot or a server crash, which raises no quit, still leaves the seat: p_rows [{c, v, s, a, x, y, z}]
+  -- (character, vehicle, seat, airborne, place) written, p_gone [character id] the live rows of players no longer
+  -- seated, removed. A row of a vehicle already gone is skipped.
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  DELETE d FROM drop_seats d
+    JOIN JSON_TABLE(IFNULL(p_gone, '[]'), '$[*]' COLUMNS (c INT PATH '$')) g ON g.c = d.character_id
+    WHERE d.live = 1;
+  INSERT INTO drop_seats (character_id, vehicle_id, seat, airborne, x, y, z, live, at)
+    SELECT j.c, j.v, j.s, j.a, j.x, j.y, j.z, 1, NOW()
+    FROM JSON_TABLE(IFNULL(p_rows, '[]'), '$[*]' COLUMNS (
+      c INT PATH '$.c', v INT PATH '$.v', s INT PATH '$.s', a INT PATH '$.a',
+      x FLOAT PATH '$.x', y FLOAT PATH '$.y', z FLOAT PATH '$.z')) j
+    WHERE j.c IS NOT NULL AND EXISTS (SELECT 1 FROM vehicles v WHERE v.id = j.v)
+    ON DUPLICATE KEY UPDATE vehicle_id = VALUES(vehicle_id), seat = VALUES(seat), airborne = VALUES(airborne),
+      x = VALUES(x), y = VALUES(y), z = VALUES(z), live = 1, at = VALUES(at);
+  COMMIT;
+  SELECT 1 AS ok, 'OK' AS code, NULL AS payload;
 END//
 
 CREATE OR REPLACE PROCEDURE `explosion_damage`(IN p_rows JSON)

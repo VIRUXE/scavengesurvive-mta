@@ -221,6 +221,7 @@ return function(ctx)
         ITEM_NO_DROP_SPACE = "No clear space to place this item.",
         ITEM_WALL_BLOCKED = "Blocked by a wall. Move around to reach the item.",
         DEFENCE_FRONT = "You can only remove a defence from the inside",
+        DEFENCE_BELOW = "You can't remove a flat defence from below",
         DEFENCE_NOT_OWNER = "Only whoever built this frame can open or close its roof",
         DEFENCE_ROOF_BELOW = "Open or close the roof from below it",
         DEFENCE_ADJUST_OWNER = "Only its builder can adjust this",

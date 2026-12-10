@@ -175,9 +175,14 @@ local function isStaffOnDuty(player)
     return staffRes ~= false and getResourceState(staffRes) == "running" and exports.staff:isOnDuty(player) == true
 end
 
--- ignoreDuty: only what keeps anyone's hands off the world (knocked out, hands up), not staff duty
+-- ignoreDuty: only what keeps anyone's hands off the world (knocked out, hands up), not staff duty. A player held
+-- watching a replay of their own character (/replay show, "replay.shield" = "held") touches nothing either.
 local function isBadInteract(player, ignoreDuty)
-    if isIncapacitated(player) or exports.character:isHandsUp(player) then
+    if
+        isIncapacitated(player)
+        or exports.character:isHandsUp(player)
+        or getElementData(player, "replay.shield") == "held"
+    then
         return true
     end
     return not ignoreDuty and isStaffOnDuty(player)

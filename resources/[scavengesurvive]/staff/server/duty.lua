@@ -33,6 +33,9 @@ return function(ctx)
 
     -- Duty staff get clear Los Santos weather locally. Keep it in place when the shared world weather rolls.
     addEventHandler("weatherChanged", root, function()
+        for _, s in pairs(state.spectating) do
+            s.viewWeather = nil
+        end
         for p in pairs(state.duty) do
             if isElement(p) then
                 setDutyWeather(p, true)
@@ -516,9 +519,11 @@ return function(ctx)
             end
         end
         s.target = target
+        s.viewKeys, s.viewInventory, s.viewWeather = nil, nil, nil
         park(p, target)
         if not quiet then
             triggerClientEvent(p, "spectateChanged", p, target)
+            triggerClientEvent(target, "spectateViewRequested", resourceRoot)
         end
         ctx.util.log("staff", "info", "%s watches %s", getPlayerName(p), getPlayerName(target))
     end
@@ -537,6 +542,7 @@ return function(ctx)
         setElementAlpha(p, 255)
         setElementCollisionsEnabled(p, true)
         triggerClientEvent(p, "spectateChanged", p, false)
+        setDutyWeather(p, state.duty[p])
         if not state.duty[p] then
             setNametags(p, false)
         end
@@ -623,6 +629,32 @@ return function(ctx)
         end
     end, { rate = 5 })
 
+    -- Poll once per watched player, even when several staff share a target.
+    setTimer(function()
+        local requested = {}
+        for _, s in pairs(state.spectating) do
+            if isElement(s.target) and not requested[s.target] then
+                requested[s.target] = true
+                triggerClientEvent(s.target, "spectateViewRequested", resourceRoot)
+            end
+        end
+    end, 400, 0)
+
+    ctx.net.handler("spectateViewReported", function(player, keys, inventory, weather)
+        if type(weather) ~= "number" or weather < 0 or weather > 255 or weather ~= math.floor(weather) then
+            return
+        end
+        if type(keys) ~= "string" or #keys > 4096 or type(inventory) ~= "string" or #inventory > 8192 then
+            return
+        end
+        for watcher, s in pairs(state.spectating) do
+            if s.target == player and (keys ~= s.viewKeys or inventory ~= s.viewInventory or weather ~= s.viewWeather) then
+                s.viewKeys, s.viewInventory, s.viewWeather = keys, inventory, weather
+                triggerClientEvent(watcher, "spectateViewChanged", resourceRoot, player, keys, inventory, weather)
+            end
+        end
+    end, { rate = 5 })
+
     -- when a watched player leaves, the watcher returns to where they stood
     addEventHandler("onPlayerQuit", root, function()
         for watcher, s in pairs(state.spectating) do
@@ -680,6 +712,7 @@ return function(ctx)
         end
         local s = state.spectating[player]
         if s and isElement(s.target) then
+            s.viewKeys, s.viewInventory, s.viewWeather = nil, nil, nil
             triggerClientEvent(player, "spectateChanged", player, s.target)
         end
     end, { rate = 1 })

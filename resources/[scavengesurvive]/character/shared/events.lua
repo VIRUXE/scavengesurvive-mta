@@ -2,6 +2,7 @@
 addEvent("playerAuthenticated", false)
 addEvent("playerLoggedOut", false)
 addEvent("characterSpawned", false)
+addEvent("characterLeft", false) -- a loaded character's player quit or logged out (vehicles server/dropseat.lua)
 addEvent("characterDied", false)
 addEvent("characterDeathLogged", false)
 addEvent("characterStatsChanged", false)

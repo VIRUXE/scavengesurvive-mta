@@ -3,6 +3,7 @@
 // the model; Unlit skips that for the full-bright gear previews.
 texture Tex;
 bool Unlit = false;
+float Floor = 0;
 
 sampler Sampler0 = sampler_state
 {
@@ -14,7 +15,7 @@ sampler Sampler0 = sampler_state
 
 float4 ps(float4 diffuse : COLOR0, float2 uv : TEXCOORD0) : COLOR0
 {
-    float4 light = Unlit ? float4(1, 1, 1, 1) : diffuse;
+    float4 light = Unlit ? float4(1, 1, 1, 1) : float4(max(diffuse.rgb, Floor), diffuse.a);
     return tex2D(Sampler0, uv) * light;
 }
 

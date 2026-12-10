@@ -1,10 +1,16 @@
--- Staff replay sessions: /replay (staff/server/replay.lua) asks for a subject and a time range; this module reads the
+-- Replay sessions: /replay (staff/server/replay.lua) asks for a subject and a time range; this module reads the
 -- flight recorder (replay_chunk), the 2 s trail (character_track), the events (replay_event), the system-versioned
 -- items and the vehicle table, assembles the payloads of docs/superpowers/specs/2026-11-23-replay-design.md
--- Appendix A and streams them to that one staff member's client, which draws everything. Nothing here changes game
--- state: the viewer keeps their own character where it is and is only put back if it was moved.
+-- Appendix A and streams them to that one viewer's client, which draws everything.
+-- Two views. "staff": the staff member who ran /replay watches any character, with the other characters near it, the
+-- world items as they were and every event around. "player" (/replay show): staff put a player in front of a replay
+-- of that player's own current character, and nothing else: no other characters, no rebuilt world items, only the
+-- subject's own events (no staff.* and no one else's chat), no free camera (client), no subject switch. While a
+-- player watches, server/protect.lua keeps their character and the vehicle they sit in out of harm's way.
+-- A staff viewer keeps their own character where it is and is only put back if it was moved.
 return function(ctx)
-    local db, net, codec, kinds, log = ctx.db, ctx.net, ctx.codec, ctx.kinds, ctx.log
+    local db, net, codec, kinds, log, lang = ctx.db, ctx.net, ctx.codec, ctx.kinds, ctx.log, ctx.lang
+    local protect = ctx.protect
     local M = {}
 
     local MIN_LEVEL = 2
@@ -28,13 +34,30 @@ return function(ctx)
         ip = true,
     }
 
-    local sessions = {} -- staff -> session
+    local sessions = {} -- viewer -> session (the viewer is the staff member in a staff view, false for a dry run)
     local nextId = 0
 
+    -- marks an English chat template for tools/lang_qa.py; say() and fail() translate it for the viewer
+    local function L(text)
+        return text
+    end
+
+    -- a chat line to a player, the template translated into their language (lib lang)
     local function say(p, fmt, ...)
+        if isElement(p) then
+            outputChatBox(lang.formatFor(p, fmt, ...), p, 255, 255, 0, true)
+        end
+    end
+
+    -- a chat line to the staff member who put a player in front of a replay (staff text, English)
+    local function sayStaff(p, fmt, ...)
         if isElement(p) then
             outputChatBox(string.format(fmt, ...), p, 255, 255, 0, true)
         end
+    end
+
+    local function playerView(sess)
+        return sess.view == "player"
     end
 
     local function q(sql, params, cb)
@@ -258,12 +281,17 @@ return function(ctx)
     -- ------------------------------------------------------------------------------------------------------------
     -- gathering
 
-    local function fail(sess, msg)
-        say(sess.staff, " >  Replay: %s", msg)
-        if sess.dry then
-            M.lastDry = { error = msg }
+    -- fmt: an English template, translated for the viewer; a staff member who put a player in front of it gets
+    -- the English line
+    local function fail(sess, fmt, ...)
+        say(sess.viewer, fmt, ...)
+        if playerView(sess) and sess.staff ~= sess.viewer then
+            sayStaff(sess.staff, " >  Replay for %s: " .. fmt:gsub("^ >  Replay: ", ""), sess.viewerName, ...)
         end
-        M.stop(sess.staff, "failed")
+        if sess.dry then
+            M.lastDry = { error = string.format(fmt, ...) }
+        end
+        M.stop(sess.viewer, "failed")
     end
 
     local function level(p)
@@ -349,16 +377,32 @@ return function(ctx)
         end)
     end
 
+    -- the fields of an event label that hold an item type's uname, shown as the item's name in the viewer's language
+    local ITEM_FIELDS = { uname = true, world_uname = true }
+
+    -- a player view keeps the subject's own events only: nobody else's actions or chat, nothing from staff
+    local function shownTo(sess, r)
+        if not playerView(sess) then
+            return true
+        end
+        return tonumber(r.char_id) == sess.subject.id and not tostring(r.kind):find("^staff%.")
+    end
+
     local function buildEvents(sess, rows, hidden)
         local out = {}
+        local viewer = sess.viewer or nil
         for _, r in ipairs(rows) do
             local account = tonumber(r.account_id)
-            if not (account and hidden[account]) then
+            if not (account and hidden[account]) and shownTo(sess, r) then
                 local data = parseJson(r.data) or {}
                 local def = kinds[r.kind]
                 local fields = {}
                 for k, v in pairs(data) do
-                    fields[k] = v
+                    if ITEM_FIELDS[k] and type(v) == "string" and v ~= "" then
+                        fields[k] = lang.itemName(v, viewer)
+                    else
+                        fields[k] = v
+                    end
                 end
                 fields.vehicle_id = fields.vehicle_id or tonumber(r.vehicle_id)
                 local ev = {
@@ -373,8 +417,9 @@ return function(ctx)
                     z = tonumber(r.z),
                     int = tonumber(r.interior) or 0,
                     dim = tonumber(r.dimension) or 0,
-                    label = def and fill(def.label, fields) or r.kind,
-                    data = sanitize(data),
+                    label = def and fill(lang.textFor(viewer, def.label), fields) or r.kind,
+                    -- a player view gets the label only: the data may name other characters
+                    data = not playerView(sess) and sanitize(data) or nil,
                 }
                 out[#out + 1] = ev
             end
@@ -441,11 +486,11 @@ return function(ctx)
         local total = #parts
         local i = 0
         local function nextPart()
-            if sessions[sess.staff] ~= sess or not isElement(sess.staff) then
+            if sessions[sess.viewer] ~= sess or not isElement(sess.viewer) then
                 return
             end
             i = i + 1
-            triggerClientEvent(sess.staff, "replayChunkReceived", sess.staff, sess.id, i, total, parts[i])
+            triggerClientEvent(sess.viewer, "replayChunkReceived", sess.viewer, sess.id, i, total, parts[i])
             if i < total then
                 sess.timer = setTimer(nextPart, SEND_GAP_MS, 1)
             else
@@ -475,6 +520,7 @@ return function(ctx)
             to = sess.to,
             subject = { char_id = sess.subject.id, name = sess.subject.name, skin = sess.subject.skin },
             origin = sess.origin,
+            view = sess.view,
             kinds = {},
         }
         for kind, def in pairs(kinds) do
@@ -482,7 +528,7 @@ return function(ctx)
         end
         sess.started = true
         if not sess.dry then
-            triggerClientEvent(sess.staff, "replaySessionStarted", sess.staff, info)
+            triggerClientEvent(sess.viewer, "replaySessionStarted", sess.viewer, info)
         end
 
         local parts = {}
@@ -572,7 +618,7 @@ return function(ctx)
         local eventRows, nearby, worldRows, hiddenRows = {}, {}, {}, {}
 
         local function assemble(vehicleRows)
-            if sessions[sess.staff] ~= sess then
+            if sessions[sess.viewer] ~= sess then
                 return
             end
             local hidden = {}
@@ -616,27 +662,46 @@ return function(ctx)
             end
             local parts = sendSession(sess, actors, vehicles, events, world)
             sess.stats.parts = parts
-            say(
-                sess.staff,
-                " >  Replay of %s: %d samples, %d events, %d item versions, %d other players, %d vehicles (%d parts).",
-                subject.name,
-                count,
-                #events,
-                worldCount,
-                sess.stats.actors - 1,
-                sess.stats.vehicles,
-                parts
-            )
+            if playerView(sess) then
+                say(sess.viewer, L(" >  Replay ready: %d events. Backspace or the Stop button ends it."), #events)
+                if sess.staff ~= sess.viewer then
+                    sayStaff(
+                        sess.staff,
+                        " >  Replay for %s is playing: %d samples, %d events, %d vehicles."
+                            .. " /replay show %s stop ends it.",
+                        sess.viewerName,
+                        count,
+                        #events,
+                        sess.stats.vehicles,
+                        sess.viewerName
+                    )
+                end
+            else
+                say(
+                    sess.viewer,
+                    L(
+                        " >  Replay of %s: %d samples, %d events, %d item versions, %d other players, %d vehicles"
+                            .. " (%d parts)."
+                    ),
+                    subject.name,
+                    count,
+                    #events,
+                    worldCount,
+                    sess.stats.actors - 1,
+                    sess.stats.vehicles,
+                    parts
+                )
+            end
             sess.ready = true
             if sess.dry then
                 M.lastDry = M.summarize(sess, actors, vehicles, events, world)
-                M.stop(sess.staff, "dry run")
+                M.stop(sess.viewer, "dry run")
             end
         end
 
         -- all actors are loaded: the vehicles they used, then the vehicle table's rows for those with a database id
         local function finish()
-            if sessions[sess.staff] ~= sess then
+            if sessions[sess.viewer] ~= sess then
                 return
             end
             rekeyVehicles(sess, actors[subject.id].samples, eventRows)
@@ -669,7 +734,7 @@ return function(ctx)
         end
 
         local function loadNearby()
-            if sessions[sess.staff] ~= sess then
+            if sessions[sess.viewer] ~= sess then
                 return
             end
             local picked = {}
@@ -692,6 +757,18 @@ return function(ctx)
         end
 
         local function afterSubject()
+            if playerView(sess) then
+                -- the subject's own events only: no other characters, no world items, nobody to hide
+                q(
+                    "CALL replay_events(?, FROM_UNIXTIME(?), FROM_UNIXTIME(?), ?, ?)",
+                    { subject.id, from, to, radius, MAX_EVENTS, n = 5 },
+                    function(rows)
+                        eventRows = rows or {}
+                        loadNearby()
+                    end
+                )
+                return
+            end
             local steps = gate(4, loadNearby)
             q(
                 "CALL replay_events(?, FROM_UNIXTIME(?), FROM_UNIXTIME(?), ?, ?)",
@@ -724,11 +801,11 @@ return function(ctx)
         end
 
         loadActor(sess, subject.id, function(samples)
-            if sessions[sess.staff] ~= sess then
+            if sessions[sess.viewer] ~= sess then
                 return
             end
             if #samples == 0 then
-                return fail(sess, "nothing was recorded for " .. subject.name .. " in that range.")
+                return fail(sess, L(" >  Replay: nothing was recorded for %s in that range."), subject.name)
             end
             actors[subject.id] = { name = subject.name, skin = subject.skin, role = "subject", samples = samples }
             afterSubject()
@@ -781,26 +858,76 @@ return function(ctx)
     -- ------------------------------------------------------------------------------------------------------------
     -- lifecycle
 
-    function M.isActive(staff)
-        return sessions[staff] ~= nil
+    function M.isActive(viewer)
+        return sessions[viewer] ~= nil
     end
 
-    -- spec = { target = "name | #charId", from = unix seconds, to = unix seconds }; staff is false for a dry run
-    local function begin(staff, spec, dry)
+    -- the view of the viewer's session ("staff" | "player"), or false
+    function M.viewOf(viewer)
+        local sess = sessions[viewer]
+        return sess and sess.view or false
+    end
+
+    -- the staff caller's gate: a player, moderator level, on duty; returns level or nil, reason
+    local function staffGate(staff)
+        if not isElement(staff) or getElementType(staff) ~= "player" then
+            return nil, "players only"
+        end
+        local lvl = level(staff)
+        if lvl < MIN_LEVEL then
+            return nil, "moderator level needed"
+        end
+        if getElementData(staff, "staff.duty") ~= true then
+            return nil, "go on duty first (/duty)"
+        end
+        return lvl
+    end
+
+    -- A player who can be put in front of a replay: in the game with a living character, not in the tutorial, not
+    -- knocked out (its wake-up gives the controls back mid-replay). Returns the character id or nil, reason.
+    local function viewerGate(viewer)
+        if not isElement(viewer) or getElementType(viewer) ~= "player" then
+            return nil, "no such player"
+        end
+        local charId = tonumber(exports.character:getCharacterId(viewer))
+        if not charId or isPedDead(viewer) then
+            return nil, getPlayerName(viewer) .. " has no living character"
+        end
+        if getElementData(viewer, "tutorial.active") == true then
+            return nil, getPlayerName(viewer) .. " is in the tutorial"
+        end
+        if exports.character:isKnockedOut(viewer) then
+            return nil, getPlayerName(viewer) .. " is knocked out"
+        end
+        return charId
+    end
+
+    -- spec = { target = "name | #charId", from = unix seconds, to = unix seconds }
+    -- opts = { dry = bool, staff = the staff member asking (false for a dry run), view = "staff" | "player" }
+    -- viewer: who watches (the staff member in a staff view, the player in a player view, false for a dry run)
+    local function begin(viewer, spec, opts)
+        local dry, staff = opts.dry, opts.staff
+        local view = opts.view == "player" and "player" or "staff"
         local lvl = 5
         if not dry then
-            if not isElement(staff) or getElementType(staff) ~= "player" then
-                return false, "players only"
-            end
-            lvl = level(staff)
-            if lvl < MIN_LEVEL then
-                return false, "moderator level needed"
-            end
-            if getElementData(staff, "staff.duty") ~= true then
-                return false, "go on duty first (/duty)"
+            local why
+            lvl, why = staffGate(staff)
+            if not lvl then
+                return false, why
             end
         end
-        if sessions[staff] then
+        if view == "player" and not dry then
+            local charId, why = viewerGate(viewer)
+            if not charId then
+                return false, why
+            end
+            -- a player only ever sees their own current character
+            spec = { target = "#" .. charId, from = spec and spec.from, to = spec and spec.to }
+        end
+        if sessions[viewer] then
+            if view == "player" then
+                return false, getPlayerName(viewer) .. " is already watching a replay"
+            end
             return false, "already replaying: /replay stop first"
         end
         if type(spec) ~= "table" or type(spec.target) ~= "string" or not spec.from or not spec.to then
@@ -817,12 +944,16 @@ return function(ctx)
         local x, y, z = 0, 0, 0
         local int, dim = 0, 0
         if not dry then
-            x, y, z = getElementPosition(staff)
-            int, dim = getElementInterior(staff), getElementDimension(staff)
+            x, y, z = getElementPosition(viewer)
+            int, dim = getElementInterior(viewer), getElementDimension(viewer)
         end
         local sess = {
             id = nextId,
+            viewer = viewer,
+            viewerName = viewer and getPlayerName(viewer) or "dry run",
             staff = staff,
+            staffName = staff and getPlayerName(staff) or "dry run",
+            view = view,
             level = lvl,
             dry = dry or nil,
             from = math.floor(spec.from),
@@ -830,118 +961,237 @@ return function(ctx)
             origin = { x = x, y = y, z = z, int = int, dim = dim },
         }
         sess.fromMs, sess.toMs = sess.from * 1000, sess.to * 1000
-        sessions[staff] = sess
+        sessions[viewer] = sess
+        if view == "player" and not dry then
+            protect.hold(viewer)
+            say(
+                viewer,
+                L(" >  %s is showing you a replay of your own character. Backspace or the Stop button ends it."),
+                sess.staffName
+            )
+        end
         resolveSubject(sess, spec.target, function(row)
-            if sessions[staff] ~= sess then
+            if sessions[viewer] ~= sess then
                 return
             end
             if not row then
-                return fail(sess, "no such player or character: " .. spec.target)
+                return fail(sess, L(" >  Replay: no such player or character: %s"), spec.target)
             end
             local accountId = tonumber(row.account_id)
             if tonumber(row.admin_level) > lvl and accountId ~= (staff and exports.auth:getAccountId(staff)) then
-                return fail(sess, "that account is staff of a higher level")
+                return fail(sess, L(" >  Replay: that account is staff of a higher level."))
             end
             if tonumber(row.pts) == 0 then
-                return fail(sess, row.name .. " has nothing recorded in that range.")
+                return fail(sess, L(" >  Replay: %s has nothing recorded in that range."), row.name)
             end
             sess.subject = { id = tonumber(row.id), skin = tonumber(row.skin), name = row.name, account = accountId }
-            exports.staff:logAction(
-                dry and "dry run" or getPlayerName(staff),
-                "replay",
-                row.name,
-                string.format(
-                    "character %d, %s to %s",
-                    sess.subject.id,
-                    os.date("%Y-%m-%d %H:%M", sess.from),
-                    os.date("%Y-%m-%d %H:%M", sess.to)
+            local range =
+                string.format("%s to %s", os.date("%Y-%m-%d %H:%M", sess.from), os.date("%Y-%m-%d %H:%M", sess.to))
+            -- a player view's staff_actions row is the staff command's own (staff/server/replay.lua)
+            if view == "staff" then
+                exports.staff:logAction(
+                    sess.staffName,
+                    "replay",
+                    row.name,
+                    string.format("character %d, %s", sess.subject.id, range)
                 )
-            )
+            end
             log.event("replay.started", {
                 actor = staff or nil,
+                target = view == "player" and viewer or nil,
                 target_account_id = accountId,
                 target_character_id = sess.subject.id,
+                view = view,
                 from = sess.from,
                 to = sess.to,
             })
-            say(staff, " >  Replay: loading %s (character %d)...", row.name, sess.subject.id)
+            outputServerLog(
+                string.format(
+                    "[replay] %s session %d: viewer %s, subject %s (character %d), staff %s, %s",
+                    view,
+                    sess.id,
+                    sess.viewerName,
+                    row.name,
+                    sess.subject.id,
+                    sess.staffName,
+                    range
+                )
+            )
+            if view == "player" then
+                say(viewer, L(" >  Replay: loading..."))
+            else
+                say(viewer, L(" >  Replay: loading %s (character %d)..."), row.name, sess.subject.id)
+            end
             gather(sess)
         end)
         return true
     end
 
     function M.start(staff, spec)
-        return begin(staff, spec, false)
+        return begin(staff, spec, { staff = staff, view = "staff" })
     end
 
-    -- a session that builds everything and sends nothing: M.lastDry gets the summary (dev checks over rcon)
-    function M.dryRun(spec)
+    -- staff puts a player in front of a replay of that player's own current character (spec = { from, to })
+    function M.show(staff, viewer, spec)
+        return begin(viewer, spec, { staff = staff, view = "player" })
+    end
+
+    -- a session that builds everything and sends nothing: M.lastDry gets the summary (dev checks over rcon); view
+    -- "player" applies the player view's filters to the target's events
+    function M.dryRun(spec, view)
         M.lastDry = nil
-        return begin(false, spec, true)
+        return begin(false, spec, { dry = true, staff = false, view = view })
     end
 
-    function M.stop(staff, reason)
-        local sess = sessions[staff]
+    -- by: who ended it, for the log and the messages (a player element: the viewer themselves or a staff member)
+    function M.stop(viewer, reason, by)
+        local sess = sessions[viewer]
         if not sess then
             return false
         end
-        sessions[staff] = nil
+        sessions[viewer] = nil
+        reason = reason or "stopped"
         if sess.timer and isTimer(sess.timer) then
             killTimer(sess.timer)
         end
-        if isElement(staff) then
+        if isElement(viewer) then
             if sess.started and not sess.dry then
-                triggerClientEvent(staff, "replaySessionEnded", staff, sess.id, reason or "stopped")
+                triggerClientEvent(viewer, "replaySessionEnded", viewer, sess.id, reason)
             end
-            local o = sess.origin
-            local x, y, z = getElementPosition(staff)
-            if (x - o.x) ^ 2 + (y - o.y) ^ 2 + (z - o.z) ^ 2 > 25 then
-                setElementInterior(staff, o.int)
-                setElementDimension(staff, o.dim)
-                setElementPosition(staff, o.x, o.y, o.z)
+            if playerView(sess) then
+                -- no grace when it never played, the character went away or the resource stops (no timers then)
+                if reason == "failed" or reason == "character unloaded" or reason == "resource stopped" then
+                    protect.drop(viewer, reason)
+                else
+                    protect.release(viewer, false)
+                end
+                if reason ~= "failed" then
+                    say(viewer, L(" >  The replay has ended."))
+                end
+            else
+                local o = sess.origin
+                local x, y, z = getElementPosition(viewer)
+                if (x - o.x) ^ 2 + (y - o.y) ^ 2 + (z - o.z) ^ 2 > 25 then
+                    setElementInterior(viewer, o.int)
+                    setElementDimension(viewer, o.dim)
+                    setElementPosition(viewer, o.x, o.y, o.z)
+                end
             end
+        end
+        if playerView(sess) and sess.staff ~= viewer and reason ~= "failed" then
+            sayStaff(sess.staff, " >  Replay for %s ended (%s).", sess.viewerName, reason)
         end
         if sess.subject then
             log.event("replay.stopped", {
-                actor = isElement(staff) and staff or nil,
+                actor = isElement(sess.staff) and sess.staff or nil,
+                target = playerView(sess) and isElement(viewer) and viewer or nil,
+                stopped_by = isElement(by) and by or nil,
                 target_character_id = sess.subject.id,
-                reason = reason or "stopped",
+                view = sess.view,
+                reason = reason,
                 samples = sess.stats and sess.stats.samples,
                 events = sess.stats and sess.stats.events,
             })
+            outputServerLog(
+                string.format(
+                    "[replay] %s session %d ended (%s): viewer %s, subject character %d, staff %s",
+                    sess.view,
+                    sess.id,
+                    reason,
+                    sess.viewerName,
+                    sess.subject.id,
+                    sess.staffName
+                )
+            )
         end
         return true
     end
 
+    -- staff ends the player view they (or anyone) started for viewer; false when the viewer watches none
+    function M.stopShow(staff, viewer)
+        local sess = sessions[viewer]
+        if not sess or not playerView(sess) then
+            return false
+        end
+        return M.stop(viewer, "stopped by staff", staff)
+    end
+
     function M.stopAll(reason)
-        for staff in pairs(sessions) do
-            M.stop(staff, reason)
+        for viewer in pairs(sessions) do
+            M.stop(viewer, reason)
+        end
+    end
+
+    -- the viewer left: nothing is sent any more; a player view lets the character and the vehicle go (the vehicle
+    -- stays as an empty one would, engine off)
+    local function quitSession(player)
+        local sess = sessions[player]
+        if not sess then
+            return
+        end
+        sessions[player] = nil
+        if sess.timer and isTimer(sess.timer) then
+            killTimer(sess.timer)
+        end
+        if playerView(sess) then
+            protect.release(player, true)
+            if sess.staff ~= player then
+                sayStaff(sess.staff, " >  Replay for %s ended (left the server).", sess.viewerName)
+            end
+        end
+        if sess.subject then
+            log.event("replay.stopped", {
+                actor = isElement(sess.staff) and sess.staff ~= player and sess.staff or nil,
+                target_character_id = sess.subject.id,
+                view = sess.view,
+                reason = "quit",
+            })
+            outputServerLog(
+                string.format("[replay] %s session %d ended (quit): viewer %s", sess.view, sess.id, sess.viewerName)
+            )
         end
     end
 
     addEventHandler("onPlayerQuit", root, function()
+        quitSession(source)
+    end)
+
+    -- the viewer of a player view died anyway: the session ends and they get everything back
+    addEventHandler("onPlayerWasted", root, function()
         local sess = sessions[source]
-        if sess then
-            sessions[source] = nil
-            if sess.timer and isTimer(sess.timer) then
-                killTimer(sess.timer)
-            end
+        if sess and playerView(sess) then
+            M.stop(source, "died")
         end
     end)
 
+    -- auth raises this on a quit (with the reason) before onPlayerQuit, and on a live character reload
+    addEventHandler("playerLoggedOut", root, function(_, quitReason)
+        local sess = sessions[source]
+        if not sess or not playerView(sess) then
+            return
+        end
+        if quitReason then
+            quitSession(source)
+        else
+            M.stop(source, "character unloaded")
+        end
+    end)
+
+    -- the viewer ends their own session (Stop / Backspace); a player can stop only the session they watch
     net.handler("replayStopRequested", function(player, id)
         local sess = sessions[player]
         if sess and sess.id == tonumber(id) then
-            M.stop(player, "stopped")
+            M.stop(player, "stopped", player)
         end
     end, { rate = 3 })
 
     -- everything is sent up front (the range is capped), so a seek needs nothing more from the server
     net.handler("replaySeekRequested", function() end, { rate = 20 })
 
+    -- staff view only: a player view stays on the viewer's own character
     net.handler("replaySubjectSwitchRequested", function(player, id, charId)
         local sess = sessions[player]
-        if not sess or sess.id ~= tonumber(id) or not sess.ready then
+        if not sess or sess.id ~= tonumber(id) or not sess.ready or playerView(sess) then
             return
         end
         local spec = { target = "#" .. tostring(tonumber(charId) or 0), from = sess.from, to = sess.to }

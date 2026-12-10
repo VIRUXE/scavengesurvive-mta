@@ -432,7 +432,9 @@ function rcon(line)
                 table.concat(flying, ", ")
             )
         else
-            local r = RESOURCE_VERBS[verb](res)
+            -- start persistent: a resource dev starts is otherwise its child and stops whenever dev restarts (crafting
+            -- sat stopped from 21:58 to 23:30 on 2026-12-06 after a dev reload, and the Workbench only opened)
+            local r = verb == "start" and startResource(res, true) or RESOURCE_VERBS[verb](res)
             ok = r == true
             put("%s %s -> %s", verb, name, tostring(r))
         end

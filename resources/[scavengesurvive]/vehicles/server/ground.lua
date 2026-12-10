@@ -12,8 +12,9 @@
 --   hanging an empty aeroplane or helicopter with nothing within BELOW metres under it, land further down, no
 --           water there and no client simulating it (the pilot bailed out and left: with no syncer it hung there
 --           until someone came near, then fell on them, 2026-11-30). Seen so on two scans running, it has
---           crashed: it is set down on the ground under it as a wreck (ctx.wreckHealth: it will not start until
---           it is repaired). Past ±3000 (the rigs) it is left alone.
+--           crashed: it is set down as a wreck (ctx.wreckHealth: it will not start until it is repaired) on the
+--           nearest flat, open spot for a rotor around the ground under it, or on that ground when there is none
+--           (aircraftSpot). Past ±3000 (the rigs) it is left alone. A frozen one (airhold.lua, dropseat.lua) is held.
 --   anything else (open sky over deep water) is left alone.
 -- Main world only. While the server's world is not ready (lib geom.lua) nothing is tested.
 --
@@ -121,6 +122,131 @@ return function(ctx)
     local hanging = setmetatable({}, { __mode = "k" }) -- aircraft -> { x, y, z } where the last scan saw it hang
     local AIRCRAFT = { Plane = true, Helicopter = true }
 
+    -- An aircraft set down where it hung went down against a wall, and the rotor wrecked it the moment the engine
+    -- started (WinFast's Maverick, 2026-12-10). The spot it is set on is flat and open for a rotor: rings every
+    -- SPOT_STEP metres out to SPOT_R around the point under it, SPOT_ANGLES points a ring; at each the ground (looked
+    -- for from SPOT_UP over the ground under the drop down SPOT_DOWN) has no water over it, ground within SPOT_LEVEL
+    -- of it under eight points SPOT_RING metres around, nothing between the centre and those points at 1.5 m and 3 m,
+    -- and nothing for SPOT_SKY metres straight up. The search found WinFast's helicopter its spot by hand that day.
+    local SPOT_R, SPOT_STEP, SPOT_ANGLES = 120, 8, 12
+    local SPOT_UP, SPOT_DOWN, SPOT_LEVEL, SPOT_RING, SPOT_SKY = 60, 200, 0.8, 9, 40
+    local RING = {
+        { SPOT_RING, 0 },
+        { -SPOT_RING, 0 },
+        { 0, SPOT_RING },
+        { 0, -SPOT_RING },
+        { 6, 6 },
+        { 6, -6 },
+        { -6, 6 },
+        { -6, -6 },
+    }
+
+    local function openSpot(px, py, ground)
+        local gz = geom.below(px, py, ground + SPOT_UP, 0, SPOT_DOWN)
+        if not gz then
+            return nil
+        end
+        local wz = geom.water(px, py)
+        if wz and wz > gz then
+            return nil
+        end
+        if geom.clear(px, py, gz + 1, px, py, gz + SPOT_SKY) ~= true then
+            return nil
+        end
+        for _, d in ipairs(RING) do
+            local ox, oy = px + d[1], py + d[2]
+            local oz = geom.below(ox, oy, gz, SPOT_LEVEL, 2 * SPOT_LEVEL)
+            if
+                not oz
+                or math.abs(oz - gz) > SPOT_LEVEL
+                or geom.clear(px, py, gz + 1.5, ox, oy, gz + 1.5) ~= true
+                or geom.clear(px, py, gz + 3, ox, oy, gz + 3) ~= true
+            then
+                return nil
+            end
+        end
+        return gz
+    end
+
+    -- the nearest open spot for an aircraft around (x, y), whose ground is at `ground`: x, y, z of its ground or nil
+    local function aircraftSpot(x, y, ground)
+        for r = 0, SPOT_R, SPOT_STEP do
+            local n = r == 0 and 1 or SPOT_ANGLES
+            for k = 0, n - 1 do
+                local a = (k / n) * 2 * math.pi
+                local px, py = x + math.cos(a) * r, y + math.sin(a) * r
+                local gz = openSpot(px, py, ground)
+                if gz then
+                    return px, py, gz
+                end
+            end
+        end
+        return nil
+    end
+
+    -- Puts an aircraft hanging at (x, y, z) down on an open spot near the ground under it (`surface`), or straight
+    -- down on that ground when there is none within SPOT_R. wreck: a bail-out, set down as a wreck (ctx.wreckHealth:
+    -- it will not start until it is repaired); without it the health stays (dropseat.lua: a pilot who never came back).
+    local function setDown(v, x, y, z, surface, wreck, reason)
+        local sx, sy, sz = aircraftSpot(x, y, surface)
+        local found = sx ~= nil
+        if not found then
+            sx, sy, sz = x, y, surface
+        end
+        local _, _, rz = getElementRotation(v)
+        setElementVelocity(v, 0, 0, 0)
+        setElementAngularVelocity(v, 0, 0, 0)
+        setElementPosition(v, sx, sy, sz + LIFT)
+        setElementRotation(v, 0, 0, rz)
+        if wreck then
+            setElementHealth(v, math.min(getElementHealth(v), ctx.wreckHealth))
+        end
+        setVehicleEngineState(v, false)
+        local i = ctx.info[v]
+        if i and i.rest then
+            i.rest = { x = sx, y = sy, z = sz + LIFT, rx = 0, ry = 0, rz = rz, still = true }
+        end
+        triggerEvent("vehicleRescued", v)
+        ctx.log.event(
+            "vehicle.rescued",
+            ctx.vehicleLine(v, {
+                from_x = x,
+                from_y = y,
+                from_z = z,
+                to_x = sx,
+                to_y = sy,
+                to_z = sz + LIFT,
+                open_spot = found,
+                wreck = wreck or nil,
+                reason = reason,
+            }),
+            "warn"
+        )
+    end
+
+    -- dropseat.lua: an aircraft held in the air for a pilot who did not come back goes down on an open spot, not as a
+    -- wreck. true, or false and why not now: NOT_READY (the world not loaded yet: try again later), OUTSIDE (in an
+    -- interior or another dimension), WATER (over water or past the rigs), NO_GROUND
+    function setDownAircraft(v, reason)
+        if not isElement(v) or not geom.ready() then
+            return false, "NOT_READY"
+        end
+        if getElementInterior(v) ~= 0 or getElementDimension(v) ~= 0 then
+            return false, "OUTSIDE"
+        end
+        local x, y, z = getElementPosition(v)
+        if math.abs(x) > OCEAN or math.abs(y) > OCEAN or geom.water(x, y) then
+            return false, "WATER"
+        end
+        local surface = geom.below(x, y, z, 0, TOP)
+        if not surface then
+            return false, "NO_GROUND"
+        end
+        hanging[v] = nil
+        setDown(v, x, y, z, surface, false, reason)
+        return true
+    end
+
     local function crash(v, x, y, z)
         if
             not AIRCRAFT[getVehicleType(v)]
@@ -143,23 +269,7 @@ return function(ctx)
             return
         end
         hanging[v] = nil
-        local _, _, rz = getElementRotation(v)
-        setElementVelocity(v, 0, 0, 0)
-        setElementAngularVelocity(v, 0, 0, 0)
-        setElementPosition(v, x, y, surface + LIFT)
-        setElementRotation(v, 0, 0, rz)
-        setElementHealth(v, math.min(getElementHealth(v), ctx.wreckHealth))
-        setVehicleEngineState(v, false)
-        local i = ctx.info[v]
-        if i and i.rest then
-            i.rest = { x = x, y = y, z = surface + LIFT, rx = 0, ry = 0, rz = rz, still = true }
-        end
-        triggerEvent("vehicleRescued", v)
-        ctx.log.event(
-            "vehicle.rescued",
-            ctx.vehicleLine(v, { from_z = z, to_z = surface + LIFT, reason = "crashed" }),
-            "warn"
-        )
+        setDown(v, x, y, z, surface, true, "crashed")
     end
 
     local function scan()

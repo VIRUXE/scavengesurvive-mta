@@ -118,7 +118,9 @@ tickCtx.bleeding = bleeding
 tickCtx.blood = loadFile("server/blood.lua")({ bleeding = bleeding, net = net })
 tickCtx.die = death.die
 local tick = loadFile("server/tick.lua")(tickCtx)
-loadFile("server/ground.lua")({ log = log, state = state, onDuty = onDuty }) -- under-map rescue on foot
+-- under-map rescue on foot; groundCtx.landing puts a spawn saved in the air on the ground (spawnFromRow)
+local groundCtx = { log = log, state = state, onDuty = onDuty }
+loadFile("server/ground.lua")(groundCtx)
 
 -- Staff duty: full hp and no bleeding while it lasts (nothing harms an on-duty player, so it stays there). The
 -- character's own hp and bleed are kept in st.dutyKeep, are what every save writes meanwhile (a quit or crash on duty
@@ -252,7 +254,27 @@ local function spawnFromRow(player, row, isNew)
     -- restart handoff may have seated them first) keeps the seat: spawnPlayer would pull them out onto the road.
     -- One not seated yet spawns as usual and the handoff seats them after.
     if isNew or isPedDead(player) or not getPedOccupiedVehicle(player) then
-        spawnPlayer(player, row.x, row.y, row.z, row.rz, row.skin, row.interior or 0, row.dimension or 0)
+        local x, y, z = row.x, row.y, row.z
+        -- A place saved in the air (a pilot's seat) is a fall: it moves down onto the ground under it. A pilot who
+        -- dropped is put back in the seat right after (vehicles server/dropseat.lua, on characterSpawned).
+        local lx, ly, lz = nil, nil, nil
+        if not isNew then
+            lx, ly, lz = groundCtx.landing(x, y, z, row.interior, row.dimension)
+        end
+        if lx then
+            log.event("character.landed", {
+                player = player,
+                character_id = row.id,
+                from_x = tonumber(x),
+                from_y = tonumber(y),
+                from_z = tonumber(z),
+                x = lx,
+                y = ly,
+                z = lz,
+            })
+            x, y, z = lx, ly, lz
+        end
+        spawnPlayer(player, x, y, z, row.rz, row.skin, row.interior or 0, row.dimension or 0)
     end
     if getElementData(player, "auth.reauthProtection") then
         setElementFrozen(player, true)
@@ -437,10 +459,15 @@ end
 local function forget(player, quitReason)
     local st = state.byPlayer[player]
     if st then
-        if not combatLogged(player, st, quitReason) then
+        local logged = combatLogged(player, st, quitReason)
+        if not logged then
             tick.flushOne(player, st)
         end
         state.byId[st.id] = nil
+        -- vehicles (server/dropseat.lua) keeps the seat of one who dropped while driving, flying or riding, and seats
+        -- them again on their return. The player is still in the vehicle here. args: character id, quit reason, and
+        -- whether the character lives on (not dead, not combat-logged)
+        triggerEvent("characterLeft", player, st.id, quitReason, not logged and not st.dead)
     end
     local released = combatlog.forget(state.combat, player)
     if released then

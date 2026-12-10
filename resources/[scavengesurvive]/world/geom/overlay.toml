@@ -1172,6 +1172,33 @@ id = 20332
 path = "../../prop_models/files/film_projector.col"
 id = 20333
 [[col]]
+path = "../../prop_models/files/small_bag.col"
+id = 20334
+[[col]]
+path = "../../prop_models/files/walkie_talkie.col"
+id = 20335
+[[col]]
+path = "../../prop_models/files/field_radio.col"
+id = 20336
+[[col]]
+path = "../../prop_models/files/sat_phone.col"
+id = 20337
+[[col]]
+path = "../../prop_models/files/capitol_shaft_a.col"
+id = 20340
+[[col]]
+path = "../../prop_models/files/capitol_shaft_b.col"
+id = 20341
+[[col]]
+path = "../../prop_models/files/capitol_shaft_car.col"
+id = 20342
+[[col]]
+path = "../../prop_models/files/capitol_shaft_climb.col"
+id = 20343
+[[col]]
+path = "../../prop_models/files/capitol_shaft_mr.col"
+id = 20344
+[[col]]
 path = "../../box_models/files/wbox_carton.col"
 id = 20401
 [[col]]

@@ -16,7 +16,7 @@ The converters (tools/convert/item_types.py) point each item type at its copy an
 """
 
 DEFENCES = [
-    {"uname": "MetPanel", "vanilla": 1965, "name": "imcmptrkdrl_las", "img": "gta_int.img", "col": "props.col", "model": 20301, "pivot": (0.0078125, 0.734375, 0.0)},
+    {"uname": "MetPanel", "vanilla": 1965, "name": "imcmptrkdrl_las", "img": "gta_int.img", "col": "props.col", "model": 20301, "txd": "metal_panel_repaint", "pivot": (0.0078125, 0.734375, 0.0)},
     {"uname": "CrateDoor", "vanilla": 3062, "name": "container_door", "img": "gta3.img", "col": "levelxre.col", "model": 20302, "txd": "container_door_repaint", "pivot": (0.7890625, -0.0234375, 0.0)},
-    {"uname": "ShipDoor", "vanilla": 2944, "name": "freight_sfw_door", "img": "gta3.img", "col": "levelxre.col", "model": 20303, "pivot": (-0.0546875, -0.7109375, 0.0)},
+    {"uname": "ShipDoor", "vanilla": 2944, "name": "freight_sfw_door", "img": "gta3.img", "col": "levelxre.col", "model": 20303, "txd": "ship_door_repaint", "pivot": (-0.0546875, -0.7109375, 0.0)},
 ]
