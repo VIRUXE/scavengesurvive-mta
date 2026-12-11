@@ -37,20 +37,56 @@ local geom = assert(loadstring(exports.lib:getModule("geom"), "=lib/geom.lua"))(
 -- ground_nx / ground_ny cannot carry it: the items_ground_reset trigger clears them whenever the row's z moves, which
 -- standing a defence up and every Motor toggle do. Main world only (the server's own world, lib geom.lua), only when
 -- that ground is within reach of where the panel lies (not a built floor under it); a standing defence keeps none.
--- A face steeper than 45 degrees is not ground a panel lies on but the edge of a wall, kerb or skirting the probe
--- grazed (a sheet opened against a room's wall leaned at 45 degrees while the cap clamped that edge): it lies level.
+-- The slope is read at nine points under the panel (a 3 x 3 grid TILT_STEP apart), never from the one face under
+-- its origin: that ray took the 7 cm bevel between two floor slabs, a kerb's side or a wall's foot for a 40 degree
+-- hillside and the panel hung in the air at that angle (2026-12-04 and 2026-12-11). The panel lies along the median
+-- of the nine faces' normals, so a bevel, kerb or wall under one or two points changes nothing, and only where the
+-- nine heights sit on that plane (within TILT_FIT) and the ground is within TILT_REACH of the panel's origin. A
+-- step, a ledge's edge, a hole or a face steeper than 45 degrees is nothing a panel lies along: it lies level.
 local TILT_MAX = math.sin(math.rad(45))
+local TILT_STEP, TILT_FIT, TILT_REACH = 0.6, 0.08, 0.6
+local function median(values)
+    table.sort(values)
+    return values[(#values + 1) / 2]
+end
 local function setGroundTilt(st, x, y, z, int, dim)
     st.gnx, st.gny = nil, nil
     if st.pose ~= "horizontal" or (int or 0) ~= 0 or (dim or 0) ~= 0 then
         return st
     end
-    local gz, nx, ny = geom.below(x, y, z, 1.0, 2.5)
-    if not gz or math.abs(gz - z) > 0.6 or nx * nx + ny * ny < 0.0025 then
+    local points = {}
+    for i = -1, 1 do
+        for j = -1, 1 do
+            points[#points + 1] = { x + i * TILT_STEP, y + j * TILT_STEP, z + 1.0 }
+        end
+    end
+    local hits = geom.groundMany(points)
+    if not hits then
         return st
     end
-    if nx * nx + ny * ny > TILT_MAX * TILT_MAX then
+    local nxs, nys, mean = {}, {}, 0
+    for n = 1, #points do
+        local hit = hits[n]
+        if not hit then
+            return st
+        end
+        nxs[n], nys[n], mean = hit[2], hit[3], mean + hit[1] / #points
+    end
+    if math.abs(hits[5][1] - z) > TILT_REACH then -- the middle of the grid: the ground under the panel's origin
         return st
+    end
+    local nx, ny = median(nxs), median(nys)
+    local flat = nx * nx + ny * ny
+    if flat < 0.0025 or flat > TILT_MAX * TILT_MAX then
+        return st
+    end
+    -- the plane with that normal through the middle of the grid at the mean height: gz = mean + sx * dx + sy * dy
+    local nz = math.sqrt(1 - flat)
+    for n, p in ipairs(points) do
+        local gz = mean - (nx * (p[1] - x) + ny * (p[2] - y)) / nz
+        if math.abs(hits[n][1] - gz) > TILT_FIT then
+            return st
+        end
     end
     st.gnx = math.floor(nx * 10000 + 0.5) / 10000
     st.gny = math.floor(ny * 10000 + 0.5) / 10000

@@ -27,7 +27,7 @@ As defesas são as paredes, portas e portões com que os jogadores constroem bas
 
 ## Construir {#building}
 1. Deixa cair o item de defesa no sítio onde o queres.
-2. Fica a menos de 3 m, virado para ele, com um **Martelo** na mão e prime `F`: escolhe **Construir de pé** (uma parede ou porta) ou **Construir deitado** (um chão ou rampa) e depois fica quieto cerca de 10 segundos. A [competência de Construção](Skills) encurta o tempo. Se te afastares ou trocares de ferramenta antes de acabar, a construção é cancelada.
+2. Fica a menos de 3 m, virado para ele, com um **Martelo** na mão e prime `F`: escolhe **Construir de pé** (uma parede ou porta) ou **Construir deitado** (um chão ou rampa) e depois fica quieto cerca de 10 segundos. A [competência de Construção](Skills) encurta o tempo. Se te afastares ou trocares de ferramenta antes de acabar, a construção é cancelada. Uma defesa deitada, construída assim ou aberta por um Motor, acompanha a inclinação do chão por baixo dela; sobre um degrau, um lancil, uma junta do pavimento ou o pé de uma parede fica direita.
 3. A defesa fica construída (*Defesa construída*) e abre-se o painel de ajuste, com uma seta amarela na defesa a indicar a sua **frente**; vê *Ajustar a posição* mais abaixo.
 
 Só o Martelo constrói defesas (no original usava-se uma Chave de fendas para paredes e um Martelo para chãos); depois de construída, a defesa mantém essa posição até ser movida por um motor.

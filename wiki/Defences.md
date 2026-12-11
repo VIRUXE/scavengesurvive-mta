@@ -28,7 +28,7 @@ Defences are the walls, doors and gates players build bases from. There are 11 k
 ## Building
 
 1. Drop the defence item where you want it.
-2. Stand within 3 m of it facing it with a **Hammer** in hand and press `F`: choose **Build standing up** (a wall or door) or **Build lying flat** (a floor or ramp), then stay put for about 10 seconds. The [Construction skill](Skills) shortens this. Walking off or swapping tools before the time is up cancels the build.
+2. Stand within 3 m of it facing it with a **Hammer** in hand and press `F`: choose **Build standing up** (a wall or door) or **Build lying flat** (a floor or ramp), then stay put for about 10 seconds. The [Construction skill](Skills) shortens this. Walking off or swapping tools before the time is up cancels the build. A defence lying flat, built so or opened by a Motor, lies along the slope of the ground under it; over a step, a kerb, a floor's seam or the foot of a wall it lies level.
 3. The defence is built (*Defence built*), and the nudge pad opens with a yellow arrow on the defence showing its **front**; see *Nudging into place* below.
 
 Only the Hammer builds defences (upstream used a Screwdriver for walls and a Hammer for floors); once built, a defence stays in that pose until it is moved by a motor.
