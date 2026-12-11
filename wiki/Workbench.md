@@ -22,7 +22,7 @@ The two-item [Combining](Combining) recipes work here too, with any building too
 
 ## Finding and building one
 
-Eleven workbenches stand at fixed places, most of them in the countryside; if one is taken down or carried off it is put back when the server restarts. The list and the map are on [World & Zones](World-and-Zones#fixed-items). You can build your own with a Hammer from 2 Refined Metal and 4 Wood Logs, see [Constructing](Constructing) (the logs come from [trees](Trees-and-Wood)). Hold a Crowbar to take one down.
+Eleven workbenches stand at fixed places, most of them in the countryside; they cannot be picked up or carried (holding the interact key only opens them); if one is taken down it is put back when the server restarts. A workbench you build yourself can still be lifted. The list and the map are on [World & Zones](World-and-Zones#fixed-items). You can build your own with a Hammer from 2 Refined Metal and 4 Wood Logs, see [Constructing](Constructing) (the logs come from [trees](Trees-and-Wood)). Hold a Crowbar to take one down.
 
 ## Recipes
 

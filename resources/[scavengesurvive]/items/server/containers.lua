@@ -490,7 +490,11 @@ return function(ctx)
                 payload.trunk = {}
                 payload.capacity.trunk = { used = 0, size = side.size or 40, uname = side.title or "Container" }
                 payload.trunkContainerId = side.containerId
-                payload.containerWorldItemId = not side.carryable and not side.takeOnly and side.worldItemId or false
+                payload.containerWorldItemId = not side.carryable
+                        and not side.takeOnly
+                        and not side.pinned
+                        and side.worldItemId
+                    or false
                 payload.takeOnly = side.takeOnly or nil
                 payload.machine = side.machine and true or nil -- no Combine in a machine's container
                 -- a bag or box lying on the ground: a hold of the interact key picks it up (the tutorial's tip)
@@ -832,7 +836,14 @@ return function(ctx)
         local title = opts.title or lang.itemName(uname, player)
         local pos = itemRow.x and itemRow.y and itemRow.z and { x = itemRow.x, y = itemRow.y, z = itemRow.z }
         -- a bag or box is picked up with a hold of the interact key, contents and all (upstream), not from its list
-        local carryable = (isBag or (t and t.category == "safebox")) and not opts.machine and not opts.takeOnly or false
+        -- (a Workbench on a static spawn stays where it stands: no hold tip, no pick-up row, no pick-up request)
+        local pinned = uname == "Workbench" and itemRow.x and exports.world:isFixtureSpot(uname, itemRow.x, itemRow.y)
+            or false
+        local carryable = (isBag or (t and t.category == "safebox"))
+                and not opts.machine
+                and not opts.takeOnly
+                and not pinned
+            or false
 
         db.one(
             "SELECT id, size, kind, sealed FROM containers WHERE owner_item_id = ? "
@@ -866,6 +877,7 @@ return function(ctx)
                         pos = c.pos,
                         machine = c.machine,
                         carryable = c.carryable,
+                        pinned = c.pinned,
                         takeOnly = c.takeOnly,
                         onChange = c.onChange,
                     }
@@ -892,6 +904,7 @@ return function(ctx)
                                     pos = c.pos,
                                     machine = c.machine,
                                     carryable = c.carryable,
+                                    pinned = c.pinned,
                                     takeOnly = c.takeOnly,
                                     onChange = c.onChange,
                                 }
@@ -910,6 +923,7 @@ return function(ctx)
                 pos = pos,
                 machine = opts.machine,
                 carryable = carryable,
+                pinned = pinned,
                 takeOnly = opts.takeOnly,
                 onChange = opts.onChange,
             }
@@ -992,7 +1006,7 @@ return function(ctx)
             return toast(player, "HANDS_FULL")
         end
         local cont = activeContainer[player]
-        if not cont or cont.worldItemId ~= itemId or not M.openContainerId(player) then
+        if not cont or cont.pinned or cont.worldItemId ~= itemId or not M.openContainerId(player) then
             return
         end
         -- container_pickup: the container goes only while empty and the box comes into the hand in the same

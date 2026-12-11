@@ -20,7 +20,7 @@ Fazer coisas treina a competência com o nome do resultado.
 As receitas de dois itens de [Combinar](Combining) também funcionam aqui, com qualquer ferramenta de construção na mão: os itens mantidos (uma Faca, um Kit de serralheiro, um Cadeado com chave nova) ficam na bancada e só o resultado fica em cima dela.
 
 ## Encontrar e construir uma {#finding-and-building-one}
-Onze bancadas de trabalho estão em sítios fixos, a maior parte no campo; se uma for desmontada ou levada, é reposta quando o servidor reinicia. A lista e o mapa estão em [Mundo e zonas](World-and-Zones#fixed-items). Podes construir a tua com um Martelo a partir de 2 Metal refinado e 4 Troncos de madeira, ver [Construção](Constructing) (os troncos vêm das [árvores](Trees-and-Wood)). Segura um Pé de cabra para desmontar uma.
+Onze bancadas de trabalho estão em sítios fixos, a maior parte no campo; não podem ser apanhadas nem carregadas (o botão de interação só as abre); se uma for desmontada, é reposta quando o servidor reinicia. Uma bancada que construas tu ainda pode ser levantada. A lista e o mapa estão em [Mundo e zonas](World-and-Zones#fixed-items). Podes construir a tua com um Martelo a partir de 2 Metal refinado e 4 Troncos de madeira, ver [Construção](Constructing) (os troncos vêm das [árvores](Trees-and-Wood)). Segura um Pé de cabra para desmontar uma.
 
 ## Receitas {#recipes}
 Todos os ingredientes são gastos. A ferramenta é segurada, não consumida.

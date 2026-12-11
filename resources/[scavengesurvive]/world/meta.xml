@@ -35,11 +35,14 @@
     <file src="files/wreck_paint.dds"/>
     <file src="files/wreck_palette.png"/>
     <file src="shared/logic/features.lua"/>
+    <file src="shared/logic/fixtures.lua"/>
     <file src="shared/logic/buttons.lua"/>
     <file src="shared/logic/doors.lua"/>
     <file src="shared/logic/puzzles.lua"/>
     <file src="shared/logic/area69.lua"/>
     <file src="data/features.lua"/>
+    <export function="isFixtureSpot" type="server"/>
+    <export function="isFixtureSpot" type="client"/>
     <export function="sealedBoxFill" type="server"/>
     <export function="getWeather" type="server"/>
     <export function="setGlobalWeather" type="server"/>

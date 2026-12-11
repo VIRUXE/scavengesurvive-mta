@@ -11,6 +11,12 @@ end
 local F = loadFile("shared/logic/features.lua", "=world/features.lua")
 local data = loadFile("data/features.lua", "=world/features_data.lua")
 local ladders, ziplines = data.ladders, data.ziplines
+local fixtureLogic = loadFile("shared/logic/fixtures.lua", "=world/fixtures.lua")
+
+-- export: an item of this type at x, y stands on a static spawn; items offers no pick-up for those
+function isFixtureSpot(uname, x, y)
+    return fixtureLogic.isSpot(data.fixtures, uname, x, y)
+end
 
 local onLadder = nil -- { idx, since, animUp }
 local onZip = nil -- { idx, t, mult, since }

@@ -1020,6 +1020,10 @@ return function(ctx)
         if vendingSrv and vendingSrv.is(row.uname) then
             return -- a snack machine stays where it stands
         end
+        -- a Workbench on a static spawn (world data/features.lua) stays where it stands; one a player built is lifted
+        if row.uname == "Workbench" and exports.world:isFixtureSpot(row.uname, row.x, row.y) then
+            return
+        end
         db.call("item_pickup", { row.id, cid }, function(res, c)
             logProc(
                 "item.pickedUp",

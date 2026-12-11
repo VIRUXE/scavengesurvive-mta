@@ -1497,8 +1497,10 @@ return function(ctx)
                 local dist = dx * dx + dy * dy + dz * dz
                 local same = (r.dimension or 0) == dim and (r.interior or 0) == int
                 if same and math.abs(dz) < 3 and dist < nearestDist and inReach(id, e) then
-                    -- a take-only one (the snack machine) stands where it is: "fixed", opened but never picked up
-                    local fixed = t.categoryData and t.categoryData.takeOnly
+                    -- a take-only one (the snack machine) or a Workbench on a static spawn stands where it is:
+                    -- "fixed", opened but never picked up
+                    local fixed = (t.categoryData and t.categoryData.takeOnly)
+                        or (e.uname == "Workbench" and exports.world:isFixtureSpot(e.uname, e.x, e.y))
                     nearest, nearestDist, nearestCategory = id, dist, fixed and "fixed" or t.category
                 end
             end
@@ -1653,6 +1655,7 @@ return function(ctx)
                     or (
                         (t.category == "bag" or t.category == "safebox")
                         and not (t.categoryData and t.categoryData.takeOnly)
+                        and not (e.uname == "Workbench" and exports.world:isFixtureSpot(e.uname, e.x, e.y))
                     )
                 if carried and passes(id, e) then
                     actions[#actions + 1] = {

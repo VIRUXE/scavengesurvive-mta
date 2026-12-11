@@ -32,6 +32,20 @@ function M.missing(fixtures, rows)
     return out
 end
 
+-- true when an item of this type at x, y stands on one of the fixtures' spots (within M.RADIUS): a static spawn,
+-- which stays where it is; a workbench a player built elsewhere is not one
+function M.isSpot(fixtures, uname, x, y)
+    for _, f in ipairs(fixtures) do
+        if f[1] == uname then
+            local dx, dy = (tonumber(x) or 0) - f[2], (tonumber(y) or 0) - f[3]
+            if dx * dx + dy * dy <= M.RADIUS * M.RADIUS then
+                return true
+            end
+        end
+    end
+    return false
+end
+
 -- the distinct item types of the fixtures, sorted, for the one query that reads them
 function M.types(fixtures)
     local seen, out = {}, {}
