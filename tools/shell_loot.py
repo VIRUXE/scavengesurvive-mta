@@ -1,7 +1,7 @@
 """Loot points inside the enterable trailers (house_shell models 3167-3175), the log cabin row (17067) and the houses
 (house_shell/houses.lua: des_bighus01-03, 3305-3303, the farmhouse des_farmhouse1, 16280, the desert
-concrete house conhoos2, 3241, the Fort Carson motel des_nmot_02, 16673, and the Las Brujas saloon
-des_westsaloon_01, 16051).
+concrete house conhoos2, 3241, the Fort Carson motel des_nmot_02, 16673, the Las Brujas saloon des_westsaloon_01,
+16051, and the Redsands East motel tamomotel1, 7596).
 
 Rooms come from tools/shell_rooms.json (written by Shell.export(): [x0, x1, y0, y1, floor z, ceiling z] per room, in
 the model's frame). A point is (x, y, room index); its z is the room's floor + FLOOR_LIFT, so it follows the model.
@@ -81,6 +81,9 @@ HOUSES = {
          (-0.51, 25.0, 18), (3.44, 25.0, 19), (7.44, 25.0, 20), (11.44, 25.0, 21), (15.44, 25.0, 22), (19.39, 25.0, 23),
          (-5.2, -0.6, 24)],
     ),
+    # the Redsands East motel: one point in the middle of each of its 61 rooms (3.6 x 3.8 m, the corner ones 2 m wide),
+    # clear of the leaves, which swing in along the front and back walls
+    7596: ("tamomotel1", [(round((r[0] + r[1]) / 2, 2), round((r[2] + r[3]) / 2, 2), i) for i, r in enumerate(ROOMS["tamomotel1"])]),
 }
 
 

@@ -673,6 +673,12 @@ class Shell:
                 continue
         if scene.render.engine == "CYCLES":
             scene.cycles.device, scene.cycles.samples = "CPU", int(os.environ.get("SHELL_SAMPLES", "24"))
+        elif hasattr(scene.eevee, "shadow_resolution_scale"):
+            # a large shell (a motel's courtyard, dozens of rooms) asks for more shadow pages than EEVEE's default
+            # 512 MB pool holds ("Shadow buffer full", ~2300 of 2048). A larger pool only moves the limit onto
+            # whatever else holds the GPU's memory (it crashed Blender with an LLM loaded): these check renders
+            # take coarser shadows instead, a quarter of the pages, in the default pool
+            scene.eevee.shadow_resolution_scale = float(os.environ.get("SHELL_SHADOW_SCALE", "0.5"))
         scene.render.resolution_x, scene.render.resolution_y = size
         scene.render.film_transparent = False
         path = os.path.join(RENDERS, self.name, view + ".png")

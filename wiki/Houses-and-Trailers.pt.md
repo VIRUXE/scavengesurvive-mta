@@ -14,6 +14,7 @@ Edifícios onde podes entrar. São cenário que o mapa coloca no mundo: podes en
 | Quinta | 1 | 1 | a quinta a este de Fort Carson, junto à torre de água; portas da frente e de trás |
 | Casa de betão do deserto | 1 | 16 | a casa cinzenta rebocada com um alpendre sobre postes, em Bone County, Red County e nas colinas de Los Santos; porta do alpendre |
 | Motel | 1 | 1 | o motel de dois pisos a este da rua principal de Fort Carson; 24 quartos e o escritório, uma porta cada |
+| Motel com pátio | 1 | 1 | o motel de três pisos à volta de um pátio em Redsands East, Las Venturas; 61 quartos atrás de 92 portas, duas escadas |
 | Saloon | 1 | 1 | o saloon de dois pisos com fachada falsa e alpendre na cidade fantasma de Las Brujas, em Bone County; porta dupla na frente |
 | Cabanas de madeira | 1 fila de 6 | 1 | seis cabanas de uma divisão lado a lado, em Flint County |
 
@@ -33,6 +34,8 @@ Edifícios onde podes entrar. São cenário que o mapa coloca no mundo: podes en
 **Casa de betão do deserto.** A casa cinzenta rebocada de um só piso com um alpendre coberto ao longo da frente, que se encontra 16 vezes em Bone County, Red County e nas colinas acima de Los Santos. Três divisões em fila ligadas por vãos abertos: um quarto numa ponta, uma sala atrás da porta do alpendre ao meio e uma cozinha na outra ponta. A porta bate, as janelas têm vidro e cortinas, e pode haver loot em todas as divisões.
 
 **Motel.** O motel de dois pisos com galerias exteriores e escadas, a este da rua principal de Fort Carson. Cada porta pintada nos seus dois blocos abre para um quarto próprio: doze no rés-do-chão, doze ao longo das galerias, e o pequeno escritório junto ao letreiro faz 25. As portas batem, as janelas da frente têm vidro e cortinas, as pequenas janelas de trás têm vidro, e pode haver loot em todos os quartos.
+
+**Motel com pátio.** O grande motel de Redsands East, Las Venturas: três blocos de quartos à volta de um pátio empedrado, com galerias abertas do lado do pátio e ao longo da rua. Todas as portas pintadas em qualquer das fachadas abrem: 61 quartos no rés-do-chão, no primeiro andar e (na metade sudoeste) no segundo, e os quartos do lado da rua têm entrada pelas duas galerias. Duas escadas de betão no pátio sobem até à galeria do primeiro andar e daí à do segundo, e as galerias dão a volta aos blocos, por isso chega-se a pé a qualquer quarto. As portas abrem, as janelas têm vidro (com cortinas do lado do pátio) e pode haver loot em todos os quartos.
 
 **Saloon.** O saloon de dois pisos no extremo sul da rua de Las Brujas, a cidade fantasma de Bone County: uma fachada falsa de adobe com alpendre e, atrás dela, um salão de tábuas. A porta da frente é dupla, duas folhas com vidro que abrem uma a uma. Lá dentro fica a sala do bar, com o comprimento do salão, e uma escada encostada à parede sul; em cima, debaixo do telhado descaído, há um sótão com um corrimão à volta do vão da escada e um quarto da frente atrás das duas janelas de cima. As seis janelas da frente têm vidro, pode haver loot nos dois pisos, e o edifício inteiro tem texturas envelhecidas só dele: caixilhos e portas cinzentos e a descascar, adobe rachado, tábuas fendidas e chapa enferrujada.
 

@@ -6385,6 +6385,7 @@
 <object model="2291" posX="1337.08313" posY="-957.19739" posZ="36.0285" rotX="-67.095" rotY="0.0" rotZ="280.29819" interior="0"/>
 <object model="1812" posX="1308.40503" posY="-893.61841" posZ="44.22098" rotX="0.0" rotY="0.0" rotZ="110.40002" interior="0"/>
 <object model="19794" posX="1787.13" posY="-1565.68" posZ="11.9688" rotX="0" rotY="0" rotZ="0" interior="0"/>
+<object model="20345" posX="1787.13" posY="-1565.68" posZ="11.9688" rotX="0" rotY="0" rotZ="0" interior="0"/>
 <object model="19879" posX="1421.38" posY="-1477.6" posZ="42.2031" rotX="0" rotY="0" rotZ="0" interior="0"/>
 <removeWorldObject model="1226" radius="5.0" posX="265.481" posY="-1581.1" posZ="32.9311" interior="0"/>
 <removeWorldObject model="6518" radius="250.0" posX="280.297" posY="-1606.2" posZ="72.3984" interior="0"/>

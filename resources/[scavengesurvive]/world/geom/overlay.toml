@@ -674,6 +674,15 @@ id = 20304
 path = "../../samp_models/files/sfhouse3wint.col"
 id = 20305
 [[col]]
+path = "../../samp_models/files/imcmptrkdrl_las_def.col"
+id = 20301
+[[col]]
+path = "../../samp_models/files/container_door_def.col"
+id = 20302
+[[col]]
+path = "../../samp_models/files/freight_sfw_door_def.col"
+id = 20303
+[[col]]
 path = "../../hat_models/files/beanie1.col"
 id = 20001
 [[col]]
@@ -1198,6 +1207,9 @@ id = 20343
 [[col]]
 path = "../../prop_models/files/capitol_shaft_mr.col"
 id = 20344
+[[col]]
+path = "../../prop_models/files/prison_roof_net.col"
+id = 20345
 [[col]]
 path = "../../box_models/files/wbox_carton.col"
 id = 20401
@@ -2557,6 +2569,9 @@ id = 3304
 [[col]]
 path = "../../house_shell/files/des_bighus01.col"
 id = 3305
+[[col]]
+path = "../../house_shell/files/tamomotel1.col"
+id = 7596
 [[col]]
 path = "../../house_shell/files/des_westsaloon_01.col"
 id = 16051

@@ -15,6 +15,7 @@ Buildings you can walk into. They are scenery that the map places in the world: 
 | Farmhouse | 1 | 1 | the farm east of Fort Carson, by the water tower; front and back doors |
 | Desert concrete house | 1 | 16 | the grey rendered house with a porch on posts, in Bone County, Red County and the Los Santos hills; porch door |
 | Motel | 1 | 1 | the two-storey motel east of Fort Carson's main street; 24 rooms and the office, a door each |
+| Courtyard motel | 1 | 1 | the three-storey motel round a courtyard in Redsands East, Las Venturas; 61 rooms behind 92 doors, two stairs |
 | Saloon | 1 | 1 | the two-storey saloon with the false front and porch in the Las Brujas ghost town, Bone County; double front door |
 | Log cabins | 1 row of 6 | 1 | six one-room cabins side by side, Flint County |
 
@@ -34,6 +35,8 @@ Buildings you can walk into. They are scenery that the map places in the world: 
 **Desert concrete house.** The grey rendered single-storey house with a roofed porch along its front, found 16 times across Bone County, Red County and the hills above Los Santos. Three rooms in a row joined by open doorways: a bedroom at one end, a living room behind the porch door in the middle and a kitchen at the other end. The door swings, the windows are glazed and curtained, and loot can lie in every room.
 
 **Motel.** The two-storey motel with the outside galleries and stairs, east of Fort Carson's main street. Every door painted on its two blocks opens on a room of its own: twelve on the ground floor, twelve along the galleries, and the little office by the sign makes 25. The doors swing, the front windows are glazed and curtained, the small back windows glazed, and loot can lie in every room.
+
+**Courtyard motel.** The big motel in Redsands East, Las Venturas: three blocks of rooms round a paved courtyard, with open galleries on the courtyard side and along the street. Every door painted on either face opens: 61 rooms over the ground, first and (on the south-west half) second floors, the rooms along the street reached from both galleries. Two concrete stairs in the courtyard climb to the first floor's gallery and on to the second's, and the galleries join up round the blocks, so every room can be reached on foot. The doors swing, the windows are glazed (curtained on the courtyard side), and loot can lie in every room.
 
 **Saloon.** The two-storey saloon at the south end of the street in Las Brujas, the ghost town in Bone County: an adobe false front with a porch, a board hall behind it. The double front door is a pair of glazed leaves that swing one by one. Behind them is the bar room, as long as the hall, with a stair up the south wall; upstairs, under the sagging roof, are a loft with a rail round the stair well and a front room behind the two upper windows. All six front windows are glazed, loot can lie on both floors, and the whole building wears weathered textures of its own: grey, flaking window frames and doors, cracked adobe, split boards and rusted tin.
 

@@ -17,6 +17,9 @@
 --   (Gen_doorEXT03) removed and hung again as a leaf that swings.
 --   the Fort Carson motel des_nmot_02 (16673): a room behind each of the 24 doors painted on its two blocks, ground
 --   floor and gallery, and one in its office, all hung with the same leaf; front and back windows glazed.
+--   the Redsands East motel tamomotel1 (7596): 61 rooms behind the 92 doors painted on its courtyard and street
+--   faces, over its three floors, all hung with the same leaf; every window glazed; two concrete stairs in the
+--   courtyard up to the first and second floors' galleries.
 --   the Las Brujas saloon des_westsaloon_01 (16051): the bar room behind its double front door (two leaves), a
 --   stair up the south wall, a front room and a loft under the roof; the six front windows glazed.
 --   the Shady Cabin logcabinn01 (18259) is not a shell of the vanilla model but a new one on its footprint: round
