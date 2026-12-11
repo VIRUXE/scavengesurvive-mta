@@ -303,6 +303,7 @@ return {
     LenKnocks_T = "Prime [R] para recarregar, prime [Y] para guardar no coldre e mantém [N] para retirar as munições",
     Locator_T = "Prime [F] num telemóvel para o sincronizar, depois prime [F] para mostrar a distância até ele",
     LockBreak_T = "Toca em [F] com ela na porta do condutor ou na mala de um veículo trancado para arrombar a fechadura, incluindo fechaduras fabricadas",
+    LockpickK_T = "Toca em [F] com ele na porta do condutor ou na mala de um veículo trancado para abrir a fechadura com gazuas: prende cada pino pelo tato e pelo som. As gazuas gastam-se e partem",
     Locker_T = "Prime [F] para abrires isto e guardares itens lá dentro",
     Locksmith_T = "Usa isto no lado do condutor de um veículo com [F] para instalar uma nova fechadura e fazer uma chave para o proteger. Combinado com um Cadeado faz-lhe uma chave nova, e o kit não se gasta",
     LongCrate_T = "Guarda itens aqui dentro, ficam guardados entre reinícios",
