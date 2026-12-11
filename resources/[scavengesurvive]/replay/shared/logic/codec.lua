@@ -8,6 +8,10 @@
 --   w      weapon id                      a     [x,y,z] aim point, cm        f     1 on a sample that fired a shot
 --   vk     vehicle key (db id, or -model) st    seat                         du    1 on staff duty
 --   vh     [x,y,z cm, rx,ry,rz deg, health, model] of the vehicle the character drives
+--   k      the keys held or tapped since the previous sample, a mask of shared/logic/keys.lua's actions
+--   kt     the HUD's key-action lines the player saw ("F  Pick up ..."), "" when none
+--   vt     the text of the window the player had open (an item list, a dialog, the keypad), "" when none
+-- kt and vt are UTF-8 (in the player's language); every other string is printable ASCII.
 -- Pure logic, no MTA calls at file scope.
 local M = {}
 
@@ -30,9 +34,14 @@ M.FIELDS = {
     { "st", "n" },
     { "du", "n" },
     { "vh", "t" },
+    { "k", "n" },
+    { "kt", "u" },
+    { "vt", "u" },
 }
 -- fields whose cleared state is written as 0 (and read back as nil)
-M.CLEARABLE = { a = true, vh = true, vk = true }
+M.CLEARABLE = { a = true, vh = true, vk = true, k = true }
+-- string fields whose cleared state is "" (read back as nil)
+local EMPTY_IS_NIL = { an = true, kt = true, vt = true }
 
 local ESC = { ['"'] = '\\"', ["\\"] = "\\\\" }
 
@@ -42,6 +51,58 @@ local function str(s)
     s = tostring(s):gsub("[\128-\255]", "?")
     return '"'
         .. s:gsub('[%c"\\]', function(c)
+            return ESC[c] or string.format("\\u%04x", c:byte())
+        end)
+        .. '"'
+end
+
+-- UTF-8 text (kt, vt): valid sequences stay, a stray byte becomes "?", so the chunk stays valid JSON and utf8mb4
+local function utf8Clean(s)
+    local out, i, n = {}, 1, #s
+    while i <= n do
+        local c = s:byte(i)
+        local len = 0
+        if c < 0x80 then
+            len = 1
+        elseif c >= 0xC2 and c <= 0xDF then
+            len = 2
+        elseif c >= 0xE0 and c <= 0xEF then
+            len = 3
+        elseif c >= 0xF0 and c <= 0xF4 then
+            len = 4
+        end
+        local ok = len > 0 and i + len - 1 <= n
+        if ok and len > 1 then
+            for j = i + 1, i + len - 1 do
+                local b = s:byte(j)
+                if b < 0x80 or b > 0xBF then
+                    ok = false
+                    break
+                end
+            end
+            local b2 = s:byte(i + 1)
+            -- overlong forms and UTF-16 surrogates
+            if ok and ((c == 0xE0 and b2 < 0xA0) or (c == 0xED and b2 > 0x9F) or (c == 0xF0 and b2 < 0x90)) then
+                ok = false
+            elseif ok and c == 0xF4 and b2 > 0x8F then
+                ok = false
+            end
+        end
+        if ok then
+            out[#out + 1] = s:sub(i, i + len - 1)
+            i = i + len
+        else
+            out[#out + 1] = "?"
+            i = i + 1
+        end
+    end
+    return table.concat(out)
+end
+
+local function ustr(s)
+    return '"'
+        -- control bytes spelled out: %c also matches 0x80-0x9F in some C locales, which would split UTF-8 characters
+        .. utf8Clean(tostring(s)):gsub('[%z\1-\31\127"\\]', function(c)
             return ESC[c] or string.format("\\u%04x", c:byte())
         end)
         .. '"'
@@ -89,11 +150,13 @@ function M.encodeSample(cur, prev, dtMs, force)
         if changed then
             local text
             if c == nil then
-                text = M.CLEARABLE[key] and "0" or (kind == "s" and '""' or "0")
+                text = M.CLEARABLE[key] and "0" or ((kind == "s" or kind == "u") and '""' or "0")
             elseif kind == "n" then
                 text = string.format("%d", c)
             elseif kind == "s" then
                 text = str(c)
+            elseif kind == "u" then
+                text = ustr(c)
             else
                 text = arr(c)
             end
@@ -126,7 +189,7 @@ function M.decodeChunk(decoded)
             if v ~= nil then
                 if M.CLEARABLE[key] and v == 0 then
                     state[key] = nil
-                elseif key == "an" and v == "" then
+                elseif EMPTY_IS_NIL[key] and v == "" then
                     state[key] = nil
                 else
                     state[key] = v
@@ -150,6 +213,9 @@ function M.decodeChunk(decoded)
             vkey = state.vk,
             seat = state.vk and state.st or nil,
             duty = state.du == 1 or nil,
+            keys = state.k,
+            keyText = state.kt,
+            viewText = state.vt,
         }
         if state.vh then
             local v = state.vh

@@ -220,9 +220,15 @@ the level again on every action.
   their screen only, and the items, defences and containers are rebuilt as they stood at each second from the `items`
   history (14 days); the player plays as a ghost from the 5 Hz recorder (`replay_chunk`, 14 days) or, before it existed
   or where it has a gap, from the 2 s `character_track` trail (marked sparse). Other characters near the trail play as
-  grey ghosts. Events come from `replay_event` (game log lines read by `tools/replay_import_log.py`, `ops/replay/`).
+  grey ghosts. Events come from `game_log` (and, before it began, from `replay_event`) through `replay_log_events`.
   A CEGUI window holds play/pause, speed, cameras, skip-idle, go-to-time and the event list; the timeline bar under it
-  scrubs. Keys: Space, `[` `]`, arrows (Shift 10 s), PgUp/PgDn events, C camera, Tab cursor. `/replay stop` ends it and
+  scrubs. A second window, at the right, lists what the followed character carried at that moment (hands, holster,
+  worn gear, bag and pockets, with what was inside a worn bag or held box, and each gun's magazine + reserve or a
+  stack's count), rebuilt from the `items` history by `replay_carried`. Over the scene: the keys the followed
+  character pressed (moving, sprint, jump, crouch, fire, aim, interact, inventory, reload, vehicle controls, ...) as
+  labels above the timeline, the HUD key prompts they saw at the top right, and the window they had open (an item
+  list, a dialog, the keypad) in a box at the centre, as they saw it in their language; recorded from 2026-12-11 on,
+  nothing while they typed (chat, a dialog's text box, keypad digits are never kept). Keys: Space, `[` `]`, arrows (Shift 10 s), PgUp/PgDn events, C camera, Tab cursor. `/replay stop` ends it and
   puts the viewer back; `/replay list <player>` shows the recorded ranges. A staff account above the viewer's level
   is never sent; passcodes and keypad codes are stripped.
 - `/replay show <player> <from> [<to>|<length>]` (same level, duty and time syntax) plays an online player a replay

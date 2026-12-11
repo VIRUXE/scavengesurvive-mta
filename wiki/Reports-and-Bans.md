@@ -72,7 +72,7 @@ A confirmed bug also gets a post in the `#issues` forum of our Discord (the Engl
 | **Teleport** | Staff can bring you to them or go to where a report was filed. |
 | **Heal** | *You were healed by staff.* |
 | **Spectate** | Nothing: an invisible staff member may be watching. If they talk in local chat or local voice, only you hear them. |
-| **Show you a replay** | A replay of your own character over a time range (for instance to show you how a car went off a runway): a window with play, pause, speed, a timeline and the list of what you did, in your language. You see only yourself and your own actions, no other players. Meanwhile your character and the vehicle you sit in are frozen where they are, look see-through to everyone and cannot be hurt or touched by anyone. **Backspace** or **Stop** ends it whenever you like. Afterwards you stay protected for 15 seconds so you can get away; attacking anyone or getting into a vehicle ends that early. |
+| **Show you a replay** | A replay of your own character over a time range (for instance to show you how a car went off a runway): a window with play, pause, speed, a timeline, the list of what you did, what you carried, the keys you pressed and the window you had open at each moment, in your language. You see only yourself and your own actions, no other players. Meanwhile your character and the vehicle you sit in are frozen where they are, look see-through to everyone and cannot be hurt or touched by anyone. **Backspace** or **Stop** ends it whenever you like. Afterwards you stay protected for 15 seconds so you can get away; attacking anyone or getting into a vehicle ends that early. |
 | **Ban** | *You are banned! Reason: ...*, then you are disconnected. |
 
 ## Bans

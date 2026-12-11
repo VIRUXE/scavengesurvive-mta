@@ -3560,6 +3560,33 @@ BEGIN
   SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('drained', CAST(v_rows AS SIGNED)) AS payload;
 END//
 
+CREATE OR REPLACE PROCEDURE `replay_carried`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3), IN p_limit INT)
+BEGIN
+  
+  
+  
+  WITH direct AS (
+    SELECT i.id, i.type_uname, i.data, i.row_start, i.row_end,
+      IF(i.holder_char_id <=> p_char_id, i.holder_kind, 'pockets') AS place
+    FROM items FOR SYSTEM_TIME FROM p_from TO p_to AS i
+    LEFT JOIN containers c ON c.id = i.container_id
+    WHERE i.holder_char_id = p_char_id OR (c.kind = 'inventory' AND c.owner_char_id = p_char_id)
+  )
+  SELECT r.id, r.type_uname, CAST(r.data AS CHAR) AS data, r.place, r.in_item,
+    CAST(UNIX_TIMESTAMP(r.row_start) * 1000 AS SIGNED) AS t_on_ms,
+    IF(r.row_end > NOW(6) + INTERVAL 1 YEAR, NULL, CAST(UNIX_TIMESTAMP(r.row_end) * 1000 AS SIGNED)) AS t_off_ms
+  FROM (
+    SELECT d.id, d.type_uname, d.data, d.row_start, d.row_end, d.place, NULL AS in_item FROM direct d
+    UNION ALL
+    SELECT i.id, i.type_uname, i.data, i.row_start, i.row_end, NULL, c.owner_item_id
+    FROM items FOR SYSTEM_TIME FROM p_from TO p_to AS i
+    JOIN containers c ON c.id = i.container_id
+    WHERE c.owner_item_id IN (SELECT DISTINCT id FROM direct)
+  ) r
+  ORDER BY r.id, r.row_start
+  LIMIT p_limit;
+END//
+
 CREATE OR REPLACE PROCEDURE `replay_chunks`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3))
 BEGIN
   SELECT CAST(UNIX_TIMESTAMP(t0) * 1000 AS SIGNED) AS t0_ms, n, CAST(UNCOMPRESS(data) AS CHAR) AS data
@@ -3620,6 +3647,53 @@ BEGIN
   SET v_n = ROW_COUNT();
   COMMIT;
   SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('saved', CAST(v_n AS SIGNED)) AS payload;
+END//
+
+CREATE OR REPLACE PROCEDURE `replay_log_events`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3),
+  IN p_radius FLOAT, IN p_limit INT, IN p_kinds TEXT)
+BEGIN
+  
+  
+  
+  
+  DECLARE v_cut DATETIME(3);
+  SELECT IFNULL(MIN(at), '2999-01-01') INTO v_cut FROM game_log;
+  CALL replay_trail_cells(p_char_id, p_from, p_to, p_radius, 1);
+  DROP TEMPORARY TABLE IF EXISTS replay_cells2;
+  CREATE TEMPORARY TABLE replay_cells2 ENGINE=MEMORY AS SELECT cx, cy, tb FROM replay_cells;
+  ALTER TABLE replay_cells2 ADD PRIMARY KEY (cx, cy, tb);
+  SELECT * FROM (
+    SELECT e.id, CAST(UNIX_TIMESTAMP(e.at) * 1000 AS SIGNED) AS t_ms, e.kind, e.char_id, e.other_char_id, e.account_id,
+      e.item_id, e.vehicle_id, e.x, e.y, e.z, e.interior, e.dimension, CAST(e.data AS CHAR) AS data
+    FROM replay_event e
+    WHERE e.at >= p_from AND e.at <= p_to AND (e.kind LIKE 'replay.%' OR e.at < v_cut)
+      AND (e.char_id = p_char_id OR e.other_char_id = p_char_id
+        OR (e.x IS NOT NULL AND e.kind NOT LIKE 'chat.%' AND e.kind NOT LIKE 'session.%' AND EXISTS (
+          SELECT 1 FROM replay_cells c
+          WHERE c.cx = FLOOR(e.x / p_radius) AND c.cy = FLOOR(e.y / p_radius) AND c.tb = FLOOR(UNIX_TIMESTAMP(e.at) / 10))))
+    UNION ALL
+    SELECT -g.id, CAST(UNIX_TIMESTAMP(g.at) * 1000 AS SIGNED), g.kind, g.character_id, g.other_char_id, g.account_id,
+      g.item_id, g.vehicle_id, g.x, g.y, g.z, g.interior, g.dimension, CAST(g.data AS CHAR)
+    FROM (
+      SELECT l.id, l.at, l.kind, l.character_id, l.account_id, l.item_id, l.vehicle_id, l.data,
+        CAST(COALESCE(JSON_VALUE(l.data, '$.to_character_id'), JSON_VALUE(l.data, '$.victim_character_id'),
+          JSON_VALUE(l.data, '$.target_character_id'), JSON_VALUE(l.data, '$.killer_character_id')) AS INT) AS other_char_id,
+        CAST(JSON_VALUE(l.data, '$.x') AS DOUBLE) AS x, CAST(JSON_VALUE(l.data, '$.y') AS DOUBLE) AS y,
+        CAST(JSON_VALUE(l.data, '$.z') AS DOUBLE) AS z,
+        IFNULL(CAST(JSON_VALUE(l.data, '$.int') AS INT), 0) AS interior,
+        IFNULL(CAST(JSON_VALUE(l.data, '$.dim') AS INT), 0) AS dimension
+      FROM game_log l
+      WHERE l.at >= GREATEST(p_from, v_cut) AND l.at <= p_to AND FIND_IN_SET(l.kind, p_kinds) > 0
+    ) g
+    WHERE g.character_id = p_char_id OR g.other_char_id = p_char_id
+      OR (g.x IS NOT NULL AND g.kind NOT LIKE 'chat.%' AND g.kind NOT LIKE 'session.%' AND EXISTS (
+        SELECT 1 FROM replay_cells2 c
+        WHERE c.cx = FLOOR(g.x / p_radius) AND c.cy = FLOOR(g.y / p_radius) AND c.tb = FLOOR(UNIX_TIMESTAMP(g.at) / 10)))
+  ) r
+  ORDER BY r.t_ms, r.id
+  LIMIT p_limit;
+  DROP TEMPORARY TABLE IF EXISTS replay_cells;
+  DROP TEMPORARY TABLE IF EXISTS replay_cells2;
 END//
 
 CREATE OR REPLACE PROCEDURE `replay_nearby`(IN p_char_id INT, IN p_from DATETIME(3), IN p_to DATETIME(3), IN p_radius FLOAT)

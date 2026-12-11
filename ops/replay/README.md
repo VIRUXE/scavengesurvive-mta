@@ -5,12 +5,16 @@
 
 - `replay_chunk`: the 5 Hz flight recorder, written by the `replay` resource itself (nothing to install);
 - `character_track` and the system-versioned `items`: already kept by the game;
-- `replay_event`: the game log's events. The prod server does not run `logs` (no Loki), so every event is only a
-  line of `mods/deathmatch/logs/server.log`; `tools/replay_import_log.py` reads the kinds listed in
-  `resources/[scavengesurvive]/replay/shared/logic/kinds.lua` from it. Idempotent (`sig` unique), so a run twice or a
-  full re-read never doubles a row.
+- `game_log`: the game log's events (the `logs` resource writes every `log.event` there). `replay_log_events` reads
+  the kinds listed in `resources/[scavengesurvive]/replay/shared/logic/kinds.lua` straight from it, so there is
+  nothing to import;
+- `replay_event`: the recorder's own `replay.*` events, and the older events read from `server.log` before
+  `game_log` began (2026-11-29), which `replay_log_events` still serves for those dates.
 
-## Install the timer (once)
+## The old importer (no longer needed)
+`tools/replay_import_log.py` and the timer below filled `replay_event` from `server.log`. Since `game_log` the
+replay reads the log itself and `server.log` holds warn lines only, so the timer is not installed; this is kept for
+the record.
 The importer connects with the game's own `*lib.db_*` settings from `mods/deathmatch/settings.xml` (readable by
 `mta`), so there is no secrets file to create.
 

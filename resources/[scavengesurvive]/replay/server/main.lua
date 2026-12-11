@@ -21,6 +21,7 @@ local ctx = {
     lang = lang,
     kinds = loadFile("shared/logic/kinds.lua"),
     codec = loadFile("shared/logic/codec.lua"),
+    keys = loadFile("shared/logic/keys.lua"),
     timespec = loadFile("shared/logic/timespec.lua"),
     ready = false,
 }

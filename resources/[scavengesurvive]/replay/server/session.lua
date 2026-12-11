@@ -21,6 +21,9 @@ return function(ctx)
     local MAX_NEARBY = 8
     local MAX_EVENTS = 4000
     local MAX_WORLD_ROWS = 15000
+    local MAX_CARRIED_ROWS = 6000 -- item versions one character carried in the range (replay_carried)
+    local CARRIED_PER_PART = 600
+    local INPUTS_PER_PART = 300
     local GAP_MS = 8000 -- recorder silence longer than this is filled from the 2 s trail
     -- dials: a Combination Padlock shut without turning them still shows its code
     local SECRET = {
@@ -360,13 +363,108 @@ return function(ctx)
         end)
     end
 
-    -- chunks and trail of one character over the range -> samples; cb(samples)
+    -- the count an item row shows next to its name: a gun's magazine and reserve, a stack's rounds, uses or amount
+    local function carriedDetail(data)
+        if type(data) == "table" and type(data[1]) == "table" then
+            data = data[1] -- an older row saved through toJSON's outer array
+        end
+        if type(data) ~= "table" then
+            return nil
+        end
+        local mag = tonumber(data.mag)
+        if mag then
+            local reserve = tonumber(data.reserve)
+            return reserve and string.format("%d + %d", mag, reserve) or string.format("%d", mag)
+        end
+        for _, key in ipairs({ "rounds", "charges", "amount" }) do
+            local n = tonumber(data[key])
+            if n then
+                return string.format("x%g", math.floor(n * 100 + 0.5) / 100)
+            end
+        end
+        return nil
+    end
+
+    -- replay_carried rows -> { id, uname, place | in_item, detail, t_on, t_off }; consecutive versions that show the
+    -- same are merged, so a magazine that did not change is one entry
+    local function buildCarried(sess, rows)
+        local out = {}
+        local last = {}
+        for _, r in ipairs(rows) do
+            local id = tonumber(r.id)
+            local tOn = tonumber(r.t_on_ms) - sess.fromMs
+            local tOff = r.t_off_ms and (tonumber(r.t_off_ms) - sess.fromMs) or nil
+            local place = r.place or nil
+            local inItem = tonumber(r.in_item)
+            local detail = carriedDetail(parseJson(r.data))
+            local prev = last[id]
+            if
+                prev
+                and prev.t_off
+                and prev.t_off >= tOn - 50
+                and prev.place == place
+                and prev.in_item == inItem
+                and prev.detail == detail
+            then
+                prev.t_off = tOff
+            else
+                local e = {
+                    id = id,
+                    uname = r.type_uname,
+                    place = place,
+                    in_item = inItem,
+                    detail = detail,
+                    t_on = tOn,
+                    t_off = tOff,
+                }
+                last[id] = e
+                out[#out + 1] = e
+            end
+        end
+        return out
+    end
+
+    -- What the player pressed, the HUD's key-action lines and the open window ride on every recorded sample; they are
+    -- taken off the samples here into one entry per change { t, k, kt, vt } (0 / "" for none), so the texts cross the
+    -- network once. A stretch from the 2 s trail (no recorder) knows none of it and reads as nothing.
+    local function takeInputs(samples)
+        local out = {}
+        local k, kt, vt
+        for _, s in ipairs(samples) do
+            local nk, nkt, nvt = s.keys or 0, s.keyText or "", s.viewText or ""
+            if s.sparse then
+                nk, nkt, nvt = 0, "", ""
+            end
+            if nk ~= k or nkt ~= kt or nvt ~= vt then
+                out[#out + 1] = { t = s.t, k = nk, kt = nkt, vt = nvt }
+                k, kt, vt = nk, nkt, nvt
+            end
+            s.keys, s.keyText, s.viewText = nil, nil, nil
+        end
+        if #out == 1 and out[1].k == 0 and out[1].kt == "" and out[1].vt == "" then
+            return {}
+        end
+        return out
+    end
+
+    -- chunks and trail of one character over the range -> samples, what it carried and what it pressed and saw;
+    -- cb(samples, carried, inputs)
     local function loadActor(sess, charId, cb)
         local from, to = sess.from, sess.to
-        local chunks, track
-        local done = gate(2, function()
-            cb(thin(buildSamples(chunks or {}, track or {}, sess.fromMs, sess.toMs)))
+        local chunks, track, carried
+        local done = gate(3, function()
+            local samples = buildSamples(chunks or {}, track or {}, sess.fromMs, sess.toMs)
+            local inputs = takeInputs(samples)
+            cb(thin(samples), buildCarried(sess, carried or {}), inputs)
         end)
+        q(
+            "CALL replay_carried(?, FROM_UNIXTIME(?), FROM_UNIXTIME(?), ?)",
+            { charId, from, to, MAX_CARRIED_ROWS, n = 4 },
+            function(rows)
+                carried = rows or {}
+                done()
+            end
+        )
         q("CALL replay_chunks(?, FROM_UNIXTIME(?), FROM_UNIXTIME(?))", { charId, from, to }, function(rows)
             chunks = rows or {}
             done()
@@ -375,6 +473,20 @@ return function(ctx)
             track = rows or {}
             done()
         end)
+    end
+
+    -- the replay's kinds as "a,b,c" for replay_log_events, which leaves game_log rows of any other kind out
+    local kindCsv = nil
+    local function kindList()
+        if not kindCsv then
+            local names = {}
+            for kind in pairs(kinds) do
+                names[#names + 1] = kind
+            end
+            table.sort(names)
+            kindCsv = table.concat(names, ",")
+        end
+        return kindCsv
     end
 
     -- the fields of an event label that hold an item type's uname, shown as the item's name in the viewer's language
@@ -544,6 +656,16 @@ return function(ctx)
                         },
                     },
                 }
+            end
+            for _, slice in ipairs(slices(a.carried or {}, CARRIED_PER_PART)) do
+                if #slice > 0 then
+                    parts[#parts + 1] = { actors = { [charId] = { carried = slice } } }
+                end
+            end
+            for _, slice in ipairs(slices(a.inputs or {}, INPUTS_PER_PART)) do
+                if #slice > 0 then
+                    parts[#parts + 1] = { actors = { [charId] = { inputs = slice } } }
+                end
             end
         end
         for key, v in pairs(vehicles) do
@@ -748,9 +870,15 @@ return function(ctx)
             end
             local left = gate(#picked, finish)
             for _, r in ipairs(picked) do
-                loadActor(sess, tonumber(r.id), function(samples)
-                    actors[tonumber(r.id)] =
-                        { name = r.name, skin = tonumber(r.skin), role = "other", samples = samples }
+                loadActor(sess, tonumber(r.id), function(samples, carried, inputs)
+                    actors[tonumber(r.id)] = {
+                        name = r.name,
+                        skin = tonumber(r.skin),
+                        role = "other",
+                        samples = samples,
+                        carried = carried,
+                        inputs = inputs,
+                    }
                     left()
                 end)
             end
@@ -760,8 +888,8 @@ return function(ctx)
             if playerView(sess) then
                 -- the subject's own events only: no other characters, no world items, nobody to hide
                 q(
-                    "CALL replay_events(?, FROM_UNIXTIME(?), FROM_UNIXTIME(?), ?, ?)",
-                    { subject.id, from, to, radius, MAX_EVENTS, n = 5 },
+                    "CALL replay_log_events(?, FROM_UNIXTIME(?), FROM_UNIXTIME(?), ?, ?, ?)",
+                    { subject.id, from, to, radius, MAX_EVENTS, kindList(), n = 6 },
                     function(rows)
                         eventRows = rows or {}
                         loadNearby()
@@ -771,8 +899,8 @@ return function(ctx)
             end
             local steps = gate(4, loadNearby)
             q(
-                "CALL replay_events(?, FROM_UNIXTIME(?), FROM_UNIXTIME(?), ?, ?)",
-                { subject.id, from, to, radius, MAX_EVENTS, n = 5 },
+                "CALL replay_log_events(?, FROM_UNIXTIME(?), FROM_UNIXTIME(?), ?, ?, ?)",
+                { subject.id, from, to, radius, MAX_EVENTS, kindList(), n = 6 },
                 function(rows)
                     eventRows = rows or {}
                     steps()
@@ -800,14 +928,21 @@ return function(ctx)
             end)
         end
 
-        loadActor(sess, subject.id, function(samples)
+        loadActor(sess, subject.id, function(samples, carried, inputs)
             if sessions[sess.viewer] ~= sess then
                 return
             end
             if #samples == 0 then
                 return fail(sess, L(" >  Replay: nothing was recorded for %s in that range."), subject.name)
             end
-            actors[subject.id] = { name = subject.name, skin = subject.skin, role = "subject", samples = samples }
+            actors[subject.id] = {
+                name = subject.name,
+                skin = subject.skin,
+                role = "subject",
+                samples = samples,
+                carried = carried,
+                inputs = inputs,
+            }
             afterSubject()
         end)
     end
@@ -830,6 +965,8 @@ return function(ctx)
                 name = a.name,
                 role = a.role,
                 n = #a.samples,
+                carried = a.carried and #a.carried or 0,
+                inputs = a.inputs and #a.inputs or 0,
                 sparse = sparse,
                 t0 = first and first.t,
                 t1 = last and last.t,

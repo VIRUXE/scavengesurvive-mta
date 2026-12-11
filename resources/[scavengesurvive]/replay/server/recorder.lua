@@ -2,9 +2,11 @@
 -- delta-encoded chunks (shared/logic/codec.lua), one replay_chunk row per character per ~10 s, in one procedure call
 -- per flush. Idle characters cost a heartbeat every 5 s. What the server cannot read (the animation, the aim point,
 -- walk/run/crouch state) comes from the client half (client/pose.lua) as replayPoseReported and is only ever used
--- to annotate samples: it moves nothing and is clamped here.
+-- to annotate samples: it moves nothing and is clamped here. The same report carries what the player pressed (a mask
+-- of shared/logic/keys.lua's actions), the HUD's key-action lines and the text of the window they had open; keys
+-- tapped between two samples are kept until the next sample writes them.
 return function(ctx)
-    local db, net, codec = ctx.db, ctx.net, ctx.codec
+    local db, net, codec, keys = ctx.db, ctx.net, ctx.codec, ctx.keys
     local M = {}
 
     local TICK_MS = 200
@@ -12,6 +14,8 @@ return function(ctx)
     local FLUSH_MS = 10000
     local HEARTBEAT_MS = 5000
     local POSE_TTL_MS = 1500
+    local MAX_KEY_TEXT = 1024
+    local MAX_VIEW_TEXT = 4096
     local MAX_PENDING_CHUNKS = 400
     local MOVES = {
         stand = true,
@@ -29,6 +33,7 @@ return function(ctx)
     local rec = {} -- player -> { char, prev, buf, n, firstTick, lastTick, lastSeen }
     local chars = {} -- player -> character id, refreshed once a second
     local pose = {} -- player -> { mv, an, aim, tick } as the client reported it
+    local input = {} -- player -> { k = held mask, kx = held or tapped since the last sample, kt, vt }
     local fired = {} -- player -> { x, y, z } of the shot that was fired since the last sample
     local pending = {} -- closed chunks waiting for the next flush
     local timers = {}
@@ -133,6 +138,14 @@ return function(ctx)
         if fresh and reported.an then
             s.an = reported.an
         end
+        local inp = input[p]
+        if inp then
+            local k = inp.kx or inp.k
+            s.k = k > 0 and k or nil
+            inp.kx = nil
+            s.kt = inp.kt
+            s.vt = inp.vt
+        end
         local shot = fired[p]
         if shot then
             s.f = 1
@@ -228,7 +241,7 @@ return function(ctx)
 
     local function forget(p)
         closeChunk(p)
-        rec[p], chars[p], pose[p], fired[p] = nil, nil, nil, nil
+        rec[p], chars[p], pose[p], fired[p], input[p] = nil, nil, nil, nil, nil
     end
 
     function M.start()
@@ -310,9 +323,24 @@ return function(ctx)
         })
     end)
 
-    net.handler("replayPoseReported", function(player, mv, an, ax, ay, az)
+    local function text(v, max)
+        if type(v) ~= "string" or v == "" then
+            return nil
+        end
+        return v:sub(1, max)
+    end
+
+    net.handler("replayPoseReported", function(player, mv, an, ax, ay, az, k, kt, vt)
         if not chars[player] then
             return
+        end
+        if type(k) == "number" and k >= 0 and k <= keys.MAX_MASK and k == math.floor(k) then
+            local inp = input[player] or { k = 0 }
+            input[player] = inp
+            inp.k = k
+            inp.kx = keys.union(inp.kx or 0, k)
+            inp.kt = text(kt, MAX_KEY_TEXT)
+            inp.vt = text(vt, MAX_VIEW_TEXT)
         end
         local p = { tick = getTickCount() }
         if type(mv) == "string" and MOVES[mv] then
