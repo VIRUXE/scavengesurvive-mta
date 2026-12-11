@@ -375,6 +375,9 @@ return function(ctx)
     local SINK_ALLOW_LARGE = 0.75 -- the same for a loose door or panel (size 9 up) lying against a slope
     local PANEL_SUNK, PANEL_SUNK_Z = 0.45, 0.8 -- how far behind a wall a Crowbar still reaches a built defence
     local PANEL_STACKED = 0.3 -- another built defence this close to the aim lies on the panel, not in front of it
+    -- the tools that work a built defence's panel wherever on it they are put: a Crowbar takes it down, a Motor or a
+    -- Keypad is fitted to it (the server: hands.lua PANEL_TOOLS)
+    local PANEL_TOOLS = { Crowbar = true, Motor = true, Keypad = true, AdvancedKeypad = true }
     local F = false
 
     -- a ray from the chest to a point; items and carried objects are passed through, anything else blocks it, and
@@ -468,7 +471,7 @@ return function(ctx)
         -- and hold before removing a defence.
         -- The aims: over its origin, low and higher, then the point of the panel nearest the chest, for a wide
         -- sheet whose middle is off to the side.
-        if not ok and e.defence and tool == "Crowbar" then
+        if not ok and e.defence and PANEL_TOOLS[tool] then
             local nx, ny, nz = nearestPanelPoint(e, sx, sy, sz)
             for _, aim in ipairs({ { e.x, e.y, e.z + 0.15 }, { e.x, e.y, e.z + 0.6 }, { nx, ny, nz } }) do
                 local blocked, hz, el, hx, hy = rayCast(sx, sy, sz, aim[1], aim[2], aim[3], own)
@@ -497,7 +500,7 @@ return function(ctx)
         -- unobstructed ray.
         local t = itemType(e.uname)
         local looseLarge = not e.defence and t and (t.size or 0) >= 9 and (raised or t.category == "safebox")
-        local skewedPanel = e.defence and tool == "Crowbar"
+        local skewedPanel = e.defence and PANEL_TOOLS[tool]
         if not ok and own and (looseLarge or skewedPanel) then
             local ax, ay, az, bx, by, bz = models.bounds(own)
             local m = getElementMatrix(own)
@@ -1702,6 +1705,8 @@ return function(ctx)
     local CROWBAR_TARGET_MS = 100
     local deconstructSet = nil
     local crowbarPick = { at = -math.huge }
+    local panelPick = { at = -math.huge }
+    local aimedCandidate -- defined below crowbarTarget
     local function deconstructable(uname)
         if not deconstructSet then
             local res = getResourceFromName("crafting")
@@ -1756,6 +1761,53 @@ return function(ctx)
         if #cands == 0 then
             return false
         end
+        local pick = aimedCandidate(cands)
+        crowbarPick.id, crowbarPick.opens = pick.id, pick.opens == true
+        return pick.id, isElement(pick.e.obj) and pick.e.obj or false, pick.e.uname, crowbarPick.opens
+    end
+
+    -- What F with a Motor or a Keypad in hand is fitted to: a built defence whose panel the chest is within
+    -- CROWBAR_PANEL_REACH of, reached as the Crowbar reaches it, picked as the Crowbar's target is. The press sends
+    -- its id, so a 3.8 m sheet takes them standing at its end. id and object, or false.
+    function M.panelTarget()
+        local now = getTickCount()
+        if now - panelPick.at < CROWBAR_TARGET_MS then
+            local e = panelPick.id and objects[panelPick.id]
+            if not e then
+                return false
+            end
+            return panelPick.id, isElement(e.obj) and e.obj or false
+        end
+        panelPick = { at = now }
+        local px, py, pz = getElementPosition(localPlayer)
+        local dim, int = getElementDimension(localPlayer), getElementInterior(localPlayer)
+        local cands = {}
+        for id, e in pairs(objects) do
+            local r = e.row
+            if
+                e.defence
+                and builtDefence(r)
+                and (r.dimension or 0) == dim
+                and (r.interior or 0) == int
+                and math.abs(e.z - pz) < 3
+            then
+                local near = select(4, nearestPanelPoint(e, px, py, pz + 0.5))
+                if near <= CROWBAR_PANEL_REACH and reachable(id, e) then
+                    cands[#cands + 1] = { id = id, e = e, dist = near * near }
+                end
+            end
+        end
+        if #cands == 0 then
+            return false
+        end
+        local pick = aimedCandidate(cands)
+        panelPick.id = pick.id
+        return pick.id, isElement(pick.e.obj) and pick.e.obj or false
+    end
+
+    -- the candidate the camera looks at, else the one nearest the view centre within CROWBAR_AIM_COS, else the
+    -- nearest (cands: { id, e, dist })
+    function aimedCandidate(cands)
         local pick = nil
         if #cands > 1 then
             local cx, cy, cz, lx, ly, lz = getCameraMatrix()
@@ -1789,8 +1841,7 @@ return function(ctx)
                 end
             end
         end
-        crowbarPick.id, crowbarPick.opens = pick.id, pick.opens == true
-        return pick.id, isElement(pick.e.obj) and pick.e.obj or false, pick.e.uname, crowbarPick.opens
+        return pick
     end
 
     -- the world object of a world item, or false (the hud and a hold outline it)
@@ -1853,8 +1904,8 @@ return function(ctx)
         local tool = ctx.heldUname and ctx.heldUname()
         for id, e in pairs(objects) do
             local dist = pickupDistanceSquared(e, px, py, pz, dim, int)
-            local aimedDefence = id == targetId and tool == "Crowbar" and e.defence
-            if dist and aimedDefence then -- the Crowbar's target is as far as its nearest point
+            local aimedDefence = id == targetId and PANEL_TOOLS[tool] and e.defence
+            if dist and aimedDefence then -- a panel tool's target is as far as its nearest point
                 local _, _, _, near = nearestPanelPoint(e, px, py, pz + 0.5)
                 dist = math.min(dist, near * near)
             end

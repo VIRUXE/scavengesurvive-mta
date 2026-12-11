@@ -143,6 +143,7 @@
     <export function="pickupCandidates" type="client"/>
     <export function="canCarryWorldItem" type="client"/>
     <export function="nearbyCrowbarTarget" type="client"/>
+    <export function="nearbyPanelTarget" type="client"/>
     <export function="itemObject" type="client"/>
     <export function="interactionActions" type="client"/>
     <export function="getProductionRecipes" type="client"/>

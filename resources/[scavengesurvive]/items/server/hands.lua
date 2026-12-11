@@ -1043,6 +1043,9 @@ return function(ctx)
     end
 
     local PANEL_QUERY_RADIUS = 6.0
+    -- the tools that work a built defence's panel wherever on it they are put (a Crowbar takes it down, a Motor or a
+    -- Keypad is fitted): the client names the defence and building measures to the panel, not to its origin
+    local PANEL_TOOLS = { Crowbar = true, Motor = true, Keypad = true, AdvancedKeypad = true }
     net.handler("itemPickupRequested", function(player, selection, targetId)
         local cid = charId(player)
         if not cid then
@@ -1088,11 +1091,11 @@ return function(ctx)
             end
             local rowType = row and itemType(row.uname)
             local recessed = c.held
-                and c.held.uname == "Crowbar"
+                and PANEL_TOOLS[c.held.uname]
                 and rowType
                 and rowType.defence
                 and builtDefence(decodeData(row.data))
-            -- a built defence under the Crowbar is found by PANEL_QUERY_RADIUS and building measures to the panel;
+            -- a built defence under a panel tool is found by PANEL_QUERY_RADIUS and building measures to the panel;
             -- anything else found that far off was not found at all (the Crowbar then tries what it takes apart)
             if row and not recessed and c.queryRadius > c.radius then
                 local px, py, pz = getElementPosition(c.player)
@@ -1266,10 +1269,11 @@ return function(ctx)
             end
             M.pickup(c.player, c.charId, row)
         end
-        -- The Crowbar's outlined target may be a built defence whose origin lies further off than its near end (a
-        -- sheet 3.8 m wide): the row is looked up within PANEL_QUERY_RADIUS, and building's removeDefence then
-        -- measures to the panel itself. Anything else found there still has to lie within the pickup radius.
-        local queryRadius = (targetId and held and held.uname == "Crowbar") and PANEL_QUERY_RADIUS or r
+        -- A panel tool's target (the Crowbar's outline, the defence a Motor or Keypad is fitted to) may be a built
+        -- defence whose origin lies further off than its near end (a sheet 3.8 m wide): the row is looked up within
+        -- PANEL_QUERY_RADIUS, and building (removeDefence, interactDefence) then measures to the panel itself.
+        -- Anything else found there still has to lie within the pickup radius.
+        local queryRadius = (targetId and held and PANEL_TOOLS[held.uname]) and PANEL_QUERY_RADIUS or r
         local request = {
             player = player,
             charId = cid,

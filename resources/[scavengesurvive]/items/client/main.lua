@@ -180,6 +180,16 @@ function nearbyCrowbarTarget()
     return id, obj, uname, opens == true
 end
 
+-- the built defence F with a Motor or a Keypad in hand is fitted to (world.panelTarget): id and object (or false);
+-- else false
+function nearbyPanelTarget()
+    local id, obj = world.panelTarget()
+    if not id then
+        return false
+    end
+    return id, obj
+end
+
 -- a world item's object, or false
 function itemObject(id)
     return world.objectOf(id)

@@ -377,7 +377,16 @@ local function handleDefenceInteract(player, row, mode)
     local held = exports.items:getHeld(player)
     local tool = held and held.uname
 
-    local px, py = getElementPosition(player)
+    -- a Motor or a Keypad reaches the defence's panel anywhere along it (items looks the row up by the id the client
+    -- sent, up to 6 m from its origin): measured to the panel, as the Crowbar's takedown is
+    local px, py, pz = getElementPosition(player)
+    local function distance(pl)
+        local x, y, z = getElementPosition(pl)
+        return defenceDistance(row, t, st, x, y, z)
+    end
+    if defenceDistance(row, t, st, px, py, pz) > 3.0 then
+        return
+    end
     local isBehind = defences.isBehind(t.defence, row.rz, row.x, row.y, px, py, st.pose)
 
     -- 1. Installing a Motor: works only from the back side
@@ -407,7 +416,7 @@ local function handleDefenceInteract(player, row, mode)
                     toast(pl, "DEFINSTMOTO")
                 end
             end)
-        end)
+        end, distance)
         return
     end
 
@@ -442,7 +451,7 @@ local function handleDefenceInteract(player, row, mode)
                     triggerClientEvent(pl, "keypadOpened", pl, cur.id, true)
                 end
             end)
-        end)
+        end, distance)
         return
     end
 

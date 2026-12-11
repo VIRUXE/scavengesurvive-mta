@@ -563,6 +563,15 @@ return function(ctx)
                 return requestWorldInteraction(targetId, not opens)
             end
         end
+        -- a Motor or a Keypad is fitted to the built defence whose panel it reaches (items nearbyPanelTarget), named
+        -- by id: a wide sheet's middle may lie beyond the 2 m pickup reach; with none near it opens a box as before
+        if heldNow and (heldNow.uname == "Motor" or heldNow.uname == "Keypad" or heldNow.uname == "AdvancedKeypad") then
+            local targetId = exports.items:nearbyPanelTarget()
+            if targetId then
+                blockEnterUntil = getTickCount() + TRUNK_ENTER_BLOCK_MS
+                return requestWorldInteraction(targetId)
+            end
+        end
         -- a ground bag opens on a tap and is picked up on a 500 ms hold; a sign or a body lying there (empty hands)
         -- edits or investigates on a tap and is picked up on the hold (upstream "Press F to edit / investigate,
         -- Hold F to pick up", #136, #139)

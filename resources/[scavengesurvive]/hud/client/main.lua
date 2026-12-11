@@ -932,6 +932,12 @@ local function drawKeyActions(driver)
             outline.draw(obj)
             crowbarName, crowbarOpens = lang.itemName(uname), opens == true
         end
+    elseif held and (held.uname == "Motor" or held.uname == "Keypad" or held.uname == "AdvancedKeypad") then
+        -- the defence F fits it to (keys.lua) is outlined
+        local id, obj = exports.items:nearbyPanelTarget()
+        if id and obj then
+            outline.draw(obj)
+        end
     end
     local lines = keyactions.lines({
         spawned = true,
