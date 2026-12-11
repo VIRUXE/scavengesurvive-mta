@@ -579,6 +579,7 @@ return {
     ["Opened a dumpster"] = "Открыл мусорный контейнер",
     ["Opened the glovebox of vehicle {vehicle_id}"] = "Открыл бардачок транспорта {vehicle_id}",
     ["Opened the keypad of {uname}"] = "Открыл кодовую панель {uname}",
+    ["Orbit"] = "Орбита",
     ["Pause"] = "Пауза",
     ["Picked up {uname}"] = "Подобрал {uname}",
     ["Placed {uname}"] = "Установил {uname}",

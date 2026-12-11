@@ -555,6 +555,7 @@ return {
     ["Opened a dumpster"] = "7ell poubelle kbira",
     ["Opened the glovebox of vehicle {vehicle_id}"] = "7ell Boite a Gants dyal tomobil {vehicle_id}",
     ["Opened the keypad of {uname}"] = "7ell clavier dyal {uname}",
+    ["Orbit"] = "Orbita",
     ["Pause"] = "Pause",
     ["Picked up {uname}"] = "Hezz {uname}",
     ["Placed {uname}"] = "7ett {uname}",

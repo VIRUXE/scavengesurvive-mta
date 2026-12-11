@@ -537,6 +537,7 @@ return {
     ["Opened a dumpster"] = "Otvorio kontejner za smeće",
     ["Opened the glovebox of vehicle {vehicle_id}"] = "Otvorio pretinac vozila {vehicle_id}",
     ["Opened the keypad of {uname}"] = "Otvorio tastaturu na {uname}",
+    ["Orbit"] = "Orbita",
     ["Pause"] = "Pauza",
     ["Picked up {uname}"] = "Podigao {uname}",
     ["Placed {uname}"] = "Postavio {uname}",

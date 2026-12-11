@@ -558,6 +558,7 @@ return {
     ["Opened a dumpster"] = "A deschis un container de gunoi",
     ["Opened the glovebox of vehicle {vehicle_id}"] = "A deschis torpedoul vehiculului {vehicle_id}",
     ["Opened the keypad of {uname}"] = "A deschis tastatura de la {uname}",
+    ["Orbit"] = "Orbitare",
     ["Pause"] = "Pauză",
     ["Picked up {uname}"] = "A ridicat {uname}",
     ["Placed {uname}"] = "A așezat {uname}",

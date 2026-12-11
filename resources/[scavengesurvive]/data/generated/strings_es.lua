@@ -579,6 +579,7 @@ return {
     ["Opened a dumpster"] = "Abrió un contenedor de basura",
     ["Opened the glovebox of vehicle {vehicle_id}"] = "Abrió la guantera del vehículo {vehicle_id}",
     ["Opened the keypad of {uname}"] = "Abrió el teclado de {uname}",
+    ["Orbit"] = "Órbita",
     ["Pause"] = "Pausa",
     ["Picked up {uname}"] = "Recogió {uname}",
     ["Placed {uname}"] = "Colocó {uname}",

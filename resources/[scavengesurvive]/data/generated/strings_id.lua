@@ -558,6 +558,7 @@ return {
     ["Opened a dumpster"] = "Membuka bak sampah",
     ["Opened the glovebox of vehicle {vehicle_id}"] = "Membuka laci dasbor kendaraan {vehicle_id}",
     ["Opened the keypad of {uname}"] = "Membuka keypad {uname}",
+    ["Orbit"] = "Orbit",
     ["Pause"] = "Jeda",
     ["Picked up {uname}"] = "Memungut {uname}",
     ["Placed {uname}"] = "Menaruh {uname}",

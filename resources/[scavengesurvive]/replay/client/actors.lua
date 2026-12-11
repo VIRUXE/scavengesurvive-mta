@@ -140,7 +140,9 @@ return function(ctx)
             end
             setPlace(g.ped, st)
             setElementPosition(g.ped, st.x, st.y, st.z)
-            setElementRotation(g.ped, 0, 0, st.rz or g.rz or 0)
+            -- setPedRotation sets the current and the target heading; setElementRotation only the current one, and
+            -- the ped's idle/anim task turns it back to its stale target
+            setPedRotation(g.ped, st.rz or g.rz or 0)
             g.rz = st.rz or g.rz
             local move = interp.moveState(st, interp.speed(track, st.t or 0))
             local pose = ANIM[move]

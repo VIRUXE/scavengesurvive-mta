@@ -555,6 +555,7 @@ return {
     ["Opened a dumpster"] = "Otevřel kontejner na odpadky",
     ["Opened the glovebox of vehicle {vehicle_id}"] = "Otevřel přihrádku vozidla {vehicle_id}",
     ["Opened the keypad of {uname}"] = "Otevřel klávesnici {uname}",
+    ["Orbit"] = "Orbita",
     ["Pause"] = "Pozastavit",
     ["Picked up {uname}"] = "Sebral {uname}",
     ["Placed {uname}"] = "Položil {uname}",

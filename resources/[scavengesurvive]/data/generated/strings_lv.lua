@@ -576,6 +576,7 @@ return {
     ["Opened a dumpster"] = "Atvēra atkritumu konteineru",
     ["Opened the glovebox of vehicle {vehicle_id}"] = "Atvēra transportlīdzekļa {vehicle_id} cimdu nodalījumu",
     ["Opened the keypad of {uname}"] = "Atvēra {uname} kodu paneli",
+    ["Orbit"] = "Orbīta",
     ["Pause"] = "Pauze",
     ["Picked up {uname}"] = "Pacēla {uname}",
     ["Placed {uname}"] = "Novietoja {uname}",
