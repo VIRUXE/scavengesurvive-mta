@@ -5,6 +5,8 @@
     <include resource="lib"/>
     <script src="server/main.lua" type="server"/>
     <script src="client/main.lua" type="client"/>
+    <script src="client/rockstar_mat.lua" type="client"/>
+    <file src="client/rockstar_mat.fx"/>
     <file src="manifest.lua"/>
     <file src="files/7_11_sign01.col"/>
     <file src="files/7_11_sign01.dff"/>
