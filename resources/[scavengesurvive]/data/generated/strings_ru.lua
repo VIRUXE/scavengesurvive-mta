@@ -455,6 +455,7 @@ return {
     ["Fit a Motor to a defence, then a Keypad. Do not keep the code 0000!"] = "Установи на укрепление Мотор, потом Кодовую панель. Не оставляй код 0000!",
     ["Fit a tow bar to tie a rope here"] = "Установите фаркоп, чтобы привязать здесь верёвку",
     ["Fit battery"] ="Установить аккумулятор",
+    ["Fit filter"] = "Установить фильтр",
     ["Fit starter motor"] = "Установить стартер",
     ["Fitted a keypad to {uname}"] = "Установил кодовую панель на {uname}",
     ["Fitted a part to vehicle {vehicle_id}"] = "Установил деталь на транспорт {vehicle_id}",

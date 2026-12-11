@@ -439,6 +439,7 @@ return {
     ["Fit a Motor to a defence, then a Keypad. Do not keep the code 0000!"] = "Rekkeb Moteur f difa3, mn ba3d Clavier. Ma tb9ach b code 0000!",
     ["Fit a tow bar to tie a rope here"] = "Rekkeb barre dial remorquage bach terbet l7bel hna",
     ["Fit battery"] ="Rekkeb batterie",
+    ["Fit filter"] = "Rekkeb filtre",
     ["Fit starter motor"] = "Rekkeb demarreur",
     ["Fitted a keypad to {uname}"] = "Rekkeb clavier f {uname}",
     ["Fitted a part to vehicle {vehicle_id}"] = "Rekkeb pièce f tomobil {vehicle_id}",

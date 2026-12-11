@@ -440,6 +440,7 @@ return {
     ["Fit a Motor to a defence, then a Keypad. Do not keep the code 0000!"] = "Pasang Motor Listrik pada pertahanan, lalu Papan Kunci Angka. Jangan pakai kode 0000!",
     ["Fit a tow bar to tie a rope here"] = "Pasang batang derek untuk mengikat tali di sini",
     ["Fit battery"] ="Pasang aki",
+    ["Fit filter"] = "Pasang filter",
     ["Fit starter motor"] = "Pasang motor starter",
     ["Fitted a keypad to {uname}"] = "Memasang keypad pada {uname}",
     ["Fitted a part to vehicle {vehicle_id}"] = "Memasang bagian ke kendaraan {vehicle_id}",

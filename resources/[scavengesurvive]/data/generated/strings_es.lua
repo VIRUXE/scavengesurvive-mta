@@ -455,6 +455,7 @@ return {
     ["Fit a Motor to a defence, then a Keypad. Do not keep the code 0000!"] = "Pon un Motor a una defensa y luego un Teclado numérico. ¡No dejes el código 0000!",
     ["Fit a tow bar to tie a rope here"] = "Monta una barra de remolque para atar una cuerda aquí",
     ["Fit battery"] ="Colocar la batería",
+    ["Fit filter"] = "Colocar el filtro",
     ["Fit starter motor"] = "Colocar el motor de arranque",
     ["Fitted a keypad to {uname}"] = "Instaló un teclado en {uname}",
     ["Fitted a part to vehicle {vehicle_id}"] = "Montó una pieza en el vehículo {vehicle_id}",

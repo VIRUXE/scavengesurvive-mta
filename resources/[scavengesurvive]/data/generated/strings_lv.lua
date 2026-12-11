@@ -454,6 +454,7 @@ return {
     ["Fit a Motor to a defence, then a Keypad. Do not keep the code 0000!"] = "Uzstādi aizsargbarjerai Motoru, tad Kodu paneli. Neatstāj kodu 0000!",
     ["Fit a tow bar to tie a rope here"] = "Uzstādi sakabes āķi, lai šeit piesietu virvi",
     ["Fit battery"] ="Ielikt akumulatoru",
+    ["Fit filter"] = "Ielikt filtru",
     ["Fit starter motor"] = "Ielikt starteri",
     ["Fitted a keypad to {uname}"] = "Uzstādīja kodu paneli uz {uname}",
     ["Fitted a part to vehicle {vehicle_id}"] = "Uzstādīja detaļu transportlīdzeklim {vehicle_id}",

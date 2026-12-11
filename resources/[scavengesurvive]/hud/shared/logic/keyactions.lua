@@ -28,6 +28,7 @@ M.SPECIAL = {
     FishRod = "Cast line", -- #141
     NightVision = "Wear goggles", -- the port's own goggles (items goggles.lua)
     ThermalVision = "Wear goggles",
+    Filter = "Fit filter", -- into the worn respirator or gas mask (items masks.lua)
 }
 M.BODY_PART_VERB = "Install body part"
 -- The engine key's line in the driver's seat by the ignition (hud ignitionHint): nil is "Toggle engine"

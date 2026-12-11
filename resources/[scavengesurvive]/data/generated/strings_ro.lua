@@ -440,6 +440,7 @@ return {
     ["Fit a Motor to a defence, then a Keypad. Do not keep the code 0000!"] = "Montează un motor pe o apărare, apoi o tastatură cu cod. Nu păstra codul 0000!",
     ["Fit a tow bar to tie a rope here"] = "Montează un cârlig de remorcare ca să legi o frânghie aici",
     ["Fit battery"] ="Montează bateria",
+    ["Fit filter"] = "Montează filtrul",
     ["Fit starter motor"] = "Montează electromotorul",
     ["Fitted a keypad to {uname}"] = "A montat o tastatură la {uname}",
     ["Fitted a part to vehicle {vehicle_id}"] = "A montat o piesă la vehiculul {vehicle_id}",

@@ -45,7 +45,7 @@ Uma máscara posta na cara ([Máscaras](Masks)) deixa parte do gás de fora. Nen
 - Uma máscara gasta-se mais depressa enquanto respiras gás através dela, e mais ainda com gás mais denso: uma passagem pelo meio da nuvem leva mais de metade de um filtro de máscara de gás e quase todo o de um respirador. Leva um [Filtro](Filter) de reserva.
 - Também envelhece devagar enquanto a tiveres na cara, com gás ou sem ele. Tira-a ao ar limpo e põe-na quando vires a nuvem a chegar.
 - O que resta aparece a seguir ao nome: `Máscara de gás (filtro 63%)`.
-- Com o filtro gasto, um respirador ou uma máscara de gás só deixa de fora 10 % e custa mais a respirar. Pega num [Filtro](Filter) e usa-o com a máscara posta para colocar um novo; o velho é deitado fora.
+- Com o filtro gasto, um respirador ou uma máscara de gás só deixa de fora 10 % e custa mais a respirar. Pega num [Filtro](Filter) e carrega na tecla de interagir (`F`) com a máscara posta para colocar um novo; o velho é deitado fora.
 - As vedações da própria máscara também se gastam, só com gás e muito mais devagar (cerca de dez filtros). Uma máscara com menos de metade da vedação deixa passar gás.
 - Uma máscara que encontres já foi usada: o filtro está algures entre quase gasto e quase cheio, a vedação entre meio gasta e nova.
 

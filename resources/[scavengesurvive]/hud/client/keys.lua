@@ -833,6 +833,8 @@ return function(ctx)
                 or held.uname == "Shield"
                 or held.uname == "HerpDerp"
                 or held.uname == "Parachute"
+                -- a Filter goes into the worn respirator or gas mask (the server says when none is worn)
+                or held.uname == "Filter"
                 or exports.items:isHandWearable(held.uname)
                 -- a Tool Battery changes the battery of worn goggles, unless something it fits lies in reach
                 or (

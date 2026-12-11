@@ -45,7 +45,7 @@ A mask worn on the face ([Masks](Masks)) keeps part of the gas out. None keeps a
 - A mask wears fastest while you breathe gas through it, faster in thicker gas: one pass through the middle of the cloud takes more than half a Gas Mask filter and most of a Half Respirator's. Carry a spare [Filter](Filter).
 - It also ages slowly for as long as it is on your face, gas or no gas. Take it off in clean air and put it on when you see the cloud coming.
 - What is left shows after its name: `Gas Mask (filter 63%)`.
-- With a spent filter a respirator or gas mask keeps out only 10 %, and is harder to breathe through. Hold a [Filter](Filter) and use it while you wear the mask to fit a fresh one; the old one is thrown away.
+- With a spent filter a respirator or gas mask keeps out only 10 %, and is harder to breathe through. Hold a [Filter](Filter) and press the interact key (`F`) while you wear the mask to fit a fresh one; the old one is thrown away.
 - The mask's own seals wear too, only in gas and far more slowly (about ten filters). A mask with less than half its seal leaks.
 - A mask you find has been used: its filter is somewhere between nearly spent and most of the way full, its seal between part worn and new.
 

@@ -421,6 +421,7 @@ return {
     ["Fit a Motor to a defence, then a Keypad. Do not keep the code 0000!"] = "Ugradi Motor u obranu, pa Tastaturu sa šifrom. Ne ostavljaj šifru 0000!",
     ["Fit a tow bar to tie a rope here"] = "Postavi kuku za vuču da ovdje vežeš uže",
     ["Fit battery"] ="Postavi akumulator",
+    ["Fit filter"] = "Postavi filter",
     ["Fit starter motor"] = "Postavi anlaser",
     ["Fitted a keypad to {uname}"] = "Ugradio tastaturu na {uname}",
     ["Fitted a part to vehicle {vehicle_id}"] = "Ugradio dio na vozilo {vehicle_id}",

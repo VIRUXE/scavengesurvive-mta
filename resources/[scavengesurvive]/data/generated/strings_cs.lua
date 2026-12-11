@@ -439,6 +439,7 @@ return {
     ["Fit a Motor to a defence, then a Keypad. Do not keep the code 0000!"] = "Na zábranu dej motor, pak kódovou klávesnici. Nenechávej kód 0000!",
     ["Fit a tow bar to tie a rope here"] = "Namontuj tažné zařízení, abys sem mohl uvázat lano",
     ["Fit battery"] ="Nasadit baterii",
+    ["Fit filter"] = "Nasadit filtr",
     ["Fit starter motor"] = "Nasadit startér",
     ["Fitted a keypad to {uname}"] = "Namontoval klávesnici na {uname}",
     ["Fitted a part to vehicle {vehicle_id}"] = "Namontoval díl na vozidlo {vehicle_id}",
