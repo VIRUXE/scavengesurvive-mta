@@ -1,7 +1,8 @@
 -- Handcuffs (upstream item/handcuffs.pwn): holding the interact key next to a player for 3 s cuffs them with the
 -- Handcuffs in hand, or, with empty hands, uncuffs a cuffed one and takes the cuffs. The target must hold no item and
--- no weapon either way. Letting go of the key, moving, the target walking out of reach or into someone else's cuffing
--- cancels it. ctx = { db, state, hands, destroy, charId, toast, isPlayerCuffed, setPlayerCuffed, isOnDuty } built by
+-- no weapon to be cuffed; uncuffing takes them off whatever the target holds (a cuffed player cannot drop it).
+-- Letting go of the key, moving, the target walking out of reach or into someone else's cuffing cancels it.
+-- ctx = { db, state, hands, destroy, charId, toast, isPlayerCuffed, setPlayerCuffed, isOnDuty } built by
 -- server/main.lua; items' treatmentCancelRequested (key released) routes to M.cancel.
 return function(ctx)
     local db, state, hands = ctx.db, ctx.state, ctx.hands
@@ -32,8 +33,10 @@ return function(ctx)
         end
     end
 
-    -- upstream CanPlayerHandcuffPlayer: next to each other, the target holds no weapon and no item
-    local function canReach(player, target)
+    -- upstream CanPlayerHandcuffPlayer: next to each other, the target holds no weapon and no item. Uncuffing
+    -- (cuffing false) skips the hands: upstream wanted them empty too, which left a player cuffed for good once
+    -- something was in their hands.
+    local function canReach(player, target, cuffing)
         if not isElement(target) or isPedDead(target) or getPedOccupiedVehicle(target) then
             return false
         end
@@ -42,14 +45,14 @@ return function(ctx)
         if getDistanceBetweenPoints3D(x, y, z, tx, ty, tz) > REACH then
             return false
         end
-        return not state.held[target] and getPedWeapon(target) == 0
+        return not cuffing or (not state.held[target] and getPedWeapon(target) == 0)
     end
 
     local function finish(player, a)
         stop(player)
         local target = a.target
         local held = state.held[player]
-        if not canReach(player, target) or (isPlayerCuffed(target) == true) == a.cuffing then
+        if not canReach(player, target, a.cuffing) or (isPlayerCuffed(target) == true) == a.cuffing then
             return
         end
         if a.cuffing then
@@ -110,7 +113,7 @@ return function(ctx)
         if not a.cuffing and held then
             return stop(player)
         end
-        if not canReach(player, a.target) then
+        if not canReach(player, a.target, a.cuffing) then
             return stop(player)
         end
         a.left = a.left - CHECK_MS
@@ -126,7 +129,7 @@ return function(ctx)
         if active[player] or beingCuffed[target] or (held and not cuffing) then
             return false
         end
-        if isOnDuty(target) or getPedOccupiedVehicle(player) or not canReach(player, target) then
+        if isOnDuty(target) or getPedOccupiedVehicle(player) or not canReach(player, target, cuffing) then
             return false
         end
         if cuffing == (isPlayerCuffed(target) == true) or (not cuffing and getPedWeapon(player) ~= 0) then

@@ -1257,11 +1257,18 @@ return function(ctx)
         )
     end
 
-    net.handler("itemWearRequested", M.wear, { rate = 5 })
+    -- a cuffed or knocked-out player changes nothing they wear: a bag taken off into the hands of a cuffed player
+    -- could not be dropped and kept the cuffs on for good (uncuffing wanted empty hands, 2026-12-11)
+    net.handler("itemWearRequested", function(player, itemId)
+        if isIncapacitated and isIncapacitated(player) then
+            return
+        end
+        M.wear(player, itemId)
+    end, { rate = 5 })
 
     net.handler("itemUnwearRequested", function(player, slot)
         local cid = charId(player)
-        if not cid or not slot or type(slot) ~= "string" then
+        if not cid or not slot or type(slot) ~= "string" or (isIncapacitated and isIncapacitated(player)) then
             return
         end
         local worn = state[slot] and state[slot][player]
