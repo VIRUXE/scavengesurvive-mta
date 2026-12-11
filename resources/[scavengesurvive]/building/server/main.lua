@@ -212,6 +212,57 @@ local function defenceDistance(row, t, st, px, py, pz)
     return math.min(centre, math.sqrt(ex * ex + ey * ey + ez * ez))
 end
 
+-- A point of the defence's model (its own axes, as the COL bounds are written) in the world: defenceDistance's turn
+-- undone (ry, then rx, then rz).
+local function panelToWorld(row, st, lx, ly, lz)
+    local ax, ay, az = math.rad(st.rx or 0), math.rad(st.ry or 0), math.rad(row.rz or 0)
+    local sx, cx, sy, cy, sz, cz = math.sin(ax), math.cos(ax), math.sin(ay), math.cos(ay), math.sin(az), math.cos(az)
+    local x1, z2 = lx * cy + lz * sy, -lx * sy + lz * cy
+    local y1, dz = ly * cx - z2 * sx, ly * sx + z2 * cx
+    return row.x + x1 * cz - y1 * sz, row.y + x1 * sz + y1 * cz, row.z + dz
+end
+
+-- A crowbar, motor or keypad works on a panel from straight behind it (not upstream; the 2026-12-08 raid on a motel
+-- corridor took doors down from the roof a storey above them and from 1.4 m past a door's edge). isBehind only says
+-- which side of the panel's line the player is on; this also wants the player's chest within the panel's span:
+-- a standing panel's width (along its face, BACK_REACH either side) and height (BACK_BELOW under, BACK_ABOVE over),
+-- a lying panel's area (BACK_REACH round it) and no higher than FLAT_ABOVE over it. The span is the model's COL
+-- bounds turned into the world.
+local BACK_REACH, BACK_BELOW, BACK_ABOVE, FLAT_ABOVE = 1.0, 1.0, 0.5, 2.0
+local function inBackReach(row, t, st, px, py, pz)
+    local shape = t and t.defence and st and collisionModels[t.model]
+    if not shape then
+        return true
+    end
+    local b = shape.bounds
+    local cz = pz + 0.5
+    local poseRotZ = (st.pose and t.defence[st.pose] and t.defence[st.pose][3]) or 0
+    local f = math.rad((row.rz or 0) - poseRotZ)
+    local ux, uy = math.cos(f), math.sin(f) -- along the face (isBehind's facing turned 90 degrees)
+    local minA, maxA, minX, maxX, minY, maxY, minZ, maxZ =
+        math.huge, -math.huge, math.huge, -math.huge, math.huge, -math.huge, math.huge, -math.huge
+    for _, lx in ipairs({ b[1], b[4] }) do
+        for _, ly in ipairs({ b[2], b[5] }) do
+            for _, lz in ipairs({ b[3], b[6] }) do
+                local x, y, z = panelToWorld(row, st, lx, ly, lz)
+                local a = (x - row.x) * ux + (y - row.y) * uy
+                minA, maxA = math.min(minA, a), math.max(maxA, a)
+                minX, maxX, minY, maxY = math.min(minX, x), math.max(maxX, x), math.min(minY, y), math.max(maxY, y)
+                minZ, maxZ = math.min(minZ, z), math.max(maxZ, z)
+            end
+        end
+    end
+    if st.pose == "horizontal" then
+        return px >= minX - BACK_REACH
+            and px <= maxX + BACK_REACH
+            and py >= minY - BACK_REACH
+            and py <= maxY + BACK_REACH
+            and cz <= maxZ + FLAT_ABOVE
+    end
+    local a = (px - row.x) * ux + (py - row.y) * uy
+    return a >= minA - BACK_REACH and a <= maxA + BACK_REACH and cz >= minZ - BACK_BELOW and cz <= maxZ + BACK_ABOVE
+end
+
 -- distance(player): how far the player is from the defence when the hold ends (the Crowbar's defenceDistance);
 -- without it the distance to the row's origin
 local function holdDefenceAction(player, row, tool, label, ms, finish, distance)
@@ -330,21 +381,36 @@ end
 -- work through a whole wall from the room behind the panel's back. A wall here is a surface seen from both ends
 -- of the line from the player's chest to the panel, WALL_THICK or more apart (a house wall's two faces are 15 cm
 -- apart); a panel sunk into one face, or behind a window's single collision plane, is not behind a wall. Main
--- world only, and never when the server's world is not loaded.
+-- world only, and never when the server's world is not loaded. The lines end at the middle of the panel's shape
+-- and 30 cm above and below it: the old ends, 15 and 60 cm over the origin, assumed a bottom origin, and on a
+-- centred panel built up against a lintel the upper end lay inside the lintel, where both rays meet the same face
+-- and the wall vanished (2026-12-08 raid).
 local WALL_THICK = 0.08
+local function wallTargets(row)
+    local t = exports.data:itemType(row.type_uname or row.uname)
+    local st = defences.state(decodeData(row.data))
+    local shape = t and st and collisionModels[t.model]
+    local x, y, z = row.x, row.y, row.z
+    if shape then
+        local b = shape.bounds
+        x, y, z = panelToWorld(row, st, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2, (b[3] + b[6]) / 2)
+    end
+    return { { x, y, z }, { x, y, z + 0.3 }, { x, y, z - 0.3 } }
+end
+
 local function behindWall(player, row)
     if (row.interior or 0) ~= 0 or (row.dimension or 0) ~= 0 or not geom.ready() then
         return false
     end
     local px, py, pz = getElementPosition(player)
     local sz = pz + 0.5
-    for _, height in ipairs({ 0.15, 0.6 }) do
-        local tz = row.z + height
-        local ax, ay, az = geom.ray(px, py, sz, row.x, row.y, tz)
+    for _, target in ipairs(wallTargets(row)) do
+        local tx, ty, tz = target[1], target[2], target[3]
+        local ax, ay, az = geom.ray(px, py, sz, tx, ty, tz)
         if not ax then
             return false
         end
-        local bx, by, bz = geom.ray(row.x, row.y, tz, px, py, sz)
+        local bx, by, bz = geom.ray(tx, ty, tz, px, py, sz)
         if not bx or getDistanceBetweenPoints3D(ax, ay, az, bx, by, bz) < WALL_THICK then
             return false
         end
@@ -388,6 +454,7 @@ local function handleDefenceInteract(player, row, mode)
         return
     end
     local isBehind = defences.isBehind(t.defence, row.rz, row.x, row.y, px, py, st.pose)
+        and inBackReach(row, t, st, px, py, pz)
 
     -- 1. Installing a Motor: works only from the back side
     if not door and tool == "Motor" and isBehind then
@@ -509,6 +576,9 @@ local function activateDefence(row, t, pose, done, player)
     local d = decodeData(row.data)
     -- the builder's character: only they work a Large Frame's covering (defences.coveringAccess)
     st.owner = player and isElement(player) and charId(player) or nil
+    -- where it was built: every later Adjust measures its 3 m from here, not from where the last one left it (the
+    -- 2026-12-08 raid walked a panel 8 m over thin air in four adjusts)
+    st.ox, st.oy = x, y
     d.defence = st
     local sql = "UPDATE items SET x = ?, y = ?, z = ?, rz = ?, data = ?, despawn_at = NULL, loot_spawn_id = NULL "
         .. "WHERE id = ? AND x IS NOT NULL"
@@ -707,7 +777,6 @@ function removeDefence(player, itemId)
         if not (t and t.defence and st) then
             return
         end
-        local px, py, pz = getElementPosition(c.player)
         local function distance(pl)
             local x, y, z = getElementPosition(pl)
             return defenceDistance(row, t, st, x, y, z)
@@ -721,34 +790,41 @@ function removeDefence(player, itemId)
             toast(pl, "DEFENCE_BELOW")
             return true
         end
+        local function refuse(pl, cur, code)
+            log.event("building.removed", defenceLine(cur, { player = pl, ok = false, code = code }), "warn")
+            toast(pl, code)
+            return true
+        end
+        -- from the back side, straight behind the panel, not through a wall (user decision 2026-11-30): checked
+        -- when the hold starts and again when it ends, from where the player stands then
+        local function refuseFromHere(pl, cur, curSt)
+            local x, y, z = getElementPosition(pl)
+            if not defences.isBehind(t.defence, cur.rz, cur.x, cur.y, x, y, curSt.pose) then
+                return refuse(pl, cur, "DEFENCE_FRONT")
+            end
+            if not inBackReach(cur, t, curSt, x, y, z) then
+                return refuse(pl, cur, "DEFENCE_REACH")
+            end
+            if refuseBelow(pl, cur, z) then
+                return true
+            end
+            if behindWall(pl, cur) then
+                return refuse(pl, cur, "ITEM_WALL_BLOCKED")
+            end
+            return false
+        end
         if distance(c.player) > 3.0 then
             return
         end
-        if not defences.isBehind(t.defence, row.rz, row.x, row.y, px, py, st.pose) then
-            return toast(c.player, "DEFENCE_FRONT")
-        end
-        if refuseBelow(c.player, row, pz) then
+        if refuseFromHere(c.player, row, st) then
             return
-        end
-        -- nothing is taken down through a wall, whoever built it (user decision 2026-11-30)
-        if behindWall(c.player, row) then
-            log.event(
-                "building.removed",
-                defenceLine(row, { player = c.player, ok = false, code = "ITEM_WALL_BLOCKED" }),
-                "warn"
-            )
-            return toast(c.player, "ITEM_WALL_BLOCKED")
         end
         local ms = exports.character:skillTimeModifier(c.player, defences.REMOVE_MS, "Construction")
         local label = lang.formatFor(c.player, "Removing %s", lang.itemName(t.uname, c.player))
         holdDefenceAction(c.player, row, "Crowbar", label, ms, function(pl, cur)
             local curData = decodeData(cur.data)
             local curSt = defences.state(curData)
-            if not curSt then
-                return
-            end
-            local _, _, curPz = getElementPosition(pl)
-            if refuseBelow(pl, cur, curPz) then
+            if not curSt or refuseFromHere(pl, cur, curSt) then
                 return
             end
             if movingDefences[cur.id] and isTimer(movingDefences[cur.id]) then

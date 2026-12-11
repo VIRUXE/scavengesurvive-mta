@@ -588,6 +588,7 @@ return {
     ["Spawned"] = "Muncul di peta",
     ["Staff {action} by {actor}"] = "Staf: {action} oleh {actor}",
     ["Stand on the left, just behind the driver's door and ahead of the rear wheel. Face and look at the fuel cap. Hold [F] and stay still."] = "Berdirilah di sisi kiri, tepat di belakang pintu pengemudi dan di depan roda belakang. Hadap dan lihat tutup tangki. Tahan [F] dan jangan bergerak.",
+    ["Stand right behind the defence to remove it"] = "Berdirilah tepat di belakang pertahanan untuk melepasnya",
     ["Started a generator"] = "Menyalakan generator",
     ["Started broadcasting on {freq}"] = "Mulai menyiarkan di {freq}",
     ["Stop"] = "Berhenti",

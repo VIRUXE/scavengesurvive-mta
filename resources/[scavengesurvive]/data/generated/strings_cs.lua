@@ -585,6 +585,7 @@ return {
     ["Spawned"] = "Objevil se na mapě",
     ["Staff {action} by {actor}"] = "Tým: {action}, provedl {actor}",
     ["Stand on the left, just behind the driver's door and ahead of the rear wheel. Face and look at the fuel cap. Hold [F] and stay still."] = "Postav se vlevo těsně za dveře řidiče a před zadní kolo. Otoč se k víčku nádrže a dívej se na něj. Drž [F] a nehýbej se.",
+    ["Stand right behind the defence to remove it"] = "Pro odstranění se postav přímo za zábranu",
     ["Started a generator"] = "Nastartoval generátor",
     ["Started broadcasting on {freq}"] = "Začal vysílat na {freq}",
     ["Stop"] = "Zastavit",

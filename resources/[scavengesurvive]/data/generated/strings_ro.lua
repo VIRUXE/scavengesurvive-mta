@@ -588,6 +588,7 @@ return {
     ["Spawned"] = "A apărut pe hartă",
     ["Staff {action} by {actor}"] = "Staff: {action} de {actor}",
     ["Stand on the left, just behind the driver's door and ahead of the rear wheel. Face and look at the fuel cap. Hold [F] and stay still."] = "Stai pe partea stângă, imediat în spatele ușii șoferului și în fața roții din spate. Întoarce-te spre capacul rezervorului și privește-l. Ține apăsat [F] și nu te mișca.",
+    ["Stand right behind the defence to remove it"] = "Stai chiar în spatele apărării ca s-o elimini",
     ["Started a generator"] = "A pornit un generator",
     ["Started broadcasting on {freq}"] = "A început să emită pe {freq}",
     ["Stop"] = "Oprește",

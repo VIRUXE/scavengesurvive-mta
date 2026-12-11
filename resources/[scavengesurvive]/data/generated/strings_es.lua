@@ -609,6 +609,7 @@ return {
     ["Spawned"] = "Apareció en el mapa",
     ["Staff {action} by {actor}"] = "Staff: {action} por {actor}",
     ["Stand on the left, just behind the driver's door and ahead of the rear wheel. Face and look at the fuel cap. Hold [F] and stay still."] = "Ponte en el lado izquierdo, justo detrás de la puerta del conductor y delante de la rueda trasera. Ponte de cara al tapón y mira hacia él. Mantén [F] y no te muevas.",
+    ["Stand right behind the defence to remove it"] = "Ponte justo detrás de la defensa para quitarla",
     ["Started a generator"] = "Arrancó un generador",
     ["Started broadcasting on {freq}"] = "Empezó a emitir en {freq}",
     ["Stop"] = "Detener",

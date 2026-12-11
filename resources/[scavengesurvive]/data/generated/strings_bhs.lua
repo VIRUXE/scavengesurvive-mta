@@ -567,6 +567,7 @@ return {
     ["Spawned"] = "Pojavio se na mapi",
     ["Staff {action} by {actor}"] = "Osoblje: {action}, izvršio {actor}",
     ["Stand on the left, just behind the driver's door and ahead of the rear wheel. Face and look at the fuel cap. Hold [F] and stay still."] = "Stani s lijeve strane, odmah iza vozačevih vrata i ispred stražnjeg kotača. Okreni se prema čepu spremnika i gledaj u njega. Drži [F] i ne miči se.",
+    ["Stand right behind the defence to remove it"] = "Stani tačno iza obrane da je ukloniš",
     ["Started a generator"] = "Upalio agregat",
     ["Started broadcasting on {freq}"] = "Počeo emitovanje na {freq}",
     ["Stop"] = "Zaustavi",

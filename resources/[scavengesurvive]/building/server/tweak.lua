@@ -42,11 +42,13 @@ return function(ctx)
         if tweaks[player] then
             M.commit(player)
         end
+        -- a built defence keeps where it was built (activateDefence's ox, oy): its range never restarts
+        local built = arrow == true and defences.state(decodeData(row.data)) or nil
         tweaks[player] = {
             id = row.id,
             uname = row.type_uname,
-            ox = row.x,
-            oy = row.y,
+            ox = built and tonumber(built.ox) or row.x,
+            oy = built and tonumber(built.oy) or row.y,
             oz = row.z,
             orz = row.rz,
             x = row.x,

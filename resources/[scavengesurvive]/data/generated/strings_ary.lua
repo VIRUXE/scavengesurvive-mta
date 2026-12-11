@@ -585,6 +585,7 @@ return {
     ["Spawned"] = "Ban f lkharita",
     ["Staff {action} by {actor}"] = "Staff: {action} mn 3end {actor}",
     ["Stand on the left, just behind the driver's door and ahead of the rear wheel. Face and look at the fuel cap. Hold [F] and stay still."] = "وقف فالجهة ليسر، نيشان مورا باب الشيفور وقدّام الرويضة اللورانية. دور لغطا ديال الريزيرفوار وشوف فيه. بقى ضاغط على [F] وبلا ما تتحرك.",
+    ["Stand right behind the defence to remove it"] = "Wqef mn wra l-defence nichan bach t7iydha",
     ["Started a generator"] = "Che3el Groupe",
     ["Started broadcasting on {freq}"] = "Bda ybetth 3la {freq}",
     ["Stop"] = "Wqef",

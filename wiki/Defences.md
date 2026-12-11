@@ -44,11 +44,11 @@ Right after a defence is built (and after most items are constructed on the grou
 
 On a defence the yellow arrow shows its front: the side from which a Crowbar cannot take it down and a Motor or Keypad cannot be fitted. A Campfire and a Plot Pole open no pad.
 
-A defence you built can be adjusted again later: with a **Hammer** in hand, face it within 2 m, press `F` and choose **Adjust**. The pad opens as it did after building, and the 3 m count from where the defence stands now. Only the character that built it can do this (*Only its builder can adjust this*), never through a wall, and a defence built before builders were recorded cannot be adjusted at all.
+A defence you built can be adjusted again later: with a **Hammer** in hand, face it within 2 m, press `F` and choose **Adjust**. The pad opens as it did after building, and the 3 m still count from where the defence was first built, however many times it is adjusted (a defence built before 2026-12-11 counts from where it stands). Only the character that built it can do this (*Only its builder can adjust this*), never through a wall, and a defence built before builders were recorded cannot be adjusted at all.
 
 ## Taking one down
 
-Hold a **Crowbar** and hold `F` on the defence for 10 seconds. You must stand at its back, the inside: from the front you are told that you can only remove a defence from the inside. A defence is never taken down through a wall: with one between you and it you are told a wall is in the way, whoever built it. A defence lying flat is only taken down from above it, never from underneath. Two panels laid flat on the same spot can each be pried up. The defence goes back to a normal item (and any motor or keypad on it is gone).
+Hold a **Crowbar** and hold `F` on the defence for 10 seconds. You must stand at its back, the inside: from the front you are told that you can only remove a defence from the inside. You must also stand right behind it, within a metre of its sides and level with it (from the floor below, the roof above or well past its edge you are told to stand right behind it); the same goes for fitting a Motor or a Keypad. A defence is never taken down through a wall: with one between you and it you are told a wall is in the way, whoever built it. A defence lying flat is only taken down from above it, never from underneath. Two panels laid flat on the same spot can each be pried up. The defence goes back to a normal item (and any motor or keypad on it is gone).
 
 ## Doors and gates
 

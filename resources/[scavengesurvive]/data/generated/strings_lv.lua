@@ -606,6 +606,7 @@ return {
     ["Spawned"] = "Parādījās kartē",
     ["Staff {action} by {actor}"] = "Personāls: {action}, veica {actor}",
     ["Stand on the left, just behind the driver's door and ahead of the rear wheel. Face and look at the fuel cap. Hold [F] and stay still."] = "Nostājies kreisajā pusē, tieši aiz vadītāja durvīm un pirms aizmugurējā riteņa. Pagriezies pret degvielas tvertnes vāciņu un skaties uz to. Turi nospiestu [F] un nekusties.",
+    ["Stand right behind the defence to remove it"] = "Nostājies tieši aiz aizsargkonstrukcijas, lai to noņemtu",
     ["Started a generator"] = "Iedarbināja ģeneratoru",
     ["Started broadcasting on {freq}"] = "Sāka raidīt uz {freq}",
     ["Stop"] = "Apturēt",
