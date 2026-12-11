@@ -1,6 +1,8 @@
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 local REPORT_MS = 50
 local lastReport = 0
+-- an explosion's damage (GTA's weapon types): what reaches us past the built defences in between is items' blastShare
+local BLASTS = { [16] = true, [19] = true, [35] = true, [36] = true, [39] = true, [51] = true }
 -- lang:begin
 local PARTS = {
     [3] = "torso",
@@ -25,6 +27,17 @@ addEventHandler("onClientPlayerDamage", root, function(attacker, weapon, bodypar
     local now = getTickCount()
     if now - lastReport < REPORT_MS then
         return
+    end
+    if BLASTS[weapon] then
+        local x, y, z = getElementPosition(localPlayer)
+        local ok, share = pcall(function()
+            return exports.items:blastShare(x, y, z + 0.5)
+        end)
+        share = ok and tonumber(share) or 1
+        if share <= 0 then
+            return -- a wall took it
+        end
+        loss = (loss or 0) * share
     end
     lastReport = now
     triggerServerEvent(

@@ -29,7 +29,8 @@ return function(ctx)
     local reachCache = {} -- id -> { ok, at, tool }: no wall between the player and the item
     local passCache = {} -- id -> { ok, at }: the item fits through the way to the player
     local itemElements = setmetatable({}, { __mode = "k" }) -- elements world items draw: never a wall
-    -- except these: a built defence (and a Large Frame's covering) is a wall, so a box behind one is out of reach
+    -- except these: a built defence (and a Large Frame's covering) is a wall, so a box behind one is out of reach.
+    -- element -> its entry in `objects` (hp: the defence's hitpoints, for blastPowerLeft)
     local defenceElements = setmetatable({}, { __mode = "k" })
     local paneOf = setmetatable({}, { __mode = "k" }) -- a snack machine's intact pane -> the machine's item id
     local shaders = {} -- tent material key -> shader, or false when its texture could not be read
@@ -669,10 +670,10 @@ return function(ctx)
             end
         end
         if e.obj then
-            defenceElements[e.obj] = e.defence or nil
+            defenceElements[e.obj] = e.defence and e or nil
         end
         if e.covering then
-            defenceElements[e.covering] = true
+            defenceElements[e.covering] = e
         end
         for _, obj in ipairs(e.snacks or {}) do
             itemElements[obj] = true
@@ -1980,6 +1981,38 @@ return function(ctx)
                 setElementDimension(el, dim)
             end
         end
+    end
+
+    -- What an explosion of `power` item damage at s has left when it reaches t through the built defences on the line
+    -- between them: each one takes up to its hitpoints, as explosives/shared/logic/explosives.lua spreadDamage charges
+    -- them, and a blast it does not break stops there (0). A blast that breaks no defence (power 0, a vehicle going
+    -- up) is stopped by any defence. Only defences count: map buildings and other objects let it through.
+    local BLAST_RAY_STEPS = 8
+    function M.blastPowerLeft(sx, sy, sz, tx, ty, tz, strength)
+        local left = tonumber(strength) or 0
+        local seen = {}
+        for _ = 1, BLAST_RAY_STEPS do
+            local hit, hx, hy, hz, el = processLineOfSight(sx, sy, sz, tx, ty, tz, F, F, F, true, F, F, F, F)
+            if not hit or not el then
+                return left
+            end
+            local e = defenceElements[el]
+            if e and not seen[e] then
+                seen[e] = true
+                left = left - math.max(1, math.floor(tonumber(e.hp) or 1))
+                if left <= 0 then
+                    return 0
+                end
+            end
+            -- go on just past this surface
+            local rest = getDistanceBetweenPoints3D(hx, hy, hz, tx, ty, tz)
+            if rest < 0.01 then
+                return left
+            end
+            local k = 0.02 / rest
+            sx, sy, sz = hx + (tx - hx) * k, hy + (ty - hy) * k, hz + (tz - hz) * k
+        end
+        return left
     end
 
     -- the model an item row draws with (a locker's open twin, a shut padlock, the type's stand-in), or false

@@ -48,7 +48,7 @@ A defence you built can be adjusted again later: with a **Hammer** in hand, face
 
 ## Taking one down
 
-Hold a **Crowbar** and hold `F` on the defence for 10 seconds. You must stand at its back, the inside: from the front you are told that you can only remove a defence from the inside. A defence is never taken down through a wall: with one between you and it you are told a wall is in the way, whoever built it. Two panels laid flat on the same spot can each be pried up. The defence goes back to a normal item (and any motor or keypad on it is gone).
+Hold a **Crowbar** and hold `F` on the defence for 10 seconds. You must stand at its back, the inside: from the front you are told that you can only remove a defence from the inside. A defence is never taken down through a wall: with one between you and it you are told a wall is in the way, whoever built it. A defence lying flat is only taken down from above it, never from underneath. Two panels laid flat on the same spot can each be pried up. The defence goes back to a normal item (and any motor or keypad on it is gone).
 
 ## Doors and gates
 
@@ -69,5 +69,6 @@ A Plot Pole marks a claimed territory. Build it on the ground with a Screwdriver
 ## Notes
 
 - Explosives damage defences: each blast removes hit points from every defence in range, see [Explosives](Explosives).
+- A standing defence shields what is behind it from explosions: the vehicles, players and items there take nothing from a blast the defence survives, and only what is left over from one that breaks it. A vehicle blowing up outside does not break defences, so it never harms what is behind one (horizontal walls only: a panel lying flat or an open door does not shield).
 - A motor is made at the [Workbench](Workbench) from a Power Supply and a Timer Device.
 - A built defence keeps its pose and its keypad across server restarts.

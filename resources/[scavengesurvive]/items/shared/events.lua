@@ -61,6 +61,7 @@ addEvent("radioSettingChanged", true) -- handled by radio: the inventory row's T
 
 -- server to client / client-local
 addEvent("inventorySynced", true)
+addEvent("blastAnnounced", true) -- explosives: a charge goes off here in a moment, with its item damage (blastShare)
 addEvent("heldItemChanged", true)
 addEvent("inventoryOpened", true)
 addEvent("toastShown", true)

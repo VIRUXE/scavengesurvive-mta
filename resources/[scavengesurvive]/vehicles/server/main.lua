@@ -3967,13 +3967,21 @@ addEventHandler("onVehicleExplode", resourceRoot, function()
     end
     local lost = destroyCargo(source) -- what was inside a walk-in trailer goes up with it
     towSrv.lost(source, "exploded")
-    log.event("vehicle.exploded", vehicleLine(source, { uname = i.uname, cargo = lost or 0 }))
     if not i.leftSpawn then
         coolPoint(i.spawnId)
     end
-    if lockwork.ghosts then
-        lockwork.ghosts.record(source, "exploded")
-    end
+    -- the log line and the ghost wait for who caused it (server/blasts.lua); the wreck stays WRECK_MS anyway
+    local wreck = source
+    lockwork.blasts.exploded(wreck, i.id, i.uname, function(cause, fields)
+        if not isElement(wreck) then
+            return
+        end
+        fields.uname, fields.cargo = i.uname, lost or 0
+        log.event("vehicle.exploded", vehicleLine(wreck, fields))
+        if lockwork.ghosts then
+            lockwork.ghosts.record(wreck, "exploded", cause)
+        end
+    end)
     local wx, wy, wz = getElementPosition(source)
     setTimer(function(v, id)
         db.exec("DELETE FROM vehicles WHERE id = ?", { id })
@@ -4727,6 +4735,14 @@ do
         startEngine = lockwork.startEngine,
         sparkDrain = lockwork.sparkDrain,
     })
+end
+
+-- who blew a vehicle up, and the chain it was in (server/blasts.lua)
+do
+    local f = fileOpen("server/blasts.lua", true)
+    local src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    lockwork.blasts = assert(loadstring(src, "=vehicles/blasts_server.lua"))()({ net = net, log = log })
 end
 
 -- ghosts of lost keyed vehicles (server/ghosts.lua)

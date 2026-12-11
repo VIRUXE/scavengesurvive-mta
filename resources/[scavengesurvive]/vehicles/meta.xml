@@ -25,6 +25,7 @@
     <script src="client/tailgate.lua" type="client"/>
     <script src="client/push.lua" type="client"/>
     <script src="client/ghosts.lua" type="client"/>
+    <script src="client/blasts.lua" type="client"/>
     <file src="shared/logic/vehicle.lua"/>
     <file src="shared/logic/lugnuts.lua"/>
     <file src="shared/logic/ignition.lua"/>

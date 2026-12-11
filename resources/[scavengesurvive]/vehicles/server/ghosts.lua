@@ -1,14 +1,16 @@
 -- Ghosts of lost keyed vehicles. When a vehicle whose key exists somewhere blows up or sinks, a record of it stays in
 -- vehicle_ghosts. Two kinds of player see a translucent, non-solid copy of it with a label (client/ghosts.lua):
--- - The characters carrying that key (on them, held, or in a bag they wear). They see it for one session only: the
---   session it was first shown in, or their next login if they were offline at the time. Respawns and a vehicles
---   restart inside that session keep it; after a new login it is gone.
+-- - The characters the vehicle's keys count for. A key counts for the living character carrying it (on them, held,
+--   or in a bag they wear); a key nobody carries (on the ground, in a box, in another vehicle's trunk) counts for
+--   whoever left it there, the last character that handled it. They see the ghost for one session only: the session
+--   it was first shown in, or their next login if they were offline at the time. Respawns and a vehicles restart
+--   inside that session keep it; after a new login it is gone.
 -- - Staff on duty. They see every ghost of the last KEEP_DAYS, with who was near, the last driver and the key holders.
--- A vehicle with a key code but no Key item (every ignition has a code) leaves no ghost.
+-- A vehicle with a key code but no Key item (every ignition has a code) leaves no ghost. An exploded one carries its
+-- cause (server/blasts.lua): the player behind it and whether another vehicle's explosion set it off.
 -- ctx = { db, net, log, info } built by server/main.lua.
 return function(ctx)
     local db, log, info = ctx.db, ctx.log, ctx.info
-    local M = {}
 
     local KEEP_DAYS = 30
     local NEAR_M = 150 -- players this close when it went are listed for staff
@@ -36,12 +38,20 @@ return function(ctx)
         .. " LEFT JOIN characters ch ON ch.id = COALESCE(k.holder, c.owner_char_id) AND ch.alive = 1"
         .. " LEFT JOIN accounts a ON a.id = ch.account_id"
 
+    -- A key no living character carries counts for whoever left it there: the last character game_log names for that
+    -- key (a drop, a put-away, a move). game_log keeps 90 days, items history only 14. %s: key ids from KEY_HOLDERS.
+    local LAST_HANDLER = "SELECT g.item_id AS key_id, ch.id AS char_id, a.name AS name FROM game_log g"
+        .. " JOIN characters ch ON ch.id = g.character_id AND ch.alive = 1"
+        .. " JOIN accounts a ON a.id = ch.account_id"
+        .. " WHERE g.id IN (SELECT MAX(id) FROM game_log WHERE item_id IN (%s) AND character_id IS NOT NULL"
+        .. " GROUP BY item_id)"
+
     local LAST_DRIVER = "SELECT name FROM vehicle_events WHERE vehicle_id = ? AND seat = 0 AND action = 'enter' "
         .. "ORDER BY id DESC LIMIT 1"
 
     local SELECT_GHOSTS = "SELECT id, vehicle_id, type_uname, model, x, y, z, rx, ry, rz, interior, dimension, colors, "
-        .. "reason, last_driver, nearby, holders, UNIX_TIMESTAMP(at) AS ts, "
-        .. "DATE_FORMAT(at, '%Y-%m-%d %H:%i') AS at_text FROM vehicle_ghosts"
+        .. "reason, last_driver, nearby, holders, cause_by, cause_weapon, chain_vehicle_id, chain_uname, "
+        .. "UNIX_TIMESTAMP(at) AS ts, DATE_FORMAT(at, '%Y-%m-%d %H:%i') AS at_text FROM vehicle_ghosts"
 
     local function onDuty(p)
         return getElementData(p, "staff.duty") == true
@@ -78,6 +88,10 @@ return function(ctx)
             driver = r.last_driver or nil,
             nearby = decode(r.nearby),
             holders = decode(r.holders),
+            by = r.cause_by or nil,
+            weapon = tonumber(r.cause_weapon),
+            chainId = tonumber(r.chain_vehicle_id),
+            chainUname = r.chain_uname or nil,
             ts = tonumber(r.ts) or getRealTime().timestamp,
             atText = r.at_text or "",
         }
@@ -99,6 +113,8 @@ return function(ctx)
             dim = g.dim,
             colors = g.colors,
             reason = g.reason,
+            by = g.by,
+            chain = g.chainId ~= nil,
             age = math.max(0, now - g.ts),
         }
         if staff then
@@ -107,6 +123,9 @@ return function(ctx)
             e.driver = g.driver
             e.nearby = g.nearby
             e.holders = g.holders
+            e.weapon = g.weapon
+            e.chainId = g.chainId
+            e.chainUname = g.chainUname
             e.atText = g.atText
         end
         return e
@@ -190,63 +209,145 @@ return function(ctx)
         return ok and isElement(p) and p or nil
     end
 
-    -- v is going (reason "exploded" or "sunk"): record it if a key for it exists, and show it to who should see it.
-    function M.record(v, reason)
-        local i = info[v]
-        if not i or not i.keyCode or i.keyCode == 0 or not i.id then
-            return
-        end
-        local x, y, z = getElementPosition(v)
-        local rx, ry, rz = getElementRotation(v)
-        local int, dim = getElementInterior(v), getElementDimension(v)
-        local model = getElementModel(v)
-        local colors = { getVehicleColor(v, true) }
-        local nearby = {}
-        for _, p in ipairs(getElementsByType("player")) do
-            local px, py, pz = getElementPosition(p)
-            local d = getDistanceBetweenPoints3D(x, y, z, px, py, pz)
-            if getElementDimension(p) == dim and d <= NEAR_M then
-                nearby[#nearby + 1] = string.format("%s %dm", getPlayerName(p), math.floor(d + 0.5))
-            end
-        end
-        local vid, uname, code = i.id, i.uname, i.keyCode
+    -- The characters the keys count for (see the header): KEY_HOLDERS, then LAST_HANDLER for the keys nobody carries.
+    -- cb(viewers, names), or nothing at all when no key for this code is left.
+    local function keyOwners(code, vid, cb)
         db.query(KEY_HOLDERS, { code, vid }, function(rows)
             if not rows or #rows == 0 then
                 return -- no key was ever cut, or it went up with the vehicle
             end
-            local viewers, names, seen = {}, {}, {}
+            local carried, loose = {}, {}
             for _, r in ipairs(rows) do
-                local cid = tonumber(r.char_id)
-                if cid and not seen[cid] then
-                    seen[cid] = true
-                    viewers[#viewers + 1] = cid
-                    names[#names + 1] = r.name or ("#" .. cid)
+                local kid = tonumber(r.key_id)
+                if kid then
+                    carried[kid] = carried[kid] or tonumber(r.char_id) ~= nil
                 end
             end
-            db.one(LAST_DRIVER, { vid }, function(d)
-                local driver = d and d.name or nil
+            for kid, has in pairs(carried) do
+                if not has then
+                    loose[#loose + 1] = kid
+                end
+            end
+            local function done(all)
+                local viewers, names, seen = {}, {}, {}
+                for _, r in ipairs(all) do
+                    local cid = tonumber(r.char_id)
+                    if cid and not seen[cid] then
+                        seen[cid] = true
+                        viewers[#viewers + 1] = cid
+                        names[#names + 1] = r.name or ("#" .. cid)
+                    end
+                end
+                cb(viewers, names)
+            end
+            if #loose == 0 then
+                return done(rows)
+            end
+            db.query(LAST_HANDLER:format(table.concat(loose, ",")), {}, function(more)
+                for _, r in ipairs(more or {}) do
+                    rows[#rows + 1] = r
+                end
+                done(rows)
+            end)
+        end)
+    end
+
+    -- the ghost is stored: keep it, show it to its online viewers and to staff on duty
+    local function added(gid, g, viewers, online)
+        ghosts[gid] = g
+        -- an online holder sees it now, in this session; an offline one at their next login
+        for _, cid in ipairs(viewers) do
+            local p = online[cid]
+            if p and isElement(p) then
+                own[p] = own[p] or {}
+                own[p][gid] = true
+                send(p)
+            end
+        end
+        for p in pairs(ready) do
+            if onDuty(p) then
+                send(p)
+            end
+        end
+        log.event("vehicle.ghostCreated", {
+            vehicle_id = g.vehicleId,
+            ghost_id = gid,
+            uname = g.uname,
+            reason = g.reason,
+            viewers = viewers,
+            x = g.x,
+            y = g.y,
+            z = g.z,
+        })
+    end
+
+    -- v is going (reason "exploded" or "sunk"): record it if a key for it exists, and show it to who should see it.
+    -- cause (exploded only, server/blasts.lua): { by = name, weapon, chainId, chainUname }, any of them nil.
+    local function record(v, reason, cause)
+        local i = info[v]
+        if not i or not i.keyCode or i.keyCode == 0 or not i.id then
+            return
+        end
+        cause = cause or {}
+        local x, y, z = getElementPosition(v)
+        local rx, ry, rz = getElementRotation(v)
+        local now = getRealTime().timestamp
+        local g = {
+            vehicleId = i.id,
+            uname = i.uname,
+            model = getElementModel(v),
+            x = x,
+            y = y,
+            z = z,
+            rx = rx,
+            ry = ry,
+            rz = rz,
+            int = getElementInterior(v),
+            dim = getElementDimension(v),
+            colors = { getVehicleColor(v, true) },
+            reason = reason,
+            nearby = {},
+            by = cause.by,
+            weapon = cause.weapon,
+            chainId = cause.chainId,
+            chainUname = cause.chainUname,
+            ts = now,
+            atText = os.date("%Y-%m-%d %H:%M", now),
+        }
+        for _, p in ipairs(getElementsByType("player")) do
+            local px, py, pz = getElementPosition(p)
+            local d = getDistanceBetweenPoints3D(x, y, z, px, py, pz)
+            if getElementDimension(p) == g.dim and d <= NEAR_M then
+                g.nearby[#g.nearby + 1] = string.format("%s %dm", getPlayerName(p), math.floor(d + 0.5))
+            end
+        end
+        local code = i.keyCode
+        keyOwners(code, g.vehicleId, function(viewers, names)
+            g.holders = names
+            db.one(LAST_DRIVER, { g.vehicleId }, function(d)
+                g.driver = d and d.name or nil
                 local online, list = {}, {}
                 for _, cid in ipairs(viewers) do
                     online[cid] = playerOf(cid)
                     list[#list + 1] = { char = cid, online = online[cid] and 1 or 0 }
                 end
                 db.call("vehicle_ghost_add", {
-                    vid,
-                    uname,
-                    model,
+                    g.vehicleId,
+                    g.uname,
+                    g.model,
                     x,
                     y,
                     z,
                     rx,
                     ry,
                     rz,
-                    int,
-                    dim,
-                    json(colors),
+                    g.int,
+                    g.dim,
+                    json(g.colors),
                     code,
                     reason,
-                    driver,
-                    json(nearby),
+                    g.driver,
+                    json(g.nearby),
                     json(names),
                     json(list),
                     n = 18,
@@ -255,59 +356,22 @@ return function(ctx)
                     if not gid then
                         return
                     end
-                    local now = getRealTime().timestamp
-                    ghosts[gid] = {
-                        id = gid,
-                        vehicleId = vid,
-                        uname = uname,
-                        model = model,
-                        x = x,
-                        y = y,
-                        z = z,
-                        rx = rx,
-                        ry = ry,
-                        rz = rz,
-                        int = int,
-                        dim = dim,
-                        colors = colors,
-                        reason = reason,
-                        driver = driver,
-                        nearby = nearby,
-                        holders = names,
-                        ts = now,
-                        atText = os.date("%Y-%m-%d %H:%M", now),
-                    }
-                    -- an online holder sees it now, in this session; an offline one at their next login
-                    for _, cid in ipairs(viewers) do
-                        local p = online[cid]
-                        if p and isElement(p) then
-                            own[p] = own[p] or {}
-                            own[p][gid] = true
-                            send(p)
-                        end
+                    g.id = gid
+                    if g.by or g.weapon or g.chainId then
+                        db.exec(
+                            "UPDATE vehicle_ghosts SET cause_by = ?, cause_weapon = ?, chain_vehicle_id = ?, "
+                                .. "chain_uname = ? WHERE id = ?",
+                            { g.by, g.weapon, g.chainId, g.chainUname, gid }
+                        )
                     end
-                    for p in pairs(ready) do
-                        if onDuty(p) then
-                            send(p)
-                        end
-                    end
-                    log.event("vehicle.ghostCreated", {
-                        vehicle_id = vid,
-                        ghost_id = gid,
-                        uname = uname,
-                        reason = reason,
-                        viewers = viewers,
-                        x = x,
-                        y = y,
-                        z = z,
-                    })
+                    added(gid, g, viewers, online)
                 end)
             end)
         end)
     end
 
     -- v came back up: its sunk ghost is wrong now
-    function M.surfaced(v)
+    local function surfaced(v)
         local i = info[v]
         if not i or not i.id then
             return
@@ -376,5 +440,5 @@ return function(ctx)
     end)
     setTimer(purge, 3600000, 0)
 
-    return M
+    return { record = record, surfaced = surfaced }
 end

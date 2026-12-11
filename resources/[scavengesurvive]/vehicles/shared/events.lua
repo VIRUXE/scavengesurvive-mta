@@ -36,6 +36,7 @@ addEvent("vehicleTowActionRequested", true) -- the list's "Remove tow bar" / "Un
 addEvent("vehiclePushRequested", true) -- the list's "Push" at a vehicle's front or rear (server/push.lua)
 addEvent("vehiclePushEnded", true) -- "Stop pushing", or the pusher walked off
 addEvent("vehicleGhostsRequested", true) -- client/ghosts.lua started: send this player's ghosts (server/ghosts.lua)
+addEvent("vehicleBlastReported", true) -- client/blasts.lua: who last hurt a vehicle that blew up
 
 -- server to client / client-local
 addEvent("vehicleHoldStarted", true)

@@ -554,6 +554,10 @@ CREATE TABLE IF NOT EXISTS `vehicle_ghosts` (
   `last_driver` varchar(64) DEFAULT NULL,
   `nearby` text DEFAULT NULL,
   `holders` text DEFAULT NULL,
+  `cause_by` varchar(24) DEFAULT NULL,
+  `cause_weapon` smallint(6) DEFAULT NULL,
+  `chain_vehicle_id` int(11) DEFAULT NULL,
+  `chain_uname` varchar(32) DEFAULT NULL,
   `at` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   KEY `ix_vehicle_ghosts_at` (`at`),
@@ -820,7 +824,7 @@ BEGIN
   START TRANSACTION;
   SELECT 1, account_id, status, lang INTO v_found, v_owner, v_status, v_lang
     FROM bug_reports WHERE id = p_bug_id FOR UPDATE;
-
+  
   SELECT COALESCE((SELECT lang FROM accounts WHERE id = v_owner), v_lang) INTO v_lang;
   IF v_found = 0 THEN
     ROLLBACK;

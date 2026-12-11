@@ -45,7 +45,7 @@ Numa defesa, a seta amarela mostra a sua frente: o lado a partir do qual um Pé 
 Uma defesa que construíste pode ser ajustada outra vez mais tarde: com um **Martelo** na mão, vira-te para ela a menos de 2 m, prime `F` e escolhe **Ajustar**. O painel abre-se como depois da construção, e os 3 m contam a partir do sítio onde a defesa está agora. Só a personagem que a construiu o pode fazer (*Só quem o construiu o pode ajustar*), nunca através de uma parede, e uma defesa construída antes de se registar quem a construiu não pode ser ajustada.
 
 ## Desmontar uma defesa {#taking-one-down}
-Segura um **Pé de cabra** e mantém `F` na defesa durante 10 segundos. Tens de estar atrás dela, do lado de dentro: pela frente és avisado de que só podes remover uma defesa pelo interior. Uma defesa nunca se desmonta através de uma parede: com uma entre ti e ela és avisado de que há uma parede no caminho, seja quem for que a construiu. Dois painéis deitados no mesmo sítio podem ser levantados um a um. A defesa volta a ser um item normal (e qualquer motor ou teclado nela perde-se).
+Segura um **Pé de cabra** e mantém `F` na defesa durante 10 segundos. Tens de estar atrás dela, do lado de dentro: pela frente és avisado de que só podes remover uma defesa pelo interior. Uma defesa nunca se desmonta através de uma parede: com uma entre ti e ela és avisado de que há uma parede no caminho, seja quem for que a construiu. Uma defesa deitada só se desmonta por cima, nunca por baixo. Dois painéis deitados no mesmo sítio podem ser levantados um a um. A defesa volta a ser um item normal (e qualquer motor ou teclado nela perde-se).
 
 ## Portas e portões {#doors-and-gates}
 Algumas defesas podem receber um **Motor**. Atrás da defesa, segura o Motor e mantém `F` cerca de 6 segundos: o Motor é gasto e a defesa passa a alternar entre as suas duas posições (de pé e deitada) sempre que alguém prime `E` nela, como em qualquer porta. Mexe-se cerca de 1,5 segundos depois e espera enquanto alguém estiver a menos de 4 m. Sem Motor, premir `E` numa defesa construída não faz nada.
@@ -63,5 +63,6 @@ Um Poste de terreno marca um território reclamado. Constrói-se no chão com um
 
 ## Notas {#notes}
 - Os explosivos danificam as defesas: cada explosão retira pontos de vida a todas as defesas ao alcance, vê [Explosivos](Explosives).
+- Uma defesa de pé protege o que está atrás dela das explosões: os veículos, jogadores e itens ali não sofrem nada de uma explosão a que a defesa resiste, e só o que sobra de uma que a destrói. Um veículo a explodir lá fora não destrói defesas, por isso nunca faz mal ao que está atrás de uma (só paredes de pé: um painel deitado ou uma porta aberta não protegem).
 - Um motor faz-se na [Bancada de trabalho](Workbench) com uma Fonte de alimentação e um Temporizador.
 - Uma defesa construída mantém a sua posição e o seu teclado depois de reinícios do servidor.
