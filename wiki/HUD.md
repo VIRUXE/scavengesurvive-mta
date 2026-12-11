@@ -14,7 +14,7 @@ The screen shows only what your character would know: there is no map, no money,
 - **Area name**: shown briefly when you enter a new district.
 - **Crosshair** while aiming.
 
-The radar, money, clock, wanted stars, breath meter, vehicle name and radio station of the stock HUD are hidden.
+The radar, money, clock, wanted stars, breath meter, vehicle name and radio station of the stock HUD are hidden. Other players have no name tag and no health bar over their heads: you only know who someone is by what they tell you. (Staff on duty see their own tags, see [Reports & Bans](Reports-and-Bans).)
 
 ## Key list (right side)
 

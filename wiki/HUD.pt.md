@@ -13,7 +13,7 @@ O ecrã mostra apenas o que a tua personagem saberia: não há mapa, nem dinheir
 - **Nome da área**: mostrado brevemente quando entras num novo bairro.
 - **Mira** enquanto apontas.
 
-O radar, o dinheiro, o relógio, as estrelas de procurado, o medidor de fôlego, o nome do veículo e a estação de rádio do HUD original estão escondidos.
+O radar, o dinheiro, o relógio, as estrelas de procurado, o medidor de fôlego, o nome do veículo e a estação de rádio do HUD original estão escondidos. Os outros jogadores não têm etiqueta de nome nem barra de vida por cima da cabeça: só sabes quem alguém é pelo que te disser. (A equipa de serviço vê etiquetas próprias, vê [Denúncias e banimentos](Reports-and-Bans).)
 
 ## Lista de teclas (lado direito) {#key-list-right-side}
 Por baixo do ícone da arma, uma coluna lista o que as tuas teclas fazem neste momento: a tecla a amarelo, a ação a branco. Segue as teclas que atribuíste (vê [Controlos](Controls)) e muda com o que seguras e o que tens perto, por exemplo:

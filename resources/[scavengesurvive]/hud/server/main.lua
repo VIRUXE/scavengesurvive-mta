@@ -60,6 +60,16 @@ net.handler("hotwireTipRequested", function(player)
     end
 end, { rate = 3 })
 
+-- MTA's own name tag (name + health/armour bar) is never shown; staff on duty draw their own (staff/client/main.lua)
+addEventHandler("onPlayerJoin", root, function()
+    setPlayerNametagShowing(source, false)
+end)
+addEventHandler("onResourceStart", resourceRoot, function()
+    for _, p in ipairs(getElementsByType("player")) do
+        setPlayerNametagShowing(p, false)
+    end
+end)
+
 -- TEMP (2026-11-27): client script errors relayed by client/main.lua, to find why the HUD dies at join for some
 addEventHandler("hudClientErrorReported", root, function(message, file, line)
     if client and type(message) == "string" then
