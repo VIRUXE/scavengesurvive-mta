@@ -112,7 +112,6 @@ A tabela lista as peças de Sucata que cada item rende. Muitos itens valem 1; as
 | [Máscara de gás](Gas-Mask) | 1 |
 | [Pager](Pager) | 1 |
 | [Pistola de choques](Stun-Gun) | 1 |
-| [Pistola very-light](Flare-Gun) | 1 |
 | [Ponteiro laser](Laser-Pointer) | 1 |
 | [Pé de cabra](Crowbar) | 1 |
 | [Rádio](Radio) | 1 |

@@ -56,4 +56,4 @@ Nas tuas mãos, estes são a máquina fotográfica do próprio GTA (24 fotografi
 Um chapéu como qualquer outro; ver [Roupa e chapéus](Clothes-and-Hats).
 
 ## Sem utilidade ainda {#no-use-yet}
-Estes podem ser apanhados, transportados, guardados e trocados, e é tudo: **Cartão de acesso**, **Very-light**, **Pistola very-light**, **Visão noturna**, **Visão térmica**, **Dinheiro pré-guerra**, **Luvas de boxe**, **Microfone**, **Pager** e **Ovo da Páscoa**. O **Balde** não faz nada sozinho mas é uma peça do Purificador de água; ver [Construção](Constructing) e [Máquinas](Machines).
+Estes podem ser apanhados, transportados, guardados e trocados, e é tudo: **Cartão de acesso**, **Visão noturna**, **Visão térmica**, **Dinheiro pré-guerra**, **Luvas de boxe**, **Microfone**, **Pager** e **Ovo da Páscoa**. O **Balde** não faz nada sozinho mas é uma peça do Purificador de água; ver [Construção](Constructing) e [Máquinas](Machines).

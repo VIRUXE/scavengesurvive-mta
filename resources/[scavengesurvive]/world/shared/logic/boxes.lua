@@ -186,7 +186,6 @@ M.FILLS = {
         { "Ammo308", 3 },
         { "AmmoBuck", 8 },
         { "Grenade", 3 },
-        { "Flare", 3 },
         { "Teargas", 2 },
         { "Knife", 4 },
         { "Baton", 3 },

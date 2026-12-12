@@ -70,4 +70,4 @@ A hat like any other; see [Clothes & Hats](Clothes-and-Hats).
 
 ## No use yet
 
-These can be picked up, carried, stored and traded, and that is all: **Keycard**, **Flare**, **Flare Gun**, **Night Vision**, **Thermal Vision**, **Pre-War Money**, **Boxing Gloves**, **Microphone**, **Pager** and **Easter Egg**. The **Bucket** does nothing on its own but is a part of the Water Purifier; see [Constructing](Constructing) and [Machines](Machines).
+These can be picked up, carried, stored and traded, and that is all: **Keycard**, **Night Vision**, **Thermal Vision**, **Pre-War Money**, **Boxing Gloves**, **Microphone**, **Pager** and **Easter Egg**. The **Bucket** does nothing on its own but is a part of the Water Purifier; see [Constructing](Constructing) and [Machines](Machines).

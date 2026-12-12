@@ -13,10 +13,7 @@
 
 ## Onde encontrar
 
-| Origem | Onde | Parte da tabela |
-|:--|:--|--:|
-| Saque do mundo, militar | 106 pontos de aparecimento: 56 em Bone County, 32 em San Fierro, 18 em Las Venturas | 0,9 % |
-| Saque do mundo, sobrevivente | 825 pontos de aparecimento: 227 em San Fierro, 225 em Los Santos, 113 em Las Venturas, 85 em Red County, 77 em Flint County, 66 em Bone County, 32 em Tierra Robada; também as malas de 22 tipos de veículo (APC-30, Bandito, Berkley RC Van, Doomride, Freeway e mais 17) | 0,2 % |
+Não aparece como saque.
 
 ## Fabrico
 
@@ -24,8 +21,4 @@ Nenhuma receita o faz ou usa.
 
 ## Sucata
 
-Vale 1 [Sucata](Scrap-Metal) numa Máquina de sucata, ver [Sucata](Scrap).
-
-## Ver também
-
-[Itens pequenos](Small-Items)
+Não dá sucata: uma Máquina de sucata destrói-o, ver [Sucata](Scrap).

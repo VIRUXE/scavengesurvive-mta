@@ -111,7 +111,6 @@ M.SCRAP = {
     Gyroscope = 1,
     Motor = 1,
     StarterMotor = 1,
-    FlareGun = 1,
     LocksmithKit = 2,
     AdvancedKeypad = 1,
     Ammo9mmFMJ = 1,

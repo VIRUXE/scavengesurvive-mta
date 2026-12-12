@@ -80,7 +80,6 @@ The table lists the pieces of Scrap Metal each item yields. Many items are worth
 | [Derpification Unit](Derpification-Unit) | 1 |
 | [Electronic Lock Pick Kit](Electronic-Lock-Pick-Kit) | 1 |
 | [Fishing Rod](Fishing-Rod) | 1 |
-| [Flare Gun](Flare-Gun) | 1 |
 | [Flashlight](Flashlight) | 1 |
 | [Fluctuator Unit](Fluctuator-Unit) | 1 |
 | [Flux Capacitor](Flux-Capacitor) | 1 |
