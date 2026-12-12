@@ -1,0 +1,12 @@
+<meta>
+    <info name="definitive" author="definitive-mta" type="script" version="1.0.0"
+          description="GTA San Andreas Definitive Edition data changes that MTA can apply" />
+    <min_mta_version server="1.6.0" client="1.6.0" />
+    <settings>
+        <!-- Comma-separated change IDs from README.md to leave out, e.g. object/newstandnew1 -->
+        <setting name="*disabled" value="" friendlyname="Disabled changes" accept="*" />
+    </settings>
+    <script src="data.lua" type="shared" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" />
+</meta>
