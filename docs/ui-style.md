@@ -190,3 +190,7 @@ These are directions, not decisions; settle each when it is built and record it 
 - Does anything move while idle? Does the arrival end within about 200 ms and keep every thing on its surface?
 - Does it fit 1366x768 and 3840x2160 without scrolling or clipping, and stay centred on ultrawide?
 - Are all words live, translated text, and do they read well in Portuguese and Russian (longer words)?
+
+## Chat
+
+Stack paper scraps in the upper left. Use brighter paper for nearby speech, dark label tape for radio frequencies and a stamp for staff. Give each command parameter its own labelled box and show suggestions beneath the active box.

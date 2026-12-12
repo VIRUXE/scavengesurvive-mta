@@ -16,6 +16,8 @@ The chat is a stack of paper slips in the top left corner, one per line, each sa
 
 ## Modes
 
+Type `@` followed by part of an online account name. Use the arrow keys to choose a name and Tab to insert it. The name stays in the message as plain text and sends no Discord notification.
+
 | Mode | Switch to it / send one line | Who reads it | Its slip |
 |:--|:--|:--|:--|
 | Local | `/l`, `/local` | players within 40 m of you | lit paper, marked `Near` with the distance it was said at (`12 m`) |

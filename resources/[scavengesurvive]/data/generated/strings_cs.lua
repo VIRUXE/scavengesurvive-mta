@@ -1826,4 +1826,10 @@ return {
     Right = "Doprava",
     Sprint = "Sprint",
     Walk = "Chůze",
+    ["Near"] = "Poblíž",
+    ["Everyone"] = "Všichni",
+    ["Say it to the players near you"] = "Napiš hráčům v okolí",
+    ["Say it to everyone"] = "Napiš všem",
+    ["Say it on your radio"] = "Mluv do vysílačky",
+    ["Say it to the staff"] = "Napiš správcům",
 }

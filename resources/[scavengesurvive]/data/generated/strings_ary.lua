@@ -1826,4 +1826,10 @@ return {
     Right = "Limen",
     Sprint = "Jri",
     Walk = "Tmcha",
+    ["Near"] = "قريب",
+    ["Everyone"] = "كلشي",
+    ["Say it to the players near you"] = "هضر مع اللعابة اللي قراب ليك",
+    ["Say it to everyone"] = "هضر مع كلشي",
+    ["Say it on your radio"] = "هضر فالراديو",
+    ["Say it to the staff"] = "هضر مع الإدارة",
 }

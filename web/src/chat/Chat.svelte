@@ -65,7 +65,20 @@
     const typed = (vals[at] ?? "").toLowerCase();
     return all.filter((c) => c.toLowerCase().startsWith(typed) && c.toLowerCase() !== typed).slice(0, MAX_CHOICES);
   });
-  const count = $derived(cmd ? offers.length : matches.length);
+  let caret = $state(0);
+  const mention = $derived(cmd || draft.startsWith("/") ? undefined : draft.slice(0, caret).match(/(?:^|\s)@([^\s@]*)$/)?.[1]);
+  const names = $derived(mention === undefined ? [] : players.filter((name) =>
+    name.toLowerCase().startsWith(mention!.toLowerCase())).slice(0, MAX_CHOICES));
+  function complete(name: string) {
+    const before = draft.slice(0, caret - mention!.length) + name;
+    const after = draft.slice(caret).replace(/^\S*/, "");
+    const next = before + (after || " ");
+    if (next.length > 240) return;
+    draft = next;
+    caret = before.length + 1;
+    tick().then(() => input?.setSelectionRange(caret, caret));
+  }
+  const count = $derived(cmd ? offers.length : names.length || matches.length);
   $effect(() => {
     count;
     pick = 0;
@@ -135,12 +148,13 @@
       lay(exact);
     } else if (e.key === "Tab") {
       e.preventDefault();
-      if (matches.length) lay(matches[pick]);
+      if (names.length) complete(names[pick]);
+      else if (matches.length) lay(matches[pick]);
       else onchannel(channels[(channels.findIndex((c) => c.id === channel) + (e.shiftKey ? channels.length - 1 : 1)) % channels.length].id);
     } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       e.preventDefault();
       const step = e.key === "ArrowUp" ? -1 : 1;
-      if (matches.length) cycle(step);
+      if (names.length || matches.length) cycle(step);
       else if (sent.length) {
         recall = recall < 0 ? (step < 0 ? sent.length - 1 : -1) : recall + step;
         if (recall >= sent.length) recall = -1;
@@ -232,7 +246,10 @@
         {/each}
       {:else}
         <span class="where">{here.label}</span>
-        <input bind:this={input} bind:value={draft} onkeydown={key} maxlength="240" placeholder={here.hint} spellcheck="false" autocomplete="off" />
+        <input bind:this={input} bind:value={draft}
+          oninput={(e) => (caret = e.currentTarget.selectionStart ?? 0)}
+          onkeyup={(e) => (caret = e.currentTarget.selectionStart ?? 0)}
+          onclick={(e) => (caret = e.currentTarget.selectionStart ?? 0)} onkeydown={key} maxlength="240" placeholder={here.hint} spellcheck="false" autocomplete="off" />
       {/if}
     </div>
 
@@ -251,6 +268,13 @@
         {#each offers as o, n (o)}
           <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
           <li class="row" class:on={n === pick} onpointerdown={(e) => (e.preventDefault(), choose(o))}>{o}</li>
+        {/each}
+      </menu>
+    {:else if names.length}
+      <menu>
+        {#each names as name, n}
+          <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+          <li class="row" class:on={n === pick} onpointerdown={(e) => (e.preventDefault(), complete(name))}>@{name}</li>
         {/each}
       </menu>
     {:else if matches.length}

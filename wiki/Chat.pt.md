@@ -15,7 +15,9 @@ O chat é uma pilha de tiras de papel no canto superior esquerdo, uma por linha,
 - **Sem o chat web.** Se o navegador do jogo não arrancar no teu computador, a caixa de chat do próprio MTA mantém-se e mostra as mesmas linhas em texto.
 
 ## Modos {#modes}
-| Modo | Mudar para ele / enviar uma linha | Quem lê | Aspeto |
+Escreve `@` e o início do nome de uma conta online. Usa as setas para escolher o nome e Tab para o inserir. O nome fica na mensagem como texto simples e não envia notificações no Discord.
+
+| Modo | Comandos | Quem lê | Aspeto |
 |:--|:--|:--|:--|
 | Local | `/l`, `/local` | jogadores a menos de 40 m de ti | papel iluminado, marcada `Perto` com a distância a que foi dita (`12 m`) |
 | Global | `/g`, `/global` | todos no servidor que não desligaram o global, e o canal do Discord (mais abaixo) | papel simples, marcada `Todos` |

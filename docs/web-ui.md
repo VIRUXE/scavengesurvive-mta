@@ -230,3 +230,7 @@ browser at 1080p and 4K; the stall on the first `createBrowser` of a session (Wi
 cancel Escape once); that the surface material ids from `processLineOfSight` follow `surfinfo.dat` order; the
 tutorial's steps with the web inventory; walking with it open (that the camera turns the way the cursor goes,
 `CAMERA_RIGHT`, and that a click never fires or punches).
+
+## Chat
+
+`chat/client/webchat.lua` creates a passive corner webview. Keep native chat available until the page reports ready. Only take keyboard focus while composing. The input event supplies online account names for parameter and @ completion. Build `web/src/chat` with `npm run build:game` from `web/` and ship `chat/web/` with the resource.

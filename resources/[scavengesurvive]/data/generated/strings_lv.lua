@@ -1831,4 +1831,10 @@ return {
     Right = "Pa labi",
     Sprint = "Sprints",
     Walk = "Iet",
+    ["Near"] = "Tuvumā",
+    ["Everyone"] = "Visi",
+    ["Say it to the players near you"] = "Raksti tuvumā esošajiem spēlētājiem",
+    ["Say it to everyone"] = "Raksti visiem",
+    ["Say it on your radio"] = "Runā pa radio",
+    ["Say it to the staff"] = "Raksti administrācijai",
 }

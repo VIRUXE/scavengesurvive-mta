@@ -1831,4 +1831,10 @@ return {
     Right = "Derecha",
     Sprint = "Esprintar",
     Walk = "Caminar",
+    ["Near"] = "Cerca",
+    ["Everyone"] = "Todos",
+    ["Say it to the players near you"] = "Habla con los jugadores cercanos",
+    ["Say it to everyone"] = "Habla con todos",
+    ["Say it on your radio"] = "Habla por radio",
+    ["Say it to the staff"] = "Habla con el equipo",
 }

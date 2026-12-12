@@ -1826,4 +1826,10 @@ return {
     Right = "Kanan",
     Sprint = "Lari cepat",
     Walk = "Jalan",
+    ["Near"] = "Dekat",
+    ["Everyone"] = "Semua",
+    ["Say it to the players near you"] = "Bicara dengan pemain di dekatmu",
+    ["Say it to everyone"] = "Bicara dengan semua orang",
+    ["Say it on your radio"] = "Bicara lewat radio",
+    ["Say it to the staff"] = "Bicara dengan staf",
 }
