@@ -2,6 +2,7 @@
 -- summary from client/main.lua; the interact key eats held food or starts a held treatment, R reloads, and holding
 -- N for 300 ms on a calibre weapon unloads it (tapping N drops the item).
 return function(ctx)
+    local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
     local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
     local outline = loadstring(exports.lib:getModule("outline"), "=lib/outline.lua")()
     local holdTimer = nil
@@ -18,13 +19,14 @@ return function(ctx)
 
     local function guard()
         return not (
-            isChatBoxInputActive()
+            typing.active()
             or isConsoleActive()
             or isMainMenuActive()
             or isMTAWindowActive()
             or isPedDead(localPlayer)
         )
     end
+    -- a ui list, or the web inventory (ui's listIsOpen answers for it)
     local function listIsOpen()
         local ui = getResourceFromName("ui")
         if not ui or getResourceState(ui) ~= "running" then

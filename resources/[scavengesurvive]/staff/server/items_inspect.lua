@@ -1843,6 +1843,7 @@ return function(ctx)
         playerOnly = true,
         usage = "/itemgoto <id>",
         help = "Teleport to an item: where it lies, or to the player, vehicle or box it is in (on duty)",
+        duty = { exemptFrom = 4 }, -- I.canEdit
         fn = function(p, args, lvl)
             local id = argId(args[1])
             if not id then
@@ -1925,6 +1926,7 @@ return function(ctx)
         playerOnly = true,
         usage = "/itemdel <id> [all]",
         help = "Delete an item (asks first); all = with what is in it (on duty)",
+        duty = { exemptFrom = 4 }, -- I.canEdit
         fn = function(p, args, lvl)
             local id = argId(args[1])
             if not id then
@@ -1940,6 +1942,7 @@ return function(ctx)
         playerOnly = true,
         usage = "/itemhp <id> <hp>",
         help = "Set an item's condition, up to its type's maximum (on duty)",
+        duty = { exemptFrom = 4 }, -- I.canEdit
         fn = function(p, args, lvl)
             local id, hp = argId(args[1]), tonumber(args[2])
             if not id or not hp then
@@ -1955,6 +1958,7 @@ return function(ctx)
         playerOnly = true,
         usage = "/itemmove <id> <dest>",
         help = "Move an item: dest = feet, hands, inv, c:ID or a player's name (their inventory) (on duty)",
+        duty = { exemptFrom = 4 }, -- I.canEdit
         fn = function(p, args, lvl)
             local id = argId(args[1])
             local dest = trim(table.concat(args, " ", 2), 32)

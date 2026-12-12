@@ -85,18 +85,34 @@ function listUpdate(listId, rows, title)
     return list.update(listId, rows, title)
 end
 
+-- The inventory is a web page of items' own (client/webinventory.lua): for every caller asking whether a window is
+-- open, closing it, or what it shows, it counts as the open list. A stopped items is not asked.
+local function webInventoryOpen()
+    local items = getResourceFromName("items")
+    return items and getResourceState(items) == "running" and exports.items:webInventoryIsOpen() == true or false
+end
+
 function listClose()
-    return list.close()
+    local closedWeb = false
+    if webInventoryOpen() then
+        closedWeb = exports.items:closeWebInventory() == true
+    end
+    return list.close() or closedWeb
 end
 
 -- the open list as text (staff spectate mirrors it, the replay recorder records it): only the inventory, or any list
 -- when `any` is true
 function inventoryViewText(any)
-    return list.inventoryViewText(any == true)
+    local text = list.inventoryViewText(any == true)
+    if text == "" and webInventoryOpen() then
+        local web = exports.items:webInventoryViewText()
+        return type(web) == "string" and web or ""
+    end
+    return text
 end
 
 function listIsOpen()
-    return list.isOpen()
+    return list.isOpen() or webInventoryOpen()
 end
 
 -- msgbox / input / password dialogs (dialogbox.lua); the answer arrives as uiDialogResponded(id, accepted, text)

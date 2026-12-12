@@ -16,6 +16,7 @@ return function(ctx)
         playerOnly = true,
         usage = "/spawncheck [next|prev|vehicles|loot|<point id>|reload|off]",
         help = "Review the spawn fit check: vehicle types removed from points, cramped loot slots",
+        duty = {}, -- no level is exempt
         fn = function(p, args)
             if not running() then
                 return ctx.say(p, " >  Start the spawncheck resource first.")

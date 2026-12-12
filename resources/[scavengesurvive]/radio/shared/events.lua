@@ -17,5 +17,6 @@ addEvent("radioClockSent", true) -- the server's clock in seconds and the statio
 addEvent("radioVoiceHeard", true) -- speaker, quality: how a talking player's radio voice reaches this client
 addEvent("radioRefused", true) -- a devices.TEXT key
 -- client-local
+addEvent("chatInputChanged", false) -- the web chat's input opened (true) or closed: lib typing
 addEvent("uiDialogResponded", false)
 addEvent("uiListActionSelected", false)

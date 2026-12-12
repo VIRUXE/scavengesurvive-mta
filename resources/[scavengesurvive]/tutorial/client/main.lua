@@ -151,6 +151,13 @@ end
 -- MTA's chat box (CChat): offsets are fractions of the screen, the box 320 px x chat_width x the x scale wide and
 -- chat_lines + 0.5 lines tall. Only a top-left box is worked out; any other layout keeps the default place.
 local function chatRect(sw, sh)
+    -- the web chat says where it is; MTA's own box (a client whose browser did not start) is worked out below
+    local web, x, y, w, h = pcall(function()
+        return exports.chat:getChatRect()
+    end)
+    if web and tonumber(x) and tonumber(h) then
+        return { x = x, y = y, w = w, h = h }
+    end
     local ok, r = pcall(function()
         local l = getChatboxLayout()
         local sx, sy = 1, 1
@@ -645,6 +652,42 @@ end)
 addEventHandler("uiListClosed", root, function(listId)
     if listId == "inventory" then
         invOpen, lastClose = false, getTickCount()
+    end
+end)
+
+-- The web inventory (items) shows the pockets and the bag side by side, and offers an item's actions on a right
+-- click the page keeps to itself: the bag's tip follows the pockets' one when a bag is worn (the list had it on the
+-- bag tab), and the actions' tip comes with the first action chosen (the list had it when the actions opened).
+local bagTipTimer = nil
+local BAG_TIP_AFTER_MS = 6000 -- the pockets' tip read first
+
+addEventHandler("webInventoryOpened", localPlayer, function(hasBag)
+    if isTimer(bagTipTimer) then
+        killTimer(bagTipTimer)
+    end
+    bagTipTimer = nil
+    if not active or not hasBag then
+        return
+    end
+    bagTipTimer = setTimer(function()
+        bagTipTimer = nil
+        if active and invOpen then
+            say("TUTORINTBAG")
+        end
+    end, BAG_TIP_AFTER_MS, 1)
+end)
+
+addEventHandler("webInventoryClosed", localPlayer, function()
+    invOpen, lastClose = false, getTickCount()
+    if isTimer(bagTipTimer) then
+        killTimer(bagTipTimer)
+    end
+    bagTipTimer = nil
+end)
+
+addEventHandler("webInventoryItemActed", localPlayer, function()
+    if active then
+        say("TUTORITMOPT")
     end
 end)
 

@@ -300,6 +300,8 @@ return function(ctx)
         needsDb = false,
         fn = function(p)
             clearChatBox(root)
+            -- the web chat's boxes: chat handles it and tells its clients
+            triggerEvent("chatClearRequested", root)
             ctx.log(p, "clearchat")
         end,
     })

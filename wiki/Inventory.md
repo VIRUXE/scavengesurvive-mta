@@ -4,12 +4,31 @@ Open the inventory with `I` (rebindable in MTA's key settings). It is the screen
 
 ## Layout
 
-- **Centre:** a list of the items in your inventory, titled `Inventory (used/size)`. Each row reads `[size]Name`; free slots read `<Empty>`.
-- **Left:** the Health Status panel: a wound count for each of seven body parts (Head, Torso, Arm R, Arm L, Groin, Leg R, Leg L), red where you were last hit; `Bleed` (red unless it reads 0.00); `Hunger` in percent (yellow under 50, red under 20); `Food Infect` and `Wound Infect` when you have an [infection](Infection); each active [drug](Drugs); and, in the footer, your chance of being knocked unconscious by the next wound.
-- **Right:** seven gear tiles, `HEAD`, `FACE`, `EYES` (for [goggles](Goggles)), `HAND`, `HOLSTER`, `TORSO` and `BACK`, each with a live, turning 3D model of the item in it and its name below (`<EMPTY>` otherwise). The `HAND` tile shows what you hold with its size, such as `(03) MEAT (UNCOOKED)`; `TORSO` shows the armour's points, `ARMOUR (73)`. Click a filled tile to take the item off, click an empty tile while holding a matching item to put it on, click `HAND` to put the held item away, and click `BACK` to switch to the contents of the worn bag. See [Clothes & Hats](Clothes-and-Hats), [Armour](Armour) and [Holster](Holster).
-- Extra rows at the bottom of the list: your worn bag (`Small Bag >`, `Backpack >` ...). There is no fixed `Radio` row any more: a radio in your inventory has *Radio settings* and *Turn on* / *Turn off* on its own row (see [Radio](Radio)). Opening a vehicle trunk or a container shows its contents next to yours, with `My Inventory >` to switch back.
+Your gear is laid out like a haul on a workbench: every item is its real 3D model lying on a surface, with its name on a paper label. The game stays visible in the middle.
+
+- **Top left, the health card:** a paper body chart. Each wound is circled in red where it is (head, torso, either arm, groin, either leg) with the number of wounds there, and bleeding is written in red across the bottom with its rate. Under the card, `Hunger`, `Thirst` and your chance of being knocked unconscious are strips of ten boxes, green, amber under 50 and red under 20 for hunger and thirst. [Infections](Infection), poison and active [drugs](Drugs) appear as stamps. See [Health](Health) and [Bleeding & Wounds](Bleeding-and-Wounds).
+- **Beside the card, what you wear:** one place each for head, face, eyes ([goggles](Goggles)), torso, back and holster. See [Clothes & Hats](Clothes-and-Hats), [Armour](Armour) and [Holster](Holster).
+- **Bottom left, Ground:** the items lying within reach (2 m, not behind a wall). The surface is the ground you stand on: grass, sand, tarmac, concrete and so on.
+- **Bottom centre, In your hand:** the one item you hold.
+- **Right:** your pockets (denim), your worn bag on its own lining, and under them whatever you have open: a vehicle trunk, a glovebox, a box, a locker or a machine, each on its own floor (a pickup shows its ribbed bed, a van its plywood floor, a carton its cardboard). A radio you carry has *Radio settings* and *Turn on* / *Turn off* among its own actions (see [Radio](Radio)).
+
+Each of the pockets, the bag and the open container has a yellow tape beside its name: one stretch per item, as long as the room it takes, and how much is free.
 
 <!-- shot:shot-inventory -->
+
+## Using it
+
+| Do this | To |
+|:--|:--|
+| Drag an item onto another place | Move it there: pockets, bag, open container, hand, a place on your body, or the ground to drop it. The place lights up white if the item fits and red if it does not |
+| Double click an item | Do its first action (usually take it in hand) |
+| Right click an item | See all of its actions |
+| Hover over an item | Read its details |
+| `Esc`, `I` or the Close button | Close the inventory |
+
+When the server refuses a move, the reason is written in red on the item itself, for example *Needs 5, only 1 free*.
+
+If the new inventory cannot start on your computer, the old list opens in its place.
 
 ## Capacity
 
@@ -36,7 +55,7 @@ If the item fits in neither the inventory nor the bag you keep it in your hands 
 
 ## Big items
 
-Some items are carried in both hands, with a lifting animation and a carry pose: wheels, the boxes, crates, cartons and bin bags found around the map, metal panels and doors, the BBQ, the Welder, the Generator, the Gas Cylinder, the Plant Pot, the Dice, a Campfire, a body and a few others. They never go into your inventory or a bag (*Too big to put away, it goes in a vehicle or a box*), and you cannot get into a vehicle while holding one. Drop it, hand it over, or put it in a trunk or box with `Y` while that container's list is open.
+Some items are carried in both hands, with a lifting animation and a carry pose: wheels, the boxes, crates, cartons and bin bags found around the map, metal panels and doors, the BBQ, the Welder, the Generator, the Gas Cylinder, the Plant Pot, the Dice, a Campfire, a body and a few others. They never go into your inventory or a bag (*Too big to put away, it goes in a vehicle or a box*), and you cannot get into a vehicle while holding one. Drop it, hand it over, or put it in a trunk or box by dragging it there, or with `Y` while that container is open.
 
 ## Handing items over
 
@@ -44,14 +63,14 @@ With an item in hand and another player within 1.5 m, `N` hands it to them inste
 
 ## Inventory actions
 
-Choose a row to get a list of actions:
+Right click an item to get its actions:
 
 - **Equip** takes the item into your hands (they must be empty).
 - **Use** uses it where it is, for example to eat food or read a note.
-- **Wear** puts on a hat, mask, armour, holsterable weapon or clothes.
+- **Wear** puts on a hat, mask, armour, holsterable weapon or clothes; **Take off** removes a worn one.
 - **Combine** is shown when you hold something: see [Combining](Combining).
-- **Move to ...** sends the item to the open bag, trunk or container, or back to the inventory.
-- With something in your hands, an `<Empty>` row offers **Store in ...** for the list it is in.
+- **Move to ...** sends the item to the open bag, trunk or container, or back to the pockets. Dragging it there does the same.
+- The item in your hand has **Put it away**, **Store in ...** and **Drop**; an item on the ground has **Pick up**, and a box or bag there has **Open**.
 
 ## Item names
 

@@ -35,4 +35,4 @@ Vale 1 [Sucata](Scrap-Metal) numa Máquina de sucata, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Baterias e motores de arranque](Car-Batteries-and-Starters), [Controlos](Controls), [Primeiros passos](Getting-Started), [Inventário](Inventory), [Veículos](Vehicles), [Bancada de trabalho](Workbench)
+[Baterias e motores de arranque](Car-Batteries-and-Starters), [Controlos](Controls), [Primeiros passos](Getting-Started), [Inventário](Inventory), [Denúncias e banimentos](Reports-and-Bans), [Veículos](Vehicles), [Bancada de trabalho](Workbench)

@@ -4,6 +4,7 @@ addEvent("devChatLineReceived", true)
 addEvent("devWeatherSetRequested", true)
 
 -- server to client / client-local
+addEvent("chatInputChanged", false) -- the web chat's input opened (true) or closed: lib typing
 addEvent("devKeyPressed", true)
 addEvent("devClientLuaRequested", true)
 addEvent("devFlyStateChanged", true)

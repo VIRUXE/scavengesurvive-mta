@@ -7,6 +7,7 @@
 -- report), the HUD's key-action lines (hud) and the text of the window they have open (ui's list or dialog, or the
 -- word Keypad: never what is typed into it). Nothing is recorded while the chat, console or a dialog takes the keys.
 -- Cosmetic metadata for the replay; the server clamps it and nothing in the game reads it back.
+local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 local keys
 do
@@ -95,7 +96,7 @@ end
 
 -- the keys go to something else than the game: typing in the chat, a dialog's text box or the keypad
 local function keysElsewhere()
-    return isChatBoxInputActive()
+    return typing.active()
         or isConsoleActive()
         or isMainMenuActive()
         or isMTAWindowActive()

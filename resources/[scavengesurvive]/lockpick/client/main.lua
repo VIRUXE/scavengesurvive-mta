@@ -4,6 +4,7 @@
 --   mouse wheel (or W/S)  tension on the wrench
 --   mouse, or A/D         the pin the pick sits under
 --   hold the mouse button lift it; let go on the click to set it
+local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
 local lang
 local canvas, draw, c
 
@@ -493,7 +494,7 @@ addEventHandler("onClientKey", root, function(button, press)
         return
     end
     if button == "escape" or button == "backspace" then
-        if press and not isChatBoxInputActive() and not isConsoleActive() then
+        if press and not typing.active() and not isConsoleActive() then
             cancelEvent()
             leave()
         end
@@ -502,7 +503,7 @@ addEventHandler("onClientKey", root, function(button, press)
     if (button == "mouse1" or button == "space") and not press then
         return endLift()
     end
-    if not press or isChatBoxInputActive() or isConsoleActive() or isMainMenuActive() then
+    if not press or typing.active() or isConsoleActive() or isMainMenuActive() then
         return
     end
     if button == "mouse_wheel_up" or button == "w" or button == "arrow_u" then

@@ -24,6 +24,7 @@ addEvent("aimShoutRequested", true)
 addEvent("bloodPoolsRequested", true)
 
 -- server to client / client-local
+addEvent("chatInputChanged", false) -- the web chat's input opened (true) or closed: lib typing
 addEvent("characterStatsSynced", true)
 addEvent("deathScreenShown", true)
 addEvent("knockedOut", true)

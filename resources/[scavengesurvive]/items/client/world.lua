@@ -1942,6 +1942,55 @@ return function(ctx)
         return dist and dist <= reach * reach and faced(e) and reachable(id, e, true) and passes(id, e, true)
     end
 
+    -- The world items lying within reach metres with no wall in between, whichever way the player faces (the web
+    -- inventory's ground box, client/webinventory.lua), nearest first: { id, uname, hp, data, kind, carry }.
+    -- kind: "item", "bag", "box" (a safebox), "fixed" (a take-only box or a Workbench on a static spawn: opened,
+    -- never lifted) or "machine" (one with a container: a tap opens it); carry: a hold lifts it with what it holds
+    -- (itemLongPickupRequested), as the interaction chooser's carry entry. Built defences and pitched tents are left
+    -- out: nothing lifts them.
+    function M.groundItems(reach)
+        local px, py, pz = getElementPosition(localPlayer)
+        local dim, int = getElementDimension(localPlayer), getElementInterior(localPlayer)
+        local out = {}
+        for id, e in pairs(objects) do
+            local dist = pickupDistanceSquared(e, px, py, pz, dim, int)
+            local t = itemType(e.uname)
+            if t and dist and dist <= reach * reach and not builtDefence(e.row) and reachable(id, e) then
+                local container = t.category == "bag" or t.category == "safebox"
+                local fixed = container
+                    and (
+                        (t.categoryData and t.categoryData.takeOnly)
+                        or (e.uname == "Workbench" and exports.world:isFixtureSpot(e.uname, e.x, e.y))
+                    )
+                local kind = "item"
+                -- a Generator opens nothing: the hold lifts it (its carry below)
+                if machines.isMachine(e.uname) and e.uname ~= machines.GENERATOR_UNAME then
+                    kind = "machine"
+                elseif fixed then
+                    kind = "fixed"
+                elseif t.category == "bag" then
+                    kind = "bag"
+                elseif t.category == "safebox" then
+                    kind = "box"
+                end
+                local carried = e.uname == machines.GENERATOR_UNAME or (container and not fixed)
+                out[#out + 1] = {
+                    id = id,
+                    uname = e.uname,
+                    hp = e.hp or e.row.hp,
+                    data = e.row.data,
+                    kind = kind,
+                    carry = carried and passes(id, e) or false,
+                    dist = dist,
+                }
+            end
+        end
+        table.sort(out, function(a, b)
+            return a.dist < b.dist or (a.dist == b.dist and a.id < b.id)
+        end)
+        return out
+    end
+
     -- the objects (a pitched tent's every part) of the world items within radius of (x, y, z) in the player's world
     function M.itemObjectsNear(x, y, z, radius)
         local dim, int = getElementDimension(localPlayer), getElementInterior(localPlayer)

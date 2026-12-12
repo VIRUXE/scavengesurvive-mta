@@ -1,6 +1,7 @@
 -- Hotwiring, as the player sees it (shared/logic/wires.lua has the rules, the server the loom): bare wire ends
 -- hanging from under the column. Click one end, then another, to touch them together. Putting the wiring back is
 -- the same picture with the live wires twisted: click a twisted wire to pull it out.
+local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
 local lang
 local canvas, draw, c
 
@@ -206,13 +207,13 @@ addEventHandler("onClientKey", root, function(button, press)
         return
     end
     if button == "escape" or button == "backspace" then
-        if press and not isChatBoxInputActive() and not isConsoleActive() then
+        if press and not typing.active() and not isConsoleActive() then
             cancelEvent()
             leave()
         end
         return
     end
-    if button ~= "mouse1" or not press or isChatBoxInputActive() or isConsoleActive() or isMainMenuActive() then
+    if button ~= "mouse1" or not press or typing.active() or isConsoleActive() or isMainMenuActive() then
         return
     end
     local cursorX, cursorY = getCursorPosition()

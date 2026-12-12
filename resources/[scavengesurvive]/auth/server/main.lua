@@ -27,6 +27,8 @@ local chosenLang = {} -- player -> code picked in the language window, saved on 
 -- The account's language on the player element, synced to that player's own client only: clients show item names
 -- and other display names in it (lib's lang module reads it).
 local LANG_KEY = "auth.lang"
+-- the account's name, for every client (the chat offers and shows players by it); false while not logged in
+local NAME_KEY = "auth.name"
 -- Server-only state on the existing connection: survives resource reloads, disappears on disconnect.
 local SESSION_KEY = "auth.session"
 -- Server-only flag, same lifetime: the join line went out, so a re-prompt (auth restart) does not announce twice.
@@ -268,6 +270,7 @@ addEventHandler("onResourceStart", resourceRoot, function()
             promptLang[p] = saved.account.lang or "en"
             resumedCountdowns[p] = tonumber(saved.whitelistEnds)
             setElementData(p, LANG_KEY, saved.account.lang or "en", "broadcast", "deny")
+            setElementData(p, NAME_KEY, saved.account.name or false, "broadcast", "deny")
             finishReauth(p)
         else
             setElementData(p, SESSION_KEY, false, "local", "deny")
@@ -382,7 +385,7 @@ local function trFor(player)
 end
 
 -- The upstream dialog for the mode: title and body in the player's language, the client adds Accept / Leave. The
--- register dialog adds that a valid email address comes next.
+-- register dialog mentions the optional email signup.
 local function showDialog(player, mode, attempts)
     promptMode[player] = mode
     local d = prompts.dialog(mode, getPlayerName(player), attempts)
@@ -540,6 +543,7 @@ local function admit(player, account, isNew, method)
     session[player] = account
     saveSession(player)
     setElementData(player, LANG_KEY, account.lang or "en", "broadcast", "deny")
+    setElementData(player, NAME_KEY, account.name or false, "broadcast", "deny")
     promptMode[player] = nil
     applyAutoWhitelist(nil, player)
     local sql = "INSERT INTO connection_log (account_id, name, serial, ip) VALUES (?, ?, ?, ?)"
@@ -559,14 +563,13 @@ local function admit(player, account, isNew, method)
     finishReauth(player)
 end
 
--- Email confirmation (shared/logic/email.lua): between a successful login or registration and admit, an account
--- without a confirmed address types one, gets a 6-digit code mailed (a row in email_outbox, sent by ops/mailer) and
--- types it back. Applies to every account, staff included.
+-- New players can add an address for server news before entering the game.
 local function showEmailDialog(player, kind, note)
     local c = confirming[player]
     promptMode[player] = kind
-    local title, body = emailLogic.dialog(kind, c and c.email, note, trFor(player))
-    triggerClientEvent(player, "authPromptShown", player, kind, title, body, "input")
+    local tr = trFor(player)
+    local title, body = emailLogic.dialog(kind, c and c.email, note, tr)
+    triggerClientEvent(player, "authPromptShown", player, kind, title, body, "input", tr(emailLogic.TEXTS.skip))
 end
 
 local function newCode(player)
@@ -657,9 +660,6 @@ local function setEmail(player, addr, kind)
             return showEmailDialog(player, kind, { "TAKEN" })
         end
         c.email, c.code = addr, nil
-        c.account.email = addr
-        -- kept unconfirmed on the account, so the next login goes straight to a code for it
-        db.exec("UPDATE accounts SET email = ?, email_verified_at = NULL WHERE id = ?", { addr, c.account.id })
         log.event("session.emailSubmitted", { player = player, account_id = c.account.id, ok = true, email = addr })
         if sendCode(player, true) then
             showEmailDialog(player, "code")
@@ -670,25 +670,11 @@ end
 local function startConfirm(player, account, isNew, method)
     local c = { account = account, isNew = isNew, method = method, sends = 0, wrong = 0 }
     confirming[player] = c
-    log.event("session.emailRequired", {
-        player = player,
-        account_id = account.id,
-        has_email = account.email ~= nil,
-        is_new = isNew == true,
-    })
-    if account.email then
-        c.email = account.email
-        if sendCode(player, true) then
-            showEmailDialog(player, "code")
-        end
-    else
-        showEmailDialog(player, "email")
-    end
+    showEmailDialog(player, "email")
 end
 
--- admit, once the account has a confirmed email address
 local function gate(player, account, isNew, method)
-    if account.emailVerified then
+    if not isNew or account.emailVerified then
         return admit(player, account, isNew, method)
     end
     if refuseIfOnline(player, account) then
@@ -696,6 +682,15 @@ local function gate(player, account, isNew, method)
     end
     startConfirm(player, account, isNew, method)
 end
+
+net.handler("authEmailSkipped", function(player)
+    local c = confirming[player]
+    if not c or c.busy or session[player] or blocked[player] then
+        return
+    end
+    confirming[player] = nil
+    admit(player, c.account, c.isNew, c.method)
+end, { rate = 2 })
 
 local function confirmCode(player, c)
     c.busy = true
@@ -715,6 +710,7 @@ local function confirmCode(player, c)
             return showEmailDialog(player, "email", { "TAKEN" })
         end
         confirming[player] = nil
+        c.account.email = c.email
         c.account.emailVerified = true
         log.event("session.emailVerified", {
             player = player,
@@ -794,7 +790,7 @@ net.handler("authLanguageChosen", function(player, code)
 end, { rate = 2 })
 
 net.handler("loginRequested", function(player, password)
-    if session[player] or pending[player] or not accounts then
+    if session[player] or pending[player] or confirming[player] or not accounts then
         return
     end
     pending[player] = true
@@ -804,7 +800,7 @@ net.handler("loginRequested", function(player, password)
 end, { rate = 2 })
 
 net.handler("registrationRequested", function(player, password)
-    if session[player] or pending[player] or not accounts then
+    if session[player] or pending[player] or confirming[player] or not accounts then
         return
     end
     pending[player] = true
@@ -889,6 +885,7 @@ addEventHandler("onPlayerQuit", root, function(reason)
     end
     stopCountdown(source, true)
     session[source] = nil
+    setElementData(source, NAME_KEY, false, "broadcast", "deny")
     pending[source] = nil
     changing[source] = nil
     checking[source] = nil

@@ -11,10 +11,11 @@ addEvent("authLanguageChosen", true)
 addEvent("authLanguageChanged", true) -- code: picked in the /lang window by a logged-in player
 addEvent("authEmailSubmitted", true)
 addEvent("authEmailCodeSubmitted", true)
+addEvent("authEmailSkipped", true)
 
 -- server to client
 addEvent("authLanguageOffered", true)
-addEvent("authPromptShown", true) -- mode, title, body, style ("password" unless given)
+addEvent("authPromptShown", true) -- mode, title, body, style ("password" unless given), optional cancel label
 addEvent("authWelcomeShown", true)
 addEvent("whitelistCountdownChanged", true) -- seconds left, or false to hide
 

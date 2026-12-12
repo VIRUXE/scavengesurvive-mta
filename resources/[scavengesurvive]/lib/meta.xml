@@ -3,6 +3,7 @@
     <min_mta_version server="1.6.0" client="1.6.0"/>
     <download_priority_group>100</download_priority_group>
     <script src="shared/main.lua" type="shared"/>
+    <script src="server/webview.lua" type="server"/>
     <file src="modules/surface.lua"/>
     <file src="modules/model_loader.lua"/>
     <file src="modules/models.lua"/>
@@ -10,6 +11,8 @@
     <file src="modules/lang.lua"/>
     <file src="modules/outline.lua"/>
     <file src="modules/tube.lua"/>
+    <file src="modules/webview.lua"/>
+    <file src="modules/typing.lua"/>
     <export function="getModule" type="server"/>
     <export function="getModule" type="client"/>
     <settings>

@@ -4,6 +4,7 @@
 -- echoed into the panel's output box while it is open. The server sends the command list (staffPanelShown) on
 -- every open, so a level change needs no relog. /acmds (client/commands.lua) opens it on a chosen command.
 return function(ctx)
+    local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
     local logic = ctx.logic
     local M = {}
     local panel = nil -- { window, grid, commands, usage, help, form = { fields, controls }, status, output }
@@ -217,7 +218,7 @@ return function(ctx)
         if panel then
             return destroyPanel()
         end
-        if isChatBoxInputActive() or isConsoleActive() or isMainMenuActive() then
+        if typing.active() or isConsoleActive() or isMainMenuActive() then
             return
         end
         triggerServerEvent("staffPanelRequested", localPlayer)

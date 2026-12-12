@@ -58,13 +58,23 @@ addEvent("heldItemThrown", true) -- a Grenade, Tear Gas, Molotov or Remote Bomb 
 addEvent("vendingGlassHit", true)
 addEvent("itemGroundMeasured", true)
 addEvent("radioSettingChanged", true) -- handled by radio: the inventory row's Turn on/off of a carried radio
+addEvent("webviewPageReported", true) -- handled by lib: the web inventory page started, or an error of it (lib webview)
 
 -- server to client / client-local
+addEvent("chatInputChanged", false) -- the web chat's input opened (true) or closed: lib typing
 addEvent("inventorySynced", true)
 addEvent("blastAnnounced", true) -- explosives: a charge goes off here in a moment, with its item damage (blastShare)
 addEvent("heldItemChanged", true)
 addEvent("inventoryOpened", true)
 addEvent("toastShown", true)
+-- the web inventory page talking to Lua (lib webview): raised by the browser, handled on it
+addEvent("webuiMessageSent", false)
+-- the web inventory (client/webinventory.lua), for the tutorial: it opened (a bag worn: true), it closed, and the
+-- player chose an item's action on it
+addEvent("webInventoryOpened", false)
+addEvent("webInventoryClosed", false)
+addEvent("webInventoryItemActed", false)
+addEvent("knockedOut", true) -- from character: the web inventory closes on a knock-out
 addEvent("itemDropSpotRequested", true)
 addEvent("itemDropPoseRequested", true)
 addEvent("vendingGlassBroken", true)

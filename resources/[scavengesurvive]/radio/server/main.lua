@@ -49,9 +49,9 @@ local VOICE_STALE_MS = 1500 -- a speaker chat stopped asking about is heard no m
 -- lang:begin
 local TEXT = {
     USAGE = "Usage: /freq <%.1f-%.1f> (now %.2f)",
-    NO_TOOL_BATTERY = "You need a Tool Battery in your hands or inventory",
+    NO_TOOL_BATTERY = "You need a Tool Battery in your hands, pockets or bag",
     NO_BATTERY_IN = "There is no battery in it",
-    NO_ROOM = "No room for the Tool Battery: free your hands or make room in your inventory",
+    NO_ROOM = "No room for the Tool Battery: free your hands or make room in your pockets",
     CHANGED = "Someone changed the radio meanwhile: try again",
 }
 -- lang:end

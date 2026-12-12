@@ -3,6 +3,8 @@
 
 ![Kit de gazuas manual](images/items/20326_manual_lockpick_kit.png)
 
+*Toca em \[F\] com ele na porta do condutor ou na mala de um veículo trancado para abrir a fechadura com gazuas: prende cada pino pelo tato e pelo som. As gazuas gastam-se e partem.*
+
 | Propriedade | Valor |
 |:--|:--|
 | Tamanho | 2 |

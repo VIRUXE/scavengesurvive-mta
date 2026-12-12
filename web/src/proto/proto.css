@@ -1,0 +1,3 @@
+@font-face { font-family: "Bebas Neue"; src: url("/fonts/bebas-neue-latin.woff2") format("woff2"); font-display: swap; }
+:root { --paper: #ece4d4; --paper-deep: #ddd2bd; --ink: #1c1712; --ink-soft: #5d5346; --ember: #d9540b; color: var(--ink); background: var(--paper); }
+html, body { overflow: auto !important; height: auto !important; background: var(--paper) !important; }

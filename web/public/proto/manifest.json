@@ -1,0 +1,328 @@
+{
+ "items": [
+  {
+   "uname": "Wrench",
+   "name": "Tyre Wrench",
+   "size": 2,
+   "dims": [
+    0.0646,
+    0.6297,
+    0.2312
+   ],
+   "thin": "x",
+   "long": "y"
+  },
+  {
+   "uname": "Hammer",
+   "name": "Hammer",
+   "size": 2,
+   "dims": [
+    0.135,
+    0.0501,
+    0.4383
+   ],
+   "thin": "y",
+   "long": "z"
+  },
+  {
+   "uname": "Crowbar",
+   "name": "Crowbar",
+   "size": 2,
+   "dims": [
+    0.0211,
+    0.7175,
+    0.1935
+   ],
+   "thin": "x",
+   "long": "y"
+  },
+  {
+   "uname": "Screwdriver",
+   "name": "Screwdriver",
+   "size": 1,
+   "dims": [
+    0.0317,
+    0.031,
+    0.3639
+   ],
+   "thin": "y",
+   "long": "z"
+  },
+  {
+   "uname": "Spanner",
+   "name": "Spanner",
+   "size": 1,
+   "dims": [
+    0.2316,
+    0.0483,
+    0.0112
+   ],
+   "thin": "z",
+   "long": "x"
+  },
+  {
+   "uname": "Knife",
+   "name": "Combat Knife",
+   "size": 1,
+   "dims": [
+    0.0647,
+    0.0408,
+    0.4125
+   ],
+   "thin": "y",
+   "long": "z"
+  },
+  {
+   "uname": "AK47Rifle",
+   "name": "AK-47",
+   "size": 5,
+   "dims": [
+    1.0919,
+    0.1305,
+    0.3153
+   ],
+   "thin": "y",
+   "long": "x"
+  },
+  {
+   "uname": "M9Pistol",
+   "name": "M9",
+   "size": 1,
+   "dims": [
+    0.2481,
+    0.0526,
+    0.1826
+   ],
+   "thin": "y",
+   "long": "x"
+  },
+  {
+   "uname": "PumpShotgun",
+   "name": "Shotgun",
+   "size": 3,
+   "dims": [
+    1.0439,
+    0.1539,
+    0.3175
+   ],
+   "thin": "y",
+   "long": "x"
+  },
+  {
+   "uname": "Chainsaw",
+   "name": "Chainsaw",
+   "size": 5,
+   "dims": [
+    0.8112,
+    0.2512,
+    0.5333
+   ],
+   "thin": "y",
+   "long": "x"
+  },
+  {
+   "uname": "Backpack",
+   "name": "Backpack",
+   "size": 4,
+   "dims": [
+    0.476,
+    0.3687,
+    0.3099
+   ],
+   "thin": "z",
+   "long": "x"
+  },
+  {
+   "uname": "Satchel",
+   "name": "Small Bag",
+   "size": 2,
+   "dims": [
+    0.2224,
+    0.1814,
+    0.3273
+   ],
+   "thin": "y",
+   "long": "z"
+  },
+  {
+   "uname": "Medkit",
+   "name": "Medkit",
+   "size": 1,
+   "dims": [
+    0.262,
+    0.2005,
+    0.086
+   ],
+   "thin": "z",
+   "long": "x"
+  },
+  {
+   "uname": "Bandage",
+   "name": "Dirty Bandage",
+   "size": 2,
+   "dims": [
+    0.3309,
+    0.224,
+    0.032
+   ],
+   "thin": "z",
+   "long": "x"
+  },
+  {
+   "uname": "Pills",
+   "name": "Pills",
+   "size": 1,
+   "dims": [
+    0.0684,
+    0.0537,
+    0.085
+   ],
+   "thin": "y",
+   "long": "z"
+  },
+  {
+   "uname": "GasMask",
+   "name": "Gas Mask",
+   "size": 1,
+   "dims": [
+    0.2445,
+    0.1583,
+    0.143
+   ],
+   "thin": "z",
+   "long": "x"
+  },
+  {
+   "uname": "MotoHelmet",
+   "name": "Motorcycle Helmet",
+   "size": 1,
+   "dims": [
+    0.1375,
+    0.2232,
+    0.1709
+   ],
+   "thin": "x",
+   "long": "y"
+  },
+  {
+   "uname": "Battery",
+   "name": "Car Battery",
+   "size": 2,
+   "dims": [
+    0.26,
+    0.1755,
+    0.201
+   ],
+   "thin": "y",
+   "long": "x"
+  },
+  {
+   "uname": "GasCan",
+   "name": "Petrol Can",
+   "size": 3,
+   "dims": [
+    0.2714,
+    0.1487,
+    0.3784
+   ],
+   "thin": "y",
+   "long": "z"
+  },
+  {
+   "uname": "Bottle",
+   "name": "Bottle",
+   "size": 1,
+   "dims": [
+    0.0894,
+    0.0853,
+    0.3638
+   ],
+   "thin": "y",
+   "long": "z"
+  },
+  {
+   "uname": "CanDrink",
+   "name": "Can",
+   "size": 1,
+   "dims": [
+    0.1127,
+    0.1127,
+    0.1743
+   ],
+   "thin": "x",
+   "long": "z"
+  },
+  {
+   "uname": "Pizza",
+   "name": "Pizza",
+   "size": 2,
+   "dims": [
+    0.658,
+    0.6581,
+    0.0705
+   ],
+   "thin": "z",
+   "long": "y"
+  },
+  {
+   "uname": "Burger",
+   "name": "Burger",
+   "size": 1,
+   "dims": [
+    0.1536,
+    0.1063,
+    0.1471
+   ],
+   "thin": "y",
+   "long": "x"
+  },
+  {
+   "uname": "Flashlight",
+   "name": "Flashlight",
+   "size": 2,
+   "dims": [
+    0.0601,
+    0.0601,
+    0.2527
+   ],
+   "thin": "x",
+   "long": "z"
+  },
+  {
+   "uname": "FieldRadio",
+   "name": "Field Radio",
+   "size": 6,
+   "dims": [
+    0.2224,
+    0.1774,
+    0.5569
+   ],
+   "thin": "y",
+   "long": "z"
+  },
+  {
+   "uname": "WheelOffroad",
+   "name": "Offroad Wheel",
+   "size": 5,
+   "dims": [
+    0.86,
+    0.86,
+    0.29
+   ],
+   "thin": "z",
+   "long": "x"
+  },
+  {
+   "uname": "Key",
+   "name": "Key",
+   "size": 1,
+   "dims": [
+    0.0768,
+    0.0031,
+    0.0301
+   ],
+   "thin": "y",
+   "long": "x"
+  }
+ ]
+}

@@ -11,6 +11,7 @@
 -- the display to type it, the mouse wheel over it fine-tunes), three memories (hold to store, press to recall), seek
 -- to the next station on air, volume, speaker or earpiece, two-way or broadcast on the Radio Set, the battery with
 -- install and take out, and the signal. Drawn on the ui resource's 640x480 canvas, centred.
+local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
 local function loadFile(path, chunkName)
     local f = fileOpen(path, true)
     if not f then
@@ -943,7 +944,7 @@ local function radioKey(_, keyState)
     if keyState == "up" then
         return stopHold()
     end
-    if isChatBoxInputActive() or isConsoleActive() or isMainMenuActive() then
+    if typing.active() or isConsoleActive() or isMainMenuActive() then
         return
     end
     if running("ui") and exports.ui:listIsOpen() == true then

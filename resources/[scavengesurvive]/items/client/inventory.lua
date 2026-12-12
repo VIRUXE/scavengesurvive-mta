@@ -13,6 +13,9 @@ return function(ctx)
     local gas = ctx and ctx.gas -- shared/logic/gas.lua: "(6.3/11 kg)" on a Gas Bottle
     local masks = ctx and ctx.masks -- shared/logic/masks.lua: "(filter 63%)" on a mask
     local goggles = ctx and ctx.goggles -- shared/logic/goggles.lua: "(battery 63%)" on goggles
+    -- client/webinventory.lua: the web inventory, the inventory UI. The list below only stands in for a client whose
+    -- browser cannot be made or whose page never became ready; it goes after the first verification in game.
+    local web = ctx and ctx.web
     local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")() -- names in the player's language
     -- lang:begin
     local MESSAGES = {
@@ -54,7 +57,7 @@ return function(ctx)
         PARAWORN = "You are already wearing a parachute",
         BAGPARAWORN = "You can't wear a bag while you are wearing a parachute",
         NOT_WORN = "Nothing equipped in that slot",
-        INVENTORY_FULL = "Inventory is full",
+        INVENTORY_FULL = "Pockets are full",
         TOO_BIG = "Too big to put away, it goes in a vehicle or a box",
         -- the snack machine (server/vending.lua)
         TAKE_ONLY = "Nothing goes back into the machine",
@@ -175,8 +178,8 @@ return function(ctx)
         TIGHTEN_BATTERY = "Tighten the battery: the car will not start",
         TIGHTEN_STARTER = "Tighten the starter motor: the car will not start",
         ENGINE_RATCHET = "You need a Ratchet",
-        GRIND_NOBATTERY = "The Angle Grinder needs a charged Tool Battery in your inventory or bag",
-        GRIND_NODISC = "The Angle Grinder needs a Grinding Disc in your inventory or bag",
+        GRIND_NOBATTERY = "The Angle Grinder needs a charged Tool Battery in your pockets or bag",
+        GRIND_NODISC = "The Angle Grinder needs a Grinding Disc in your pockets or bag",
         GRIND_CUT = "The panel's welds are cut through and it comes off",
         KEY_CRAFTED = "Key crafted",
         REFUELLED = "Refuelled",
@@ -293,9 +296,14 @@ return function(ctx)
         end
     end)
 
+    -- the list is the one open (ui's listIsOpen answers for the web inventory as well, which asks for itself)
+    local function listShowing()
+        return last ~= nil and not (web and web.isOpen()) and exports.ui:listIsOpen() == true
+    end
+
     addEventHandler("heldItemChanged", root, function()
         -- the dialog's contents depend on the hand (Equip empties a slot): ask for a fresh one
-        if exports.ui:listIsOpen() then
+        if listShowing() then
             triggerServerEvent("inventoryOpenRequested", localPlayer)
         end
     end)
@@ -309,7 +317,8 @@ return function(ctx)
         return type(line) == "string" and line ~= "" and line ~= code and line:gsub("^ >  ", "") or nil
     end
 
-    addEventHandler("toastShown", root, function(code)
+    -- the text a toast code shows, and true when it stays up long (a combination to write down)
+    local function toastText(code)
         local n = type(code) == "string" and code:match("^AMTRANS:(%d+)$")
         local dist = type(code) == "string" and code:match("^DISTANCE:([%d%.]+)$")
         local ground, passes = nil, nil
@@ -341,7 +350,12 @@ return function(ctx)
             or MESSAGES[code] and lang.text(MESSAGES[code])
             or upstreamLine(code)
             or tostring(code)
-        exports.ui:actionTextShow(msg, (combo or made) and 10000 or 3000)
+        return msg, (combo or made) and true or false
+    end
+
+    addEventHandler("toastShown", root, function(code)
+        local msg, long = toastText(code)
+        exports.ui:actionTextShow(msg, long and 10000 or 3000)
     end)
 
     local function itemType(uname)
@@ -430,15 +444,48 @@ return function(ctx)
     end
     local radioOn = {} -- item id -> switched on, for the rows' "Turn on" / "Turn off"
 
-    -- a radio carried in the inventory or the bag: its settings panel and its power switch (radio resource)
-    local function radioActions(it, actions)
-        if view == "trunk" or not radioKindOf(it.uname) then
+    -- a radio carried in the inventory or the bag: its settings panel and its power switch (radio resource);
+    -- inTrunk: the row lies in the side container
+    local function radioActions(it, actions, inTrunk)
+        if inTrunk or not radioKindOf(it.uname) then
             return
         end
         local on = radioDevices.data(it.data).on == 1
         radioOn[tostring(it.id)] = on
         actions[#actions + 1] = { id = "radio:settings", label = lang.text("Radio settings") }
         actions[#actions + 1] = { id = "radio:power", label = on and lang.text("Turn off") or lang.text("Turn on") }
+    end
+
+    -- a row's actions (also the web inventory's, client/webinventory.lua): held is the item in hand (Combine with
+    -- it), side and droppable as rowsFor's, inTrunk the row lies in the side container
+    local function itemActions(it, t, moveActions, held, side, droppable, inTrunk)
+        local actions = { { id = "take", label = lang.text("Equip") } }
+        if usableFromInventory(it.uname, t) then
+            actions[#actions + 1] = { id = "use", label = lang.text("Use") }
+        end
+        radioActions(it, actions, inTrunk)
+        if it.uname == "Key" then
+            actions[#actions + 1] = { id = "key:rename", label = lang.text("Rename") }
+        end
+        if droppable then
+            actions[#actions + 1] = { id = "drop", label = lang.text("Drop") }
+        end
+        if (apparel and apparel.isWearable(it.uname)) or it.uname == "Clothes" then
+            actions[#actions + 1] = { id = "wear", label = lang.text("Wear") }
+        end
+        if moveActions then
+            if moveActions.id then
+                actions[#actions + 1] = moveActions
+            else
+                for _, act in ipairs(moveActions) do
+                    actions[#actions + 1] = act
+                end
+            end
+        end
+        if held and not side then
+            actions[#actions + 1] = { id = "combine", label = lang.text("Combine") }
+        end
+        return actions
     end
 
     -- "[%02d]%s": the type size then the name, one "<Empty>" per free slot
@@ -449,36 +496,10 @@ return function(ctx)
         local rows = {}
         for _, it in ipairs(list or {}) do
             local t = itemType(it.uname)
-            local actions = { { id = "take", label = lang.text("Equip") } }
-            if usableFromInventory(it.uname, t) then
-                actions[#actions + 1] = { id = "use", label = lang.text("Use") }
-            end
-            radioActions(it, actions)
-            if it.uname == "Key" then
-                actions[#actions + 1] = { id = "key:rename", label = lang.text("Rename") }
-            end
-            if droppable then
-                actions[#actions + 1] = { id = "drop", label = lang.text("Drop") }
-            end
-            if (apparel and apparel.isWearable(it.uname)) or it.uname == "Clothes" then
-                actions[#actions + 1] = { id = "wear", label = lang.text("Wear") }
-            end
-            if moveActions then
-                if moveActions.id then
-                    actions[#actions + 1] = moveActions
-                else
-                    for _, act in ipairs(moveActions) do
-                        actions[#actions + 1] = act
-                    end
-                end
-            end
-            if last and last.held and not side then
-                actions[#actions + 1] = { id = "combine", label = lang.text("Combine") }
-            end
             rows[#rows + 1] = {
                 id = it.id,
                 label = formatLabel(t, it),
-                actions = actions,
+                actions = itemActions(it, t, moveActions, last and last.held, side, droppable, view == "trunk"),
             }
         end
         local emptyRow = { label = lang.text("<Empty>"), empty = true }
@@ -509,7 +530,7 @@ return function(ctx)
         local tname = p.capacity and p.capacity.trunk and p.capacity.trunk.uname or lang.text("Trunk")
         if view == "trunk" and p.trunk then
             title = string.format("%s (%d/%d)", tname, p.capacity.trunk.used, p.capacity.trunk.size)
-            local moveActions = { { id = "move:inventory", label = lang.text("Move to Inventory") } }
+            local moveActions = { { id = "move:inventory", label = lang.text("Move to Pockets") } }
             if p.bag then
                 moveActions[#moveActions + 1] = { id = "move:bag", label = lang.format("Move to %s", bname) }
             end
@@ -519,7 +540,7 @@ return function(ctx)
                     and { id = "put_held:trunk", label = lang.format("Store in %s", tname) }
                 or nil
             rows = rowsFor(p.trunk, p.capacity.trunk, moveActions, emptyAction, p.takeOnly or p.machine)
-            rows[#rows + 1] = { id = "nav:inventory", label = lang.text("My Inventory") .. " >" }
+            rows[#rows + 1] = { id = "nav:inventory", label = lang.text("My Pockets") .. " >" }
             if p.bag then
                 rows[#rows + 1] = { id = "nav:bag", label = bname .. " >" }
             end
@@ -531,7 +552,7 @@ return function(ctx)
             end
         elseif view == "bag" and p.bag then
             title = string.format("%s (%d/%d)", bname, p.capacity.bag.used, p.capacity.bag.size)
-            local moveActions = { { id = "move:inventory", label = lang.text("Move to Inventory") } }
+            local moveActions = { { id = "move:inventory", label = lang.text("Move to Pockets") } }
             if p.trunk and not p.takeOnly then
                 moveActions[#moveActions + 1] = { id = "move:trunk", label = lang.format("Move to %s", tname) }
             end
@@ -540,13 +561,13 @@ return function(ctx)
                     and { id = "put_held:bag", label = lang.format("Store in %s", bname) }
                 or nil
             rows = rowsFor(p.bag, p.capacity.bag, moveActions, emptyAction)
-            rows[#rows + 1] = { id = "nav:inventory", label = lang.text("My Inventory") .. " >" }
+            rows[#rows + 1] = { id = "nav:inventory", label = lang.text("My Pockets") .. " >" }
             if p.trunk then
                 rows[#rows + 1] = { id = "nav:trunk", label = tname .. " >" }
             end
         else
             view = "inventory"
-            title = lang.format("Inventory (%d/%d)", p.capacity.inv.used, p.capacity.inv.size)
+            title = lang.format("Pockets (%d/%d)", p.capacity.inv.used, p.capacity.inv.size)
             local moveActions = {}
             if p.bag then
                 moveActions[#moveActions + 1] = { id = "move:bag", label = lang.format("Move to %s", bname) }
@@ -556,7 +577,7 @@ return function(ctx)
             end
             local emptyAction = last
                     and last.held
-                    and { id = "put_held:inventory", label = lang.text("Store in Inventory") }
+                    and { id = "put_held:inventory", label = lang.text("Store in Pockets") }
                 or nil
             rows = rowsFor(p.inventory, p.capacity.inv, #moveActions > 0 and moveActions or nil, emptyAction, nil, true)
             if p.bag then
@@ -581,8 +602,13 @@ return function(ctx)
     local quietUntil = 0
 
     addEventHandler("inventoryOpened", root, function(p)
+        -- the web inventory shows it, unless this client has no page for it (or the list stood in for one that was
+        -- not ready yet and is still open: it keeps the container it showed until it closes)
+        if web and not listShowing() and web.takes(p) then
+            return
+        end
         -- a pushed refresh (another player changed the container open here) only updates a list already showing
-        if p.refresh and (not last or not exports.ui:listIsOpen()) then
+        if p.refresh and not listShowing() then
             return
         end
         if p.trunk and (not last or p.trunkContainerId ~= last.trunkContainerId) then
@@ -612,6 +638,74 @@ return function(ctx)
         end
     end)
 
+    -- a row's action (rowId: the item id), from the list or from the web inventory (fromWeb: no list to close, the
+    -- web inventory closes itself where the list did for a dialog or a panel)
+    local function runAction(rowId, actionId, fromWeb)
+        if actionId == "take" then
+            triggerServerEvent("itemTakeRequested", localPlayer, rowId)
+            if not fromWeb then
+                quietUntil = getTickCount() + CLOSE_QUIET_MS
+                exports.ui:listClose()
+            end
+        elseif actionId == "drop" then
+            -- into the hand, then the drop key's drop (server/containers.lua)
+            triggerServerEvent("itemTakeRequested", localPlayer, rowId, "drop")
+            if not fromWeb then
+                quietUntil = getTickCount() + CLOSE_QUIET_MS
+                exports.ui:listClose()
+            end
+        elseif actionId == "use" then
+            triggerServerEvent("itemUseRequested", localPlayer, rowId)
+            if not fromWeb then
+                quietUntil = getTickCount() + CLOSE_QUIET_MS
+                exports.ui:listClose()
+            end
+        elseif actionId == "wear" then
+            triggerServerEvent("itemWearRequested", localPlayer, rowId)
+        elseif actionId == "move:bag" then
+            triggerServerEvent("itemContainerMoveRequested", localPlayer, rowId, "bag")
+        elseif actionId == "move:trunk" then
+            triggerServerEvent("itemContainerMoveRequested", localPlayer, rowId, "trunk")
+        elseif actionId == "move:inventory" then
+            triggerServerEvent("itemContainerMoveRequested", localPlayer, rowId, "inventory")
+        elseif actionId == "put_held:bag" then
+            triggerServerEvent("itemPutAwayRequested", localPlayer, "bag")
+        elseif actionId == "put_held:trunk" then
+            triggerServerEvent("itemPutAwayRequested", localPlayer, "trunk")
+        elseif actionId == "put_held:inventory" then
+            triggerServerEvent("itemPutAwayRequested", localPlayer, "inventory")
+        elseif actionId == "combine" then
+            triggerServerEvent("combineRequested", localPlayer, rowId)
+        elseif actionId == "key:rename" then
+            renamingKey = tonumber(rowId)
+            if not fromWeb then
+                exports.ui:listClose()
+            end
+            exports.ui:dialogOpen(
+                KEY_NAME_DIALOG,
+                "input",
+                lang.text("Rename key"),
+                lang.text("Name this key (leave blank to clear it):"),
+                lang.text("Accept"),
+                lang.text("Cancel")
+            )
+        elseif actionId == "radio:settings" then
+            if not fromWeb then
+                exports.ui:listClose()
+            end
+            exports.radio:panelOpen("item:" .. tostring(rowId))
+        elseif actionId == "radio:power" then
+            -- the server answers with a refreshed inventory, whose row then reads the other way
+            triggerServerEvent(
+                "radioSettingChanged",
+                localPlayer,
+                "item:" .. tostring(rowId),
+                "on",
+                not radioOn[tostring(rowId)]
+            )
+        end
+    end
+
     addEventHandler("uiListActionSelected", root, function(listId, rowId, actionId)
         if listId ~= "inventory" then
             return
@@ -631,58 +725,8 @@ return function(ctx)
             if last then
                 open(last)
             end
-        elseif actionId == "take" then
-            triggerServerEvent("itemTakeRequested", localPlayer, rowId)
-            quietUntil = getTickCount() + CLOSE_QUIET_MS
-            exports.ui:listClose()
-        elseif actionId == "drop" then
-            -- into the hand, then the drop key's drop (server/containers.lua)
-            triggerServerEvent("itemTakeRequested", localPlayer, rowId, "drop")
-            quietUntil = getTickCount() + CLOSE_QUIET_MS
-            exports.ui:listClose()
-        elseif actionId == "use" then
-            triggerServerEvent("itemUseRequested", localPlayer, rowId)
-            quietUntil = getTickCount() + CLOSE_QUIET_MS
-            exports.ui:listClose()
-        elseif actionId == "wear" then
-            triggerServerEvent("itemWearRequested", localPlayer, rowId)
-        elseif actionId == "move:bag" then
-            triggerServerEvent("itemContainerMoveRequested", localPlayer, rowId, "bag")
-        elseif actionId == "move:trunk" then
-            triggerServerEvent("itemContainerMoveRequested", localPlayer, rowId, "trunk")
-        elseif actionId == "move:inventory" then
-            triggerServerEvent("itemContainerMoveRequested", localPlayer, rowId, "inventory")
-        elseif actionId == "put_held:bag" then
-            triggerServerEvent("itemPutAwayRequested", localPlayer, "bag")
-        elseif actionId == "put_held:trunk" then
-            triggerServerEvent("itemPutAwayRequested", localPlayer, "trunk")
-        elseif actionId == "put_held:inventory" then
-            triggerServerEvent("itemPutAwayRequested", localPlayer, "inventory")
-        elseif actionId == "combine" then
-            triggerServerEvent("combineRequested", localPlayer, rowId)
-        elseif actionId == "key:rename" then
-            renamingKey = tonumber(rowId)
-            exports.ui:listClose()
-            exports.ui:dialogOpen(
-                KEY_NAME_DIALOG,
-                "input",
-                lang.text("Rename key"),
-                lang.text("Name this key (leave blank to clear it):"),
-                lang.text("Accept"),
-                lang.text("Cancel")
-            )
-        elseif actionId == "radio:settings" then
-            exports.ui:listClose()
-            exports.radio:panelOpen("item:" .. tostring(rowId))
-        elseif actionId == "radio:power" then
-            -- the server answers with a refreshed inventory, whose row then reads the other way
-            triggerServerEvent(
-                "radioSettingChanged",
-                localPlayer,
-                "item:" .. tostring(rowId),
-                "on",
-                not radioOn[tostring(rowId)]
-            )
+        else
+            runAction(rowId, actionId)
         end
     end)
 
@@ -758,30 +802,71 @@ return function(ctx)
         return string.upper(name)
     end
 
-    local function renderBodyPanel(px, py, pw, ph, s)
-        -- upstream ShowPlayerHealthInfo: "Food Infect" and "Wound Infect" in red, each active drug in yellow (#94)
+    -- The health panel's status rows under the needs (also the web inventory's vitals), { text, colour, tone }:
+    -- upstream ShowPlayerHealthInfo: "Food Infect" and "Wound Infect" in red, each active drug in yellow (#94)
+    local function statusRows(stats)
         local extra = {}
-        local infection = type(charStats.infection) == "table" and charStats.infection or {}
+        local infection = type(stats.infection) == "table" and stats.infection or {}
         if infection.food then
-            extra[#extra + 1] = { lang.text("Food Infect"), tocolor(255, 0, 0, 255) }
+            extra[#extra + 1] = { lang.text("Food Infect"), tocolor(255, 0, 0, 255), "bad" }
         end
         if infection.wound then
-            extra[#extra + 1] = { lang.text("Wound Infect"), tocolor(255, 0, 0, 255) }
+            extra[#extra + 1] = { lang.text("Wound Infect"), tocolor(255, 0, 0, 255), "bad" }
         end
         -- poison from the toxic cloud: its level, amber while it only shows and red once it costs health
-        local toxic = math.floor((tonumber(charStats.toxic) or 0) + 0.5)
+        local toxic = math.floor((tonumber(stats.toxic) or 0) + 0.5)
         if toxic >= 1 then
             local colour = toxic >= 40 and tocolor(255, 0, 0, 255) or tocolor(200, 220, 60, 255)
-            extra[#extra + 1] = { lang.format("Poison: %d%%", toxic), colour }
+            extra[#extra + 1] = { lang.format("Poison: %d%%", toxic), colour, toxic >= 40 and "bad" or "warn" }
         end
-        local drugs = type(charStats.drugs) == "table" and charStats.drugs or {}
+        local drugs = type(stats.drugs) == "table" and stats.drugs or {}
         -- lang:begin
         for _, name in ipairs({ "Antibiotic", "Painkill", "Lsd", "Air", "Morphine", "Adrenaline", "Heroin" }) do
             -- lang:end
             if drugs[name] then
-                extra[#extra + 1] = { lang.text(name), tocolor(255, 255, 0, 255) }
+                extra[#extra + 1] = { lang.text(name), tocolor(255, 255, 0, 255), "warn" }
             end
         end
+        return extra
+    end
+
+    -- the wounds the character carries on each body part (upstream GetPlayerWoundsPerBodypart): woundParts counts
+    -- torso, groin, left arm, right arm, left leg, right leg, head
+    local function bodyParts(stats)
+        local wp = type(stats.woundParts) == "table" and stats.woundParts or {}
+        local function on(i)
+            return tonumber(wp[i]) or 0
+        end
+        -- lang:begin
+        return {
+            { name = "Head", count = on(7) },
+            { name = "Torso", count = on(1) },
+            { name = "Arm R", count = on(4) },
+            { name = "Arm L", count = on(3) },
+            { name = "Groin", count = on(2) },
+            { name = "Leg R", count = on(6) },
+            { name = "Leg L", count = on(5) },
+        }
+        -- lang:end
+    end
+
+    -- bleed is only ever dealt with to two decimals: what reads 0.00 is no bleeding
+    local function isBleeding(bleed)
+        return string.format("%.2f", bleed) ~= "0.00"
+    end
+
+    -- hunger and thirst: red under 20, amber under 50
+    local function needTone(v)
+        return v < 20 and "bad" or (v < 50 and "warn" or "ok")
+    end
+
+    local function koChance(stats)
+        local wounds, bleed = stats.wounds or 0, stats.bleed or 0
+        return math.min(100, (wounds + 1) * 0.2 * ((bleed * 50) + 1) * 10)
+    end
+
+    local function renderBodyPanel(px, py, pw, ph, s)
+        local extra = statusRows(charStats)
         -- seven body parts, bleed, hunger and thirst, the status rows and the footer: the panel grows past its usual
         -- height when every row would not fit (a stack of drugs dropped the last ones)
         local lineH = 13 * s
@@ -801,26 +886,9 @@ return function(ctx)
             "center"
         )
 
-        local wounds = charStats.wounds or 0
         local bleed = charStats.bleed or 0
         local food, thirst = charStats.food or 100, charStats.thirst or 100
-        -- the wounds the character carries on each body part (upstream GetPlayerWoundsPerBodypart): woundParts
-        -- counts torso, groin, left arm, right arm, left leg, right leg, head
-        local wp = type(charStats.woundParts) == "table" and charStats.woundParts or {}
-        local function on(i)
-            return tonumber(wp[i]) or 0
-        end
-        -- lang:begin
-        local parts = {
-            { name = "Head", count = on(7) },
-            { name = "Torso", count = on(1) },
-            { name = "Arm R", count = on(4) },
-            { name = "Arm L", count = on(3) },
-            { name = "Groin", count = on(2) },
-            { name = "Leg R", count = on(6) },
-            { name = "Leg L", count = on(5) },
-        }
-        -- lang:end
+        local parts = bodyParts(charStats)
 
         local startY = py + 22 * s
         for i, pt in ipairs(parts) do
@@ -838,14 +906,14 @@ return function(ctx)
         end
 
         local statusY = startY + #parts * lineH + 4 * s
-        -- bleed is only ever dealt with to two decimals: what reads 0.00 is green
+        -- what reads 0.00 is green
         local bleedText = lang.format("Bleed: %.2f", bleed)
-        local bleeding = string.format("%.2f", bleed) ~= "0.00"
-        local bleedCol = bleeding and tocolor(255, 60, 60, 255) or tocolor(50, 220, 50, 255)
+        local bleedCol = isBleeding(bleed) and tocolor(255, 60, 60, 255) or tocolor(50, 220, 50, 255)
         dxDrawText(bleedText, px + 8 * s, statusY, px + pw, statusY + lineH, bleedCol, 0.85 * s, "default-bold")
         local function needCol(v)
-            return v < 20 and tocolor(255, 60, 60, 255)
-                or (v < 50 and tocolor(255, 200, 50, 255) or tocolor(50, 220, 50, 255))
+            local tone = needTone(v)
+            return tone == "bad" and tocolor(255, 60, 60, 255)
+                or (tone == "warn" and tocolor(255, 200, 50, 255) or tocolor(50, 220, 50, 255))
         end
         local needs = {
             lang.format("Hunger: %d%%", math.floor(food)),
@@ -871,9 +939,8 @@ return function(ctx)
             dxDrawText(row[1], px + 8 * s, y, px + pw, y + lineH, row[2], 0.85 * s, "default-bold")
         end
         dxDrawRectangle(px, footerY, pw, 18 * s, tocolor(50, 50, 50, 255))
-        local koChance = math.min(100, (wounds + 1) * 0.2 * ((bleed * 50) + 1) * 10)
         dxDrawText(
-            lang.format("%.1f%% Unconscious", koChance),
+            lang.format("%.1f%% Unconscious", koChance(charStats)),
             px,
             footerY,
             px + pw,
@@ -921,7 +988,7 @@ return function(ctx)
     end
 
     addEventHandler("onClientRender", root, function()
-        if not last or not exports.ui:listIsOpen() then
+        if not listShowing() then
             if preview then
                 preview.hide()
             end
@@ -933,7 +1000,7 @@ return function(ctx)
     end)
 
     addEventHandler("onClientClick", root, function(btn, pressState, mx, my)
-        if btn ~= "left" or pressState ~= "down" or not last or not exports.ui:listIsOpen() then
+        if btn ~= "left" or pressState ~= "down" or not listShowing() then
             return
         end
         local L = getLayout()
@@ -985,4 +1052,25 @@ return function(ctx)
             exports.ui:listClose()
         end
     end)
+
+    -- what the web inventory shares with the list: its labels, row actions, toast texts and health panel
+    if web then
+        web.bind({
+            itemType = itemType,
+            formatLabel = formatLabel,
+            itemActions = itemActions,
+            bagName = bagName,
+            runAction = runAction,
+            toastText = toastText,
+            slotNames = SLOT_NAMES,
+            stats = function()
+                return charStats
+            end,
+            statusRows = statusRows,
+            bodyParts = bodyParts,
+            isBleeding = isBleeding,
+            needTone = needTone,
+            koChance = koChance,
+        })
+    end
 end

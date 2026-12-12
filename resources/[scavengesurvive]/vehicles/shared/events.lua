@@ -39,6 +39,7 @@ addEvent("vehicleGhostsRequested", true) -- client/ghosts.lua started: send this
 addEvent("vehicleBlastReported", true) -- client/blasts.lua: who last hurt a vehicle that blew up
 
 -- server to client / client-local
+addEvent("chatInputChanged", false) -- the web chat's input opened (true) or closed: lib typing
 addEvent("vehicleHoldStarted", true)
 addEvent("vehicleHoldStopped", true)
 addEvent("vehicleBayMenuShown", true)

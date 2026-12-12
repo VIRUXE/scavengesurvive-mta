@@ -9,13 +9,15 @@ end
 
 local data = loadMaterialData("shared/data/wheel_hd.lua")
 local trailers = loadMaterialData("shared/data/trailer_hd.lua")
--- Repainted body textures of other vehicles (the Hunter), bound per model like the trailers'.
-local bodies = loadMaterialData("shared/data/body_hd.lua")
-for id, definition in pairs(bodies.assets) do
-    trailers.assets[id] = definition
-end
-for model, names in pairs(bodies.models) do
-    trailers.models[model] = names
+-- Repainted body textures are bound only to the models that use them.
+for _, path in ipairs({ "shared/data/body_hd.lua", "shared/data/ranger_hd.lua" }) do
+    local bodies = loadMaterialData(path)
+    for id, definition in pairs(bodies.assets) do
+        trailers.assets[id] = definition
+    end
+    for model, names in pairs(bodies.models) do
+        trailers.models[model] = names
+    end
 end
 for id, definition in pairs(trailers.assets) do
     data.assets[id] = definition

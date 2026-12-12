@@ -6,6 +6,7 @@ chat.MODE = { LOCAL = 0, GLOBAL = 1, RADIO = 2, ADMIN = 3 }
 chat.MODE_NAMES = { [0] = "local", [1] = "global", [2] = "radio", [3] = "admin" }
 chat.LOCAL_RANGE = 40.0
 chat.MAX_LINE = 128
+chat.MAX_TYPED = 255 -- bytes of one typed line or of a command's arguments (MTA's own chat line limit)
 chat.FLOOD_WINDOW_MS, chat.FLOOD_STREAK, chat.FLOOD_MUTE_S = 1000, 3, 30
 -- GENCOMDCHAT colours: global green text in the help, but upstream sends global lines white; local light blue;
 -- radio orange; admin lines carry the staff level colour.
@@ -76,7 +77,8 @@ function chat.split(text)
     return text:sub(1, cut - 1 > 0 and cut - 1 or cut), text:sub(cut + 1)
 end
 
--- The line as everyone sees it. mode 3 (admin) takes the sender's level colour as "#RRGGBB".
+-- The line as MTA's own chat box shows it (a client whose web chat is not running). mode 3 (admin) takes the
+-- sender's level colour as "#RRGGBB"; mode "discord" takes the tag ("Discord") in its place.
 function chat.format(mode, name, text, freq, levelColour)
     if mode == chat.MODE.LOCAL then
         return string.format("[Local] %s#FFFFFF: %s", name, text)
@@ -86,6 +88,8 @@ function chat.format(mode, name, text, freq, levelColour)
         return string.format("%s[Admin] %s#FFFFFF: %s", levelColour or "#FFFFFF", name, text)
     elseif mode == "me" then
         return string.format("[Local] %s %s", name, text)
+    elseif mode == "discord" then
+        return string.format("#5865F2[%s] #FFFFFF%s#FFFFFF: %s", levelColour or "Discord", name, text)
     end
     return string.format("[%.2f] %s#FFFFFF: %s", freq or 0, name, text)
 end
@@ -100,6 +104,41 @@ chat.COPYRIGHT = 'Scavenge and Survive #33CCFF(Copyright (C) 2016 Barnaby "South
 -- lang:begin
 chat.JOINED = " >  #B8B8B8%s#FFFFFF has joined (%s)"
 -- lang:end
+
+-- A language by its English name, which lang then shows in the reader's own language: a Russian speaker's language
+-- reads "Russian" to an English reader and "Russo" to a Portuguese one, never "Русский". The game's own codes, and
+-- the ISO codes the translator may name as a line's source.
+-- lang:begin
+chat.LANGUAGES = {
+    en = "English",
+    es = "Spanish",
+    fr = "French",
+    pt = "Portuguese",
+    ptbr = "Brazilian Portuguese",
+    ru = "Russian",
+    ro = "Romanian",
+    id = "Indonesian",
+    bhs = "Bosnian",
+    cs = "Czech",
+    lv = "Latvian",
+    ary = "Moroccan Arabic",
+    sr = "Serbian",
+    ar = "Arabic",
+    de = "German",
+    it = "Italian",
+    pl = "Polish",
+    tr = "Turkish",
+    uk = "Ukrainian",
+    nl = "Dutch",
+    zh = "Chinese",
+}
+-- lang:end
+
+-- the English name of a language code, or the code itself in capitals when it is not one of the above
+function chat.languageName(code)
+    code = tostring(code or ""):lower()
+    return chat.LANGUAGES[code] or code:upper()
+end
 
 -- The last HISTORY_SIZE global lines are replayed to a player who joins, under a header in their language.
 chat.HISTORY_SIZE = 6
