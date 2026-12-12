@@ -67,6 +67,16 @@ end
 
 local ready = db.connect("radio")
 
+-- player -> true once client/main.lua has started and asked for its radios (radioDevicesRequested): a client still
+-- downloading this resource has no handlers yet, so nothing is sent to it before then
+local started = {}
+
+local function tell(player, name, ...)
+    if started[player] and isElement(player) then
+        triggerClientEvent(player, name, player, ...)
+    end
+end
+
 -- server/transmit.lua (masts, antenna, broadcasts); a stand-in that does nothing while it is missing
 local transmit
 do
@@ -227,9 +237,7 @@ local function fields(player, d, extra)
 end
 
 local function refuse(player, key, arg)
-    if isElement(player) then
-        triggerClientEvent(player, "radioRefused", player, key, arg or false)
-    end
+    tell(player, "radioRefused", key, arg or false)
 end
 
 -- a line in the chat in the player's language (commands and battery work, which no panel shows)
@@ -419,7 +427,7 @@ local function sendDevices(player, open)
     end
     local list = publicList(r, talkOf(player))
     r.sentList = toJSON(list)
-    triggerClientEvent(player, "radioDevicesSent", player, list, open == true)
+    tell(player, "radioDevicesSent", list, open == true)
 end
 
 -- the signal a radio gets from what is on its frequency: a broadcaster, else a station on air; with neither, a
@@ -521,7 +529,7 @@ local function push(player)
     local listKey = toJSON(list)
     if listKey ~= r.sentList then
         r.sentList = listKey
-        triggerClientEvent(player, "radioDevicesSent", player, list, false)
+        tell(player, "radioDevicesSent", list, false)
     end
     local st = stateOf(player)
     local key = st
@@ -537,7 +545,7 @@ local function push(player)
         or "none"
     if key ~= r.sentState then
         r.sentState = key
-        triggerClientEvent(player, "radioStateChanged", player, st)
+        tell(player, "radioStateChanged", st)
     end
     publishPlaying(player)
 end
@@ -725,12 +733,24 @@ local function onAirNow()
     return map, table.concat(keys, ",")
 end
 
+-- to one player, or (nil) to every client whose radio scripts are running
 local function sendClock(to)
     local map, key = onAirNow()
     onAirKey = key
     local base = get("radioBase")
     base = type(base) == "string" and base or false
-    triggerClientEvent(to or root, "radioClockSent", to or resourceRoot, os.time(), map, base)
+    if to then
+        return tell(to, "radioClockSent", os.time(), map, base)
+    end
+    local list = {}
+    for p in pairs(started) do
+        if isElement(p) then
+            list[#list + 1] = p
+        end
+    end
+    if #list > 0 then
+        triggerClientEvent(list, "radioClockSent", resourceRoot, os.time(), map, base)
+    end
 end
 
 local function clockCheck()
@@ -876,15 +896,13 @@ local function voiceUpdate(speaker, list)
         local was = v.heard[e.player]
         if not was or math.abs(was - e.quality) >= 0.05 then
             v.heard[e.player] = e.quality
-            triggerClientEvent(e.player, "radioVoiceHeard", e.player, speaker, e.quality)
+            tell(e.player, "radioVoiceHeard", speaker, e.quality)
         end
     end
     for o in pairs(v.heard) do
         if not now[o] then
             v.heard[o] = nil
-            if isElement(o) then
-                triggerClientEvent(o, "radioVoiceHeard", o, speaker, 0)
-            end
+            tell(o, "radioVoiceHeard", speaker, 0)
         end
     end
 end
@@ -896,9 +914,7 @@ local function voiceEnd(speaker)
         return
     end
     for o in pairs(v.heard) do
-        if isElement(o) then
-            triggerClientEvent(o, "radioVoiceHeard", o, speaker, 0)
-        end
+        tell(o, "radioVoiceHeard", speaker, 0)
     end
 end
 
@@ -1390,6 +1406,8 @@ end
 local KEYS = { on = true, freq = true, vol = true, ear = true, mem = true, mode = true }
 
 net.handler("radioDevicesRequested", function(player, open)
+    -- also the client's start request (client/main.lua asks once its scripts run): from now on it gets radio events
+    started[player] = true
     if not reg[player] then
         return
     end
@@ -1620,6 +1638,7 @@ end)
 
 addEventHandler("onPlayerQuit", root, function()
     forget(source)
+    started[source] = nil
 end)
 
 addEventHandler("onPlayerWasted", root, function()
