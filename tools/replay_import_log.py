@@ -1,7 +1,7 @@
 """Backfill and tail replay_event from the game log (the /replay staff command, docs/superpowers/specs/2026-11-23-replay-design.md).
 
 Usage: python -m tools.replay_import_log [--log PATH] [--state FILE] [--from-start] [--dry-run]
-The prod server does not run `logs` (no Loki), so every game event is only a line of mods/deathmatch/logs/server.log:
+Where the server does not run `logs`, every game event is only a line of mods/deathmatch/logs/server.log:
 `[yy-mm-dd HH:MM:SS] [resource] kind {json}`. This reads the kinds listed in
 resources/[scavengesurvive]/replay/shared/logic/kinds.lua and writes them through `replay_event_save`. A row's `sig`
 is the md5 of the line's time and JSON text, a unique key, so running it again (or twice at once) never doubles anything.

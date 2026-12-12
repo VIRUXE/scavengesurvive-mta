@@ -1,7 +1,7 @@
 # scavengesurvive-mta — conventions
 
 Scavenge & Survive ported to MTA:SA 1.6 (Lua 5.1) with MariaDB 13.1.1+ (`item_create_many` uses `JSON_TABLE ... FORMAT JSON`);
-production and the dev box run 13.2.0 outside packages (`docs/runbooks/upgrade-mariadb.md`), so keep the schema
+production and the dev box run 13.2.1 (RC) outside packages (`docs/runbooks/upgrade-mariadb.md`), so keep the schema
 13.1-compatible unless a commit deliberately adopts 13.2-only syntax. Design spec:
 `docs/superpowers/specs/2026-09-27-scavengesurvive-mta-port-design.md` (Appendix A = upstream behaviour, Appendix B = verified MTA facts).
 
@@ -45,7 +45,7 @@ production and the dev box run 13.2.0 outside packages (`docs/runbooks/upgrade-m
   and notes are texts to reword when the mechanic changes, and an item new to it needs its picture
   (`python -m tools.recipe_icons`).
 - No tests: the project has none and none are ever to be created (user decision 2026-10-31).
-- `ops/` (dev Loki + Grafana compose, dashboards, alert rules), `docs/runbooks/` (operations), `docs/staff-commands.md` (staff parity table), `docs/reviews/<date>-*.md` (live checks).
+- `ops/` (the small services that run beside the server on prod), `docs/runbooks/` (operations), `docs/staff-commands.md` (staff parity table), `docs/reviews/<date>-*.md` (live checks).
 
 ## Rules
 
@@ -61,7 +61,7 @@ production and the dev box run 13.2.0 outside packages (`docs/runbooks/upgrade-m
   first in the same session (MariaDB error 4119 otherwise).
 - Logging: the game log goes to MariaDB through the `logs` resource: every `log.event` lands in `game_log` (at, kind,
   account, character, vehicle and item ids, `data` JSON; pruned after 90 days), seat changes in `vehicle_events`, every
-  deleted vehicle row in `vehicle_removals`. Loki is not used: investigate prod from these tables, never from Loki. `local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()`,
+  deleted vehicle row in `vehicle_removals`. Investigate prod from these tables. `local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()`,
   then `log.event("<domain>.<pastTenseVerb>", { player = player, item_id = id, ... }, level)`; a player element in
   `player`/`attacker`/`victim`/`killer`/`to`/`actor`/`target` is expanded to name + account and character ids. Any
   server-side change a player can dispute (items created, moved, destroyed or traded, deaths, defences, vehicles, account

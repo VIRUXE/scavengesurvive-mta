@@ -48,7 +48,7 @@ function util.split(s, sep)
     return out
 end
 
--- free-text diagnostic: "[tag] message" on the server console and a log.message line in Loki (lib/modules/log.lua);
+-- free-text diagnostic: "[tag] message" on the server console and a log.message line in the game log (lib/log.lua);
 -- a fact a dashboard will count belongs in log.event with its own kind instead
 function util.log(tag, level, fmt, ...)
     log = log or loadstring(exports.lib:getModule("log"), "=lib/log.lua")()

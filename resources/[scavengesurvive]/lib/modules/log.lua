@@ -1,14 +1,15 @@
--- Structured game log (docs/superpowers/specs/2026-11-04-logging-loki-design.md).
+-- Structured game log.
 --   local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
 --   log.event("item.pickedUp", { player = player, item_id = id, uname = uname })
 --   log.warn("loot", "no spawn rows for zone %s", zone)   -- free text, util.log delegates here
--- Builds one flat JSON line per event and hands it to the `logs` resource, which batches it to Loki. Without a running
--- `logs` resource every line goes to the server console instead, so a dev box that has not started it loses nothing.
+-- Builds one flat JSON line per event and hands it to the `logs` resource, which batches it into MariaDB (game_log).
+-- Without a running `logs` resource every line goes to the server console instead, so a dev box that has not started
+-- it loses nothing.
 local log = {}
 
 local LEVELS = { debug = 0, info = 1, warn = 2, error = 3 }
 local PLAYER_KEYS = { "player", "attacker", "victim", "killer", "to", "actor", "target" }
--- fields that are also sent as Loki structured metadata (searchable without being indexed labels)
+-- fields that are also handed over as metadata: the ids become game_log's own columns
 local META_KEYS = {
     player = true,
     account_id = true,
@@ -65,7 +66,7 @@ local function escape(s)
     end))
 end
 
--- Loki rejects or mangles invalid UTF-8: keep every well-formed sequence, replace any other byte by "?"
+-- invalid UTF-8 does not survive the JSON column: keep every well-formed sequence, replace any other byte by "?"
 local function cleanUtf8(s)
     if not s:find("[\128-\255]") then
         return s

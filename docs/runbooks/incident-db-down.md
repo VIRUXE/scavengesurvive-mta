@@ -1,7 +1,6 @@
 # Incident: MariaDB unreachable
 
-**When:** `server.log` fills with `[<tag>] db.queryFailed SQL error 2006/2013 …` or `db.connectFailed` (in Grafana:
-`{job="ss-game", level="error"} | kind=~"db\\..*"`), logins stall at the
+**When:** `server.log` fills with `[<tag>] db.queryFailed SQL error 2006/2013 …` or `db.connectFailed`, logins stall at the
 password prompt, item pickups do nothing, or `rcon.ps1 cmd <player> dbtest` reports `db error`.
 
 **What the server does on its own (design spec, Failure modes):** every resource connects with `autoreconnect=1`;

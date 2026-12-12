@@ -1,5 +1,5 @@
 -- Client reports (logs/client/main.lua) as client.* log lines. info level: a hostile client must not be able to flood
--- the console, and the rate limit of net.handler caps what reaches Loki.
+-- the console, and the rate limit of net.handler caps what reaches the game log.
 local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
 local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
 

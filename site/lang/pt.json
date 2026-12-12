@@ -268,7 +268,7 @@
  "srv.own.eyebrow": "Monta o teu",
  "srv.own.title": "O servidor inteiro é open source",
  "srv.own.p1": "O código novo é publicado sob a Unlicense, os dados convertidos do original sob MPL-2.0 e os mapas sob CC BY-SA 4.0. Precisas do servidor MTA:SA 1.6, de MariaDB 13.1 ou mais recente e de Windows ou Linux. Um único script cria a base de dados, aplica o esquema, os procedimentos, os triggers, os eventos e os dados iniciais, liga os recursos e arranca o servidor.",
- "srv.own.p2": "As operações estão documentadas em runbooks: arrancar, parar e reiniciar, alterações ao esquema, cópia de segurança e restauro, contestação de bans, a ponte para o Discord, registo em Loki e Grafana, lançamento de versões.",
+ "srv.own.p2": "As operações estão documentadas em runbooks: arrancar, parar e reiniciar, alterações ao esquema, cópia de segurança e restauro, contestação de bans, a ponte para o Discord, consultas lentas à base de dados, lançamento de versões.",
  "srv.own.quick": "Início rápido",
  "srv.own.runbooks": "Runbooks",
  "srv.add.eyebrow": "Adicionar um servidor",

@@ -123,16 +123,8 @@ if ($httpUser) {
     [void]$root.InsertBefore($hg, $default)
     [void]$root.InsertBefore($ha, $default)
 }
-# (f3) logs: the only resource that may call fetchRemote (it pushes the game log to Loki, see *logs.url); a separate
-# group so no other resource gets an outbound HTTP right.
+# (f3) logs writes the game log to MariaDB and needs no outbound HTTP right: drop the group an older run gave it.
 foreach ($node in @($root.SelectNodes('group[@name="ScavengeSurviveLogs"] | acl[@name="ScavengeSurviveLogs"]'))) { [void]$root.RemoveChild($node) }
-$lg = New-AclElement "group" ([ordered]@{ name = "ScavengeSurviveLogs" })
-[void]$lg.AppendChild((New-AclElement "acl" ([ordered]@{ name = "ScavengeSurviveLogs" })))
-[void]$lg.AppendChild((New-AclElement "object" ([ordered]@{ name = "resource.logs" })))
-$la = New-AclElement "acl" ([ordered]@{ name = "ScavengeSurviveLogs" })
-[void]$la.AppendChild((New-AclElement "right" ([ordered]@{ name = "function.fetchRemote"; access = "true" })))
-[void]$root.InsertBefore($lg, $default)
-[void]$root.InsertBefore($la, $default)
 # (f4) sageom (sa-geom's companion resource, when installed): it hooks every resource's object calls to mirror them into
 # the server's collision module, and reads the .col files the model resources hand it (replaceCOL)
 foreach ($node in @($root.SelectNodes('group[@name="SaGeom"] | acl[@name="SaGeom"]'))) { [void]$root.RemoveChild($node) }
