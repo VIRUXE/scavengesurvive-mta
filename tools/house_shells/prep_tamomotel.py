@@ -3,7 +3,8 @@
 from gta3.img, its COL from vegasw_4.col) into tools/trailer_shells/build/vanilla/ (where the Shell class of
 tools/trailer_shells/common.py reads it), and writes the shell's texture dictionary, house_shell/files/tamomotel1.txd:
 what the motel wears of vgntamotel.txd, the run-down interior the Fort Carson houses have (ganghoos.txd in
-gta_int.img) plus the see-through house_window pane and its curtains. Every texture also goes to build/tex/<name>.png
+gta_int.img), the see-through house_window pane and its curtains, and the courtyard stairs' worn concrete step
+(step_64HV, gnhotel1.txd) and galvanised rails (CJ_GALVANISED, metalbarrier_cj.txd). Every texture also goes to build/tex/<name>.png
 for Blender, decoded with gta-scout's TXDReader.
 
     python -m tools.house_shells.prep_tamomotel [--gta DIR]
@@ -23,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 NAME, TXD, COL_ARCHIVE = "tamomotel1", "vgntamotel", "vegasw_4.col"
 INTERIOR = ("gta_int.img", "ganghoos", {"mp_burn_wall2", "mp_burn_wall4", "mp_burn_ceiling", "mp_burn_carpet1", "ab_wood1", "kitchen-wall1", "barbersflr1"})
 GLASS = {"house_window", "ah_curtains1"}
+STAIRS = (("gnhotel1", {"step_64hv"}), ("metalbarrier_cj", {"cj_galvanised"}))  # the courtyard stairs' treads, rails
 
 
 def main(argv=None) -> int:
@@ -50,7 +52,7 @@ def main(argv=None) -> int:
         trim_txd(whole, dff_strings(dff) & names),
         trim_txd(read_img_entry(archive, read_img_index(archive)[f"{txd}.txd"]), wanted),
         trim_txd(HOUSE_WINDOW_TXD.read_bytes(), GLASS),
-    ]
+    ] + [trim_txd(read_img_entry(gta3, index[f"{t}.txd"]), names) for t, names in STAIRS]
     merged = merge_txd(parts)
     SHELL_FILES.mkdir(parents=True, exist_ok=True)
     (SHELL_FILES / f"{NAME}.txd").write_bytes(merged)

@@ -14,8 +14,9 @@ its paired doors meet) moved clear of the street side's doors and windows, which
 of a street-side bay is reached from both galleries. The west block owns the corner squares. The doors and windows
 are found from the skin's UVs (where the painted door and window of the texture land), not listed by hand. Every
 window is glazed; the courtyard's are curtained, the street side's left bare (with them too the model passes the
-65535 vertices a geometry can index: RpTriangle's indices are 16-bit). Every leaf hangs on its right, seen from
-outside: the painted pairs are mirrored, the leaf (one model for all) is not.
+65535 vertices a geometry can index: RpTriangle's indices are 16-bit). Every leaf hangs on its left, seen from
+outside (Shell's hinge="right" puts it there), its painted knob at the free edge on both faces: the painted pairs
+are mirrored, the leaf (one model for all) is not. Every doorway is cut to one size, the leaf's.
 
 Vanilla had no way up but climbing. Two concrete stairs stand in the courtyard against the west and south galleries,
 ground to a landing in a gap of the first floor's rail, on to a landing in the second floor's: the first floor's
@@ -26,6 +27,7 @@ house_shell/files/tamomotel1.dff/.col and tamomotel1_door.dff/.col, build/tamomo
 build/tamomotel1_doors.json (every leaf's hinge and heading).
 """
 import json
+import math
 import os
 import sys
 
@@ -55,6 +57,7 @@ SLAB_TOP = (-1.68, 1.10, 3.87)  # top of what lies over each floor's rooms
 DOOR_UV = (0.705, 0.941, 0.152, 0.967)
 WINDOW_UV = (0.098, 0.525, 0.172, 0.637)
 MULLION = [("v", 0.5, 0.05)]
+DOOR_W, DOOR_H = 0.95, 2.23  # every doorway: width, and height over the room's floor (most painted doors' own)
 
 # the blocks: courtyard face (axis, side, depth), street face depth, the stretch of the block along its faces (the
 # west block owns both corner squares), the partitions the bays would have (where the courtyard's paired doors meet),
@@ -79,8 +82,8 @@ RAIL = 0.25  # the galleries' rail (residence03_128), between the gallery's edge
 GALLERY = ((-1.79, -0.28), (0.98, 2.5))  # z of the first and second floors' rails (slab under to rail top)
 LEVELS = (-4.45, -1.68, 1.10)  # the courtyard, the first floor's gallery, the second floor's
 RISERS, TREAD, LANDING = 16, 0.28, 1.5
-STEP = "concrete_64hv"
-METAL = (88, 90, 94)
+STEP, TREAD_TEX, METAL = "concrete_64hv", "step_64hv", "cj_galvanised"  # sides and landings, treads, rails
+NOSING = 0.55  # step_64HV: the worn tread above this v (from the bottom), the stained riser under it
 
 
 class Motel(common.Shell):
@@ -108,6 +111,23 @@ class Motel(common.Shell):
         self.openings = [o for o in every if not getattr(o, "bare", False)]
         super()._curtains()
         self.openings = every
+
+    def build_leaf(self):
+        """Shell.build_leaf reads the texture the same way round from both faces, so the painted knob, at the free
+        edge outside, came out on the hinge edge of the room face (local +Y here, for every door): that face's u is
+        turned round to put the knob at the free edge from both sides."""
+        leaf = super().build_leaf()
+        if leaf is None:
+            return None
+        (ua, _va), (ub, _vb) = next(o.door for o in self.openings if o.door)["uv"]
+        mesh = leaf.data
+        layer = mesh.uv_layers[0]
+        for p in mesh.polygons:
+            if p.material_index == 0 and p.normal.y > 0.5:
+                for li in p.loop_indices:
+                    layer.data[li].uv.x = ua + ub - layer.data[li].uv.x
+        mesh.update()
+        return leaf
 
     def cut(self, o, back=0.02, front=0.25):
         """The skin is long triangles spanning several bays: every skin face reaching into the hole is split at its
@@ -193,6 +213,11 @@ for key, (axis, side, front, back, _ext, _parts, _spans) in BLOCKS.items():
     for face, depth, out in (("front", front, side), ("back", back, -side)):
         for kind, rect in (("door", DOOR_UV), ("window", WINDOW_UV)):
             got = painted(s, axis, out, depth, rect)
+            if kind == "door":
+                # one leaf hangs in every doorway, but the painted doors measure 0.89..1.01 m (the street faces'
+                # bays are mapped wider): every doorway is cut DOOR_W wide about its painted door's centre, so the
+                # leaf fills each one (cut to its own paint, a wide one showed 7 cm of daylight past the leaf)
+                got = [((a0 + a1 - DOOR_W) / 2, (a0 + a1 + DOOR_W) / 2, zb, zt) for a0, a1, zb, zt in got]
             holes += [(kind, axis, out, depth - out * WALL, a0, a1, zb, zt, floor_of(zb)) for a0, a1, zb, zt in got]
             print(f"tamomotel1: {key} {face}: {len(got)} {kind}s")
 
@@ -262,7 +287,7 @@ for h in lost:
 order = sorted((h for c in rooms_at for h in c[4]), key=lambda h: (h[0] != "door", h[2] != BLOCKS["west"][1] or h[1] != "x"))
 for kind, axis, out, inner, a0, a1, zb, zt, fl in order:
     if kind == "door":
-        o = s.opening("door", axis, out, a0, a1, FLOORS[fl][1], zt, inner, hinge="right", reveal=PLASTER)
+        o = s.opening("door", axis, out, a0, a1, FLOORS[fl][1], FLOORS[fl][1] + DOOR_H, inner, hinge="right", reveal=PLASTER)
         # the leaf, hinged on the right, wears the painted door the right way round: hinge edge at the texture's
         # u1, the knob's edge at u0; v from the room's floor to the painted head
         u0, u1, v0, v1 = DOOR_UV
@@ -359,7 +384,31 @@ def open_rail(axis, face, l0, l1, z0, z1):
     return len(dead), len(split)
 
 
-concrete, metal = s.mat(STEP), s.mat(rgb=METAL)
+concrete, metal, tread_mat = s.mat(STEP), s.mat(METAL), s.mat(TREAD_TEX)
+
+
+def step(axis, way, c0, c1, l0, l1, z0, z1):
+    """One step: a concrete box, its tread and riser in step_64HV (the tread's worn top over the riser's stains)."""
+    lo, hi = plan_box(axis, c0, c1, l0, l1, z0, z1)
+    riser = ("+" if way < 0 else "-") + ("y" if axis == "x" else "x")
+    s.box(lo, hi, concrete, light="out", scale=1.0, skip=("+z", riser))
+    s.col_box(lo, hi)
+    (x0, y0, _), (x1, y1, _) = lo, hi
+    w = abs(c1 - c0)
+    s.face([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], tread_mat, light="out",
+           uvs=[(0, NOSING), (w, NOSING), (w, 1.0), (0, 1.0)] if axis == "y" else [(0, NOSING), (0, 1.0), (w, 1.0), (w, NOSING)])
+    quads = {
+        "+x": [(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)],
+        "-x": [(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)],
+        "+y": [(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)],
+        "-y": [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)],
+    }
+    top = z1 - min(z1 - z0, 0.2)  # the riser's stained band, the step's own height above the box under it
+    q = quads[riser]
+    q = [(v[0], v[1], top if v[2] == z0 else v[2]) for v in q]
+    s.face(q, tread_mat, light="out", uvs=[(0, 0.0), (w, 0.0), (w, NOSING), (0, NOSING)])
+
+
 for axis, face, width, start, way in STAIRS:
     t = start
     outer = face + width  # the flight's courtyard edge
@@ -370,7 +419,7 @@ for axis, face, width, start, way in STAIRS:
         for i in range(RISERS - 1):
             l0, l1 = t + way * i * TREAD, t + way * (i + 1) * TREAD
             top = z_lo + (i + 1) * rise
-            solid(axis, face, outer, l0, l1, LEVELS[0] if leg == 0 else top - 0.32, top, concrete)
+            step(axis, way, face, outer, l0, l1, LEVELS[0] if leg == 0 else top - 0.32, top)
             if i in (0, RISERS - 2) or i % 5 == 2:  # handrail posts
                 pc = outer - 0.06
                 lo, hi = plan_box(axis, pc - 0.025, pc + 0.025, (l0 + l1) / 2 - 0.025, (l0 + l1) / 2 + 0.025, top, top + 0.95)
@@ -442,10 +491,16 @@ if "--no-render" not in args():
         ("street_gallery", (-24.2, -15.0, -0.4), (-24.2, 10.0, -0.9), 22, 0),
         ("inside_ground_out", (-22.6, -5.0, -2.6), (-19.0, -6.6, -3.4), 16, 75),
         ("inside_back", (-19.5, -6.0, 0.2), (-22.9, -7.0, -0.8), 16, 0),
+        # closed doors close up: a courtyard one (0.94 m painted) and a street one (1.01 m painted), from both sides
+        ("door_court_in", (-21.6, -13.6, -3.2), (-18.85, -15.3, -3.4), 18, 0),
+        ("door_court_out", (-14.6, -13.4, -3.3), (-18.84, -15.3, -3.4), 18, 0),
+        ("door_street_in", (-19.4, -14.9, -0.4), (-23.0, -12.75, -0.6), 18, 0),
+        ("door_street_out", (-24.6, -10.6, -0.4), (-23.03, -12.75, -0.6), 18, 0),
         ("v_top", (0.0, 0.0, 80.0), (0.0, 0.1, 0.0), 35, 0),
     )
     lamps = {"lamp_w0": (-21.0, -6.0, -2.3), "lamp_w1": (-21.0, -6.0, 0.4), "lamp_s2": (-6.5, -20.4, 3.2), "lamp_n0": (-6.5, 20.4, -2.3)}
     first = True
+    copies = []
     for view, eye, target, lens, swing in views:
         if only and view not in only:
             continue
@@ -460,8 +515,15 @@ if "--no-render" not in args():
                 lamp.data.energy = 120
                 lamp.location = at
                 bpy.context.scene.collection.objects.link(lamp)
+            # render() hangs the first door's leaf only: a closed copy in every other doorway
+            for i, o in enumerate([o for o in s.openings if o.door][1:]):
+                copy = bpy.data.objects.new(f"leaf_copy{i}", s.leaf.data)
+                copy.location = o.door["hinge"]
+                copy.rotation_euler = (0, 0, math.radians(o.door["rz"]))
+                bpy.context.scene.collection.objects.link(copy)
+                copies.append(copy.name)
             s.render(view, eye, target, lens=lens, size=(960, 600), door_open=swing)
-    for name in lamps:
+    for name in list(lamps) + copies:
         if bpy.data.objects.get(name):
             bpy.data.objects.remove(bpy.data.objects[name])
 s.export()
