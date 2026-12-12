@@ -388,10 +388,31 @@ end
 -- the engine died under the driver (NO_FUEL, DAMAGED, STALL, BATTERY_FLAT, NO_BATTERY).
 -- code: false when it started, else why not. how: what turned it ("key", "twist", "screwdriver", "pick", "nokey"),
 -- false for a vehicle with no ignition lock: the dashboard draws the ignition by it (hud/client/dashboard.lua)
-local function engineCranked(player, v, code, how)
-    if isElement(player) then
-        triggerClientEvent(player, "engineCranked", v, code or false, how or false)
+-- A refusal (any code but false and ACC) also tells the driver why and what to do (engineHintShown,
+-- client/ignition.lua) and logs vehicle.startRefused, the same refusal of the same vehicle at most once a minute.
+-- why: the reason told, when finer than the dashboard's code (BATTERY_LOOSE, STARTER_MISSING, IGN_NEED_SCREWDRIVER);
+-- false keeps it to the dashboard (work at the barrel began, or a toast already said why).
+local function engineCranked(player, v, code, how, why)
+    if not isElement(player) then
+        return
     end
+    triggerClientEvent(player, "engineCranked", v, code or false, how or false)
+    if not code or code == "ACC" or why == false then
+        return
+    end
+    why = why or code
+    -- the tool that repairs a wrecked engine, named in the hint
+    local tool = why == "DAMAGED" and vlogic.repairToolForHealth(getElementHealth(v)) or false
+    triggerClientEvent(player, "engineHintShown", v, why, tool)
+    local inf = info[v]
+    local now = getTickCount()
+    if inf and inf.refusedWhy == why and now - (inf.refusedAt or 0) < 60000 then
+        return
+    end
+    if inf then
+        inf.refusedWhy, inf.refusedAt = why, now
+    end
+    log.event("vehicle.startRefused", vehicleLine(v, { player = player, ok = false, code = why, how = how or nil }))
 end
 
 local function engineStalled(v, code)
@@ -1671,10 +1692,9 @@ net.handler("accessoryToggleRequested", function(player)
         return log.event("vehicle.accToggled", vehicleLine(v, { player = player, acc = false }))
     end
     -- a barrel with no key in it does not turn at all, not even to ACC (server/ignition.lua)
-    lockwork.ignition.turnable(player, v, inf, function(can)
+    lockwork.ignition.turnable(player, v, inf, function(can, why)
         if not can then
-            engineCranked(player, v, "NO_KEY", "nokey")
-            return toast(player, "NO_KEY")
+            return engineCranked(player, v, "NO_KEY", "nokey", why)
         end
         setAcc(v, inf, true)
         log.event("vehicle.accToggled", vehicleLine(v, { player = player, acc = true }))
@@ -1692,20 +1712,15 @@ lockwork.startEngine = function(player, v, inf, how)
     setAcc(v, inf, true) -- cranking goes through ACC: a start that fails past the ignition leaves the key there
     local vt = exports.data:vehicleType(inf.uname)
     local hp = getElementHealth(v)
-    -- the battery first: without one, with a loose one, or with a flat one, the starter never turns
+    -- the battery first: without one, with a loose one, or with a flat one, the starter never turns. Every refusal
+    -- below is told to the driver by engineCranked (the hint says why and what to do).
     if inf.bay then
         if inf.batteryState == bay.LOOSE then
-            engineCranked(player, v, "NO_BATTERY", how)
-            return toast(player, "TIGHTEN_BATTERY")
+            return engineCranked(player, v, "NO_BATTERY", how, "BATTERY_LOOSE")
         end
         local started, why = battery.canStart(batteryLevel(inf))
         if not started then
-            engineCranked(player, v, why, how)
-            -- a flat battery is already shown by the dashboard volt meter: no toast for it
-            if why ~= "BATTERY_FLAT" then
-                toast(player, why)
-            end
-            return
+            return engineCranked(player, v, why, how)
         end
         -- the starter draws current on every turn, whether or not the engine catches
         inf.battery, inf.batterySince = battery.crankDrain(batteryLevel(inf), inf.batteryCapacity), unixNow()
@@ -1713,29 +1728,23 @@ lockwork.startEngine = function(player, v, inf, how)
     end
     local ok, err = vlogic.canStartEngine(hp, inf.fuel, vt and vt.noEngine, vt and vt.maxFuel)
     if not ok then
-        engineCranked(player, v, err, how)
-        if err == "DAMAGED" then
-            toast(player, "ENGINE_BROKEN")
-        elseif err == "NO_FUEL" then
-            toast(player, "NO_FUEL")
+        if err == "NO_FUEL" and inf.transient then
+            toast(player, "NO_FUEL") -- the tutorial's tip keys on it (tutorial/client/main.lua TOAST_TIPS)
         end
-        return
+        return engineCranked(player, v, err, how)
     end
     if inf.bay and inf.starterState ~= bay.NONE then
         -- a loose motor is in the bay but not bolted; an empty slot clicks the same as a dead one
         if inf.starterState == bay.LOOSE then
-            engineCranked(player, v, "STARTER_BAD", how)
-            return toast(player, "TIGHTEN_STARTER")
+            return engineCranked(player, v, "STARTER_BAD", how, "STARTER_LOOSE")
         end
         if inf.starterState == bay.MISSING then
-            engineCranked(player, v, "STARTER_BAD", how)
-            return toast(player, "STARTER_BAD")
+            return engineCranked(player, v, "STARTER_BAD", how, "STARTER_MISSING")
         end
         -- every start wears the starter motor; once its life is spent it only clicks
         local cranked, left, bad = starter.crank(inf.starter)
         if not cranked then
-            engineCranked(player, v, bad, how)
-            return toast(player, bad)
+            return engineCranked(player, v, bad, how)
         end
         inf.starter = left
         db.exec("UPDATE vehicles SET starter = ? WHERE id = ?", { left, inf.id })
@@ -1745,6 +1754,11 @@ lockwork.startEngine = function(player, v, inf, how)
     end
     setVehicleEngineState(v, true)
     engineCranked(player, v, false, how)
+    -- it started with the bonnet standing open, which hides the road ahead: a word to shut it before driving off
+    local bonnet = inf.cover == "bonnet" and getVehicleDoorState(v, 0) ~= 4
+    if bonnet and isElement(player) and getVehicleDoorOpenRatio(v, 0) > 0.5 then
+        triggerClientEvent(player, "engineHintShown", v, "BONNET_OPEN", false)
+    end
 end
 
 -- Staff and live checks: sets a vehicle's alarm off, whatever its odds (false when it has none fitted, has no

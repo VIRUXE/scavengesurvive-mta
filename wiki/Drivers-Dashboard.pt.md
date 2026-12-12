@@ -41,8 +41,8 @@ Cada volta da chave tem um som que acompanha o que o painel mostra, ouvido pelo 
 Ao rodar, o arranque decorre assim:
 
 - **Pega.** Todas as luzes se acendem durante 0,7 segundos, o teste das lâmpadas, o motor de arranque roda, o ponteiro apanha e estabiliza em ralenti.
-- **Sem bateria.** Não acontece nada: o painel continua às escuras.
-- **Bateria descarregada** (abaixo de 10 %). A retroiluminação pisca, o solenoide do motor de arranque estala e o ponteiro das rotações treme a cada estalido enquanto o voltímetro desce. O texto de ação diz *A bateria está descarregada*.
+- **Sem bateria.** Não acontece nada: o painel continua às escuras, e só o texto de ação te diz para colocar uma.
+- **Bateria descarregada** (abaixo de 10 %). A retroiluminação pisca, o solenoide do motor de arranque estala e o ponteiro das rotações treme a cada estalido enquanto o voltímetro desce. O texto de ação diz *A bateria está descarregada* e explica como a trocar.
 - **Motor destruído** (300 de vida ou menos). As lâmpadas são testadas, o motor de arranque range de forma irregular durante 2 segundos e a luz do motor fica acesa 4 segundos.
 - **Depósito vazio.** As lâmpadas são testadas, o motor de arranque roda de forma regular durante 2 segundos e nunca pega, e a luz do combustível fica acesa 4 segundos.
 - **Motor de arranque morto.** O motor só estala e a mensagem di-lo; vê [Baterias e motores de arranque](Car-Batteries-and-Starters).

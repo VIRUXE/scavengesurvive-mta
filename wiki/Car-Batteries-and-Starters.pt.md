@@ -8,7 +8,7 @@ Duas peças debaixo do capot decidem se um motor pega: a **bateria** e o **motor
 Prime `F` à frente de um veículo destrancado para abrir ou fechar o capot (um trancado diz *O capot está trancado: destranca primeiro o veículo*). Quando há várias interações disponíveis, `F` abre um menu de ações partilhado. Desliza para escolher, clica para confirmar, ou prime Escape para fechar. Os itens do chão e as peças de veículo que estão por perto aparecem juntos, cada um com a etiqueta do seu alvo; as opções mudam à medida que te moves ou mudas o que seguras. Tudo o que vem a seguir faz-se com o capot aberto. As reparações também precisam dele aberto; vê [Reparações e fechaduras](Repairing-and-Locks).
 
 ## Bateria {#battery}
-Um veículo encontrado no mundo tem uma carga de 15 a 100 %, mas cerca de 35 % deles aparecem sem bateria nenhuma (e cerca de 30 % sem motor de arranque, sorteado em separado), por isso encontrar um que arranque costuma obrigar a trazer peças. O motor precisa de pelo menos 10 % para rodar: abaixo disso a chave dá *A bateria está descarregada*, e um veículo sem bateria não reage. Os faróis também funcionam com a bateria: com o motor desligado só se acendem com 10 % ou mais, e apagam-se quando a carga cai abaixo disso.
+Um veículo encontrado no mundo tem uma carga de 15 a 100 %, mas cerca de 35 % deles aparecem sem bateria nenhuma (e cerca de 30 % sem motor de arranque, sorteado em separado), por isso encontrar um que arranque costuma obrigar a trazer peças. O motor precisa de pelo menos 10 % para rodar: abaixo disso a chave dá *A bateria está descarregada*, e um veículo sem bateria não reage, tirando a linha que te diz para colocar uma. Os faróis também funcionam com a bateria: com o motor desligado só se acendem com 10 % ou mais, e apagam-se quando a carga cai abaixo disso.
 
 | Situação | Carga |
 |:--|:--|
@@ -31,7 +31,7 @@ Uma bateria no compartimento está **apertada** (aparafusada, e o carro pode us�
 **EMPs:** um [EMP](Explosives) que rebente a menos de 12 m desliga o motor e descarrega a bateria instalada a 0 %; os faróis apagam-se com ela. O carro não volta a arrancar enquanto não for montada uma bateria carregada; tirar a descarregada e voltar a pô-la não a recupera, e a carga vazia sobrevive a um reinício do servidor.
 
 ## Motor de arranque {#starter-motor}
-Cada arranque do motor bem-sucedido gasta o motor de arranque. Um novo dura entre 60 e 400 arranques, à sorte; quando a vida se esgota a chave só estala (*O motor não pega: o motor de arranque está morto*). A bateria, o combustível e as luzes ficam intactos; só o arranque se perdeu. Cerca de 2 % dos veículos aparecem com o motor de arranque morto, por isso um carro que não arranca com boa bateria, combustível e um motor a funcionar provavelmente gastou o dele.
+Cada arranque do motor bem-sucedido gasta o motor de arranque. Um novo dura entre 60 e 400 arranques, à sorte; quando a vida se esgota a chave só estala (*O motor de arranque está avariado: desaperta-o com uma Catraca no compartimento do motor e coloca um novo*). A bateria, o combustível e as luzes ficam intactos; só o arranque se perdeu. Cerca de 2 % dos veículos aparecem com o motor de arranque morto, por isso um carro que não arranca com boa bateria, combustível e um motor a funcionar provavelmente gastou o dele.
 
 Está apertado, solto ou em falta, tal como a bateria, e as duas peças são independentes uma da outra. O motor tem de estar desligado.
 
@@ -42,12 +42,15 @@ Está apertado, solto ou em falta, tal como a bateria, e as duas peças são ind
 **Montar um:** segura um Motor de arranque no capot aberto, prime `F` e escolhe *Colocar o motor de arranque*. O espaço do arranque tem de estar vazio; um motor que ainda lá esteja, apertado ou solto, tem de sair primeiro. O item é consumido e o motor fica solto até o apertares. Um que tenha sido retirado volta a entrar com os arranques que lhe restavam; um encontrado como saque, sem vida guardada, sorteia 60 a 400 novos. Não há maneira de ver quantos arranques restam: o primeiro sinal é o estalido.
 
 ## Porque é que um carro não arranca {#why-a-car-will-not-start}
-As verificações correm por esta ordem; a primeira que falha é a que te é indicada:
+As verificações correm por esta ordem; a primeira que falha é a que te é indicada. Cada vez que a chave é recusada aparece no ecrã uma linha curta a vermelho a dizer porquê e o que fazer, com as tuas próprias teclas:
 
-1. Sem bateria, bateria solta (*Aperta a bateria: o carro não pega*), ou bateria abaixo de 10 %.
-2. O veículo está destruído (300 de vida ou menos) ou o depósito está vazio; vê [Veículos](Vehicles) e [Combustível](Fuel).
-3. O motor de arranque está solto (*Aperta o motor de arranque: o carro não pega*), em falta ou morto. Um em falta mostra o mesmo estalido que um morto.
+1. A ignição: sem chave (*procura no porta-luvas, ou mantém `Y` com um Kit de gazuas ou uma Chave de fendas na mão*), um canhão forçado sem Chave de fendas na mão, ou fios ligados diretamente que só fizeram faísca (*mantém `Y` para os torcer outra vez*). Vê [Reparações e fechaduras](Repairing-and-Locks).
+2. Sem bateria (*coloca uma Bateria de carro no compartimento do motor e aperta-a com uma Catraca*), bateria solta (*aperta-a com uma Catraca*), ou bateria abaixo de 10 % (*desaperta-a com uma Catraca e coloca uma carregada*).
+3. O veículo está destruído, 300 de vida ou menos (a linha diz que ferramenta o repara), ou o depósito está vazio (*reabastece-o com um Jerricã de gasolina*); vê [Veículos](Vehicles) e [Combustível](Fuel).
+4. O motor de arranque está solto (*aperta-o com uma Catraca*), em falta (*coloca um Motor de arranque e aperta-o*) ou morto (*desaperta-o e coloca um novo*). Um em falta mostra no painel o mesmo estalido que um morto, mas a linha distingue-os.
 
-Cada arranque que passa as duas primeiras custa um ao motor de arranque, mesmo um arranque feito só para verificar.
+O compartimento do motor abre-se com a tecla do compartimento do motor (`E`) à frente do veículo. Se o motor pegar com o capot ainda aberto, uma linha lembra-te de o fechar pela frente, porque um capot aberto tapa a estrada.
+
+Cada arranque que passa a bateria, o dano e o combustível custa um ao motor de arranque, mesmo um arranque feito só para verificar.
 
 Vê também [Veículos](Vehicles), [Reparações e fechaduras](Repairing-and-Locks) e [Explosivos](Explosives).

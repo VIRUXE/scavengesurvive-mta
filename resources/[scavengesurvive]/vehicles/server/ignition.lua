@@ -70,9 +70,17 @@ return function(ctx)
     -- for one start, a Screwdriver forces it for good.
     local working = {} -- lock key -> { vehicle, keyCode, what }
 
+    -- the toast for a piece of work the lock pick resource would not begin
+    local REFUSED_TOASTS = {
+        BUSY = "LOCKPICKBUSY",
+        FLAT = "LOCKPICKFLAT",
+        FUSED = "IGN_FUSED",
+        NO_TOOL = "IGN_NEED_COVER",
+    }
+
     -- Starts one piece of work at the ignition: "pick" (a Lock Pick Kit on the barrel, one start), "bust" (a
     -- Screwdriver forces the barrel for good), "wires" (the loom is traced and joined: hotwired) or "restore" (the
-    -- hotwired loom is put back). true when it began.
+    -- hotwired loom is put back). true when it began; else false, and true when a toast said why.
     local function beginWork(player, vehicle, inf, what)
         if not lockpickRunning() then
             return false
@@ -101,16 +109,11 @@ return function(ctx)
             started, code = exports.lockpick:startWires(player, spec)
         end
         if not started then
-            if code == "BUSY" then
-                toast(player, "LOCKPICKBUSY")
-            elseif code == "FLAT" then
-                toast(player, "LOCKPICKFLAT")
-            elseif code == "FUSED" then
-                toast(player, "IGN_FUSED")
-            elseif code == "NO_TOOL" then
-                toast(player, "IGN_NEED_COVER")
+            local said = REFUSED_TOASTS[code]
+            if said then
+                toast(player, said)
             end
-            return false
+            return false, said ~= nil
         end
         working[key] = { vehicle = vehicle, keyCode = inf.keyCode, what = what }
         return true
@@ -214,8 +217,7 @@ return function(ctx)
         end
         ctx.sparkDrain(vehicle, inf)
         ctx.setAcc(vehicle, inf, true) -- the wires touched: the dash has current even though nothing cranked
-        ctx.engineCranked(player, vehicle, "SPARK", "twist")
-        toast(player, "IGN_SPARK")
+        ctx.engineCranked(player, vehicle, "SPARK", "twist", "IGN_SPARK") -- the hint: twist them again
     end
 
     net.handler("ignitionWorkRequested", function(player, choice)
@@ -249,7 +251,8 @@ return function(ctx)
     end)
 
     -- Whether the barrel turns at all for this driver, to ACC or further: cb(true) with the key carried, with the
-    -- wires hotwired, with a Screwdriver in a forced barrel, or on a vehicle with no ignition lock.
+    -- wires hotwired, with a Screwdriver in a forced barrel, or on a vehicle with no ignition lock; else cb(false,
+    -- why): NO_KEY, or IGN_NEED_SCREWDRIVER for a forced barrel.
     function M.turnable(player, vehicle, inf, cb)
         if
             not ign.needsKey(exports.data:vehicleType(inf.uname))
@@ -266,7 +269,8 @@ return function(ctx)
             end
             triggerClientEvent(player, "ignitionKeyKnown", vehicle, has)
             local held = exports.items:getHeld(player)
-            cb(ign.turn(inf.ignition, has, held and held.uname) ~= false)
+            local what, why = ign.turn(inf.ignition, has, held and held.uname)
+            cb(what ~= false, why)
         end)
     end
 
@@ -305,11 +309,13 @@ return function(ctx)
             if what == "twist" then
                 return twist(player, vehicle, inf, crank)
             end
-            ctx.engineCranked(player, vehicle, "NO_KEY", "nokey")
-            if work and beginWork(player, vehicle, inf, work) then
-                return
+            -- the tool in hand began its work (or a toast said why it could not): the dashboard alone shows the
+            -- turn; else the driver is told what the barrel needs (engineCranked's hint)
+            local begun, said = false, false
+            if work then
+                begun, said = beginWork(player, vehicle, inf, work)
             end
-            toast(player, code)
+            ctx.engineCranked(player, vehicle, "NO_KEY", "nokey", not (begun or said) and code)
         end)
     end
 

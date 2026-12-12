@@ -10,7 +10,7 @@ Press `F` at the front of an unlocked vehicle to open or shut the bonnet (a lock
 
 ## Battery
 
-A vehicle found in the world holds a charge of 15 to 100 %, but about 35 % of them spawn with no battery at all (and about 30 % with no starter motor, rolled separately), so finding one that starts usually means bringing parts. The engine needs at least 10 % to turn over: below that the key gives *The battery is flat*, and a vehicle with no battery does not react. The headlights run off the battery too: with the engine off they only come on at 10 % or more, and go out when the charge falls below it.
+A vehicle found in the world holds a charge of 15 to 100 %, but about 35 % of them spawn with no battery at all (and about 30 % with no starter motor, rolled separately), so finding one that starts usually means bringing parts. The engine needs at least 10 % to turn over: below that the key gives *The battery is flat*, and a vehicle with no battery does not react, apart from the line that tells you to fit one. The headlights run off the battery too: with the engine off they only come on at 10 % or more, and go out when the charge falls below it.
 
 | Situation | Charge |
 |:--|:--|
@@ -34,7 +34,7 @@ A battery in the bay is **tight** (bolted, and the car can use it), **loose** (s
 
 ## Starter motor
 
-Every successful engine start wears the starter motor. A fresh one lasts a random 60 to 400 starts; once its life is spent the key only clicks (*The engine won't turn over: the starter motor is dead*). Battery, fuel and lights are untouched; only the start is gone. About 2 % of vehicles spawn with a dead starter, so a car that will not start with a good battery, fuel and a working engine has probably spent it.
+Every successful engine start wears the starter motor. A fresh one lasts a random 60 to 400 starts; once its life is spent the key only clicks (*The starter motor is dead: unbolt it with a Ratchet in the engine bay and fit a new one*). Battery, fuel and lights are untouched; only the start is gone. About 2 % of vehicles spawn with a dead starter, so a car that will not start with a good battery, fuel and a working engine has probably spent it.
 
 It is tight, loose or missing, the same way as the battery, and the two parts are independent of each other. The engine has to be off.
 
@@ -46,12 +46,15 @@ It is tight, loose or missing, the same way as the battery, and the two parts ar
 
 ## Why a car will not start
 
-The checks run in this order; the first that fails is the one you are told about:
+The checks run in this order; the first that fails is the one you are told about. Every refused turn of the key puts a short red line on screen saying why and what to do, with your own key bindings in it:
 
-1. No battery, a loose battery (*Tighten the battery: the car will not start*), or a battery under 10 %.
-2. The vehicle is wrecked (300 health or less) or the tank is empty; see [Vehicles](Vehicles) and [Fuel](Fuel).
-3. The starter motor is loose (*Tighten the starter motor: the car will not start*), missing or dead. A missing one shows the same click as a dead one.
+1. The ignition: no key (*look in the glovebox, or hold `Y` with a Lock Pick Kit or a Screwdriver in hand*), a forced barrel without a Screwdriver in hand, or hotwired wires that only sparked (*hold `Y` to twist them again*). See [Repairing & Locks](Repairing-and-Locks).
+2. No battery (*fit a Car Battery in the engine bay and tighten it with a Ratchet*), a loose battery (*tighten it with a Ratchet*), or a battery under 10 % (*unbolt it with a Ratchet and fit a charged one*).
+3. The vehicle is wrecked, 300 health or less (the line names the tool that repairs it), or the tank is empty (*refuel it from a Petrol Can*); see [Vehicles](Vehicles) and [Fuel](Fuel).
+4. The starter motor is loose (*tighten it with a Ratchet*), missing (*fit a Starter Motor and tighten it*) or dead (*unbolt it and fit a new one*). A missing one shows the same click on the dashboard as a dead one, but the line tells them apart.
 
-Every start that gets past the first two costs the starter motor one, even a start made just to check.
+The engine bay is opened with the engine bay key (`E`) at the front of the vehicle. If the engine starts while the bonnet still stands open, a line reminds you to close it from the front, since an open bonnet hides the road ahead.
+
+Every start that gets past the battery, the damage and the fuel costs the starter motor one, even a start made just to check.
 
 See also [Vehicles](Vehicles), [Repairing & Locks](Repairing-and-Locks) and [Explosives](Explosives).

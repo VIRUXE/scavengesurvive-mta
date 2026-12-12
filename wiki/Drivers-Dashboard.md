@@ -45,8 +45,8 @@ Each turn of the key has a sound that goes with what the dashboard shows, heard 
 Cranking plays the outcome:
 
 - **It starts.** Every lamp lights for 0.7 seconds, the bulb check, the starter turns, the needle catches and settles at idle.
-- **No battery.** Nothing happens at all: the dashboard stays dark.
-- **Flat battery** (under 10 %). The backlight flickers, the starter solenoid clicks and the rev needle twitches with each click while the voltmeter sags. The action text reads *The battery is flat*.
+- **No battery.** Nothing happens at all: the dashboard stays dark, and only the action text tells you to fit one.
+- **Flat battery** (under 10 %). The backlight flickers, the starter solenoid clicks and the rev needle twitches with each click while the voltmeter sags. The action text reads *The battery is flat* and says how to swap it.
 - **Wrecked engine** (300 health or less). The bulbs check, the starter grinds unevenly for 2 seconds and the engine lamp stays lit for 4 seconds.
 - **Empty tank.** The bulbs check, the starter turns evenly for 2 seconds and never catches, and the fuel lamp stays lit for 4 seconds.
 - **Dead starter motor.** The engine only clicks and the message says so; see [Car Batteries & Starters](Car-Batteries-and-Starters).
