@@ -20,7 +20,7 @@ Para encheres um jerricã: fica a menos de 2 m de uma bomba, segura o jerricã n
 
 ## Abastecer um veículo {#refuelling-a-vehicle}
 1. Segura um Jerricã de gasolina com combustível.
-2. Fica ao lado do veículo (a cerca de 5 m) e prime `F`. Fica à frente ou ao lado: atrás, `F` abre a mala.
+2. Fica junto ao tampão do depósito do veículo, de frente para ele e a olhar para ele, e prime `F` (a linha de teclas mostra *Abastecer* quando estás no sítio certo). A maioria dos carros tem o tampão do lado esquerdo, atrás da porta do condutor; alguns têm-no do lado direito, e as aeronaves têm um ponto de serviço à esquerda da fuselagem, atrás ou à frente da asa. O Voodoo, o Glendale, o Savanna, o Broadway, o Tornado e o Hustler tinham-no no meio da traseira e agora têm-no no painel traseiro esquerdo. Noutro sítio qualquer uma dica diz para abastecer no tampão.
 3. Corre uma barra de 3 segundos e até 10 litros passam do jerricã para o depósito.
 
 Se o depósito já estiver cheio és avisado; um jerricã vazio é recusado. Um depósito cheio consegue-se com vários jerricãs, já que cada vez que manténs só passam no máximo 10 litros.

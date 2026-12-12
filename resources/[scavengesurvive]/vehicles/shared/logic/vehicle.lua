@@ -138,14 +138,42 @@ function M.fuelKind(model)
     return M.FUEL_KIND_BY_MODEL[tonumber(model)] or "petrol"
 end
 
--- Aircraft with an inaccessible model cap use a service point on the fuselage.
+-- Where the model's own cap (the "petrolcap" frame, MTA's gas_cap dummy) is out of a player's way, or the model has
+-- none and the client's fallback (the left edge of the collision box, so a wingtip on a plane) is no place to stand,
+-- the cap is a fixed point in the vehicle's frame (x right, y forward, z up), on the left, where players look first.
+-- Aircraft use a service point on the fuselage (a piston plane's behind or ahead of the wing, where a person fits);
+-- the cars were rear-centre caps behind the number plate, which nobody finds (the Voodoo, 2026-12-12).
+local FIXED_FUEL_CAP_OFFSETS = {
+    -- cars whose cap sits in the middle of the tail, now on the left rear quarter
+    [412] = { -1.05, -2.7, 0.0 }, -- Voodoo
+    [466] = { -1.1, -2.3, 0.0 }, -- Glendale
+    [604] = { -1.1, -2.3, 0.0 }, -- Glendale Beater
+    [567] = { -1.05, -2.3, -0.1 }, -- Savanna
+    [575] = { -1.0, -2.2, 0.0 }, -- Broadway
+    [576] = { -1.0, -2.4, -0.05 }, -- Tornado
+    [545] = { -1.0, -1.9, 0.0 }, -- Hustler
+    -- BF Injection: off its centre line, which a 2.4 m wide buggy leaves 1.7 m from anyone at its side
+    [424] = { -0.85, 1.08, 0.43 },
+    -- turbine aircraft
+    [425] = { -1.15, -0.65, -0.7 }, -- Hunter, below the left weapons pylon
+    [519] = { -1.15, 3.7, -0.65 }, -- Shamal, forward of the wing
+    [520] = { -1.1, 2.5, -0.35 }, -- Hydra
+    [577] = { -3.1, 14.0, 0.5 }, -- AT-400, front fuselage, left side
+    [592] = { -1.9, 10.0, -0.3 }, -- Andromada, front fuselage, left side
+    -- piston aircraft (no cap in the model; the fallback would put it on a wingtip)
+    [476] = { -0.5, 2.0, -0.1 }, -- Rustler, left side of the cowl
+    [513] = { -0.5, 1.2, 0.0 }, -- Stuntplane, cowl ahead of the wing
+    [512] = { -0.5, 1.9, -0.08 }, -- Cropduster, left side of the cowl
+    [511] = { -0.95, 1.2, -0.3 }, -- Beagle, left side of the fuselage
+    [460] = { -0.8, -0.8, 0.0 }, -- Skimmer, behind the left door
+    [593] = { -0.8, -0.3, 0.0 }, -- Dodo, behind the left door
+    [553] = { -1.45, -1.5, -0.4 }, -- Nevada, left side of the fuselage
+}
+
 function M.fixedFuelCapOffset(model)
-    if model == 425 then
-        return -1.15, -0.65, -0.7 -- Hunter, below the left weapons pylon
-    elseif model == 519 then
-        return -1.15, 3.7, -0.65 -- Shamal, forward of the wing
-    elseif model == 520 then
-        return -1.1, 2.5, -0.35
+    local off = FIXED_FUEL_CAP_OFFSETS[model]
+    if off then
+        return off[1], off[2], off[3]
     end
 end
 
