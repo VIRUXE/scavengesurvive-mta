@@ -1,6 +1,6 @@
 # Inventário
 
-Abre o inventário com `I` (reatribuível nas definições de teclas do MTA). É o ecrã onde geres tudo o que carregas.
+Abre o inventário com `Tab` (reatribuível nas definições de teclas do MTA). É o ecrã onde geres tudo o que carregas.
 
 ## Disposição {#layout}
 O teu equipamento aparece disposto como o que se apanhou num dia de busca, em cima de uma bancada: cada item é o seu modelo 3D verdadeiro pousado numa superfície, com o nome numa etiqueta de papel. O jogo continua visível ao meio.
@@ -23,7 +23,7 @@ Os bolsos, o saco e o contentor aberto têm uma fita amarela ao lado do nome: um
 | Duplo clique num item | Fazer a sua primeira ação (normalmente pegar nele) |
 | Clique direito num item | Ver todas as suas ações |
 | Passar o rato por cima de um item | Ler os seus detalhes |
-| `Esc`, `I` ou o botão Fechar | Fechar o inventário |
+| `Esc`, `Tab` ou o botão Fechar | Fechar o inventário |
 
 Quando o servidor recusa um movimento, o motivo fica escrito a vermelho no próprio item.
 

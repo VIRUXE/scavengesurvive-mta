@@ -963,7 +963,7 @@ return function(ctx)
     end)
 
     local DEFAULTS =
-        { interact = "f", dropitem = "n", inventory = "i", reloadweapon = "r", glovebox = "g", enginebay = "e" }
+        { interact = "f", dropitem = "n", inventory = "tab", reloadweapon = "r", glovebox = "g", enginebay = "e" }
     -- MTA binds Y to team chat in the core, which unbindKey cannot remove (it only touches this resource's binds);
     -- the gamemode has no teams, so an unbound putaway answers Y itself and swallows the key before the chat sees it
     addEventHandler("onClientKey", root, function(key, press)

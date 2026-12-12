@@ -1,6 +1,6 @@
 # Inventory
 
-Open the inventory with `I` (rebindable in MTA's key settings). It is the screen where you manage everything you carry.
+Open the inventory with `Tab` (rebindable in MTA's key settings). It is the screen where you manage everything you carry.
 
 ## Layout
 
@@ -24,7 +24,7 @@ Each of the pockets, the bag and the open container has a yellow tape beside its
 | Double click an item | Do its first action (usually take it in hand) |
 | Right click an item | See all of its actions |
 | Hover over an item | Read its details |
-| `Esc`, `I` or the Close button | Close the inventory |
+| `Esc`, `Tab` or the Close button | Close the inventory |
 
 When the server refuses a move, the reason is written in red on the item itself, for example *Needs 5, only 1 free*.
 

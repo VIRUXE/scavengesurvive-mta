@@ -55,7 +55,7 @@ local ACTIONS = {
     { name = "handbrake", control = true, on = "vehicle" },
     { name = "horn", control = true, on = "vehicle" },
     { name = "interact", on = "any", key = "f" },
-    { name = "inventory", on = "any", key = "i" },
+    { name = "inventory", on = "any", key = "tab" },
     { name = "dropitem", on = "any", key = "n" },
     { name = "putaway", on = "any", key = "y" },
     { name = "reloadweapon", on = "any", key = "r" },
