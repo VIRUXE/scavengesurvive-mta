@@ -19,7 +19,7 @@ Os bolsos, o saco e o contentor aberto têm uma fita amarela ao lado do nome: um
 
 | Faz isto | Para |
 |:--|:--|
-| Arrastar um item para outro sítio | Movê-lo para lá: bolsos, saco, contentor aberto, mão, um lugar no corpo, ou o chão para o largar. O sítio fica com contorno branco se o item couber e vermelho se não couber |
+| Arrastar um item para outro sítio | Movê-lo para lá: bolsos, saco, contentor aberto, mão, um lugar no corpo, ou o chão para o largar (largá-lo fora de todas as superfícies também o larga). O sítio fica com contorno branco se o item couber e vermelho se não couber |
 | Duplo clique num item | Fazer a sua primeira ação (normalmente pegar nele) |
 | Clique direito num item | Ver todas as suas ações |
 | Passar o rato por cima de um item | Ler os seus detalhes |

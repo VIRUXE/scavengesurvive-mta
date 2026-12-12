@@ -186,8 +186,11 @@
   });
 
   function boxAt(x: number, y: number) {
-    const el = document.elementsFromPoint(x, y).find((e) => (e as HTMLElement).dataset?.box) as HTMLElement | undefined;
-    return el?.dataset.box ?? null;
+    const under = document.elementsFromPoint(x, y);
+    const el = under.find((e) => (e as HTMLElement).dataset?.box) as HTMLElement | undefined;
+    if (el) return el.dataset.box ?? null;
+    return under.some((e) => e.closest(SOLID)) ? null : (boxOf("ground")?.id ?? null);
+  /** The box under the point; off every surface (the bare bench) is the ground: a thing let go there is dropped. */
   }
 
   let moved = 0;

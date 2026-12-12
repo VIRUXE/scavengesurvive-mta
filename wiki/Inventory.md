@@ -20,7 +20,7 @@ Each of the pockets, the bag and the open container has a yellow tape beside its
 
 | Do this | To |
 |:--|:--|
-| Drag an item onto another place | Move it there: pockets, bag, open container, hand, a place on your body, or the ground to drop it. The place lights up white if the item fits and red if it does not |
+| Drag an item onto another place | Move it there: pockets, bag, open container, hand, a place on your body, or the ground to drop it (letting go off every surface drops it too). The place lights up white if the item fits and red if it does not |
 | Double click an item | Do its first action (usually take it in hand) |
 | Right click an item | See all of its actions |
 | Hover over an item | Read its details |
