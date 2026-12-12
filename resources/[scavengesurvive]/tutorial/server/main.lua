@@ -357,7 +357,11 @@ local function finish(player, reason)
             end
             setElementFrozen(player, true)
             fadeCamera(player, false, 0)
-            triggerClientEvent(player, "tutorialEnded", player)
+            -- On "stop" MTA has already told the clients to stop this resource (the stop packet goes out before
+            -- onResourceStop), so the event would reach a script that is gone; its own stop tears the room down.
+            if reason ~= "stop" then
+                triggerClientEvent(player, "tutorialEnded", player)
+            end
         end
         removeElementData(player, "tutorial.room")
         removeElementData(player, "tutorial.active")
