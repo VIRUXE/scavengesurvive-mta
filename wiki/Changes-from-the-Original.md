@@ -23,7 +23,7 @@ Scavenge & Survive Reborn is a port of Southclaws' Scavenge & Survive for SA-MP 
 ## Changed
 
 - Every item is a database row: nothing is lost on a restart, writes are immediate, no 60 second autosave, no 5-hour restart or re-roll ([Loot & Respawn](Loot-and-Respawn)).
-- The HUD and inventory were rebuilt from recordings of the SA-MP version ([HUD](HUD), [Inventory](Inventory)).
+- The HUD and inventory were rebuilt from recordings of the SA-MP version ([HUD](HUD), [Inventory](Inventory)), and are drawn as web pages: the game needs MTA's built-in browser. The HUD is a strip of paper slips down the right edge, and the compass bearing of the watch is gone.
 - The 221 maps (23,211 objects) are built on your client in about 1.3 seconds on join.
 - Bugs of the original are fixed: the unreachable sixth spawn skin, the bandage infecting the healer, the Heroin sky on the injector, unsaved skills, drug stacking, Air and Adrenaline applied twice.
 - The spawn skin is rolled from all 29 clothes types; hats and masks fit all 310 human skins ([Clothes & Hats](Clothes-and-Hats), [Masks](Masks)).

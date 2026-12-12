@@ -27,4 +27,4 @@ Não dá sucata: uma Máquina de sucata destrói-o, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Roupa e chapéus](Clothes-and-Hats), [Morte](Death), [Inventário](Inventory), [Itens pequenos](Small-Items)
+[Roupa e chapéus](Clothes-and-Hats), [Morte](Death), [Itens pequenos](Small-Items)

@@ -1,16 +1,12 @@
 # Relógio
 
-O relógio é o oval preto no canto inferior esquerdo do ecrã. Mostra duas coisas, de cima para baixo:
+O relógio é o relógio do jogo no topo da faixa do [HUD](HUD), na margem direita do ecrã. Mostra uma só coisa: a hora do jogo, de 24 horas, como `HH:MM`, em letra simples numa ficha de papel.
 
-| Linha | Mostra |
-|:--|:--|
-| Rumo | A direção para onde estás virado (ou o teu veículo), como um rumo de bússola em graus: `0 DEG` é norte, `90 DEG` leste, `180 DEG` sul, `270 DEG` oeste. |
-| Hora | O relógio do jogo, de 24 horas, como `HH:MM`. |
-
-O texto é branco. Fica vermelho enquanto a tua janela de combate está aberta depois de outro jogador te ferir; ver [Desligar em combate](Combat-Log).
+Fica rodeado por um círculo a lápis vermelho enquanto a tua janela de combate está aberta depois de outro jogador te ferir; ver [Desligar em combate](Combat-Log).
 
 ## Usá-lo {#using-it}
-- O rumo permite dar e seguir indicações ("anda 270 graus a partir da igreja") sem um mapa.
-- O relógio já não mostra a frequência do rádio: a frequência vive no rádio, num pequeno indicador enquanto está ligado ([Rádio](Radio)).
 
-O relógio não precisa de nenhum item: toda a gente tem sempre um.
+- O relógio mostrava um rumo de bússola (`0 DEG` norte, `90 DEG` leste) num oval preto em baixo à esquerda. Isso acabou: o HUD já não mostra para onde estás virado, por isso orienta-te por pontos de referência, pelo sol e pelos sinais que ouves ([Esconderijos de armas](Weapons-Caches)).
+- O relógio não mostra a frequência do rádio: a frequência vive no rádio, num pequeno indicador enquanto está ligado ([Rádio](Radio)).
+
+O relógio não precisa de nenhum item: toda a gente tem sempre um. A equipa de serviço não tem relógio na faixa.

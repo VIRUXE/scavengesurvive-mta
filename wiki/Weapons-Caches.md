@@ -17,7 +17,7 @@ The server sends three lines to everyone, 200 seconds apart:
 
 > [EBS]: WEAPONS CACHE SIGNAL: BEARING: 142.0DEG DISTANCE: 612.3M FROM: DOHERTY
 
-The bearing is in degrees clockwise from north, the distance in metres, both measured from a **reference point** that is not the cache: one of the other cache positions, picked at random within a kilometre of the cache. The line ends with the area that point is in, the same name the game shows at the bottom of the screen when you walk into it. Each of the three signals uses its own reference point. An area is several streets wide, so a single signal gives a rough direction; three bearings from three named areas cross near the cache, and the map of cache positions at the bottom of [Supply Drops](Supply-Drops) shows which spots are candidates. Your [watch](Watch) gives your own bearing.
+The bearing is in degrees clockwise from north, the distance in metres, both measured from a **reference point** that is not the cache: one of the other cache positions, picked at random within a kilometre of the cache. The line ends with the area that point is in, the same name the [HUD](HUD) lays down on the right edge of the screen when you walk into it. Each of the three signals uses its own reference point. An area is several streets wide, so a single signal gives a rough direction; three bearings from three named areas cross near the cache, and the map of cache positions at the bottom of [Supply Drops](Supply-Drops) shows which spots are candidates. The [HUD](HUD) no longer shows your own bearing, so take it from the sun, the coast and landmarks.
 
 ## What it holds
 

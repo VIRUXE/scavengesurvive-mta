@@ -89,10 +89,10 @@ A vehicle's cabin counts like a small room:
 
 ## On the HUD
 
-Two bars join thirst, hunger, armour and health, on top of them:
+Two slips join health, armour, food and water on the [HUD](HUD) strip:
 
-- **Protection** (yellow), while you wear a mask or a cloud is in the air. It is as full as you are protected right now, mask and shelter together, so you can check a room or a car before the cloud arrives. It flashes red while you are breathing gas with less protection than a sound Gas Mask gives.
-- **Poison** (purple), while you have any. It fills as the poison builds and empties as it clears, flickers while you are taking more in, and flashes red from 40 %, where it starts to cost health.
+- **Protection**, while you wear a mask or a cloud is in the air. It is as full as you are protected right now, mask and shelter together, so you can check a room or a car before the cloud arrives. It is shaded red, with a `Breathing gas` stamp beside it, while you are breathing gas with less protection than a sound Gas Mask gives.
+- **Poison**, while you have any. It fills as the poison builds and empties as it clears, and is shaded red from 40 %, where it starts to cost health.
 
 ## Poison Resistance
 

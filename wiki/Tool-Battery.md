@@ -3,7 +3,7 @@
 
 ![Tool Battery](images/items/20209_tool_battery.png)
 
-*Powers the Angle Grinder from your inventory or bag, and charges a Stun Gun: press \[F\] at it on the ground with the Stun Gun in hand.*
+*Powers the Angle Grinder from your pockets or bag, and charges a Stun Gun: press \[F\] at it on the ground with the Stun Gun in hand.*
 
 | Property | Value |
 |:--|:--|

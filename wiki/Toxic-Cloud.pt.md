@@ -89,10 +89,10 @@ A cabina de um veículo conta como uma divisão pequena:
 
 ## No HUD {#on-the-hud}
 
-Duas barras juntam-se à sede, à fome, ao colete e à saúde, por cima delas:
+Duas fichas juntam-se à vida, ao colete, à comida e à água na faixa do [HUD](HUD):
 
-- **Proteção** (amarela), enquanto tiveres uma máscara posta ou houver uma nuvem no ar. Está tão cheia quanto estás protegido nesse momento, máscara e abrigo juntos, por isso podes pôr à prova uma divisão ou um carro antes de a nuvem chegar. Pisca a vermelho enquanto estiveres a respirar gás com menos proteção do que a de uma máscara de gás em bom estado.
-- **Veneno** (roxa), enquanto tiveres algum. Enche à medida que o veneno se acumula e esvazia à medida que passa, treme enquanto estás a apanhar mais, e pisca a vermelho a partir de 40 %, quando começa a tirar saúde.
+- **Proteção**, enquanto tiveres uma máscara posta ou houver uma nuvem no ar. Está tão cheia quanto estás protegido nesse momento, máscara e abrigo juntos, por isso podes pôr à prova uma divisão ou um carro antes de a nuvem chegar. Fica sombreada a vermelho, com um carimbo `A respirar gás` ao lado, enquanto estiveres a respirar gás com menos proteção do que a de uma máscara de gás em bom estado.
+- **Veneno**, enquanto tiveres algum. Enche à medida que o veneno se acumula e esvazia à medida que passa, e fica sombreado a vermelho a partir de 40 %, quando começa a tirar saúde.
 
 ## Resistência ao veneno {#poison-resistance}
 

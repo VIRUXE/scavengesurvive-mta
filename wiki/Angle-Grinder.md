@@ -3,7 +3,7 @@
 
 ![Angle Grinder](images/items/20206_grinder.png)
 
-*Tap \[F\] at a welded defence to grind it off a vehicle and stand still; each pass burns a Tool Battery charge and wears a Grinding Disc, carried in the inventory or bag.*
+*Tap \[F\] at a welded defence to grind it off a vehicle and stand still; each pass burns a Tool Battery charge and wears a Grinding Disc, carried in your pockets or bag.*
 
 | Property | Value |
 |:--|:--|

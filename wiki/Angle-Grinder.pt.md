@@ -3,7 +3,7 @@
 
 ![Rebarbadora](images/items/20206_grinder.png)
 
-*Toca em \[F\] numa defesa soldada para a cortar de um veículo e não te mexas; cada passagem gasta uma carga da Bateria de ferramenta e desgasta um Disco de corte, levados no inventário ou na mochila.*
+*Toca em \[F\] numa defesa soldada para a cortar de um veículo e não te mexas; cada passagem gasta uma carga da Bateria de ferramenta e desgasta um Disco de corte, levados nos bolsos ou na mochila.*
 
 | Propriedade | Valor |
 |:--|:--|

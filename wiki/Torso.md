@@ -27,4 +27,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Clothes & Hats](Clothes-and-Hats), [Death](Death), [Inventory](Inventory), [Small Items](Small-Items)
+[Clothes & Hats](Clothes-and-Hats), [Death](Death), [Small Items](Small-Items)

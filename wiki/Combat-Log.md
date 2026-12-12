@@ -4,7 +4,7 @@ Combat logging is quitting the game during a fight to escape being killed and lo
 
 ## The combat window
 
-When another player wounds you, a 30 second window opens (the server can change the length). While it is open the clock on your HUD turns red, and it turns white again when the window closes or when the player who hit you leaves.
+When another player wounds you, a 30 second window opens (the server can change the length). While it is open the clock on your HUD is ringed in red pencil, and the ring goes when the window closes or when the player who hit you leaves.
 
 If you disconnect, quit or time out while the window is open **and the player who hit you is still online**:
 

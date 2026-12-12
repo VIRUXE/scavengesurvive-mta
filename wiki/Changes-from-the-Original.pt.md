@@ -21,7 +21,7 @@ O Scavenge & Survive Reborn é uma adaptação do Scavenge & Survive do Southcla
 
 ## Alterado {#changed}
 - Cada item é uma linha na base de dados: nada se perde num reinício, as gravações são imediatas, não há gravação automática de 60 segundos, nem reinício de 5 horas, nem novo sorteio ([Saque e reaparecimento](Loot-and-Respawn)).
-- O HUD e o inventário foram refeitos a partir de gravações da versão SA-MP ([HUD](HUD), [Inventário](Inventory)).
+- O HUD e o inventário foram refeitos a partir de gravações da versão SA-MP ([HUD](HUD), [Inventário](Inventory)) e são desenhados como páginas web: o jogo precisa do navegador integrado do MTA. O HUD é uma faixa de fichas de papel ao longo da margem direita, e o rumo da bússola do relógio acabou.
 - Os 221 mapas (23 211 objetos) são construídos no teu cliente em cerca de 1,3 segundos ao entrares.
 - Corrigiram-se erros do original: a sexta skin de arranque inalcançável, a ligadura que infetava quem tratava, o céu de Heroína na seringa, as competências não guardadas, a acumulação de drogas, o Ar e a Adrenalina aplicados duas vezes.
 - A skin de arranque é sorteada entre os 29 tipos de roupa; chapéus e máscaras servem em todas as 310 skins humanas ([Roupa e chapéus](Clothes-and-Hats), [Máscaras](Masks)).

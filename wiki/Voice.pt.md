@@ -18,11 +18,11 @@ Enquanto estás silenciado ([Denúncias e banimentos](Reports-and-Bans)), premir
 ## O indicador de fala {#the-talking-indicator}
 <!-- shot:shot-voice-indicator -->
 
-Enquanto alguém que consegues ouvir está a falar, aparece à esquerda do ecrã, centrado na vertical, um bloco de linhas:
+Enquanto alguém que consegues ouvir está a falar, os nomes dele ficam pousados na faixa do [HUD](HUD), na margem direita do ecrã:
 
-- Quando **tu** falas, a linha de cima é o teu indicador: uma barra verde, um ícone de altifalante a pulsar e `TALKING [LOCAL]`, `TALKING [GLOBAL]` ou `TALKING [RADIO]` no modo rádio (a frequência está no indicador do próprio rádio), para saberes sempre quem está do outro lado. Atrás dele o servidor conta quem te ouve, `TALKING [LOCAL] - 3 hear you`, e mantém a contagem atualizada enquanto falas. Quando ninguém está ao alcance, a linha fica vermelha e diz `NOBODY HEARS YOU [LOCAL]`: aproxima-te, ou muda para global ou para uma frequência partilhada. A contagem não tem nomes, por isso nunca te diz quem está a ouvir.
-- Por baixo, uma linha por jogador a falar: a tua linha em amarelo como `Nome (You)`, as dos outros na cor do nome atrás de uma barra azul. A tua linha vem primeiro, depois as dos outros pela ordem em que começaram a falar.
+- Quando **tu** falas, um carimbo mostra o teu canal: `A falar [Local]`, `A falar [Global]` ou `A falar [Rádio]` no modo rádio (a frequência está no indicador do próprio rádio), para saberes sempre quem está do outro lado. Junto dele o servidor conta quem te ouve, `A falar [Local] - 3 pessoas ouvem-te`, e mantém a contagem atualizada enquanto falas. Quando ninguém está ao alcance, o carimbo fica vermelho e diz `Ninguém te ouve [Local]`: aproxima-te, ou muda para global ou para uma frequência partilhada. A contagem não tem nomes, por isso nunca te diz quem está a ouvir.
+- Ao lado, uma ficha por jogador a falar: a tua como `Nome (tu)`, as dos outros pelo nome. A tua vem primeiro, depois as dos outros pela ordem em que começaram a falar.
 
-Por cima da cabeça de cada jogador a falar a menos de 40 m flutua um ícone de altifalante, verde para ti e na cor do nome do jogador para os outros. Só é desenhado enquanto tens linha de visão limpa para ele, nunca através de uma parede, e encolhe com a distância. Os jogadores mortos não mostram nada. As linhas e os ícones desaparecem assim que a tecla é largada.
+Por cima da cabeça de cada jogador a falar a menos de 40 m flutua um ícone de altifalante, verde para ti e na cor do nome do jogador para os outros. Só é desenhado enquanto tens linha de visão limpa para ele, nunca através de uma parede, e encolhe com a distância. Os jogadores mortos não mostram nada. As fichas, o carimbo e os ícones desaparecem assim que a tecla é largada.
 
 Vê também [Chat](Chat), [Rádio](Radio) e [Denúncias e banimentos](Reports-and-Bans).

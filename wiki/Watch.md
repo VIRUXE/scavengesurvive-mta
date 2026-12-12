@@ -1,17 +1,12 @@
 # Watch
 
-The watch is the black oval at the bottom left of your screen. It shows two things, top to bottom:
+The watch is the in-game clock at the top of the [HUD](HUD) strip on the right edge of your screen. It shows one thing: the in-game time, 24-hour, as `HH:MM`, in plain figures on a slip of paper.
 
-| Line | Shows |
-|:--|:--|
-| Bearing | The direction you face (or your vehicle faces), as a compass heading in degrees: `0 DEG` is north, `90 DEG` east, `180 DEG` south, `270 DEG` west. |
-| Time | The in-game clock, 24-hour, as `HH:MM`. |
-
-The text is white. It turns red while your combat window is open after another player wounds you; see [Combat Log](Combat-Log).
+It is ringed in red pencil while your combat window is open after another player wounds you; see [Combat Log](Combat-Log).
 
 ## Using it
 
-- The bearing lets you give and follow directions ("walk 270 degrees from the church") without a map.
-- The watch no longer shows a radio frequency: the frequency lives on the radio, in a small readout while it is on ([Radio](Radio)).
+- The watch used to show a compass bearing (`0 DEG` north, `90 DEG` east) on a black oval at the bottom left. That is gone: the HUD no longer shows which way you face, so find your way by landmarks, the sun and the signals you hear ([Weapons Caches](Weapons-Caches)).
+- The watch does not show a radio frequency: the frequency lives on the radio, in a small readout while it is on ([Radio](Radio)).
 
-The watch needs no item: everyone always has one.
+The watch needs no item: everyone always has one. Staff on duty have no clock on their strip.

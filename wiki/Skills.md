@@ -1,6 +1,6 @@
 # Skills
 
-Skills make the actions you repeat faster. Each skill is a value from 0 to 1, shown at the bottom right of the screen as its name and a thin white bar that fills as the skill grows (the ten highest when you have more than ten).
+Skills make the actions you repeat faster. Each skill is a value from 0 to 1, shown on the [HUD](HUD) strip on the right edge as a small slip with its name and a bar of ten boxes that fills as the skill grows (the ten highest when you have more than ten).
 
 ## How skills work
 

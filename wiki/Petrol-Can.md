@@ -35,4 +35,4 @@ Worth 2 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Campfire & BBQ](Campfire-and-BBQ), [Combining](Combining), [Explosives](Explosives), [Food & Drink](Food-and-Drink), [Fuel](Fuel), [Furniture](Furniture), [Getting Started](Getting-Started), [Machines](Machines), [Melee Weapons](Melee-Weapons)
+[Campfire & BBQ](Campfire-and-BBQ), [Car Batteries & Starters](Car-Batteries-and-Starters), [Combining](Combining), [Explosives](Explosives), [Food & Drink](Food-and-Drink), [Fuel](Fuel), [Furniture](Furniture), [Getting Started](Getting-Started), [Machines](Machines), [Melee Weapons](Melee-Weapons)

@@ -33,7 +33,7 @@ Abaixo de 20 de fome começas a passar fome e perdes `(20 - fome) / 30` de saúd
 ## Sede {#thirst}
 A sede desce da mesma maneira, mais uma vez e meia mais depressa: 0,006 por segundo parado, 0,0072 a andar, 0,0108 a correr, 0,0132 em sprint e 0,0012 num veículo. Uma barra cheia dura cerca de quatro horas e meia parado e pouco mais de duas horas em sprint.
 
-Abaixo de 20 de sede perdes `(20 - sede) / 30` de saúde por segundo, além do que a fome te tira. A desidratação é uma causa de morte. A partir de 30, ambas as necessidades fazem-se sentir antes de magoar: o ecrã esmorece e fica desfocado, os sprints ficam mais curtos e a barra no HUD começa a pulsar (pisca a vermelho abaixo de 20).
+Abaixo de 20 de sede perdes `(20 - sede) / 30` de saúde por segundo, além do que a fome te tira. A desidratação é uma causa de morte. A partir de 30, ambas as necessidades fazem-se sentir antes de magoar: o ecrã esmorece e fica desfocado, os sprints ficam mais curtos e a ficha dele no [HUD](HUD) fica âmbar (vermelha abaixo de 20).
 
 ## Maneiras de perder saúde {#ways-to-lose-health}
 - [Hemorragias e feridas](Bleeding-and-Wounds): cada ferimento soma à tua taxa de hemorragia, que retira saúde a cada segundo.

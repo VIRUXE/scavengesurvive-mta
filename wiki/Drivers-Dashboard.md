@@ -1,6 +1,6 @@
 # Driver's Dashboard
 
-While you drive a vehicle with an engine and a fuel tank, an instrument cluster sits at the bottom centre of the screen: a dark binnacle holding a speedometer and a rev counter, a fuel gauge and a voltmeter between them, a row of warning lamps under those, and the ignition switch beside it. It is lit from the state of the vehicle you sit in and plays out what happens when you turn the key, so each way a start can fail looks different. Only the driver sees it. The bottom right corner ([HUD](HUD)) shows only the vehicle's name; damage shows on the car itself, as engine smoke and dents.
+While you drive a vehicle with an engine and a fuel tank, an instrument cluster sits at the bottom centre of the screen: a dark binnacle holding a speedometer and a rev counter, a fuel gauge and a voltmeter between them, a row of warning lamps under those, and the ignition switch beside it. It is lit from the state of the vehicle you sit in and plays out what happens when you turn the key, so each way a start can fail looks different. Only the driver sees it. The strip on the right edge ([HUD](HUD)) shows only the vehicle's name; damage shows on the car itself, as engine smoke and dents.
 
 <!-- shot:shot-dashboard -->
 

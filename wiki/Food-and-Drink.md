@@ -1,6 +1,6 @@
 # Food & Drink
 
-Eating raises your hunger value and drinking your thirst value (both 0 to 100, shown as the green and blue bars on the HUD and as `Hunger` and `Thirst` in the inventory). Below 20 either one costs health, and health regenerates on the lower of the two, see [Health](Health).
+Eating raises your hunger value and drinking your thirst value (both 0 to 100, shown as the Food and Water slips on the [HUD](HUD) and as `Hunger` and `Thirst` in the inventory). Below 20 either one costs health, and health regenerates on the lower of the two, see [Health](Health).
 
 You keep what you have no use for: food is refused with *You are not hungry* at 99 hunger or more, a drink with *You are not thirsty* at 99 thirst, and a drink being sipped stops by itself once you have had enough. Fruit still goes down when you are thirsty, milk and juice when you are hungry, and what is no drink at all (petrol, turpentine) can always be drunk.
 

@@ -3,7 +3,7 @@
 Desligar em combate (combat log) é sair do jogo durante uma luta para escapar a ser morto e perder os teus itens. O servidor conta isso como uma morte.
 
 ## A janela de combate {#the-combat-window}
-Quando outro jogador te fere, abre-se uma janela de 30 segundos (o servidor pode mudar a duração). Enquanto está aberta o relógio do teu HUD fica vermelho, e volta a branco quando a janela fecha ou quando o jogador que te acertou sai.
+Quando outro jogador te fere, abre-se uma janela de 30 segundos (o servidor pode mudar a duração). Enquanto está aberta o relógio do teu HUD fica rodeado por um círculo a lápis vermelho, e o círculo desaparece quando a janela fecha ou quando o jogador que te acertou sai.
 
 Se te desligares, saíres ou perderes a ligação com a janela aberta **e o jogador que te acertou ainda estiver online**:
 

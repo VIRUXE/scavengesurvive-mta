@@ -1,6 +1,6 @@
 # Competências
 
-As competências tornam mais rápidas as ações que repetes. Cada competência é um valor de 0 a 1, mostrado no canto inferior direito do ecrã com o seu nome e uma barra branca fina que enche à medida que a competência cresce (as dez mais altas, quando tens mais de dez).
+As competências tornam mais rápidas as ações que repetes. Cada competência é um valor de 0 a 1, mostrado na faixa do [HUD](HUD), na margem direita, como uma ficha pequena com o seu nome e uma barra de dez quadrados que enche à medida que a competência cresce (as dez mais altas, quando tens mais de dez).
 
 ## Como funcionam as competências {#how-skills-work}
 - **As competências persistem.** São guardadas com a tua personagem (cerca de 10 em 10 segundos enquanto mudam, e quando sais do jogo), por isso sobrevivem a saídas e a reinícios do servidor. Só a morte as repõe: uma personagem nova começa sem competências.

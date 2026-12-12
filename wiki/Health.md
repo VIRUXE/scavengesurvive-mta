@@ -36,7 +36,7 @@ Below 20 hunger you start to starve and lose `(20 - hunger) / 30` health per sec
 
 Thirst falls the same way, half again as fast: 0.006 per second standing still, 0.0072 walking, 0.0108 running, 0.0132 sprinting and 0.0012 in a vehicle. A full bar lasts about four and a half hours standing still and a little over two hours of sprinting.
 
-Below 20 thirst you lose `(20 - thirst) / 30` health per second, on top of what hunger takes. Dehydration is a cause of death. From 30 down both needs are felt before they hurt: the screen fades and blurs, sprints get shorter, and the bar on the HUD starts to pulse (it flashes red below 20).
+Below 20 thirst you lose `(20 - thirst) / 30` health per second, on top of what hunger takes. Dehydration is a cause of death. From 30 down both needs are felt before they hurt: the screen fades and blurs, sprints get shorter, and its slip on the [HUD](HUD) turns amber (red below 20).
 
 ## Ways to lose health
 

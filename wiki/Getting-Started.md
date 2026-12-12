@@ -12,7 +12,7 @@ Connect with the nickname you want to keep: your account *is* your nickname (1 t
 
 A new account starts in a private, light-grey training room with tools, spare wheels, a Petrol Can and a damaged Bobcat. Follow the on-screen checklist and arrow to repair and drive it.
 
-First, a row of callouts points at the HUD one at a time: health and the weapon icon, the thirst and hunger [bars](HUD) above health, the key list, the [watch](Watch), the chat box, the radio, and finally `/help`. The chat callout explains that you start in global chat, that `/l` talks only to players within 40 m and `/r` goes out over a radio you carry, and that `/g`, `/l` or `/r` typed alone changes where `T` talks. The radio callout says radio chat needs a radio with a Tool Battery switched on, and that `R` or `/radio` opens it to tune. See [Chat](Chat) and [Radio](Radio).
+First, a row of callouts points at the HUD one at a time: the item in your hand and its ammo, the health, armour, food and water [slips](HUD) under it, the key list, the chat box, the radio, and finally `/help`. The chat callout explains that you start in global chat, that `/l` talks only to players within 40 m and `/r` goes out over a radio you carry, and that `/g`, `/l` or `/r` typed alone changes where `T` talks. The radio callout says radio chat needs a radio with a Tool Battery switched on, and that `R` or `/radio` opens it to tune. See [Chat](Chat) and [Radio](Radio).
 
 - **Refuel.** With the Petrol Can in hand, stand on the Bobcat's left side just behind the driver's door and ahead of the rear wheel. Face and look at the marked fuel cap, then hold `F` and stay still.
 - **Start the engine.** Pick up the Screwdriver, get into the driver's seat with `F`, then hold `Y`. Choose to hotwire the Bobcat or force its ignition barrel and follow the minigame prompts. Either success cranks the engine. To start again, hold `Y` with the Screwdriver in a forced barrel. For a hotwired Bobcat, hold `Y` to twist the wires and retry if they only spark. If you're still holding the Screwdriver, choose **Twist the wires to start** from the menu.
@@ -29,7 +29,7 @@ Your character spawns at one of 14 spots at the water's edge, in random clothes.
 
 ## 3. The screen
 
-Top right: the red health bar and the green hunger bar above it, the icon of what you hold with its rounds (`10/0`), and a column of yellow keys with white actions that tells you what `F`, `N`, `Y`, `Tab` and `R` do right now. Bottom left: the [watch](Watch), with your compass bearing, and the time. There is no radar, no map and no money. Green text near the centre gives tips (`/tooltips` turns them off). See [HUD](HUD) and [Controls](Controls).
+Down the right edge: the [clock](Watch), what you hold on a scrap of tarp with its rounds (`10 / 0`), slips with ten boxes for health, food and water (and armour while you wear a vest), and a column of paper tags that tells you what `F`, `N`, `Y`, `Tab` and `R` do right now. There is no radar, no map, no compass and no money. A paper note at the bottom centre gives tips (`/tooltips` turns them off). See [HUD](HUD) and [Controls](Controls).
 
 ## 4. Pick things up
 

@@ -3,7 +3,7 @@
 
 ![Bateria de ferramenta](images/items/20209_tool_battery.png)
 
-*Alimenta a Rebarbadora a partir do teu inventário ou mochila e carrega uma Pistola de choques: prime \[F\] nela no chão com a Pistola de choques na mão.*
+*Alimenta a Rebarbadora a partir dos teus bolsos ou mochila e carrega uma Pistola de choques: prime \[F\] nela no chão com a Pistola de choques na mão.*
 
 | Propriedade | Valor |
 |:--|:--|

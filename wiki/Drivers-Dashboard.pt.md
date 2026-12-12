@@ -1,6 +1,6 @@
 # Painel do condutor
 
-Enquanto conduzes um veículo com motor e depósito de combustível, aparece no fundo do ecrã, ao centro, um painel de instrumentos: uma caixa escura com um velocímetro e um conta-rotações, um indicador de combustível e um voltímetro entre eles, uma fila de luzes de aviso por baixo e o interruptor da ignição ao lado. Acende-se conforme o estado do veículo em que estás e mostra o que acontece quando rodas a chave, por isso cada maneira de o arranque falhar tem um aspeto diferente. Só o condutor o vê. O canto inferior direito ([HUD](HUD)) mostra apenas o nome do veículo; os danos vêem-se no próprio carro, como fumo do motor e amolgadelas.
+Enquanto conduzes um veículo com motor e depósito de combustível, aparece no fundo do ecrã, ao centro, um painel de instrumentos: uma caixa escura com um velocímetro e um conta-rotações, um indicador de combustível e um voltímetro entre eles, uma fila de luzes de aviso por baixo e o interruptor da ignição ao lado. Acende-se conforme o estado do veículo em que estás e mostra o que acontece quando rodas a chave, por isso cada maneira de o arranque falhar tem um aspeto diferente. Só o condutor o vê. A faixa da margem direita ([HUD](HUD)) mostra apenas o nome do veículo; os danos vêem-se no próprio carro, como fumo do motor e amolgadelas.
 
 <!-- shot:shot-dashboard -->
 

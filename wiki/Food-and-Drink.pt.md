@@ -1,6 +1,6 @@
 # Comida e bebida
 
-Comer aumenta o teu valor de fome e beber o da sede (ambos de 0 a 100, mostrados nas barras verde e azul do HUD e como `Fome` e `Sede` no inventário). Abaixo de 20, qualquer um dos dois custa vida, e a vida regenera com o mais baixo dos dois, ver [Saúde](Health).
+Comer aumenta o teu valor de fome e beber o da sede (ambos de 0 a 100, mostrados nas fichas Comida e Água do [HUD](HUD) e como `Fome` e `Sede` no inventário). Abaixo de 20, qualquer um dos dois custa vida, e a vida regenera com o mais baixo dos dois, ver [Saúde](Health).
 
 Ficas com o que não te serve: a comida é recusada com *Não tens fome* a partir de 99 de fome, uma bebida com *Não tens sede* a partir de 99 de sede, e uma bebida que estás a beber aos goles pára sozinha quando já tiveres bebido o suficiente. A fruta ainda desce quando tens sede, o leite e os sumos quando tens fome, e o que nem é bebida (gasolina, aguarrás) pode sempre ser bebido.
 

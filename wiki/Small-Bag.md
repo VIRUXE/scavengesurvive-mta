@@ -33,4 +33,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Containers & Bags](Containers-and-Bags), [Getting Started](Getting-Started), [Inventory](Inventory)
+[Containers & Bags](Containers-and-Bags), [Getting Started](Getting-Started)
