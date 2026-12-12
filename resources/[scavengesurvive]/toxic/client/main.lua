@@ -589,10 +589,10 @@ setTimer(function()
         local row = rowsOut[i]
         if isElement(area) then
             if row[3] > 0 then
-                setElementPosition(area, row[1], row[2]) -- a radar area lies flat: two coordinates
+                setElementPosition(area, row[1], row[2], 0) -- a radar area lies flat, but z is still required
                 setRadarAreaSize(area, row[3], row[4])
             else
-                setElementPosition(area, -20000, -20000)
+                setElementPosition(area, -20000, -20000, 0)
                 setRadarAreaSize(area, 1, 1)
             end
         end
