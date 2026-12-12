@@ -1237,8 +1237,10 @@ local function loadOrRoll()
     end)
 end
 
+-- Writes what changed since the last flush: a parked vehicle's row is the same every time, and sending all of them
+-- was a 700 KB call for a couple of changed rows. i.flushSig is the row as last sent; a failed call forgets it.
 local function flushAll()
-    local rows = {}
+    local rows, sent = {}, {}
     local leaveRadius = setting("vehicles.leave_radius", 100)
     for v, i in pairs(info) do
         if isElement(v) and not i.transient then
@@ -1250,7 +1252,7 @@ local function flushAll()
                 db.exec("UPDATE vehicles SET left_spawn = 1 WHERE id = ?", { i.id })
                 coolPoint(i.spawnId)
             end
-            rows[#rows + 1] = {
+            local row = {
                 id = i.id,
                 battery = i.battery,
                 since = i.battery and i.batterySince or nil,
@@ -1265,6 +1267,25 @@ local function flushAll()
                 fuel = i.fuel,
                 locked = i.locked,
             }
+            local sig = table.concat({
+                tostring(row.battery),
+                tostring(row.since),
+                x,
+                y,
+                z,
+                rx,
+                ry,
+                rz,
+                tostring(row.damage),
+                row.health,
+                tostring(row.fuel),
+                tostring(row.locked),
+            }, "|")
+            if i.flushSig ~= sig then
+                i.flushSig = sig
+                rows[#rows + 1] = row
+                sent[#sent + 1] = i
+            end
         end
     end
     if #rows == 0 then
@@ -1273,6 +1294,9 @@ local function flushAll()
     db.call("vehicle_flush", { toJSON(rows) }, function(res)
         if not res or not res.ok then
             util.log("vehicles", "error", "vehicle_flush failed: %s", res and res.code or "db")
+            for _, i in ipairs(sent) do
+                i.flushSig = nil
+            end
         end
     end)
 end
@@ -3967,13 +3991,21 @@ addEventHandler("onVehicleExplode", resourceRoot, function()
     end
     local lost = destroyCargo(source) -- what was inside a walk-in trailer goes up with it
     towSrv.lost(source, "exploded")
-    log.event("vehicle.exploded", vehicleLine(source, { uname = i.uname, cargo = lost or 0 }))
     if not i.leftSpawn then
         coolPoint(i.spawnId)
     end
-    if lockwork.ghosts then
-        lockwork.ghosts.record(source, "exploded")
-    end
+    -- the log line and the ghost wait for who caused it (server/blasts.lua); the wreck stays WRECK_MS anyway
+    local wreck = source
+    lockwork.blasts.exploded(wreck, i.id, i.uname, function(cause, fields)
+        if not isElement(wreck) then
+            return
+        end
+        fields.uname, fields.cargo = i.uname, lost or 0
+        log.event("vehicle.exploded", vehicleLine(wreck, fields))
+        if lockwork.ghosts then
+            lockwork.ghosts.record(wreck, "exploded", cause)
+        end
+    end)
     local wx, wy, wz = getElementPosition(source)
     setTimer(function(v, id)
         db.exec("DELETE FROM vehicles WHERE id = ?", { id })
@@ -4727,6 +4759,14 @@ do
         startEngine = lockwork.startEngine,
         sparkDrain = lockwork.sparkDrain,
     })
+end
+
+-- who blew a vehicle up, and the chain it was in (server/blasts.lua)
+do
+    local f = fileOpen("server/blasts.lua", true)
+    local src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    lockwork.blasts = assert(loadstring(src, "=vehicles/blasts_server.lua"))()({ net = net, log = log })
 end
 
 -- ghosts of lost keyed vehicles (server/ghosts.lua)

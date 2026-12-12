@@ -19,6 +19,8 @@ local timeline = loadFile("shared/logic/timeline.lua")
 local actors = loadFile("client/actors.lua")({ interp = interp })
 local world = loadFile("client/world.lua")({ timeline = timeline, lang = lang })
 local camera = loadFile("client/camera.lua")()
+local carried = loadFile("client/carried.lua")({ timeline = timeline, lang = lang })
+local inputs = loadFile("client/inputs.lua")({ lang = lang, interp = interp, keys = loadFile("shared/logic/keys.lua") })
 
 local KIND_COLORS = {
     item = { 90, 170, 255 },
@@ -150,10 +152,18 @@ local function merge(part)
         char = tonumber(char) or char
         local have = session.actors[char]
         if not have then
-            session.actors[char] = { name = a.name, skin = a.skin, role = a.role, samples = {} }
+            session.actors[char] =
+                { name = a.name, skin = a.skin, role = a.role, samples = {}, carried = {}, inputs = {} }
             have = session.actors[char]
         end
+        have.name = have.name or a.name
         sortedInsert(have.samples, a.samples or {}, "t")
+        for _, e in ipairs(a.carried or {}) do
+            have.carried[#have.carried + 1] = e
+        end
+        if a.inputs then
+            sortedInsert(have.inputs, a.inputs, "t")
+        end
         if a.role == "subject" and not session.focus then
             session.focus = char
         end
@@ -448,6 +458,7 @@ addEventHandler("onClientPreRender", root, function()
     if now - lastUiTick >= UI_TICK_MS then
         lastUiTick = now
         ui.refresh(c, wallText(c.t), c.playing, timeline.speed(c))
+        carried.update(session.actors[session.focus], c.t)
     end
 end)
 
@@ -460,6 +471,7 @@ addEventHandler("onClientRender", root, function()
     drawMarkers(c.t)
     actors.drawTracers()
     world.drawLabels(c.t)
+    inputs.draw(session.actors[session.focus], c.t)
     actors.drawTags(session.focus)
     local name = session.subjectName or "?"
     ui.drawBanner(name .. "  " .. wallText(c.t) .. (c.playing and "" or ("  " .. lang.text("(paused)"))))
@@ -475,6 +487,7 @@ ui = loadFile("client/ui.lua")({
     wall = wallText,
     onCursor = function(on)
         camera.setCursorVisible(on)
+        carried.setCursor(on)
     end,
 })
 -- the actions table is read by ui at call time (session is a upvalue set below)
@@ -512,6 +525,7 @@ local function startSession(info, debug)
     end
     camera.setLocked(session.view == "player")
     ui.open(session)
+    carried.open()
     bindKeys(true)
     local o = info.origin or {}
     camera.start(o.x or 0, o.y or 0, o.z or 0)
@@ -527,6 +541,7 @@ function stopSession(reason)
     session = nil
     bindKeys(false)
     ui.close()
+    carried.close()
     camera.stop()
     actors.clear()
     world.clear()

@@ -18,6 +18,11 @@ local enteredCode = ""
 -- one the hack puts in; typing waits until it is done
 local hackValue, hackTimer = nil, nil
 
+-- the replay recorder (replay/client/pose.lua) notes that the keypad is open and records no keys meanwhile
+function keypadIsOpen()
+    return isOpen
+end
+
 local function stopHack()
     if isTimer(hackTimer) then
         killTimer(hackTimer)

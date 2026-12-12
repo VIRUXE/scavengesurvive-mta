@@ -4,6 +4,9 @@ local db = loadstring(exports.lib:getModule("db"), "=lib/db.lua")()
 local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
 local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
 
+local BLAST_LEAD_MS = 150 -- the blastAnnounced event ahead of the explosion itself
+local ANNOUNCE_M = 400 -- as far as MTA sends an explosion to clients
+
 local function loadModule(path)
     local f = fileOpen(path, true)
     local src = fileRead(f, fileGetSize(f))
@@ -351,129 +354,150 @@ detonateItem = function(itemId)
                     )
                 )
 
-                if preset.emp then
-                    local empObj = createObject(logic.EMP_OBJECT_MODEL, x, y, z - 1.0)
-                    if isElement(empObj) then
-                        setElementInterior(empObj, int)
-                        setElementDimension(empObj, dim)
-                        setTimer(function()
-                            if isElement(empObj) then
-                                destroyElement(empObj)
-                            end
-                        end, logic.EMP_OBJECT_LIFETIME_MS, 1)
+                -- The clients learn the charge's item damage before its explosion reaches them: a defence between the
+                -- blast and a vehicle or player takes its share, and only what is left gets through (items blastShare).
+                -- The two packets travel separately, so the blast waits BLAST_LEAD_MS behind the announcement.
+                for _, p in ipairs(getElementsByType("player")) do
+                    local px, py, pz = getElementPosition(p)
+                    if
+                        getElementDimension(p) == dim
+                        and getDistanceBetweenPoints3D(x, y, z, px, py, pz) <= ANNOUNCE_M
+                    then
+                        triggerClientEvent(p, "blastAnnounced", p, x, y, z, preset.itemDmg or 0)
                     end
-                    for _, p in ipairs(getElementsByType("player")) do
-                        if getElementInterior(p) == int and getElementDimension(p) == dim then
-                            local px, py, pz = getElementPosition(p)
-                            if logic.isItemInRange(px, py, pz, x, y, z, preset.size) then
-                                addVictim(p)
-                                exports.character:knockOutPlayer(p, logic.EMP_KNOCKOUT_MS)
-                            end
-                        end
-                    end
-                    for _, v in ipairs(getElementsByType("vehicle")) do
-                        if getElementInterior(v) == int and getElementDimension(v) == dim then
-                            local vx, vy, vz = getElementPosition(v)
-                            if logic.isItemInRange(vx, vy, vz, x, y, z, preset.size) then
-                                addVehicle(v)
-                                setVehicleEngineState(v, false)
-                                exports.vehicles:flattenVehicleBattery(v)
-                            end
-                        end
-                    end
-                elseif preset.shrapnel then
-                    createExplosion(x, y, z, preset.anim)
-                    for _, p in ipairs(getElementsByType("player")) do
-                        if getElementInterior(p) == int and getElementDimension(p) == dim and not isPedDead(p) then
-                            local px, py, pz = getElementPosition(p)
-                            if logic.isItemInRange(px, py, pz, x, y, z, preset.knockRange) then
-                                addVictim(p)
-                                exports.character:knockOutPlayer(p, preset.knockDurationMs)
-                            end
-                            if logic.isItemInRange(px, py, pz, x, y, z, preset.bleedRange) then
-                                addVictim(p)
-                                -- upstream damage-explosive.pwn: the torso or either leg
-                                local part = math.random() < 0.5 and 3 or (math.random() < 0.5 and 8 or 7)
-                                exports.character:applyWound(p, preset.bleedRate, preset.hpLoss, nil, "Explosion", part)
-                            end
-                        end
-                    end
-                else
-                    createExplosion(x, y, z, preset.anim)
                 end
-
-                -- World items damage
-                if preset.itemDmg and preset.itemDmg > 0 then
-                    -- a vehicle with armour slots (the towable Airstream): the panels and its door take the blast
-                    for _, v in ipairs(getElementsByType("vehicle")) do
-                        if getElementInterior(v) == int and getElementDimension(v) == dim then
-                            local vx, vy, vz = getElementPosition(v)
-                            local armourable = exports.vehicles:hasCarmourSlots(v)
-                            if armourable and logic.isItemInRange(vx, vy, vz, x, y, z, preset.size) then
-                                addVehicle(v)
-                                exports.vehicles:damageCarmour(v, preset.itemDmg)
+                setTimer(function()
+                    if preset.emp then
+                        local empObj = createObject(logic.EMP_OBJECT_MODEL, x, y, z - 1.0)
+                        if isElement(empObj) then
+                            setElementInterior(empObj, int)
+                            setElementDimension(empObj, dim)
+                            setTimer(function()
+                                if isElement(empObj) then
+                                    destroyElement(empObj)
+                                end
+                            end, logic.EMP_OBJECT_LIFETIME_MS, 1)
+                        end
+                        for _, p in ipairs(getElementsByType("player")) do
+                            if getElementInterior(p) == int and getElementDimension(p) == dim then
+                                local px, py, pz = getElementPosition(p)
+                                if logic.isItemInRange(px, py, pz, x, y, z, preset.size) then
+                                    addVictim(p)
+                                    exports.character:knockOutPlayer(p, logic.EMP_KNOCKOUT_MS)
+                                end
                             end
                         end
-                    end
-                    local sql = "SELECT i.id, i.type_uname, i.hitpoints, i.data, i.x, i.y, i.z, i.rz, "
-                        .. "i.interior, i.dimension FROM world_items_pos p JOIN items i ON i.id = p.item_id "
-                        .. "WHERE "
-                        .. spatial.bounds(x, y, preset.size)
-                        .. " AND ST_Distance(p.pos, POINT(?, ?)) <= ? AND i.id != ?"
-                    db.query(sql, { x, y, preset.size, row.id }, function(nearby)
-                        if not nearby or #nearby == 0 then
-                            return logDetonation(nearby ~= false, nearby == false and "DB_ERROR" or "OK", 0)
-                        end
-                        local inRange = logic.filterItemsInRange(nearby, x, y, z, preset.size, int, dim)
-                        if #inRange == 0 then
-                            return logDetonation(true, "OK", 0)
-                        end
-                        local isDefence = function(it)
-                            return defenceState(decodeData(it.data)) ~= nil
-                        end
-                        local batch = logic.spreadDamage(inRange, preset.itemDmg, x, y, z, isDefence)
-                        db.call("explosion_damage", { toJSON(batch) }, function(res)
-                            if not res or not res.payload then
-                                return logDetonation(false, res and res.code or "DB_ERROR")
+                        for _, v in ipairs(getElementsByType("vehicle")) do
+                            if getElementInterior(v) == int and getElementDimension(v) == dim then
+                                local vx, vy, vz = getElementPosition(v)
+                                if logic.isItemInRange(vx, vy, vz, x, y, z, preset.size) then
+                                    addVehicle(v)
+                                    setVehicleEngineState(v, false)
+                                    exports.vehicles:flattenVehicleBattery(v)
+                                end
                             end
-                            local payload = res.payload
-                            -- the survivors' new hitpoints reach the clients' labels
-                            for _, it in ipairs(payload.damaged or {}) do
-                                exports.items:resendWorldItem(it.id)
-                            end
-                            local destroyed = payload.destroyed or {}
-                            for _, it in ipairs(destroyed) do
-                                exports.items:forgetWorldItem(it.id)
-                                triggerEvent("itemDestroyed", resourceRoot, it.id)
-
-                                local itType = itemType(it.uname)
-                                local d = decodeData(it.data)
-                                local st = defenceState(d)
-                                if st then
-                                    defenceIds[#defenceIds + 1] = it.id
-                                    outputServerLog(
-                                        string.format(
-                                            "[DESTRUCTION] Defence %d (%s) Object: (%d, %f, %f, %f, %f, %f, %f)",
-                                            it.id,
-                                            it.uname,
-                                            itType and itType.model or 0,
-                                            it.x or 0,
-                                            it.y or 0,
-                                            it.z or 0,
-                                            st.rx or 0,
-                                            st.ry or 0,
-                                            it.rz or 0
-                                        )
+                        end
+                    elseif preset.shrapnel then
+                        createExplosion(x, y, z, preset.anim)
+                        for _, p in ipairs(getElementsByType("player")) do
+                            if getElementInterior(p) == int and getElementDimension(p) == dim and not isPedDead(p) then
+                                local px, py, pz = getElementPosition(p)
+                                if logic.isItemInRange(px, py, pz, x, y, z, preset.knockRange) then
+                                    addVictim(p)
+                                    exports.character:knockOutPlayer(p, preset.knockDurationMs)
+                                end
+                                if logic.isItemInRange(px, py, pz, x, y, z, preset.bleedRange) then
+                                    addVictim(p)
+                                    -- upstream damage-explosive.pwn: the torso or either leg
+                                    local part = math.random() < 0.5 and 3 or (math.random() < 0.5 and 8 or 7)
+                                    exports.character:applyWound(
+                                        p,
+                                        preset.bleedRate,
+                                        preset.hpLoss,
+                                        nil,
+                                        "Explosion",
+                                        part
                                     )
                                 end
                             end
-                            logDetonation(true, "OK", #destroyed)
+                        end
+                    else
+                        createExplosion(x, y, z, preset.anim)
+                    end
+
+                    -- World items damage
+                    if preset.itemDmg and preset.itemDmg > 0 then
+                        -- a vehicle with armour slots (the towable Airstream): the panels and its door take the blast
+                        for _, v in ipairs(getElementsByType("vehicle")) do
+                            if getElementInterior(v) == int and getElementDimension(v) == dim then
+                                local vx, vy, vz = getElementPosition(v)
+                                local armourable = exports.vehicles:hasCarmourSlots(v)
+                                if armourable and logic.isItemInRange(vx, vy, vz, x, y, z, preset.size) then
+                                    addVehicle(v)
+                                    exports.vehicles:damageCarmour(v, preset.itemDmg)
+                                end
+                            end
+                        end
+                        local sql = "SELECT i.id, i.type_uname, i.hitpoints, i.data, i.x, i.y, i.z, i.rz, "
+                            .. "i.interior, i.dimension FROM world_items_pos p JOIN items i ON i.id = p.item_id "
+                            .. "WHERE "
+                            .. spatial.bounds(x, y, preset.size)
+                            .. " AND ST_Distance(p.pos, POINT(?, ?)) <= ? AND i.id != ?"
+                        db.query(sql, { x, y, preset.size, row.id }, function(nearby)
+                            if not nearby or #nearby == 0 then
+                                return logDetonation(nearby ~= false, nearby == false and "DB_ERROR" or "OK", 0)
+                            end
+                            local inRange = logic.filterItemsInRange(nearby, x, y, z, preset.size, int, dim)
+                            if #inRange == 0 then
+                                return logDetonation(true, "OK", 0)
+                            end
+                            local isDefence = function(it)
+                                return defenceState(decodeData(it.data)) ~= nil
+                            end
+                            local batch = logic.spreadDamage(inRange, preset.itemDmg, x, y, z, isDefence)
+                            db.call("explosion_damage", { toJSON(batch) }, function(res)
+                                if not res or not res.payload then
+                                    return logDetonation(false, res and res.code or "DB_ERROR")
+                                end
+                                local payload = res.payload
+                                -- the survivors' new hitpoints reach the clients' labels
+                                for _, it in ipairs(payload.damaged or {}) do
+                                    exports.items:resendWorldItem(it.id)
+                                end
+                                local destroyed = payload.destroyed or {}
+                                for _, it in ipairs(destroyed) do
+                                    exports.items:forgetWorldItem(it.id)
+                                    triggerEvent("itemDestroyed", resourceRoot, it.id)
+
+                                    local itType = itemType(it.uname)
+                                    local d = decodeData(it.data)
+                                    local st = defenceState(d)
+                                    if st then
+                                        defenceIds[#defenceIds + 1] = it.id
+                                        outputServerLog(
+                                            string.format(
+                                                "[DESTRUCTION] Defence %d (%s) Object: (%d, %f, %f, %f, %f, %f, %f)",
+                                                it.id,
+                                                it.uname,
+                                                itType and itType.model or 0,
+                                                it.x or 0,
+                                                it.y or 0,
+                                                it.z or 0,
+                                                st.rx or 0,
+                                                st.ry or 0,
+                                                it.rz or 0
+                                            )
+                                        )
+                                    end
+                                end
+                                logDetonation(true, "OK", #destroyed)
+                            end)
                         end)
-                    end)
-                end
-                if not (preset.itemDmg and preset.itemDmg > 0) then
-                    logDetonation(true, "OK", 0)
-                end
+                    end
+                    if not (preset.itemDmg and preset.itemDmg > 0) then
+                        logDetonation(true, "OK", 0)
+                    end
+                end, BLAST_LEAD_MS, 1)
             end
 
             -- Resolve position

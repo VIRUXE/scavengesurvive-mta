@@ -12,7 +12,7 @@ return function(ctx)
     local M = {}
 
     -- lang:begin
-    local CAMERA_NAMES = { follow = "Follow", top = "Top", side = "Side", free = "Free" }
+    local CAMERA_NAMES = { follow = "Follow", top = "Top", side = "Side", orbit = "Orbit", free = "Free" }
     -- lang:end
 
     local W, H = 340, 620
@@ -114,7 +114,8 @@ return function(ctx)
         button(win, 228, 50, 100, lang.text("Stop"), act.stop)
 
         label(win, 12, 86, 60, lang.text("View"))
-        local modes = session.view == "player" and { "follow", "top", "side" } or { "follow", "top", "side", "free" }
+        local modes = session.view == "player" and { "follow", "top", "side", "orbit" }
+            or { "follow", "top", "side", "orbit", "free" }
         local bw = math.floor((W - 84) / #modes) - 3
         local x = 74
         for _, m in ipairs(modes) do

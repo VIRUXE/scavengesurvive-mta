@@ -13,6 +13,9 @@
     <file src="client/actors.lua"/>
     <file src="client/camera.lua"/>
     <file src="client/ui.lua"/>
+    <file src="client/carried.lua"/>
+    <file src="client/inputs.lua"/>
+    <file src="shared/logic/keys.lua"/>
     <file src="client/debug.lua"/>
     <file src="shared/logic/interp.lua"/>
     <file src="shared/logic/timeline.lua"/>

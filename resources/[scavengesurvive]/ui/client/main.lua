@@ -89,8 +89,10 @@ function listClose()
     return list.close()
 end
 
-function inventoryViewText()
-    return list.inventoryViewText()
+-- the open list as text (staff spectate mirrors it, the replay recorder records it): only the inventory, or any list
+-- when `any` is true
+function inventoryViewText(any)
+    return list.inventoryViewText(any == true)
 end
 
 function listIsOpen()
@@ -98,12 +100,22 @@ function listIsOpen()
 end
 
 -- msgbox / input / password dialogs (dialogbox.lua); the answer arrives as uiDialogResponded(id, accepted, text)
+local shownDialog = nil -- { id, title, body } of the dialog opened last, for dialogViewText
+
 function dialogOpen(id, style, title, body, left, right)
-    return dialogbox.open(id, style, title, body, left, right)
+    local ok = dialogbox.open(id, style, title, body, left, right)
+    if ok then
+        shownDialog = { id = id, title = tostring(title or ""), body = tostring(body or "") }
+    end
+    return ok
 end
 
 function dialogSetBody(id, body)
-    return dialogbox.setBody(id, body)
+    local ok = dialogbox.setBody(id, body)
+    if ok and shownDialog and shownDialog.id == id then
+        shownDialog.body = tostring(body or "")
+    end
+    return ok
 end
 
 function dialogSetButtons(id, left, right)
@@ -116,6 +128,14 @@ end
 
 function dialogIsOpen()
     return dialogbox.isOpen()
+end
+
+-- the open dialog's title and text, for the replay recorder; never what is being typed into it
+function dialogViewText()
+    if not dialogbox.isOpen() or not shownDialog then
+        return ""
+    end
+    return shownDialog.title .. "\n" .. shownDialog.body
 end
 
 -- read-only information windows (info.lua); the server side is exports.ui:showInfo

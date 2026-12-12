@@ -1,0 +1,27 @@
+[Unit]
+Description=Scavenge & Survive: report MariaDB slow queries to Discord #tmp (ops/slow-report)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# mta owns the discord-relay config (the bot token); the mysql group can read the slow log
+User=mta
+SupplementaryGroups=mysql
+StateDirectory=ssmta-slow-report
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 -I /gta/sa/mta/servers/scavengesurvive/scavengesurvive-mta/ops/slow-report/slow_report.py
+Restart=always
+RestartSec=10
+MemoryMax=200M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+ReadOnlyPaths=/gta
+
+[Install]
+WantedBy=multi-user.target

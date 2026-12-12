@@ -88,8 +88,8 @@ return function(ctx)
         return true
     end
 
-    function M.inventoryViewText()
-        if not state or state.base.id ~= "inventory" then
+    function M.inventoryViewText(any)
+        if not state or (not any and state.base.id ~= "inventory") then
             return ""
         end
         local st = current()

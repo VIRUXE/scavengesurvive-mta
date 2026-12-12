@@ -20,5 +20,6 @@
     <export function="tweakItem" type="server"/>
     <export function="finishTweak" type="server"/>
     <export function="tweakIsOpen" type="client"/>
+    <export function="keypadIsOpen" type="client"/>
     <export function="tweakFinish" type="client"/>
 </meta>

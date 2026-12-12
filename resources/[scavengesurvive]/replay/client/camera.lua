@@ -1,10 +1,12 @@
 -- Replay cameras: follow (smoothed, behind the focus), top-down, side, and a free fly camera.
+-- Orbit: the camera circles the followed ghost; mouse look while the cursor is hidden (Tab toggles it), wheel zooms.
 -- Free fly: WASD + E/Q up/down, shift fast, mouse look while the cursor is hidden (Tab toggles it).
 -- Locked (a player view): no free camera, every mode stays on the subject, so the camera never wanders off it.
 return function()
     local M = {}
-    local ALL_MODES = { "follow", "top", "side", "free" }
-    local LOCKED_MODES = { "follow", "top", "side" }
+    local ALL_MODES = { "follow", "top", "side", "orbit", "free" }
+    local LOCKED_MODES = { "follow", "top", "side", "orbit" }
+    local ORBIT_MIN, ORBIT_MAX = 1.5, 40
     local MODES = ALL_MODES
     local mode = "follow"
     local pos = { 0, 0, 0 }
@@ -13,6 +15,8 @@ return function()
     local started = false
     local cursorVisible = false
     local lastTick = 0
+    local orbitDist = 6
+    local focus = nil -- the last place the followed ghost was seen
 
     function M.modes()
         return MODES
@@ -40,6 +44,15 @@ return function()
                     yaw = math.deg(math.atan2(dx, dy))
                     pitch = math.deg(math.atan2(dz, math.sqrt(dx * dx + dy * dy)))
                 end
+                if m == "orbit" and mode ~= "orbit" and focus then
+                    -- start the orbit where the current camera is, around the ghost
+                    local dx, dy, dz = focus[1] - pos[1], focus[2] - pos[2], focus[3] + 0.6 - pos[3]
+                    local d = math.sqrt(dx * dx + dy * dy + dz * dz)
+                    orbitDist = math.max(ORBIT_MIN, math.min(ORBIT_MAX, d))
+                    yaw = math.deg(math.atan2(dx, dy))
+                    pitch = math.max(-85, math.min(15, math.deg(math.atan2(dz, math.sqrt(dx * dx + dy * dy)))))
+                    look = { focus[1], focus[2], focus[3] + 0.6 }
+                end
                 mode = m
                 return
             end
@@ -61,6 +74,7 @@ return function()
 
     function M.start(x, y, z)
         started = true
+        focus = nil
         pos = { x - 5, y - 5, z + 3 }
         look = { x, y, z }
         lastTick = getTickCount()
@@ -69,6 +83,7 @@ return function()
     function M.stop()
         if started then
             started = false
+            focus = nil
             setCameraTarget(localPlayer)
             setCameraInterior(getElementInterior(localPlayer))
         end
@@ -76,13 +91,28 @@ return function()
 
     -- mouse look for the free camera (onClientCursorMove gives the pointer in screen fractions)
     addEventHandler("onClientCursorMove", root, function(_, _, ax, ay)
-        if started and mode == "free" and not cursorVisible then
+        if started and (mode == "free" or mode == "orbit") and not cursorVisible then
             local sw, sh = guiGetScreenSize()
             local dx, dy = ax - sw / 2, ay - sh / 2
             if dx ~= 0 or dy ~= 0 then
                 yaw = yaw + dx * 0.15
-                pitch = math.max(-89, math.min(89, pitch - dy * 0.15))
+                local lo, hi = -89, 89
+                if mode == "orbit" then
+                    lo, hi = -85, 15
+                end
+                pitch = math.max(lo, math.min(hi, pitch - dy * 0.15))
                 setCursorPosition(sw / 2, sh / 2)
+            end
+        end
+    end)
+
+    -- wheel zoom for the orbit camera (only while the cursor is hidden, so the window's lists still scroll)
+    addEventHandler("onClientKey", root, function(key, press)
+        if started and press and mode == "orbit" and not cursorVisible then
+            if key == "mouse_wheel_up" then
+                orbitDist = math.max(ORBIT_MIN, orbitDist * 0.9)
+            elseif key == "mouse_wheel_down" then
+                orbitDist = math.min(ORBIT_MAX, orbitDist * 1.1)
             end
         end
     end)
@@ -100,6 +130,26 @@ return function()
         local dt = math.min(0.1, (now - lastTick) / 1000)
         lastTick = now
         setCameraInterior(int or 0)
+        if fx then
+            focus = { fx, fy, fz }
+        end
+        if mode == "orbit" and focus then
+            local f = math.min(1, dt * 10)
+            look = {
+                lerp(look[1], focus[1], f),
+                lerp(look[2], focus[2], f),
+                lerp(look[3], focus[3] + 0.6, f),
+            }
+            local ry, rp = math.rad(yaw), math.rad(pitch)
+            local cp = math.cos(rp)
+            pos = {
+                look[1] - math.sin(ry) * cp * orbitDist,
+                look[2] - math.cos(ry) * cp * orbitDist,
+                look[3] - math.sin(rp) * orbitDist,
+            }
+            setCameraMatrix(pos[1], pos[2], pos[3], look[1], look[2], look[3])
+            return
+        end
         if mode == "free" and MODES == ALL_MODES then
             local speed = (getKeyState("lshift") and 40 or 8) * dt
             local ry, rp = math.rad(yaw), math.rad(pitch)

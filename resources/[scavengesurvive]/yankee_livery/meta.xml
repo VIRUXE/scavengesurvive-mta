@@ -1,0 +1,7 @@
+<meta>
+    <info name="Yankee cargo-box liveries" type="script"/>
+    <script src="client.lua" type="client"/>
+    <file src="livery.fx"/>
+    <file src="county-supply-side.png"/>
+</meta>
+

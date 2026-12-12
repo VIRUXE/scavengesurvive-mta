@@ -138,6 +138,7 @@
     <export function="nearbyInspectable" type="client"/>
     <export function="nearbyMachine" type="client"/>
     <export function="worldObjectsOfType" type="client"/>
+    <export function="blastShare" type="client"/>
     <export function="heldObjectOf" type="client"/>
     <export function="nearestItemDistance" type="client"/>
     <export function="pickupCandidates" type="client"/>

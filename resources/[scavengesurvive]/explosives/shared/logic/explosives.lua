@@ -125,21 +125,25 @@ local function behind(a, b)
 end
 
 -- The damage batch for explosion_damage, { id, dmg } per item. Port change: upstream takes the preset's full itemDmg
--- off every item in range (explosive.pwn:599), and so it does here except for a built defence (isDefence(it)) behind
--- another one: that takes only what the one in front had left over after breaking, so a 3-point charge against a
--- 1-hitpoint wall breaks it and takes 2 off the wall behind, while walls beside it take the full 3.
+-- off every item in range (explosive.pwn:599), and so it does here except for anything behind a built defence
+-- (isDefence(it)): that takes only what the defence in front had left over after breaking, so a 3-point charge against
+-- a 1-hitpoint wall breaks it and takes 2 off the wall or the box behind, while those beside it take the full 3, and a
+-- wall it does not break keeps everything behind it whole. Vehicles and players behind it get the same share of GTA's
+-- blast damage (items client blastShare).
 function M.spreadDamage(items, itemDmg, ex, ey, ez, isDefence)
     local batch, defences = {}, {}
     itemDmg = tonumber(itemDmg) or 0
     if type(items) ~= "table" or itemDmg <= 0 then
         return batch
     end
+    local loose = {}
     for _, it in ipairs(items) do
+        local dx, dy, dz = it.x - ex, it.y - ey, it.z - ez
+        local e = { it = it, dx = dx, dy = dy, dz = dz, d2 = dx * dx + dy * dy + dz * dz }
         if isDefence(it) then
-            local dx, dy, dz = it.x - ex, it.y - ey, it.z - ez
-            defences[#defences + 1] = { it = it, dx = dx, dy = dy, dz = dz, d2 = dx * dx + dy * dy + dz * dz }
+            defences[#defences + 1] = e
         else
-            batch[#batch + 1] = { id = it.id, dmg = itemDmg }
+            loose[#loose + 1] = e
         end
     end
     table.sort(defences, function(a, b)
@@ -157,6 +161,19 @@ function M.spreadDamage(items, itemDmg, ex, ey, ez, isDefence)
         e.left = incoming - dmg
         if dmg > 0 then
             batch[#batch + 1] = { id = e.it.id, dmg = dmg }
+        end
+    end
+    for _, e in ipairs(loose) do
+        local incoming = itemDmg
+        for j = #defences, 1, -1 do -- the farthest defence still nearer than it with it behind
+            local d = defences[j]
+            if d.d2 < e.d2 and behind(d, e) then
+                incoming = d.left
+                break
+            end
+        end
+        if incoming > 0 then
+            batch[#batch + 1] = { id = e.it.id, dmg = incoming }
         end
     end
     return batch

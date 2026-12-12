@@ -149,6 +149,66 @@ function nearestItemDistance()
     return world.nearestItemDistance()
 end
 
+-- Built defences shield what stands behind them from explosions. GTA's own blast damage ignores walls (CWorld::
+-- TriggerExplosion only measures distance), so the clients take the damage it deals and scale it: blastShare(x, y, z)
+-- is the share of the latest explosion near that point that gets there, 1 when there was none. A charge from the
+-- explosives resource is announced first with its item damage (blastAnnounced); each defence on the line from the
+-- blast to the point takes up to its hitpoints of it, as explosives' spreadDamage charges them, and what is left over
+-- goes on. Any other explosion (a vehicle blowing up) breaks no defence, so any defence stops it.
+-- Callers: vehicles/client/blasts.lua (onClientVehicleDamage), weapons/client/damage.lua (onClientPlayerDamage).
+local blastShareAt
+do
+    local KEEP_MS = 1000 -- GTA deals a blast's damage in its frame; peds get it queued, a little later
+    local RADIUS = 25 -- the largest GTA explosion (a boat's or an aircraft's)
+    local MATCH_M, ANNOUNCE_MS = 3, 3000
+    local announced = {} -- { x, y, z, power, at }
+    local blasts = {} -- { x, y, z, power, at }, newest last
+
+    addEventHandler("blastAnnounced", root, function(x, y, z, power)
+        announced[#announced + 1] = { x = x, y = y, z = z, power = tonumber(power) or 0, at = getTickCount() }
+    end)
+
+    addEventHandler("onClientExplosion", root, function(x, y, z)
+        local now, power = getTickCount(), 0
+        for n = #announced, 1, -1 do
+            local a = announced[n]
+            if now - a.at > ANNOUNCE_MS then
+                table.remove(announced, n)
+            elseif getDistanceBetweenPoints3D(x, y, z, a.x, a.y, a.z) <= MATCH_M then
+                power = a.power
+                table.remove(announced, n)
+                break
+            end
+        end
+        for n = #blasts, 1, -1 do
+            if now - blasts[n].at > KEEP_MS then
+                table.remove(blasts, n)
+            end
+        end
+        blasts[#blasts + 1] = { x = x, y = y, z = z + 0.3, power = power, at = now }
+    end)
+
+    blastShareAt = function(tx, ty, tz)
+        local now = getTickCount()
+        for n = #blasts, 1, -1 do
+            local b = blasts[n]
+            if now - b.at <= KEEP_MS and getDistanceBetweenPoints3D(tx, ty, tz, b.x, b.y, b.z) <= RADIUS then
+                -- cast from the point back to the blast: a charge set against a wall sits inside or on it, and a
+                -- ray starting there would never meet the wall's face
+                if b.power <= 0 then
+                    return world.blastPowerLeft(tx, ty, tz, b.x, b.y, b.z, 1) > 0 and 1 or 0
+                end
+                return world.blastPowerLeft(tx, ty, tz, b.x, b.y, b.z, b.power) / b.power
+            end
+        end
+        return 1
+    end
+end
+
+function blastShare(tx, ty, tz)
+    return blastShareAt(tx, ty, tz)
+end
+
 -- the machine within reach (#145): the hud's F taps to open it and holds for its menu
 -- the objects of the world items of a type on this client, { [item id] = object } (vehicles: Welders and their torch)
 function worldObjectsOfType(uname)
