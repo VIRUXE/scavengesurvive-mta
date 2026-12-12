@@ -315,31 +315,6 @@ def plan_box(axis, c0, c1, l0, l1, z0, z1):
     return ((c0, l0, z0), (c1, l1, z1)) if axis == "x" else ((l0, c0, z0), (l1, c1, z1))
 
 
-def solid(axis, c0, c1, l0, l1, z0, z1, material, col=True):
-    lo, hi = plan_box(axis, c0, c1, l0, l1, z0, z1)
-    s.box(lo, hi, material, light="out", scale=1.0)
-    if col:
-        s.col_box(lo, hi)
-
-
-def prism(p0, p1, half, material):
-    """A square bar from p0 to p1 (a sloped handrail), its four long faces wound outward."""
-    p0, p1 = Vector(p0), Vector(p1)
-    d = (p1 - p0).normalized()
-    side = d.cross(Vector((0, 0, 1)))
-    side = side.normalized() if side.length > 1e-6 else Vector((1, 0, 0))
-    up = side.cross(d).normalized()
-    ring = [side * half + up * half, -side * half + up * half, -side * half - up * half, side * half - up * half]
-    for i in range(4):
-        j = (i + 1) % 4
-        q = [p0 + ring[i], p1 + ring[i], p1 + ring[j], p0 + ring[j]]
-        mid = sum(q, Vector()) / 4
-        axis_pt = p0 + d * (mid - p0).dot(d)
-        if (q[1] - q[0]).cross(q[2] - q[1]).dot(mid - axis_pt) < 0:
-            q.reverse()
-        s.face(q, material, light="out", scale=1.0)
-
-
 def open_rail(axis, face, l0, l1, z0, z1):
     """A gap l0..l1 in the gallery rail standing against `face`: its faces there cut away, its ends capped, its
     collision box split."""
@@ -384,73 +359,130 @@ def open_rail(axis, face, l0, l1, z0, z1):
     return len(dead), len(split)
 
 
-concrete, metal, tread_mat = s.mat(STEP), s.mat(METAL), s.mat(TREAD_TEX)
+concrete, metal, tread_mat, plaster = (s.mat(name) for name in (STEP, METAL, TREAD_TEX, PLASTER))
+CURB = 0.11
+RUN = (RISERS - 1) * TREAD
+SLAB = 0.32
 
 
-def step(axis, way, c0, c1, l0, l1, z0, z1):
-    """One step: a concrete box, its tread and riser in step_64HV (the tread's worn top over the riser's stains)."""
-    lo, hi = plan_box(axis, c0, c1, l0, l1, z0, z1)
-    riser = ("+" if way < 0 else "-") + ("y" if axis == "x" else "x")
-    s.box(lo, hi, concrete, light="out", scale=1.0, skip=("+z", riser))
-    s.col_box(lo, hi)
-    (x0, y0, _), (x1, y1, _) = lo, hi
-    w = abs(c1 - c0)
-    s.face([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], tread_mat, light="out",
-           uvs=[(0, NOSING), (w, NOSING), (w, 1.0), (0, 1.0)] if axis == "y" else [(0, NOSING), (0, 1.0), (w, 1.0), (w, NOSING)])
-    quads = {
-        "+x": [(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)],
-        "-x": [(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)],
-        "+y": [(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)],
-        "-y": [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)],
-    }
-    top = z1 - min(z1 - z0, 0.2)  # the riser's stained band, the step's own height above the box under it
-    q = quads[riser]
-    q = [(v[0], v[1], top if v[2] == z0 else v[2]) for v in q]
-    s.face(q, tread_mat, light="out", uvs=[(0, 0.0), (w, 0.0), (w, NOSING), (0, NOSING)])
+def flight(axis, face, width, start, way, leg):
+    """Local coordinates run uphill, across from the gallery, and up. Mirror the winding on the south block."""
+    low, high = LEVELS[leg:leg + 2]
+    rise = (high - low) / RISERS
+    end = RUN + LANDING
+    outer = width - CURB
+    slope = rise / TREAD
+    west = axis == "x"
+
+    def point(r, c, z):
+        along = start + way * r
+        return (face + c, along, z) if west else (along, face + c, z)
+
+    def collision(r0, r1, c0, c1, z0, z1):
+        s.col_box(*plan_box(axis, face + c0, face + c1, start + way * r0, start + way * r1, z0, z1))
+
+    def panel(quad, material, uv=None, tone=1.0):
+        # The west gallery is in sun, the south one in shade. Bake the same difference into the new masonry,
+        # with a darker foot and soffit. Tint the zinc to echo the green enamel on the motel doors.
+        if west != (way < 0):
+            quad = quad[::-1]
+            if uv:
+                uv = uv[::-1]
+        f = s.face([point(*p) for p in quad], material, uvs=uv, scale=1.6 if material == concrete else 0.85)
+        nx, ny, nz = f.normal
+        day = (112 if west else 55) + 35 * nx - 5 * ny
+        if nz > 0.5:
+            day = 126 if west else 92
+        elif nz < -0.5:
+            day = 31
+        night = 77 if west else 83
+        tint = (0.32, 0.52, 0.48) if material == metal else (1.0, 0.99, 0.96)
+        for loop, (_, c, z) in zip(f.loops, quad):
+            shade = tone * (0.55 + 0.45 * min(1, (z - LEVELS[0]) / 0.85)) * (0.76 + 0.24 * max(0, c) / width)
+            loop[s.day] = (*[day * k * shade / 255 for k in tint], 1)
+            loop[s.night] = (*[night * k * shade * warm / 255 for k, warm in zip(tint, (1, 0.96, 0.79))], 1)
+
+    def beam(r0, r1, c0, c1, z0, z1, material, pitch=0, tone=1.0, skip=()):
+        """A rectangular section with vertical ends. Pitch both edges equally for the raking rails and stringers."""
+        dz = (r1 - r0) * pitch
+        a, b, c, d = (r0, c0, z0), (r1, c0, z0 + dz), (r1, c1, z0 + dz), (r0, c1, z0)
+        e, f, g, h = (r0, c0, z1), (r1, c0, z1 + dz), (r1, c1, z1 + dz), (r0, c1, z1)
+        for side, q in (("top", [e, f, g, h]), ("bottom", [d, c, b, a]), ("front", [a, e, h, d]),
+                        ("back", [b, c, g, f]), ("inside", [a, b, f, e]), ("outside", [d, h, g, c])):
+            if side not in skip:
+                panel(q, material, tone=tone)
+
+    def plaster_wall(near, far, c, top0, top1):
+        # Keep the plaster's dark painted border out of the field, including on the sloping panels.
+        q = [(near, c, low), (near, c, top0), (far, c, top1), (far, c, low)]
+        if c == 0:
+            q.reverse()
+        panel(q, plaster, [(r / 2, 0.04 + (z - low) / 3.2) for r, _, z in q], tone=0.85)
+
+    open_rail(axis, face, start + way * RUN, start + way * end, *GALLERY[leg])
+    # A continuous cast flight. Only the walking surface has teeth. The upper flight has a single flat soffit.
+    base = low + rise - SLAB if leg else low
+    underside = high - SLAB if leg else low
+    for i in range(RISERS):
+        r = i * TREAD
+        z = low + (i + 1) * rise
+        panel([(r, CURB, z - rise), (r, CURB, z), (r, outer, z), (r, outer, z - rise)], tread_mat,
+              [(0.5, 0), (0.5, NOSING), (1.5, NOSING), (1.5, 0)], tone=0.86)
+        if i < RISERS - 1:
+            panel([(r, CURB, z), (r + TREAD, CURB, z), (r + TREAD, outer, z), (r, outer, z)], tread_mat,
+                  [(0.5, NOSING), (0.5, 1), (1.5, 1), (1.5, NOSING)])
+            collision(r, r + TREAD, 0, width, z - SLAB if leg else low, z)
+            collision(r, r + TREAD, outer, width, z, z + 0.98)
+    if leg:
+        panel([(0, width, base), (RUN, width, underside), (RUN, 0, underside), (0, 0, base)], concrete)
+    else:
+        for c in (0, width):
+            plaster_wall(0, RUN, c, low + 0.04, high - rise + 0.04)
+            plaster_wall(RUN, end, c, high - rise + 0.04, high - rise + 0.04)
+        beam(-0.012, end + 0.012, -0.012, width + 0.012, low, low + 0.13, concrete, tone=0.61, skip=("bottom",))
+
+    # Edge beams close both sides of the stair and carry the handrail. The inner one ends at the gallery opening.
+    for c in (0, outer):
+        beam(0, RUN, c, c + CURB, base if leg else low + 0.04, low + rise + 0.04, concrete,
+             pitch=slope, skip=("bottom", "back") if c else ("bottom",))
+    # Only the deck bridges the gap through the gallery parapet.
+    edge = underside if leg else high - rise + 0.04
+    beam(RUN, end, 0, width, underside, high, concrete, skip=("front", "outside", "inside", "top"))
+    beam(RUN, end, -RAIL, 0, edge, high, concrete, skip=("outside", "top"))
+    panel([(RUN, -RAIL, high), (end, -RAIL, high), (end, outer, high), (RUN, outer, high)], concrete)
+    collision(RUN, end, 0, width, underside, high)
+    collision(RUN, end, -RAIL, 0, edge, high)
+    panel([(RUN, width, edge), (RUN, width, high), (end, width, high), (end, width, edge)], concrete)
+    beam(RUN, end, outer, width, high, high + 0.04, concrete, skip=("front", "bottom") if leg else ("front", "bottom", "back"))
+    # A single broad pier with a capital and foot supports the cantilevered landing, leaving the passage clear.
+    if leg:
+        for w, z0, z1, tone in ((0.43, LEVELS[0], LEVELS[0] + 0.26, 0.75),
+                               (0.32, LEVELS[0] + 0.26, underside - 0.23, 0.85),
+                               (0.48, underside - 0.23, underside, 0.65)):
+            mid = RUN + LANDING / 2
+            beam(mid - w, mid + w, 0.72 - w, 0.72 + w, z0, z1, concrete, tone=tone)
+            collision(mid - w, mid + w, 0.72 - w, 0.72 + w, z0, z1)
+
+    # The handrail and intermediate rail meet flush at each change of pitch. Return both into the top gallery.
+    pc = width - CURB / 2
+    for h, half in ((0.53, 0.019), (0.98, 0.034)):
+        beam(0, RUN, pc - half, pc + half, low + rise + h - half, low + rise + h + half, metal,
+             pitch=slope, skip=("back",))
+        beam(RUN, end, pc - half, pc + half, high + h - half, high + h + half, metal, skip=("front",))
+        if leg:
+            beam(end - 2 * half, end, -0.01, pc - half, high + h - half, high + h + half, metal, skip=("outside",))
+    for r in (0.035, RUN / 3, 2 * RUN / 3, RUN, end - 0.035):
+        z = min(high, low + rise + r * slope)
+        beam(r - 0.031, r + 0.031, pc - 0.031, pc + 0.031, z, z + 0.98, metal, skip=("bottom", "top"))
+    collision(RUN, end, outer, width, high, high + 0.98)
+    if leg:
+        beam(end - 0.066, end - 0.004, 0.02, 0.082, high, high + 0.98, metal, skip=("bottom", "top"))
+        collision(end - 0.07, end, -RAIL, width, high, high + 0.98)
 
 
 for axis, face, width, start, way in STAIRS:
-    t = start
-    outer = face + width  # the flight's courtyard edge
     for leg in (0, 1):
-        z_lo, z_hi = LEVELS[leg], LEVELS[leg + 1]
-        rise = (z_hi - z_lo) / RISERS
-        rail_pts = []
-        for i in range(RISERS - 1):
-            l0, l1 = t + way * i * TREAD, t + way * (i + 1) * TREAD
-            top = z_lo + (i + 1) * rise
-            step(axis, way, face, outer, l0, l1, LEVELS[0] if leg == 0 else top - 0.32, top)
-            if i in (0, RISERS - 2) or i % 5 == 2:  # handrail posts
-                pc = outer - 0.06
-                lo, hi = plan_box(axis, pc - 0.025, pc + 0.025, (l0 + l1) / 2 - 0.025, (l0 + l1) / 2 + 0.025, top, top + 0.95)
-                s.box(lo, hi, metal, light="out")
-            rail_pts.append(((l0 + l1) / 2, top + 0.95))
-        end = t + way * (RISERS - 1) * TREAD
-        land = end + way * LANDING
-        # the landing reaches back over the rail's footprint to the gallery's edge
-        solid(axis, face - RAIL, outer, end, land, LEVELS[0] if leg == 0 else z_hi - 0.32, z_hi, concrete)
-        open_rail(axis, face, end, land, GALLERY[leg][0], GALLERY[leg][1])
-        pc = outer - 0.06
-        (la, za), (lb, zb) = rail_pts[0], rail_pts[-1]
-        prism(plan_box(axis, pc, pc, la, la, za, za)[0], plan_box(axis, pc, pc, lb, lb, zb, zb)[0], 0.025, metal)
-        # along the landing's courtyard edge, and across its far end on the top landing
-        lo, hi = plan_box(axis, pc - 0.025, pc + 0.025, end, land, z_hi + 0.92, z_hi + 0.97)
-        s.box(lo, hi, metal, light="out")
-        for lp in (end, land):
-            lo, hi = plan_box(axis, pc - 0.025, pc + 0.025, lp - 0.025, lp + 0.025, z_hi, z_hi + 0.95)
-            s.box(lo, hi, metal, light="out")
-        if leg == 1:
-            lo, hi = plan_box(axis, face - RAIL, outer, land - way * 0.05, land, z_hi + 0.92, z_hi + 0.97)
-            s.box(lo, hi, metal, light="out")
-            s.col_box(*plan_box(axis, face - RAIL, outer, land - way * 0.05, land, z_hi, z_hi + 0.97))
-            # columns under the upper landing and the middle of the upper flight
-            for cl in (end + way * 0.2, land - way * 0.2, t + way * (RISERS // 2) * TREAD):
-                for cc in (face + 0.2, outer - 0.2):
-                    zt = z_hi - 0.32 if cl != t + way * (RISERS // 2) * TREAD else z_lo + (RISERS // 2) * rise - 0.32
-                    solid(axis, cc - 0.12, cc + 0.12, cl - 0.12, cl + 0.12, LEVELS[0], zt, concrete)
-        # the flight's courtyard side, under the handrail: a kerb of collision so no one walks off the edge
-        s.col_box(*plan_box(axis, outer - 0.05, outer, t, end, z_lo, z_hi + 0.9))
-        t = land
+        flight(axis, face, width, start + way * leg * (RUN + LANDING), way, leg)
 print("tamomotel1: stairs built")
 
 # ---- collision ------------------------------------------------------------------------------------------------
@@ -480,6 +512,7 @@ for r in rooms:
 if "--no-render" not in args():
     only = [a for a in args() if not a.startswith("--")]
     views = (
+        ("court_stairs", (4.0, 6.0, -2.3), (-12.0, -14.0, -2.0), 18, 0),
         ("court_west", (8.0, 0.0, -2.5), (-19.0, 0.0, -2.0), 20, 0),
         ("court_south", (0.0, 6.0, -2.5), (0.0, -19.0, -1.5), 20, 0),
         ("court_north", (0.0, -6.0, -2.5), (0.0, 19.0, -2.5), 20, 0),
