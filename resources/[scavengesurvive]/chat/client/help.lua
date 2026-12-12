@@ -2,7 +2,7 @@
 -- (or a table for the keys and the commands), Back / Next to read it like a booklet. MTA's client core owns a
 -- console command called "help" and runs it before any script sees the line, so /help typed in the chat never
 -- reaches the server: onClientCoreCommand opens the window instead. The server's /help (console, rcon) sends
--- helpOpened. Content and texts live in shared/logic/help.lua.
+-- helpOpened. F1 opens and closes it as well. Content and texts live in shared/logic/help.lua.
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 local function loadFile(path, chunkName)
     local f = fileOpen(path, true)
@@ -281,6 +281,15 @@ addEventHandler("onClientCoreCommand", root, function(command)
     if command == "help" then
         toggle()
     end
+end)
+
+-- F1 opens and closes the window. A raw key, not a bind: the open window sets "no_binds", and F1 has to close it too.
+addEventHandler("onClientKey", root, function(key, press)
+    if key ~= "f1" or not press or isMTAWindowActive() or isMainMenuActive() then
+        return
+    end
+    cancelEvent()
+    toggle()
 end)
 
 addEventHandler("helpOpened", localPlayer, function()

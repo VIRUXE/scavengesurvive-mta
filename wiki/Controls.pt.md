@@ -51,6 +51,7 @@ As teclas abaixo são as predefinidas. As teclas dos itens (`F`, `N`, `Y`, `I`, 
 |:--|:--|:--|
 | Chat | `T` | A tecla de chat do MTA; ver [Chat](Chat) e [Comandos](Commands). |
 | Voz | A tecla de premir para falar do MTA | Ouve-se a 40 m e pelo público do teu modo de chat, ver [Chat](Chat). |
+| Ajuda | `F1` | Abre e fecha a janela de ajuda, tal como `/help`. Ver [Comandos](Commands). |
 | Diálogos | `Enter` / `Escape` | O botão da esquerda e o da direita de qualquer lista ou caixa de mensagem; `Escape` também fecha o painel do rádio. Ver [HUD](HUD). |
 
 ## Reatribuir teclas {#rebinding}

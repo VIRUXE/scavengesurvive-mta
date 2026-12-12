@@ -46,7 +46,7 @@ See [Chat](Chat) and [Radio](Radio).
 
 | Command | What it does |
 |:--|:--|
-| `/help` | Opens the help window. |
+| `/help` | Opens the help window (`F1` opens and closes it too). |
 | `/rules` | Shows the server rules. |
 | `/admins` | Lists the staff and who is online. |
 | `/motd` | Shows the message of the day. |

@@ -42,7 +42,7 @@ Vê [Chat](Chat) e [Rádio](Radio).
 ## Informação {#information}
 | Comando | O que faz |
 |:--|:--|
-| `/help` | Abre a janela de ajuda. |
+| `/help` | Abre a janela de ajuda (o `F1` também a abre e fecha). |
 | `/rules` | Mostra as regras do servidor. |
 | `/admins` | Lista o staff e quem está online. |
 | `/motd` | Mostra a mensagem do dia. |
