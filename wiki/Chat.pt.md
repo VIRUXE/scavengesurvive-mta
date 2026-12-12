@@ -8,7 +8,7 @@ O chat é uma pilha de tiras de papel no canto superior esquerdo, uma por linha,
 
 - **Ler.** Uma linha nova traz a pilha de volta; ao fim de cerca de 14 segundos sem nada de novo é arrumada, e regressa com a linha seguinte ou quando prémes `T`.
 - **Escrever.** `T` abre uma tira para escreveres, com tudo o que foi dito antes por cima (a roda do rato recua pelas últimas 120 linhas). `Enter` envia, `Escape` arruma. Enquanto está aberta nenhuma tecla chega ao jogo. As setas para cima e para baixo trazem de volta o que enviaste antes.
-- **Para onde vai.** Os separadores por baixo da tira são os modos: Perto, Todos, a frequência do teu rádio e, para a staff, Staff. `Tab` passa ao seguinte, um clique escolhe um.
+- **Para onde vai.** Os separadores por baixo da tira são os modos: Perto, Todos, a frequência do teu rádio (só com um rádio ligado, ou enquanto ainda estás no modo rádio) e, para a staff, Staff. `Tab` passa ao seguinte, um clique escolhe um.
 - **Comandos.** Escreve `/` e os comandos que podes usar aparecem listados com o que cada um faz, e a lista aperta à medida que escreves; `Tab` ou `Enter` escolhe um. Um comando que precisa de alguma coisa mostra então uma caixa com nome para cada coisa que recebe (um jogador, uma frequência, um motivo), diz para que serve a caixa e oferece as escolhas que existem: os jogadores online pelo nome da conta, ou as palavras que o comando aceita numa fila de botões (clica num, ou percorre-os com as setas e escolhe com `Tab` ou `Enter`). `Espaço` ou `Tab` passa à caixa seguinte, `Backspace` numa caixa vazia volta atrás. A staff vê também os seus comandos, só os que o seu nível e o serviço permitem.
 - **Outras línguas.** Uma linha escrita noutra língua recebe a tradução por baixo um instante depois, com o nome da língua de origem, escrito na tua língua.
 - **Teclado.** Acentos, teclas mortas e outros alfabetos escrevem-se como em qualquer campo de texto, e `Ctrl+V` cola. Os métodos de introdução que compõem caracteres numa janela flutuante (chinês, japonês) não funcionam no navegador do MTA.
@@ -39,7 +39,7 @@ Escrever só o comando muda o teu modo (`You turn your radio on to the global fr
 A voz com carregar-para-falar (a tecla de voz do MTA, definida nas definições do MTA) segue as mesmas regras: os jogadores a menos de 40 m ouvem-te sempre, e em modo global ou rádio os jogadores que leriam o teu texto também te ouvem. Enquanto estás silenciado, ninguém te ouve e o jogo diz-to uma vez.
 
 ## Linhas do servidor {#lines-from-the-server}
-- Quando entras, lês a linha laranja de direitos de autor e, se a staff definiu uma, `MoTD: ...` (`/motd` repete-a); todos leem `Name has joined`.
+- Quando entras, lês a linha laranja de direitos de autor e, se a staff definiu uma, a mensagem do dia num cartão próprio no topo do chat, carimbado `Mensagem do dia` (`/motd` mostra-a de novo); todos leem `Name has joined`.
 - De 5 em 5 minutos uma dica ` >  ` a azul ensina uma coisa sobre o jogo, na tua língua e com as teclas que tens atribuídas; 32 dicas vão alternando. `/tooltips` desliga-as junto com as dicas de ajuda ([HUD](HUD)).
 - As tiras de margem pontilhada, em letra simples, são o servidor a falar contigo: avisos, mensagens da staff, respostas a comandos. Âmbar é um aviso, vermelho uma recusa ou um dano.
 - As linhas do próprio MTA (a ligação, uma mudança de nick) ficam só na consola `F8`.

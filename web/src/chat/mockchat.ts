@@ -1,10 +1,11 @@
 // The conversation the preview plays: every kind of line the chat carries today (nearby, everyone, radio with a weak
-// signal, staff, /me, Discord, translations, the game's own notices, tips, refusals).
+// signal, staff, /me, Discord, translations, the message of the day, the game's own notices, tips, refusals).
 import type { Command, Line } from "./types";
 
 type Draft = Omit<Line, "id" | "time"> & { wait: number; trAfter?: boolean };
 
 export const SCRIPT: Draft[] = [
+  { wait: 400, kind: "motd", text: "Double loot weekend until Sunday night. Report cheaters with /report, not in global." },
   { wait: 600, kind: "notice", text: "Recent chat from everyone:" },
   { wait: 300, kind: "global", name: "Kaija", text: "anyone near Blueberry? trading 9mm for a spanner" },
   { wait: 1400, kind: "notice", text: "Dmitri_K has joined (Русский)" },

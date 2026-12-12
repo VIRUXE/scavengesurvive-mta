@@ -873,8 +873,19 @@ playerCommand("pos", function(p)
     outputChatBox(" >  " .. lang.formatFor(p, "Position: #33CCFF%.2f, %.2f, %.2f", x, y, z), p, 255, 255, 0, true)
 end)
 
+-- The MoTD as data: the web chat shows it as a slip of its own (client/webchat.lua). Nothing when none is set,
+-- unless asked for with /motd.
+local function sendMotd(p, asked)
+    local motd = exports.staff:getMotd()
+    if type(motd) == "string" and motd ~= "" then
+        triggerClientEvent(p, "chatMotdSent", p, motd)
+    elseif asked then
+        outputChatBox(" >  " .. lang.textFor(p, "There is no message of the day."), p, 255, 255, 0, true)
+    end
+end
+
 playerCommand("motd", function(p)
-    outputChatBox(" >  MoTD: #33CCFF" .. exports.staff:getMotd(), p, 255, 255, 0, true)
+    sendMotd(p, true)
 end)
 
 -- Rotating tips (upstream server/info-message.pwn, which sent infomessage/messages to everyone every
@@ -909,10 +920,19 @@ local function startTips()
     end)
 end
 
-addEventHandler("onPlayerJoin", root, function()
-    for _, line in ipairs(logic.joinLines(getPlayerName(source), exports.staff:getMotd())) do
+-- The welcome lines (copyright, MoTD) wait for the client to start this resource: printed at onPlayerJoin they
+-- reached only MTA's own chat box, which the web chat hides once it is up. Once per connection: players already
+-- here when the resource (re)starts are not greeted again.
+local greeted = {}
+addEventHandler("onPlayerResourceStart", root, function(res)
+    if res ~= getThisResource() or greeted[source] then
+        return
+    end
+    greeted[source] = true
+    for _, line in ipairs(logic.joinLines()) do
         outputChatBox(line.text, source, line.r, line.g, line.b, true)
     end
+    sendMotd(source, false)
 end)
 
 -- The "has joined" line for everyone, in each reader's language, with the joiner's language after it.
@@ -941,12 +961,14 @@ addEventHandler("onPlayerQuit", root, function()
     voiceStopped(source)
     forgetMembers(source)
     state[source] = nil
+    greeted[source] = nil
 end)
 
 addEventHandler("onResourceStart", resourceRoot, function()
     ready = db.connect("chat")
     startTips()
     for _, p in ipairs(getElementsByType("player")) do
+        greeted[p] = true
         setPlayerVoiceBroadcastTo(p, root) -- a list the stopped resource left empty would keep them unheard
         local charId = exports.character:getCharacterId(p)
         if charId then

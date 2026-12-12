@@ -159,15 +159,16 @@ function chat.pushHistory(list, line)
     end
 end
 
--- { text, r, g, b } in send order for the joiner; the MoTD line only when one is set.
-function chat.joinLines(_, motd)
-    local lines = {
+-- { text, r, g, b } in send order for the joiner (the MoTD follows as chatMotdSent, its own slip in the web chat).
+function chat.joinLines()
+    return {
         { text = chat.COPYRIGHT, r = 255, g = 170, b = 0 },
     }
-    if type(motd) == "string" and motd ~= "" then
-        lines[#lines + 1] = { text = " >  MoTD: #33CCFF" .. motd, r = 255, g = 255, b = 0 }
-    end
-    return lines
+end
+
+-- The MoTD as MTA's chat box shows it (the web chat's fallback).
+function chat.motdLine(motd)
+    return " >  MoTD: #33CCFF" .. tostring(motd)
 end
 
 -- Info commands (upstream player/commands.pwn) as ui showInfo specs (CEGUI windows: a table, or coloured

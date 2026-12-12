@@ -365,7 +365,12 @@
   .line.notice.bad p, .line .bad { color: var(--pencil); }
   .line .warn { color: var(--warn-ink); }
   .line .strong { font-weight: 700; }
-  .line.staff .where, .line.discord .where { border: 0.1rem solid currentColor; border-radius: var(--corner); padding: 0.16rem 0.3rem; transform: rotate(-2.5deg); } /* a rubber stamp */
+  /* the message of the day: a card held above the slips, the server's stamp on it, written in a bigger hand */
+  .line.motd { position: relative; flex-direction: column; align-items: stretch; gap: 0.35rem; max-width: 31rem; background: var(--paper-lit); box-shadow: var(--shadow-card); padding: 0.5rem 0.8rem 0.55rem; margin: 0.15rem 0 0.2rem; }
+  .line.motd .where { align-self: flex-start; color: var(--ink); }
+  .line.motd p { font: 600 1.05rem/1.4 var(--hand); }
+  .line.motd time { position: absolute; top: 0.55rem; right: 0.7rem; }
+  .line.staff .where, .line.discord .where, .line.motd .where { border: 0.1rem solid currentColor; border-radius: var(--corner); padding: 0.16rem 0.3rem; transform: rotate(-2.5deg); } /* a rubber stamp */
 
   /* the slip you write on, held above the others */
   .entry { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.55rem; background: var(--paper-lit); border-radius: var(--corner); box-shadow: var(--shadow-card); padding: 0.5rem 0.7rem 0.42rem; margin: 0.35rem 0 0 0.1rem; border-bottom: 0.1rem solid var(--ink-soft); }

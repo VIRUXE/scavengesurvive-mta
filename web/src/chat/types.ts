@@ -3,7 +3,7 @@
 export type Channel = "local" | "global" | "radio" | "staff";
 export type Line = {
   id: number;
-  kind: Channel | "me" | "discord" | "notice"; // me: a /me action nearby; notice: a line no player said (the game, a tip)
+  kind: Channel | "me" | "discord" | "notice" | "motd"; // me: a /me action nearby; notice: a line no player said (the game, a tip); motd: the message of the day
   name?: string;
   where?: string; // how it reached you, translated, in a word: "Near", "All", "107.50", "Staff", "Discord"
   far?: string; // how far away it was said: "8 m"

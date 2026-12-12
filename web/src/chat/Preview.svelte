@@ -38,7 +38,7 @@
 
   const now = () => new Date().toTimeString().slice(0, 5);
   // the mock writes a line's distance or frequency in `where`; the game sends the channel's word and the distance apart
-  const WORD: Record<string, string> = { local: "Near", me: "Near", global: "All", staff: "Staff", discord: "Discord" };
+  const WORD: Record<string, string> = { local: "Near", me: "Near", global: "All", staff: "Staff", discord: "Discord", motd: "Message of the day" };
   function add(l: Omit<Line, "id" | "time">) {
     const near = l.kind === "local" || l.kind === "me";
     const line: Line = { ...l, where: l.kind === "radio" ? l.where : WORD[l.kind], far: near ? l.where : undefined, id: ++seq, time: now() };

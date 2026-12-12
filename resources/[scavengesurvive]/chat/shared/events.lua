@@ -27,6 +27,8 @@ addEvent("chatLineTranslated", true) -- a line's translation for this reader: li
 addEvent("chatCommandsListed", true) -- the slash commands this player can use now, and whether they are staff
 addEvent("chatDiscordMembersSent", true) -- username prefix and up to six matching names
 addEvent("chatCleared", true) -- staff cleared everyone's chat
+addEvent("chatMotdSent", true) -- the message of the day: text (on joining, and /motd)
+addEvent("radioStateChanged", true) -- radio's: the local player's active radio (on, frequency), for the radio tab
 addEvent("radioRefused", true) -- a radio devices.TEXT key and its number (the radio client shows it): /r refused
 -- client-local
 addEvent("uiDialogResponded", false)

@@ -47,6 +47,7 @@ local TEXTS = {
     radioHint = "Say it on your radio",
     staffHint = "Say it to the staff",
     metres = "%d m",
+    motd = "Message of the day",
 }
 local PAGE_TEXTS = { "optional", "Tab" }
 -- lang:end
@@ -76,7 +77,7 @@ local function rect(sw, sh)
     return 0, 0, math.min(sw, WIDTH_REM * u), math.min(sh, HEIGHT_REM * u)
 end
 
--- the frequency of the radio in use, nil without one (radio may be restarting)
+-- the frequency of the radio in use while it is switched on, nil without one or with it off (radio may be restarting)
 local function radioFrequency()
     local res = getResourceFromName("radio")
     if not res or getResourceState(res) ~= "running" then
@@ -85,7 +86,7 @@ local function radioFrequency()
     local ok, st = pcall(function()
         return exports.radio:activeState()
     end)
-    return ok and type(st) == "table" and tonumber(st.freq) or nil
+    return ok and type(st) == "table" and st.on and tonumber(st.freq) or nil
 end
 
 local function channels()
@@ -93,12 +94,16 @@ local function channels()
     local out = {
         { id = "local", label = lang.text(TEXTS.near), hint = lang.text(TEXTS.nearHint) },
         { id = "global", label = lang.text(TEXTS.all), hint = lang.text(TEXTS.allHint) },
-        {
+    }
+    -- the radio tab only while a radio is switched on, or while radio is still the mode (switching a radio off leaves
+    -- the mode alone: the tab stays so the player sees where a line goes and can leave it)
+    if freq or mode == MODE.RADIO then
+        out[#out + 1] = {
             id = "radio",
             label = freq and string.format("%.2f", freq) or lang.text(TEXTS.radio),
             hint = lang.text(TEXTS.radioHint),
-        },
-    }
+        }
+    end
     if isStaff or mode == MODE.ADMIN then -- mode and access arrive in separate events
         out[#out + 1] = { id = "staff", label = lang.text(TEXTS.staff), hint = lang.text(TEXTS.staffHint) }
     end
@@ -273,6 +278,19 @@ addEventHandler("onClientChatMessage", root, function(text, r, g, b)
     end
 end)
 
+-- The message of the day: a slip of its own, stamped, held above the others. MTA's box gets the old line.
+addEventHandler("chatMotdSent", localPlayer, function(text)
+    if type(text) ~= "string" or text == "" then
+        return
+    end
+    local id = nextNoticeId
+    nextNoticeId = nextNoticeId - 1
+    keep({ id = id, kind = "motd", where = lang.text(TEXTS.motd), text = view.plain(text) })
+    if not live then
+        printOld(logic.motdLine(text), { 255, 255, 0 })
+    end
+end)
+
 addEventHandler("chatCleared", root, function()
     lines, spoken = {}, {}
     if live then
@@ -405,6 +423,12 @@ addEventHandler("chatModeChanged", root, function(newMode)
         mode = newMode
         refresh()
     end
+end)
+
+-- the radio switched on or off, or retuned: the tabs follow (a moment later: radio's own handler, which activeState
+-- reads, may run after this one)
+addEventHandler("radioStateChanged", root, function()
+    setTimer(refresh, 50, 1)
 end)
 
 addEventHandler("chatCommandsListed", localPlayer, function(list, staff)
