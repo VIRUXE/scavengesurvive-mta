@@ -1,6 +1,6 @@
 # Inventário
 
-Abre o inventário com `Tab` (reatribuível nas definições de teclas do MTA). É o ecrã onde geres tudo o que carregas.
+Abre o inventário com `Tab` (reatribuível nas definições de teclas do MTA). É o ecrã onde geres tudo o que carregas. Só abre quando o pedes (a tecla, ou ao abrir um contentor): apanhar, guardar ou usar algo não o abre.
 
 ## Disposição {#layout}
 O teu equipamento aparece disposto como o que se apanhou num dia de busca, em cima de uma bancada: cada item é o seu modelo 3D verdadeiro pousado numa superfície, com o nome numa etiqueta de papel. O jogo continua visível ao meio.

@@ -484,7 +484,9 @@ return function(ctx)
                 bag = false,
                 trunk = false,
                 capacity = { inv = { used = 0, size = 0 }, bag = false, trunk = false },
-                refresh = c.how == "viewer" or nil,
+                -- only an opening (the inventory key, a container opened) shows the inventory; the state sent after
+                -- anything else (a pickup, a put-away, a use, a viewer's update) only updates one already up
+                refresh = c.how ~= "opened" or nil,
             }
             local side = c.side
             if side then

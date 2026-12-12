@@ -1,6 +1,6 @@
 # Inventory
 
-Open the inventory with `Tab` (rebindable in MTA's key settings). It is the screen where you manage everything you carry.
+Open the inventory with `Tab` (rebindable in MTA's key settings). It is the screen where you manage everything you carry. It only opens when you ask for it (the key, or opening a container): picking something up, putting it away or using it does not open it.
 
 ## Layout
 
