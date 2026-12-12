@@ -1192,7 +1192,9 @@ return function(ctx)
             killTimer(sess.timer)
         end
         if isElement(viewer) then
-            if sess.started and not sess.dry then
+            -- on a resource stop MTA has already told every client to stop this resource before onResourceStop runs
+            -- (CResource::Stop), so the client half is gone and cleans itself up in its own onClientResourceStop
+            if sess.started and not sess.dry and reason ~= "resource stopped" then
                 triggerClientEvent(viewer, "replaySessionEnded", viewer, sess.id, reason)
             end
             if playerView(sess) then
