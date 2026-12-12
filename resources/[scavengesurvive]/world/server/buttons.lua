@@ -25,9 +25,27 @@ return function(ctx)
     local lastCode = {} -- player -> tick of the last code entered (building's keypad throttle: one per 2 s)
     local hacks = {} -- player -> the hack timer running on their keypad
     local closeTimers = {}
+    -- player -> true once client/buttons.lua has asked for the state (buttonsStateRequested, doorHaulStateRequested):
+    -- a client still downloading world, or whose world is restarting, has no handlers for these events yet
+    local ready = {}
+
+    -- the players to send a world-wide event to: target, or every client whose buttons script runs (nil if none)
+    local function audience(target)
+        if target then
+            return target
+        end
+        local to = {}
+        for p in pairs(ready) do
+            to[#to + 1] = p
+        end
+        return #to > 0 and to or nil
+    end
 
     local function broadcast(target)
-        triggerClientEvent(target or root, "buttonsStateChanged", resourceRoot, reg.states, state)
+        local to = audience(target)
+        if to then
+            triggerClientEvent(to, "buttonsStateChanged", resourceRoot, reg.states, state)
+        end
     end
 
     local function message(player, title, body)
@@ -129,7 +147,10 @@ return function(ctx)
             if not won then
                 value = 1000 + rand(8999)
                 local x, y, z = getElementPosition(player)
-                triggerClientEvent(root, "puzzleSparkShown", resourceRoot, x, y, z - 1.5)
+                local to = audience()
+                if to then
+                    triggerClientEvent(to, "puzzleSparkShown", resourceRoot, x, y, z - 1.5)
+                end
                 exports.character:modifyStat(player, "hp", -area69.HACK_HP)
                 exports.character:knockOutPlayer(player, area69.HACK_KO_MS)
             end
@@ -179,7 +200,10 @@ return function(ctx)
             elseif kind == "view" then
                 triggerClientEvent(player, "buttonViewToggled", player)
             elseif kind == "spark" then
-                triggerClientEvent(root, "puzzleKeypadSparked", resourceRoot)
+                local to = audience()
+                if to then
+                    triggerClientEvent(to, "puzzleKeypadSparked", resourceRoot)
+                end
             end
         end
         if changed then
@@ -210,6 +234,7 @@ return function(ctx)
     end, { rate = 3 })
 
     net.handler("buttonsStateRequested", function(player)
+        ready[player] = true
         broadcast(player)
     end, { rate = 2 })
 
@@ -243,7 +268,7 @@ return function(ctx)
 
     addEventHandler("onPlayerQuit", root, function()
         stopHack(source)
-        keypadAt[source], lastCode[source] = nil, nil
+        keypadAt[source], lastCode[source], ready[source] = nil, nil, nil
     end)
 
     -- Doors hauled on a chain (doors.lua M.HAULED): the door moves while its hauler holds the key, stays where it is
@@ -265,12 +290,16 @@ return function(ctx)
     end
 
     local function sendHaul(h, target)
+        local to = audience(target)
+        if not to then
+            return
+        end
         local m = h.move
         if m then
             local left = math.max(0, m.ms - (getTickCount() - m.start))
-            triggerClientEvent(target or root, "doorHaulMoved", resourceRoot, h.d.id, tNow(h), m.t1, left, m.kind)
+            triggerClientEvent(to, "doorHaulMoved", resourceRoot, h.d.id, tNow(h), m.t1, left, m.kind)
         else
-            triggerClientEvent(target or root, "doorHaulMoved", resourceRoot, h.d.id, h.t, h.t, 0, "stop")
+            triggerClientEvent(to, "doorHaulMoved", resourceRoot, h.d.id, h.t, h.t, 0, "stop")
         end
     end
 
@@ -376,6 +405,7 @@ return function(ctx)
     end, { rate = 8 })
 
     net.handler("doorHaulStateRequested", function(player)
+        ready[player] = true
         for _, h in pairs(hauled) do
             sendHaul(h, player)
         end
