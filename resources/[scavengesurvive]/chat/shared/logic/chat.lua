@@ -61,20 +61,25 @@ function chat.flood(st, nowMs)
     return false
 end
 
--- Upstream TruncateChatMessage: a line over 128 characters continues on a second line, split at a space.
+-- Prefer a nearby space. A long word continues on the next line without losing a byte or splitting UTF-8.
 function chat.split(text)
     text = tostring(text or "")
     if #text <= chat.MAX_LINE then
         return text, nil
     end
-    local cut = chat.MAX_LINE
     for i = chat.MAX_LINE, chat.MAX_LINE - 40, -1 do
         if text:sub(i, i) == " " then
-            cut = i
-            break
+            return text:sub(1, i - 1), text:sub(i + 1)
         end
     end
-    return text:sub(1, cut - 1 > 0 and cut - 1 or cut), text:sub(cut + 1)
+    local cut = chat.MAX_LINE
+    while cut > 0 and text:byte(cut + 1) >= 0x80 and text:byte(cut + 1) < 0xC0 do
+        cut = cut - 1
+    end
+    if cut == 0 then
+        cut = chat.MAX_LINE -- malformed input must still make progress
+    end
+    return text:sub(1, cut), text:sub(cut + 1)
 end
 
 -- The line as MTA's own chat box shows it (a client whose web chat is not running). mode 3 (admin) takes the

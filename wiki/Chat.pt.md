@@ -15,7 +15,7 @@ O chat é uma pilha de tiras de papel no canto superior esquerdo, uma por linha,
 - **Sem o chat web.** Se o navegador do jogo não arrancar no teu computador, a caixa de chat do próprio MTA mantém-se e mostra as mesmas linhas em texto.
 
 ## Modos {#modes}
-Escreve `@` e o início do nome de uma conta online. Usa as setas para escolher o nome e Tab para o inserir. O nome fica na mensagem como texto simples e não envia notificações no Discord.
+Escreve `@` e parte de um nome. No chat global, a lista inclui jogadores online e membros do Discord. Usa as setas e Tab para escolher uma linha. **MTA** insere `@nome` como texto simples. **Discord** insere `@discord:nome` e pode notificar esse membro quando enviares a mensagem. Nos outros canais só aparecem jogadores.
 
 | Modo | Comandos | Quem lê | Aspeto |
 |:--|:--|:--|:--|

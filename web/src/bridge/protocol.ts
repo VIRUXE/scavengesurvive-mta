@@ -16,6 +16,7 @@ export type ToPage =
   | { t: "event"; screen: "chat"; name: "translated"; data: { id: number; text: string; from: string } } // a line's translation
   | { t: "event"; screen: "chat"; name: "cleared"; data: object } // staff cleared the chat
   // the player pressed the chat key (on) or Lua took the keyboard back; players: who a player box offers
+  | { t: "event"; screen: "chat"; name: "members"; data: { query: string; names: string[] } }
   | { t: "event"; screen: "chat"; name: "input"; data: { on: boolean; players?: string[] } }
   | { t: "open"; screen: "inventory"; data: InventoryView } // show the screen (again: replaces what it shows)
   | { t: "update"; screen: "inventory"; data: InventoryView } // same payload, the screen is already open
@@ -29,6 +30,7 @@ export type ToPage =
 export type FromPage =
   | { t: "action"; screen: "chat"; action: "send"; args: { text: string } } // a line or a "/command with its arguments"
   | { t: "action"; screen: "chat"; action: "channel"; args: { id: string } } // write to this channel from now on
+  | { t: "action"; screen: "chat"; action: "members"; args: { query: string } }
   | { t: "action"; screen: "chat"; action: "closed"; args: object } // the player is done typing (sent, or Escape)
   | { t: "ready"; agent: string; reducedMotion?: boolean } // the page loaded; agent = navigator.userAgent; reducedMotion: the player's system asks for less motion
   | { t: "action"; screen: "inventory"; action: "move"; args: { key: string; to: string } } // drag an item into a box (box id)

@@ -128,12 +128,23 @@ function sendBugForum(packet, payload)
     return true
 end
 
-addEventHandler("globalChatSent", root, function(text)
+addEventHandler("discordMembersQueried", root, function(request, query)
+    local res = bridge()
+    if res then
+        call(res, "send", "chat.members.lookup", { request = request, query = query })
+    else
+        triggerEvent("discordMembersReturned", root, request, {})
+    end
+end)
+
+addEventHandler("globalChatSent", root, function(text, original)
     local res = bridge()
     if res and getElementType(source) == "player" then
         call(res, "send", "chat.message.text", {
             author = logic.strip(getPlayerName(source)),
             text = logic.strip(text),
+            -- Only mentions the player explicitly typed can ping. Translation and colour stripping can change text.
+            original = type(original) == "string" and original or "",
         })
     end
 end)
@@ -197,6 +208,12 @@ end)
 -- a member opened on Discord)
 local BUG_ANSWERS = { ["bug.posted"] = true, ["bug.reply"] = true, ["bug.tagged"] = true, ["bug.opened"] = true }
 addEventHandler("onDiscordPacket", root, function(packet, payload)
+    if packet == "chat.members.results" and type(payload) == "table" then
+        if type(payload.request) == "string" and type(payload.names) == "table" then
+            triggerEvent("discordMembersReturned", root, payload.request, payload.names)
+        end
+        return
+    end
     if BUG_ANSWERS[packet] and type(payload) == "table" then
         return triggerEvent("discordBugPacketReceived", root, packet, payload)
     end

@@ -1,0 +1,26 @@
+--- a/library/handler/ChatMessageHandler.js
++++ b/library/handler/ChatMessageHandler.js
+@@ -3,4 +3,5 @@
+ const Handler = require("./Handler");
++const ChatMentions = require("../ChatMentions");
+
+ class ChatMessageHandler extends Handler {
+     constructor() {
+@@ -7,2 +8,3 @@
+         super();
++        this.types.add("chat.members.lookup");
+         this.types.add("chat.message.text");
+@@ -26,2 +28,4 @@
+     execute(bot, session, type, payload) {
++        if (type === "chat.members.lookup")
++            return ChatMentions.lookup(bot, session, payload);
+         if (type != "spawn.post" && !payload.text && !payload.item)
+@@ -87,4 +91,8 @@
+         if (type == "chat.message.text") {
+             if (!author)
+                 return;
++            if (!payload.channel && !payload.staff && typeof payload.original === "string") {
++                return ChatMentions.send(bot, payload, value => this.escape(value))
++                    .catch(error => console.error("Discord chat send failed:", error.message));
++            }
+             this.send(bot, payload, `**${author}:** ${text}`).catch(() => console.error("bot.sendMessage error @ ChatMessageHandler.js#23"));

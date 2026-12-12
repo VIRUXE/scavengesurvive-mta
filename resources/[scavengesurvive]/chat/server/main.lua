@@ -59,6 +59,16 @@ local function get(p)
     return st
 end
 
+-- Only the newest Discord completion per player can still be useful. No player identifier crosses the bridge.
+local memberSeq, memberRequests = 0, {}
+local function forgetMembers(p)
+    local st = state[p]
+    if st and st.members then
+        memberRequests[st.members.id] = nil
+        st.members = nil
+    end
+end
+
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 -- a window's labels in p's language (chat.lua's tr argument)
 local function trFor(p)
@@ -118,6 +128,9 @@ local function radioGate(p, why, silent)
 end
 
 local function setMode(p, mode, announce)
+    if not logic.isMode(mode) then
+        return false
+    end
     local st = get(p)
     if mode == MODE.ADMIN and staffLevel(p) < 1 then
         return false
@@ -132,6 +145,9 @@ local function setMode(p, mode, announce)
     end
     if st.mode ~= MODE.LOCAL and mode == MODE.LOCAL then
         st.oldMode = st.mode
+    end
+    if mode ~= MODE.GLOBAL then
+        forgetMembers(p)
     end
     st.mode = mode
     if st.voiceWarned == "radio" then
@@ -388,6 +404,9 @@ end
 
 -- Delivers one message in a mode (0-3, or "me" for /me). Logged like upstream's [CHAT] lines.
 local function deliver(p, text, mode)
+    if mode == MODE.ADMIN and staffLevel(p) < 1 then
+        return
+    end
     local name = nameOf(p)
     local freq = 0
     if mode == MODE.RADIO then
@@ -465,7 +484,7 @@ local function deliver(p, text, mode)
         -- discordchat relays global lines only, in English
         relay = function(english)
             if isElement(p) then
-                triggerEvent("globalChatSent", p, english)
+                triggerEvent("globalChatSent", p, english, text)
             end
         end
     end
@@ -565,6 +584,53 @@ net.handler("chatModeRequested", function(p, mode)
     end
 end, { rate = 5 })
 
+-- The player supplies only a prefix. The server assigns the id and remembers who should receive the reply.
+net.handler("chatDiscordMembersRequested", function(p, query)
+    if type(query) ~= "string" or #query > 32 or not query:match("^[a-zA-Z0-9_.]*$") then
+        return
+    end
+    local st = get(p)
+    if st.mode ~= MODE.GLOBAL or not exports.auth:isAuthenticated(p) then
+        return
+    end
+    forgetMembers(p)
+    memberSeq = memberSeq + 1
+    local now = getTickCount()
+    local id = tostring(now) .. "-" .. memberSeq
+    st.members = { id = id, query = query, started = now }
+    memberRequests[id] = p
+    triggerEvent("discordMembersQueried", root, id, query:lower())
+end, { rate = 6 })
+
+addEventHandler("discordMembersReturned", root, function(id, names)
+    local p = memberRequests[id]
+    local st = p and state[p]
+    local lookup = st and st.members
+    if not lookup or lookup.id ~= id then
+        return
+    end
+    forgetMembers(p)
+    if not isElement(p) or st.mode ~= MODE.GLOBAL or getTickCount() - lookup.started > 10000 then
+        return
+    end
+    if not exports.auth:isAuthenticated(p) or type(names) ~= "table" then
+        return
+    end
+    local prefix = lookup.query:lower()
+    local out, seen = {}, {}
+    for i = 1, 6 do
+        local name = names[i]
+        if type(name) == "string" and #name <= 32 and name:match("^[a-zA-Z0-9_.]+$") then
+            local lower = name:lower()
+            if not seen[lower] and lower:sub(1, #prefix) == prefix then
+                out[#out + 1] = name
+                seen[lower] = true
+            end
+        end
+    end
+    triggerClientEvent(p, "chatDiscordMembersSent", p, lookup.query, out)
+end)
+
 -- The slash commands p can use now, for the web chat's input: the players' own (shared/logic/commands.lua, in p's
 -- language) and then whatever staff's registry gives their level and duty (its usage and help, as registered).
 local function listCommands(p)
@@ -586,7 +652,11 @@ local function listCommands(p)
             out[#out + 1] = commands.staffView(c)
         end
     end
-    triggerClientEvent(p, "chatCommandsListed", p, out, staffLevel(p) >= 1)
+    local staff = staffLevel(p) >= 1
+    if not staff and get(p).mode == MODE.ADMIN then
+        setMode(p, MODE.LOCAL, false) -- access was revoked while the staff tab was selected
+    end
+    triggerClientEvent(p, "chatCommandsListed", p, out, staff)
 end
 
 -- A client whose chat script has just started (a restart of this resource) missed the last chatModeChanged.
@@ -642,12 +712,14 @@ end, { rate = 5 })
 
 -- staff's /clearchat
 addEventHandler("chatClearRequested", root, function()
+    history = {} -- new arrivals must not get the lines just cleared
     triggerClientEvent(root, "chatCleared", resourceRoot)
 end)
 
 -- The mode always starts global (the frequency is the radio's own, on the device).
 addEventHandler("characterSpawned", root, function(charId)
     local st = get(source)
+    forgetMembers(source)
     st.charId = charId
     st.mode = MODE.GLOBAL
     st.voiceWarned = nil
@@ -867,6 +939,7 @@ end)
 
 addEventHandler("onPlayerQuit", root, function()
     voiceStopped(source)
+    forgetMembers(source)
     state[source] = nil
 end)
 

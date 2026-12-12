@@ -15,6 +15,8 @@
     channels,
     commands,
     players,
+    members,
+    onlookup,
     plainText = false,
     t = (s: string) => s,
     onsend,
@@ -27,6 +29,8 @@
     channels: { id: Channel; label: string; hint: string }[];
     commands: Command[];
     players: string[];
+    members?: { query: string; names: string[] };
+    onlookup?: (query: string) => void;
     plainText?: boolean;
     t?: (english: string) => string;
     onsend: (text: string) => void;
@@ -67,8 +71,23 @@
   });
   let caret = $state(0);
   const mention = $derived(cmd || draft.startsWith("/") ? undefined : draft.slice(0, caret).match(/(?:^|\s)@([^\s@]*)$/)?.[1]);
-  const names = $derived(mention === undefined ? [] : players.filter((name) =>
-    name.toLowerCase().startsWith(mention!.toLowerCase())).slice(0, MAX_CHOICES));
+  const query = $derived(open && channel === "global" ? mention?.match(/^(?:discord:)?([a-z0-9_.]{0,32})$/i)?.[1].toLowerCase() : undefined);
+  $effect(() => {
+    const prefix = query;
+    if (prefix === undefined || !onlookup) return;
+    const timer = setTimeout(() => onlookup?.(prefix), 300);
+    return () => clearTimeout(timer);
+  });
+  const names = $derived.by(() => {
+    if (mention === undefined) return [];
+    const prefix = mention.toLowerCase();
+    const online = players.filter((name) => name.toLowerCase().startsWith(prefix));
+    const discord = query !== undefined && members?.query === query ? members.names : [];
+    // Reserve half the menu for each source, lending unused rows to the other.
+    const slots = Math.max(MAX_CHOICES / 2, MAX_CHOICES - discord.length);
+    const local = online.slice(0, slots);
+    return [...local, ...discord.slice(0, MAX_CHOICES - local.length).map((name) => "discord:" + name)];
+  });
   function complete(name: string) {
     const before = draft.slice(0, caret - mention!.length) + name;
     const after = draft.slice(caret).replace(/^\S*/, "");
@@ -81,6 +100,7 @@
   const count = $derived(cmd ? offers.length : names.length || matches.length);
   $effect(() => {
     count;
+    mention;
     pick = 0;
   });
 
@@ -141,7 +161,7 @@
     if (e.key === "Enter") {
       const chosen = exact ?? matches[pick];
       if (naming !== null && chosen) return params(chosen).some((p) => !p.optional) ? lay(chosen) : submit("/" + chosen.name);
-      submit(draft.trim());
+      submit(draft.trim(), !draft.trim().startsWith("/"));
     } else if (e.key === "Escape") onclose();
     else if (e.key === " " && exact && params(exact).length) {
       e.preventDefault();
@@ -149,6 +169,7 @@
     } else if (e.key === "Tab") {
       e.preventDefault();
       if (names.length) complete(names[pick]);
+      else if (mention !== undefined) return;
       else if (matches.length) lay(matches[pick]);
       else onchannel(channels[(channels.findIndex((c) => c.id === channel) + (e.shiftKey ? channels.length - 1 : 1)) % channels.length].id);
     } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
@@ -206,7 +227,7 @@
   }
 
   const scrolled = () => scroller && (stuck = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 8);
-  const here = $derived(channels.find((c) => c.id === channel)!);
+  const here = $derived(channels.find((c) => c.id === channel) ?? channels[0]);
 </script>
 
 <section class="chat" class:open class:plain={plainText}>
@@ -228,7 +249,7 @@
     <div class="entry" class:laid={cmd}>
       {#if cmd}
         <b class="name">/{cmd.name}</b>
-        {#each params(cmd) as p, n (p.name)}
+        {#each params(cmd) as p, n (n)}
           <label class:on={n === at} class:rest={p.rest} class:missing={n === missing && !vals[n]}>
             <span>{p.name}</span>
             <input
@@ -245,11 +266,11 @@
           </label>
         {/each}
       {:else}
-        <span class="where">{here.label}</span>
+        <span class="where">{here?.label}</span>
         <input bind:this={input} bind:value={draft}
           oninput={(e) => (caret = e.currentTarget.selectionStart ?? 0)}
           onkeyup={(e) => (caret = e.currentTarget.selectionStart ?? 0)}
-          onclick={(e) => (caret = e.currentTarget.selectionStart ?? 0)} onkeydown={key} maxlength="240" placeholder={here.hint} spellcheck="false" autocomplete="off" />
+          onclick={(e) => (caret = e.currentTarget.selectionStart ?? 0)} onkeydown={key} maxlength="240" placeholder={here?.hint} spellcheck="false" autocomplete="off" />
       {/if}
     </div>
 
@@ -274,7 +295,10 @@
       <menu>
         {#each names as name, n}
           <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-          <li class="row" class:on={n === pick} onpointerdown={(e) => (e.preventDefault(), complete(name))}>@{name}</li>
+          <li class="row" class:on={n === pick} onpointerdown={(e) => (e.preventDefault(), complete(name))}>
+            <b>@{name.replace(/^discord:/, "")}</b>
+            <span>{name.startsWith("discord:") ? "Discord" : "MTA"}</span>
+          </li>
         {/each}
       </menu>
     {:else if matches.length}

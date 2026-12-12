@@ -11,6 +11,7 @@
   let view = $state<ChatView | null>(null);
   let lines = $state<Line[]>([]);
   let open = $state(false);
+  let members = $state<{ query: string; names: string[] }>();
   let players = $state<string[]>([]);
 
   // Lua's JSON writer cannot tell an empty list from an empty table and leaves out what is nil
@@ -39,7 +40,10 @@
       } else if (m.t === "event" && m.name === "line") lines = [...lines.slice(1 - KEEP), line(m.data)];
       else if (m.t === "event" && m.name === "translated") lines = lines.map((l) => (l.id === m.data.id ? { ...l, tr: { text: String(m.data.text), from: String(m.data.from ?? "") } } : l));
       else if (m.t === "event" && m.name === "cleared") lines = [];
+      else if (m.t === "event" && m.name === "members" && open)
+        members = { query: m.data.query, names: list<string>(m.data.names) };
       else if (m.t === "event" && m.name === "input") {
+        members = undefined;
         open = !!m.data.on;
         if (m.data.players) players = list(m.data.players);
       }
@@ -60,6 +64,8 @@
     {lines}
     {open}
     {players}
+    {members}
+    onlookup={(query) => send({ t: "action", screen: "chat", action: "members", args: { query } })}
     channel={view.channel}
     channels={view.channels}
     commands={view.commands}

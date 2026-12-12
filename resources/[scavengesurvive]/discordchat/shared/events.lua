@@ -1,5 +1,7 @@
 -- server-local (between resources)
 addEvent("globalChatSent", false)
+addEvent("discordMembersQueried", false)
+addEvent("discordMembersReturned", false)
 addEvent("playerJoinAnnounced", false) -- player, language code: raised by auth once the language is known
 addEvent("vehicleRefillSpawned", false) -- triggered by vehicles when the refill tick adds a vehicle
 addEvent("onDiscordPacket", false) -- triggered by the third-party discord resource, name is theirs

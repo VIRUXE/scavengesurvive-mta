@@ -1,4 +1,4 @@
--- luacheck: read globals showChat guiGetInputEnabled
+-- luacheck: read globals showChat guiGetInputEnabled getCommandsBoundToKey
 -- The chat as a web page (web/src/chat, built into web/; the lib module webview's browser in its passive form: a
 -- layer only as large as the chat's corner, always there, taking no input until the chat key). It replaces MTA's
 -- chat box whole:
@@ -27,7 +27,7 @@ local MODE = logic.MODE
 
 local PAGE = "web/index.html"
 local SCREEN = "chat"
-local KEEP = 60 -- lines kept for a page that (re)loads
+local KEEP = 120 -- also the scrollback limit in ChatRoot.svelte
 local QUIET_MS = 14000 -- with no line for this long the chat is put away
 local SHOW_MS, HIDE_MS = 90, 600
 local WIDTH_REM, HEIGHT_REM = 42, 46 -- of the page's corner of the screen (the page is laid out in rem)
@@ -54,6 +54,7 @@ local PAGE_TEXTS = { "optional", "Tab" }
 local web = nil -- the webview; nil when the browser cannot be made
 local live = false -- the page is showing the chat (MTA's box is hidden); false: the fallback
 local typing = false
+local memberQuery = nil -- latest Discord prefix in the open global input
 local mode = MODE.GLOBAL
 local isStaff = false
 local commands = {}
@@ -98,7 +99,7 @@ local function channels()
             hint = lang.text(TEXTS.radioHint),
         },
     }
-    if isStaff then
+    if isStaff or mode == MODE.ADMIN then -- mode and access arrive in separate events
         out[#out + 1] = { id = "staff", label = lang.text(TEXTS.staff), hint = lang.text(TEXTS.staffHint) }
     end
     return out
@@ -148,7 +149,8 @@ end
 local function keep(line)
     lines[#lines + 1] = line
     if #lines > KEEP then
-        table.remove(lines, 1)
+        local dropped = table.remove(lines, 1)
+        spoken[dropped.id] = nil
     end
     if live then
         web.event(SCREEN, "line", line)
@@ -189,10 +191,10 @@ end
 -- prints into MTA's own chat box (the fallback), without this script taking the line for a notice
 local function printOld(text, rgb)
     echoing = true
-    local l1, l2 = logic.split(text)
-    outputChatBox(l1, rgb[1], rgb[2], rgb[3], true)
-    if l2 then
-        outputChatBox(l2, rgb[1], rgb[2], rgb[3], true)
+    while text do
+        local part, rest = logic.split(text)
+        outputChatBox(part, rgb[1], rgb[2], rgb[3], true)
+        text = rest
     end
     echoing = false
 end
@@ -209,19 +211,16 @@ local function colourOf(line)
 end
 
 local function spokenLine(line)
-    if type(line) ~= "table" or type(line.text) ~= "string" then
+    -- During login a line can arrive live and then again among the recent global lines.
+    if type(line) ~= "table" or type(line.text) ~= "string" or type(line.id) ~= "number" or spoken[line.id] then
         return
     end
     spoken[line.id] = line
+    keep(pageLine(line))
     local old = oldLine(line)
     if live then
-        keep(pageLine(line))
         echo(old, colourOf(line))
     else
-        lines[#lines + 1] = pageLine(line) -- shown by the page if it comes up later
-        if #lines > KEEP then
-            table.remove(lines, 1)
-        end
         printOld(old, colourOf(line))
         if line.note then
             printOld("#AAAAAA" .. tostring(line.note), { 255, 255, 255 })
@@ -260,10 +259,12 @@ end)
 -- Every other chat line: something a resource printed with outputChatBox, here or on the server. Shown as a notice
 -- (a strip off the printed roll), its colour codes read for what they mean (view.notice).
 addEventHandler("onClientChatMessage", root, function(text, r, g, b)
-    if echoing or not live then
+    if echoing then
         return
     end
-    cancelEvent()
+    if live then
+        cancelEvent()
+    end
     local notice = view.notice(text, r, g, b)
     if notice then
         notice.id = nextNoticeId
@@ -276,6 +277,7 @@ addEventHandler("chatCleared", root, function()
     lines, spoken = {}, {}
     if live then
         web.event(SCREEN, "cleared", {})
+        refresh() -- replace the webview's saved lines for a page reload too
     end
 end)
 
@@ -297,6 +299,7 @@ local function closeInput()
         return
     end
     typing = false
+    memberQuery = nil
     web.input(false)
     web.event(SCREEN, "input", { on = false })
     triggerEvent("chatInputChanged", root, false)
@@ -315,18 +318,23 @@ local function openInput()
     triggerEvent("chatInputChanged", root, true)
 end
 
--- the key MTA's "chatbox" command is bound to (T unless the player changed it)
-local function chatKey()
-    local key = getKeyBoundToCommand("chatbox")
-    return type(key) == "string" and key ~= "" and key or "t"
-end
-
--- The chat key. The character it types reaches no input: the page's input only exists a frame or two later.
+-- Check the key itself. After rebinding T, getKeyBoundToCommand can return Y (team chat, used by putaway)
+-- before the new chat key. Escape must also release the cursor if the page stopped answering.
 addEventHandler("onClientKey", root, function(key, press)
-    if not press or typing or not live or key ~= chatKey() then
+    if not press or not live then
         return
     end
-    if isMTAWindowActive() or isConsoleActive() or isMainMenuActive() or guiGetInputEnabled() then
+    if typing then
+        if key == "escape" then
+            cancelEvent()
+            closeInput()
+        end
+        return
+    end
+    if key == "y" or not (getCommandsBoundToKey(key, "down") or {}).chatbox then
+        return
+    end
+    if isMTAWindowActive() or isCursorShowing() or isConsoleActive() or isMainMenuActive() or guiGetInputEnabled() then
         return
     end
     cancelEvent()
@@ -359,8 +367,18 @@ local function submit(text)
 end
 
 local function onAction(_, action, args)
+    if not typing then
+        return
+    end
     if action == "send" then
+        closeInput() -- a command such as /help can take the cursor itself
         submit(args.text)
+    elseif action == "members" and mode == MODE.GLOBAL then
+        local query = args.query
+        if type(query) == "string" and #query <= 32 and query:match("^[a-zA-Z0-9_.]*$") then
+            memberQuery = query
+            triggerServerEvent("chatDiscordMembersRequested", localPlayer, query)
+        end
     elseif action == "channel" then
         local wanted = CHANNEL_MODES[tostring(args.id)]
         if wanted then
@@ -373,30 +391,53 @@ end
 
 -- the server -------------------------------------------------------------------------------------------------------
 
+addEventHandler("chatDiscordMembersSent", localPlayer, function(query, names)
+    if typing and mode == MODE.GLOBAL and memberQuery == query and type(names) == "table" then
+        memberQuery = nil
+        web.event(SCREEN, "members", { query = query, names = names })
+    end
+end)
+
 addEventHandler("chatModeChanged", root, function(newMode)
     newMode = tonumber(newMode)
     if logic.isMode(newMode) and newMode ~= mode then
+        memberQuery = nil
         mode = newMode
         refresh()
     end
 end)
 
 addEventHandler("chatCommandsListed", localPlayer, function(list, staff)
+    if isStaff and not staff then
+        closeInput() -- never send a staff draft to the replacement channel
+    end
     commands = type(list) == "table" and list or {}
     isStaff = staff == true
     refresh()
 end)
 
+lang.onChange(function()
+    triggerServerEvent("chatModeQueried", localPlayer) -- the command descriptions are translated on the server
+end)
+
 -- the page ---------------------------------------------------------------------------------------------------------
 
--- The page is ready: MTA's box gives way. Until then (and for good without a browser) the box stays.
-local function goLive()
-    if live or not web or not web.isAvailable() then
+-- Leave MTA's input alone until the player has finished the line they started while the page was loading.
+local function syncPage()
+    if not web.isAvailable() then
+        if live then
+            live = false
+            closeInput()
+            web.close(SCREEN, true)
+            showChat(true)
+        end
+        return
+    end
+    if live or isChatBoxInputActive() or not web.open(SCREEN, pageView()) then
         return
     end
     live = true
     showChat(false)
-    web.open(SCREEN, pageView())
     stir()
 end
 
@@ -408,7 +449,7 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
     web = ok and made or nil
     triggerServerEvent("chatModeQueried", localPlayer)
     if web then
-        setTimer(goLive, 250, 0) -- cheap, and a page reloaded for development comes back by itself
+        setTimer(syncPage, 250, 0)
     end
 end)
 

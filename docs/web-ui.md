@@ -233,4 +233,4 @@ tutorial's steps with the web inventory; walking with it open (that the camera t
 
 ## Chat
 
-`chat/client/webchat.lua` creates a passive corner webview. Keep native chat available until the page reports ready. Only take keyboard focus while composing. The input event supplies online account names for parameter and @ completion. Build `web/src/chat` with `npm run build:game` from `web/` and ship `chat/web/` with the resource.
+`chat/client/webchat.lua` creates a passive corner webview. Keep native chat available until the page reports ready. Only take keyboard focus while composing. The input event supplies online account names for parameter and @ completion. In global chat, the page sends a debounced `members` action with the prefix after `@`. Only a matching `members` reply can populate Discord rows. Selecting one inserts `@discord:username` so a matching game account stays distinct. Build `web/src/chat` with `npm run build:game` from `web/` and ship `chat/web/` with the resource.

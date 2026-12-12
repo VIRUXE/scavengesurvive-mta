@@ -970,7 +970,7 @@ addCommandHandler("changepass", function(player, _, oldPw, newPw)
         end
         local reply = rules.changePasswordReply(code)
         local r, g, b = unpack(reply.color)
-        outputChatBox(exports.data:t(langCode, reply.key, newPw), player, r, g, b, true)
+        outputChatBox(exports.data:t(langCode, reply.key, "********"), player, r, g, b, true)
         log.event("session.passwordChanged", {
             player = player,
             account_id = account.id,

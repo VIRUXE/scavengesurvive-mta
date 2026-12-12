@@ -16,7 +16,7 @@ The chat is a stack of paper slips in the top left corner, one per line, each sa
 
 ## Modes
 
-Type `@` followed by part of an online account name. Use the arrow keys to choose a name and Tab to insert it. The name stays in the message as plain text and sends no Discord notification.
+Type `@` and part of a name. Global chat lists online players and Discord members together. Use the arrow keys and Tab to choose a row. **MTA** inserts `@name` as plain text. **Discord** inserts `@discord:name` and can notify that member when you send the message. Other channels only suggest players.
 
 | Mode | Switch to it / send one line | Who reads it | Its slip |
 |:--|:--|:--|:--|
