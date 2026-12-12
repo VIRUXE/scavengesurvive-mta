@@ -379,7 +379,11 @@ return function(ctx)
 
     -- GTA's weapon for a held weapon item of type t: its loaded rounds, or none when empty. Staff on duty hold no
     -- GTA weapon at all (the item stays in hand, unseen); M.dutyChanged arms them again when duty ends.
-    local function armHeld(player, t, data)
+    -- reloaded: a new magazine went in. GTA only ever holds the magazine, so the round that empties it runs GTA's
+    -- weapon dry (the auto reload), and giving that same weapon back only tops up its ammo (GTA re-adds the model in
+    -- the hand only for a new weapon or a slot change): the gun stayed out of the hand until put away and drawn again.
+    -- It is taken first and given anew, the way drawing it does (upstream resets the weapons before giving it back).
+    local function armHeld(player, t, data, reloaded)
         local w = baseWeapon(t)
         if not w then
             return
@@ -389,6 +393,9 @@ return function(ctx)
         end
         local rounds = ammoFor(t, data)
         if rounds > 0 then
+            if reloaded then
+                takeWeapon(player, w)
+            end
             giveWeapon(player, w, rounds, true)
             if setWeaponAmmo then
                 setWeaponAmmo(player, w, rounds, rounds)
@@ -444,12 +451,13 @@ return function(ctx)
         M.sendHeld(player, item and { id = item.id, uname = item.uname, hp = item.hp, data = item.data } or false)
     end
 
-    local function syncHeldData(player, item, nextData)
+    -- reloaded: nextData is a reload's new magazine (armHeld gives the GTA weapon anew)
+    local function syncHeldData(player, item, nextData, reloaded)
         item.data = nextData
         publishAmmo(player, item)
         M.queueData(item)
         if isElement(player) then
-            armHeld(player, itemType(item.uname), nextData)
+            armHeld(player, itemType(item.uname), nextData, reloaded)
         end
         M.sendHeld(player, { id = item.id, uname = item.uname, hp = item.hp, data = item.data })
     end
@@ -547,7 +555,7 @@ return function(ctx)
         if autoReloaded and setPedAnimation then
             setPedAnimation(source, "COLT45", "colt45_reload", -1, false, false, false, false)
         end
-        syncHeldData(source, item, nextData)
+        syncHeldData(source, item, nextData, autoReloaded)
     end)
 
     -- Spray Paint and the Extinguisher send no shots (onPlayerWeaponFire is for bullets), so the charge GTA has
@@ -624,7 +632,7 @@ return function(ctx)
         if setPedAnimation then
             setPedAnimation(player, "COLT45", "colt45_reload", -1, false, false, false, false)
         end
-        syncHeldData(player, item, nextData)
+        syncHeldData(player, item, nextData, true)
     end, { rate = 3 })
 
     net.handler("itemUnloadRequested", function(player)
