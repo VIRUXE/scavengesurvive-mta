@@ -568,12 +568,18 @@ end
 -- with one loot_roll call. done(ok, spots, items): ok false when the call failed (the caller reloads the allowance),
 -- spots and items what was placed. A quiet batch emits no lootSpawned. The caller holds budgetBusy.
 -- Include loot near the expanded placement search, with room for slot offsets and both item footprints.
+-- One SELECT per point, joined by UNION: each box is then a range read of the spatial index. A single MULTIPOLYGON
+-- of every box has a bounding box as wide as the points lie apart and read all of world_items_pos.
 local NEAR = roll.WORLD_SEARCH_RADIUS + 6.5
+local LYING_SELECT = "SELECT i.id, i.type_uname, i.x, i.y, i.z, i.rz, i.ground_nx, i.ground_ny"
+    .. " FROM world_items_pos p JOIN items i ON i.id = p.item_id "
+    .. "WHERE ST_Contains(ST_GeomFromText('POLYGON(%s)'), p.pos)"
+    .. " AND IFNULL(i.interior, 0) = 0 AND IFNULL(i.dimension, 0) = 0"
 local function lyingNear(rows, cb)
     local polys = {}
     for _, s in ipairs(rows) do
         polys[#polys + 1] = string.format(
-            "((%g %g,%g %g,%g %g,%g %g,%g %g))",
+            "(%g %g,%g %g,%g %g,%g %g,%g %g)",
             s.x - NEAR,
             s.y - NEAR,
             s.x + NEAR,
@@ -589,12 +595,11 @@ local function lyingNear(rows, cb)
     if #polys == 0 then
         return cb({})
     end
-    local sql = "SELECT i.type_uname, i.x, i.y, i.z, i.rz, i.ground_nx, i.ground_ny"
-        .. " FROM world_items_pos p JOIN items i ON i.id = p.item_id "
-        .. "WHERE ST_Contains(ST_GeomFromText('MULTIPOLYGON("
-        .. table.concat(polys, ",")
-        .. ")'), p.pos) AND IFNULL(i.interior, 0) = 0 AND IFNULL(i.dimension, 0) = 0"
-    db.query(sql, {}, function(lying)
+    local selects = {}
+    for n, poly in ipairs(polys) do
+        selects[n] = LYING_SELECT:format(poly)
+    end
+    db.query(table.concat(selects, " UNION "), {}, function(lying)
         local placed = {}
         for _, r in ipairs(lying or {}) do
             local x, y, z = tonumber(r.x), tonumber(r.y), tonumber(r.z)
