@@ -1,0 +1,51 @@
+/* The design tokens of the Scavenge & Survive interface ("the flat lay"). docs/ui-style.md explains each of them and when
+   to use it; every screen takes its colours, type and shadows from here and never writes a literal of its own. */
+:root {
+  /* paper: every label, slip, card, menu and button is a piece of the same cream paper with dark ink on it */
+  --paper: #e9dfc3;
+  --paper-lit: #fff6dc; /* paper under the pointer */
+  --ink: #2b2a22;
+  --ink-soft: #5a5343; /* second line of a label, a menu's title */
+  /* chalk: text written straight on a surface or on the world, always with --shadow-text under it */
+  --chalk: #f3ecd6;
+  /* red pencil: a wound, bleeding, a refusal, anything that needs acting on now */
+  --pencil: #b3261e;
+  --refuse: #c8402c; /* a filled red label, with --on-refuse text */
+  --on-refuse: #fff4e4;
+  /* states of a meter or a stamp: fine, getting low, act now */
+  --ok: #3f6b3a;
+  --ok-lit: #57874f;
+  --warn: #b9790a;
+  --warn-lit: #dba026;
+  --warn-ink: #9a6406; /* amber text on paper */
+  --bad: #a3221b;
+  --bad-lit: #cf4a3c;
+  /* the tailor's tape that shows room taken */
+  --tape: #f0c64a;
+
+  /* type: handwriting for what a person would have written on the label, plain sans for numbers and small print.
+     Both ship with Windows, the only system MTA runs on, so no font file is served. */
+  --hand: "Segoe Print", "Bradley Hand", cursive;
+  --plain: "Segoe UI", system-ui, sans-serif;
+
+  /* shadows: one lamp, above and a little to the left */
+  --shadow-paper: 0 1px 2px rgba(0, 0, 0, 0.4); /* a slip lying on a surface */
+  --shadow-card: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5); /* a card or menu held above it */
+  --shadow-surface: 0 0.9rem 2.1rem rgba(0, 0, 0, 0.45), inset 0 0 3.75rem rgba(0, 0, 0, 0.28); /* a cloth on the world */
+  --shadow-text: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-held: 0 1.7rem 3.4rem rgba(0, 0, 0, 0.38); /* a cloth held above the bench, the moment before it is laid down */
+
+  /* motion: a screen's things are laid down when it opens and lifted away when it closes, and nothing moves after
+     (docs/ui-style.md, "Motion"). The page reads the lay tokens (inventory/arrival.ts); show and hide are the fade of
+     the whole drawn layer, done by Lua at no repaint cost (lib/modules/webview.lua FADE_IN_MS, FADE_OUT_MS: keep them
+     equal to these by hand). */
+  --motion-lay: 120ms; /* one surface or thing coming to rest */
+  --motion-lay-step: 12ms; /* between one surface and the next, in reading order (at most 5 steps) */
+  --motion-lay-thing: 4ms; /* between one thing and the next on the same surface (at most 4 steps) */
+  --motion-show: 90ms; /* the layer fading in */
+  --motion-hide: 110ms; /* the layer fading out, lifted a little toward the eye */
+  --ease-lay: cubic-bezier(0.2, 0.8, 0.3, 1); /* fast at first, coming to rest softly; never a bounce */
+
+  /* shape: paper and cloth have barely rounded corners; nothing is a pill, nothing glows */
+  --corner: 0.2rem;
+}

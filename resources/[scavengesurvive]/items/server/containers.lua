@@ -12,8 +12,9 @@ return function(ctx)
     local isBadInteract = ctx.isBadInteract or function()
         return false
     end
-    -- player -> { vehicle, containerId, title, size, worldItemId, pos = {x, y, z} }; any number of players may have
-    -- the same container open, and every change one of them makes is pushed to the others (refreshViewers)
+    -- player -> { vehicle, containerId, title, size, worldItemId, uname (a world item's type), supply,
+    -- pos = {x, y, z} }; any number of players may have the same container open, and every change one of them makes
+    -- is pushed to the others (refreshViewers)
     local activeContainer = {}
     local lastHolster = {}
     state.lastHolster = lastHolster
@@ -499,6 +500,16 @@ return function(ctx)
                 payload.machine = side.machine and true or nil -- no Combine in a machine's container
                 -- a bag or box lying on the ground: a hold of the interact key picks it up (the tutorial's tip)
                 payload.carryable = side.carryable and side.worldItemId and true or nil
+                -- what the side container is, for the surface the web inventory draws it on: a vehicle's trunk or
+                -- glovebox (model, its type's uname), a world item's container (its type) or a supply container
+                local veh = side.vehicle and isElement(side.vehicle) and side.vehicle or nil
+                payload.sideOf = {
+                    model = veh and getElementModel(veh) or nil,
+                    vehicle = veh and getElementData(veh, "vehicles.type") or nil,
+                    seated = side.seated and true or nil,
+                    uname = side.uname,
+                    supply = side.supply,
+                }
             end
             local byId = {}
             local function target(r)
@@ -870,6 +881,7 @@ return function(ctx)
                 if cRow then
                     activeContainer[c.player] = {
                         containerId = cRow.id,
+                        uname = c.itemRow.uname,
                         title = c.title,
                         size = cRow.size,
                         worldItemId = c.pos and c.itemRow.id or nil,
@@ -897,6 +909,7 @@ return function(ctx)
                             if newId then
                                 activeContainer[c.player] = {
                                     containerId = newId,
+                                    uname = c.itemRow.uname,
                                     title = c.title,
                                     size = c.csize,
                                     worldItemId = c.pos and c.itemRow.id or nil,
@@ -987,6 +1000,7 @@ return function(ctx)
             title = title or "Container",
             size = tonumber(size) or 32,
             pos = { x = x, y = y, z = z },
+            supply = true,
         }
         sendInventory(player, "opened")
         return true

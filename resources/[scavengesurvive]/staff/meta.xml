@@ -43,6 +43,8 @@
     <export function="getLevelColour" type="server"/>
     <export function="getLevelStyle" type="server"/>
     <export function="runCommand" type="server"/>
+    <export function="hasCommand" type="server"/>
+    <export function="getChatCommands" type="server"/>
     <aclrequest>
         <right name="function.kickPlayer" access="true"/>
         <right name="function.restartResource" access="true"/>

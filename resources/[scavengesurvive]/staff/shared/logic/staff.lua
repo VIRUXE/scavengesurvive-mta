@@ -49,8 +49,11 @@ function staff.outranks(actorLevel, targetLevel, isSelf)
     return (actorLevel or 0) > (targetLevel or 0)
 end
 
--- Command registry: { name = { name, level, usage, help, fn [, aliases] } } plus insertion order for /acmds. An
--- alias (/tp for /gotopos) runs the same command and is found by name, but only the command itself is listed.
+-- Command registry: { name = { name, level, usage, help, fn [, aliases] [, duty] } } plus insertion order for
+-- /acmds. An alias (/tp for /gotopos) runs the same command and is found by name, but only the command itself is
+-- listed. duty = { exemptFrom = n | nil } marks a command whose main use needs duty, from staff level n on not
+-- (no exemptFrom: every level needs it). It only informs listings (the chat's autocomplete); the handlers keep
+-- their own checks.
 function staff.newRegistry()
     return { byName = {}, order = {} }
 end
@@ -58,6 +61,7 @@ end
 function staff.register(reg, def)
     assert(def.name and def.level and def.fn, "staff.register: name, level and fn are required")
     assert(def.level >= 0 and def.level <= staff.MAX_LEVEL, "staff.register: bad level for " .. def.name)
+    assert(def.duty == nil or type(def.duty) == "table", "staff.register: bad duty for " .. def.name)
     assert(not reg.byName[def.name], "staff.register: " .. def.name .. " is taken")
     reg.byName[def.name] = def
     reg.order[#reg.order + 1] = def.name
@@ -523,6 +527,43 @@ function staff.panelCommands(reg, level)
                 usage = c.usage,
                 help = c.help,
                 fields = staff.usageFields(c.usage),
+            }
+        end
+    end
+    return out
+end
+
+-- Whether a command's duty mark keeps a player of this level out while off duty.
+function staff.dutyBars(def, level, onDuty)
+    local duty = def.duty
+    if duty == nil or onDuty then
+        return false
+    end
+    return not (duty.exemptFrom and (level or 0) >= duty.exemptFrom)
+end
+
+-- Registered twice under two names; the chat lists only the first.
+staff.CHAT_UNLISTED = { toggleidlekick = true }
+
+-- The chat's slash commands for a player: every command their level reaches (level 0 ones included) and whose duty
+-- mark lets them in, in registration order. Each is { name, aliases | nil, usage, help, fields (usageFields) }.
+function staff.chatCommands(reg, level, onDuty)
+    local out = {}
+    for _, name in ipairs(reg.order) do
+        local def = reg.byName[name]
+        local listed = not def.hidden and not staff.CHAT_UNLISTED[name]
+        if listed and staff.canUse(level, def.level) and not staff.dutyBars(def, level, onDuty) then
+            local aliases = nil
+            if def.aliases and #def.aliases > 0 then
+                aliases = { unpack(def.aliases) }
+            end
+            local usage = def.usage or ("/" .. name)
+            out[#out + 1] = {
+                name = name,
+                aliases = aliases,
+                usage = usage,
+                help = def.help or "",
+                fields = staff.usageFields(usage),
             }
         end
     end

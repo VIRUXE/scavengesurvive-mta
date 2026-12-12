@@ -1,6 +1,7 @@
 -- Lug nuts, in the world. Holding the tyre wrench beside a wheel moves the camera to the hub, where each
 -- modelled nut carries an outline. Pick one (click it, or A/D, the arrows or the mouse wheel) and hold the
 -- mouse button or Space to run it along its stud: out to take the wheel off, in to fit one.
+local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
 local lang
 
 local function strings()
@@ -459,7 +460,7 @@ addEventHandler("onClientKey", root, function(button, press)
         return
     end
     if button == "escape" or button == "backspace" then
-        if press and not isChatBoxInputActive() and not isConsoleActive() then
+        if press and not typing.active() and not isConsoleActive() then
             cancelEvent()
             requestCancel()
         end
@@ -469,7 +470,7 @@ addEventHandler("onClientKey", root, function(button, press)
         session.down[button] = nil
         return
     end
-    if isChatBoxInputActive() or isConsoleActive() or isMainMenuActive() then
+    if typing.active() or isConsoleActive() or isMainMenuActive() then
         return
     end
     if PREVIOUS[button] then

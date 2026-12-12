@@ -2,6 +2,7 @@
 -- (client/panel.lua), the command reference (client/commands.lua) and the vehicle manager (client/vehicles.lua),
 -- the spectate banner with arrow-key cycling, and name tags over players when the server turns them on. This
 -- resource shows the cursor itself while one of its windows is open.
+local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
 local function loadFile(path)
     local f = fileOpen(path, true)
     local src = fileRead(f, fileGetSize(f))
@@ -89,7 +90,7 @@ end)
 -- Spectate banner and arrow keys (upstream spectate.pwn: left/right switch target).
 local function cycleSpectate(dir)
     return function()
-        if spectating and not isChatBoxInputActive() then
+        if spectating and not typing.active() then
             triggerServerEvent("spectateRequested", localPlayer, dir)
         end
     end

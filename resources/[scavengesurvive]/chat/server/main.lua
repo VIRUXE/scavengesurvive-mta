@@ -3,6 +3,9 @@
 -- (the radio resource): /r, radio mode and radio voice need a radio switched on, and exports.radio says who hears it
 -- and how well (a weak signal drops characters: exports.radio:garble). Mutes themselves live in
 -- staff (exports.staff:isMuted / mutePlayer). Built-in voice follows the same audiences (Voice section below).
+-- A spoken line travels as data (chatLineSent: who, how it reached the reader, the text), not as a chat box string:
+-- the client's web chat (client/webchat.lua) lays it out, and a client without it prints the old line. Lines and
+-- commands typed there arrive as chatLineSubmitted and chatCommandIssued, since no script can reach MTA's own say.
 local db = loadstring(exports.lib:getModule("db"), "=lib/db.lua")()
 local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
 local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
@@ -21,6 +24,13 @@ do
     fileClose(f)
     tr = assert(loadstring(src, "=chat/translate.lua"))()
 end
+local commands
+do
+    local f = fileOpen("shared/logic/commands.lua", true)
+    local src = fileRead(f, fileGetSize(f))
+    fileClose(f)
+    commands = assert(loadstring(src, "=chat/commands.lua"))()
+end
 
 -- the radio resource, or nil while it is not running (radio chat is then refused: no radio answers)
 local function radio()
@@ -29,10 +39,10 @@ local function radio()
 end
 
 local ready = false
-local history = {} -- the last global lines { text, rgb }, replayed to a player who joins
+local history = {} -- the last global lines (as sent: chatLineSent's line), replayed to a player who joins
 -- player -> { mode, oldMode, quiet, streak, lastTick, charId, voiceWarned ("mute" | "radio": told once already) }
 local state = {}
-local lineSeq = 0 -- numbers radio lines, the garble seed
+local lineSeq = 0 -- numbers the lines: a translation names its line by it, and it seeds a radio line's garble
 
 local function get(p)
     local st = state[p]
@@ -67,6 +77,11 @@ end
 
 local function staffLevel(p)
     return tonumber(exports.staff:getLevel(p)) or 0
+end
+
+-- who a line is from: the account's name (a client can rename itself with /nick; the account cannot)
+local function nameOf(p)
+    return exports.auth:getAccountName(p) or getPlayerName(p)
 end
 
 local function isMuted(p)
@@ -131,12 +146,24 @@ local function setMode(p, mode, announce)
     return true
 end
 
-local function send(line, players, rgb)
-    local l1, l2 = logic.split(line)
+-- One spoken line to its readers. line = { id, mode (0-3, "me" or "discord"), name, text, freq, colour, tag };
+-- each(reader), when given, returns the fields that differ for that reader (a radio text as their signal delivers
+-- it, how far away it was said, a note to the speaker).
+local function send(line, players, each)
     for _, pl in ipairs(players) do
-        outputChatBox(l1, pl, rgb[1], rgb[2], rgb[3], true)
-        if l2 then
-            outputChatBox(l2, pl, rgb[1], rgb[2], rgb[3], true)
+        if isElement(pl) then
+            local out = line
+            local own = each and each(pl)
+            if own then
+                out = {}
+                for k, v in pairs(line) do
+                    out[k] = v
+                end
+                for k, v in pairs(own) do
+                    out[k] = v
+                end
+            end
+            triggerClientEvent(pl, "chatLineSent", pl, out)
         end
     end
 end
@@ -249,22 +276,10 @@ local function translationFailed(code)
     log.event("chat.translationFailed", { ok = false, code = tostring(code) }, "warn")
 end
 
-local function sendLines(line, readers, rgb)
-    local l1, l2 = logic.split(line)
-    for _, pl in ipairs(readers) do
-        if isElement(pl) then
-            outputChatBox(l1, pl, rgb[1], rgb[2], rgb[3], true)
-            if l2 then
-                outputChatBox(l2, pl, rgb[1], rgb[2], rgb[3], true)
-            end
-        end
-    end
-end
-
--- format(text) builds the chat line around a text (mode prefix and name); relay, for a global line, is called once
--- with what Discord gets (English, or the original when there is no translation); shape(reader, text), for a radio
--- line, is the text as that reader's signal delivers it.
-local function translateFor(speaker, modeName, format, text, players, rgb, relay, shape)
+-- lineId names the line the translation belongs under (chatLineTranslated); relay, for a global line, is called
+-- once with what Discord gets (English, or the original when there is no translation); shape(reader, text), for a
+-- radio line, is the text as that reader's signal delivers it.
+local function translateFor(speaker, modeName, lineId, text, players, relay, shape)
     local plain = tr.stripColours(text)
     local byLang, langs = {}, {}
     for _, pl in ipairs(players) do
@@ -291,7 +306,7 @@ local function translateFor(speaker, modeName, format, text, players, rgb, relay
     end
     table.sort(targets)
     local request = {
-        speaker = speaker and getPlayerName(speaker) or "Discord",
+        speaker = speaker and nameOf(speaker) or "Discord",
         mode = modeName,
         text = plain,
         targets = targets,
@@ -316,13 +331,12 @@ local function translateFor(speaker, modeName, format, text, players, rgb, relay
         for code, readers in pairs(byLang) do
             local translated = data.t[code]
             if type(translated) == "string" and translated ~= "" then
-                local line = tr.line(tr.stripColours(translated))
-                if shape then
-                    for _, pl in ipairs(readers) do
-                        sendLines(format(shape(pl, line)), { pl }, rgb)
+                translated = tr.stripColours(translated)
+                for _, pl in ipairs(readers) do
+                    if isElement(pl) then
+                        local own = shape and shape(pl, translated) or translated
+                        triggerClientEvent(pl, "chatLineTranslated", pl, lineId, own, tostring(data.source or ""))
                     end
-                else
-                    sendLines(format(line), readers, rgb)
                 end
             end
         end
@@ -374,7 +388,7 @@ end
 
 -- Delivers one message in a mode (0-3, or "me" for /me). Logged like upstream's [CHAT] lines.
 local function deliver(p, text, mode)
-    local name = getPlayerName(p)
+    local name = nameOf(p)
     local freq = 0
     if mode == MODE.RADIO then
         local ok, f = radioGate(p, "text")
@@ -383,13 +397,13 @@ local function deliver(p, text, mode)
         end
         freq = f
     end
-    local rgb, tag = logic.COLOURS[2], string.format("RADIO %.2f", freq)
+    local tag = string.format("RADIO %.2f", freq)
     if mode == MODE.LOCAL or mode == "me" then
-        rgb, tag = logic.COLOURS[0], mode == "me" and "LOCALME" or "LOCAL"
+        tag = mode == "me" and "LOCALME" or "LOCAL"
     elseif mode == MODE.GLOBAL then
-        rgb, tag = logic.COLOURS[1], "GLOBAL"
+        tag = "GLOBAL"
     elseif mode == MODE.ADMIN then
-        rgb, tag = logic.COLOURS[3], "ADMIN"
+        tag = "ADMIN"
     end
     local colourHex = nil
     if mode == MODE.ADMIN then
@@ -403,8 +417,7 @@ local function deliver(p, text, mode)
         local quality
         players, quality = radioAudience(p)
         local r = radio()
-        lineSeq = lineSeq + 1
-        local seq = lineSeq
+        local seq = lineSeq + 1
         if r then
             -- a weak signal drops characters, the same ones for every reader at one quality step
             shape = function(reader, body)
@@ -419,27 +432,33 @@ local function deliver(p, text, mode)
     else
         players = audience(p, mode)
     end
+    lineSeq = lineSeq + 1
+    local line = { id = lineSeq, mode = mode, name = name, text = text }
+    if mode == MODE.RADIO then
+        line.freq = freq
+    end
+    line.colour = colourHex
+    local near = mode == MODE.LOCAL or mode == "me"
+    local each = nil
     if shape then
-        for _, pl in ipairs(players) do
-            send(logic.format(mode, name, shape(pl, text), freq, colourHex), { pl }, rgb)
+        each = function(reader)
+            return { text = shape(reader, text) }
         end
-    else
-        send(logic.format(mode, name, text, freq, colourHex), players, rgb)
+    elseif near then
+        local x, y, z = getElementPosition(p)
+        local alone = #players <= 1 -- the speaker is in the list too: no one else within range
+        each = function(reader)
+            if reader == p then
+                return alone
+                    and { note = lang.textFor(p, "No one nearby saw your message. /g <message> talks to everyone.") }
+            end
+            local rx, ry, rz = getElementPosition(exports.staff:getSpectateTarget(reader) or reader)
+            return { dist = math.floor(getDistanceBetweenPoints3D(x, y, z, rx, ry, rz) + 0.5) }
+        end
     end
-    local line = logic.format(mode, name, text, freq, colourHex)
+    send(line, players, each)
     if mode == MODE.GLOBAL then
-        logic.pushHistory(history, { text = line, rgb = rgb })
-    end
-    if (mode == MODE.LOCAL or mode == "me") and #players <= 1 then
-        -- the speaker is in the list too: no one else within range
-        outputChatBox(
-            "#AAAAAA" .. lang.textFor(p, "No one nearby saw your message. /g <message> talks to everyone."),
-            p,
-            255,
-            255,
-            255,
-            true
-        )
+        logic.pushHistory(history, line)
     end
     local relay = nil
     if mode == MODE.GLOBAL then
@@ -450,10 +469,7 @@ local function deliver(p, text, mode)
             end
         end
     end
-    local function format(translated)
-        return logic.format(mode, name, translated, freq, colourHex)
-    end
-    translateFor(p, mode == "me" and "me" or logic.MODE_NAMES[mode], format, text, players, rgb, relay, shape)
+    translateFor(p, mode == "me" and "me" or logic.MODE_NAMES[mode], line.id, text, players, relay, shape)
     outputServerLog(string.format("[CHAT] [%s] %s: %s", tag, name, text))
     logMessage(p, text, mode, freq)
 end
@@ -541,17 +557,93 @@ addCommandHandler("quiet", function(p)
     sayLang(p, st.quiet and "RADIOQUIET1" or "RADIOQUIET0")
 end)
 
+-- the web chat's channel tabs (setMode refuses the staff channel to a player who is not staff)
 net.handler("chatModeRequested", function(p, mode)
     mode = tonumber(mode)
-    if logic.isMode(mode) and mode ~= MODE.ADMIN then
+    if logic.isMode(mode) then
         setMode(p, mode, false)
     end
 end, { rate = 5 })
 
+-- The slash commands p can use now, for the web chat's input: the players' own (shared/logic/commands.lua, in p's
+-- language) and then whatever staff's registry gives their level and duty (its usage and help, as registered).
+local function listCommands(p)
+    local text = trFor(p)
+    local out, seen = {}, {}
+    for _, c in ipairs(commands.COMMANDS) do
+        seen[c.name] = true
+        out[#out + 1] = commands.view(c, text)
+    end
+    local res = getResourceFromName("staff")
+    local ok, list = false, nil
+    if res and getResourceState(res) == "running" then
+        ok, list = pcall(function()
+            return exports.staff:getChatCommands(p)
+        end)
+    end
+    for _, c in ipairs(ok and type(list) == "table" and list or {}) do
+        if not seen[c.name] and not commands.HIDDEN[c.name] then
+            out[#out + 1] = commands.staffView(c)
+        end
+    end
+    triggerClientEvent(p, "chatCommandsListed", p, out, staffLevel(p) >= 1)
+end
+
 -- A client whose chat script has just started (a restart of this resource) missed the last chatModeChanged.
 net.handler("chatModeQueried", function(p)
     triggerClientEvent(p, "chatModeChanged", p, get(p).mode)
+    listCommands(p)
 end, { rate = 5 })
+
+addEventHandler("staffAccessChanged", root, function()
+    listCommands(source)
+end)
+
+-- staff restarted: its registry is new, and it tells nobody while it stops
+addEventHandler("onResourceStart", root, function(res)
+    if getResourceName(res) == "staff" and res ~= getThisResource() then
+        for _, p in ipairs(getElementsByType("player")) do
+            listCommands(p)
+        end
+    end
+end)
+
+-- A line typed in the web chat. No script can reach MTA's own say, so the line is raised as the onPlayerChat it
+-- would have been: the handler above delivers it, and staff's tells a muted player.
+net.handler("chatLineSubmitted", function(p, text)
+    if type(text) == "string" then
+        triggerEvent("onPlayerChat", p, cut(text, logic.MAX_TYPED), 0)
+    end
+end, { rate = 5 })
+
+-- A /command typed in the web chat, after the client ran its own handlers for it (ranOnClient). Staff commands go
+-- to staff (the Default ACL denies some of their names to executeCommandHandler), the rest run as typed, with the
+-- player's own command rights. Only the name is ever logged: the arguments may be a password.
+net.handler("chatCommandIssued", function(p, name, args, ranOnClient)
+    if type(name) ~= "string" or #name > 32 or not name:find("^[%w_%-]+$") then
+        return
+    end
+    args = type(args) == "string" and cut(args, logic.MAX_TYPED) or ""
+    local ran = ranOnClient == true
+    if exports.staff:hasCommand(name) then
+        exports.staff:runCommand(p, name, args)
+        ran = true -- staff answered, whatever it was
+    elseif executeCommandHandler(name, p, args) then
+        ran = true
+    end
+    if log.enabled("debug") then
+        log.event("chat.commandUsed", { player = p, command = name }, "debug")
+    end
+    if not ran then
+        local unknown = lang.formatFor(p, "There is no /%s command. /help explains the basics.", name)
+        outputChatBox(unknown, p, 255, 80, 80)
+    end
+end, { rate = 5 })
+
+-- staff's /clearchat
+addEventHandler("chatClearRequested", root, function()
+    triggerClientEvent(root, "chatCleared", resourceRoot)
+end)
 
 -- The mode always starts global (the frequency is the radio's own, on the device).
 addEventHandler("characterSpawned", root, function(charId)
@@ -560,6 +652,7 @@ addEventHandler("characterSpawned", root, function(charId)
     st.mode = MODE.GLOBAL
     st.voiceWarned = nil
     triggerClientEvent(source, "chatModeChanged", source, st.mode)
+    listCommands(source)
 end)
 
 -- ---------------------------------------------------------------------------------------------------------
@@ -754,19 +847,19 @@ end)
 addEventHandler("playerJoinAnnounced", root, function(code)
     if #history > 0 then
         outputChatBox(exports.data:translate(code, logic.HISTORY_HEADER), source, 255, 255, 255, true)
-        for _, entry in ipairs(history) do
-            send(entry.text, { source }, entry.rgb)
-        end
+        triggerClientEvent(source, "chatHistorySent", source, history)
     end
-    local name = getPlayerName(source)
-    local langName = exports.data:languageName(code)
+    local name = nameOf(source)
+    local english = logic.languageName(code)
     for _, recipient in ipairs(getElementsByType("player")) do
         -- the joiner has no session yet, so auth cannot say their language: use the one the event carries
         local readerLang = recipient == source and code or lang.code(recipient)
         local template = exports.data:translate(readerLang, logic.JOINED)
+        -- the joiner's language under the name the reader calls it by
+        local langName = exports.data:translate(readerLang, english)
         local ok, line = pcall(string.format, template, name, langName)
         if not ok then
-            line = string.format(logic.JOINED, name, langName)
+            line = string.format(logic.JOINED, name, english)
         end
         outputChatBox(line, recipient, 255, 255, 255, true)
     end
@@ -804,14 +897,12 @@ end
 
 -- A global line from outside the game (discordchat: Discord messages), shown to everyone not /quiet.
 function sendGlobalExternal(tag, name, text)
-    local function format(t)
-        return string.format("#5865F2[%s] #FFFFFF%s#FFFFFF: %s", tostring(tag), tostring(name), t)
-    end
     local players = audience(nil, MODE.GLOBAL)
-    local line = format(tostring(text))
-    send(line, players, logic.COLOURS[MODE.GLOBAL])
-    logic.pushHistory(history, { text = line, rgb = logic.COLOURS[MODE.GLOBAL] })
-    translateFor(nil, "discord", format, tostring(text), players, logic.COLOURS[MODE.GLOBAL])
+    lineSeq = lineSeq + 1
+    local line = { id = lineSeq, mode = "discord", tag = tostring(tag), name = tostring(name), text = tostring(text) }
+    send(line, players)
+    logic.pushHistory(history, line)
+    translateFor(nil, "discord", line.id, tostring(text), players)
     outputServerLog(string.format("[CHAT] [%s] %s: %s", tostring(tag), tostring(name), tostring(text)))
     return true
 end

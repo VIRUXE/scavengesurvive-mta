@@ -13,3 +13,6 @@ addEvent("lockwiresStarted", true) -- title, mode, wires { colour, dead }, joine
 addEvent("lockwiresFelt", true) -- feel, a, b, sparks, joined, dash
 addEvent("lockpickNoiseMade", true) -- x, y, z, sound, reach (to the players near someone at work)
 addEvent("toastShown", true) -- handled by items
+
+-- client-local
+addEvent("chatInputChanged", false) -- the web chat's input opened (true) or closed: lib typing

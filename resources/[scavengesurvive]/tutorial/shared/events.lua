@@ -25,3 +25,7 @@ addEvent("characterStatsSynced", true) -- from character: hud shows its stock co
 addEvent("uiListActionSelected", false)
 addEvent("uiListActionsOpened", false)
 addEvent("uiListClosed", false)
+-- from items: the web inventory opened (a bag worn: true), closed, and an item's action was chosen on it
+addEvent("webInventoryOpened", false)
+addEvent("webInventoryClosed", false)
+addEvent("webInventoryItemActed", false)

@@ -62,6 +62,7 @@ return function(ctx)
         help = "Toggle player and nearby vehicle ESP.",
         playerOnly = true,
         needsDb = false,
+        duty = { exemptFrom = ctx.logic.MAX_LEVEL },
         fn = function(p, _, level)
             if state.duty[p] then
                 hiddenOnDuty[p] = not hiddenOnDuty[p] or nil

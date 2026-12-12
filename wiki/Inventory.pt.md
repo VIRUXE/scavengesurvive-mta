@@ -3,12 +3,31 @@
 Abre o inventário com `I` (reatribuível nas definições de teclas do MTA). É o ecrã onde geres tudo o que carregas.
 
 ## Disposição {#layout}
-- **Centro:** uma lista dos itens do teu inventário, com o título `Inventário (usado/tamanho)`. Cada linha lê-se `[tamanho]Nome`; as ranhuras livres lêem-se `<Vazio>`.
-- **Esquerda:** o painel Estado de saúde: uma contagem de feridas para cada uma de sete partes do corpo (Cabeça, Torso, Braço D, Braço E, Virilha, Perna D, Perna E), a vermelho onde foste atingido por último; `Hemorragia` (a vermelho, a menos que diga 0.00); `Fome` em percentagem (amarelo abaixo de 50, vermelho abaixo de 20); `Infeção alim.` e `Infeção ferida` quando tens uma [infeção](Infection); cada [droga](Drugs) ativa; e, no rodapé, a tua probabilidade de ficares inconsciente com a próxima ferida.
-- **Direita:** sete mosaicos de equipamento, `HEAD`, `FACE`, `EYES` (para os [óculos](Goggles)), `HAND`, `HOLSTER`, `TORSO` e `BACK`, cada um com um modelo 3D vivo, a rodar, do item que tem e o seu nome por baixo (`<EMPTY>` caso contrário). O mosaico `HAND` mostra o que seguras com o seu tamanho, por exemplo `(03) MEAT (UNCOOKED)`; `TORSO` mostra os pontos do colete, `ARMOUR (73)`. Clica num mosaico preenchido para tirar o item, clica num mosaico vazio enquanto seguras um item compatível para o vestir, clica em `HAND` para guardar o item que seguras e clica em `BACK` para passar ao conteúdo do saco vestido. Vê [Roupa e chapéus](Clothes-and-Hats), [Colete](Armour) e [Coldre](Holster).
-- Linhas extra no fundo da lista: o teu saco vestido (`Saco pequeno >`, `Mochila >` ...). Já não há uma linha fixa `Rádio`: um rádio no teu inventário tem *Definições do rádio* e *Ligar* / *Desligar* na sua própria linha (vê [Rádio](Radio)). Abrir a mala de um veículo ou um contentor mostra o seu conteúdo ao lado do teu, com `O meu inventário >` para voltar.
+O teu equipamento aparece disposto como o que se apanhou num dia de busca, em cima de uma bancada: cada item é o seu modelo 3D verdadeiro pousado numa superfície, com o nome numa etiqueta de papel. O jogo continua visível ao meio.
+
+- **Em cima à esquerda, a ficha de saúde:** uma ficha de papel com o desenho de um corpo. Cada ferida aparece rodeada a vermelho no sítio onde está (cabeça, torso, cada braço, virilha, cada perna) com o número de feridas, e a hemorragia fica escrita a vermelho no fundo da ficha, com a sua taxa. Por baixo, `Fome`, `Sede` e a probabilidade de ficares inconsciente são tiras de dez quadrados, a verde, a âmbar abaixo de 50 e a vermelho abaixo de 20 no caso da fome e da sede. As [infeções](Infection), o veneno e as [drogas](Drugs) ativas aparecem como carimbos. Vê [Saúde](Health) e [Hemorragia e feridas](Bleeding-and-Wounds).
+- **Ao lado da ficha, o que tens vestido:** um lugar para a cabeça, a cara, os olhos ([óculos](Goggles)), o torso, as costas e o coldre. Vê [Roupa e chapéus](Clothes-and-Hats), [Colete](Armour) e [Coldre](Holster).
+- **Em baixo à esquerda, Chão:** os itens ao teu alcance (2 m, sem parede pelo meio). A superfície é o chão que pisas: relva, areia, alcatrão, betão e assim por diante.
+- **Em baixo ao centro, Na tua mão:** o único item que seguras.
+- **À direita:** os teus bolsos (ganga), o saco que levas vestido sobre o seu próprio forro e, por baixo, o que tiveres aberto: a mala de um veículo, um porta-luvas, uma caixa, um cacifo ou uma máquina, cada um com o seu fundo (uma carrinha de caixa aberta mostra a caixa de chapa canelada, uma carrinha fechada o chão de contraplacado, um caixote o cartão). Um rádio que leves tem *Definições do rádio* e *Ligar* / *Desligar* nas suas próprias ações (vê [Rádio](Radio)).
+
+Os bolsos, o saco e o contentor aberto têm uma fita amarela ao lado do nome: um troço por item, tão comprido quanto o espaço que ocupa, e quanto espaço sobra.
 
 <!-- shot:shot-inventory -->
+
+## Como se usa {#using-it}
+
+| Faz isto | Para |
+|:--|:--|
+| Arrastar um item para outro sítio | Movê-lo para lá: bolsos, saco, contentor aberto, mão, um lugar no corpo, ou o chão para o largar. O sítio fica com contorno branco se o item couber e vermelho se não couber |
+| Duplo clique num item | Fazer a sua primeira ação (normalmente pegar nele) |
+| Clique direito num item | Ver todas as suas ações |
+| Passar o rato por cima de um item | Ler os seus detalhes |
+| `Esc`, `I` ou o botão Fechar | Fechar o inventário |
+
+Quando o servidor recusa um movimento, o motivo fica escrito a vermelho no próprio item.
+
+Se o inventário novo não conseguir arrancar no teu computador, abre a lista antiga no lugar dele.
 
 ## Capacidade {#capacity}
 O teu inventário tem **6 ranhuras**. Cada item ocupa tantas ranhuras como o seu tamanho (um item de tamanho 3 ocupa 3 ranhuras); vê [Tamanhos dos itens](Item-Sizes) e [Catálogo de itens](Item-Catalogue). Os itens demasiado grandes para guardar, como os caixotes grandes, só podem ser levados nas mãos, num veículo ou numa caixa.
@@ -32,20 +51,20 @@ Ao largar ou plantar um item, o jogo verifica o espaço à volta do modelo contr
 Se o item não couber nem no inventário nem no saco, manténs-o nas mãos e és avisado de que são precisas mais ranhuras.
 
 ## Itens grandes {#big-items}
-Alguns itens levam-se com as duas mãos, com uma animação de levantar e uma pose de transporte: rodas, as caixas, caixotes, cartões e sacos do lixo espalhados pelo mapa, painéis metálicos e portas, o BBQ, a Máquina de soldar, o Gerador, o Cilindro de gás, o Vaso, os Dados, uma Fogueira, um corpo e mais alguns. Nunca entram no teu inventário nem num saco (*Demasiado grande para guardar, vai num veículo ou numa caixa*), e não consegues entrar num veículo enquanto seguras um. Larga-o, entrega-o, ou mete-o numa mala ou numa caixa com `Y` enquanto a lista desse contentor estiver aberta.
+Alguns itens levam-se com as duas mãos, com uma animação de levantar e uma pose de transporte: rodas, as caixas, caixotes, cartões e sacos do lixo espalhados pelo mapa, painéis metálicos e portas, o BBQ, a Máquina de soldar, o Gerador, o Cilindro de gás, o Vaso, os Dados, uma Fogueira, um corpo e mais alguns. Nunca entram no teu inventário nem num saco (*Demasiado grande para guardar, vai num veículo ou numa caixa*), e não consegues entrar num veículo enquanto seguras um. Larga-o, entrega-o, ou mete-o numa mala ou numa caixa arrastando-o para lá, ou com `Y` enquanto esse contentor estiver aberto.
 
 ## Entregar itens {#handing-items-over}
 Com um item na mão e outro jogador a menos de 1,5 m, `N` entrega-lho em vez de o largar. As mãos dele têm de estar vazias, e nenhum de vós pode estar algemado, inconsciente, com as mãos no ar ou em serviço de staff. Vês *Entregaste* e ele vê *Entregaram-te um item*. Um saco ou uma caixa passa com o seu conteúdo.
 
 ## Ações do inventário {#inventory-actions}
-Escolhe uma linha para obteres uma lista de ações:
+Clica com o botão direito num item para veres as suas ações:
 
 - **Equipar** pega no item com as mãos (têm de estar vazias).
 - **Usar** usa-o onde está, por exemplo para comer comida ou ler um bilhete.
-- **Vestir** põe um chapéu, uma máscara, um colete, uma arma de coldre ou roupa.
+- **Vestir** põe um chapéu, uma máscara, um colete, uma arma de coldre ou roupa; **Tirar** tira o que tens vestido.
 - **Combinar** aparece quando seguras alguma coisa: vê [Combinar](Combining).
-- **Mover para ...** envia o item para o saco, a mala ou o contentor abertos, ou de volta para o inventário.
-- Com algo nas mãos, uma linha `<Vazio>` oferece **Guardar em ...** para a lista em que está.
+- **Mover para ...** envia o item para o saco, a mala ou o contentor abertos, ou de volta para os bolsos. Arrastá-lo para lá faz o mesmo.
+- O item que tens na mão tem **Guardar**, **Guardar em ...** e **Largar**; um item no chão tem **Apanhar**, e uma caixa ou um saco no chão tem **Abrir**.
 
 ## Nomes dos itens {#item-names}
 Alguns nomes trazem o seu estado: a comida lê-se `(Cozinhado)` ou `(Cru)`; uma bebida `Garrafa (Água 0.4/0.50)` ou `(Vazia)`; uma arma de fogo as suas balas e munições, `M9 (10/7, 9mm, Ponta oca)`; um Bilhete as suas primeiras palavras ou `(Em branco)`; uma Pistola de choques `(Carregada)` ou `(Descarregada)`; as Sementes a sua quantidade e tipo; uma Botija de gás os seus quilogramas; uma Bateria de carro a sua carga, `Bateria de carro (82%)`; uma Chave o tipo de veículo para que foi cortada, `Chave de carro`, `Chave de barco`, `Chave de reboque`; um Cadeado e corrente `(Cortado)` ou `(Intacto)`; um Código o seu dígito; a Roupa o conjunto que contém; os Comprimidos e os Injetores a sua droga.

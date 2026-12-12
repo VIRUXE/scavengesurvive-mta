@@ -9,6 +9,10 @@ addEvent("itemStaffOpFinished", false)
 addEvent("chatTextTranslated", false)
 -- discordchat passes on the Discord issues forum's packets: (packet, payload), handled in server/bugs.lua
 addEvent("discordBugPacketReceived", false)
+-- what getChatCommands returns for the source player may have changed (duty on or off, /setadmin); chat handles it
+addEvent("staffAccessChanged", false)
+-- /clearchat: chat handles it and clears its clients' boxes
+addEvent("chatClearRequested", false)
 
 -- client to server (handlers registered with net.handler)
 addEvent("staffListActionSelected", true)
@@ -45,6 +49,7 @@ addEvent("bugTriageActionIssued", true)
 addEvent("bugWindowClosed", true)
 
 -- server to client / client-local
+addEvent("chatInputChanged", false) -- the web chat's input opened (true) or closed: lib typing
 addEvent("playerBlackoutChanged", true) -- /lights; handled by world/client/blackout.lua
 addEvent("staffListOpened", true)
 addEvent("staffListDismissed", true)

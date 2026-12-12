@@ -17,3 +17,6 @@ addEvent("replaySessionEnded", true)
 -- server-local, raised by character/auth (declared there too; re-adding is harmless)
 addEvent("playerLoggedOut", false)
 addEvent("characterDied", false)
+
+-- client-local
+addEvent("chatInputChanged", false) -- the web chat's input opened (true) or closed: lib typing

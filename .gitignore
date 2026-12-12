@@ -32,3 +32,8 @@ resources/\[scavengesurvive\]/crafting/recipes.json
 /textures/
 # written by the toxic resource on the server (its terrain grid)
 resources/\[scavengesurvive\]/toxic/terrain.bin
+
+# the web interface: installed packages, build output, raw prototype renders
+/web/node_modules/
+/web/dist/
+/web/public/proto/raw/

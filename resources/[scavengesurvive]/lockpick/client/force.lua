@@ -1,6 +1,7 @@
 -- Forcing a lock with a Screwdriver, as the player sees it (shared/logic/force.lua has the rules, the server the say).
 --   driving   click (or Space) as the marker crosses the middle of the bar: each blow sinks the blade further
 --   twisting  hold the button to wind torque on, ease off to let it fall: keep the needle inside the moving band
+local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
 local lang
 local canvas, draw, c
 
@@ -217,7 +218,7 @@ addEventHandler("onClientKey", root, function(button, press)
         return
     end
     if button == "escape" or button == "backspace" then
-        if press and not isChatBoxInputActive() and not isConsoleActive() then
+        if press and not typing.active() and not isConsoleActive() then
             cancelEvent()
             leave()
         end
@@ -230,7 +231,7 @@ addEventHandler("onClientKey", root, function(button, press)
         session.holding = false
         return
     end
-    if isChatBoxInputActive() or isConsoleActive() or isMainMenuActive() then
+    if typing.active() or isConsoleActive() or isMainMenuActive() then
         return
     end
     if session.depth < 1 then

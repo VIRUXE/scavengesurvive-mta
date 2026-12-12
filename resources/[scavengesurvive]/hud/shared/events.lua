@@ -32,6 +32,7 @@ addEvent("machineHoldReleased", true) -- handled by items (#145)
 addEvent("hotwireTipRequested", true) -- the dashboard: the player's first time driving a hotwired vehicle
 
 -- server to client / client-local
+addEvent("chatInputChanged", false) -- the web chat's input opened (true) or closed: lib typing
 addEvent("vehicleBayMenuShown", true)
 addEvent("characterStatsSynced", true)
 addEvent("deathScreenShown", true)

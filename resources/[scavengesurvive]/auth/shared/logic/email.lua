@@ -1,5 +1,5 @@
--- Email confirmation (port addition, no upstream counterpart): every account confirms an email address before it
--- may play. The server mails a 6-digit code (a row in email_outbox, sent by ops/mailer) and the player types it
+-- Optional email confirmation for server news. The server mails a 6-digit code
+-- (a row in email_outbox, sent by ops/mailer) and the player types it
 -- into an input dialog. Pure: validation, the code checks and the dialog and mail texts; the server keeps the
 -- state per player and passes tr (its translation for the player's dialog language), identity by default.
 local email = {}
@@ -127,12 +127,12 @@ end
 
 -- lang:begin
 email.TEXTS = {
-    emailTitle = "Confirm your email",
+    emailTitle = "Server news by email",
     codeTitle = "Enter your confirmation code",
-    registerNote = "Next you will need a VALID email address: we send a code to it and you cannot play until you"
-        .. " confirm it.",
-    emailBody = "Type a VALID email address you can open right now.\nWe will send a 6-digit code to it, and you"
-        .. " cannot join the game until you type that code here.\nWe only use it for your account.",
+    registerNote = "After creating your account, you can add an email address to receive server news.",
+    emailBody = "Want to receive news about Scavenge & Survive? Enter your email address and we'll send you a"
+        .. " 6-digit confirmation code.\nYou can also choose Skip and play without an email address.",
+    skip = "Skip",
     codeBody = "We sent a 6-digit code to %s.\nType it below and press Accept.\n\nCheck your inbox and spam folder;"
         .. " it can take a minute.\nWrong address? Type the right one in the box instead.\nNothing arrived? Leave the"
         .. " box empty and press Accept for a new code (once a minute).",

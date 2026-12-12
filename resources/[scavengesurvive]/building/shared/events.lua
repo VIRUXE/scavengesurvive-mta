@@ -11,6 +11,7 @@ addEvent("vehicleKeypadSetupSubmitted", true)
 addEvent("vehicleKeypadSubmitted", true)
 
 -- server to client / client-local
+addEvent("chatInputChanged", false) -- the web chat's input opened (true) or closed: lib typing
 addEvent("keypadOpened", true)
 addEvent("keypadClosed", true)
 addEvent("vehicleKeypadOpened", true)

@@ -141,8 +141,9 @@ end
 
 function ctx.onlinePlayers()
     local out = {}
+    -- by account name (what the chat shows and offers); a client's own nick only before it has logged in
     for _, p in ipairs(getElementsByType("player")) do
-        out[#out + 1] = { name = getPlayerName(p), player = p }
+        out[#out + 1] = { name = exports.auth:getAccountName(p) or getPlayerName(p), player = p }
     end
     return out
 end
@@ -515,13 +516,30 @@ function getLevel(player)
     return ctx.level(player)
 end
 
--- dev's rcon "cmd" verb: executeCommandHandler applies the Default ACL too, so the bridged names come through here
+-- Runs a staff command (by name or alias) for a player through dispatch, as typed: chat's input sends every staff
+-- command here (onPlayerCommand never fires for it), and dev's rcon "cmd" verb too (executeCommandHandler applies
+-- the Default ACL, so the bridged names would be denied). Returns whether the command's fn ran.
 function runCommand(player, name, argsText)
     local def = ctx.reg.byName[tostring(name)]
-    if not def or not isElement(player) then
+    if not def or not isElement(player) or getElementType(player) ~= "player" then
         return false
     end
     return dispatch(player, def, tostring(argsText or ""))
+end
+
+-- true for a registered staff command name or alias (chat routes those to runCommand)
+function hasCommand(name)
+    return ctx.reg.byName[tostring(name)] ~= nil
+end
+
+-- The slash commands this player can use right now, for chat's autocomplete: { { name, aliases | nil, usage, help } }
+-- in registration order. A player without an account is level 0; staffAccessChanged says when to ask again.
+function getChatCommands(player)
+    if not isElement(player) or getElementType(player) ~= "player" then
+        return {}
+    end
+    local lvl = ctx.accountId(player) and ctx.level(player) or 0
+    return logic.chatCommands(ctx.reg, lvl, state.duty[player] ~= nil)
 end
 
 function isOnDuty(player)

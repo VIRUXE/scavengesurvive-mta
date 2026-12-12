@@ -3,6 +3,7 @@
 -- crouch asks for hands up, crouch alone while they are up asks to lower them, and aim with look-behind (on
 -- foot) or look-behind with the horn (driving) shouts the /aimshout line. The server decides and plays the animation.
 -- read and closed again: a handle left open locks the client's cached copy, so a changed file fails to download
+local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
 local poses
 do
     local f = fileOpen("shared/logic/poses.lua", true)
@@ -66,7 +67,7 @@ local function free()
         and not getPedOccupiedVehicle(localPlayer)
         and not getElementData(localPlayer, "character.knockedOut")
         and not getElementData(localPlayer, "character.cuffed")
-        and not isChatBoxInputActive()
+        and not typing.active()
         and not isMTAWindowActive()
 end
 
@@ -134,7 +135,7 @@ local function onJump()
 end
 
 local function onShoutKey()
-    if isPedDead(localPlayer) or isChatBoxInputActive() then
+    if isPedDead(localPlayer) or typing.active() then
         return
     end
     local combo

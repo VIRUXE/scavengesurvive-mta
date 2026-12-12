@@ -2,6 +2,7 @@
 -- on the right of the screen while the server has the player tweaking an item, the mouse shown with the walk key
 -- (LALT) or hidden with the Move button so the player can step away from the item, Enter or Done to finish, and
 -- a yellow arrow on a built defence showing the side it faces. Every click is a request; the server moves the item.
+local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
 local function loadFile(path, chunkName)
     local f = fileOpen(path, true)
     local src = fileRead(f, fileGetSize(f))
@@ -124,7 +125,7 @@ end)
 
 -- the walk key shows the mouse (and hides it again); Enter with the mouse up finishes, as upstream's key 16 did
 local function toggleCursor()
-    if state and not isChatBoxInputActive() and not isConsoleActive() then
+    if state and not typing.active() and not isConsoleActive() then
         setCursor(not state.cursor)
     end
 end

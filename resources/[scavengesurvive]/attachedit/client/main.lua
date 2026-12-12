@@ -4,6 +4,7 @@
 -- open, and cancelled there, so no GTA control or MTA bind on them fires meanwhile (rcon "key" presses arrive the
 -- same way). Enter sends the row to the server, which logs it and appends it to attachedit-out.lua; Escape clears
 -- the preview and closes.
+local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
 local logic
 do
     local f = fileOpen("shared/logic/attachedit.lua", true)
@@ -87,7 +88,7 @@ local function save()
 end
 
 onKey = function(key, down)
-    if not state or not down or isChatBoxInputActive() or isConsoleActive() or isMainMenuActive() then
+    if not state or not down or typing.active() or isConsoleActive() or isMainMenuActive() then
         return
     end
     local result = logic.handleKey(state, key)

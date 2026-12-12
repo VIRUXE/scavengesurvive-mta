@@ -191,4 +191,10 @@ return {
     radioClockSent = true,
     radioVoiceHeard = true,
     radioRefused = true,
+    webuiMessageSent = false,
+    webviewPageReported = true,
+    webInventoryOpened = false,
+    webInventoryClosed = false,
+    webInventoryItemActed = false,
+    chatInputChanged = false,
 }

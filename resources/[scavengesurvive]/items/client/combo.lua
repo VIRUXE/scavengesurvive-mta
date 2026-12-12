@@ -7,6 +7,7 @@
 -- render target swapped in for the body's digit texture (replace.fx), redrawn whenever a dial turns.
 -- ctx = { models = client/models.lua, lang = lib lang }
 return function(ctx)
+    local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
     local models, lang = ctx.models, ctx.lang
     local BODY_MODEL, SHACKLE_MODEL = 20264, 20265
     local SHOWN = { 2, 7, 4, 9 } -- make_props COMBO_SHOWN: the motel-number cell (1 to 9) each dial's facet shows
@@ -177,7 +178,7 @@ return function(ctx)
     end)
 
     addEventHandler("onClientKey", root, function(key, press)
-        if not s or not press or isChatBoxInputActive() or isConsoleActive() then
+        if not s or not press or typing.active() or isConsoleActive() then
             return
         end
         local digit = key:match("^num_(%d)$") or key:match("^(%d)$")

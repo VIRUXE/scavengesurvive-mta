@@ -1,0 +1,8 @@
+@import "./design/tokens.css";
+:root {
+  font-family: var(--plain);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; color: inherit; }

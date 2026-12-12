@@ -51,6 +51,7 @@ return function(ctx)
         setElementData(p, "staff.duty", true, "broadcast", "deny")
         setElementModel(p, logic.dutySkin(exports.items:isFemaleSkin(skin)))
         state.nametags[p] = true
+        triggerEvent("staffAccessChanged", p)
     end
 
     local function sendDutyView(p)
@@ -88,6 +89,8 @@ return function(ctx)
         ctx.esp.sendTo(p)
         log.event("staff.dutyChanged", { player = p, on = false, silent = silent == true })
         if not silent then
+            -- silent is the player leaving or this resource stopping: nobody to tell what changed
+            triggerEvent("staffAccessChanged", p)
             ctx.say(p, " >  You are off duty.")
             ctx.msgStaff(1, " >  %s went off duty", getPlayerName(p))
             ctx.log(p, "duty_off")
@@ -239,6 +242,7 @@ return function(ctx)
         usage = "/goto <player>",
         help = "Teleport to a player (on duty)",
         needsDb = false,
+        duty = { exemptFrom = logic.MAX_LEVEL },
         fn = function(p, args, lvl)
             if needsDuty(p, lvl) then
                 return
@@ -274,6 +278,7 @@ return function(ctx)
         usage = "/get (or /bring) <player>",
         help = "Teleport a player to you (on duty)",
         needsDb = false,
+        duty = { exemptFrom = logic.MAX_LEVEL },
         fn = function(p, args, lvl)
             if needsDuty(p, lvl) then
                 return
@@ -308,6 +313,7 @@ return function(ctx)
         usage = "/takeback [player]",
         help = "Undo your last /goto, /get or /gotopos (or the last one for that player): back to where they were",
         needsDb = false,
+        duty = { exemptFrom = logic.MAX_LEVEL },
         fn = function(p, args, lvl)
             if needsDuty(p, lvl) then
                 return
@@ -349,6 +355,7 @@ return function(ctx)
         usage = "/gotopos <x> <y> <z>",
         help = "Teleport to coordinates (with or without commas)",
         needsDb = false,
+        duty = { exemptFrom = logic.MAX_LEVEL },
         fn = function(p, args, lvl)
             if needsDuty(p, lvl) then
                 return
@@ -435,6 +442,7 @@ return function(ctx)
         usage = "/tp [place | x y z | save <name> | del <name>]",
         help = "Teleport to a named place (a list without arguments) or coordinates; save and delete places (on duty)",
         needsDb = false,
+        duty = { exemptFrom = logic.MAX_LEVEL },
         fn = function(p, args, lvl)
             if needsDuty(p, lvl) then
                 return
@@ -875,7 +883,9 @@ return function(ctx)
                         exports.auth:setSessionAdminLevel(online, newLevel)
                         ctx.say(online, " >  %s made you a level %d %s", ctx.name(actor), newLevel, levelName)
                         if newLevel < 2 and state.duty[online] then
-                            dutyOff(online)
+                            dutyOff(online) -- says staffAccessChanged itself
+                        else
+                            triggerEvent("staffAccessChanged", online)
                         end
                     end
                     ctx.say(actor, " >  You set %s to level %d (%s).", name, newLevel, levelName)
@@ -937,6 +947,7 @@ return function(ctx)
         playerOnly = true,
         usage = "/di <radius>",
         help = "Delete every loose world item within <radius> metres (1-200) of you",
+        duty = { exemptFrom = logic.MAX_LEVEL },
         fn = function(p, args, lvl)
             if needsDuty(p, lvl) then
                 return

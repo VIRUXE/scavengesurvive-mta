@@ -173,7 +173,7 @@ help.EXTRA_COMMANDS = {
     { "/l  /g  /r", T.cmdChatModes },
     { "/report <name>", T.cmdReport },
     { "/bug", T.cmdBug },
-    { "/lang <code>", T.cmdLang },
+    { "/lang", T.cmdLang },
     { "/lock", T.cmdLock },
     { "/radio", T.cmdRadio },
 }

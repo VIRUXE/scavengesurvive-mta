@@ -11,10 +11,23 @@
     <script src="server/main.lua" type="server"/>
     <script src="client/main.lua" type="client"/>
     <script src="client/help.lua" type="client"/>
-    <script src="client/modehint.lua" type="client"/>
+    <script src="client/webchat.lua" type="client"/>
     <file src="shared/logic/chat.lua"/>
+    <file src="shared/logic/chatview.lua"/>
     <file src="shared/logic/help.lua"/>
     <file src="shared/logic/tips.lua"/>
+    <!-- the web chat page, built from web/src/chat (npm run build:game) -->
+    <!-- web:begin -->
+    <file src="web/app.css" />
+    <file src="web/app.js" />
+    <file src="web/index.html" />
+    <!-- web:end -->
+    <!-- typed commands run through executeCommandHandler (server/main.lua chatCommandIssued) -->
+    <aclrequest>
+        <right name="function.executeCommandHandler" access="true"/>
+    </aclrequest>
+    <export function="getChatRect" type="client"/>
+    <export function="isInputActive" type="client"/>
     <export function="setChatMode" type="server"/>
     <export function="sendAs" type="server"/>
     <export function="sendGlobalExternal" type="server"/>

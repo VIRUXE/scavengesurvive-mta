@@ -35,4 +35,4 @@ Worth 1 [Scrap Metal](Scrap-Metal) in a Scrap Machine, see [Scrap](Scrap).
 
 ## See also
 
-[Car Batteries & Starters](Car-Batteries-and-Starters), [Controls](Controls), [Getting Started](Getting-Started), [Inventory](Inventory), [Vehicles](Vehicles), [Workbench](Workbench)
+[Car Batteries & Starters](Car-Batteries-and-Starters), [Controls](Controls), [Getting Started](Getting-Started), [Inventory](Inventory), [Reports & Bans](Reports-and-Bans), [Vehicles](Vehicles), [Workbench](Workbench)

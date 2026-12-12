@@ -106,6 +106,8 @@ $ssAcl = New-AclElement "acl" ([ordered]@{ name = "ScavengeSurvive" })
 # auth kicks banned / non-whitelisted players, staff kicks on /kick, /ban and /warn, and /restart restarts a resource
 [void]$ssAcl.AppendChild((New-AclElement "right" ([ordered]@{ name = "function.kickPlayer"; access = "true" })))
 [void]$ssAcl.AppendChild((New-AclElement "right" ([ordered]@{ name = "function.restartResource"; access = "true" })))
+# chat runs a /command typed in its web input with the player's own command rights
+[void]$ssAcl.AppendChild((New-AclElement "right" ([ordered]@{ name = "function.executeCommandHandler"; access = "true" })))
 $default = $root.SelectSingleNode('acl[@name="Default"]')
 if (-not $default) { throw "acl.xml has no Default ACL" }
 [void]$root.InsertBefore($group, $default)

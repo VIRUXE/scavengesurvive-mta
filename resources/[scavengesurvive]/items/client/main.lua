@@ -96,7 +96,33 @@ function maskProtection()
 end
 inventoryCtx.small = small
 inventoryCtx.gardening = gardening
+-- the web inventory, the inventory UI: the list hands it every payload, and stands in only without a page
+local webInventory = loadModule("client/webinventory.lua")({
+    itemview = loadModule("shared/logic/itemview.lua"),
+    surfaces = loadModule("shared/logic/surfaces.lua"),
+    ground = loadModule("shared/logic/ground.lua"),
+    apparel = apparel,
+    world = world,
+    lang = lang,
+})
+inventoryCtx.web = webInventory
 loadModule("client/inventory.lua")(inventoryCtx)
+
+-- luacheck: globals webInventoryIsOpen closeWebInventory webInventoryViewText
+-- client exports for ui (listIsOpen, listClose, inventoryViewText answer for the web inventory too): it counts as an
+-- open window, closing the window closes it, and its text is what staff spectate and the replay recorder see
+function webInventoryIsOpen()
+    return webInventory.isOpen() == true
+end
+
+function closeWebInventory()
+    webInventory.close()
+    return true
+end
+
+function webInventoryViewText()
+    return webInventory.viewText()
+end
 loadModule("client/text.lua")(machines)
 loadModule("client/combo.lua")({ models = models, lang = lang })
 loadModule("client/firework.lua")(loadModule("shared/logic/firework.lua"))

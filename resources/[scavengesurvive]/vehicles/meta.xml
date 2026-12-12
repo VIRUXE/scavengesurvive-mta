@@ -118,6 +118,10 @@
     <file src="files/dirt.dds"/>
     <file src="shared/data/trailer_hd.lua"/>
     <file src="shared/data/body_hd.lua"/>
+    <file src="shared/data/ranger_hd.lua"/>
+    <file src="files/body_hd/599_copcarru92interior128.dds"/>
+    <file src="files/body_hd/599_vehiclepoldecals128.dds"/>
+    <file src="files/body_hd/599_vehicleshatter128.dds"/>
     <file src="files/body_hd/425_hunter8bit128a.dds"/>
     <file src="files/body_hd/425_hunteralpha8bit64a.dds"/>
     <file src="files/body_hd/425_hunterbody8bit256a.dds"/>

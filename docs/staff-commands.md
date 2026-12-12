@@ -34,6 +34,25 @@ and Escape for the two buttons. Players (level 0) get nothing from the key, as t
 row per level, usage and description in columns, and a filter box that matches name, usage and description.
 Double-clicking a command (or **Open in panel**) opens the staff panel on that command's form.
 
+## Commands in the chat
+
+The web chat (resource `chat`) autocompletes slash commands and lays out each one's parameters from its usage line.
+It offers a player only what they can use right now: `exports.staff:getChatCommands(player)` returns, in registration
+order, every staff command their level reaches (level 0 ones such as `/report` and `/bug` included; no account means
+level 0) as `{ name, aliases, usage, help }`. A command whose main use needs duty carries `duty = { exemptFrom = n }`
+in its registration (`/goto`, `/get`, `/takeback`, `/gotopos`, `/tp`, `/di` and `/esp` from level 5, the
+`/itemgoto`, `/itemdel`, `/itemhp`, `/itemmove` item actions from level 4, `/spawncheck` with no exemption) and is left
+out off duty below that level. The mark only informs the list; each handler keeps its own duty check, and a command
+where only some forms need duty (`/spec`, `/veh`, `/additem`, `/kit`, `/replay`) is not marked. The server-local event
+`staffAccessChanged` (source = the player) tells chat to ask again: on duty, off duty (also the restart handoff's
+restore and `/setadmin` taking a member off duty) and `/setadmin` changing an online player's level.
+
+Typed commands no longer pass through MTA's console path: chat sends every name for which
+`exports.staff:hasCommand(name)` is true to `exports.staff:runCommand(player, name, argsText)`, which runs the same
+`dispatch` as everything else (level gate with `CMDERROR4`, player-only and database checks). `/clearchat` clears
+MTA's chat box and raises the server-local `chatClearRequested` on root, which chat handles to clear its clients'
+boxes.
+
 ## Vehicle manager (`/veh`)
 
 `/veh` with no arguments opens a CEGUI window (`client/vehicles.lua`, server half in `server/vehicles.lua`) that
@@ -291,4 +310,6 @@ and forwards the arguments through `staffCommandIssued`; the server dispatches t
 the level gate, and cancels `onPlayerCommand` for those names so MTA neither runs its own kick/ban nor prints
 the denial. The set is `logic.CHAT_BRIDGED` (`shared/logic/staff.lua`); a new command with one of MTA's
 names goes there. `executeCommandHandler` applies the same ACL check, so `rcon.ps1 cmd <player> kick …` falls
-back to `exports.staff:runCommand(player, name, args)` (live run: `docs/reviews/2026-10-23-m7-live.md`).
+back to `exports.staff:runCommand(player, name, args)` (live run: `docs/reviews/2026-10-23-m7-live.md`). The web
+chat sends them (and every other staff command) to that export directly, so none of this applies to what is typed
+there; the client-side forwarding and the `onPlayerCommand` cancel remain for the F8 console.

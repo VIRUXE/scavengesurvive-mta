@@ -4,6 +4,7 @@
 -- read straight from the keyboard: the movement keys as bound, the rest as fixed keys (GTA binds Space to sprint and
 -- Shift to jump, which is the wrong way round here). Falling after landing in mid-air does no harm.
 
+local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
 local BASE_SPEED = 20 -- m/s at the default wheel step
 local MIN_SPEED, MAX_SPEED = 2, 400
 local WHEEL_STEP = 1.25
@@ -82,12 +83,12 @@ local function held(control)
     return false
 end
 
-local function typing()
-    return isChatBoxInputActive() or isConsoleActive() or isMainMenuActive() or isCursorShowing()
+local function inputBlocked()
+    return typing.active() or isConsoleActive() or isMainMenuActive() or isCursorShowing()
 end
 
 local function onWheel(_, _, dir)
-    if not flying or typing() then
+    if not flying or inputBlocked() then
         return
     end
     speed = math.max(MIN_SPEED, math.min(MAX_SPEED, dir > 0 and speed * WHEEL_STEP or speed / WHEEL_STEP))
@@ -179,7 +180,7 @@ addEventHandler("onClientPreRender", root, function(slice)
     local dt = math.min(slice, 100) / 1000
 
     local tx, ty, tz = 0, 0, 0
-    if not typing() then
+    if not inputBlocked() then
         local turn = (held("left") and 1 or 0) - (held("right") and 1 or 0)
         heading = (heading + turn * TURN_RATE * dt) % 360
         local f = (held("forwards") and 1 or 0) - (held("backwards") and 1 or 0)
