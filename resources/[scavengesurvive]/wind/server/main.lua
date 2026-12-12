@@ -31,8 +31,21 @@ local function save()
     setElementData(root, "wind.state", state, false)
 end
 
+-- player -> true once client/main.lua has asked: a client still downloading has no handler for the event yet
+local ready = {}
+
 local function broadcast(player)
-    triggerClientEvent(player or root, "windChanged", resourceRoot, state.heading, state.strength, state.rate)
+    local to = player
+    if not to then
+        to = {}
+        for p in pairs(ready) do
+            to[#to + 1] = p
+        end
+        if #to == 0 then
+            return
+        end
+    end
+    triggerClientEvent(to, "windChanged", resourceRoot, state.heading, state.strength, state.rate)
 end
 
 -- the target strength of the weather now; world may be down, then the last one holds
@@ -98,10 +111,15 @@ function clearWind()
 end
 
 net.handler("windRequested", function(player)
+    ready[player] = true
     if state then
         broadcast(player)
     end
 end, { rate = 2 })
+
+addEventHandler("onPlayerQuit", root, function()
+    ready[source] = nil
+end)
 
 addEventHandler("onResourceStart", resourceRoot, function()
     if not db.connect("wind") then
