@@ -162,17 +162,28 @@ local function view(command, text)
     return { name = command.name, about = text(command.about), params = params }
 end
 
+-- A staff field's name is its usage text ("player|name", "name|model", "get|goto|enter"): the box gets a label
+-- instead, since its choices are offered as buttons and never need spelling out.
+local function staffLabel(f, options)
+    if f.kind == "player" then
+        return "player"
+    elseif options then
+        return "option"
+    end
+    return (f.name:gsub("|", " or "))
+end
+
 -- A staff command (staff's getChatCommands: name, usage, help and the fields its usage parses into: { name, kind =
 -- "player" | "choice" | "text", optional, options }) the same way. Staff texts are English, as registered; a box
--- shows the whole usage while it is filled, and the last free-text box takes the rest of the line.
+-- shows what the command does while it is filled, and the last free-text box takes the rest of the line.
 local function staffView(command)
     local params = {}
     local fields = command.fields or {}
     for i, f in ipairs(fields) do
         local options = f.options and #f.options > 0 and f.options or nil
         params[i] = {
-            name = f.name,
-            about = command.usage,
+            name = staffLabel(f, options),
+            about = command.help or command.usage,
             kind = f.kind == "player" and "player" or (options and "choice" or nil),
             choices = options,
             optional = f.optional or nil,

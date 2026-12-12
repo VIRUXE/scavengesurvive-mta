@@ -63,12 +63,19 @@
   const matches = $derived(naming === null ? [] : commands.filter((c) => c.name.startsWith(naming)).slice(0, MAX_CHOICES));
   // a box being filled: what it offers, narrowed by what is typed in it
   const param = $derived(cmd ? params(cmd)[at] : undefined);
-  const offers = $derived.by(() => {
-    if (!param) return [];
-    const all = [...(param.kind === "player" ? players : []), ...(param.choices ?? [])];
-    const typed = (vals[at] ?? "").toLowerCase();
-    return all.filter((c) => c.toLowerCase().startsWith(typed) && c.toLowerCase() !== typed).slice(0, MAX_CHOICES);
+  // a box's fixed words are paper buttons, all of them in view (the one it holds marked); the players online follow
+  // as rows, narrowed by what is typed
+  const typed = $derived((vals[at] ?? "").toLowerCase());
+  const chips = $derived.by(() => {
+    const all = param?.choices ?? [];
+    return all.some((c) => c.toLowerCase() === typed) ? all : all.filter((c) => c.toLowerCase().startsWith(typed));
   });
+  const people = $derived(
+    param?.kind === "player"
+      ? players.filter((c) => c.toLowerCase().startsWith(typed) && c.toLowerCase() !== typed).slice(0, MAX_CHOICES)
+      : [],
+  );
+  const offers = $derived([...chips, ...people]);
   let caret = $state(0);
   const mention = $derived(cmd || draft.startsWith("/") ? undefined : draft.slice(0, caret).match(/(?:^|\s)@([^\s@]*)$/)?.[1]);
   const query = $derived(open && channel === "global" ? mention?.match(/^(?:discord:)?([a-z0-9_.]{0,32})$/i)?.[1].toLowerCase() : undefined);
@@ -101,7 +108,8 @@
   $effect(() => {
     count;
     mention;
-    pick = 0;
+    const held = chips.findIndex((c) => c.toLowerCase() === typed);
+    pick = Math.max(0, held);
   });
 
   $effect(() => {
@@ -190,6 +198,7 @@
     if (scroll(e) || !cmd) return;
     const list = params(cmd);
     const last = n === list.length - 1;
+    const fresh = offers.length > 0 && offers[pick]?.toLowerCase() !== (vals[n] ?? "").toLowerCase();
     const take = () => {
       vals[n] = offers[pick];
       if (!last) at = n + 1;
@@ -204,13 +213,18 @@
       if (vals[n]) at = n + 1;
     } else if (e.key === "Tab") {
       e.preventDefault();
-      if (offers.length && !e.shiftKey) take();
+      if (fresh && !e.shiftKey) take();
       else at = Math.max(0, Math.min(list.length - 1, n + (e.shiftKey ? -1 : 1)));
     } else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && offers.length) {
       e.preventDefault();
       cycle(e.key === "ArrowUp" ? -1 : 1);
+    } else if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && chips.length && pick < chips.length && (!vals[n] || chips.includes(vals[n]))) {
+      // the buttons lie in a row: the side arrows walk along them while the box holds nothing typed by hand
+      e.preventDefault();
+      pick = (pick + (e.key === "ArrowLeft" ? -1 : 1) + chips.length) % chips.length;
     } else if (e.key === "Enter") {
-      if (offers.length && vals[n]) return take();
+      // an empty box that must hold one of its words takes the marked one; an optional one may go empty
+      if (fresh && (vals[n] || (chips.length && !list[n].optional))) return take();
       const gap = list.findIndex((p, i) => !p.optional && !vals[i].trim());
       if (gap >= 0) {
         missing = gap;
@@ -286,9 +300,19 @@
         <li class="title" class:missing={at === missing && !vals[at]}>
           <b>{param.name}</b><span>{param.about}</span>{#if param.optional}<small>{t("optional")}</small>{/if}
         </li>
-        {#each offers as o, n (o)}
+        {#if chips.length}
+          <li class="chips">
+            {#each chips as o, n (o)}
+              <button
+                class:on={n === pick}
+                class:held={o.toLowerCase() === typed}
+                onpointerdown={(e) => (e.preventDefault(), choose(o))}>{o}</button>
+            {/each}
+          </li>
+        {/if}
+        {#each people as o, n (o)}
           <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-          <li class="row" class:on={n === pick} onpointerdown={(e) => (e.preventDefault(), choose(o))}>{o}</li>
+          <li class="row" class:on={chips.length + n === pick} onpointerdown={(e) => (e.preventDefault(), choose(o))}>{o}</li>
         {/each}
       </menu>
     {:else if names.length}
@@ -371,7 +395,13 @@
   menu li { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0.55rem; border-radius: var(--corner); }
   menu b { font-weight: 600; font-size: 0.86rem; }
   menu .row { cursor: pointer; }
-  menu .row span { margin-left: auto; padding-left: 0.8rem; color: var(--ink-soft); text-align: right; }
+  menu .row { flex-wrap: wrap; row-gap: 0.2rem; }
+  menu .row span { flex: 1 1 13rem; margin-left: auto; padding-left: 0.8rem; color: var(--ink-soft); text-align: right; }
+  /* a box's fixed words: paper buttons in a row; the marked one is ink, the one the box holds is pressed in */
+  menu .chips { flex-wrap: wrap; gap: 0.3rem; padding: 0.25rem 0.45rem 0.4rem; }
+  menu .chips button { border: 0; cursor: pointer; background: var(--paper-lit); color: var(--ink); font: 600 0.8rem/1 var(--plain); padding: 0.32rem 0.6rem 0.36rem; border-radius: var(--corner); box-shadow: var(--shadow-paper); }
+  menu .chips button.held { box-shadow: inset 0 0 0 0.12rem var(--ink); }
+  menu .chips button.on { background: var(--ink); color: var(--chalk); box-shadow: none; }
   menu code { font: 400 0.72rem/1 var(--plain); color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--ink-soft); border-radius: var(--corner); padding: 0.14rem 0.3rem; }
   menu code.optional { box-shadow: none; padding-left: 0; padding-right: 0; }
   menu .title span { color: var(--ink-soft); }

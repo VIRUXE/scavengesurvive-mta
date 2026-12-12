@@ -54,4 +54,9 @@ export const COMMANDS: Command[] = [
   { name: "kick", about: "remove a player from the server", staff: true, params: [player("Who to remove"), reason] },
   { name: "mute", about: "stop a player talking", staff: true, params: [player("Who to mute"), { name: "seconds", about: "For how long", kind: "choice", choices: ["60", "300", "3600", "forever"] }, { ...reason, optional: true }] },
   { name: "spec", about: "watch a player", staff: true, params: [{ ...player("Who to watch"), choices: ["next", "prev", "off"] }] },
+  { name: "veh", about: "Alone: the vehicle manager window. With a name or model: spawn it. With an action: control a vehicle", staff: true, params: [
+    { name: "name or model", about: "Alone: the vehicle manager window. With a name or model: spawn it. With an action: control a vehicle", optional: true },
+    { name: "option", about: "Alone: the vehicle manager window. With a name or model: spawn it. With an action: control a vehicle", kind: "choice", choices: ["get", "goto", "enter", "owner", "delete", "respawn", "lock", "unlock", "removekey", "destroy"], optional: true },
+    { name: "id", about: "Alone: the vehicle manager window. With a name or model: spawn it. With an action: control a vehicle", optional: true },
+  ] },
 ];
