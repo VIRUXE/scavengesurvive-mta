@@ -34,10 +34,15 @@ local UPSERT_BUDGETS = "INSERT INTO world_budget (category, zone, cap, remainder
     .. "ON DUPLICATE KEY UPDATE cap = VALUES(cap), allowance = LEAST(allowance, VALUES(cap))"
 
 -- alive = every item that came from a loot point of the zone, wherever it is now (ADR 0001: carried stock counts);
--- loot.count_carried = 0 counts only items in the world or in containers.
-local SELECT_BUDGETS = "SELECT b.zone, b.cap, b.remainder, b.allowance, (SELECT COUNT(*) FROM items i "
-    .. "WHERE i.loot_zone = b.zone AND (? = 1 OR i.holder_char_id IS NULL)) AS alive "
-    .. "FROM world_budget b WHERE b.category = 'loot'"
+-- loot.count_carried = 0 counts only items in the world or in containers. The condition is left out of the SQL when
+-- carried stock counts: even a "? = 1 OR ..." that is always true kept the count from being read off the index alone.
+local function selectBudgets()
+    local held = tonumber(settings["loot.count_carried"]) == 0 and " AND i.holder_char_id IS NULL" or ""
+    return "SELECT b.zone, b.cap, b.remainder, b.allowance, (SELECT COUNT(*) FROM items i "
+        .. "WHERE i.loot_zone = b.zone"
+        .. held
+        .. ") AS alive FROM world_budget b WHERE b.category = 'loot'"
+end
 
 -- The cap is passed in: the stored cap scaled for the players online.
 local UPDATE_BUDGET = "UPDATE world_budget SET remainder = ?, "
@@ -66,7 +71,7 @@ end
 -- Unspent refill expires at the next tick (fillWorld spends each tick's allowance as soon as it is granted). On
 -- restart, retain at most one interval (never award fresh allowance).
 local function loadAllowances(cb)
-    db.query(SELECT_BUDGETS, { setting("loot.count_carried", 1) }, function(rows)
+    db.query(selectBudgets(), {}, function(rows)
         if not rows then
             allowance = {} -- fail closed until a successful refill reloads the budget
             budgetBusy = false
@@ -107,8 +112,7 @@ local function refillTick()
     budgetBusy = true
     local rate, floor = setting("loot.refill_rate", 0.10), setting("loot.refill_floor", 0.02)
     local interval = setting("world.refill_interval_s", 300)
-    local carried = setting("loot.count_carried", 1)
-    db.query(SELECT_BUDGETS, { carried }, function(rows)
+    db.query(selectBudgets(), {}, function(rows)
         if not rows then
             budgetBusy = false
             return
@@ -160,7 +164,7 @@ function refillNow()
         return false
     end
     budgetBusy = true
-    db.query(SELECT_BUDGETS, { setting("loot.count_carried", 1) }, function(rows)
+    db.query(selectBudgets(), {}, function(rows)
         if not rows then
             budgetBusy = false
             return
@@ -568,38 +572,23 @@ end
 -- with one loot_roll call. done(ok, spots, items): ok false when the call failed (the caller reloads the allowance),
 -- spots and items what was placed. A quiet batch emits no lootSpawned. The caller holds budgetBusy.
 -- Include loot near the expanded placement search, with room for slot offsets and both item footprints.
--- One SELECT per point, joined by UNION: each box is then a range read of the spatial index. A single MULTIPOLYGON
--- of every box has a bounding box as wide as the points lie apart and read all of world_items_pos.
+-- The boxes go in as one JSON array and each is a range read of the spatial index. A single MULTIPOLYGON of every
+-- box has a bounding box as wide as the points lie apart, and read all of world_items_pos (2 s for 60 points).
 local NEAR = roll.WORLD_SEARCH_RADIUS + 6.5
-local LYING_SELECT = "SELECT i.id, i.type_uname, i.x, i.y, i.z, i.rz, i.ground_nx, i.ground_ny"
-    .. " FROM world_items_pos p JOIN items i ON i.id = p.item_id "
-    .. "WHERE ST_Contains(ST_GeomFromText('POLYGON(%s)'), p.pos)"
-    .. " AND IFNULL(i.interior, 0) = 0 AND IFNULL(i.dimension, 0) = 0"
+local LYING_SQL = "SELECT DISTINCT i.id, i.type_uname, i.x, i.y, i.z, i.rz, i.ground_nx, i.ground_ny "
+    .. "FROM JSON_TABLE(?, '$[0][*]' COLUMNS (x0 DOUBLE PATH '$[0]', y0 DOUBLE PATH '$[1]', "
+    .. "x1 DOUBLE PATH '$[2]', y1 DOUBLE PATH '$[3]')) b "
+    .. "JOIN world_items_pos p ON MBRContains(ENVELOPE(LINESTRING(POINT(b.x0, b.y0), POINT(b.x1, b.y1))), p.pos) "
+    .. "JOIN items i ON i.id = p.item_id WHERE IFNULL(i.interior, 0) = 0 AND IFNULL(i.dimension, 0) = 0"
 local function lyingNear(rows, cb)
-    local polys = {}
+    local boxes = {}
     for _, s in ipairs(rows) do
-        polys[#polys + 1] = string.format(
-            "(%g %g,%g %g,%g %g,%g %g,%g %g)",
-            s.x - NEAR,
-            s.y - NEAR,
-            s.x + NEAR,
-            s.y - NEAR,
-            s.x + NEAR,
-            s.y + NEAR,
-            s.x - NEAR,
-            s.y + NEAR,
-            s.x - NEAR,
-            s.y - NEAR
-        )
+        boxes[#boxes + 1] = { s.x - NEAR, s.y - NEAR, s.x + NEAR, s.y + NEAR }
     end
-    if #polys == 0 then
+    if #boxes == 0 then
         return cb({})
     end
-    local selects = {}
-    for n, poly in ipairs(polys) do
-        selects[n] = LYING_SELECT:format(poly)
-    end
-    db.query(table.concat(selects, " UNION "), {}, function(lying)
+    db.query(LYING_SQL, { toJSON(boxes) }, function(lying)
         local placed = {}
         for _, r in ipairs(lying or {}) do
             local x, y, z = tonumber(r.x), tonumber(r.y), tonumber(r.z)
@@ -873,8 +862,9 @@ function vendingTick(scale, interval)
         return
     end
     local sql = "SELECT loot_zone, COUNT(*) AS n FROM items WHERE loot_zone LIKE 'v\\_%' "
-        .. "AND (? = 1 OR holder_char_id IS NULL) GROUP BY loot_zone"
-    db.query(sql, { setting("loot.count_carried", 1) }, function(rows)
+        .. (setting("loot.count_carried", 1) == 0 and "AND holder_char_id IS NULL " or "")
+        .. "GROUP BY loot_zone"
+    db.query(sql, {}, function(rows)
         if not rows then
             return
         end
