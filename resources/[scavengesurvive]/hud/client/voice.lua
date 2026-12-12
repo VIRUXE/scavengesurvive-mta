@@ -1,94 +1,70 @@
--- Voice chat HUD: tracks active speakers, renders the centre-left nickname list,
--- displays the local transmitting voice indicator, and draws 3D overhead icons.
+-- Voice chat HUD: tracks who is talking, draws the 3D overhead icons above them (dx, in the world) and gives the HUD
+-- page its voice part (main.lua's view: the names of who is talking and the local player's transmitting stamp).
 return function(ctx)
-    local canvas = ctx.canvas
     local c = ctx.c
     local getState = ctx.getState
     local voiceLogic = ctx.voiceLogic
+    local tr = ctx.tr
 
     local talkingPlayers = {} -- playerElement -> startTick
     local localPlayerTalking = false
     local listeners = nil -- how many hear the local player (server's voiceAudienceChanged), nil until it says
 
-    local BLACK = tocolor(0, 0, 0, 255)
-    local BG_INDICATOR = tocolor(0, 0, 0, 175)
-    local BG_ROW = tocolor(0, 0, 0, 145)
     local GREEN_ACCENT = tocolor(51, 255, 102, 255)
-    local GREEN_TEXT = tocolor(51, 255, 102, 255)
-    local BLUE_ACCENT = tocolor(51, 204, 255, 210)
-    local BLUE_ICON = tocolor(51, 204, 255, 240)
-    local YELLOW_TEXT = tocolor(232, 232, 144, 255)
-    local RED_ACCENT = tocolor(255, 70, 70, 255)
+
+    local function stopped(player)
+        talkingPlayers[player] = nil
+        if player == localPlayer then
+            localPlayerTalking = false
+            listeners = nil
+        end
+    end
+
+    local function started(player)
+        if not isElement(player) or getElementType(player) ~= "player" then
+            return
+        end
+        talkingPlayers[player] = getTickCount()
+        if player == localPlayer then
+            localPlayerTalking = true
+        end
+    end
 
     -- Event handlers to keep talkingPlayers state fresh and accurate
     addEventHandler("onClientPlayerVoiceStart", root, function()
-        if not isElement(source) or getElementType(source) ~= "player" then
-            return
-        end
-        talkingPlayers[source] = getTickCount()
-        if source == localPlayer then
-            localPlayerTalking = true
-        end
-    end)
-
-    addEventHandler("onClientPlayerVoiceStop", root, function()
-        talkingPlayers[source] = nil
-        if source == localPlayer then
-            localPlayerTalking = false
-            listeners = nil
-        end
-    end)
-
-    addEventHandler("onClientPlayerVoicePause", root, function()
-        talkingPlayers[source] = nil
-        if source == localPlayer then
-            localPlayerTalking = false
-            listeners = nil
-        end
+        started(source)
     end)
 
     addEventHandler("onClientPlayerVoiceResumed", root, function()
-        if not isElement(source) or getElementType(source) ~= "player" then
-            return
-        end
-        talkingPlayers[source] = getTickCount()
-        if source == localPlayer then
-            localPlayerTalking = true
-        end
+        started(source)
+    end)
+
+    addEventHandler("onClientPlayerVoiceStop", root, function()
+        stopped(source)
+    end)
+
+    addEventHandler("onClientPlayerVoicePause", root, function()
+        stopped(source)
     end)
 
     addEventHandler("onClientPlayerQuit", root, function()
-        talkingPlayers[source] = nil
-        if source == localPlayer then
-            localPlayerTalking = false
-            listeners = nil
-        end
+        stopped(source)
     end)
 
     addEventHandler("onClientElementDestroy", root, function()
         if getElementType(source) == "player" then
-            talkingPlayers[source] = nil
-            if source == localPlayer then
-                localPlayerTalking = false
-                listeners = nil
-            end
+            stopped(source)
         end
     end)
 
     addEventHandler("onClientPlayerWasted", root, function()
-        talkingPlayers[source] = nil
-        if source == localPlayer then
-            localPlayerTalking = false
-            listeners = nil
-        end
+        stopped(source)
     end)
 
     -- Server cancelled voice (e.g. muted or unauthenticated)
     addEventHandler("chatVoiceBlocked", root, function()
         if source == localPlayer then
-            talkingPlayers[localPlayer] = nil
-            localPlayerTalking = false
-            listeners = nil
+            stopped(localPlayer)
         end
     end)
 
@@ -98,27 +74,29 @@ return function(ctx)
         end
     end)
 
-    -- the top of the radio's own readout (radio client/hud.lua, left above the watch) while it shows, asked at most
-    -- twice a second, so the list ends above it; nil when it is not shown
-    local readoutTop, readoutCheckedAt = nil, 0
-    local function radioReadoutTop()
-        local now = getTickCount()
-        if now - readoutCheckedAt >= 500 then
-            readoutCheckedAt = now
-            local res = getResourceFromName("radio")
-            local st = res and getResourceState(res) == "running" and exports.radio:activeState()
-            readoutTop = type(st) == "table" and st.on and voiceLogic.RADIO_READOUT_TOP or nil
+    -- the players talking now, local player first, then by when they started; the dead and the gone are dropped
+    local function speakers()
+        local list = {}
+        if isVoiceEnabled and not isVoiceEnabled() then
+            return list
         end
-        return readoutTop
-    end
-
-    -- Helper to draw outlined text for maximum legibility against any GTA background
-    local function drawOutlinedText(text, x, y, scaleX, scaleY, font, colour)
-        dxDrawText(text, x - 1, y, x - 1, y, BLACK, scaleX, scaleY, font)
-        dxDrawText(text, x + 1, y, x + 1, y, BLACK, scaleX, scaleY, font)
-        dxDrawText(text, x, y - 1, x, y - 1, BLACK, scaleX, scaleY, font)
-        dxDrawText(text, x, y + 1, x, y + 1, BLACK, scaleX, scaleY, font)
-        dxDrawText(text, x, y, x, y, colour, scaleX, scaleY, font)
+        for player, startTick in pairs(talkingPlayers) do
+            if isElement(player) and not isPedDead(player) then
+                list[#list + 1] = {
+                    player = player,
+                    name = getPlayerName(player),
+                    isLocal = player == localPlayer,
+                    startTick = startTick or 0,
+                }
+            else
+                talkingPlayers[player] = nil
+            end
+        end
+        localPlayerTalking = talkingPlayers[localPlayer] ~= nil
+        if not localPlayerTalking then
+            listeners = nil
+        end
+        return voiceLogic.sortSpeakers(list)
     end
 
     local function draw3DOverhead(player, isLocal)
@@ -166,133 +144,31 @@ return function(ctx)
         )
     end
 
+    -- every frame: the overhead icons above the players talking
     local function render()
-        if isVoiceEnabled and not isVoiceEnabled() then
-            return
-        end
-
-        -- Build and validate speaker list
-        local speakers = {}
-        for player, startTick in pairs(talkingPlayers) do
-            if isElement(player) and not isPedDead(player) then
-                local isLocal = (player == localPlayer)
-                speakers[#speakers + 1] = {
-                    player = player,
-                    name = getPlayerName(player),
-                    isLocal = isLocal,
-                    startTick = startTick or 0,
-                }
-            else
-                talkingPlayers[player] = nil
-            end
-        end
-
-        localPlayerTalking = (talkingPlayers[localPlayer] ~= nil)
-        if not localPlayerTalking then
-            listeners = nil
-        end
-        if #speakers == 0 then
-            return
-        end
-
-        voiceLogic.sortSpeakers(speakers)
-
-        -- 1. Draw 3D overhead icons above talking players
-        for _, s in ipairs(speakers) do
+        for _, s in ipairs(speakers()) do
             draw3DOverhead(s.player, s.isLocal)
         end
+    end
 
-        -- 2. Draw centre-left nickname list and transmitting indicator
-        local font = canvas.font(1)
-        local scaleY = canvas.textScale(c, 1.35, 1)
-        local scaleX = scaleY * canvas.xScale(1, 0.30, 1.35)
-        local fontH = dxGetFontHeight(scaleY, font)
-        local iconPx = canvas.len(c, voiceLogic.LAYOUT.iconSize)
-        local padPx = canvas.len(c, voiceLogic.LAYOUT.padding)
-        local accentW = canvas.len(c, voiceLogic.LAYOUT.accentWidth)
-
-        local hudState = getState()
-        local hasIndicator = localPlayerTalking
-        local indicatorTitle = voiceLogic.indicatorTitle(hudState.chatMode or 0, listeners)
-        local unheard = listeners == 0
-
-        -- Determine the maximum width to keep all rows in the block cleanly aligned
-        local maxRowW = canvas.len(c, voiceLogic.LAYOUT.minWidth)
-        if hasIndicator then
-            local indTextW = dxGetTextWidth(indicatorTitle, scaleX, font)
-            maxRowW = math.max(maxRowW, padPx * 3 + iconPx + indTextW)
+    -- the HUD page's voice part (web/src/hud/types.ts VoiceView): the names of who is talking (the local player's
+    -- marked) and, while the local player talks, the stamp with the channel; tone "bad" when nobody hears them
+    local function view()
+        local talking = {}
+        for i, s in ipairs(speakers()) do
+            talking[i] = voiceLogic.formatName(s.name, s.isLocal, tr)
         end
-        for _, s in ipairs(speakers) do
-            local displayName = voiceLogic.formatName(s.name, s.isLocal)
-            local textW = dxGetTextWidth(displayName, scaleX, font)
-            maxRowW = math.max(maxRowW, padPx * 3 + iconPx + textW)
+        local transmitting = nil
+        if localPlayerTalking then
+            local label, unheard = voiceLogic.indicatorTitle(getState().chatMode or 0, listeners, tr)
+            transmitting = { label = label, tone = unheard and "bad" or nil }
         end
-
-        local startYUnits = voiceLogic.blockGeometry(#speakers, hasIndicator, radioReadoutTop())
-        local curYUnits = startYUnits
-        local px = canvas.x(c, voiceLogic.LAYOUT.x, "left")
-
-        -- Draw the local transmitting indicator if the player is speaking
-        if hasIndicator then
-            local indH = canvas.len(c, voiceLogic.LAYOUT.indicatorHeight)
-            local indY = canvas.y(c, curYUnits)
-            dxDrawRectangle(px, indY, maxRowW, indH, BG_INDICATOR)
-            dxDrawRectangle(px, indY, accentW, indH, unheard and RED_ACCENT or GREEN_ACCENT)
-
-            local pulse = 200 + math.floor(math.sin(getTickCount() / 150) * 55)
-            local iconCol = unheard and tocolor(255, 70, 70, pulse) or tocolor(51, 255, 102, pulse)
-            dxDrawImage(px + padPx, indY + (indH - iconPx) / 2, iconPx, iconPx, voiceLogic.ICON_PATH, 0, 0, 0, iconCol)
-
-            local textX = px + padPx * 2 + iconPx
-            local textY = indY + (indH - fontH) / 2
-            drawOutlinedText(indicatorTitle, textX, textY, scaleX, scaleY, font, unheard and RED_ACCENT or GREEN_TEXT)
-
-            curYUnits = curYUnits + voiceLogic.LAYOUT.indicatorHeight + voiceLogic.LAYOUT.indicatorSpacing
-        end
-
-        -- Draw speaker nickname rows
-        for _, s in ipairs(speakers) do
-            local rowH = canvas.len(c, voiceLogic.LAYOUT.rowHeight)
-            local rowY = canvas.y(c, curYUnits)
-            dxDrawRectangle(px, rowY, maxRowW, rowH, BG_ROW)
-
-            local accentCol, iconCol, textCol
-            if s.isLocal then
-                accentCol = GREEN_ACCENT
-                iconCol = GREEN_ACCENT
-                textCol = YELLOW_TEXT
-            else
-                accentCol = BLUE_ACCENT
-                iconCol = BLUE_ICON
-                local nr, ng, nb = getPlayerNametagColor(s.player)
-                textCol = tocolor(nr or 255, ng or 255, nb or 255, 255)
-            end
-
-            dxDrawRectangle(px, rowY, accentW, rowH, accentCol)
-            dxDrawImage(
-                px + padPx,
-                rowY + (rowH - iconPx) / 2,
-                iconPx,
-                iconPx,
-                voiceLogic.ICON_PATH,
-                0,
-                0,
-                0,
-                iconCol,
-                false
-            )
-
-            local displayName = voiceLogic.formatName(s.name, s.isLocal)
-            local textX = px + padPx * 2 + iconPx
-            local textY = rowY + (rowH - fontH) / 2
-            drawOutlinedText(displayName, textX, textY, scaleX, scaleY, font, textCol)
-
-            curYUnits = curYUnits + voiceLogic.LAYOUT.rowHeight + voiceLogic.LAYOUT.rowSpacing
-        end
+        return { talking = talking, transmitting = transmitting }
     end
 
     return {
         render = render,
+        view = view,
         isTalking = function()
             return localPlayerTalking
         end,

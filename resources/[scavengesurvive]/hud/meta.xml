@@ -1,5 +1,5 @@
 <meta>
-    <info author="scavengesurvive-mta" type="script" name="hud" description="Stock HUD, hunger bar, ammo, key actions, watch, vehicle panel, dashboard, key binds" version="0.2.0"/>
+    <info author="scavengesurvive-mta" type="script" name="hud" description="The HUD strip (web page): held item, meters, clock, key actions, voice, skills; dashboard, key binds" version="0.2.0"/>
     <min_mta_version server="1.6.0" client="1.6.0"/>
     <download_priority_group>80</download_priority_group>
     <include resource="lib"/>
@@ -36,7 +36,6 @@
     <file src="shared/logic/bars.lua"/>
     <file src="shared/logic/keyactions.lua"/>
     <file src="shared/logic/watch.lua"/>
-    <file src="shared/logic/vehiclepanel.lua"/>
     <file src="shared/logic/voice.lua"/>
     <file src="shared/logic/dashboard.lua"/>
     <file src="images/voice.png"/>
@@ -48,6 +47,12 @@
     <file src="sounds/crank_steady.wav"/>
     <file src="sounds/engine_stall.wav"/>
     <file src="sounds/ign_spark.wav"/>
+    <!-- the HUD strip page, built from web/src/hud (npm run build:game); its item models are the items resource's -->
+    <!-- web:begin -->
+    <file src="web/app.css" />
+    <file src="web/app.js" />
+    <file src="web/index.html" />
+    <!-- web:end -->
     <export function="setHidden" type="client"/>
     <export function="holdingReloadable" type="client"/>
     <export function="dashboardPreview" type="client"/>
@@ -55,4 +60,7 @@
     <export function="bottomSafeY" type="client"/>
     <export function="radioFaceShown" type="client"/>
     <export function="currentKeyActionText" type="client"/>
+    <export function="getHudRect" type="client"/>
+    <export function="setAreaNameHidden" type="client"/>
+    <export function="setSpectateStats" type="client"/>
 </meta>

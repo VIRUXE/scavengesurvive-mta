@@ -501,7 +501,7 @@ return {
     TUTORADDCNT = "Dodao si predmet u kontejner. Kontejneri su mjesta za odlaganje predmeta, poput prtljažnika, sanduka i torbi.",
     TUTORDROITM = "Kad baciš predmet, drugi igrači ga mogu podići. Većina vrsta predmeta se može ponovo podići tipkom [F].",
     TUTOREXITCM = "Da izađeš iz tutorijala, ukucaj /exit.",
-    TUTORHPAPEN = "Ovo pokazuje tvoje ~>~ zdravlje, pancir, municiju i energiju",
+    TUTORHPAPEN = "Ovo pokazuje ~>~ predmet u tvojoj ruci i njegovu municiju",
     TUTORINTBAG = "Ovo je tvoja torba. Torbe su dodatni prostor za odlaganje. Postoje mnoge vrste torbi različitih veličina.",
     TUTORINTINV = "Ovo su džepovi tvog lika. Ovo nije tvoja torba.",
     TUTORINTROD = "Dobrodošao u tutorijal! Razgledaj i isprobaj stvari. Poruke pomoći pojavljivat će se ovdje! Ukucaj /exit da napustiš tutorijal.",

@@ -501,7 +501,7 @@ return {
     TUTORADDCNT = "You added an item to a container. Containers are places to store items, like trunks, crates and bags.",
     TUTORDROITM = "When you drop an item, other players can pick it up. Most item types can be picked up again with [F].",
     TUTOREXITCM = "To exit the tutorial, type /exit.",
-    TUTORHPAPEN = "This shows your ~>~ health, armour, ammo and energy",
+    TUTORHPAPEN = "This shows ~>~ the item in your hand and its ammo",
     TUTORINTBAG = "This is your bag. Bags are extra storage. There are many different types of bags with different sizes.",
     TUTORINTINV = "These are your character's pockets. They are not your bag.",
     TUTORINTROD = "Welcome to the tutorial! Look around and try things. Help messages will appear here! Type /exit to leave the tutorial.",

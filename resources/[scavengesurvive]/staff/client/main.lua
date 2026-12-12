@@ -141,10 +141,40 @@ addEventHandler("spectateViewChanged", resourceRoot, function(target, keys, inve
     end
 end)
 
+-- The watched player's HUD values (server duty.lua spectateStats), handed to hud's strip; false clears them. Kept so
+-- a restarted hud gets them again.
+local mirrorStats = false
+
+local function handStats()
+    local hud = getResourceFromName("hud")
+    if hud and getResourceState(hud) == "running" then
+        pcall(function()
+            exports.hud:setSpectateStats(mirrorStats and spectating or false, mirrorStats)
+        end)
+    end
+end
+
+addEventHandler("spectateStatsChanged", resourceRoot, function(target, stats)
+    if target == spectating and type(stats) == "table" then
+        mirrorStats = stats
+        handStats()
+    end
+end)
+
+addEventHandler("onClientResourceStart", root, function(res)
+    if mirrorStats and getResourceName(res) == "hud" then
+        handStats()
+    end
+end)
+
 local cyclePrev, cycleNext = cycleSpectate("prev"), cycleSpectate("next")
 
 addEventHandler("spectateChanged", root, function(target)
     mirrorKeys, mirrorInventory = "", ""
+    if mirrorStats then
+        mirrorStats = false
+        handStats()
+    end
     watchedFocus = nil
     local was = spectating ~= nil
     spectating = isElement(target) and target or nil

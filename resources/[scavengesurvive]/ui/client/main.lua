@@ -13,9 +13,7 @@ local ctx = { canvas = canvas, dialog = dialog, info = loadModule("shared/logic/
 -- the widgets' own labels (default buttons) in the player's language; callers translate the texts they pass
 ctx.tr = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")().text
 ctx.draw = loadModule("client/draw.lua")(ctx)
-local actionText = loadModule("client/actiontext.lua")(ctx)
-local tip = loadModule("client/tip.lua")(ctx)
-local progress = loadModule("client/progress.lua")(ctx)
+local notes = loadModule("client/webnotes.lua")()
 local list = loadModule("client/list.lua")(ctx)
 local dialogbox = loadModule("client/dialogbox.lua")(ctx)
 local info = loadModule("client/info.lua")(ctx)
@@ -27,54 +25,59 @@ addEventHandler("onClientRender", root, function()
     if dialogbox.isOpen() then
         dialogbox.draw()
     end
-    progress.draw()
-    tip.draw()
-    actionText.draw()
 end)
 
 -- the server side (server/main.lua) sends the tips of players who have them on
 addEventHandler("helpTipShown", localPlayer, function(text, footer, ms)
-    tip.show(text, footer, ms)
+    notes.tipShow(text, footer, ms)
 end)
 
 addEventHandler("helpTipHidden", localPlayer, function()
-    tip.hide()
+    notes.tipHide()
 end)
 
--- Exports (MTA needs global functions): other resources call exports.ui:actionText(...) etc.
-function actionTextShow(text, ms)
-    return actionText.show(text, ms)
+-- the resource asking through an export (hints it puts up with ms 0 are its own to take away)
+local function caller()
+    return sourceResource and getResourceName(sourceResource) or getResourceName(getThisResource())
 end
 
-function actionTextHide()
-    return actionText.hide()
+-- Exports (MTA needs global functions): other resources call exports.ui:actionText(...) etc.
+-- text, ms, optional tone ("bad": a refusal, in red), optional slot. With ms above 0 it is a toast over everything;
+-- with ms 0 it is a hint that stays, the base of (calling resource, slot or "default"), shown while no toast is.
+function actionTextShow(text, ms, tone, slot)
+    return notes.actionText(text, ms, tone, caller(), slot)
+end
+
+-- With a slot: only that base of the calling resource. Without: its toast showing and its "default" base.
+function actionTextHide(slot)
+    return notes.actionHide(caller(), slot)
 end
 
 -- Older name kept for callers: a 3 s action text (the colour arguments are ignored, upstream is always white).
 function toast(text)
-    return actionText.show(text, 3000)
+    return notes.actionText(text, 3000, nil, caller())
 end
 
--- help tip (tip.lua): body, optional blue footer line, ms (0 keeps it until hidden)
+-- help tip (webnotes.lua): body, optional footer line, ms (0 keeps it until hidden)
 function tipShow(text, footer, ms)
-    return tip.show(text, footer, ms)
+    return notes.tipShow(text, footer, ms)
 end
 
 function tipHide()
-    return tip.hide()
+    return notes.tipHide()
 end
 
 -- the help tip is on screen (hud steps its skill bars aside from it)
 function tipIsShown()
-    return tip.shown()
+    return notes.tipShown()
 end
 
 function progressStart(label, durationMs)
-    return progress.start(label, durationMs)
+    return notes.progressStart(label, durationMs)
 end
 
 function progressCancel()
-    return progress.cancel()
+    return notes.progressCancel()
 end
 
 function listOpen(listId, title, rows, buttons)

@@ -60,7 +60,7 @@ local TOAST_TIPS = {
 local NUTS = "Click a nut and hold the mouse button to turn it. Do all %d nuts."
 -- the intro's own callouts (the others are upstream's TUTOR* texts), by step id
 local CALLOUTS = {
-    BARS = "Above your health: thirst (blue) and hunger (green). A low bar pulses; when it flashes red you start losing health. A worn vest adds a grey armour bar. In the toxic cloud, a yellow bar shows your mask's protection and a purple one the poison.",
+    BARS = "Health, armour, hunger and thirst are paper slips with ten boxes. The fewer boxes are shaded, the worse: amber when low, red when critical, and at red you start losing health. In the toxic cloud, more slips show your mask's protection and the poison.",
     CHAT = "Press [T] to talk. You start in global chat, which every player reads. /l <message> reaches only players within 40 m, /r <message> goes out over a radio you carry. Typed alone, /g, /l or /r changes where [T] talks.",
     RADIO = "Radio chat needs a radio: find one, fit a Tool Battery and switch it on. /radio or [R] opens it to tune (87.5-108). Players on the same frequency and within its reach get your /r. Most vehicles have a radio of their own.",
     HELP = "Lost? Type /help any time: it explains the basics, the keys and the commands. /recipes lists what you can craft.",
@@ -76,20 +76,13 @@ local function loadUi(path, name)
     return assert(loadstring(src, name))()
 end
 local canvas = loadUi(":ui/shared/logic/canvas.lua", "=ui/canvas.lua")
--- the needs bars' places (hud), or what they are today when hud's copy cannot be read
-local okBars, bars = pcall(loadUi, ":hud/shared/logic/bars.lua", "=hud/bars.lua")
-if not okBars or type(bars) ~= "table" or not bars.THIRST then
-    bars = { THIRST = { x = 517.8, y = 70.6, w = 76.9, h = 6.7 }, HUNGER = { x = 517.8, y = 84.7, w = 76.9, h = 6.7 } }
-end
-
 -- A guided intro (upstream showed its four boxes all at once): one callout at a time, with the HUD element it
 -- explains outlined and pulsing and an arrow to it, then only the goal box stays. Upstream's three steps, then the
--- port's (CALLOUTS): the needs bars after health, the chat, the radio and /help after the watch.
+-- port's (CALLOUTS): the needs bars after health, the chat, the radio and /help after the key list.
 local STEPS = {
     { id = "TUTORHPAPEN", ms = 6000 },
     { id = "BARS", ms = 10000 },
     { id = "TUTORKEYSPR", ms = 6000 },
-    { id = "TUTORWATCHI", ms = 6000 },
     { id = "CHAT", ms = 10000 },
     { id = "RADIO", ms = 10000 },
     { id = "HELP", ms = 6000 },
@@ -125,27 +118,34 @@ local function say(key)
     exports.ui:tipShow(logic.clean(exports.data:t(language(), key)), false, logic.TIP_MS)
 end
 
--- Pixel rectangle {x, y, w, h} of what a step points at.
-local function stockRect(c, sw)
-    -- GTA's health, armour and weapon icon: MTA reports where it draws them; otherwise their place at 4:3 scaling
-    local ok, l, t, r, b = pcall(function()
-        local x1, y1, x2, y2 = math.huge, math.huge, 0, 0
-        for _, comp in ipairs({ "weapon", "health", "armour" }) do
-            local pos = getPlayerHudComponentProperty(comp, "position")
-            local size = getPlayerHudComponentProperty(comp, "size")
-            if type(pos) ~= "table" or type(size) ~= "table" then
-                error("no hud properties")
-            end
-            x1, y1 = math.min(x1, pos[1]), math.min(y1, pos[2])
-            x2, y2 = math.max(x2, pos[1] + size[1]), math.max(y2, pos[2] + size[2])
+-- Pixel rectangle {x, y, w, h} hud reports for a part of its strip ("held", "meters", "keys"; no part: the whole
+-- strip), or nil when hud is not running, its page is not up or it does not know that part yet.
+local function fetchHudRect(part)
+    local ok, x, y, w, h = pcall(function()
+        if part then
+            return exports.hud:getHudRect(part)
         end
-        return x1, y1, x2, y2
+        return exports.hud:getHudRect()
     end)
-    if ok then
-        return { x = l, y = t, w = r - l, h = b - t }
+    if ok and tonumber(x) and tonumber(y) and tonumber(w) and tonumber(h) and tonumber(w) > 0 then
+        return { x = x, y = y, w = w, h = h }
     end
-    local x1 = canvas.x(c, 452, "right")
-    return { x = x1, y = canvas.y(c, 35), w = sw - canvas.len(c, 40) - x1, h = canvas.len(c, 73) }
+    return nil
+end
+
+-- what a step about one part of the strip points at: that part, else the meters; never the whole strip (nil: no box)
+local function hudPartRect(part)
+    return fetchHudRect(part) or (part ~= "meters" and fetchHudRect("meters")) or nil
+end
+
+-- the right edge the tutorial's own dx boxes keep to: just left of the HUD strip (it is drawn over every dx), or the
+-- old place at the screen's right edge while hud reports no strip
+local function rightEdge(c)
+    local strip = fetchHudRect()
+    if strip then
+        return strip.x - canvas.len(c, 6)
+    end
+    return canvas.x(c, 632, "right")
 end
 
 -- MTA's chat box (CChat): offsets are fractions of the screen, the box 320 px x chat_width x the x scale wide and
@@ -181,24 +181,15 @@ local function chatRect(sw, sh)
     return { x = math.floor(0.0125 * sw), y = math.floor(0.015 * sh), w = 320, h = 15 * 10.5 }
 end
 
-local function targetOf(step, c, sw, sh)
+local function targetOf(step, sw, sh)
     if step == "TUTORHPAPEN" then
-        return stockRect(c, sw)
+        return hudPartRect("held")
     elseif step == "BARS" then
-        -- thirst on top of hunger, just above the health bar (hud's bars.lua, right-anchored units)
-        local t, h = bars.THIRST, bars.HUNGER
-        local x1 = canvas.x(c, t.x - 2, "right")
-        local y1 = canvas.y(c, t.y - 2)
-        return { x = x1, y = y1, w = canvas.len(c, t.w + 4), h = canvas.y(c, h.y + h.h + 2) - y1 }
+        return hudPartRect("meters")
     elseif step == "CHAT" or step == "RADIO" or step == "HELP" then
         return chatRect(sw, sh)
-    elseif step == "TUTORKEYSPR" then
-        -- the key list, right-aligned at x 618 from y 120 (hud drawKeyActions); a couple of lines' worth
-        local x1 = canvas.x(c, 470, "right")
-        return { x = x1, y = canvas.y(c, 117), w = canvas.x(c, 622, "right") - x1, h = canvas.len(c, 34) }
     end
-    -- the watch: an ellipse centred at 87, 382.5, 108 x 89 units (hud/shared/logic/watch.lua)
-    return { x = canvas.x(c, 33), y = canvas.y(c, 338), w = canvas.len(c, 108), h = canvas.len(c, 89) }
+    return hudPartRect("keys") -- TUTORKEYSPR
 end
 
 -- Wrapped on spaces only: dxDrawText's own word break also breaks after "/", splitting "/tutorial".
@@ -269,7 +260,10 @@ end
 
 local function drawStep(index, c, sw, sh)
     local key = STEPS[index].id
-    local target = targetOf(key, c, sw, sh)
+    local target = targetOf(key, sw, sh)
+    if not target then
+        return
+    end
     local text
     if CALLOUTS[key] then
         text = lang.text(CALLOUTS[key])
@@ -280,11 +274,7 @@ local function drawStep(index, c, sw, sh)
     local box = textBox(c, text .. "\n" .. index .. "/" .. #STEPS)
     local gap = canvas.len(c, GAP)
     local bx, by, ax, ay, tx, ty
-    if key == "TUTORWATCHI" then
-        -- above the watch (the help tip sits to its right)
-        bx, by = target.x, target.y - gap - box.h
-        ax, ay, tx, ty = bx + box.w / 2, by + box.h, target.x + target.w / 2, target.y
-    elseif key == "CHAT" or key == "RADIO" or key == "HELP" then
+    if key == "CHAT" or key == "RADIO" or key == "HELP" then
         -- to the right of the chat box, level with its top lines
         bx, by = target.x + target.w + gap, target.y
         ax, ay, tx, ty = bx, by + box.h / 2, target.x + target.w, by + box.h / 2
@@ -334,7 +324,7 @@ local function drawChecklist(c)
     local w = canvas.len(c, 170)
     local pad = canvas.len(c, PAD)
     local lineH = dxGetFontHeight(scale, "default-bold") + pad
-    local x = canvas.x(c, 632, "right") - w
+    local x = rightEdge(c) - w
     local text, n = wrap(hintText(), w - 2 * pad, scale * 1.1, "default-bold")
     local hintH = n * dxGetFontHeight(scale * 1.1, "default-bold") + 2 * pad
     local h = pad + lineH * (#STEP_LABELS + 1) + hintH
@@ -563,7 +553,7 @@ addEventHandler("onClientRender", root, function()
     -- the checklist (where upstream said "type /exit"), right-hand side
     if done then
         local box = textBox(c, lang.text(COMPLETE))
-        return box.draw(canvas.x(c, 632, "right") - box.w, canvas.y(c, 300))
+        return box.draw(rightEdge(c) - box.w, canvas.y(c, 300))
     end
     drawChecklist(c)
 end)

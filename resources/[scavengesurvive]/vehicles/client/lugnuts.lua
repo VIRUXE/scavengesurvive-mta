@@ -11,6 +11,37 @@ local function strings()
     return lang
 end
 
+-- the one-line hint is the ui resource's action text (ms 0: while the mode lasts), sent only when it changes
+local shownHint = nil
+
+local function hint(text, tone)
+    local key = text and (text .. "|" .. tostring(tone)) or nil
+    if key == shownHint then
+        return
+    end
+    local res = getResourceFromName("ui")
+    if not res or getResourceState(res) ~= "running" then
+        return -- asked again on the next call
+    end
+    local ok = pcall(function()
+        if text then
+            exports.ui:actionTextShow(text, 0, tone, "lugnuts")
+        else
+            exports.ui:actionTextHide("lugnuts")
+        end
+    end)
+    if ok then
+        shownHint = key
+    end
+end
+
+-- ui started (again): it holds nothing of ours, so the next call sends the line anew
+addEventHandler("onClientResourceStart", root, function(res)
+    if getResourceName(res) == "ui" then
+        shownHint = nil
+    end
+end)
+
 local models
 
 local lug
@@ -94,6 +125,7 @@ local function close()
         end
     end
     setElementAlpha(localPlayer, session.alpha)
+    hint(nil)
     setCameraTarget(localPlayer)
     showCursor(false)
     guiSetInputMode("allow_binds")
@@ -385,26 +417,17 @@ local function reconcile()
 end
 
 local function drawHud()
-    local sw, sh = guiGetScreenSize()
     local done = 0
     for index = 1, #session.states do
         if finished(index) then
             done = done + 1
         end
     end
-    local white, shade = tocolor(255, 255, 255, 235), tocolor(0, 0, 0, 200)
-    local function label(text, top, scale, font, colour)
-        dxDrawText(text, 1, top + 1, sw + 1, top + 31, shade, scale, font, "center", "top", false, true)
-        dxDrawText(text, 0, top, sw, top + 30, colour, scale, font, "center", "top", false, true)
-    end
-    label(session.title, sh * 0.08, 1.3, "default-bold", white)
-    label(("%d / %d"):format(done, #session.states), sh * 0.08 + 26, 1.3, "default-bold", white)
     lang = strings()
-    local hint = session.sign < 0
+    local help = session.sign < 0
             and lang.text("Click a nut, or pick one with [A] and [D]. Hold the mouse button or [Space] to undo it.")
         or lang.text("Click a nut, or pick one with [A] and [D]. Hold the mouse button or [Space] to thread it on.")
-    label(hint, sh * 0.86, 1, "default-bold", tocolor(225, 225, 225, 235))
-    label(lang.text("Escape: stop"), sh * 0.86 + 24, 1, "default", tocolor(190, 190, 190, 220))
+    hint(("%s\n%d / %d\n%s\n%s"):format(session.title, done, #session.states, help, lang.text("Escape: stop")))
 end
 
 addEventHandler("onClientPreRender", root, function(elapsed)

@@ -15,10 +15,17 @@ do
         )
     end)
 end
--- The HUD as the SA-MP footage shows it (docs/ui-reference-samp.md): the stock GTA components upstream kept,
--- the hunger and thirst bars, ammo under the weapon icon, the key-actions column, the watch, the vehicle panel and
--- driver's dashboard and the low-health brightness overlay. The canvas and text primitives come from the ui
--- resource's files.
+-- luacheck: globals getHudRect setAreaNameHidden setSpectateStats
+-- luacheck: read globals getPedOxygenLevel isElementInWater getZoneName
+-- The HUD as a web page (web/src/hud, built into web/): a passive strip down the right edge of the screen (the lib
+-- module webview's browser, like the chat's corner) showing the held item, the meters (health, armour, food, water,
+-- breath, the toxic cloud's protection and poison), the clock, the key actions, who is talking, the skills, the
+-- driven vehicle's name and the website. A 200 ms tick builds the whole view (web/src/hud/types.ts HudView) and sends
+-- it only when it changed; a skill gained and a new zone go as events the page times itself. Nothing of the HUD shows
+-- until the page is ready, and there is no dx fallback (lib kicks a client whose browser never starts). GTA's stock
+-- components are all hidden but the crosshair.
+-- Still dx, because they are per frame or in the world: the low-health darkness, the driver's dashboard
+-- (client/dashboard.lua), the outlines of what F or E would work on, and the voice icons above talking players.
 local function loadFile(path, chunkName)
     local f = fileOpen(path, true)
     local src = fileRead(f, fileGetSize(f))
@@ -45,27 +52,29 @@ local function vehicleLogic()
 end
 local keyactions = loadFile("shared/logic/keyactions.lua", "=hud/keyactions.lua")
 local watch = loadFile("shared/logic/watch.lua", "=hud/watch.lua")
-local vehiclepanel = loadFile("shared/logic/vehiclepanel.lua", "=hud/vehiclepanel.lua")
 local bars = loadFile("shared/logic/bars.lua", "=hud/bars.lua")
 local voiceLogic = loadFile("shared/logic/voice.lua", "=hud/voice.lua")
 local dashboardLogic = loadFile("shared/logic/dashboard.lua", "=hud/dashboardlogic.lua")
 local sw, sh = guiGetScreenSize()
+-- the canvas the dashboard, the voice icons and keys.lua's engine bay menu draw on
 local ctx = { canvas = canvas, c = canvas.new(sw, sh) }
 ctx.draw = loadFile(":ui/client/draw.lua", "=ui/draw.lua")(ctx)
 local draw, c = ctx.draw, ctx.c
 
-local WHITE = tocolor(255, 255, 255, 255)
-local YELLOW = tocolor(0xE8, 0xE8, 0x90, 255) -- GTA's ~y~
-local BLACK = tocolor(0, 0, 0, 255)
--- the website, top centre on every player's screen (and so in every screenshot and video they share)
+local PAGE = "web/index.html"
+local SCREEN = "hud"
+local TICK_MS = 200 -- the view is built this often and sent when it changed
+local WIDTH_REM = 26 -- of the strip down the right edge (the page is laid out in rem)
+local SHOW_MS, HIDE_MS = 90, 110
+-- the website, at the foot of the strip on every player's screen (and so in every screenshot and video they share)
 local SITE_URL = "scavengesurvive-reborn.com"
-local URL_COLOUR = tocolor(255, 255, 255, 150)
--- Stock components upstream left visible (money is hidden here: SA-MP could not hide its eight zeros).
+local MAX_SKILLS = 10
+-- GTA's stock components: the page shows health, armour, the weapon (the held item), the area name and breath now.
 local STOCK = {
-    health = true,
-    armour = true,
-    weapon = true,
-    area_name = true,
+    health = false,
+    armour = false,
+    weapon = false,
+    area_name = false,
     crosshair = true,
     radar = false,
     ammo = false,
@@ -108,17 +117,34 @@ local state = {
     chatMode = 0,
     keys = {},
     hidden = false, -- setHidden(true): the dev studio wants clean screenshots
-    skillNotice = false, -- { name, untilTick }: "+Repair" after a skill gain (skillGained from character)
     skills = {}, -- { { name, amount, level, colour }, ... } in learned order (characterSkillsSynced from character)
 }
 
+-- the page: the webview (nil until made, and for good when the browser cannot be made), whether the HUD screen is
+-- open on it, whether the layer is showing, the JSON of the view sent last, the rects the page reported for its
+-- parts (getHudRect), and whether staff spectate another player (as of the last tick)
+local page = { web = nil, live = false, shown = false, sent = nil, layout = {}, spectating = false }
+-- the area name slip: hidden (the tutorial room, setAreaNameHidden), and the zone it last named (nil: name the next)
+local area = { hidden = false, last = nil }
+-- staff's spectate: the watched player and their HUD values as the server holds them (setSpectateStats), or false
+local spectate = { target = false, stats = false }
+-- the lungs: the oxygen level when full (it is not 1000 for everyone: stamina adds to it) and the last one read
+local lungs = { full = 1000, last = nil }
+-- what the key actions found to outline, drawn every frame until the next tick (crowbar, panel target, E door)
+local outlined = {}
+
+local typeCache, vehicleTypeCache = {}, {}
+local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
+local outline = loadstring(exports.lib:getModule("outline"), "=lib/outline.lua")()
+keyactions.tr = lang.text -- the key-action lines in the player's language
+
 local voiceClient = loadFile("client/voice.lua", "=hud/voice.lua")({
-    canvas = canvas,
     c = c,
     getState = function()
         return state
     end,
     voiceLogic = voiceLogic,
+    tr = lang.text,
 })
 local dashboard = loadFile("client/dashboard.lua", "=hud/dashboard.lua")({
     canvas = canvas,
@@ -126,15 +152,49 @@ local dashboard = loadFile("client/dashboard.lua", "=hud/dashboard.lua")({
     logic = dashboardLogic,
     load = loadFile,
 })
-local SKILL_NOTICE_MS = 5000
-local GREEN = tocolor(0, 255, 0, 255) -- upstream skl_PlayerNotification colour 16711935 (0x00FF00FF)
-local typeCache, vehicleTypeCache = {}, {}
-local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
-local outline = loadstring(exports.lib:getModule("outline"), "=lib/outline.lua")()
-keyactions.tr = lang.text -- the key-action lines in the player's language
+
+-- lang:begin
+local METER_LABELS = {
+    health = "Health",
+    armour = "Vest",
+    food = "Food",
+    water = "Water",
+    breath = "Breath",
+    protection = "Protection",
+    poison = "Poison",
+}
+local TEXTS = {
+    gas = "Breathing gas",
+    bleeding = "Bleeding",
+}
+-- the page's fixed texts (web/src/hud/types.ts HUD_TEXTS), sent translated in the view
+local HUD_TEXTS = {}
+-- lang:end
+
+-- Every other resource's export is called only while that resource runs: an export of a stopped one logs an error
+-- (exports: Call to non-running client resource) on every call, five times a second from the tick during an rr.
+local function running(name)
+    local res = getResourceFromName(name)
+    return res and getResourceState(res) == "running"
+end
+
+-- the resources the key-action lines ask (items, vehicles, world, loot, dumpsters; keys.lua and interactions.lua
+-- too): with any of them stopped there are no key tags until it is back
+local KEY_SOURCES = { "items", "vehicles", "world", "loot", "dumpsters" }
+local function keySourcesRunning()
+    for _, name in ipairs(KEY_SOURCES) do
+        if not running(name) then
+            return false
+        end
+    end
+    return true
+end
 
 local function itemType(uname)
     if typeCache[uname] == nil then
+        if not running("data") then
+            return nil -- not cached: asked again once data is back
+        end
         typeCache[uname] = exports.data:itemType(uname) or false
     end
     return typeCache[uname] or nil
@@ -145,6 +205,9 @@ local function vehicleType(uname)
         return nil
     end
     if vehicleTypeCache[uname] == nil then
+        if not running("data") then
+            return nil
+        end
         vehicleTypeCache[uname] = exports.data:vehicleType(uname) or false
     end
     return vehicleTypeCache[uname] or nil
@@ -159,9 +222,37 @@ local function uiListIsOpen()
     return exports.ui:listIsOpen() == true
 end
 
-local function applyStockHud()
-    for component, visible in pairs(STOCK) do
-        setPlayerHudComponentVisible(component, visible)
+-- the camera follows another player for staff's spectate: the HUD shows that player's state then (buildView)
+local function staffSpectating()
+    local target = getCameraTarget()
+    if target and target ~= localPlayer and getElementType(target) == "player" then
+        return running("staff") and exports.staff:isSpectating() == true
+    end
+    return false
+end
+
+-- Shows or puts away the whole HUD as the state says: the page's layer, and GTA's stock components with it (only
+-- the crosshair while the HUD shows). Nothing shows until the page is open. Staff spectating keep it: it shows the
+-- spectated player's state then (buildView).
+local function applyVisibility()
+    local want = page.live and state.spawned and not state.dead and not state.hidden
+    want = want == true
+    if want == page.shown then
+        return
+    end
+    page.shown = want
+    if want then
+        for component, visible in pairs(STOCK) do
+            setPlayerHudComponentVisible(component, visible)
+        end
+        page.web.show(1, SHOW_MS)
+    else
+        -- the page's layout is kept: it still gets every update while faded out, and reports again when a part moves
+        -- (getHudRect answers false while hidden)
+        setPlayerHudComponentVisible("all", false)
+        if page.web then
+            page.web.show(0, HIDE_MS)
+        end
     end
 end
 
@@ -202,7 +293,7 @@ addEventHandler("characterStatsSynced", root, function(s)
     state.stats = s
     if not state.spawned then
         state.spawned, state.dead = true, false
-        applyStockHud()
+        applyVisibility()
     end
 end)
 
@@ -237,19 +328,9 @@ addEventHandler("deathScreenShown", root, function(show)
     state.dead = show
     if show then
         state.spawned = false
-        setPlayerHudComponentVisible("all", false)
     end
+    applyVisibility()
 end)
-
--- upstream skills.pwn: "+<skill>" at 320,430 for five seconds; a skill named after an item type shows its name
-addEventHandler("skillGained", root, function(name)
-    state.skillNotice = { name = tostring(name), untilTick = getTickCount() + SKILL_NOTICE_MS }
-end)
-
--- The skill bars, bottom right (they replace upstream's inventory "Skills" list): one thin white bar per skill,
--- filled to its 0..1 amount, its name to the left. More than MAX skills show the MAX highest.
-local SKILL_BARS = { right = 612, w = 56, h = 3, pitch = 11, max = 10, bottom = 470, driverBottom = 452 }
-local SKILL_LABEL = { lx = 0.22, ly = 0.95 }
 
 addEventHandler("characterSkillsSynced", localPlayer, function(list)
     state.skills = type(list) == "table" and list or {}
@@ -276,13 +357,19 @@ local function skillName(name)
     return t and t.name or lang.text(SKILL_NAMES[name] or name)
 end
 
-local function drawSkillBars(driver)
-    local list = state.skills
-    if #list == 0 then
-        return
+-- upstream skills.pwn: "+<skill>" for five seconds (the page times the slip); a skill named after an item type shows
+-- its name. None for staff on duty, whose stats are frozen.
+addEventHandler("skillGained", root, function(name)
+    if page.live and running("data") and getElementData(localPlayer, "staff.duty") ~= true then
+        page.web.event(SCREEN, "skill", { name = skillName(tostring(name)) })
     end
-    local B = SKILL_BARS
-    if #list > B.max then
+end)
+
+-- The learned skills (they replace upstream's inventory "Skills" list), translated, each filled to its 0..1 amount;
+-- more than MAX_SKILLS show the MAX_SKILLS highest
+local function skillRows()
+    local list = state.skills
+    if #list > MAX_SKILLS then
         local sorted = {}
         for i, r in ipairs(list) do
             sorted[i] = r
@@ -291,51 +378,15 @@ local function drawSkillBars(driver)
             return (a.amount or 0) > (b.amount or 0)
         end)
         list = {}
-        for i = 1, B.max do
+        for i = 1, MAX_SKILLS do
             list[i] = sorted[i]
         end
     end
-    local x = B.right - B.w
-    local y = (driver and B.driverBottom or B.bottom) - B.pitch * #list
-    for _, r in ipairs(list) do
-        local barY = y + (B.pitch - B.h) / 2
-        draw.progressBar(x, barY, B.w, B.h, bars.fill(r.amount, 1), 0xFF, 0xFF, 0xFF, 0xFF, "right")
-        draw.text({
-            text = skillName(r.name),
-            x = x - 5,
-            y = barY + B.h / 2 - 5,
-            font = 1,
-            lx = SKILL_LABEL.lx,
-            ly = SKILL_LABEL.ly,
-            colour = WHITE,
-            align = "right",
-            outline = 1,
-        })
-        y = y + B.pitch
+    local out = {}
+    for i, r in ipairs(list) do
+        out[i] = { name = skillName(r.name), value = math.floor(bars.fill(tonumber(r.amount) or 0, 1) * 100) / 100 }
     end
-end
-
--- y: 430, or above the dashboard while it shows
-local function drawSkillNotice(y)
-    local n = state.skillNotice
-    if not n then
-        return
-    end
-    if getTickCount() > n.untilTick then
-        state.skillNotice = false
-        return
-    end
-    draw.text({
-        text = "+" .. skillName(n.name),
-        x = 320,
-        y = y or 430,
-        font = 1,
-        lx = 0.4,
-        ly = 1.4,
-        colour = GREEN,
-        align = "center",
-        outline = 1,
-    })
+    return out
 end
 
 addEventHandler("heldItemChanged", root, function(item)
@@ -361,12 +412,7 @@ local function settingDefence()
     if building and getResourceState(building) == "running" and exports.building:tweakIsOpen() == true then
         return true
     end
-    return exports.vehicles:attachModeActive() == true
-end
-
-local function running(name)
-    local res = getResourceFromName(name)
-    return res and getResourceState(res) == "running"
+    return running("vehicles") and exports.vehicles:attachModeActive() == true
 end
 
 -- something else is drawn over the skill bars' corner: a window with the mouse up (inventory and other lists,
@@ -379,71 +425,136 @@ local function skillCornerTaken()
         or (running("ui") and exports.ui:tipIsShown() == true)
 end
 
-local function drawNeeds()
-    local now = getTickCount()
-    -- a worn vest's bar takes the slot above health; everything stacked above moves up one slot
-    local points = getElementData(localPlayer, "items.armourPoints")
-    local lift = points and bars.STEP or 0
-    local T = bars.THIRST
-    local r, g, b, a = bars.needColour(T, state.stats.thirst, now)
-    draw.progressBar(T.x, T.y - lift, T.w, T.h, bars.fill(state.stats.thirst, T.max), r, g, b, a, "right")
-    local H = bars.HUNGER
-    r, g, b, a = bars.needColour(H, state.stats.food, now)
-    draw.progressBar(H.x, H.y - lift, H.w, H.h, bars.fill(state.stats.food, H.max), r, g, b, a, "right")
+-- one meter slip (web/src/hud/types.ts MeterView): value 0..100 in whole numbers (so the view only changes when the
+-- slip would), its tone from bars.lua. gas: the protection meter's exposed flag.
+local function meter(id, value, gas)
+    value = math.max(0, math.min(100, math.floor((tonumber(value) or 0) + 0.5)))
+    return { id = id, label = lang.text(METER_LABELS[id]), value = value, tone = bars.tone(id, value, gas) }
+end
+
+-- breath, 0..100 of full lungs, or nil while they are full. The full level is learned rather than assumed (GTA's
+-- 1000 grows with the stamina stats): it is the level the lungs settle at out of the water.
+local function breathValue()
+    local level = tonumber(getPedOxygenLevel(localPlayer))
+    if not level then
+        return nil
+    end
+    if not isElementInWater(localPlayer) and lungs.last and level <= lungs.last then
+        lungs.full = math.max(1, level) -- steady (or falling) on dry land: that is full
+    elseif level > lungs.full then
+        lungs.full = level
+    end
+    lungs.last = level
+    if level >= lungs.full - 1 then
+        return nil
+    end
+    return level / lungs.full * 100
+end
+
+-- health, and armour while a vest is worn (its points, full from 100 up: the exact number stays in the inventory's
+-- torso caption), of a player: both are on every client (element health, items' broadcast "items.armourPoints").
+-- hp: the health to show instead of the element's (the character's own, from staff's spectate).
+local function bodyMeters(player, list, hp)
+    list[#list + 1] = meter("health", hp or getElementHealth(player))
+    local points = tonumber(getElementData(player, "items.armourPoints"))
     if points then
-        local A = bars.ARMOUR
-        draw.progressBar(A.x, A.y, A.w, A.h, bars.fill(points, A.max), A.r, A.g, A.b, A.a, "right")
+        list[#list + 1] = meter("armour", math.min(100, points))
     end
-    return lift
+    return list
 end
 
--- The toxic cloud on the HUD, two more bars on top of thirst, hunger and health and drawn like them:
---   protection (toxic's protection export), while a mask is worn or a cloud is in the air: as full as the player is
---     protected (the worn mask and how airtight the place or the vehicle is, together), flashing red while gas is
---     being breathed in;
---   poison (the character's toxic level), above it, while there is any: it fills as the poison builds, flickers
---     while more is being taken in and flashes red once it costs health.
--- lift: how far the stack is moved up (drawNeeds, for the armour bar).
-local function drawToxic(lift)
-    lift = lift or 0
-    local now = getTickCount()
-    local p = running("toxic") and exports.toxic:protection()
-    local slot = 0
-    if type(p) == "table" then
-        local P = bars.PROTECTION
-        local r, g, b, a = bars.protectionColour(P, p.total, p.breathing, now)
-        draw.progressBar(P.x, P.y - lift, P.w, P.h, bars.fill(p.total, 1), r, g, b, a, "right")
-    else
-        slot = bars.STEP -- no protection bar: the poison bar takes its place
+-- The rest of the meters, after health and armour, top to bottom, only those that apply: food and water; breath
+-- while the lungs are not full; the toxic cloud's protection while a mask is worn or a cloud is in the air (as full
+-- as the player is protected: the worn mask and how airtight the place or the vehicle is, together; bad while gas
+-- gets in); poison while there is any. The stamps: "Breathing gas" while gas gets in, "Bleeding" while bleeding.
+-- v = { food, thirst, breath (nil: full or unknown), protection (0..1, nil: none shown), breathing (0..1),
+-- toxic, bleeding }
+local function needMeters(list, stamps, v)
+    list[#list + 1] = meter("food", tonumber(v.food) or 100)
+    list[#list + 1] = meter("water", tonumber(v.thirst) or 100)
+    if v.breath then
+        list[#list + 1] = meter("breath", v.breath)
     end
-    local toxic = tonumber(state.stats.toxic) or 0
+    if v.protection then
+        local gas = bars.exposed(v.protection, v.breathing)
+        list[#list + 1] = meter("protection", (tonumber(v.protection) or 0) * 100, gas)
+        if gas then
+            stamps[#stamps + 1] = { label = lang.text(TEXTS.gas), tone = "bad" }
+        end
+    end
+    local toxic = tonumber(v.toxic) or 0
     if toxic >= bars.POISON_SHOWN then
-        local X = bars.POISON
-        local exposed = type(p) == "table" and bars.exposed(p.total, p.breathing)
-        local r, g, b, a = bars.poisonColour(X, toxic, exposed, now)
-        draw.progressBar(X.x, X.y - lift + slot, X.w, X.h, bars.fill(toxic, X.max), r, g, b, a, "right")
+        list[#list + 1] = meter("poison", toxic)
     end
+    if v.bleeding then
+        stamps[#stamps + 1] = { label = lang.text(TEXTS.bleeding), tone = "bad" }
+    end
+    return list, stamps
 end
 
-local function drawAmmo()
-    local held = state.held
-    if not held or held.category ~= "weapon" or not held.calibre or held.liquid then
-        return
-    end
-    local clip = tonumber(held.data and held.data.mag) or 0
-    local reserve = tonumber(held.data and held.data.reserve) or 0
-    draw.text({
-        text = string.format("%d/%d", clip, reserve),
-        x = bars.AMMO.x,
-        y = bars.AMMO.y,
-        font = 1,
-        lx = 0.278,
-        ly = 1.372,
-        colour = WHITE,
-        align = "center",
-        anchor = "right",
-        outline = 1,
+-- The local player's meters and stamps
+local function meters()
+    local p = running("toxic") and exports.toxic:protection()
+    p = type(p) == "table" and p or nil
+    return needMeters(bodyMeters(localPlayer, {}), {}, {
+        food = state.stats.food,
+        thirst = state.stats.thirst,
+        breath = breathValue(),
+        protection = p and (tonumber(p.total) or 0),
+        breathing = p and p.breathing,
+        toxic = state.stats.toxic,
+        bleeding = (tonumber(state.stats.bleed) or 0) > 0,
     })
+end
+
+-- The spectated player's meters and stamps: with the values staff's spectate sent for them (setSpectateStats) the
+-- whole set but breath, which only their own client knows; before those arrive, health and armour
+local function spectatedMeters(player)
+    local stats = spectate.target == player and spectate.stats or nil
+    if not stats then
+        return bodyMeters(player, {}), {}
+    end
+    return needMeters(bodyMeters(player, {}, tonumber(stats.hp)), {}, {
+        food = stats.food,
+        thirst = stats.thirst,
+        protection = tonumber(stats.protection),
+        breathing = tonumber(stats.gas),
+        toxic = stats.toxic,
+        bleeding = stats.bleeding == true,
+    })
+end
+
+-- what a spectated player has in hand: the type and its rounds from staff's spectate values, else the type alone
+-- from items' broadcast "items.held"
+local function spectatedHeld(player)
+    local stats = spectate.target == player and spectate.stats or nil
+    local uname = stats and stats.held or getElementData(player, "items.held")
+    if type(uname) ~= "string" or uname == "" then
+        return nil
+    end
+    local out = { uname = uname, name = lang.itemName(uname) }
+    local t = itemType(uname)
+    local cd = t and t.categoryData
+    if stats and stats.held == uname and t and t.category == "weapon" and cd and cd.calibre and not cd.liquid then
+        out.ammo = { clip = tonumber(stats.mag) or 0, reserve = tonumber(stats.reserve) or 0 }
+    end
+    return out
+end
+
+-- what is in hand (HeldView): the type, its name, and the rounds for a firearm that takes a calibre (not a sprayer)
+local function heldView()
+    local held = state.held
+    if not held then
+        return nil
+    end
+    local out = { uname = held.uname, name = lang.itemName(held.uname) }
+    if held.category == "weapon" and held.calibre and not held.liquid then
+        out.ammo = {
+            clip = tonumber(held.data and held.data.mag) or 0,
+            reserve = tonumber(held.data and held.data.reserve) or 0,
+        }
+    end
+    return out
 end
 
 -- another player within the server's hand-over reach (items/server/hands.lua GIVE_REACH): the drop key gives instead
@@ -894,8 +1005,9 @@ local function handbrakeFitted()
     return kind == "Automobile" or kind == "Monster Truck" or kind == "Quad"
 end
 
-local visibleKeyActions = {}
+local visibleKeyActions = {} -- the lines the last tick found, { key, text } top to bottom
 
+-- export: the key-action lines as text, "F  Pick up" one a line (replay's recorder, staff's spectate panel)
 function currentKeyActionText()
     local text = {}
     for i, line in ipairs(visibleKeyActions) do
@@ -904,14 +1016,14 @@ function currentKeyActionText()
     return table.concat(text, "\n")
 end
 
-local function drawKeyActions(driver)
-    local target = getCameraTarget()
-    if target and target ~= localPlayer and getElementType(target) == "player" then
-        local staff = getResourceFromName("staff")
-        if staff and getResourceState(staff) == "running" and exports.staff:isSpectating() then
-            visibleKeyActions = {}
-            return
-        end
+-- The key-action lines for the player's state and hand, with the interact key's and the engine bay key's own lines
+-- on top; what they would work on (a Crowbar's target, the defence a panel is fitted to, the door E opens) goes into
+-- `outlined`, drawn every frame until the next tick.
+local function buildKeyActions(driver)
+    outlined = {}
+    if not keySourcesRunning() then
+        visibleKeyActions = {}
+        return
     end
     local held = state.held
     local isCalibreWep = held and held.category == "weapon" and held.calibre ~= nil and not held.liquid or false
@@ -929,14 +1041,14 @@ local function drawKeyActions(driver)
     if held and held.uname == "Crowbar" and keysCtx.crowbarFocus then
         local id, obj, uname, opens = keysCtx.crowbarFocus()
         if id then
-            outline.draw(obj)
+            outlined[#outlined + 1] = obj
             crowbarName, crowbarOpens = lang.itemName(uname), opens == true
         end
     elseif held and (held.uname == "Motor" or held.uname == "Keypad" or held.uname == "AdvancedKeypad") then
         -- the defence F fits it to (keys.lua) is outlined
         local id, obj = exports.items:nearbyPanelTarget()
         if id and obj then
-            outline.draw(obj)
+            outlined[#outlined + 1] = obj
         end
     end
     local lines = keyactions.lines({
@@ -1020,7 +1132,7 @@ local function drawKeyActions(driver)
         if door then
             text = door.label
             if isElement(door.element) then
-                outline.draw(door.element)
+                outlined[#outlined + 1] = door.element
             end
         elseif engineCount > 1 then
             text = lang.text("Engine actions")
@@ -1036,127 +1148,213 @@ local function drawKeyActions(driver)
             table.insert(lines, 1, { key = bayKey, text = text })
         end
     end
-    visibleKeyActions = lines
-    local scale = canvas.textScale(c, 1.5, 1)
-    local font = canvas.font(1)
-    local y = 120
+    -- the same key and text twice (two sources offering "(Hold) Refuel") is one line: the first stays
+    local out, seen = {}, {}
     for _, line in ipairs(lines) do
-        local verbWidth = dxGetTextWidth(" " .. line.text, scale * canvas.xScale(1, 0.3, 1.5), font)
-        draw.text({ text = line.text, x = 618, y = y, ly = 1.5, colour = WHITE, align = "right", outline = 1 })
-        draw.text({
-            text = line.key,
-            x = 618,
-            y = y,
-            ly = 1.5,
-            colour = YELLOW,
-            align = "right",
-            outline = 1,
-            dx = -verbWidth,
-        })
-        y = y + 14.7
+        local key, text = tostring(line.key), tostring(line.text)
+        local id = key .. "\0" .. text
+        if not seen[id] then
+            seen[id] = true
+            out[#out + 1] = { key = key, text = text }
+        end
     end
+    visibleKeyActions = out
 end
 
-local function drawWatch(vehicle)
-    local _, _, angle = getElementRotation(vehicle or localPlayer)
-    local hour, minute = getTime()
-    local G = watch.GEOMETRY
-    local r, g, b = watch.colour(state.combatUntil > getTickCount())
-    local colour = tocolor(r, g, b, 255)
-    dxDrawCircle(canvas.x(c, G.cx), canvas.y(c, G.cy), canvas.len(c, G.ry), 0, 360, BLACK, BLACK, 64, G.rx / G.ry)
-    draw.text({
-        text = watch.bearing(angle),
-        x = G.cx,
-        y = G.bearingY,
-        font = 2,
-        lx = 0.3,
-        ly = 1.5,
-        colour = colour,
-        align = "center",
-        anchor = "left",
-        outline = 1,
-    })
-    draw.text({
-        text = watch.clock(hour, minute),
-        x = G.cx,
-        y = G.timeY,
-        font = 2,
-        lx = 0.5,
-        ly = 2.0,
-        colour = colour,
-        align = "center",
-        anchor = "left",
-        outline = 1,
-    })
+-- the page ---------------------------------------------------------------------------------------------------------
+
+-- the page's unit (its root font size over 16 px), from the whole screen: the page only sees its own strip. As the
+-- chat's (chat/client/webchat.lua), so the two read alike.
+local function unit()
+    local w, h = guiGetScreenSize()
+    return math.max(0.82, math.min(3, math.min(h / 1080, w / 1700)))
 end
 
-local function drawVehiclePanel(vehicle)
-    local vt = vehicleType(getElementData(vehicle, "vehicles.type"))
-    local N = vehiclepanel.NAME
-    draw.text({
-        text = vt and vt.name or getVehicleName(vehicle),
-        x = N.x,
-        y = N.y,
-        font = 2,
-        lx = N.lx,
-        ly = N.ly,
-        colour = WHITE,
-        align = "right",
-        outline = 1,
-    })
+-- the strip down the right edge, WIDTH_REM wide and the screen's full height
+local function rect(w, h)
+    local width = math.min(w, WIDTH_REM * 16 * unit())
+    return w - width, 0, width, h
 end
 
-addEventHandler("onClientRender", root, function()
-    if not state.spawned or state.dead or state.hidden then
-        visibleKeyActions = {}
+-- the zone the player is in, named on a slip when it changes (and once after each spawn): not inside an interior
+-- (whose coordinates name some far place), not while the HUD is put away or staff spectate, not in the tutorial room
+-- (setAreaNameHidden). Each of those forgets the zone, so it is named again when they end.
+local function checkArea(spectating)
+    if area.hidden or not page.shown or spectating or getElementInterior(localPlayer) ~= 0 then
+        area.last = nil
         return
     end
-    local vehicle = getPedOccupiedVehicle(localPlayer)
-    local driver = vehicle and getVehicleOccupant(vehicle, 0) == localPlayer or false
-    -- duty staff have frozen stats, so no survival or skill bars, no skill notice, no low-HP darkness, and no watch
-    -- (bearing, clock)
+    local x, y, z = getElementPosition(localPlayer)
+    local zone = getZoneName(x, y, z)
+    if type(zone) ~= "string" or zone == area.last then
+        return
+    end
+    area.last = zone
+    if zone ~= "" and zone ~= "Unknown" then
+        page.web.event(SCREEN, "area", { name = zone })
+    end
+end
+
+-- The whole view (web/src/hud/types.ts HudView), from the same inputs the dx HUD read. Three ways:
+--   a player          their own meters and stamps, clock, combat, keys, skills, hand and vehicle;
+--   staff on duty     frozen stats, so no meters, stamps, clock or skills; their hand, keys and vehicle stay;
+--   staff spectating  the spectated player's state: their meters and stamps (from the values staff's spectate
+--                     sends, setSpectateStats; health and armour alone until those arrive), what is in their hand
+--                     with its rounds, their combat window, the vehicle they drive and the clock; none of the
+--                     spectator's own keys or skills.
+local function buildView()
+    local spectated = page.spectating and getCameraTarget() or nil
+    local vehicle = getPedOccupiedVehicle(spectated or localPlayer)
+    local driver = vehicle and getVehicleOccupant(vehicle, 0) == (spectated or localPlayer) or false
     local onDuty = getElementData(localPlayer, "staff.duty") == true
-    -- no needs or skill bars while a defence is being set either: the building tweak pad sits where they are, and a
-    -- carmour defence's ghost aimed at a vehicle wants a clear view
-    local setting = settingDefence()
-    if state.brightness > 0 and not onDuty then
+    if state.spawned and not state.dead and not state.hidden and not spectated then
+        buildKeyActions(driver)
+    else
+        visibleKeyActions, outlined = {}, {}
+    end
+    local meterList, stamps, skills = {}, {}, {}
+    local held, combat
+    if spectated then
+        meterList, stamps = spectatedMeters(spectated)
+        held = spectatedHeld(spectated)
+        combat = spectate.target == spectated and spectate.stats and spectate.stats.combat == true or nil
+    else
+        combat = not onDuty and state.combatUntil > getTickCount() or nil
+        held = heldView()
+        if not onDuty then
+            meterList, stamps = meters()
+            if not settingDefence() and not skillCornerTaken() then
+                skills = skillRows()
+            end
+        end
+    end
+    local vehicleName = nil
+    if driver then
+        local vt = vehicleType(getElementData(vehicle, "vehicles.type"))
+        vehicleName = { name = vt and vt.name or getVehicleName(vehicle) }
+    end
+    local texts = {}
+    for _, english in ipairs(HUD_TEXTS) do
+        texts[english] = lang.text(english)
+    end
+    local clock = nil
+    if spectated or not onDuty then
+        clock = watch.clock(getTime())
+    end
+    return {
+        unit = unit(),
+        held = held,
+        meters = meterList,
+        stamps = stamps,
+        clock = clock,
+        combat = combat,
+        keys = visibleKeyActions,
+        voice = voiceClient.view(),
+        skills = skills,
+        vehicle = vehicleName,
+        url = SITE_URL,
+        texts = texts,
+    }
+end
+
+-- Every TICK_MS: the view, opened on the page once it is ready and sent again only when it changed; then whether
+-- the HUD shows, and the zone
+local function tick()
+    local web = page.web
+    -- nothing to show, and no other resource asked, before the character is spawned (hud starts before most of
+    -- them) or while data, which every name comes from, is restarting
+    if not state.spawned or not running("data") then
+        page.spectating = false
+        visibleKeyActions, outlined = {}, {}
+        applyVisibility()
+        return
+    end
+    page.spectating = staffSpectating()
+    local view = buildView()
+    if not web then
+        return
+    end
+    if not web.isAvailable() then
+        page.layout = {} -- a page (re)loading lays its parts out again
+    end
+    local ok, json = pcall(toJSON, view, true)
+    json = ok and json or nil
+    if not page.live then
+        if web.isAvailable() and web.open(SCREEN, view) then
+            page.live, page.sent = true, json
+        end
+    elseif json ~= page.sent and web.update(SCREEN, view) then
+        page.sent = json
+    end
+    applyVisibility()
+    checkArea(page.spectating)
+end
+
+-- the page reports where its parts are (CSS pixels from its top left, which are screen pixels: the browser is as
+-- large as its rect): { held = { x, y, w, h }, meters = ..., keys = ... }, a part not on screen missing
+local LAYOUT_PARTS = { held = true, meters = true, keys = true }
+
+local function readRect(r)
+    if type(r) ~= "table" then
+        return nil
+    end
+    local x, y = tonumber(r[1] or r.x), tonumber(r[2] or r.y)
+    local w, h = tonumber(r[3] or r.w), tonumber(r[4] or r.h)
+    if not (x and y and w and h) or w < 0 or h < 0 or w > 100000 or h > 100000 then
+        return nil
+    end
+    return { x, y, w, h }
+end
+
+local function onAction(screen, action, args)
+    if screen ~= SCREEN or action ~= "layout" or type(args) ~= "table" then
+        return
+    end
+    local layout = {}
+    for part in pairs(LAYOUT_PARTS) do
+        layout[part] = readRect(args[part])
+    end
+    page.layout = layout
+end
+
+lang.onChange(function()
+    page.sent = nil -- every text again, in the new language
+end)
+
+-- drawing ----------------------------------------------------------------------------------------------------------
+
+-- What stays dx: the low-health darkness, the outlines of what the last tick's key actions would work on, the
+-- driver's dashboard and the voice icons above talking players. Staff spectating get only the voice icons (the rest
+-- is their own, not the spectated player's). None of it waits for the page: only the strip and the stock components
+-- follow it (applyVisibility), so a slow or dead page never costs the driver the dashboard.
+addEventHandler("onClientRender", root, function()
+    if not state.spawned or state.dead or state.hidden then
+        return
+    end
+    if page.spectating then
+        voiceClient.render()
+        return
+    end
+    -- duty staff have frozen stats, so no low-HP darkness
+    if state.brightness > 0 and getElementData(localPlayer, "staff.duty") ~= true then
         dxDrawRectangle(0, 0, sw, sh, tocolor(0, 0, 0, state.brightness))
     end
-    draw.text({
-        text = SITE_URL,
-        x = 320,
-        y = 4,
-        font = 1,
-        lx = 0.25,
-        ly = 1.1,
-        colour = URL_COLOUR,
-        align = "center",
-        outline = 1,
-    })
-    if not onDuty and not setting then
-        drawToxic(drawNeeds())
+    for _, element in ipairs(outlined) do
+        if isElement(element) then
+            outline.draw(element)
+        end
     end
-    drawAmmo()
-    drawKeyActions(driver)
-    if not onDuty then
-        drawWatch(vehicle)
-    end
-    local vt = driver and vehicleType(getElementData(vehicle, "vehicles.type")) or nil
-    local dashTop = vt and dashboard.top(vt) or nil -- nil: this vehicle has no dashboard (a bicycle, a trailer)
-    if not onDuty then
-        drawSkillNotice(dashTop and dashTop - 16 or nil)
-    end
-    if not onDuty and not setting and not skillCornerTaken() then
-        drawSkillBars(driver)
-    end
-    if driver then
-        drawVehiclePanel(vehicle)
-        if dashTop then
+    local vehicle = getPedOccupiedVehicle(localPlayer)
+    if vehicle and getVehicleOccupant(vehicle, 0) == localPlayer then
+        local vt = vehicleType(getElementData(vehicle, "vehicles.type"))
+        if vt and dashboard.top(vt) then -- nil: this vehicle has no dashboard (a bicycle, a trailer)
             dashboard.draw(vehicle, vt)
         end
     end
     voiceClient.render()
 end)
+
+-- exports ----------------------------------------------------------------------------------------------------------
 
 -- export: a reloadable firearm is in hand (radio holds R to open the radio then, a tap reloads)
 function holdingReloadable()
@@ -1178,10 +1376,51 @@ end
 -- export: hide everything this resource draws, stock components included; false brings the usual set back
 function setHidden(hidden)
     state.hidden = hidden == true
-    if state.hidden then
-        setPlayerHudComponentVisible("all", false)
-    elseif state.spawned and not state.dead then
-        applyStockHud()
+    applyVisibility()
+end
+
+-- export: where the HUD strip is on the screen, x, y, w, h in pixels, or false while it is not showing (the
+-- tutorial points at it). part "held", "meters" or "keys": where that part of it is, false when the page has not
+-- said (or it is not on screen).
+function getHudRect(part)
+    if not page.shown then
+        return false
+    end
+    local x, y, w, h = page.web.rect()
+    if part == nil then
+        return x, y, w, h
+    end
+    local r = page.layout[part]
+    if not r then
+        return false
+    end
+    return x + r[1], y + r[2], r[3], r[4]
+end
+
+-- export (staff's spectate): the watched player and their HUD values as the server holds them (staff server
+-- duty.lua spectateStats: hp, food, thirst, toxic, bleeding, combat, held, mag, reserve, protection, gas), shown
+-- while the camera is on that player; false, false clears them
+function setSpectateStats(target, stats)
+    if isElement(target) and type(stats) == "table" then
+        spectate.target, spectate.stats = target, stats
+    else
+        spectate.target, spectate.stats = false, false
+    end
+end
+
+-- a stopped staff takes its values with it; a restarted one sends them again (its client's handStats)
+addEventHandler("onClientResourceStop", root, function(res)
+    if getResourceName(res) == "staff" then
+        spectate.target, spectate.stats = false, false
+    end
+end)
+
+-- export: no area name slip while true (the tutorial room stands over Las Venturas); kept until changed, for the
+-- life of the resource
+function setAreaNameHidden(hidden)
+    area.hidden = hidden == true
+    if area.hidden then
+        area.last = nil
     end
 end
 
@@ -1205,6 +1444,12 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
         local target = (drugs.Painkill or drugs.Adrenaline) and 0 or bars.brightness(state.stats.hp)
         state.brightness = bars.brightnessStep(state.brightness, target)
     end, 100, 0)
+    local ok, made = pcall(function()
+        local webview = loadstring(exports.lib:getModule("webview"), "=lib/webview.lua")()
+        return webview.create({ page = PAGE, passive = true, rect = rect, onAction = onAction })
+    end)
+    page.web = ok and made or nil
+    setTimer(tick, TICK_MS, 0)
 end)
 
 keysCtx.interactionActions = interactionActions

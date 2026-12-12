@@ -501,7 +501,7 @@ return {
     TUTORADDCNT = "Vous avez ajouté un objet à un conteneur. Les conteneurs sont des endroits pour ranger des objets, comme les coffres, les caisses et les sacs.",
     TUTORDROITM = "Quand vous lâchez un objet, les autres joueurs peuvent le ramasser. La plupart des types d'objets peuvent être ramassés de nouveau avec [F].",
     TUTOREXITCM = "Pour quitter le tutoriel, tapez /exit.",
-    TUTORHPAPEN = "Ceci indique ~>~ votre santé, armure, munitions et énergie",
+    TUTORHPAPEN = "Ceci indique ~>~ l'objet dans votre main et ses munitions",
     TUTORINTBAG = "Ceci est votre sac. Les sacs offrent de l'espace de stockage supplémentaire. Il existe de nombreux types de sacs de tailles différentes.",
     TUTORINTINV = "Voici les poches de votre personnage. Ce n'est pas votre sac.",
     TUTORINTROD = "Bienvenue dans le tutoriel ! Regardez autour de vous et essayez des choses. Les messages d'aide apparaîtront ici ! Tapez /exit pour quitter le tutoriel.",

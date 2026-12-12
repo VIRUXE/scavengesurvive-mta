@@ -387,7 +387,41 @@ local function showHeld(visible)
     end
 end
 
+-- the one-line hint is the ui resource's action text (ms 0: while the mode lasts), sent only when it changes
+local shownHint = nil
+
+local function hint(text, tone)
+    local key = text and (text .. "|" .. tostring(tone)) or nil
+    if key == shownHint then
+        return
+    end
+    local res = getResourceFromName("ui")
+    if not res or getResourceState(res) ~= "running" then
+        return -- asked again on the next call
+    end
+    local ok = pcall(function()
+        if text then
+            exports.ui:actionTextShow(text, 0, tone, "carmour")
+        else
+            exports.ui:actionTextHide("carmour")
+        end
+    end)
+    if ok then
+        shownHint = key
+    end
+end
+
+-- ui started (again): it holds nothing of ours, so the next call sends the line anew
+addEventHandler("onClientResourceStart", root, function(res)
+    if getResourceName(res) == "ui" then
+        shownHint = nil
+    end
+end)
+
 function cancelAttach()
+    if attaching then
+        hint(nil)
+    end
     if attaching and isElement(attaching.ghost) then
         destroyElement(attaching.ghost)
     end
@@ -467,15 +501,14 @@ local function updateAttach()
             a.ghost = panelObject(vehicle, rec, 150)
         end
     end
-    local sw, sh = guiGetScreenSize()
-    local scale = sh / 1080
     local cancel = "N: " .. lang.text("cancel")
     local text = a.rec and ("F: " .. lang.text("attach here") .. "    " .. cancel)
         or (lang.text(REASONS[a.why] or REASONS.MISS) .. "    " .. cancel)
+    hint(text, not a.rec and "bad" or nil)
+    -- the centre "+" stays in dx
+    local sw, sh = guiGetScreenSize()
+    local scale = sh / 1080
     local colour = a.rec and tocolor(120, 255, 120, 230) or tocolor(255, 90, 90, 230)
-    local y = sh * 0.62
-    dxDrawText(text, 1, y + 1, sw + 1, y + 1, tocolor(0, 0, 0, 200), scale * 1.2, "default-bold", "center", "top")
-    dxDrawText(text, 0, y, sw, y, colour, scale * 1.2, "default-bold", "center", "top")
     dxDrawText("+", 0, sh / 2 - 10 * scale, sw, sh / 2, colour, scale * 1.4, "default-bold", "center", "top")
 end
 

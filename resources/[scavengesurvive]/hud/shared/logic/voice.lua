@@ -1,59 +1,53 @@
--- Voice chat HUD logic: layout calculations, nickname formatting, and 3D overhead icon scaling.
-local voice = {}
+-- Voice chat HUD logic: the talking list's names, the transmitting stamp's text and the 3D overhead icons' scale. The
+-- list and the stamp are drawn by the HUD page (web/src/hud, VoiceView); the overhead icons stay dx in the world.
 
-voice.MAX_DISTANCE = 40.0 -- chat.LOCAL_RANGE (40 m)
-voice.HEAD_BONE = 8 -- GTA ped head bone
-voice.WORLD_OFFSET = 0.4 -- 0.4 m above head bone
-voice.ICON_PATH = "images/voice.png"
+local MAX_DISTANCE = 40.0 -- chat.LOCAL_RANGE (40 m)
+local HEAD_BONE = 8 -- GTA ped head bone
+local WORLD_OFFSET = 0.4 -- 0.4 m above head bone
+local ICON_PATH = "images/voice.png"
 
--- Layout dimensions in 640x480 canvas units
-voice.LAYOUT = {
-    x = 20, -- left anchor
-    centerY = 240, -- vertical centre of 480 canvas
-    rowHeight = 18,
-    rowSpacing = 3,
-    iconSize = 14,
-    accentWidth = 3,
-    padding = 5,
-    minWidth = 100,
-    indicatorHeight = 20,
-    indicatorSpacing = 4,
+-- The channel names by chat mode (chat.MODE: 0 local, 1 global, 2 radio, 3 admin), as the stamp writes them.
+-- lang:begin
+local MODE_NAMES = {
+    [0] = "Local",
+    [1] = "Global",
+    [2] = "Radio",
+    [3] = "Staff",
 }
+-- lang:end
 
--- the top of the radio's readout (radio/client/hud.lua TOP, left-anchored above the watch): the list ends above it
-voice.RADIO_READOUT_TOP = 272
-
--- Mode names (chat.MODE: 0 local, 1 global, 2 radio, 3 admin)
-voice.MODE_NAMES = {
-    [0] = "LOCAL",
-    [1] = "GLOBAL",
-    [2] = "RADIO",
-    [3] = "ADMIN",
-}
-
--- Formats the indicator header text when the local player is talking. listeners: how many hear them (the
--- server's count), nil until it arrives; 0 says nobody does. The frequency is the radio readout's (radio resource),
--- so radio mode shows only RADIO here.
-function voice.indicatorTitle(mode, listeners)
-    local channel = voice.MODE_NAMES[mode] or "LOCAL"
-    if listeners == 0 then
-        return string.format("NOBODY HEARS YOU [%s]", channel)
-    elseif listeners then
-        return string.format("TALKING [%s] - %d %s you", channel, listeners, listeners == 1 and "hears" or "hear")
-    end
-    return string.format("TALKING [%s]", channel)
+local function identity(s)
+    return s
 end
 
--- Formats nickname for display in the centre-left list
-function voice.formatName(name, isLocal)
+-- The transmitting stamp's text while the local player talks. listeners: how many hear them (the server's count),
+-- nil until it arrives; 0 says nobody does. The frequency is the radio readout's (radio resource), so radio mode
+-- shows only "Radio" here. tr: the client's lang.text (identity elsewhere). Returns the text and whether nobody
+-- hears.
+local function indicatorTitle(mode, listeners, tr)
+    tr = tr or identity
+    local channel = tr(MODE_NAMES[mode] or MODE_NAMES[0])
+    if listeners == 0 then
+        return string.format(tr("Nobody hears you [%s]"), channel), true
+    elseif listeners == 1 then
+        return string.format(tr("Talking [%s] - 1 hears you"), channel), false
+    elseif listeners then
+        return string.format(tr("Talking [%s] - %d hear you"), channel, listeners), false
+    end
+    return string.format(tr("Talking [%s]"), channel), false
+end
+
+-- A talking player's name in the list: the local player's own is marked
+local function formatName(name, isLocal, tr)
+    tr = tr or identity
     if isLocal then
-        return string.format("%s (You)", name or "Player")
+        return string.format(tr("%s (You)"), name or "Player")
     end
     return name or "Player"
 end
 
 -- Sorts speakers: local player first, then sorted by start tick ascending, then name
-function voice.sortSpeakers(speakers)
+local function sortSpeakers(speakers)
     table.sort(speakers, function(a, b)
         if a.isLocal ~= b.isLocal then
             return a.isLocal == true
@@ -66,24 +60,9 @@ function voice.sortSpeakers(speakers)
     return speakers
 end
 
--- Computes the vertical start Y to centre the entire block around centerY (240 units). bottom: a y the block must
--- end above (the radio readout's top while it shows), nil for none.
-function voice.blockGeometry(speakerCount, hasIndicator, bottom)
-    local L = voice.LAYOUT
-    local count = math.max(0, speakerCount or 0)
-    local indH = hasIndicator and (L.indicatorHeight + L.indicatorSpacing) or 0
-    local listH = count > 0 and (count * L.rowHeight + (count - 1) * L.rowSpacing) or 0
-    local totalH = indH + listH
-    local startY = math.min(340, L.centerY - totalH / 2)
-    if bottom then
-        startY = math.min(startY, bottom - totalH)
-    end
-    return math.max(100, startY), totalH
-end
-
 -- Computes 3D overhead voice icon size in pixels based on camera distance
 -- Non-linear scaling: 81 px at 1-2 m, 68 px at 5 m, 45 px at 10 m, 30 px at 20 m (scaled for 1080p)
-function voice.overheadScale(distance, screenH)
+local function overheadScale(distance, screenH)
     distance = math.max(1.0, distance or 1.0)
     local s = (screenH or 480) / 480
     local base = 80.0 * s
@@ -91,4 +70,14 @@ function voice.overheadScale(distance, screenH)
     return math.max(12.0 * s, math.min(36.0 * s, size))
 end
 
-return voice
+return {
+    MAX_DISTANCE = MAX_DISTANCE,
+    HEAD_BONE = HEAD_BONE,
+    WORLD_OFFSET = WORLD_OFFSET,
+    ICON_PATH = ICON_PATH,
+    MODE_NAMES = MODE_NAMES,
+    indicatorTitle = indicatorTitle,
+    formatName = formatName,
+    sortSpeakers = sortSpeakers,
+    overheadScale = overheadScale,
+}

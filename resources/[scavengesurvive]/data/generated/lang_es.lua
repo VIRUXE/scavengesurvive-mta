@@ -501,7 +501,7 @@ return {
     TUTORADDCNT = "Has añadido un objeto a un contenedor. Los contenedores son lugares para guardar objetos, como maleteros, cajas y bolsas.",
     TUTORDROITM = "Cuando sueltas un objeto, otros jugadores pueden recogerlo. La mayoría de los tipos de objeto se pueden volver a recoger con [F].",
     TUTOREXITCM = "Para salir del tutorial, escribe /exit.",
-    TUTORHPAPEN = "Esto muestra tu ~>~ salud, armadura, munición y energía",
+    TUTORHPAPEN = "Esto muestra ~>~ el objeto en tu mano y su munición",
     TUTORINTBAG = "Esta es tu bolsa. Las bolsas son almacenamiento extra. Hay muchos tipos de bolsas de distintos tamaños.",
     TUTORINTINV = "Estos son los bolsillos de tu personaje. No son tu bolsa.",
     TUTORINTROD = "¡Bienvenido al tutorial! Mira alrededor y prueba cosas. ¡Los mensajes de ayuda aparecerán aquí! Escribe /exit para salir del tutorial.",

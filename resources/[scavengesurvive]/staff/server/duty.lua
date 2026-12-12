@@ -539,7 +539,7 @@ return function(ctx)
         end
         s.viewFocus = nil
         s.target = target
-        s.viewKeys, s.viewInventory, s.viewWeather = nil, nil, nil
+        s.viewKeys, s.viewInventory, s.viewWeather, s.viewStats = nil, nil, nil, nil
         park(p, target)
         if not quiet then
             toClient(p, "spectateChanged", p, target)
@@ -657,9 +657,65 @@ return function(ctx)
     end
     ctx.net.handler("spectateFocusReported", rememberFocus)
 
-    -- Poll once per watched player, even when several staff share a target.
+    -- another resource's export, or nil when it is not running or fails (a restart)
+    local function exportOf(resource, fn, ...)
+        local res = getResourceFromName(resource)
+        if not res or getResourceState(res) ~= "running" then
+            return nil
+        end
+        local ok, a, b = pcall(call, res, fn, ...)
+        if ok then
+            return a, b
+        end
+        return nil
+    end
+
+    local function whole(n)
+        return math.floor((tonumber(n) or 0) + 0.5)
+    end
+
+    local function hundredths(n)
+        return math.floor((tonumber(n) or 0) * 100 + 0.5) / 100
+    end
+
+    -- The watched player's own HUD values, for the watcher's HUD strip (hud setSpectateStats), as the server holds
+    -- them: hp, food, thirst, toxic (0..100, whole), bleeding and combat (the combat-log window is open), the held
+    -- item's uname with its rounds (mag, reserve), and while a mask is worn or gas is about the protection (0..1:
+    -- the mask, the openness of the place as toxic's exposure measures it and the Poison Resistance skill, as the
+    -- toxic client reckons it) and gas (0..1, the gas inside where they breathe). Breath is the target's client's
+    -- alone and is left out. false without a character.
+    local function spectateStats(target)
+        local st = exportOf("character", "getStats", target)
+        if type(st) ~= "table" then
+            return false
+        end
+        local out = {
+            hp = whole(st.hp),
+            food = whole(st.food),
+            thirst = whole(st.thirst),
+            toxic = whole(exportOf("character", "getToxic", target)),
+            bleeding = (tonumber(st.bleed) or 0) > 0,
+            combat = (tonumber(exportOf("character", "getCombatWindow", target)) or 0) > 0,
+        }
+        local held = exportOf("items", "getHeld", target, true)
+        if type(held) == "table" and type(held.uname) == "string" then
+            local data = type(held.data) == "table" and held.data or {}
+            out.held, out.mag, out.reserve = held.uname, tonumber(data.mag), tonumber(data.reserve)
+        end
+        local mask = tonumber(exportOf("items", "maskProtectionOf", target))
+        local inside, openness = exportOf("toxic", "exposureOf", target)
+        if mask or inside or exportOf("toxic", "cloudStatus") then
+            local resistance = tonumber(exportOf("character", "getSkill", target, "PoisonResistance")) or 0
+            local taken = (1 - (mask or 0)) * math.min(1, tonumber(openness) or 1) * (1 - 0.25 * resistance)
+            out.protection, out.gas = hundredths(1 - taken), hundredths(inside)
+        end
+        return out
+    end
+
+    -- Poll once per watched player, even when several staff share a target. Each watcher also gets the target's
+    -- HUD values (spectateStatsChanged), read once per target and sent only when they changed.
     setTimer(function()
-        local requested = {}
+        local requested, stats = {}, {}
         for watcher, s in pairs(state.spectating) do
             local focused = focusByPlayer[s.target]
             if focused ~= nil and focused ~= s.viewFocus then
@@ -669,6 +725,17 @@ return function(ctx)
             if isElement(s.target) and not requested[s.target] then
                 requested[s.target] = true
                 toClient(s.target, "spectateViewRequested", resourceRoot)
+            end
+            if isElement(s.target) then
+                if stats[s.target] == nil then
+                    local values = spectateStats(s.target)
+                    stats[s.target] = { values = values, json = toJSON(values, true) }
+                end
+                local current = stats[s.target]
+                if current.json ~= s.viewStats then
+                    s.viewStats = current.json
+                    toClient(watcher, "spectateStatsChanged", resourceRoot, s.target, current.values)
+                end
             end
         end
     end, 400, 0)
@@ -750,7 +817,7 @@ return function(ctx)
         end
         local s = state.spectating[player]
         if s and isElement(s.target) then
-            s.viewKeys, s.viewInventory, s.viewWeather = nil, nil, nil
+            s.viewKeys, s.viewInventory, s.viewWeather, s.viewStats = nil, nil, nil, nil
             toClient(player, "spectateChanged", player, s.target)
         end
     end, { rate = 1 })

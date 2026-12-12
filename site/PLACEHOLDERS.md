@@ -16,6 +16,7 @@ pipeline in `tools/` (`render_scenes.py`, `render_places.py`, `render_item_model
 | id | What to capture | How | Used on |
 | --- | --- | --- | --- |
 | `shot-hero-gameplay` | Third-person fight at dusk near a fort wall, tracers visible, HUD on, no chat box | rcon screenshot, two clients, `setTime` to dusk | index gallery, wiki HUD |
+| `shot-hud-strip` | The HUD strip down the right edge: clock, a pistol on its tarp scrap with ammo, health, armour, food and water slips, three key tags; chat box hidden | rcon screenshot of a player with a pistol and a vest | wiki HUD |
 | `shot-inventory` | The `I` inventory: body preview, six gear tiles with their 3D previews, a bag and a pistol equipped | rcon `key <player> inventory` then screenshot | index gallery, wiki Inventory |
 | `shot-dashboard` | Driver's dashboard with BAT and FUEL lit, engine running, night, headlights on | `exports.hud:dashboardPreview` over `clua` | index driving, wiki Drivers Dashboard |
 | `shot-keypad` | The 12-key dx keypad on a Metal Door, one digit entered | build a door with keypad, press `F` | wiki Keypads |

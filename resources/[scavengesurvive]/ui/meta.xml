@@ -1,5 +1,5 @@
 <meta>
-    <info author="scavengesurvive-mta" type="script" name="ui" description="dx UI kit: action text, hold bar, SA-MP style list, message and input dialogs" version="0.3.0"/>
+    <info author="scavengesurvive-mta" type="script" name="ui" description="UI kit: action text, help tip and progress bar (web page), SA-MP style list, message and input dialogs" version="0.3.0"/>
     <min_mta_version server="1.6.0" client="1.6.0"/>
     <download_priority_group>90</download_priority_group>
     <include resource="lib"/>
@@ -10,12 +10,16 @@
     <file src="shared/logic/dialog.lua"/>
     <file src="shared/logic/info.lua"/>
     <file src="client/draw.lua"/>
-    <file src="client/actiontext.lua"/>
-    <file src="client/tip.lua"/>
-    <file src="client/progress.lua"/>
+    <file src="client/webnotes.lua"/>
     <file src="client/list.lua"/>
     <file src="client/dialogbox.lua"/>
     <file src="client/info.lua"/>
+    <!-- the notes band page (action text, help tip, progress), built from web/src/notes (npm run build:game) -->
+    <!-- web:begin -->
+    <file src="web/app.css" />
+    <file src="web/app.js" />
+    <file src="web/index.html" />
+    <!-- web:end -->
     <export function="actionTextShow" type="client"/>
     <export function="actionTextHide" type="client"/>
     <export function="toast" type="client"/>

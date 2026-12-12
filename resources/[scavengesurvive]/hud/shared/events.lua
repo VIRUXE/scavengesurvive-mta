@@ -30,6 +30,10 @@ addEvent("fishCancelRequested", true) -- handled by items (#141)
 addEvent("machineMenuRequested", true) -- handled by items (#145)
 addEvent("machineHoldReleased", true) -- handled by items (#145)
 addEvent("hotwireTipRequested", true) -- the dashboard: the player's first time driving a hotwired vehicle
+addEvent("webviewPageReported", true) -- lib webview: the HUD page started, or an error in it
+
+-- client-local
+addEvent("webuiMessageSent", false) -- lib webview: a message from the HUD page
 
 -- server to client / client-local
 addEvent("chatInputChanged", false) -- the web chat's input opened (true) or closed: lib typing

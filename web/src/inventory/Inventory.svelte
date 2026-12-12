@@ -29,6 +29,9 @@
   import type { BoxView, InventoryView, ItemView } from "../bridge/protocol";
   import { Scene, type Placed } from "./scene";
   import { Arrival } from "./arrival";
+  import MeterSlip from "../design/MeterSlip.svelte";
+  import Stamp from "../design/Stamp.svelte";
+  import TitleSlip from "../design/TitleSlip.svelte";
 
   let { view, unit, onclose }: { view: InventoryView; unit: number; onclose: () => void } = $props();
 
@@ -185,12 +188,12 @@
     measure(true);
   });
 
+  /** The box under the point; off every surface (the bare bench) is the ground: a thing let go there is dropped. */
   function boxAt(x: number, y: number) {
     const under = document.elementsFromPoint(x, y);
     const el = under.find((e) => (e as HTMLElement).dataset?.box) as HTMLElement | undefined;
     if (el) return el.dataset.box ?? null;
     return under.some((e) => e.closest(SOLID)) ? null : (boxOf("ground")?.id ?? null);
-  /** The box under the point; off every surface (the bare bench) is the ground: a thing let go there is dropped. */
   }
 
   let moved = 0;
@@ -270,7 +273,7 @@
 {#snippet crate(box: BoxView)}
   <section class="box {box.kind}" data-lay style={cloth(box.surface, box.kind)} class:over={dragging?.over === box.id} class:no={dragging?.over === box.id && dragging.why} data-box={box.id}>
     <header>
-      <h2>{box.title}</h2>
+      <TitleSlip>{box.title}</TitleSlip>
       {#if box.room !== null}
         <div class="tape">
           {#each box.items as i (i.key)}<i style="flex: {i.size}"></i>{/each}
@@ -298,7 +301,7 @@
             <ul>
               {#each g.items as item (item.key)}{@render slot(item, g)}{/each}
             </ul>
-            <h3>{g.title}</h3>
+            <TitleSlip tag="h3">{g.title}</TitleSlip>
           </li>
         {/each}
       </ul>
@@ -312,13 +315,9 @@
       </figure>
       <div class="needs">
         {#each view.health.meters as m (m.id)}
-          <p class="meter {m.tone}" class:wide={m.id === "ko"}>
-            <span>{m.label}</span>
-            <span class="cells">{#each Array(10) as _, i}<i class:on={i < Math.round(m.value / 10)}></i>{/each}</span>
-            {#if m.text}<b>{m.text}</b>{/if}
-          </p>
+          <MeterSlip label={m.label} value={m.value} tone={m.tone} text={m.text} wide={m.id === "ko"} />
         {/each}
-        {#each view.health.tags as tag}<em class="stamp {tag.tone}">{tag.label}</em>{/each}
+        {#each view.health.tags as tag}<Stamp label={tag.label} tone={tag.tone} />{/each}
       </div>
     </section>
     {#each left as b (b.id)}{@render crate(b)}{/each}
@@ -378,7 +377,6 @@
   .pockets { outline: 0.125rem dashed rgba(226, 170, 84, 0.8); outline-offset: -0.55rem; }
 
   header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; position: relative; z-index: 3; }
-  h2, h3 { margin: 0; font: 600 1.05rem/1 var(--hand); color: var(--ink); background: var(--paper); padding: 0.42rem 0.8rem 0.36rem; transform: rotate(-1.4deg); box-shadow: var(--shadow-paper); white-space: nowrap; }
   header span { color: var(--chalk); font-size: 0.8rem; white-space: nowrap; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
   /* a tailor's tape: one stretch per thing, as long as the room it takes */
   .tape { flex: 1; height: 0.85rem; display: flex; gap: 2px; background: rgba(0, 0, 0, 0.3); padding: 2px; border-radius: 2px; min-width: 3rem; }
@@ -403,7 +401,7 @@
   .peg .item { height: 100%; align-items: flex-start; }
   .peg .item span, .peg .item em { margin-top: 0.3rem; font-size: 0.62rem; }
   .peg .item span { display: none; } /* the peg's own label names the place; the item's name is on its card */
-  .peg h3 { position: absolute; left: 50%; bottom: 0.3rem; transform: translateX(-50%) rotate(-1deg); font-size: 0.68rem; padding: 0.22rem 0.5rem 0.18rem; z-index: 3; pointer-events: none; }
+  .peg :global(h3) { position: absolute; left: 50%; bottom: 0.3rem; transform: translateX(-50%) rotate(-1deg); font-size: 0.68rem; padding: 0.22rem 0.5rem 0.18rem; z-index: 3; pointer-events: none; }
 
   /* the casualty card: wounds are circled in red pencil on the body they are on, bleeding is written across the feet */
   .worn { display: grid; grid-template-columns: 14.4rem 1fr; gap: 0.9rem 1rem; align-items: start; }
@@ -413,19 +411,6 @@
   .bleed { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%) rotate(-4deg); white-space: nowrap; font: 700 1.05rem/1 var(--hand); color: var(--pencil); padding: 0.25rem 0.55rem 0.15rem; border: 0.17rem solid var(--pencil); border-radius: 0.2rem; background: rgba(233, 223, 195, 0.85); }
   .gear { grid-row: 1; grid-column: 2; }
   .needs { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 0.7rem; align-items: center; }
-  /* a slip of the same paper per need: ten printed boxes, shaded in as far as it is filled */
-  .meter { margin: 0; display: flex; align-items: center; gap: 0.5rem; background: var(--paper); color: var(--ink); padding: 0.38rem 0.6rem; box-shadow: var(--shadow-paper); font: 600 0.8rem/1 var(--hand); white-space: nowrap; }
-  .meter.wide { grid-column: 1 / -1; }
-  .meter b { font: 600 0.78rem/1 var(--plain); min-width: 2.2rem; text-align: right; }
-  .cells { flex: 1; display: flex; gap: 2px; height: 0.8rem; min-width: 4rem; }
-  .cells i { flex: 1; box-shadow: inset 0 0 0 1px rgba(43, 42, 34, 0.55); }
-  .cells i.on { background: repeating-linear-gradient(115deg, var(--ok) 0 2px, var(--ok-lit) 2px 3px); }
-  .warn .cells i.on { background: repeating-linear-gradient(115deg, var(--warn) 0 2px, var(--warn-lit) 2px 3px); }
-  .bad .cells i.on { background: repeating-linear-gradient(115deg, var(--bad) 0 2px, var(--bad-lit) 2px 3px); }
-  .bad b, .bad > span:first-child { color: var(--bad); }
-  .stamp { justify-self: start; font: 700 0.78rem/1 var(--plain); font-style: normal; letter-spacing: 0.04em; padding: 0.3rem 0.55rem; border: 0.14rem solid currentColor; border-radius: 0.2rem; transform: rotate(-2.5deg); background: rgba(233, 223, 195, 0.92); color: var(--warn-ink); }
-  .stamp.bad { color: var(--bad); }
-
   .card { position: fixed; z-index: 5; transform: translate(1rem, 1.2rem); max-width: 17rem; background: var(--paper); color: var(--ink); padding: 0.6rem 0.75rem; border-radius: 0.2rem; box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5); pointer-events: none; font-size: 0.8rem; line-height: 1.35; }
   .card strong { display: block; font-size: 0.92rem; }
   .card span { color: var(--ink-soft); }

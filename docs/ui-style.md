@@ -72,6 +72,7 @@ Never write a colour, font or shadow literal in a screen; use a token, and add a
 | `--paper-lit` | `#fff6dc` | paper under the pointer |
 | `--ink` | `#2b2a22` | text on paper |
 | `--ink-soft` | `#5a5343` | second line, small print |
+| `--print-line` | `rgba(43, 42, 34, 0.55)` | the printed outline of a meter's ten boxes |
 | `--chalk` | `#f3ecd6` | text on a surface or the world |
 | `--pencil` | `#b3261e` | wound circles, written warnings |
 | `--refuse` / `--on-refuse` | `#c8402c` / `#fff4e4` | a filled red label on a refused thing |
@@ -82,6 +83,9 @@ Never write a colour, font or shadow literal in a screen; use a token, and add a
 | `--hand` | Segoe Print, Bradley Hand | words on labels |
 | `--plain` | Segoe UI | figures, small print |
 | `--shadow-paper`, `--shadow-card`, `--shadow-surface`, `--shadow-text` | | see rule 7 |
+| `--drop-paper` | `drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4))` | `--shadow-paper` as a filter, for paper cut to a shape (a tag) |
+| `--shadow-scrap` | `0 0.3rem 0.8rem rgba(0, 0, 0, 0.45), inset 0 0 1.1rem rgba(0, 0, 0, 0.3)` | a small scrap of cloth on the world (the HUD's held item) |
+| `--tint-tarp` | `rgba(20, 26, 14, 0.38)` | laid over the tarp picture so labels and models stand out (the inventory's canvas) |
 | `--corner` | `0.2rem` | every corner |
 | `--shadow-held` | | the wide shadow of a surface held above the bench, only while it is laid down |
 | `--motion-lay` | `120ms` | one surface or thing coming to rest |
@@ -97,16 +101,31 @@ Type sizes in use: titles 1.05rem/600 hand; item labels 0.72rem/600 hand with a 
 
 ## Parts already built
 
-Reuse these before inventing; they live in `Inventory.svelte` until a second screen needs them, then move to
-`web/src/design/`.
+Reuse these before inventing. The ones a second screen needed live in `web/src/design/` (`MeterSlip.svelte`,
+`Stamp.svelte`, `TitleSlip.svelte`, `PaperTag.svelte`, `motion.ts`); the rest are still in `Inventory.svelte` until
+another screen needs them.
 
 - **Surface** (`.box`): a rectangle of material with `--shadow-surface`, a title slip top left, things on it.
 - **Title slip** (`h2`, `h3`): paper, hand, rotated -1.4 degrees.
 - **Item label**: a small paper slip under the model, name in hand, state in plain below ("4 shells", "half full").
 - **Tape** (`.tape`): room taken, with a chalk count beside it ("5 free of 11").
 - **Casualty card** (`.chart`): the body picture with pencil circles (`.wound`) and a written line (`.bleed`).
-- **Meter slip** (`.meter`): label, ten boxes, figure; shaded `ok`, `warn` or `bad`.
-- **Stamp** (`.stamp`): bordered word, askew, amber or red.
+- **Meter slip** (`MeterSlip.svelte`): label, ten boxes, figure; shaded `ok`, `warn` or `bad`.
+- **HUD meter slip**: the same slip without the casualty card's figure, small, stacked down the HUD strip (health, armour,
+  food, water, breath, protection, poison). The tone is Lua's decision and the slip only shades by it; nothing blinks, so
+  a low or critical need is the `warn` or `bad` tone and nothing else.
+- **Stamp** (`Stamp.svelte`): bordered word, askew, amber or red.
+- **Paper tag** (`PaperTag.svelte`): a small cut paper label with a shadow made by `--drop-paper`: the HUD's key hints
+  (key in plain type, action in hand). The HUD's clock is the same paper in plain figures, ringed in red pencil while
+  the player is in combat.
+- **Tarp scrap** (`.scrap` in `web/src/hud/Hud.svelte`): a small piece of the inventory's canvas cloth on the world, under
+  `--shadow-scrap` and `--tint-tarp`, with the held item's model lying on it, one frame drawn when the item changes, and
+  its name label and ammo ("12 / 48", plain type) under it. The area name and a skill gained (a "+Name" slip, 5 s) are
+  slips laid down on the strip for a few seconds, then taken up.
+- **The note** (`web/src/notes/Notes.svelte`): a paper slip at the bottom centre for the action text (one line, or two
+  when the text breaks; red pencil ink for a refusal), a larger one for the help tip with its footer in `--ink-soft`.
+- **Progress strip**: a printed strip of boxes that pencil shading fills for the known duration, as one CSS transition,
+  with an optional handwritten label; it goes when full or when the action is cancelled.
 - **Note menu** (`menu`): paper list of actions; the first action is bold; the row under the pointer turns to ink.
 - **Detail card** (`.card`): paper held above the bench, follows the pointer.
 - **Paper button**: paper, plain type, key name in soft ink (none on the inventory now: Escape, the inventory key or a
@@ -169,10 +188,9 @@ Before typing a brief into ChatGPT, check its message box is empty. Every genera
 
 ## Screens still to design, and how the idea carries
 
-These are directions, not decisions; settle each when it is built and record it above.
+These are directions, not decisions; settle each when it is built and record it above. (The HUD and its notes are
+built: see "Parts already built".)
 
-- **HUD**: nothing on screen that is not a thing. Needs as the same ten-box slips, small, in a corner; the held item
-  as its model on a scrap of tarp; key hints as paper tags.
 - **Crafting and /recipes**: a workbench top; ingredients as models laid in a row with a pencil plus between them,
   the result on a marked square; a recipe as a handwritten card.
 - **Dialogs and prompts**: a paper note held above the bench with handwritten question and paper buttons.

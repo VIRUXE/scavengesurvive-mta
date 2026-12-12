@@ -1041,6 +1041,16 @@ function maskBreathed(player, concentration, dt)
     return maskWear.breathed(player, tonumber(concentration) or 0, tonumber(dt) or 0)
 end
 
+-- export (staff's spectate): the share of the gas the player's worn mask keeps out now, 0..1, or false with none
+-- luacheck: globals maskProtectionOf
+function maskProtectionOf(player)
+    local item = isElement(player) and state.mask and state.mask[player]
+    if not item then
+        return false
+    end
+    return tonumber(masksLogic.protection(item.uname, item.data)) or 0
+end
+
 -- export: the item a player wears in a slot ("hat", "mask", "eyes", "armour", "holster") as { id, uname, data }, or
 -- false
 function getGear(player, slot)

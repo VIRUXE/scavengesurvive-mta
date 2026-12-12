@@ -501,7 +501,7 @@ return {
     TUTORADDCNT = "Kamu menambahkan benda ke wadah. Wadah adalah tempat untuk menyimpan benda, seperti bagasi, peti, dan tas.",
     TUTORDROITM = "Saat kamu menjatuhkan benda, pemain lain bisa mengambilnya. Kebanyakan jenis benda bisa diambil lagi dengan [F].",
     TUTOREXITCM = "Untuk keluar dari tutorial, ketik /exit.",
-    TUTORHPAPEN = "Ini menunjukkan ~>~ darah, armor, amunisi dan energimu",
+    TUTORHPAPEN = "Ini menunjukkan ~>~ item di tanganmu dan amunisinya",
     TUTORINTBAG = "Ini tasmu. Tas adalah penyimpanan tambahan. Ada banyak jenis tas dengan ukuran berbeda.",
     TUTORINTINV = "Ini saku karaktermu. Ini bukan tasmu.",
     TUTORINTROD = "Selamat datang di tutorial! Lihat sekeliling dan coba berbagai hal. Pesan bantuan akan muncul di sini! Ketik /exit untuk keluar dari tutorial.",

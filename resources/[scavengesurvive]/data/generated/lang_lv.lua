@@ -501,7 +501,7 @@ return {
     TUTORADDCNT = "Tu ieliki priekšmetu konteinerā. Konteineri ir vietas priekšmetu glabāšanai, piemēram, bagāžnieki, kastes un somas.",
     TUTORDROITM = "Kad nomet priekšmetu, citi spēlētāji var to pacelt. Lielāko daļu priekšmetu var atkal pacelt ar [F].",
     TUTOREXITCM = "Lai izietu no mācību režīma, ieraksti /exit.",
-    TUTORHPAPEN = "Šeit redzama tava ~>~ veselība, bruņas, munīcija un enerģija",
+    TUTORHPAPEN = "Šeit redzams ~>~ priekšmets tavā rokā un tā munīcija",
     TUTORINTBAG = "Šī ir tava soma. Somas ir papildu glabātuve. Ir daudz dažādu somu ar dažādiem izmēriem.",
     TUTORINTINV = "Šīs ir tava tēla kabatas. Tā nav tava soma.",
     TUTORINTROD = "Laipni lūgts mācību režīmā! Paskaties apkārt un izmēģini dažādas lietas. Šeit parādīsies padomi! Ieraksti /exit, lai izietu no mācību režīma.",

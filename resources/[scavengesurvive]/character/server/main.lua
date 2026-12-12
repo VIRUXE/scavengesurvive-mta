@@ -703,6 +703,16 @@ function getToxic(player)
     return st and st.toxic or 0
 end
 
+-- export (staff's spectate): ms left of the player's combat-log window (their watch is red meanwhile), 0 for none
+-- luacheck: globals getCombatWindow
+function getCombatWindow(player)
+    local now, window = getTickCount(), combatWindowS()
+    if not combatlog.attackerOf(state.combat, player, now, window, isElement) then
+        return 0
+    end
+    return math.max(0, window * 1000 - (now - state.combat.lastDamage[player]))
+end
+
 function killCharacter(player, cause, killer)
     return death.die(player, cause, killer)
 end

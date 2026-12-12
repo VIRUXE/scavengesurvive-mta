@@ -99,11 +99,11 @@ return function(ctx)
 
     -- The radio face (the vehicle's set, radio resource devices.lua kinds): a design places it right of its cluster,
     -- mirroring the ignition barrel on the left, and shifts the whole left so that it stays centred. Room for it in
-    -- canvas units at 4:3: the barrel's centre stays right of IGN_CLEAR (clear of the watch's ellipse, hud
-    -- watch.GEOMETRY, with a unit to spare) and the right end left of RIGHT_CLEAR (clear of the skill bars' names
-    -- and the vehicle name: the edge the armed panels already keep). A wider screen adds its extra half width to
-    -- both. A face that does not fit gets narrower down to MIN; past that the design is drawn smaller (its top
-    -- edge only goes down).
+    -- canvas units at 4:3: the barrel's centre stays right of IGN_CLEAR (the left corner the on-foot radio
+    -- readout keeps, with a unit to spare; the dx watch that once sat there is gone) and the right end left of
+    -- RIGHT_CLEAR (the edge the armed panels already keep, short of the HUD page's strip down the right edge). A
+    -- wider screen adds its extra half width to both. A face that does not fit gets narrower down to MIN; past that
+    -- the design is drawn smaller (its top edge only goes down).
     local FACE = { GAP = 3, W = 40, MIN = 20, H = 31, IGN_CLEAR = 117, RIGHT_CLEAR = 485 }
     local RADIO_FACE = {
         CLASSIC_BODY = tocolor(30, 18, 16, 250),

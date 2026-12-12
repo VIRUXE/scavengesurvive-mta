@@ -501,7 +501,7 @@ return {
     TUTORADDCNT = "Přidal jsi předmět do kontejneru. Kontejnery jsou místa pro ukládání předmětů, například kufry, bedny a tašky.",
     TUTORDROITM = "Když předmět zahodíš, mohou ho sebrat ostatní hráči. Většina typů předmětů lze znovu sebrat pomocí [F].",
     TUTOREXITCM = "Tutoriál opustíš příkazem /exit.",
-    TUTORHPAPEN = "Tohle ukazuje ~>~ zdraví, brnění, munici a energii",
+    TUTORHPAPEN = "Tohle ukazuje ~>~ předmět v ruce a jeho munici",
     TUTORINTBAG = "Tohle je tvůj batoh. Batohy jsou navíc úložiště. Existuje mnoho různých typů batohů s různou velikostí.",
     TUTORINTINV = "Tohle jsou kapsy tvé postavy. Není to tvůj batoh.",
     TUTORINTROD = "Vítej v tutoriálu! Rozhlédni se a zkoušej věci. Nápovědy se budou objevovat tady! Tutoriál opustíš příkazem /exit.",

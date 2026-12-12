@@ -61,7 +61,8 @@ local function shown()
     return st
 end
 
--- canvas units, left-anchored; TOP is hud/shared/logic/voice.lua RADIO_READOUT_TOP. A face is the set's case
+-- canvas units, left-anchored; TOP is the top of the corner the on-foot readout keeps bottom left (the HUD page's
+-- strip is down the right edge, so nothing of the HUD lies there). A face is the set's case
 -- (X..X+W, Y..Y+H); what stands on the case (antenna, knobs, a handle) is drawn between TOP and Y.
 local TOP = 272
 local X, Y, W, H = 35, 286, 104, 48

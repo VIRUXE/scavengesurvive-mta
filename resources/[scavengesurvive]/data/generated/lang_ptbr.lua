@@ -501,7 +501,7 @@ return {
     TUTORADDCNT = "Você adicionou um item a um contêiner. Contêineres são lugares para guardar itens, como porta-malas, caixas e bolsas.",
     TUTORDROITM = "Quando você larga um item, outros jogadores podem pegá-lo. A maioria dos tipos de item podem ser pegos de volta com [F].",
     TUTOREXITCM = "Para sair do tutorial, digite /exit.",
-    TUTORHPAPEN = "Isto mostra ~>~ sua vida, colete, munição e energia",
+    TUTORHPAPEN = "Isto mostra ~>~ o item na sua mão e a munição dele",
     TUTORINTBAG = "Esta é a sua mochila. Mochilas são armazenamento extra. Existem muitos tipos diferentes de mochilas com tamanhos diferentes.",
     TUTORINTINV = "Estes são os bolsos do seu personagem. Eles não são a sua mochila.",
     TUTORINTROD = "Bem-vindo ao tutorial! Olhe ao redor e experimente coisas. As mensagens de ajuda aparecerão aqui! Digite /exit para sair do tutorial.",

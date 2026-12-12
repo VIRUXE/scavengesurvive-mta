@@ -6,6 +6,19 @@
 local net = assert(loadstring(getModule("net"), "=lib/net.lua"))()
 local log = assert(loadstring(getModule("log"), "=lib/log.lua"))()
 
+local lang = assert(loadstring(getModule("lang"), "=lib/lang.lua"))()
+
+-- Kick reason: MTA allows 64 characters, so the English and every translation of it (data/generated/strings_<code>.lua)
+-- stay within that.
+-- lang:begin
+local KICK_TEXT = "The game needs MTA's browser. Enable it in Settings and retry."
+-- lang:end
+local KICK_MAX_BYTES = 64
+
+-- First rollout only logs: a bug in a new page must not kick everyone. Set to true once game_log shows webview.started
+-- for hud and ui from the players online and no webview.unavailable. False still logs and marks the player.
+local KICK_UNAVAILABLE = false
+
 local MAX_CHARS = 300 -- of one text kept
 local MAX_RESOURCES = 16 -- resources a player's starts are logged for
 local MAX_ERRORS = 10 -- errors logged per player and session (each view sends at most 5)
@@ -42,7 +55,29 @@ net.handler("webviewPageReported", function(player, resourceName, kind, text)
         c = { started = {}, resources = 0, errors = 0 }
         counts[player] = c
     end
-    if kind == "started" and not c.started[resourceName] and c.resources < MAX_RESOURCES then
+    if kind == "unavailable" then
+        -- the game needs the built-in browser: no page, no play. Only this kind kicks, never a page's script error.
+        if c.kicked or not getResourceFromName(resourceName) then
+            return
+        end
+        c.kicked = true
+        local reason = type(text) == "string" and text:sub(1, 64) or ""
+        log.event("webview.unavailable", {
+            player = player,
+            page_resource = resourceName,
+            reason = cut(reason),
+            ok = false,
+            code = "WEBVIEW_UNAVAILABLE",
+        }, "warn")
+        local message = KICK_TEXT
+        local okLang, translated = pcall(lang.textFor, player, KICK_TEXT)
+        if okLang and type(translated) == "string" and #translated <= KICK_MAX_BYTES then
+            message = translated -- MTA cuts a kick reason at 64 characters: a longer translation falls back to English
+        end
+        if KICK_UNAVAILABLE then
+            kickPlayer(player, message)
+        end
+    elseif kind == "started" and not c.started[resourceName] and c.resources < MAX_RESOURCES then
         c.started[resourceName] = true
         c.resources = c.resources + 1
         log.event("webview.started", { player = player, page_resource = resourceName, agent = cut(text) })

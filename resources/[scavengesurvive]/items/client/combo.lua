@@ -26,6 +26,36 @@ return function(ctx)
     -- lang:end
 
     local s -- the open close-up, or nil
+    local shownHelp = nil -- the key help on show in the ui resource's action text, or nil
+
+    -- the key help is the action text (ms 0: while the close-up lasts), sent only when it changes
+    local function help(text, tone)
+        local key = text and (text .. "|" .. tostring(tone)) or nil
+        if key == shownHelp then
+            return
+        end
+        local res = getResourceFromName("ui")
+        if not res or getResourceState(res) ~= "running" then
+            return -- asked again on the next call
+        end
+        local ok = pcall(function()
+            if text then
+                exports.ui:actionTextShow(text, 0, tone, "combo")
+            else
+                exports.ui:actionTextHide("combo")
+            end
+        end)
+        if ok then
+            shownHelp = key
+        end
+    end
+
+    -- ui started (again): it holds nothing of ours, so the next call sends the line anew
+    addEventHandler("onClientResourceStart", root, function(res)
+        if getResourceName(res) == "ui" then
+            shownHelp = nil
+        end
+    end)
 
     local function lerp(a, b, f)
         return a + (b - a) * f
@@ -86,6 +116,7 @@ return function(ctx)
         if not s then
             return
         end
+        help(nil)
         if not silent then
             triggerServerEvent("comboPadlockActed", localPlayer, s.itemId, "leave", dialString())
         end
@@ -262,22 +293,18 @@ return function(ctx)
         if not s then
             return
         end
-        local sw, sh = guiGetScreenSize()
         local lines = { lang.text(HINTS.dials), lang.text(s.shut and HINTS.shut or HINTS.open) }
         if not s.shut and s.savedCode then
             table.insert(lines, 1, lang.format("Saved combination: %s", s.savedCode))
         end
-        for i, text in ipairs(lines) do
-            local y = sh - 26 - #lines * 22 + (i - 1) * 22
-            dxDrawText(text, 1, y + 1, sw + 1, y + 21, tocolor(0, 0, 0, 200), 1.1, "default-bold", "center")
-            dxDrawText(text, 0, y, sw, y + 20, tocolor(255, 255, 255, 235), 1.1, "default-bold", "center")
-        end
+        help(table.concat(lines, "\n"))
     end)
 
     addEventHandler("onClientResourceStop", resourceRoot, function()
         if s then
             close(true)
         end
+        help(nil)
     end)
 
     return {

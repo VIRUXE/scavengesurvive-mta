@@ -501,7 +501,7 @@ return {
     TUTORADDCNT = "Ai adăugat un obiect într-un container. Containerele sunt locuri în care poți depozita obiecte, precum portbagaje, lăzi și genți.",
     TUTORDROITM = "Când arunci un obiect, alți jucători îl pot ridica. Majoritatea tipurilor de obiecte pot fi ridicate din nou cu [F].",
     TUTOREXITCM = "Ca să ieși din tutorial, scrie /exit.",
-    TUTORHPAPEN = "Aici vezi ~>~ viața, armura, muniția și energia",
+    TUTORHPAPEN = "Aici vezi ~>~ obiectul din mână și muniția lui",
     TUTORINTBAG = "Aceasta este geanta ta. Gențile oferă spațiu de depozitare suplimentar. Există multe tipuri de genți, de mărimi diferite.",
     TUTORINTINV = "Acestea sunt buzunarele personajului tău. Nu sunt geanta ta.",
     TUTORINTROD = "Bun venit în tutorial! Uită-te în jur și încearcă lucruri. Mesajele de ajutor vor apărea aici! Scrie /exit ca să părăsești tutorialul.",

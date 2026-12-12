@@ -501,7 +501,7 @@ return {
     TUTORADDCNT = "Zedti 7aja l container. Containers homa blayes bach t7ett fihom l7wayej, b7al coffre, caissat w sacat.",
     TUTORDROITM = "Mli katlo7 chi 7aja, players khrin y9dro yhezzouha. Ktar l7wayej t9der t3awed thezzhom b [F].",
     TUTOREXITCM = "Bach tkhrej mn tutorial, ketteb /exit.",
-    TUTORHPAPEN = "Hadi katbyen lik ~>~ sse7a, l armure, rsas w ttaqa dyalek",
+    TUTORHPAPEN = "Hadi katbyen ~>~ l item li f yddek w rsas dyalo",
     TUTORINTBAG = "Hada sac dyalek. Sacat homa blassa zayda l tkhzin. Kaynin bzzaf dyal anwa3 sacat b 7jam mkhtalfin.",
     TUTORINTINV = "Hado jyoub dyal chakhsiya dyalek. Hado machi sac dyalek.",
     TUTORINTROD = "Mer7ba bik f tutorial! Chouf 7dak w jerreb. Rasa2il dyal l3awn ghadi ybanou hna! Ketteb /exit bach tkhrej mn tutorial.",

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 
-const PAGES: Record<string, string> = { items: "src/game.ts", chat: "src/chat/game.ts" };
+const PAGES: Record<string, string> = { items: "src/game.ts", chat: "src/chat/game.ts", hud: "src/hud/game.ts", ui: "src/notes/game.ts" };
 const page = process.env.WEB_PAGE ?? "items";
 if (!PAGES[page]) throw new Error(`no web page for the resource "${page}"`);
 

@@ -33,6 +33,9 @@ local MESSAGE_EVENT = "webuiMessageSent" -- the page's name for it (web/src/brid
 local REPORT_EVENT = "webviewPageReported" -- lib/server/webview.lua
 local MAX_QUEUE = 256 -- messages kept while the page is not ready; the oldest go first (opens are re-sent anyway)
 local MAX_INCOMING = 65536 -- bytes of one message from the page
+local RELOAD_MS = 20000 -- a created browser whose page is not ready by now loads it once more
+local UNAVAILABLE_MS = 60000 -- not ready / not created by now: the client cannot show the page, the server kicks it
+local MAX_REARMS = 3 -- times a deadline waits again because the menu is up or the game is minimised
 local MAX_ERRORS = 5 -- page errors a view sends to the server
 local REPORT_BYTES = 1000 -- of one report sent to the server (which keeps 300 characters)
 
@@ -145,6 +148,8 @@ local function create(opts)
     local browser = createBrowser(width, height, true, true)
     if not browser then
         outputDebugString("webview: createBrowser failed, " .. opts.page .. " is unavailable", 2)
+        -- the server kicks a client that cannot show the pages (lib/server/webview.lua); once per page and session
+        triggerServerEvent(REPORT_EVENT, localPlayer, resourceName, "unavailable", "create")
         return nil
     end
     addEvent(MESSAGE_EVENT, false) -- every view's resource may add it; adding a name again changes nothing
@@ -551,10 +556,82 @@ local function create(opts)
         triggerServerEvent(REPORT_EVENT, localPlayer, resourceName, kind, cut)
     end
 
+    -- A client whose browser cannot show the page does not play: the server kicks on "unavailable". At most once per
+    -- view; a ready page cancels every timer. Only the clock decides, never a single failure: createBrowser failing
+    -- ("create", above), no browser created in UNAVAILABLE_MS ("nobrowser"), or no ready in UNAVAILABLE_MS of the
+    -- browser being created ("timeout", with the last main-page load failure appended when there was one). One
+    -- reload at RELOAD_MS; its own abort raises a load failure for the first load, which is why a failure alone
+    -- proves nothing. A deadline that falls while the main menu is up or the game is minimised (the client then
+    -- loads nothing for reasons that are not the browser's) is moved back by its own length, at most MAX_REARMS times.
+    local gaveUp = false
+    local everReady = false -- the page worked once: a later reload that fails is not a client without a browser
+    local minimized = false
+    local lastLoadFailure = nil -- "<code> <description>" of the last main-page load failure
+    local watchTimers = {}
+
+    addEventHandler("onClientMinimize", root, function()
+        minimized = true
+    end)
+    addEventHandler("onClientRestore", root, function()
+        minimized = false
+    end)
+
+    local function stopWatching()
+        for _, timer in ipairs(watchTimers) do
+            if isTimer(timer) then
+                killTimer(timer)
+            end
+        end
+        watchTimers = {}
+    end
+
+    local function giveUp(reason)
+        if gaveUp or everReady then
+            return
+        end
+        gaveUp = true
+        stopWatching()
+        outputDebugString("webview: " .. opts.page .. " is unavailable: " .. reason, 2)
+        report("unavailable", reason)
+    end
+
+    -- runs fn after ms; with rearm, a deadline hit while the client cannot load anything waits again (bounded)
+    local function after(ms, fn, rearm)
+        local rearms = rearm and MAX_REARMS or 0
+        local function fire()
+            if rearms > 0 and (minimized or isMainMenuActive()) then
+                rearms = rearms - 1
+                watchTimers[#watchTimers + 1] = setTimer(fire, ms, 1)
+                return
+            end
+            fn()
+        end
+        watchTimers[#watchTimers + 1] = setTimer(fire, ms, 1)
+    end
+
+    -- the browser is asked for: the clock starts
+    after(UNAVAILABLE_MS, function()
+        if not created then
+            giveUp("nobrowser")
+        end
+    end, true)
+
+    local function watchPage()
+        after(RELOAD_MS, function()
+            if not ready and created then
+                loadBrowserURL(browser, url)
+            end
+        end)
+        after(UNAVAILABLE_MS, function()
+            giveUp(lastLoadFailure and "timeout load " .. lastLoadFailure or "timeout")
+        end, true)
+    end
+
     -- what the page sends (FromPage), by its t
     local fromPage = {
         ready = function(msg)
-            ready = true
+            ready, everReady = true, true
+            stopWatching()
             still = msg.reducedMotion == true
             reopen() -- a reloaded page shows again whatever is open
             if (passive and attached) or (not passive and anyOpen()) then
@@ -599,6 +676,7 @@ local function create(opts)
     addEventHandler("onClientBrowserCreated", browser, function()
         created = true
         loadBrowserURL(browser, url)
+        watchPage()
     end)
 
     -- a (re)load of the page: nothing reaches it until it says ready again
@@ -613,6 +691,10 @@ local function create(opts)
             string.format("webview: %s failed to load: %s %s", tostring(failed), tostring(code), tostring(description)),
             2
         )
+        -- kept for the timeout report; a failure alone never gives up (the reload aborts the first load)
+        if type(failed) == "string" and failed:find(opts.page, 1, true) then
+            lastLoadFailure = tostring(code) .. " " .. tostring(description)
+        end
     end)
 
     -- drawn while a screen is open or the layer is still fading out; once it has, the page is told what closed
