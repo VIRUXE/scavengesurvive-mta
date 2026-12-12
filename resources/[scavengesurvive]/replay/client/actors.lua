@@ -83,9 +83,17 @@ return function(ctx)
         local w = tonumber(st.weapon) or 0
         if g.weapon ~= w then
             g.weapon = w
-            takeAllWeapons(g.ped)
+            -- the client has no takeAllWeapons/giveWeapon: a local ped gets givePedWeapon, and "no weapon" is the
+            -- fist slot (0); a weapon it already holds in its slot is only selected again, so ammo does not pile up
             if w > 0 then
-                giveWeapon(g.ped, w, 900, true)
+                local slot = getSlotFromWeapon(w)
+                if slot and getPedWeapon(g.ped, slot) == w then
+                    setPedWeaponSlot(g.ped, slot)
+                else
+                    givePedWeapon(g.ped, w, 900, true)
+                end
+            else
+                setPedWeaponSlot(g.ped, 0)
             end
         end
         local aim = st.aim
