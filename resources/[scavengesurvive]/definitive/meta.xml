@@ -6,7 +6,13 @@
         <!-- Comma-separated change IDs from README.md to leave out, e.g. object/newstandnew1 -->
         <setting name="*disabled" value="" friendlyname="Disabled changes" accept="*" />
     </settings>
-    <script src="data.lua" type="shared" />
-    <script src="server.lua" type="server" />
-    <script src="client.lua" type="client" />
+    <script src="shared/data.lua" type="shared" />
+    <script src="shared/util.lua" type="shared" />
+    <script src="server/settings.lua" type="server" />
+    <script src="server/handling.lua" type="server" />
+    <script src="server/weapons.lua" type="server" />
+    <script src="server/main.lua" type="server" />
+    <script src="client/groups.lua" type="client" />
+    <script src="client/objects.lua" type="client" />
+    <script src="client/main.lua" type="client" />
 </meta>
