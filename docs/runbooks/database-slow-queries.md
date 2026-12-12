@@ -39,3 +39,23 @@ The log may include query arguments, so keep its mysql-only permissions and avoi
 To disable capture immediately, run `SET GLOBAL slow_query_log=OFF;` and remove the config file to keep
 it disabled on the next restart. Existing sessions with their own enabled setting may also require
 reconnection. Performance Schema remains disabled; this capture uses the file log.
+
+## Slow query reporter
+
+`ssmta-slow-report` (source in `ops/slow-report/`, runs on nasa as `mta` with `SupplementaryGroups=mysql`) follows the
+slow log and posts a digest to Discord #tmp: entries are collected for 60 s after the first unreported one, grouped by
+stored routine or by statement shape (literals replaced, cut short, no arguments), and sent as one message with count,
+total and max time, max lock time and max rows examined per group, top 8 groups by total time. At most one message a
+minute; Discord rate limits are honoured and a backlog of more than 5 digests drops the oldest (the next message
+reports the count). It survives log rotation and truncation and keeps its offset in
+`/var/lib/ssmta-slow-report/state.json`. `journalctl -u ssmta-slow-report` shows what it posted;
+`python3 ops/slow-report/slow_report.py --dry-run FILE` prints the digests for a copied slice of the log. Lowering
+`long_query_time` or a busy disk raises the volume of entries, not of messages. Details: `ops/slow-report/README.md`.
+
+## When many unrelated statements are slow at once
+
+Single-row writes and commits that take hundreds of milliseconds, in bursts, are the disk and not the queries: on
+2026-12-12 a torrent client and a service logging at debug level were writing to the same SSD, and every commit's log
+flush queued behind them. Check `cat /proc/pressure/io` on nasa (`full avg10` should stay in single digits) and what is
+writing before touching a query. The InnoDB buffer pool is 512 MB since that day
+(`/etc/mysql/mariadb.conf.d/91-scavengesurvive-innodb.cnf`; the default 128 MB was smaller than the data).
