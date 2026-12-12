@@ -55,6 +55,7 @@ The keys below are the defaults. The item keys (`F`, `N`, `Y`, `Tab`, `R`) are o
 |:--|:--|:--|
 | Chat | `T` | MTA's chat key; see [Chat](Chat) and [Commands](Commands). |
 | Voice | MTA's push-to-talk key | Heard within 40 m and by your chat mode's audience, see [Chat](Chat). |
+| Survival ranking | `.` (hold) | Shows how long each online player's character has been alive and the ten longest lives ever; let go to hide it. |
 | Help | `F1` | Opens and closes the help window, the same as `/help`. See [Commands](Commands). |
 | Dialogs | `Enter` / `Escape` | The left and right button of any list or message box; `Escape` also closes the radio panel. See [HUD](HUD). |
 

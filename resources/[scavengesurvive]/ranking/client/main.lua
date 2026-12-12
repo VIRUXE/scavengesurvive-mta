@@ -1,4 +1,4 @@
--- Survival ranking panel, held open with Tab: on the left every online player with their current life's time alive,
+-- Survival ranking panel, held open with the . key: on the left every online player with their life's time alive,
 -- on the right the longest lives ever. Times count only while their player is online (server/main.lua); a running
 -- one keeps ticking here between the server's snapshots. Drawn with dx in the ui kit's dialog colours.
 local typing = loadstring(exports.lib:getModule("typing"), "=lib/typing.lua")()
@@ -12,7 +12,7 @@ end
 local logic = loadFile("shared/logic/ranking.lua", "=ranking/ranking.lua")
 logic.tr = lang.text
 
-local KEY = "tab"
+local KEY = "."
 local REQUEST_MS = 5000
 local COL = {
     box = tocolor(0, 0, 0, 215),

@@ -51,6 +51,7 @@ As teclas abaixo são as predefinidas. As teclas dos itens (`F`, `N`, `Y`, `Tab`
 |:--|:--|:--|
 | Chat | `T` | A tecla de chat do MTA; ver [Chat](Chat) e [Comandos](Commands). |
 | Voz | A tecla de premir para falar do MTA | Ouve-se a 40 m e pelo público do teu modo de chat, ver [Chat](Chat). |
+| Ranking de sobrevivência | `.` (manter premido) | Mostra há quanto tempo a personagem de cada jogador online está viva e as dez vidas mais longas de sempre; larga a tecla para o esconder. |
 | Ajuda | `F1` | Abre e fecha a janela de ajuda, tal como `/help`. Ver [Comandos](Commands). |
 | Diálogos | `Enter` / `Escape` | O botão da esquerda e o da direita de qualquer lista ou caixa de mensagem; `Escape` também fecha o painel do rádio. Ver [HUD](HUD). |
 
