@@ -496,6 +496,16 @@ return function(ctx)
         end,
     })
 
+    -- Players whose staff client script runs: filled by its start request (staffStateRequested), emptied on quit.
+    -- A player still downloading (just joined, or every client during a staff restart) and a client whose script
+    -- stops with this resource get no spectate events: MTA would log "event is not added clientside".
+    local clientReady = setmetatable({}, { __mode = "k" })
+    local function toClient(p, name, ...)
+        if clientReady[p] and getResourceState(getThisResource()) == "running" then
+            triggerClientEvent(p, name, ...)
+        end
+    end
+
     -- the staff member parked frozen and invisible where they stood, in the target's world, camera on the target
     local function park(p, target)
         setElementFrozen(p, true)
@@ -524,9 +534,9 @@ return function(ctx)
         s.viewKeys, s.viewInventory, s.viewWeather = nil, nil, nil
         park(p, target)
         if not quiet then
-            triggerClientEvent(p, "spectateChanged", p, target)
+            toClient(p, "spectateChanged", p, target)
         end
-        triggerClientEvent(target, "spectateViewRequested", resourceRoot)
+        toClient(target, "spectateViewRequested", resourceRoot)
         ctx.util.log("staff", "info", "%s watches %s", getPlayerName(p), getPlayerName(target))
     end
 
@@ -543,7 +553,7 @@ return function(ctx)
         setElementFrozen(p, false)
         setElementAlpha(p, 255)
         setElementCollisionsEnabled(p, true)
-        triggerClientEvent(p, "spectateChanged", p, false)
+        toClient(p, "spectateChanged", p, false)
         setDutyWeather(p, state.duty[p])
         if not state.duty[p] then
             setNametags(p, false)
@@ -646,11 +656,11 @@ return function(ctx)
             local focused = focusByPlayer[s.target]
             if focused ~= nil and focused ~= s.viewFocus then
                 s.viewFocus = focused
-                triggerClientEvent(watcher, "spectateFocusChanged", resourceRoot, s.target, focused)
+                toClient(watcher, "spectateFocusChanged", resourceRoot, s.target, focused)
             end
             if isElement(s.target) and not requested[s.target] then
                 requested[s.target] = true
-                triggerClientEvent(s.target, "spectateViewRequested", resourceRoot)
+                toClient(s.target, "spectateViewRequested", resourceRoot)
             end
         end
     end, 400, 0)
@@ -668,13 +678,14 @@ return function(ctx)
                 s.target == player and (keys ~= s.viewKeys or inventory ~= s.viewInventory or weather ~= s.viewWeather)
             then
                 s.viewKeys, s.viewInventory, s.viewWeather = keys, inventory, weather
-                triggerClientEvent(watcher, "spectateViewChanged", resourceRoot, player, keys, inventory, weather)
+                toClient(watcher, "spectateViewChanged", resourceRoot, player, keys, inventory, weather)
             end
         end
     end, { rate = 5 })
 
     -- when a watched player leaves, the watcher returns to where they stood
     addEventHandler("onPlayerQuit", root, function()
+        clientReady[source] = nil
         for watcher, s in pairs(state.spectating) do
             if s.target == source then
                 stopSpectating(watcher)
@@ -723,6 +734,7 @@ return function(ctx)
     end
 
     ctx.net.handler("staffStateRequested", function(player)
+        clientReady[player] = true
         if state.duty[player] then
             sendDutyView(player)
         elseif state.nametags[player] then
@@ -731,7 +743,7 @@ return function(ctx)
         local s = state.spectating[player]
         if s and isElement(s.target) then
             s.viewKeys, s.viewInventory, s.viewWeather = nil, nil, nil
-            triggerClientEvent(player, "spectateChanged", player, s.target)
+            toClient(player, "spectateChanged", player, s.target)
         end
     end, { rate = 1 })
 
