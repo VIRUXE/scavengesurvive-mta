@@ -101,6 +101,8 @@ The one exception is the driver's dashboard, whose colours are the object's own 
 | `--motion-lay-step` | `12ms` | between one surface and the next, in reading order (at most 5 steps) |
 | `--motion-lay-thing` | `4ms` | between one thing and the next on a surface (at most 4 steps) |
 | `--ease-lay` | `cubic-bezier(0.2, 0.8, 0.3, 1)` | fast at first, coming to rest softly; never a bounce |
+| `--motion-hud-in`, `-out`, `-move`, `-fill` | `260ms`, `200ms`, `240ms`, `300ms` | the passive pages: a slip arriving, leaving, the others making room, a meter filling |
+| `--motion-hud-show`, `--motion-hud-hide` | `180ms`, `220ms` | the HUD and notes layer fading; Lua's constants must equal them |
 | `--motion-show`, `--motion-hide` | `90ms`, `110ms` | the whole layer fading in and out; drawn by Lua, whose constants must equal them |
 
 Both fonts ship with Windows, the only system MTA runs on, so no font file is served.
@@ -150,8 +152,6 @@ another screen needs them.
 - **Paper button**: paper, plain type, key name in soft ink (none on the inventory now: Escape, the inventory key or a
   click on the empty bench puts it away).
 - **Target ring**: a place that can take the dragged thing gets a chalk inset ring, a place that cannot a red one.
-
-## Motion
 - **The driver's dashboard** (`web/src/dash/`, the canvas kit in `kit/`, one design per class of vehicle in `designs/`):
   the vehicle's own instrument cluster, worn, photographed straight on and bolted to the bottom of the screen. The
   housings are photographed materials (vinyl, carbon, walnut, aluminium, olive steel, machinery yellow, gelcoat,
@@ -162,6 +162,8 @@ another screen needs them.
   `web/src/dash/palette.ts`, the one exception to "tokens only". Its lamps and backlight are real light, the one place
   light glows. Instrument legends are print on the object, in plain capitals as real dials have them, and are not
   translated. How it is built is in [web-ui.md](web-ui.md#dashboard).
+
+## Motion
 
 A screen is a set of things being put on the bench or taken off it, never a window sliding or popping. There is one
 moment of motion on open, a shorter one on close, and nothing in between but what answers the hand.
@@ -180,6 +182,13 @@ moment of motion on open, a shorter one on close, and nothing in between but wha
   or a scroll never replay it. A knock-out or death removes the screen at once, with no motion.
 - **Things never float.** A thing drawn in 3D over a moving surface takes its position from the same motion, in the same
   frame. A new motion for a screen must do the same or not move the surfaces.
+- **Passive pages (the HUD strip, the notes band).** Slower and smoother than the inventory, because their slips come
+  and go while the player plays: a slip arrives (`--motion-hud-in`, `--ease-hud`) with the room it needs opening under it
+  and leaves (`--motion-hud-out`) with the room closing, so its neighbours glide (`--motion-hud-move`) instead of
+  jumping; a stamp is pressed down; a meter shades in box by box from empty and between levels
+  (`--motion-hud-fill`) and a change of tone crosses over; the combat ring is drawn in; the held item's block closes
+  when the hands are empty. The layer fades 180 ms in, 220 ms out (`--motion-hud-show`, `--motion-hud-hide`, equal to
+  the constants in `hud/client/main.lua`). Every one of them still ends completely: nothing runs while idle.
 - **Less motion.** With `prefers-reduced-motion` the layer only fades: nothing is laid down or lifted.
 - **Cost.** Every page frame is a full texture upload, so motion is short, ends completely (no running transition,
   no animation loop left), and whatever can be done to the whole layer is done in Lua instead.
@@ -217,15 +226,6 @@ over it in `CLOTH` (10 to 40 percent) so labels and models stand out. Materials 
 The green is keyed out to transparency. Pictures never contain words (they cannot be translated); every word is
 live text on top.
 
-**The ground** is not generated: it is the game's own texture for the surface the player stands on
-(`tools/ui_ground_textures.py`).
-
-Before typing a brief into ChatGPT, check its message box is empty. Every generated picture is posted to Discord
-`#tmp`.
-
-## Screens still to design, and how the idea carries
-
-These are directions, not decisions; settle each when it is built and record it above. (The HUD and its notes are
 **A keyed part** (a dashboard's bezel, dial face, hub cap, screw, ignition barrel):
 
 > Generate an image: a single *[the object: "chrome instrument bezel ring, worn, with a few scratches"]* seen perfectly
@@ -243,6 +243,15 @@ The green is keyed out to transparency. A dial face is blank: its print is drawn
 
 It is laid over the cluster with the screen blend, so the black does nothing and only the marks show.
 
+**The ground** is not generated: it is the game's own texture for the surface the player stands on
+(`tools/ui_ground_textures.py`).
+
+Before typing a brief into ChatGPT, check its message box is empty. Every generated picture is posted to Discord
+`#tmp`.
+
+## Screens still to design, and how the idea carries
+
+These are directions, not decisions; settle each when it is built and record it above. (The HUD and its notes are
 built: see "Parts already built".)
 
 - **Crafting and /recipes**: a workbench top; ingredients as models laid in a row with a pencil plus between them,

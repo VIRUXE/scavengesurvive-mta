@@ -67,7 +67,9 @@ local PAGE = "web/index.html"
 local SCREEN = "hud"
 local TICK_MS = 200 -- the view is built this often and sent when it changed
 local WIDTH_REM = 26 -- of the strip down the right edge (the page is laid out in rem)
-local SHOW_MS, HIDE_MS = 90, 110
+-- the layer fading; equal to --motion-hud-show and --motion-hud-hide (web/src/design/tokens.css)
+local SHOW_MS, HIDE_MS = 180, 220
+local DARK_EASE_MS = 140 -- the low-health darkness catches up with its target in about this time
 -- the website, at the foot of the strip on every player's screen (and so in every screenshot and video they share)
 local SITE_URL = "scavengesurvive-reborn.com"
 local MAX_SKILLS = 10
@@ -114,6 +116,8 @@ local state = {
     stats = { hp = 100, food = 100, thirst = 100, bleed = 0 },
     held = false, -- { id, uname, category }
     brightness = 0,
+    shownBrightness = 0, -- what is drawn: eased toward brightness every frame, which only changes every tick
+    shownAt = 0, -- getTickCount() of the last frame it was eased
     combatUntil = 0, -- getTickCount() until which the watch is red (combatWindowChanged from character)
     hitch = false, -- "hitch" / "unhitch": the trailer line while driving (trailerHitchHintChanged from vehicles)
     chatMode = 0,
@@ -1346,17 +1350,25 @@ end
 -- shown under the same conditions; it does not wait for the HUD strip's page, so a slow or dead strip never costs
 -- the driver the dashboard.
 addEventHandler("onClientRender", root, function()
+    dashboard.update(dashboardVehicle())
     if not state.spawned or state.dead or state.hidden then
         return
     end
     if page.spectating then
-    dashboard.update(dashboardVehicle())
         voiceClient.render()
         return
     end
     -- duty staff have frozen stats, so no low-HP darkness
-    if state.brightness > 0 and getElementData(localPlayer, "staff.duty") ~= true then
-        dxDrawRectangle(0, 0, sw, sh, tocolor(0, 0, 0, state.brightness))
+    local now = getTickCount()
+    local dt = math.min(100, now - state.shownAt)
+    state.shownAt = now
+    state.shownBrightness = state.shownBrightness
+        + (state.brightness - state.shownBrightness) * (1 - math.exp(-dt / DARK_EASE_MS))
+    if math.abs(state.brightness - state.shownBrightness) < 0.5 then
+        state.shownBrightness = state.brightness
+    end
+    if state.shownBrightness >= 1 and getElementData(localPlayer, "staff.duty") ~= true then
+        dxDrawRectangle(0, 0, sw, sh, tocolor(0, 0, 0, math.floor(state.shownBrightness + 0.5)))
     end
     for _, element in ipairs(outlined) do
         if isElement(element) then
@@ -1461,6 +1473,7 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
         return webview.create({ page = PAGE, passive = true, rect = rect, onAction = onAction })
     end)
     page.web = ok and made or nil
+    dashboard.start() -- the dashboard's own page, beside the strip
     setTimer(tick, TICK_MS, 0)
 end)
 
@@ -1473,4 +1486,3 @@ keysCtx.canvas = canvas
 keysCtx.c = c
 keysCtx.draw = draw
 loadFile("client/keys.lua", "=hud/keys.lua")(keysCtx)
-    dashboard.start() -- the dashboard's own page, beside the strip

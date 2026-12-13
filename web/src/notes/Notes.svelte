@@ -5,7 +5,7 @@
   // help tip. A note is laid down when it comes and picked up when it goes; nothing moves in between, except the
   // shading while a hold runs.
   import KeyText from "../design/KeyText.svelte";
-  import { lay, lift as pickUp } from "../design/motion";
+  import { arrive, leave } from "../design/motion";
 
   let {
     lift,
@@ -29,21 +29,25 @@
 
 <div class="band" style="padding-bottom: {0.5 + lift}rem">
   {#each tip ? [tip] : [] as t (t.n)}
-    <div class="tip" in:lay out:pickUp>
-      <p><KeyText text={t.text} /></p>
-      {#if t.footer}<small>{t.footer}</small>{/if}
+    <div class="row" in:arrive out:leave>
+      <div class="tip">
+        <p><KeyText text={t.text} /></p>
+        {#if t.footer}<small>{t.footer}</small>{/if}
+      </div>
     </div>
   {/each}
   {#each text ? [text] : [] as t (t.n)}
-    <p class="note" class:bad={t.bad} in:lay out:pickUp><KeyText text={t.text} /></p>
+    <div class="row" in:arrive out:leave><p class="note" class:bad={t.bad}><KeyText text={t.text} /></p></div>
   {/each}
   {#each progress ? [progress] : [] as p (p.n)}
-    <div class="progress" in:lay out:pickUp>
-      {#if p.label}<span><KeyText text={p.label} /></span>{/if}
-      <span class="strip">
-        <b use:run={p.ms}></b>
-        {#each Array(10) as _, i (i)}<i></i>{/each}
-      </span>
+    <div class="row" in:arrive out:leave>
+      <div class="progress">
+        {#if p.label}<span><KeyText text={p.label} /></span>{/if}
+        <span class="strip">
+          <b use:run={p.ms}></b>
+          {#each Array(10) as _, i (i)}<i></i>{/each}
+        </span>
+      </div>
     </div>
   {/each}
 </div>
@@ -53,6 +57,8 @@
     position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.5rem;
     padding: 0.5rem 0.75rem; overflow: hidden; user-select: none; -webkit-user-select: none; pointer-events: none;
   }
+
+  .row { display: flex; justify-content: center; }
 
   /* the help tip: a larger note, the way to turn tips off in small print under it */
   .tip { max-width: 34rem; background: var(--paper); color: var(--ink); padding: 0.55rem 0.85rem 0.5rem; box-shadow: var(--shadow-paper); transform: rotate(-0.7deg); text-align: center; }

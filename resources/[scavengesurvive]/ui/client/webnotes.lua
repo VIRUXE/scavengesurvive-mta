@@ -149,7 +149,7 @@ return function()
                 return
             end
             opened, ready = true, true
-            web.show(1)
+            web.show(1, 180) -- --motion-hud-show
             resend()
             return
         end

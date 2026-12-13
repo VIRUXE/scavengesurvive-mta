@@ -50,6 +50,22 @@
   --motion-hide: 110ms; /* the layer fading out, lifted a little toward the eye */
   --ease-lay: cubic-bezier(0.2, 0.8, 0.3, 1); /* fast at first, coming to rest softly; never a bounce */
 
+  /* the passive pages (the HUD strip and the notes band) move more slowly than the inventory: a slip arrives with the
+     room it needs opening under it, leaves with the room closing, a level fills box by box. Each motion still ends
+     completely. The page reads these (design/motion.ts); the layer fade is Lua's (hud/client/main.lua SHOW_MS, HIDE_MS:
+     keep equal by hand). */
+  --motion-hud-in: 260ms; /* a slip arriving */
+  --motion-hud-out: 200ms; /* a slip leaving */
+  --motion-hud-move: 240ms; /* the others making or closing room */
+  --motion-hud-fill: 300ms; /* a meter filling or emptying */
+  --motion-hud-show: 180ms; /* the layer fading in */
+  --motion-hud-hide: 220ms; /* the layer fading out */
+  --ease-hud: cubic-bezier(0.22, 1, 0.36, 1); /* quick start, long soft landing; never a bounce */
+
   /* shape: paper and cloth have barely rounded corners; nothing is a pill, nothing glows */
   --corner: 0.2rem;
 }
+
+/* a meter's stripe colours are registered so a change of tone (fine, low, bad) crosses over instead of snapping */
+@property --stripe { syntax: "<color>"; inherits: true; initial-value: #3f6b3a; }
+@property --stripe-lit { syntax: "<color>"; inherits: true; initial-value: #57874f; }

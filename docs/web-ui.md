@@ -261,7 +261,7 @@ against en.json by hand.
 see below), the screen's full height, created as the chat's is (`webview.create({ page = "web/index.html", passive =
 true, rect = rect, onAction = onAction })`) and opened once, never closed. Passive means a page's whole texture is
 copied on every repaint, which is why the strip is not full screen and why nothing on it animates while idle. Lua is the
-source of truth: the layer is faded with `web.show` (90 ms in, 110 ms out) and is shown only while the player is
+source of truth: the layer is faded with `web.show` (180 ms in, 220 ms out) and is shown only while the player is
 spawned, alive, not hidden (`exports.hud:setHidden`) and the page is open. Until the page is ready the strip shows
 nothing, and GTA's stock components stay hidden.
 
@@ -287,6 +287,12 @@ whole screen from inside its own strip. The `ui` band uses the same formula.
 and `web.update("hud", view)` only when the JSON differs from the last one sent. Values are rounded in Lua (meters to
 whole numbers) so the view changes only when something visible would. A language change forgets the last JSON so every
 text is sent again. The tick also runs `applyVisibility()` and the area check.
+
+**Motion.** Rows come and go with `arrive`/`leave`/`press`/`glide` of `design/motion.ts` (room opening and closing
+around them), meters tween their level (`MeterSlip` `smooth`), so a changing level repaints at the frame rate for
+`--motion-hud-fill` after each change (accepted; the knob is that token). The layout report is sent at most every 100 ms
+while things move and once when they stop. The low-health darkness is eased per frame in `onClientRender` (dx, no page
+cost).
 
 **Tones are Lua's.** `hud/shared/logic/bars.lua` owns every threshold and sends `tone` (`ok`, `warn`, `bad`) with each
 meter and stamp; the page shades by it and compares nothing with a number of its own. Nothing blinks: what the dx bars
@@ -341,12 +347,6 @@ behind `KICK_UNAVAILABLE`, which is `false` for the first rollout: set it to `tr
 for `hud` and `ui` from the players online and no `webview.unavailable`. MTA cuts a kick reason at 64 characters, so the
 text and every translation of it (`KICK_TEXT`) must stay at or under 64 bytes; a longer translation falls back to English.
 
-## Notes
-
-`ui` owns a second passive page, a band at the bottom centre of the screen: 40 x 24 rem, its bottom edge at 85 % of the
-screen height (`ui/client/webnotes.lua`, built from `web/src/notes` into `ui/web/`). It shows the action text, the help
-tip and the progress strip. Lua keeps what is on show and sends it as events; the page times each note by its `ms` and Lua
-does not send a hide when a timed one runs out. A new note of a kind replaces the one showing. `webnotes.lua` sends them
 ## Dashboard
 
 `hud` owns a second passive page, the driver's dashboard, built from `web/src/dash/` into `hud/dash/` (`node
@@ -405,6 +405,12 @@ does). Every control can be set from the URL, so a headless screenshot is determ
 of parameters is in the header of `preview.ts`). `window.mockDash` (`set`, `crank`, `stall`, `layout`, `frames`) does
 the same from a script, and `?page` is the page itself.
 
+## Notes
+
+`ui` owns a second passive page, a band at the bottom centre of the screen: 40 x 24 rem, its bottom edge at 85 % of the
+screen height (`ui/client/webnotes.lua`, built from `web/src/notes` into `ui/web/`). It shows the action text, the help
+tip and the progress strip. Lua keeps what is on show and sends it as events; the page times each note by its `ms` and Lua
+does not send a hide when a timed one runs out. A new note of a kind replaces the one showing. `webnotes.lua` sends them
 again when the page becomes available after they were asked for, and `tipIsShown` is answered from the same times.
 
 The exports keep their names and arguments (`toast`, `actionTextShow` / `Hide`, `tipShow` / `Hide`, `tipIsShown`,
@@ -452,12 +458,6 @@ The HUD strip, the notes band and the dashboard have not run in game at all. The
 - **The gate's timings.** `UNAVAILABLE_MS` 60 s, `RELOAD_MS` 20 s and three re-arms against a slow first
   `createBrowser` (the Windows 11 stall), a client loading from the main menu, and a minimised game; the kick stays off
   (`KICK_UNAVAILABLE = false`) until `game_log` shows nobody reported.
-- **Smaller things.** The strip's and the band's passive rects at 1366x768 and 3840x2160 and on an ultrawide; the 90 ms /
-  110 ms fades of a passive page; the `lift` against each dashboard; the layout report's rects against the tutorial's
-  pointer boxes; that `takePlayerScreenShot` shows the strip; spectating another player (the stats poll, the breath
-  left out); the tones' thresholds read against the real drain rates; the area slip on every zone border.
-
-## Chat
 - **The dashboard's repaint cost.** Every repaint of a passive browser copies its whole texture; the strip is
   large at 4K, and while driving the needles move on most frames (a repaint at the frame rate). The cached layers keep the
   page's own work small, but the upload is not, and nothing has been measured at 1080p or 4K at driving frame rates.
@@ -474,5 +474,11 @@ The HUD strip, the notes band and the dashboard have not run in game at all. The
   on the screen; whether it lands on the face at every resolution and that a click on the cluster elsewhere does nothing.
 - **Hud restarting while driving.** `rr hud` while a player drives: whether both browsers come back, the dashboard
   opens again on the first view, and `bottomSafeY` is right again.
+- **Smaller things.** The strip's and the band's passive rects at 1366x768 and 3840x2160 and on an ultrawide; the 90 ms /
+  110 ms fades of a passive page; the `lift` against each dashboard; the layout report's rects against the tutorial's
+  pointer boxes; that `takePlayerScreenShot` shows the strip; spectating another player (the stats poll, the breath
+  left out); the tones' thresholds read against the real drain rates; the area slip on every zone border.
+
+## Chat
 
 `chat/client/webchat.lua` creates a passive corner webview. Keep native chat available until the page reports ready. Only take keyboard focus while composing. The input event supplies online account names for parameter and @ completion. In global chat, the page sends a debounced `members` action with the prefix after `@`. Only a matching `members` reply can populate Discord rows. Selecting one inserts `@discord:username` so a matching game account stays distinct. Build `web/src/chat` with `npm run build:game` from `web/` and ship `chat/web/` with the resource.
