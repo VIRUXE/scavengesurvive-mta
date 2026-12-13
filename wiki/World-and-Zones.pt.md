@@ -56,7 +56,7 @@ O relógio do jogo segue o relógio real do servidor: um minuto de jogo por minu
 <!-- shot:shot-weather-night -->
 
 ## Definitive Edition {#definitive-edition}
-O mundo vai buscar o que pode a GTA San Andreas: The Definitive Edition. O céu, o sol, as nuvens e o mar seguem as cores da Definitive Edition ao longo do dia, a imagem ganha a sua correção de cor, brilho e vinheta, os carros refletem o céu na pintura e as estradas ficam brilhantes à chuva. As árvores de rua desfazem-se quando passas por elas ou lhes disparas, as caixas de armas rebentam e as bancas de jornais tombam em vez de se partirem. O Reefer fica mais alto na água, e o Bravura e o Linerunner têm o comportamento da Definitive Edition.
+O mundo vai buscar o que pode a GTA San Andreas: The Definitive Edition. O céu, o sol, as nuvens e o mar seguem as cores da Definitive Edition ao longo do dia, a imagem ganha a sua correção de cor, brilho e vinheta, os carros refletem o céu na pintura e as estradas ficam brilhantes à chuva. Escreve /deprops on para veres os fícus de rua da Definitive Edition no lugar das antigas árvores de rua e o seu compressor na garagem de tuning de Willowfield (uma pequena transferência, desligado por omissão). As árvores de rua desfazem-se quando passas por elas ou lhes disparas, as caixas de armas rebentam e as bancas de jornais tombam em vez de se partirem. O Reefer fica mais alto na água, e o Bravura e o Linerunner têm o comportamento da Definitive Edition.
 
 Escreve `/devisuals` para ver o que está ligado e desligar qualquer parte só para ti, por exemplo `/devisuals post off` para a correção de cor ou `/devisuals roads off` para as estradas molhadas.
 

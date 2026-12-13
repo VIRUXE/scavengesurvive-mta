@@ -5,7 +5,7 @@
 `resources/[scavengesurvive]/definitive` holds everything this server takes from GTA San Andreas
 Definitive Edition, in one resource. definitive-mta (github.com/VIRUXE/definitive-mta) generates the
 data-file part and its meta.xml; the parts written for this server live in subfolders next to it
-(`visuals/`, `textures/`, `models/`). Run this after every regeneration: it lists every file of those subfolders in meta.xml
+(`visuals/`, `textures/`, `models/`, `props/`). Run this after every regeneration: it lists every file of those subfolders in meta.xml
 between two marker comments, replacing what an earlier run put there, and leaves the generated lines
 alone.
 """
@@ -39,6 +39,10 @@ PARTS = {
         "scripts": [("models/client/main.lua", "client")],
         "exports": [("getDefinitiveModel", "client"), ("getDefinitiveSkins", "client")],
     },
+    # props/: DE's street ficus in place of the classic street trees, and the compressor in the Willowfield mod
+    # garage (definitive-work/props). Its Lua is committed, its files/ (converted models) never are.
+    # Off unless a player switches it on (/deprops): its models are fetched with downloadFile then, not on join.
+    "props": {"scripts": [("props/client/main.lua", "client")], "on_demand": "props/files/"},
 }
 
 # The oldest MTA client the textures/ and models/ parts run on (engineLoadIMG and its image functions).
@@ -53,7 +57,7 @@ def block() -> str:
     for part, spec in PARTS.items():
         # textures and models are built from the game's own files (never committed): without their files/ the part
         # stays off, so a server switches it on by building it and copying its files/ in
-        if not (RESOURCE / part).is_dir() or (part in ("textures", "models") and not (RESOURCE / part / "files").is_dir()):
+        if not (RESOURCE / part).is_dir() or (part in ("textures", "models", "props") and not (RESOURCE / part / "files").is_dir()):
             continue
         scripts = dict(spec["scripts"])
         for path, kind in spec["scripts"]:
@@ -61,7 +65,8 @@ def block() -> str:
         for f in sorted((RESOURCE / part).rglob("*")):
             rel = f.relative_to(RESOURCE).as_posix()
             if f.is_file() and rel not in scripts and rel not in SERVER_ONLY:
-                lines.append(f'    <file src="{rel}" />\n')
+                lazy = spec.get("on_demand") and rel.startswith(spec["on_demand"])
+                lines.append(f'    <file src="{rel}"{' download="false"' if lazy else ''} />\n')
         for name, side in spec.get("exports", []):
             lines.append(f'    <export function="{name}" type="{side}" />\n')
     return BEGIN + "".join(lines) + END

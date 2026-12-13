@@ -1,7 +1,7 @@
 std = "lua51"
 max_line_length = 120
 codes = true
-exclude_files = { ".lua/**", "resources/**/data/generated/**", "resources/**/definitive/shared/**", "resources/**/definitive/server/**", "resources/**/definitive/client/**", "resources/**/definitive/textures/**", "resources/**/definitive/models/**", "resources/**/attachedit/attachedit-out.lua" }
+exclude_files = { ".lua/**", "resources/**/data/generated/**", "resources/**/definitive/shared/**", "resources/**/definitive/server/**", "resources/**/definitive/client/**", "resources/**/definitive/textures/**", "resources/**/definitive/models/**", "resources/**/definitive/props/client/placements.lua", "resources/**/attachedit/attachedit-out.lua" }
 files["resources/**/server/**"] = { std = "lua51+mta_shared+mta_server" }
 files["resources/**/client/**"] = { std = "lua51+mta_shared+mta_client" }
 files["resources/**/shared/**"] = { std = "lua51+mta_shared" }
