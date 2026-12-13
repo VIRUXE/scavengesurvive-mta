@@ -10,7 +10,7 @@ Stand within 1 m of the foot of the ladder, anywhere from just below its base to
 - `F` again lets go.
 - Climbing past either end for more than a second steps you off, forward at the top.
 
-There are 18 ladders:
+There are 19 ladders:
 
 | Where | Ladders |
 |:--|:--|
@@ -18,6 +18,7 @@ There are 18 ladders:
 | Market, Los Santos | One of 15 m |
 | Downtown, Los Santos | Four inside the ruined lift shaft of the capitol tower, from the lobby past a stuck lift car to the machine room on the roof; the higher you climb, the better the loot on its landings |
 | Chinatown, San Fierro | One of 10 m |
+| Zombotech, San Fierro | One down the lift shaft to the underground lab. Stand at the striped section of the yellow rail and press `F`, then hold `S` to descend. |
 | Easter Bay Airport, San Fierro | Three of 12 m: one on the south-west side of the airport and two at the water's edge on its east side |
 
 The ladders and passages that belong to the puzzles (the ladder between the caves and Ganton, for example) are buttons instead, see [Code Hunt & Puzzles](Code-Hunt-and-Puzzles).

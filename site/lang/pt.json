@@ -210,7 +210,7 @@
  "world.cap.shelters": "Casas de cidade, caravanas e cabanas de madeira onde podes entrar, com loot lá dentro e chuva lá fora.",
  "world.cap.puzzles": "A caça ao código, a estação de Chiliad e o portão da Área 69.",
  "world.cap.fixtures": "Bancadas de trabalho, máquinas de sucata e de refinação, grelhadores e fogueiras que voltam depois de um reinício.",
- "world.cap.features": "14 escadas, 13 tirolesas e 78 bombas de combustível.",
+ "world.cap.features": "19 escadas e 13 tirolesas.",
  "med.eyebrow": "Multimédia",
  "med.title": "Renders, fichas e mapas",
  "med.lead": "Tudo aqui é gerado a partir dos dados do próprio servidor: os lugares são renderizados a partir dos ficheiros de mapa, as cenas a partir dos modelos dos itens, as fichas no estúdio de fundo verde dentro do jogo. Clica em qualquer imagem para a ver em tamanho real.",

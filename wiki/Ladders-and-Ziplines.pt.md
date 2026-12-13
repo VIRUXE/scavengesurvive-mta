@@ -9,7 +9,7 @@ Põe-te a menos de 1 m do pé da escada, em qualquer ponto desde um pouco abaixo
 - `F` outra vez larga-a.
 - Passar de qualquer das pontas durante mais de um segundo faz-te sair, para a frente no topo.
 
-Há 18 escadas:
+Há 19 escadas:
 
 | Onde | Escadas |
 |:--|:--|
@@ -17,6 +17,7 @@ Há 18 escadas:
 | Mercado, Los Santos | Uma de 15 m |
 | Downtown, Los Santos | Quatro dentro do poço de elevador em ruínas da torre do capitólio, do átrio, passando por uma cabine presa, até à casa das máquinas no telhado; quanto mais alto sobes, melhor o loot nos patamares |
 | Chinatown, San Fierro | Uma de 10 m |
+| Zombotech, San Fierro | Uma pelo poço do elevador até ao laboratório subterrâneo. Aproxima-te da parte às riscas do corrimão amarelo, prime `F` e mantém `S` premido para descer. |
 | Aeroporto de Easter Bay, San Fierro | Três de 12 m: uma no lado sudoeste do aeroporto e duas à beira da água no lado leste |
 
 As escadas e passagens que pertencem aos puzzles (a escada entre as cavernas e Ganton, por exemplo) são antes botões, ver [Caça aos códigos e puzzles](Code-Hunt-and-Puzzles).

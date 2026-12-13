@@ -8726,10 +8726,10 @@
   }
  },
  "map/features": {
-  "caption": "Ladders, ziplines, fuel outlets and the rest",
+  "caption": "Ladders and ziplines",
   "sizes": {
    "1536": {
-    "bytes": 458912,
+    "bytes": 459574,
     "file": "map/features.webp",
     "h": 1536,
     "w": 1536
@@ -8762,7 +8762,7 @@
   "caption": "Everything on one map",
   "sizes": {
    "1536": {
-    "bytes": 482506,
+    "bytes": 482428,
     "file": "map/overview.webp",
     "h": 1536,
     "w": 1536

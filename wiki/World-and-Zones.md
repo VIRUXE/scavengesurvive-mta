@@ -112,5 +112,5 @@ Every kind of point on one map, layer by layer: drag to move, scroll or pinch to
 <button data-layer="shelters" data-src="images/map/shelters.png" data-caption="Town houses, trailers and log cabins you can walk into, with loot inside and rain outside.">Shelters</button>
 <button data-layer="puzzles" data-src="images/map/puzzles.png" data-caption="The code hunt, the Chiliad station and the gate of Area 69.">Puzzles</button>
 <button data-layer="fixtures" data-src="images/map/fixtures.png" data-caption="Workbenches, scrap and refining machines, barbecues and campfires that come back after a restart.">Fixtures</button>
-<button data-layer="features" data-src="images/map/features.png" data-caption="14 ladders, 13 ziplines and 78 fuel outlets.">Features</button>
+<button data-layer="features" data-src="images/map/features.png" data-caption="19 ladders and 13 ziplines.">Features</button>
 </div>

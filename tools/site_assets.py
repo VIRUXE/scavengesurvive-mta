@@ -73,7 +73,7 @@ MAP_CAPTIONS = {
     "shelters": "Houses, trailers and cabins you can enter",
     "puzzles": "The code hunt and the puzzles",
     "fixtures": "Workbenches, machines, barbecues and campfires",
-    "features": "Ladders, ziplines, fuel outlets and the rest",
+    "features": "Ladders and ziplines",
 }
 
 

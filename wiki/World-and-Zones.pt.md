@@ -103,5 +103,5 @@ Cada tipo de ponto num só mapa, camada a camada: arrasta para mover, usa a roda
 <button data-layer="shelters" data-src="images/map/shelters.png" data-caption="Casas da cidade, reboques e cabanas de madeira onde podes entrar, com saque lá dentro e chuva lá fora.">Abrigos</button>
 <button data-layer="puzzles" data-src="images/map/puzzles.png" data-caption="A caça aos códigos, a estação de Chiliad e o portão da Área 69.">Puzzles</button>
 <button data-layer="fixtures" data-src="images/map/fixtures.png" data-caption="Bancadas de trabalho, máquinas de sucata e de refinação, churrasqueiras e fogueiras que voltam depois de um reinício.">Itens fixos</button>
-<button data-layer="features" data-src="images/map/features.png" data-caption="14 escadas, 13 tirolesas e 78 pontos de combustível.">Elementos</button>
+<button data-layer="features" data-src="images/map/features.png" data-caption="19 escadas e 13 tirolesas.">Elementos</button>
 </div>

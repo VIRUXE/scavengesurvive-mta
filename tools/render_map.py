@@ -147,7 +147,7 @@ def read_maps_objects() -> list[tuple[int, float, float]]:
     out = []
     for path in sorted(MAPS_DATA.glob("*.lua")):
         text = path.read_text(encoding="utf8")
-        if "\n    objects = {" in text:
+        if "\n    objects = {\n" in text:
             out += [(int(r[0]), r[1], r[2]) for r in lua_rows(text, "objects")]
     return out
 
@@ -180,6 +180,9 @@ def clusters(points, radius: float) -> list[list]:
 def load_world() -> dict:
     """Everything the images draw, read once from the port's own data files and seeds."""
     features = FEATURES_LUA.read_text(encoding="utf8")
+    # Lift ladders span several lines. Only the first pair in each row is a ladder,
+    # the nested topExit and landings coordinates are dismounts.
+    ladder_rows = features.split("    ladders = {", 1)[1].split("\n    },", 1)[0]
     puzzles = PUZZLES_DATA.read_text(encoding="utf8")
     trailers_text = TRAILERS_LUA.read_text(encoding="utf8")
     trailer_models = {int(m) for m in re.findall(r"^        \[(\d+)\] = \{", trailers_text, re.M)}
@@ -197,7 +200,7 @@ def load_world() -> dict:
         "vehicles": [(r[0], r[1], r[4]) for r in sql_rows(VEHICLES_SQL, "vehicle_spawns")],
         "drops": [(r[1], r[2], r[0]) for r in sql_rows(DROPS_SQL, "supply_drop_points")],
         "caches": [(r[0], r[1]) for r in sql_rows(DROPS_SQL, "weapon_cache_points")],
-        "ladders": [(r[0], r[1]) for r in lua_rows(features, "ladders")],
+        "ladders": [(float(x), float(y)) for x, y in re.findall(rf"^        \{{\s*({NUM}),\s*({NUM}),", ladder_rows, re.M)],
         "ziplines": [(r[0], r[1], r[3], r[4]) for r in lua_rows(features, "ziplines")],
         "fixtures": [(r[0], r[1], r[2]) for r in lua_rows(features, "fixtures")],
         "puzzle_items": [(r[0], r[1], r[2], r[5]) for r in lua_rows(puzzles, "fixtures")],

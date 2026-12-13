@@ -1211,6 +1211,9 @@ id = 20344
 path = "../../prop_models/files/prison_roof_net.col"
 id = 20345
 [[col]]
+path = "../../prop_models/files/zt_shaft.col"
+id = 20346
+[[col]]
 path = "../../box_models/files/wbox_carton.col"
 id = 20401
 [[col]]
