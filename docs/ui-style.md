@@ -120,6 +120,8 @@ another screen needs them.
 - **Surface** (`.box`): a rectangle of material with `--shadow-surface`, a title slip top left, things on it.
 - **Title slip** (`h2`, `h3`): paper, hand, rotated -1.4 degrees.
 - **Item label**: a small paper slip under the model, name in hand, state in plain below ("4 shells", "half full").
+  While an action chosen on it waits for the game longer than 250 ms, the slip reads that action in soft ink
+  ("Open...") until the answer comes: one repaint, nothing that runs, never seen on a quick answer.
 - **Tape** (`.tape`): room taken, with a chalk count beside it ("5 free of 11").
 - **Casualty card** (`.chart`): the body picture with pencil circles (`.wound`) and a written line (`.bleed`).
 - **Meter slip** (`MeterSlip.svelte`): label, ten boxes, figure; shaded `ok`, `warn` or `bad`.

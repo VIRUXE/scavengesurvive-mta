@@ -47,6 +47,12 @@
   let card = $state<{ item: ItemView; x: number; y: number } | null>(null);
   let waiting: { uid: string; timer: number } | null = null;
   let refusalTimer = 0;
+  // an action that waits on the game longer than BUSY_MS is written on its item ("Open..."): one repaint, nothing that
+  // runs, and never seen when the answer is quick
+  const BUSY_MS = 250;
+  let asked: { key: string; label: string } | null = null; // the last action chosen here
+  let doing = $state<{ key: string; text: string } | null>(null);
+  let busyTimer = 0;
 
   const gear = $derived(view.boxes.filter((b) => b.kind === "gear"));
   const left = $derived(view.boxes.filter((b) => b.kind === "ground"));
@@ -87,7 +93,19 @@
   /** The game refused a request (called by the root). */
   export function refused(key: string, text: string) {
     settle();
+    busy("");
     refuse(key, text);
+  }
+
+  /** The request of this item waits for the game ("" when none does; called by the root). */
+  export function busy(key: string) {
+    clearTimeout(busyTimer);
+    if (!key || key !== asked?.key) {
+      doing = null;
+      return;
+    }
+    const text = `${asked.label}...`;
+    busyTimer = window.setTimeout(() => (doing = { key, text }), BUSY_MS);
   }
 
   /** Escape closes the open menu first; true when it did. */
@@ -168,6 +186,7 @@
     return () => {
       closed = true;
       clearTimeout(refusalTimer);
+      clearTimeout(busyTimer);
       if (waiting) clearTimeout(waiting.timer);
       resized?.disconnect();
       cancelAnimationFrame(arrivalFrame);
@@ -242,6 +261,7 @@
       // it hovers where it was let go until the game answers (a new state, a refusal) or stays silent too long
       scene?.drop(uid(item), true);
       waiting = { uid: uid(item), timer: window.setTimeout(settle, 2500) };
+      asked = null; // the thing hovering is its own sign of waiting
       send({ t: "action", screen: "inventory", action: "move", args: { key: item.key, to: over } });
     } else {
       scene?.drop(uid(item));
@@ -250,6 +270,7 @@
   }
   function act(item: ItemView, id: string) {
     menu = null;
+    asked = { key: item.key, label: item.actions.find((a) => a.id === id)?.label ?? "" };
     send({ t: "action", screen: "inventory", action: "act", args: { key: item.key, id } });
   }
 </script>
@@ -275,6 +296,8 @@
   >
     {#if refusal?.key === item.key}
       <em>{refusal.text}</em>
+    {:else if doing?.key === item.key}
+      <span class="doing">{doing.text}</span>
     {:else}
       <span>{item.name}{#if item.detail}<small>{item.detail}</small>{/if}</span>
     {/if}
@@ -400,6 +423,7 @@
   .item span, .item em { position: relative; z-index: 3; max-width: 100%; font: 600 0.72rem/1.15 var(--hand); font-style: normal; color: var(--ink); background: rgba(233, 223, 195, 0.94); padding: 0.2rem 0.45rem 0.12rem; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); text-align: center; pointer-events: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .item small { display: block; font: 400 0.66rem/1.1 var(--plain); color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; }
   .item em { background: var(--refuse); color: var(--on-refuse); white-space: normal; }
+  .item .doing { color: var(--ink-soft); }
   .empty { color: rgba(243, 236, 214, 0.8); font-size: 0.82rem; align-self: center; padding: 0.4rem 0.2rem; }
 
   /* what you wear: one peg per place on the body */

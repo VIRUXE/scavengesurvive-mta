@@ -180,6 +180,15 @@ export function attach(deliver: (msgs: ToPage[]) => void) {
     else if (msg.t === "closed") {
       open = true; // as Lua: the page said it closed; the layer fades and then "close" goes
       hide();
-    } else if (msg.t === "action" && msg.screen === "inventory" && msg.action !== "painted") setTimeout(() => (msg.action === "move" ? move(msg.args.key, msg.args.to) : act(msg.args.key, msg.args.id)), 220);
+    } else if (msg.t === "action" && msg.screen === "inventory" && msg.action !== "painted") {
+      // as Lua: the request is said to wait, the answer comes (an action slower, so its "Open..." shows), then none waits
+      const busy = (key: string) => deliver([{ t: "event", screen: "inventory", name: "busy", data: { key } }]);
+      busy(msg.args.key);
+      setTimeout(() => {
+        if (msg.action === "move") move(msg.args.key, msg.args.to);
+        else act(msg.args.key, msg.args.id);
+        busy("");
+      }, msg.action === "move" ? 220 : 700);
+    }
   };
 }

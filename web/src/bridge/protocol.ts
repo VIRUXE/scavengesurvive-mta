@@ -44,6 +44,8 @@ export type ToPage =
   | { t: "open"; screen: "inventory"; data: InventoryView } // show the screen (again: replaces what it shows)
   | { t: "update"; screen: "inventory"; data: InventoryView } // same payload, the screen is already open
   | { t: "event"; screen: "inventory"; name: "refuse"; data: { key: string; text: string } } // a request was refused; text is translated
+  // the item whose request now waits for the game's answer, "" once none does; the page shows it only when slow
+  | { t: "event"; screen: "inventory"; name: "busy"; data: { key: string } }
   // the screen is gone. After the page itself closed it ("closed") or Lua closed it, this comes only once Lua has faded
   // the drawn layer out (lib/modules/webview.lua), so the page keeps its last picture until then; a forced close
   // (knocked out, death) sends it at once. An "open" of the screen before it means it was opened again mid-fade.

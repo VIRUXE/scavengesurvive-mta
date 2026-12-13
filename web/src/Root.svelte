@@ -71,6 +71,7 @@
         if (m.t === "open") stay();
       } else if (m.t === "close") gone();
       else if (m.t === "event" && m.name === "refuse") screen?.refused(m.data.key, m.data.text);
+      else if (m.t === "event" && m.name === "busy") screen?.busy(String(m.data?.key ?? ""));
       else if (m.t === "key" && m.key === "escape") close();
     });
     start();
