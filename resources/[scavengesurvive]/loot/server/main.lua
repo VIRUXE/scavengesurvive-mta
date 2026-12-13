@@ -774,14 +774,16 @@ end
 
 -- Due points of one zone in random order, from anywhere in the zone, weighted by roll.DRAW_WEIGHTS: the smallest
 -- exponential key -LOG(1 - RAND()) / weight comes first, so a point of weight 20 is drawn 20 times as readily.
--- The draw sorts ids only and the wide columns (ground is ~2 KB of JSON) are read for the drawn points alone.
-local DUE_IN_ZONE = "SELECT s.id, s.x, s.y, s.z, s.zone, s.table_name, s.weight, s.size, s.rooftop, s.ground, s.interior, s.dimension "
+-- Every enabled point of the zone gets its key from the index alone (ix_loot_spawns_zone covers enabled and
+-- table_name), the keys are sorted, and only then are points checked for being due and empty, in key order, until
+-- LIMIT is reached (STRAIGHT_JOIN keeps that order): a few dozen lookups instead of one per point of the zone.
+local DUE_IN_ZONE = "SELECT STRAIGHT_JOIN s.id, s.x, s.y, s.z, s.zone, s.table_name, s.weight, s.size, s.rooftop, s.ground, s.interior, s.dimension "
     .. "FROM (SELECT s.id, -LOG(1 - RAND()) / "
     .. roll.drawWeightSql("s.table_name")
-    .. " AS k FROM loot_spawns s "
-    .. "JOIN loot_spawn_state st ON st.spawn_id = s.id WHERE s.enabled = 1 AND s.zone = ? "
-    .. "AND st.next_roll_at <= NOW() AND NOT EXISTS (SELECT 1 FROM items i WHERE i.loot_spawn_id = s.id) "
-    .. "ORDER BY k LIMIT %d) p JOIN loot_spawns s ON s.id = p.id ORDER BY p.k"
+    .. " AS k FROM loot_spawns s WHERE s.enabled = 1 AND s.zone = ?) p "
+    .. "JOIN loot_spawn_state st ON st.spawn_id = p.id JOIN loot_spawns s ON s.id = p.id "
+    .. "WHERE st.next_roll_at <= NOW() AND NOT EXISTS (SELECT 1 FROM items i WHERE i.loot_spawn_id = p.id) "
+    .. "ORDER BY p.k LIMIT %d"
 
 -- The refill's placement (ADR 0001 point 4, correction of 2026-11-12): every zone spends its allowance on due points
 -- drawn at random from the whole zone, never near a player, zone after zone. Most points roll fewer items than they
@@ -1005,7 +1007,12 @@ addEventHandler("onResourceStart", resourceRoot, function()
         end
         refillTimer = setTimer(refillTick, setting("world.refill_interval_s", 300) * 1000, 0)
     end)
-    db.exec("INSERT IGNORE INTO loot_spawn_state (spawn_id, next_roll_at) SELECT id, NOW() FROM loot_spawns", {})
+    -- only the points that have no state yet: the anti-join reads two indexes and inserts nothing on a normal start
+    db.exec(
+        "INSERT IGNORE INTO loot_spawn_state (spawn_id, next_roll_at) SELECT s.id, NOW() FROM loot_spawns s "
+            .. "WHERE NOT EXISTS (SELECT 1 FROM loot_spawn_state st WHERE st.spawn_id = s.id)",
+        {}
+    )
 end)
 
 addEventHandler("onResourceStop", resourceRoot, function()

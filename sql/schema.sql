@@ -382,7 +382,7 @@ CREATE TABLE IF NOT EXISTS `loot_spawns` (
   `ground` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`ground`)),
   PRIMARY KEY (`id`),
   SPATIAL KEY `sp_loot_spawns_pos` (`pos`),
-  KEY `ix_loot_spawns_zone` (`zone`)
+  KEY `ix_loot_spawns_zone` (`zone`,`enabled`,`table_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `power_sites` (
