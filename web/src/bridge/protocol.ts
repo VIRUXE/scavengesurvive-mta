@@ -53,6 +53,7 @@ export type FromPage =
   // of them moves or changes size (at most once a frame, only when a number changed). A part not on screen is left out.
   | { t: "action"; screen: "hud"; action: "layout"; args: { held?: Rect; meters?: Rect; keys?: Rect } }
   | { t: "ready"; agent: string; reducedMotion?: boolean } // the page loaded; agent = navigator.userAgent; reducedMotion: the player's system asks for less motion
+  | { t: "action"; screen: "inventory"; action: "painted"; args: { revision: number } }
   | { t: "action"; screen: "inventory"; action: "move"; args: { key: string; to: string } } // drag an item into a box (box id)
   | { t: "action"; screen: "inventory"; action: "act"; args: { key: string; id: string } } // one of the item's own actions
   | { t: "closed"; screen: string } // the player closed the screen on the page (Escape, a click on the empty bench); wait for "close"
@@ -96,6 +97,7 @@ export type HealthView = {
 };
 
 export type InventoryView = {
+  revision?: number; // Lua waits for a frame of this view before showing the browser texture
   boxes: BoxView[]; // "side" and "bag" are absent when there is none
   health: HealthView;
   texts: Record<string, string>; // translations of UI_TEXTS, keyed by the same dotted keys

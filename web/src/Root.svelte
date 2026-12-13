@@ -3,8 +3,12 @@
   import { inGame, listen, send, start } from "./bridge/host";
   import type { InventoryView } from "./bridge/protocol";
   import Inventory from "./inventory/Inventory.svelte";
+  import { Scene } from "./inventory/scene";
 
-  let inventory = $state<InventoryView | null>(null);
+  let inventory = $state.raw<InventoryView | null>(null);
+  // The browser lives for the whole session. Reuse its WebGL context across inventory mounts.
+  let canvas: HTMLCanvasElement;
+  let scene = $state.raw<Scene>();
   let unit = $state(1);
   let screen: Inventory | undefined = $state();
   // Closed by the player here (Escape, a click on the empty bench): the game fades the drawn page out and says "close"
@@ -26,6 +30,7 @@
   };
   function tidy(v: InventoryView): InventoryView {
     return {
+      revision: v?.revision,
       boxes: list<InventoryView["boxes"][number]>(v?.boxes).map((b) => ({
         ...b,
         title: b.kind === "hand" || String(b.id).startsWith("gear:") ? calm(b.title) : String(b.title ?? ""),
@@ -54,6 +59,14 @@
     window.addEventListener("resize", fit);
     const stop = listen((m) => {
       if ((m.t === "open" || m.t === "update") && m.screen === "inventory") {
+        if (!inventory && !scene) {
+          try {
+            scene = new Scene(canvas);
+            if (import.meta.env.DEV) (window as unknown as { scene?: Scene }).scene = scene;
+          } catch (e) {
+            send({ t: "error", text: "no 3D: " + String(e) }); // labels and actions still work
+          }
+        }
         inventory = tidy(m.data); // opened again while it fades out: it stays as it is, no second arrival
         if (m.t === "open") stay();
       } else if (m.t === "close") gone();
@@ -63,6 +76,7 @@
     start();
     return () => {
       window.removeEventListener("resize", fit);
+      scene?.dispose();
       stop();
     };
   });
@@ -91,10 +105,12 @@
   }}
 />
 
+<canvas bind:this={canvas} hidden={!inventory}></canvas>
 {#if inventory}
-  <Inventory bind:this={screen} view={inventory} {unit} onclose={close} />
+  <Inventory bind:this={screen} view={inventory} {scene} {unit} onclose={close} />
 {/if}
 
 <style>
   :global(html, body) { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2; }
 </style>

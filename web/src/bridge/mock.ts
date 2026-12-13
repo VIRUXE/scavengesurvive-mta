@@ -180,6 +180,6 @@ export function attach(deliver: (msgs: ToPage[]) => void) {
     else if (msg.t === "closed") {
       open = true; // as Lua: the page said it closed; the layer fades and then "close" goes
       hide();
-    } else if (msg.t === "action" && msg.screen === "inventory") setTimeout(() => (msg.action === "move" ? move(msg.args.key, msg.args.to) : act(msg.args.key, msg.args.id)), 220);
+    } else if (msg.t === "action" && msg.screen === "inventory" && msg.action !== "painted") setTimeout(() => (msg.action === "move" ? move(msg.args.key, msg.args.to) : act(msg.args.key, msg.args.id)), 220);
   };
 }

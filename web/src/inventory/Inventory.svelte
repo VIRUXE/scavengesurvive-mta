@@ -24,21 +24,20 @@
   }
   // where each body part sits on the chart, in percent of the card (the figure faces us: its right arm is on our left)
   const SPOT: Record<string, [number, number]> = { head: [50, 14], torso: [50, 32], groin: [50, 50], armR: [33.5, 39], armL: [66.5, 39], legR: [41, 70], legL: [59, 70] };
-  import { onMount, tick } from "svelte";
+  import { onMount, tick, untrack } from "svelte";
   import { send } from "../bridge/host";
   import type { BoxView, InventoryView, ItemView } from "../bridge/protocol";
-  import { Scene, type Placed } from "./scene";
+  import type { Scene, Placed } from "./scene";
   import { Arrival } from "./arrival";
   import MeterSlip from "../design/MeterSlip.svelte";
   import Stamp from "../design/Stamp.svelte";
   import TitleSlip from "../design/TitleSlip.svelte";
   import KeyText from "../design/KeyText.svelte";
 
-  let { view, unit, onclose }: { view: InventoryView; unit: number; onclose: () => void } = $props();
+  let { view, scene, unit, onclose }: { view: InventoryView; scene?: Scene; unit: number; onclose: () => void } = $props();
 
-  let canvas: HTMLCanvasElement;
   let bench: HTMLElement;
-  let scene: Scene | undefined;
+  let closed = false;
   let arrival: Arrival | null = null; // the surfaces are being laid down (opening)
   let arrivalFrame = 0; // the motion's own frame loop, only without a 3D scene
   let resized: ResizeObserver | undefined;
@@ -100,7 +99,8 @@
 
   async function measure(snap = false) {
     await tick();
-    if (!scene) return;
+    if (closed || !scene) return;
+    scene.resize(unit);
     // while the surfaces are being laid down they wear a transform: it is taken off for the measuring and put back in
     // the same task, so nothing is painted without it and the things are measured where they rest
     if (arrival) arrival.atRest(() => place(snap));
@@ -113,7 +113,8 @@
     const label = 1.9 * 16 * unit;
     for (const el of document.querySelectorAll<HTMLElement>("[data-uid]")) {
       const r = el.getBoundingClientRect();
-      const pane = el.closest<HTMLElement>(".scroll")?.getBoundingClientRect();
+      const scroll = el.closest<HTMLElement>(".scroll");
+      const pane = scroll && scroll.scrollHeight > scroll.clientHeight ? scroll.getBoundingClientRect() : null;
       const y = r.top + (r.height - label) / 2;
       list.push({
         id: el.dataset.uid!,
@@ -122,7 +123,7 @@
         y,
         width: r.width * 0.86,
         height: (r.height - label) * 0.86,
-        hidden: !!pane && (y < pane.top || y > pane.bottom),
+        pane,
       });
     }
     scene.place(list, snap);
@@ -130,7 +131,7 @@
 
   /** The opening: lays every surface down and its things onto it, once per open (this component is made per open). */
   function arrive() {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (closed || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const a = new Arrival(bench, unit);
     if (!a.begin()) return;
     arrival = a;
@@ -159,34 +160,42 @@
   }
 
   onMount(() => {
-    try {
-      scene = new Scene(canvas);
-    } catch (e) {
-      send({ t: "error", text: "no 3D: " + String(e) }); // no WebGL here: the labels still work, the things are not drawn
-    }
-    scene?.resize(unit);
-    if (import.meta.env.DEV) (window as unknown as { scene?: Scene }).scene = scene; // the preview's checks read it
     measure(true).then(arrive);
     // the surfaces settle their size after the first measure (fonts and pictures arriving, a box added or grown):
     // things are placed again whenever one does, and only then, so this costs nothing while idle
     resized = new ResizeObserver(() => measure(true));
     resized.observe(bench);
     return () => {
+      closed = true;
+      clearTimeout(refusalTimer);
+      if (waiting) clearTimeout(waiting.timer);
       resized?.disconnect();
       cancelAnimationFrame(arrivalFrame);
       arrival?.clear();
-      scene?.dispose();
+      scene?.reset();
     };
   });
 
   $effect(() => {
-    view; // a new state from the game: whatever was waiting has its answer
+    const { boxes, revision } = view;
+    // Walking out of reach can remove an item while the pointer is still over it.
+    untrack(() => {
+      const present = (key: string) => boxes.some((box) => box.items.some((item) => item.key === key));
+      if (menu && !present(menu.item.key)) menu = null;
+      if (card && !present(card.item.key)) card = null;
+      if (dragging && !present(dragging.key)) dragging = null;
+    });
     settle();
-    measure().then(() => bench.querySelectorAll("[data-lay], .scroll").forEach((el) => resized?.observe(el)));
-  });
-  $effect(() => {
-    scene?.resize(unit);
-    measure(true);
+    measure().then(() => {
+      if (closed) return;
+      bench.querySelectorAll("[data-lay], .scroll").forEach((el) => resized?.observe(el));
+      // Allow a paint after layout and the scene's first frame before Lua shows the texture.
+      if (revision !== undefined) {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (!closed) send({ t: "action", screen: "inventory", action: "painted", args: { revision } });
+        }));
+      }
+    });
   });
 
   /** The box under the point; off every surface (the bare bench) is the ground: a thing let go there is dropped. */
@@ -245,7 +254,8 @@
   }
 </script>
 
-<canvas bind:this={canvas}></canvas>
+<!-- The viewport can change width without changing the rem scale or the capped bench width. -->
+<svelte:window onresize={() => measure(true)} />
 
 {#snippet slot(item: ItemView, box: BoxView)}
   <!-- the game is played with a mouse: items are dragged, not tabbed to -->
@@ -353,8 +363,6 @@
 {/if}
 
 <style>
-  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2; }
-
   /* never wider than 2.2 screens-high: on an ultrawide the three columns stay together in the middle */
   main {
     position: fixed; top: 0; bottom: 0; left: 50%; width: min(100vw, 220vh); transform: translateX(-50%);

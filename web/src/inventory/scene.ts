@@ -11,7 +11,7 @@ import type { Pose } from "./arrival";
 export type Motion = { step(now: number): boolean; pose(id: string): Pose | null };
 
 /** A slot the page measured: `box` is the most room the item may fill around the centre x, y. */
-export type Placed = { id: string; uname: string; x: number; y: number; width: number; height: number; hidden: boolean };
+export type Placed = { id: string; uname: string; x: number; y: number; width: number; height: number; pane: DOMRect | null };
 
 type Body = {
   root: THREE.Group; // position on the cloth and size in pixels
@@ -24,6 +24,7 @@ type Body = {
   across: number; // the model's size across the slot, as a share of its length
   thick: number;
   held: boolean;
+  clip?: THREE.Plane[];
 };
 
 const turnOf = (id: string) => (([...id].reduce((a, c) => a + c.charCodeAt(0), 0) % 13) - 6) * 0.03;
@@ -46,7 +47,9 @@ export class Scene {
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    canvas.addEventListener("webglcontextrestored", this.restored);
     this.renderer.setClearColor(0x000000, 0);
+    this.renderer.localClippingEnabled = true;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.camera.position.z = 3000;
@@ -61,14 +64,16 @@ export class Scene {
   resize(unit: number) {
     const w = window.innerWidth, h = window.innerHeight;
     this.unit = unit;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const ratio = Math.min(window.devicePixelRatio, 2);
+    if (this.camera.right === w && this.camera.bottom === -h && this.renderer.getPixelRatio() === ratio) return;
+    this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h, false);
     Object.assign(this.camera, { left: 0, right: w, top: 0, bottom: -h });
     this.camera.updateProjectionMatrix();
     this.cloth.scale.set(w * 1.5, h * 1.5, 1);
     this.cloth.position.set(w / 2, -h / 2, 0);
     const reach = Math.max(w, h) * 0.75;
-    const map = reach > 1900 ? 4096 : 2048; // a 4K screen needs the finer shadow map
+    const map = h >= 2160 ? 4096 : 2048; // reserve the large shadow buffer for 4K
     if (this.lamp.shadow.mapSize.x !== map) {
       this.lamp.shadow.mapSize.set(map, map);
       this.lamp.shadow.map?.dispose();
@@ -107,6 +112,7 @@ export class Scene {
           turn.rotation.z = turnOf(p.id);
           turn.add(pose);
           made.lean.add(turn);
+          this.clipToPane(made);
           made.across = sorted[1] / long;
           made.thick = sorted[0] / long;
           made.scale = this.fitted(made);
@@ -116,20 +122,39 @@ export class Scene {
       b.tx = p.x;
       b.ty = p.y;
       b.fit = p;
-      b.root.visible = !p.hidden || b.held;
+      this.clipToPane(b);
       if (snap && !b.held) Object.assign(b, { x: p.x, y: p.y, scale: this.fitted(b) });
     }
     for (const [id, b] of this.bodies) {
-      if (!seen.has(id)) {
-        this.scene.remove(b.root);
-        this.bodies.delete(id);
-      }
+      if (!seen.has(id)) this.remove(id, b);
     }
     this.wake();
   }
 
   private fitted(b: Body) {
     return Math.min(b.fit.width, b.fit.height / Math.max(b.across, 0.05));
+  }
+
+  // The canvas sits outside the scrolling lists. Clip even a partly visible row to
+  // the same edges as its label, except while carrying the model between boxes.
+  private clipToPane(b: Body) {
+    const { pane, y, height } = b.fit;
+    if (!b.held && pane) {
+      b.clip ??= [new THREE.Plane(new THREE.Vector3(0, -1, 0)), new THREE.Plane(new THREE.Vector3(0, 1, 0))];
+      b.clip[0].constant = -pane.top;
+      b.clip[1].constant = pane.bottom;
+      b.root.visible = y + height > pane.top && y - height < pane.bottom;
+    } else {
+      b.root.visible = true;
+      if (!b.clip) return;
+      b.clip = undefined;
+    }
+    b.lean.traverse((o) => {
+      if (o instanceof THREE.Mesh) {
+        o.material.clippingPlanes = b.clip ?? null;
+        o.material.clipShadows = !!b.clip;
+      }
+    });
   }
 
   has(id: string) {
@@ -140,8 +165,10 @@ export class Scene {
   carry(id: string, x: number, y: number, dx: number, dy: number) {
     const b = this.bodies.get(id);
     if (!b) return;
-    b.held = true;
-    b.root.visible = true;
+    if (!b.held) {
+      b.held = true;
+      this.clipToPane(b);
+    }
     b.x = x;
     b.y = y;
     b.tlift = LIFT * this.unit;
@@ -157,7 +184,7 @@ export class Scene {
     if (!b) return;
     b.held = wait;
     b.tlift = wait ? (LIFT / 3) * this.unit : 0;
-    b.root.visible = wait || !b.fit.hidden;
+    this.clipToPane(b);
     this.wake();
   }
 
@@ -225,9 +252,33 @@ export class Scene {
     if (moving || live) this.frame = requestAnimationFrame(this.step);
   };
 
-  dispose() {
+  private restored = () => {
+    if (this.bodies.size) this.wake();
+  };
+
+  private remove(id: string, b: Body) {
+    this.scene.remove(b.root);
+    this.bodies.delete(id);
+    // models.ts shares geometry and textures between instances, but gives each mesh its own material.
+    b.root.traverse((o) => {
+      if (o instanceof THREE.Mesh) o.material.dispose();
+    });
+  }
+
+  reset() {
     cancelAnimationFrame(this.frame);
+    this.frame = 0;
     this.motion = this.motionDone = null;
+    for (const [id, b] of this.bodies) this.remove(id, b);
+    this.renderer.clear();
+  }
+
+  dispose() {
+    this.reset();
+    this.renderer.domElement.removeEventListener("webglcontextrestored", this.restored);
+    this.lamp.shadow.dispose();
+    this.cloth.geometry.dispose();
+    (this.cloth.material as THREE.Material).dispose();
     this.renderer.dispose();
   }
 }

@@ -108,6 +108,9 @@ return function(ctx)
             return held ~= nil and held.id == cont.heldItemId
         end
         if cont.pos then
+            if cont.pos.int ~= getElementInterior(player) or cont.pos.dim ~= getElementDimension(player) then
+                return false
+            end
             local px, py, pz = getElementPosition(player)
             return getDistanceBetweenPoints3D(px, py, pz, cont.pos.x, cont.pos.y, cont.pos.z) <= 4.0
         end
@@ -128,6 +131,7 @@ return function(ctx)
         end
         if not inReach(player, cont) then
             activeContainer[player] = nil
+            sendInventory(player, "viewer")
             return nil
         end
         return cont.containerId
@@ -476,8 +480,18 @@ return function(ctx)
         end
         local sideId = tr and tr.containerId or -1
         db.query(INVENTORY_SQL, { cid, cid, sideId }, function(rows, c)
-            if not rows or not isElement(c.player) then
+            -- A close, a different box or a new character can overtake this read.
+            if
+                not rows
+                or not isElement(c.player)
+                or charId(c.player) ~= cid
+                or activeContainer[c.player] ~= c.side
+            then
                 return
+            end
+            if c.side and not inReach(c.player, c.side) then
+                activeContainer[c.player] = nil
+                return sendInventory(c.player, "viewer")
             end
             local payload = {
                 inventory = {},
@@ -756,9 +770,16 @@ return function(ctx)
         end
     end
     setTimer(function()
+        -- Walking with the inventory open needs no further interaction. Drop a distant side
+        -- container and refresh its viewer once, without polling the database while in reach.
+        for player in pairs(activeContainer) do
+            if isElement(player) then
+                M.openContainerId(player)
+            end
+        end
         for player, id in pairs(lockerBy) do
             local cont = isElement(player) and activeContainer[player]
-            if not cont or cont.worldItemId ~= id or M.openContainerId(player) == nil then
+            if not cont or cont.worldItemId ~= id then
                 lockerLeave(player)
             end
         end
@@ -847,7 +868,16 @@ return function(ctx)
         local csize = opts.size or (t and t.categoryData and (t.categoryData.bag_size or t.categoryData.size) or 8)
         local ckind = opts.kind or (isBag and "bag" or "safebox")
         local title = opts.title or lang.itemName(uname, player)
-        local pos = itemRow.x and itemRow.y and itemRow.z and { x = itemRow.x, y = itemRow.y, z = itemRow.z }
+        local pos = itemRow.x
+            and itemRow.y
+            and itemRow.z
+            and {
+                x = itemRow.x,
+                y = itemRow.y,
+                z = itemRow.z,
+                int = itemRow.interior or getElementInterior(player),
+                dim = itemRow.dimension or getElementDimension(player),
+            }
         -- a bag or box is picked up with a hold of the interact key, contents and all (upstream), not from its list
         -- (a Workbench on a static spawn stays where it stands: no hold tip, no pick-up row, no pick-up request)
         local pinned = uname == "Workbench" and itemRow.x and exports.world:isFixtureSpot(uname, itemRow.x, itemRow.y)
@@ -1001,7 +1031,7 @@ return function(ctx)
             containerId = tonumber(containerId),
             title = title or "Container",
             size = tonumber(size) or 32,
-            pos = { x = x, y = y, z = z },
+            pos = { x = x, y = y, z = z, int = getElementInterior(player), dim = getElementDimension(player) },
             supply = true,
         }
         sendInventory(player, "opened")
@@ -1065,11 +1095,11 @@ return function(ctx)
         activeContainer[source] = nil
     end)
 
-    net.handler("inventoryOpenRequested", function(player)
+    net.handler("inventoryOpenRequested", function(player, refreshOnly)
         if isBadInteract(player) then
             return
         end
-        sendInventory(player, "opened")
+        sendInventory(player, refreshOnly == true and "viewer" or "opened")
     end, { rate = 3 })
 
     -- container_take checks the reach itself (the character's inventory, worn or held bag, or the side container

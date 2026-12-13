@@ -7,6 +7,7 @@
 --       onAction = function(screen, action, args) end, -- the player asked for something on an open screen
 --       onClosed = function(screen) end, -- the player closed the screen on the page (never for web.close)
 --       walk = true, -- the player keeps the ped and the camera while a screen is open (below, "walking")
+--       waitForFrame = true, -- leave a newly opened texture hidden until web.reveal()
 --       rect = function(sw, sh) return x, y, w, h end, -- the part of the screen the page covers (default: all of it)
 --       passive = true, -- a layer that is always there and takes no input until asked (below, "passive")
 --   }) -- nil when createBrowser fails (CEF unavailable or disabled)
@@ -283,6 +284,7 @@ local function create(opts)
     -- the menu anyway.
 
     local attached = false
+    local awaitingFrame = false
     local held = {} -- button -> true while the page has it down
     local lastPress = {} -- button -> { tick, x, y } of its last press
 
@@ -304,7 +306,7 @@ local function create(opts)
     end
 
     local function onClick(button, state, x, y)
-        if not BUTTONS[button] then
+        if awaitingFrame or not BUTTONS[button] then
             return
         end
         injectBrowserMouseMove(browser, x - left, y - top)
@@ -519,9 +521,14 @@ local function create(opts)
         if passive then
             return -- shown and given input only when the caller says (web.show, web.input)
         end
+        -- A cold open may still have the previous session's texture. A mid-fade
+        -- reopen already has a visible page and should simply reverse the fade.
+        awaitingFrame = opts.waitForFrame == true and not (leaving[screen] and level > 0)
         leaving[screen] = nil
         sendLeaving()
-        fadeTo(1, FADE_IN_MS)
+        if not awaitingFrame then
+            fadeTo(1, FADE_IN_MS)
+        end
         activate()
     end
 
@@ -538,6 +545,7 @@ local function create(opts)
             return true
         end
         deactivate()
+        awaitingFrame = false
         leaving[screen] = true
         if instant then
             level, fade, lifting = 0, nil, false
@@ -715,6 +723,10 @@ local function create(opts)
             flush()
             return
         end
+        if awaitingFrame then
+            flush()
+            return
+        end
         if a >= 1 then
             lifting = false
         end
@@ -742,6 +754,10 @@ local function create(opts)
             return ready
         end,
 
+        isMinimized = function()
+            return minimized
+        end,
+
         -- shows the screen (again, if open: the page replaces what it shows), takes the cursor and the mouse for the
         -- page; false when the screen name or the data is unusable
         open = function(screen, data)
@@ -754,6 +770,14 @@ local function create(opts)
             end
             markOpen(screen, data)
             return true
+        end,
+
+        -- waitForFrame: the caller received confirmation of a fresh browser frame.
+        reveal = function()
+            if awaitingFrame then
+                awaitingFrame = false
+                fadeTo(1, FADE_IN_MS)
+            end
         end,
 
         -- new data for a screen already open; false when it is not open

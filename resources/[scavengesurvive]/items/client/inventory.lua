@@ -257,7 +257,7 @@ return function(ctx)
     addEventHandler("heldItemChanged", root, function()
         -- the dialog's contents depend on the hand (Equip empties a slot): ask for a fresh one
         if listShowing() then
-            triggerServerEvent("inventoryOpenRequested", localPlayer)
+            triggerServerEvent("inventoryOpenRequested", localPlayer, true)
         end
     end)
 
@@ -1019,6 +1019,11 @@ return function(ctx)
     -- what the web inventory shares with the list: its labels, row actions, toast texts and health panel
     if web then
         web.bind({
+            fallback = function(p)
+                last = p
+                view = p.trunk and "trunk" or "inventory"
+                open(p, false)
+            end,
             itemType = itemType,
             formatLabel = formatLabel,
             itemActions = itemActions,

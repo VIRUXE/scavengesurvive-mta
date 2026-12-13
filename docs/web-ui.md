@@ -173,8 +173,15 @@ move, wear, unwear, drop, pickup), one request at a time. The next `inventoryOpe
 is shown on the item. Nothing new is trusted from the client: every request goes through the handlers the dx list
 already used.
 
-The dx list in `items/client/inventory.lua` stays only as the automatic fallback for a client whose browser cannot
-start; no command reaches it, and it is removed once the web inventory has been verified in game. `exports.ui:listIsOpen`,
+The inventory reuses one canvas and WebGL renderer for the life of the page. Closing clears its scene and cancels
+pending frames. On a fresh open, `waitForFrame` keeps the previous texture hidden until the page has laid out the
+new view and sent `painted { revision }`. Lua then calls `web.reveal()` to start the fade. Reopening during a visible
+fade still reverses it immediately. The server checks reach every 500 ms and sends a refresh when a player leaves
+a container behind. A refresh alone can never open the inventory.
+
+The dx list in `items/client/inventory.lua` takes over if the browser cannot start or the page stops acknowledging
+views for three seconds. In the latter case the list keeps the current container and the page reloads for the next
+open. `exports.ui:listIsOpen`,
 `listClose` and `inventoryViewText` answer for the web inventory too, so the HUD, the radio, the death screen, staff
 spectate and the replay recorder need no changes. The tutorial listens for `webInventoryOpened`,
 `webInventoryClosed` and `webInventoryItemActed`.

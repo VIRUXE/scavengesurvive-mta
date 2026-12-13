@@ -17,6 +17,7 @@ return function(ctx)
     local SCREEN = "inventory"
     local REACH = 2.0 -- the ground box: as far as the interact key picks up (client/main.lua pickupCandidates)
     local TICK_MS = 300 -- the ground box, its surface and the vitals follow at most this often
+    local FRAME_TIMEOUT_MS = 3000 -- no new frame after an open/update: fall back to the list
     local REQUEST_MS = 1500 -- a request nothing answered is given up after this
     local CHAIN_MS = 3000 -- a drag through the hand waits this long for the hand to hold the item
     local REFRESH_MS = 250 -- after the hand changed: a fresh inventory is asked for unless one came by itself
@@ -66,6 +67,8 @@ return function(ctx)
     local dirty = false
     local ticker = nil
     local refreshTimer = nil
+    local revision, painted = 0, 0
+    local waitingSince = nil
     local onAction, onClosed -- the page's callbacks, below
 
     -- another ui list open (a menu): the inventory takes its place, as the list did
@@ -90,6 +93,7 @@ return function(ctx)
         local made
         ok, made = pcall(mod.create, {
             page = PAGE,
+            waitForFrame = true,
             walk = true, -- the middle of the screen is left open: the player walks and looks around while it is up
             onAction = function(screen, action, args)
                 onAction(screen, action, args)
@@ -393,7 +397,9 @@ return function(ctx)
         groundSurface = groundUnder()
         boxes[#boxes + 1] = groundBox(rows)
         dirty = false
-        lastView = { boxes = boxes, health = health(), texts = texts() }
+        revision = revision + 1
+        waitingSince = waitingSince or getTickCount()
+        lastView = { revision = revision, boxes = boxes, health = health(), texts = texts() }
         return lastView
     end
 
@@ -443,11 +449,12 @@ return function(ctx)
     end
 
     -- what closing the list does (uiListClosed in client/inventory.lua): the side container is let go
-    local function finish()
+    local function finish(keepContainer)
         local was = showing
-        if showing and cur and cur.trunk then
+        if not keepContainer and showing and cur and cur.trunk then
             triggerServerEvent("trunkCloseRequested", localPlayer)
         end
+        waitingSince, painted = nil, revision
         quietUntil = quietFrom + QUIET_MS
         showing, cur, lastView, index, heldNow, pending, queue = false, nil, nil, {}, nil, nil, {}
         killTimers()
@@ -650,7 +657,19 @@ return function(ctx)
     end
 
     onAction = function(screen, action, args)
-        if screen ~= SCREEN or not showing or not api or type(args) ~= "table" or type(args.key) ~= "string" then
+        if screen ~= SCREEN or not showing or not api or type(args) ~= "table" then
+            return
+        end
+        if action == "painted" then
+            local n = args.revision
+            if type(n) == "number" and n > painted and n <= revision then
+                painted = n
+                waitingSince = n < revision and getTickCount() or nil
+                web.reveal()
+            end
+            return
+        end
+        if type(args.key) ~= "string" then
             return
         end
         if action == "move" and type(args.to) == "string" then
@@ -671,6 +690,20 @@ return function(ctx)
     local function tick()
         if not showing then
             return
+        end
+        if waitingSince then
+            if isMainMenuActive() or web.isMinimized() then
+                waitingSince = getTickCount()
+            elseif getTickCount() - waitingSince > FRAME_TIMEOUT_MS then
+                -- Keep the server's side container open for the list. Reload the page
+                -- for next time, never draw or interact with its last frozen picture.
+                local payload = cur
+                finish(true)
+                web.close(SCREEN, true)
+                web.reload()
+                api.fallback(payload)
+                return
+            end
         end
         if pending and getTickCount() - pending.at > (pending.wait and CHAIN_MS or REQUEST_MS) then
             -- unanswered (a request the server let pass without a word): the page is shown what is
@@ -710,6 +743,7 @@ return function(ctx)
             return true -- the answer to a take or use made just before the page closed: the list would not open either
         end
         closeUiList()
+        waitingSince, painted = nil, revision
         cur, heldNow = p, p.held or nil
         if web.open(SCREEN, build(p)) == false then
             cur, lastView, index, heldNow = nil, nil, {}, nil
@@ -734,7 +768,7 @@ return function(ctx)
         refreshTimer = setTimer(function()
             refreshTimer = nil
             if showing then
-                triggerServerEvent("inventoryOpenRequested", localPlayer)
+                triggerServerEvent("inventoryOpenRequested", localPlayer, true)
             end
         end, REFRESH_MS, 1)
     end)
