@@ -102,7 +102,7 @@ Type sizes in use: titles 1.05rem/600 hand; item labels 0.72rem/600 hand with a 
 ## Parts already built
 
 Reuse these before inventing. The ones a second screen needed live in `web/src/design/` (`MeterSlip.svelte`,
-`Stamp.svelte`, `TitleSlip.svelte`, `PaperTag.svelte`, `motion.ts`); the rest are still in `Inventory.svelte` until
+`Stamp.svelte`, `TitleSlip.svelte`, `PaperTag.svelte`, `Key.svelte`, `KeyText.svelte`, `motion.ts`); the rest are still in `Inventory.svelte` until
 another screen needs them.
 
 - **Surface** (`.box`): a rectangle of material with `--shadow-surface`, a title slip top left, things on it.
@@ -115,8 +115,18 @@ another screen needs them.
   food, water, breath, protection, poison). The tone is Lua's decision and the slip only shades by it; nothing blinks, so
   a low or critical need is the `warn` or `bad` tone and nothing else.
 - **Stamp** (`Stamp.svelte`): bordered word, askew, amber or red.
+- **Keycap** (`Key.svelte`, names in `keys.ts`): every key a web page shows is a key taken off an old typewriter lying on
+  the paper, its name printed on the cream face in `--plain` (always `--ink`, so it reads on a red label too). One
+  character (`F`, `2`, an arrow) sits on the round key, a word on the oblong one whose middle stretches (`Ctrl`, `Alt`,
+  `Shift`, `Space`, `Tab`, `Esc`, `Num +`); a mouse button is an old mouse with that button or the wheel shaded in
+  pencil. MTA's names (`LCTRL`, `NUM_ADD`, `MOUSE1`, `ARROW_U`) are turned into these by `keyFace`; a name it does not
+  know is printed as it came. Texts go through `KeyText.svelte`, which draws every `[F]` whose name is a key as a cap and
+  leaves other brackets (`[Local]`, `[EBS]`) as words: the notes band and the inventory's detail card use it, and any new
+  place showing a translated text with keys must too. Sized in `em`, so it follows the text. Pictures:
+  `web/src/assets/key_round.webp`, `key_long.webp`, `mouse.webp`, cut from `textures/ui/keycaps_sheet.png` by
+  `python -m tools.ui_keycaps`.
 - **Paper tag** (`PaperTag.svelte`): a small cut paper label with a shadow made by `--drop-paper`: the HUD's key hints
-  (key in plain type, action in hand). The HUD's clock is the same paper in plain figures, ringed in red pencil while
+  (a keycap, action in hand). The HUD's clock is the same paper in plain figures, ringed in red pencil while
   the player is in combat.
 - **Tarp scrap** (`.scrap` in `web/src/hud/Hud.svelte`): a small piece of the inventory's canvas cloth on the world, under
   `--shadow-scrap` and `--tint-tarp`, with the held item's model lying on it, one frame drawn when the item changes, and
@@ -176,6 +186,14 @@ over it in `CLOTH` (10 to 40 percent) so labels and models stand out. Materials 
 > portrait orientation, filling the frame. *[What is printed on it, in dark faded ink.]* No text, no letters, no
 > numbers, no labels. Cream paper with light stains, soft creases and slightly frayed edges. Plain flat mid-green
 > background around it. Even soft light, no strong shadows.
+
+**Small objects** (the keycaps): several on one sheet, so they share the light:
+
+> Generate an image: a straight top-down studio photograph of *[n]* objects lying flat, well apart from each other in a
+> row with wide empty space between them, on a plain flat uniform mid-green background (#2fa84f), even soft light from
+> above and slightly left, only a very small tight shadow under each. *[Each object, left to right, "seen exactly from
+> above", with its wear, any face that will carry text "completely blank".]* No text, no letters, no numbers, no
+> symbols, no logos anywhere. Square image.
 
 The green is keyed out to transparency. Pictures never contain words (they cannot be translated); every word is
 live text on top.

@@ -32,6 +32,7 @@
   import MeterSlip from "../design/MeterSlip.svelte";
   import Stamp from "../design/Stamp.svelte";
   import TitleSlip from "../design/TitleSlip.svelte";
+  import KeyText from "../design/KeyText.svelte";
 
   let { view, unit, onclose }: { view: InventoryView; unit: number; onclose: () => void } = $props();
 
@@ -336,8 +337,8 @@
 {#if card && !dragging}
   <aside class="card" style="left: {card.x}px; top: {card.y}px">
     <strong>{card.item.name}</strong>
-    {#if card.item.detail}<span>{card.item.detail}</span>{/if}
-    {#if card.item.tip}<p>{card.item.tip}</p>{/if}
+    {#if card.item.detail}<span><KeyText text={card.item.detail} /></span>{/if}
+    {#if card.item.tip}<p><KeyText text={card.item.tip} /></p>{/if}
   </aside>
 {/if}
 

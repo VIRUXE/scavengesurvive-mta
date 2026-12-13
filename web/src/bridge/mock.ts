@@ -31,7 +31,7 @@ export function attach(deliver: (msgs: ToPage[]) => void) {
       id: "ground", kind: "ground", surface: "ground:" + (q.get("ground") ?? "dirt"), title: "On the ground", room: null, empty: "Nothing within reach",
       things: [T(1, "AK47Rifle", "AK-47", 5, "empty", "An assault rifle. Takes 7.62 rounds."), T(2, "GasCan", "Petrol Can", 3, "half full"), T(3, "Pizza", "Pizza", 2), T(4, "Flashlight", "Flashlight", 2), T(5, "Spanner", "Spanner", 1), T(6, "Chainsaw", "Chainsaw", 5), T(7, "Battery", "Car Battery", 2), T(8, "MotoHelmet", "Motorcycle Helmet", 1)],
     },
-    { id: "hand", kind: "hand", title: "In your hand", room: null, empty: "Your hand is empty", things: [T(10, "Wrench", "Tyre Wrench", 2, undefined, "Takes the wheels off a vehicle.")] },
+    { id: "hand", kind: "hand", title: "In your hand", room: null, empty: "Your hand is empty", things: [T(10, "Wrench", "Tyre Wrench", 2, undefined, "Takes the wheels off a vehicle. Stand at a wheel and hold [F].")] },
     { id: "pockets", kind: "pockets", title: "Pockets", room: 6, things: [T(20, "Bandage", "Dirty Bandage", 2), T(21, "Pills", "Pills", 1), T(22, "Key", "Key", 1, "Sadler"), T(23, "Screwdriver", "Screwdriver", 1)] },
     { id: "bag", kind: "bag", surface: q.get("bag") ?? "ripstop", title: "Backpack", room: 11, things: [T(30, "Medkit", "Medkit", 1), T(31, "Bottle", "Bottle", 1, "full"), T(32, "CanDrink", "Can", 1), T(33, "Hammer", "Hammer", 2), T(34, "Knife", "Combat Knife", 1)] },
     { id: "side", kind: "side", surface: q.get("side") ?? "bed", title: "Trunk of the Sadler", room: 20, things: [T(50, "WheelOffroad", "Offroad Wheel", 5), T(51, "Crowbar", "Crowbar", 2), T(52, "PumpShotgun", "Shotgun", 3, "4 shells"), T(53, "Burger", "Burger", 1)] },

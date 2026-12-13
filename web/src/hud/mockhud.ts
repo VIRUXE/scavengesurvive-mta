@@ -96,7 +96,7 @@ export function view(scene: Scene, lang: Lang, unit: number): HudView {
       v.held = { uname: "Wrench", name: t("Wrench") };
       v.meters = [meter("health", 38, "bad"), meter("armour", 100, "ok"), meter("food", 19, "bad"), meter("water", 29, "warn"), meter("breath", 64, "ok"), meter("protection", 80, "ok"), meter("poison", 12, "warn")];
       v.stamps = [{ label: t("gas"), tone: "bad" }, { label: t("bleeding"), tone: "warn" }];
-      v.keys = [key("F", "pick"), key("G", "drop"), key("H", "hold"), key("E", "trunk"), key("Y", "engine"), key("LCTRL", "bandage"), key("B", "radio"), key("NUM+", "seat")];
+      v.keys = [key("F", "pick"), key("G", "drop"), key("H", "hold"), key("E", "trunk"), key("Y", "engine"), key("LCTRL", "bandage"), key("B", "radio"), key("NUM+", "seat"), key("MOUSE1", "pick"), key("SPACE", "lights"), key("LALT", "lock")];
       v.voice = { talking: [t("you"), "Kaija", "Dmitri_K", "Tiago"], transmitting: { label: t("nobody"), tone: "bad" } };
       v.skills = skills(10);
       v.vehicle = { name: t("sadler") };
