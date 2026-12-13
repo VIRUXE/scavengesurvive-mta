@@ -15,4 +15,17 @@
     <script src="client/groups.lua" type="client" />
     <script src="client/objects.lua" type="client" />
     <script src="client/main.lua" type="client" />
+    <!-- server parts: begin (python -m tools.definitive_meta) -->
+    <include resource="lib" />
+    <include resource="world" />
+    <script src="visuals/shared/events.lua" type="shared" />
+    <script src="visuals/client/main.lua" type="client" />
+    <file src="visuals/client/post.fx" />
+    <file src="visuals/client/post.lua" />
+    <file src="visuals/client/reflect.fx" />
+    <file src="visuals/client/surfaces.lua" />
+    <file src="visuals/client/world.lua" />
+    <file src="visuals/shared/logic/curves.lua" />
+    <file src="visuals/shared/logic/look.lua" />
+    <!-- server parts: end -->
 </meta>

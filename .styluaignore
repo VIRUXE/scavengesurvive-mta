@@ -3,4 +3,6 @@ resources/\[scavengesurvive\]/maps/data/
 resources/\[scavengesurvive\]/attachedit/attachedit-out.lua
 resources/\[scavengesurvive\]/world/data/
 resources/\[scavengesurvive\]/vehicles/shared/data/carmour_geometry.lua
-resources/\[scavengesurvive\]/definitive/
+resources/\[scavengesurvive\]/definitive/shared/
+resources/\[scavengesurvive\]/definitive/server/
+resources/\[scavengesurvive\]/definitive/client/

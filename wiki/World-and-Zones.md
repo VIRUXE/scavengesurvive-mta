@@ -59,6 +59,12 @@ The in-game clock follows the real clock of the server: one game minute per real
 
 <!-- shot:shot-weather-night -->
 
+## Definitive Edition
+
+The world takes what it can from GTA San Andreas: The Definitive Edition. The sky, sun, clouds and sea follow the Definitive Edition's colours through the day, the picture gets its colour grade, bloom and vignette, cars catch the sky in their paint, and roads turn glossy in the rain. Street trees break apart when you drive through them or shoot them, gun crates burst, and newsstands knock over instead of smashing. The Reefer sits higher in the water, and the Bravura and Linerunner keep the Definitive Edition's handling.
+
+Type `/devisuals` to see what is on and switch any part off for yourself, e.g. `/devisuals post off` for the colour grade or `/devisuals roads off` for wet roads.
+
 ## Where you spawn
 
 A new character wakes up at one of 14 spots at the water's edge, from the ocean shore west of San Fierro round to the south coast of Flint County and on the inland shores of Red County, Tierra Robada and Bone County, never the same one twice in a row. The map of them and what you start with are on [Death](Death).
