@@ -25,10 +25,20 @@ return function(ctx)
         end
     end
 
+    -- luacheck: read globals getTime
     local function setDutyWeather(p, onDuty)
         -- a weather the player was given in the /weather window outranks the duty sky
         local own = exports.world:getPlayerWeather(p)
-        triggerClientEvent(p, "dutyWeatherChanged", resourceRoot, own or (onDuty and 0 or exports.world:getWeather()))
+        local hour, minute = getTime()
+        triggerClientEvent(
+            p,
+            "dutyWeatherChanged",
+            resourceRoot,
+            own or (onDuty and 0 or exports.world:getWeather()),
+            onDuty == true,
+            hour,
+            minute
+        )
     end
 
     -- Duty staff get clear Los Santos weather locally. Keep it in place when the shared world weather rolls.
@@ -66,7 +76,8 @@ return function(ctx)
         sendDutyView(p)
         ctx.say(
             p,
-            " >  You are now on duty: full health, immune to all damage, stats frozen, name tags and city lights on."
+            " >  You are now on duty: full health, immune to all damage, stats frozen, name tags, city lights on,"
+                .. " clear sky at noon."
         )
         ctx.msgStaff(1, " >  %s went on duty", getPlayerName(p))
         log.event("staff.dutyChanged", { player = p, on = true })

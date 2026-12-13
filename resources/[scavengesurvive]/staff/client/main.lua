@@ -13,9 +13,30 @@ local logic = loadFile("shared/logic/staff.lua")
 local spectating = nil -- player element being watched
 local nametags = false
 
-addEventHandler("dutyWeatherChanged", root, function(weather)
+-- luacheck: read globals setTime getTime
+local NOON = 12
+local holdNoon = false -- on duty: the clock stays at 12:00 on this screen
+
+addEventHandler("dutyWeatherChanged", root, function(weather, onDuty, hour, minute)
     if not spectating and type(weather) == "number" then
         setWeather(weather)
+    end
+    holdNoon = onDuty == true
+    if holdNoon then
+        setTime(NOON, 0)
+    elseif type(hour) == "number" and type(minute) == "number" then
+        setTime(hour, minute) -- back to the world's clock at once, not at its next sync
+    end
+end)
+
+-- The world re-broadcasts its clock every minute and the game minute ticks on: put noon back before the frame.
+-- While spectating the clock is the watched player's, like the weather.
+addEventHandler("onClientPreRender", root, function()
+    if holdNoon and not spectating then
+        local hour, minute = getTime()
+        if hour ~= NOON or minute ~= 0 then
+            setTime(NOON, 0)
+        end
     end
 end)
 
