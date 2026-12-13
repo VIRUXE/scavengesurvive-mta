@@ -73,10 +73,28 @@ TIMESTAMP_RE = re.compile(r"SET timestamp=(\d+);")
 SKIP_RE = re.compile(r"(use `[^`]*`;|SET (?:timestamp|insert_id|last_insert_id)=\d+;)\s*$")
 CALL_RE = re.compile(r"CALL\s+`?(?:\w+`?\.`?)?(\w+)", re.IGNORECASE)
 SERVER_BANNER_RE = re.compile(r"(/\S+mariadbd?, Version: |Tcp port: |Time\s+Id\s+Command)")
+USER_RE = re.compile(r"# User@Host: (\w+)\[")
+SCHEMA_RE = re.compile(r"# Thread_id: \d+\s+Schema: (\S*)\s+QC_hit")
+
+# What is never reported: the log is the whole server's, and some slow statements are expected.
+SCHEMA = os.environ.get("SSMTA_SLOW_SCHEMA", "scavengesurvive")  # other databases on the server are not ours
+IGNORED_USERS = {"ops_pc"}  # a person's own queries from the ops PC
+IGNORED_STMT_RE = re.compile(
+    r"SELECT /\*!\d+ SQL_NO_CACHE \*/"  # mariadb-dump reading a whole table for a backup
+    r"|SELECT spawn_id, model, flip, x, y, z, rx, ry, rz FROM vehicle_spawn_poses\s*;?\s*$"  # vehicles' start: 280k rows
+)
+
+
+def ignored(entry):
+    if entry["schema"] and entry["schema"] != SCHEMA:
+        return True
+    if entry["user"] in IGNORED_USERS:
+        return True
+    return IGNORED_STMT_RE.match(entry["stmt"].lstrip()) is not None
 
 
 class Parser:
-    """Turns log lines into entries: dicts with ts, query_time, lock_time, rows, routine, stmt."""
+    """Turns log lines into entries: dicts with ts, query_time, lock_time, rows, routine, user, schema, stmt."""
 
     def __init__(self):
         self.entry = None
@@ -104,9 +122,14 @@ class Parser:
                     "lock_time": 0.0,
                     "rows": 0,
                     "routine": "",
+                    "user": "",
+                    "schema": "",
                     "stmt": "",
                 }
                 self.in_body = False
+            m = USER_RE.match(line)
+            if m:
+                self.entry["user"] = m.group(1)
             return done
         if self.entry is None:
             return done  # the cut start of a file, or text between entries
@@ -119,6 +142,10 @@ class Parser:
                     self.entry["rows"] = int(m.group(4))
                 elif line.startswith("# Stored_routine: "):
                     self.entry["routine"] = line[len("# Stored_routine: ") :].split(".")[-1].strip()
+                else:
+                    m = SCHEMA_RE.match(line)
+                    if m:
+                        self.entry["schema"] = m.group(1)
                 return done
             self.in_body = True
         m = TIMESTAMP_RE.match(line)
@@ -136,7 +163,7 @@ class Parser:
 
     def finish(self):
         entry, self.entry, self.in_body = self.entry, None, False
-        if entry is None or not entry["query_time"]:
+        if entry is None or not entry["query_time"] or ignored(entry):
             return []
         entry["stmt"] = entry["stmt"][:STMT_KEEP]
         return [entry]
