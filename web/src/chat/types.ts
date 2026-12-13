@@ -35,6 +35,8 @@ export type ChatView = {
   channels: { id: Channel; label: string; hint: string }[]; // the ones this player can write to; translated
   commands: Command[]; // the commands this player can use now; texts translated
   lines: Line[]; // the last lines, for a page that has just (re)loaded; ignored by a page that already has lines
-  texts: Record<string, string>; // translations of CHAT_TEXTS, keyed by the English
+  texts: Record<string, string>; // translations of CHAT_TEXTS, keyed by the same dotted keys
 };
-export const CHAT_TEXTS = ["optional", "Tab"] as const;
+// Every fixed text of the page, by its dotted key (data/lang/en.json). Lua sends `texts[key] = lang.text(key)` for this list.
+export const CHAT_TEXTS = ["chat.page.optional", "chat.page.tab"] as const;
+export type ChatText = (typeof CHAT_TEXTS)[number];

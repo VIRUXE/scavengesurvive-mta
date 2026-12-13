@@ -7,7 +7,7 @@
 // pointers. Lua fades the whole layer in and out (dead, setHidden, staff spectating); the page does not know.
 //
 // Every text arrives translated (lang in Lua); the page translates nothing and writes no English of its own except
-// HUD_TEXTS, which arrive translated in `texts`.
+// HUD_TEXTS, whose dotted keys (data/lang/en.json) arrive with their translation in `texts`.
 //
 // Tones are Lua's decision, never the page's: hud/shared/logic/bars.lua owns every threshold and sends the result as
 // `tone`. The page only shades by the tone it is given (ok / warn / bad, as the inventory's meter slips) and never
@@ -91,7 +91,7 @@ export type HudView = {
   skills: SkillView[];
   vehicle: { name: string } | null; // the driven vehicle's name for the title slip; null when not driving. Arrives missing for null.
   url: string; // the website, chalk text at the foot of the strip: "scavengesurvive-reborn.com"
-  texts: Record<string, string>; // translations of HUD_TEXTS, keyed by the English; may arrive as [] or missing
+  texts: Record<string, string>; // translations of HUD_TEXTS, keyed by the same dotted keys; may arrive as [] or missing
 };
 
 // One-off things laid down on the strip, the page times them (protocol.ts "event" on screen "hud"):
@@ -101,6 +101,7 @@ export type HudView = {
 export type HudSkillEvent = { name: string };
 export type HudAreaEvent = { name: string };
 
-// Every fixed text of the page, in English. Lua sends `texts[english] = translation` (lang.text). Add a text here and
-// to the Lua side's list together.
+// Every fixed text of the page, by its dotted key (data/lang/en.json, e.g. "hud.page.xyz"). Lua sends
+// `texts[key] = lang.text(key)` for this same list and the page asks for t(key). Add a key here and to the Lua side's
+// list together (and to en.json).
 export const HUD_TEXTS = [] as const;

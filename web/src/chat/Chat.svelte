@@ -32,7 +32,7 @@
     members?: { query: string; names: string[] };
     onlookup?: (query: string) => void;
     plainText?: boolean;
-    t?: (english: string) => string;
+    t?: (key: string) => string; // a text of the page by its key (CHAT_TEXTS)
     onsend: (text: string) => void;
     onchannel: (c: Channel) => void;
     onclose: () => void;
@@ -292,13 +292,13 @@
       {#each channels as c (c.id)}
         <button class:on={c.id === channel} onpointerdown={(e) => (e.preventDefault(), onchannel(c.id))}>{c.label}</button>
       {/each}
-      <span>{t("Tab")}</span>
+      <span>{t("chat.page.tab")}</span>
     </nav>
 
     {#if cmd && param}
       <menu>
         <li class="title" class:missing={at === missing && !vals[at]}>
-          <b>{param.name}</b><span>{param.about}</span>{#if param.optional}<small>{t("optional")}</small>{/if}
+          <b>{param.name}</b><span>{param.about}</span>{#if param.optional}<small>{t("chat.page.optional")}</small>{/if}
         </li>
         {#if chips.length}
           <li class="chips">

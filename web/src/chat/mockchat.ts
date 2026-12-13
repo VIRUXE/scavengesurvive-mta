@@ -1,6 +1,10 @@
 // The conversation the preview plays: every kind of line the chat carries today (nearby, everyone, radio with a weak
 // signal, staff, /me, Discord, translations, the message of the day, the game's own notices, tips, refusals).
-import type { Command, Line } from "./types";
+import type { ChatText, Command, Line } from "./types";
+
+// What data/lang/en.json says for each of the page's keys (CHAT_TEXTS); the game sends the player's language instead.
+const TEXTS_EN: Record<ChatText, string> = { "chat.page.optional": "optional", "chat.page.tab": "Tab" };
+export const text = (key: string) => TEXTS_EN[key as ChatText] ?? key;
 
 type Draft = Omit<Line, "id" | "time"> & { wait: number; trAfter?: boolean };
 

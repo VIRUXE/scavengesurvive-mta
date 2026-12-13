@@ -21,7 +21,7 @@
 // What the band is told besides its events. Sent whole on "open" and on every "update".
 export type NotesView = {
   unit: number; // the root font size over 16 px: the screen's size, which the page cannot see from its band (as ChatView.unit)
-  texts: Record<string, string>; // translations of NOTES_TEXTS, keyed by the English; may arrive as [] or missing
+  texts: Record<string, string>; // translations of NOTES_TEXTS, keyed by the same dotted keys; may arrive as [] or missing
   // rem: Lua raises the notes by it when the driver's dashboard is tall (the page lifts everything it stacks from its
   // bottom edge by this much; Lua caps it at 8, which the 24rem band leaves room for with a tip, a three-line text
   // and a progress strip all showing). May arrive missing or as a string (-> a number, at least 0; default 0).
@@ -40,6 +40,6 @@ export type NotesTipEvent = { text: string; footer?: string; ms: number };
 //   transition and lets the strip go when it is full). label: what is being done, when the caller gives one.
 export type NotesProgressEvent = { label?: string; ms: number };
 
-// Every fixed text of the page, in English. Lua sends `texts[english] = translation` (lang.text). Add a text here and
-// to the Lua side's list together.
+// Every fixed text of the page, by its dotted key (data/lang/en.json). Lua sends `texts[key] = lang.text(key)` for this
+// same list and the page asks for t(key). Add a key here and to the Lua side's list together (and to en.json).
 export const NOTES_TEXTS = [] as const;

@@ -222,8 +222,23 @@ already are.
 2. Build it under `web/src/<name>/` against the mock; mount it in `Root.svelte` by screen name.
 3. In the resource that owns it: a controller that builds the view and handles `onAction`, a page of its own
    (its own Vite entry and `web/` folder in that resource) or, if it lives in `items`, the same page.
-4. Player texts stay in Lua (`lang.text`), sent in the view; the page holds no translations.
+4. Player texts stay in Lua (`lang.text`), sent in the view; the page holds no translations. The texts the page writes
+   itself (fixed labels, hints) are asked for by their dotted key (`items.box.dragHint`, the key in
+   `data/lang/en.json`, see "Texts of the page" below): add the key to en.json, to the page's `*_TEXTS` list and to the
+   Lua list of the same keys.
 5. `exports.ui:listIsOpen` must answer for it if it takes the cursor.
+
+### Texts of the page
+
+Every page asks for its own fixed texts by the dotted keys of `data/lang/en.json`, never by an English word: the list is
+`UI_TEXTS` (`bridge/protocol.ts`, the inventory), `CHAT_TEXTS` (`chat/types.ts`), `HUD_TEXTS` (`hud/types.ts`) and
+`NOTES_TEXTS` (`notes/types.ts`), the last two empty today. Lua keeps the same list of keys (`UI_KEYS` in
+`items/client/webinventory.lua`, `PAGE_TEXTS` in `chat/client/webchat.lua`, `HUD_TEXTS` in `hud/client/main.lua`) and
+sends `texts[key] = lang.text(key)` in the view; the page calls `t("items.box.dragHint")`, and a key it was not sent
+shows as the key itself. A `{curly}` part of the text (`{free} free of {room}` in en.json) is filled in by the page
+(`t(key, { free, room })`), so keep it in every translation. The stand-in game (`bridge/mock.ts`, `chat/mockchat.ts`)
+sends the English of en.json for each key. `python -m tools.lang_qa` scans Lua only: a key the page uses must be checked
+against en.json by hand.
 
 ## HUD
 

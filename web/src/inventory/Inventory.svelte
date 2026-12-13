@@ -53,8 +53,8 @@
   const hand = $derived(view.boxes.find((b) => b.kind === "hand"));
   const right = $derived(view.boxes.filter((b) => b.kind === "pockets" || b.kind === "bag" || b.kind === "side"));
 
-  const t = (english: string, parts: Record<string, string | number> = {}) =>
-    (view.texts[english] ?? english).replace(/\{(\w+)\}/g, (_, k) => String(parts[k] ?? ""));
+  const t = (key: string, parts: Record<string, string | number> = {}) =>
+    (view.texts[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => String(parts[k] ?? ""));
   const used = (b: BoxView) => b.items.reduce((n, i) => n + i.size, 0);
   const boxOf = (id: string) => view.boxes.find((b) => b.id === id);
   /** The scene knows an item by what it is, not where it is, so it can fly from one box to the next. */
@@ -63,10 +63,10 @@
 
   /** What the page can tell on its own; the game has the last word. */
   function objection(item: ItemView, to: BoxView): string | null {
-    if (to.takeOnly) return t("Nothing can be put in here");
+    if (to.takeOnly) return t("items.box.noDrop");
     if (to.room !== null) {
       const free = to.room - used(to);
-      if (item.size > free) return free <= 0 ? t("{title} is full", { title: to.title }) : t("Needs {size}, only {free} free", { size: item.size, free });
+      if (item.size > free) return free <= 0 ? t("items.box.full", { title: to.title }) : t("items.box.needsSpace", { size: item.size, free });
     }
     return null;
   }
@@ -279,14 +279,14 @@
           {#each box.items as i (i.key)}<i style="flex: {i.size}"></i>{/each}
           {#if box.room - used(box) > 0}<b style="flex: {box.room - used(box)}"></b>{/if}
         </div>
-        <span>{t("{free} free of {room}", { free: Math.max(0, box.room - used(box)), room: box.room })}</span>
+        <span>{t("items.box.freeOfRoom", { free: Math.max(0, box.room - used(box)), room: box.room })}</span>
       {/if}
     </header>
     <ul class="scroll" onscroll={() => measure(true)}>
       {#each box.items as item (item.key)}
         {@render slot(item, box)}
       {:else}
-        <li class="empty">{box.empty ?? t("Nothing here")}</li>
+        <li class="empty">{box.empty ?? t("items.box.empty")}</li>
       {/each}
     </ul>
   </section>
@@ -325,7 +325,7 @@
 
   <div class="col mid">
     {#if hand}{@render crate(hand)}{/if}
-    <p class="hint">{t("Drag to move. Double click for the first action. Right click for all of them.")}</p>
+    <p class="hint">{t("items.box.dragHint")}</p>
   </div>
 
   <div class="col carried">

@@ -98,17 +98,19 @@ export type HealthView = {
 export type InventoryView = {
   boxes: BoxView[]; // "side" and "bag" are absent when there is none
   health: HealthView;
-  texts: Record<string, string>; // translations of UI_TEXTS, keyed by the English
+  texts: Record<string, string>; // translations of UI_TEXTS, keyed by the same dotted keys
 };
 
-// Every fixed text of the page, in English. Lua sends `texts[english] = translation` (lang.text); {curly} parts are
-// filled in by the page.
+// Every fixed text of the page, by its dotted key (the key of data/lang/en.json, as `items.box.close` is in Lua). Lua sends
+// `texts[key] = lang.text(key)` for this same list, and the page writes t("items.box.dragHint"): no English is a key. The
+// English and the {curly} parts live in en.json (`{free} free of {room}`); the page fills each {name} in itself.
 export const UI_TEXTS = [
-  "{free} free of {room}",
-  "Needs {size}, only {free} free",
-  "{title} is full",
-  "Nothing can be put in here",
-  "Nothing here",
-  "Drag to move. Double click for the first action. Right click for all of them.",
-  "Close",
+  "items.box.freeOfRoom",
+  "items.box.needsSpace",
+  "items.box.full",
+  "items.box.noDrop",
+  "items.box.empty",
+  "items.box.dragHint",
+  "common.help.close",
 ] as const;
+export type UiText = (typeof UI_TEXTS)[number];

@@ -3,7 +3,7 @@
   // and what Lua would do to the drawn layer (fading it out after a quiet while costs the page no repaint).
   import { onMount } from "svelte";
   import Chat from "./Chat.svelte";
-  import { COMMANDS, PLAYERS, SCRIPT } from "./mockchat";
+  import { COMMANDS, PLAYERS, SCRIPT, text } from "./mockchat";
   import type { Channel, Line } from "./types";
 
   const QUIET_MS = 14000; // with no new line for this long the idle chat is put away
@@ -99,7 +99,7 @@
 
 <div class="world {light}"></div>
 <div class="layer" class:away={away && !open}>
-  <Chat players={PLAYERS} {lines} {open} {channel} {channels} {commands} {plainText} onsend={send} onchannel={(c) => (channel = c)} onclose={() => (open = false)} />
+  <Chat players={PLAYERS} {lines} {open} {channel} {channels} {commands} {plainText} t={text} onsend={send} onchannel={(c) => (channel = c)} onclose={() => (open = false)} />
 </div>
 
 <aside>

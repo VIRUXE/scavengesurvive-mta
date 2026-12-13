@@ -1,9 +1,19 @@
 // A stand-in for the game, for the desktop preview only: it keeps an inventory, answers the page's requests after a
 // short delay the way the server would (moves, refusals, swaps), and sends the same messages Lua sends.
-import { UI_TEXTS, type BoxView, type FromPage, type InventoryView, type ItemView, type ToPage } from "./protocol";
+import { type UiText, type BoxView, type FromPage, type InventoryView, type ItemView, type ToPage } from "./protocol";
 
 type Thing = { id: number; uname: string; name: string; size: number; detail?: string; tip?: string };
 type Box = { id: string; kind: BoxView["kind"]; title: string; room: number | null; things: Thing[]; takeOnly?: boolean; empty?: string; surface?: string };
+// What data/lang/en.json says for each of the page's keys (UI_TEXTS); the game sends the player's language instead.
+const UI_TEXTS_EN: Record<UiText, string> = {
+  "items.box.freeOfRoom": "{free} free of {room}",
+  "items.box.needsSpace": "Needs {size}, only {free} free",
+  "items.box.full": "{title} is full",
+  "items.box.noDrop": "Nothing can be put in here",
+  "items.box.empty": "Nothing here",
+  "items.box.dragHint": "Drag to move. Double click for the first action. Right click for all of them.",
+  "common.help.close": "Close",
+};
 const q = new URLSearchParams(location.search); // ?ground=sand&bag=leather&side=plywood picks the surfaces to look at
 
 const T = (id: number, uname: string, name: string, size: number, detail?: string, tip?: string): Thing => ({ id, uname, name, size, detail, tip });
@@ -63,7 +73,7 @@ export function attach(deliver: (msgs: ToPage[]) => void) {
         ],
         tags: [{ label: "Painkill", tone: "warn" }, { label: "Wound Infect", tone: "bad" }],
       },
-      texts: Object.fromEntries(UI_TEXTS.map((t) => [t, t])),
+      texts: { ...UI_TEXTS_EN },
     };
   }
 

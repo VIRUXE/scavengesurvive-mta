@@ -69,7 +69,7 @@
     channel={view.channel}
     channels={view.channels}
     commands={view.commands}
-    t={(s) => view?.texts[s] ?? s}
+    t={(key) => view?.texts[key] ?? key}
     onsend={(text) => send({ t: "action", screen: "chat", action: "send", args: { text } })}
     onchannel={(id: Channel) => send({ t: "action", screen: "chat", action: "channel", args: { id } })}
     onclose={close}
