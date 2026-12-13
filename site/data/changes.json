@@ -242,8 +242,8 @@
       "area": "world",
       "title": { "en": "The Definitive Edition's look and data", "pt": "O aspeto e os dados da Definitive Edition" },
       "now": {
-        "en": "Sky, sun, cloud and sea colours, colour grade, car paint and wet-road reflections, breakable street trees (and, for whoever switches them on with /deprops, the Definitive Edition's street ficus in their place and its compressor in the Willowfield mod garage), bursting gun crates, newsstands that tip over, and the Definitive Edition's handling changes. Each visual part can be switched off with /devisuals.",
-        "pt": "Cores do céu, do sol, das nuvens e do mar, correção de cor, reflexos na pintura dos carros e nas estradas molhadas, árvores de rua que se partem (e, para quem os ligar com /deprops, os fícus de rua da Definitive Edition no seu lugar e o seu compressor na garagem de tuning de Willowfield), caixas de armas que rebentam, bancas de jornais que tombam e as alterações de comportamento da Definitive Edition. Cada parte visual pode ser desligada com /devisuals."
+        "en": "Sky, sun, cloud and sea colours, colour grade, car paint and wet-road reflections, the Definitive Edition's street ficus in place of the old street trees (breakable), its compressor in the Willowfield mod garage, bursting gun crates, newsstands that tip over, and the Definitive Edition's handling changes. Each visual part can be switched off with /devisuals. All of it is off unless staff switch it on.",
+        "pt": "Cores do céu, do sol, das nuvens e do mar, correção de cor, reflexos na pintura dos carros e nas estradas molhadas, os fícus de rua da Definitive Edition no lugar das antigas árvores de rua (que se partem), o seu compressor na garagem de tuning de Willowfield, caixas de armas que rebentam, bancas de jornais que tombam e as alterações de comportamento da Definitive Edition. Cada parte visual pode ser desligada com /devisuals. Está tudo desligado a não ser que a equipa o ligue."
       },
       "sources": ["resources/[scavengesurvive]/definitive/README.md", "wiki:World-and-Zones"]
     },

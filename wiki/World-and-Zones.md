@@ -61,7 +61,7 @@ The in-game clock follows the real clock of the server: one game minute per real
 
 ## Definitive Edition
 
-The world takes what it can from GTA San Andreas: The Definitive Edition. The sky, sun, clouds and sea follow the Definitive Edition's colours through the day, the picture gets its colour grade, bloom and vignette, cars catch the sky in their paint, and roads turn glossy in the rain. Type /deprops on to see the Definitive Edition's street ficus where the old street trees stood, and its compressor in the Willowfield mod garage (a small download, off by default). Street trees break apart when you drive through them or shoot them, gun crates burst, and newsstands knock over instead of smashing. The Reefer sits higher in the water, and the Bravura and Linerunner keep the Definitive Edition's handling.
+When staff switch it on (it is off by default), the world takes what it can from GTA San Andreas: The Definitive Edition. The sky, sun, clouds and sea follow the Definitive Edition's colours through the day, the picture gets its colour grade, bloom and vignette, cars catch the sky in their paint, and roads turn glossy in the rain. The street trees are the Definitive Edition's ficus, standing where the old trees stood, and the Willowfield mod garage has its compressor. Street trees break apart when you drive through them or shoot them, gun crates burst, and newsstands knock over instead of smashing. The Reefer sits higher in the water, and the Bravura and Linerunner keep the Definitive Edition's handling.
 
 Type `/devisuals` to see what is on and switch any part off for yourself, e.g. `/devisuals post off` for the colour grade or `/devisuals roads off` for wet roads.
 

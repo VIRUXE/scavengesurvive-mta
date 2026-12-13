@@ -41,8 +41,7 @@ PARTS = {
     },
     # props/: DE's street ficus in place of the classic street trees, and the compressor in the Willowfield mod
     # garage (definitive-work/props). Its Lua is committed, its files/ (converted models) never are.
-    # Off unless a player switches it on (/deprops): its models are fetched with downloadFile then, not on join.
-    "props": {"scripts": [("props/client/main.lua", "client")], "on_demand": "props/files/"},
+    "props": {"scripts": [("props/client/main.lua", "client")]},
 }
 
 # The oldest MTA client the textures/ and models/ parts run on (engineLoadIMG and its image functions).
@@ -65,8 +64,7 @@ def block() -> str:
         for f in sorted((RESOURCE / part).rglob("*")):
             rel = f.relative_to(RESOURCE).as_posix()
             if f.is_file() and rel not in scripts and rel not in SERVER_ONLY:
-                lazy = spec.get("on_demand") and rel.startswith(spec["on_demand"])
-                lines.append(f'    <file src="{rel}"{' download="false"' if lazy else ''} />\n')
+                lines.append(f'    <file src="{rel}" />\n')
         for name, side in spec.get("exports", []):
             lines.append(f'    <export function="{name}" type="{side}" />\n')
     return BEGIN + "".join(lines) + END
