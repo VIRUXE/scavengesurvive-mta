@@ -60,6 +60,7 @@ return function(ctx)
     local heldNow = nil -- the item in hand as last heard (a payload's held, heldItemChanged)
     local queue = {}
     local pending = nil -- { key, steps, wait, at, event (of the step in flight) }
+    local toldBusy = "" -- the key of the request the page was last told is waiting for an answer ("busy")
     local quietFrom = -QUIET_MS -- when the last take or use went
     local quietUntil = 0
     local groundSig = ""
@@ -458,6 +459,7 @@ return function(ctx)
         waitingSince, painted = nil, revision
         quietUntil = quietFrom + QUIET_MS
         showing, cur, lastView, index, heldNow, pending, queue = false, nil, nil, {}, nil, nil, {}
+        toldBusy = "" -- the page makes its inventory anew on the next open
         killTimers()
         if was then
             triggerEvent("webInventoryClosed", localPlayer)
@@ -516,6 +518,15 @@ return function(ctx)
         return nil -- "SAME": nothing to do, the page is shown what is
     end
 
+    -- the page is told which request waits for the game's answer (none: ""), so a slow answer shows on the item
+    local function tellBusy()
+        local key = pending and pending.key or ""
+        if showing and web and key ~= toldBusy then
+            toldBusy = key
+            web.event(SCREEN, "busy", { key = tostring(key) })
+        end
+    end
+
     -- a job's plan is made when it starts, from the state the answers to the jobs before it brought
     local function start(job)
         local plan, reason = job.make()
@@ -529,6 +540,7 @@ return function(ctx)
             return false
         end
         pending = { key = job.key, steps = plan.steps, wait = plan.wait, at = getTickCount() }
+        tellBusy()
         fire(plan.steps[1])
         if plan.close and showing then
             close()
@@ -543,6 +555,7 @@ return function(ctx)
                 return
             end
         end
+        tellBusy()
     end
 
     local function enqueue(key, make)
