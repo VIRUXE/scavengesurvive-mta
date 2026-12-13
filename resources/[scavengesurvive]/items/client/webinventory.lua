@@ -1,3 +1,4 @@
+-- luacheck: read globals getCommandsBoundToKey
 -- The inventory as a web page (the lib module webview's browser, page web/index.html, contract
 -- web/src/bridge/protocol.ts): the payload of inventoryOpened becomes the page's view model, and the page's requests
 -- become the server events the list (client/inventory.lua) triggers. It is the inventory: the list only stands in
@@ -800,6 +801,19 @@ return function(ctx)
         if showing then
             close(true)
         end
+    end)
+
+    -- the inventory key (hud's "inventory" bind, Tab unless rebound) puts it away again: while the page has the
+    -- keyboard the bind does not get the press, so the key is caught here and kept from the bind
+    addEventHandler("onClientKey", root, function(key, press)
+        if not press or not showing or isMTAWindowActive() or isConsoleActive() then
+            return
+        end
+        if (getCommandsBoundToKey(key, "down") or {}).inventory == nil then
+            return
+        end
+        cancelEvent()
+        close()
     end)
 
     addEventHandler("onClientResourceStart", resourceRoot, function()
