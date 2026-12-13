@@ -27,5 +27,9 @@
     <file src="visuals/client/world.lua" />
     <file src="visuals/shared/logic/curves.lua" />
     <file src="visuals/shared/logic/look.lua" />
+    <script src="textures/client/main.lua" type="client" />
+    <script src="models/client/main.lua" type="client" />
+    <export function="getDefinitiveModel" type="client" />
+    <export function="getDefinitiveSkins" type="client" />
     <!-- server parts: end -->
 </meta>
