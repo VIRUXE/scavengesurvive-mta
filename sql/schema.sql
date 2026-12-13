@@ -346,7 +346,7 @@ CREATE TABLE IF NOT EXISTS `items` (
   PRIMARY KEY (`id`,`row_end`),
   UNIQUE KEY `uq_items_container_slot` (`container_id`,`slot`,`row_end`),
   UNIQUE KEY `uq_items_holder_kind` (`holder_char_id`,`holder_kind`,`row_end`),
-  KEY `ix_items_loot_spawn` (`loot_spawn_id`),
+  KEY `ix_items_loot_spawn` (`loot_spawn_id`,`row_end`),
   KEY `ix_items_type` (`type_uname`),
   KEY `ix_items_loot_zone` (`loot_zone`,`row_end`),
   KEY `ix_items_despawn` (`row_end`,`despawn_at`),

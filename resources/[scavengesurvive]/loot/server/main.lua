@@ -774,13 +774,14 @@ end
 
 -- Due points of one zone in random order, from anywhere in the zone, weighted by roll.DRAW_WEIGHTS: the smallest
 -- exponential key -LOG(1 - RAND()) / weight comes first, so a point of weight 20 is drawn 20 times as readily.
+-- The draw sorts ids only and the wide columns (ground is ~2 KB of JSON) are read for the drawn points alone.
 local DUE_IN_ZONE = "SELECT s.id, s.x, s.y, s.z, s.zone, s.table_name, s.weight, s.size, s.rooftop, s.ground, s.interior, s.dimension "
-    .. "FROM loot_spawns s "
+    .. "FROM (SELECT s.id, -LOG(1 - RAND()) / "
+    .. roll.drawWeightSql("s.table_name")
+    .. " AS k FROM loot_spawns s "
     .. "JOIN loot_spawn_state st ON st.spawn_id = s.id WHERE s.enabled = 1 AND s.zone = ? "
     .. "AND st.next_roll_at <= NOW() AND NOT EXISTS (SELECT 1 FROM items i WHERE i.loot_spawn_id = s.id) "
-    .. "ORDER BY -LOG(1 - RAND()) / "
-    .. roll.drawWeightSql("s.table_name")
-    .. " LIMIT %d"
+    .. "ORDER BY k LIMIT %d) p JOIN loot_spawns s ON s.id = p.id ORDER BY p.k"
 
 -- The refill's placement (ADR 0001 point 4, correction of 2026-11-12): every zone spends its allowance on due points
 -- drawn at random from the whole zone, never near a player, zone after zone. Most points roll fewer items than they
