@@ -13,24 +13,23 @@ local MILITARY_LOOT = {
 -- Item types a rooftop loot point never rolls: a wheel on a roof is out of reach of any vehicle.
 roll.ROOF_BANNED = { Wheel = true }
 
--- The generic "Wheel" in the loot tables stands for a wheel of any style; what lands in the world is one style, so it
--- fits only the vehicles of that style. Weights are the vehicle types' spawnChance summed per style (data/generated/
--- vehicle_types.lua, models by vehicles/shared/logic/wheels.lua), so wheels drop in step with the cars that need them.
+-- Each "Wheel" becomes one inflated spare. Shares per thousand follow the fleet and its missing wheels
+-- (ADR 0001, 2026-12-13). Keep even the specialist styles available when no matching vehicle is on the map.
 roll.WHEEL_STYLES = {
-    { "Saloon", 747 },
-    { "Classic", 429 },
-    { "Lighttruck", 424 },
-    { "Lightvan", 255 },
-    { "Smallcar", 236 },
-    { "Alloy", 222 },
-    { "Truck", 205 },
-    { "Offroad", 111 },
-    { "Sport", 90 },
-    { "Rim", 54 },
-    { "Tractor", 8 },
-    { "Heavy", 6 },
-    { "Monster", 5 },
+    { "Saloon", 250 },
+    { "Lighttruck", 155 },
+    { "Classic", 150 },
+    { "Smallcar", 105 },
+    { "Lightvan", 85 },
+    { "Alloy", 85 },
+    { "Offroad", 60 },
+    { "Truck", 40 },
+    { "Sport", 40 },
+    { "Rim", 16 },
     { "Racing", 5 },
+    { "Tractor", 3 },
+    { "Heavy", 2 },
+    { "Monster", 2 },
     { "Kart", 2 },
 }
 
@@ -460,7 +459,7 @@ end
 
 -- The plane h0 + gx * dx + gy * dy (dx, dy from the footprint's centre) that lies on or over every support point
 -- { dx, dy, h } and is lowest at the centre: where a rigid flat item comes to rest on them, its centre of mass as low
--- as it can go. A small linear programme in (h0, gx, gy); its optimum stands on three of the points whose triangle holds
+-- as it can go. A linear programme in (h0, gx, gy) has its optimum on three points whose triangle holds
 -- the centre (the weight between its supports), so every such triple is tried and the lowest one over all points kept.
 -- Returns h0, gx, gy, or nil when no triple holds it (never with the footprint's own corners among the points).
 local function restingPlane(pts)
