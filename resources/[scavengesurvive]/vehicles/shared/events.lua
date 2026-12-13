@@ -37,6 +37,7 @@ addEvent("vehiclePushRequested", true) -- the list's "Push" at a vehicle's front
 addEvent("vehiclePushEnded", true) -- "Stop pushing", or the pusher walked off
 addEvent("vehicleGhostsRequested", true) -- client/ghosts.lua started: send this player's ghosts (server/ghosts.lua)
 addEvent("vehicleBlastReported", true) -- client/blasts.lua: who last hurt a vehicle that blew up
+addEvent("vehicleFloorHeld", true) -- client/floorhold.lua: an empty vehicle held until its floor loaded (logged)
 
 -- server to client / client-local
 addEvent("chatInputChanged", false) -- the web chat's input opened (true) or closed: lib typing

@@ -6,9 +6,13 @@
 --   sunk    fully under water: its top (TOP_ABOVE by size class over its origin) under the water surface, nothing
 --           solid between it and that surface, and a bed under it; it stays there for staff to delete and the fleet
 --           refill replaces it (ctx.setSunk); a later ok or rescue clears the mark
---   under   nothing at all under it, a surface over it: it goes back on that topmost surface, unless water lies within
---           WATER metres of it (a boat or a sinking car under a bridge must not be lifted onto the bridge; GTA's water
---           areas run on under the land along the coasts, so a car under the coastal ground has water far above it)
+--   under   nothing at all under it, a surface over it: it goes back on the pose it last stood in when that is within
+--           REST_XY of it and the server's world has a floor under that pose, and otherwise on the lowest surface
+--           over it (the floor it fell through; the topmost one set Marazo's Bullet on the roof of the base it was
+--           parked in, 2026-12-13, and a Mesa on the roof of the SF building whose ground floor holds its spawn),
+--           unless water lies within WATER metres of it (a boat or a sinking car under a bridge must not be lifted
+--           onto the bridge; GTA's water areas run on under the land along the coasts, so a car under the coastal
+--           ground has water far above it)
 --   hanging an empty aeroplane or helicopter with nothing within BELOW metres under it, land further down, no
 --           water there and no client simulating it (the pilot bailed out and left: with no syncer it hung there
 --           until someone came near, then fell on them, 2026-11-30). Seen so on two scans running, it has
@@ -22,7 +26,12 @@
 -- node (the middle of the road; the node's XY, then the suspension drops it onto the surface). The syncer
 -- reports that point and vehicle_flush would keep it, with left_spawn still 0 because the jump is under the
 -- leave radius. The vehicle is put back on the pose create() stored. Driving, a hand push and a rope tow
--- rewrite that pose first, so where a player left it stays, and an unused car stays on its stall.
+-- rewrite that pose first, so where a player left it stays, and an unused car stays on its stall. A drop nearly
+-- straight down out of a pose it stood in is not taken over until it stands again (a fall is not a place it was
+-- left), and an empty vehicle that drops more than FALL metres so (within FLOOR_XY) out of the water goes back on
+-- its pose when the server's world has a floor under it: a floor its syncer had not loaded (client/floorhold.lua
+-- holds most of those on the client). After FLOOR_TRIES of those in FLOOR_WINDOW_MS it is left to fall: that floor
+-- is gone on every client.
 --
 -- Past ±3000 the floor is streamed objects (the ocean rigs; createBuilding refuses those coordinates). A new
 -- syncer whose objects have not loaded has no deck, and a helicopter falls through it, empty or with someone
@@ -54,9 +63,15 @@ return function(ctx)
     local DECK_DROP = 8 -- metres under the deck that is a fall through it, not a lower platform
     local DECK_CLIMB = 20 -- metres over the deck that is a real takeoff
     local DECK_MS = 200 -- the 1 s park pass is too slow once the freeze is released and the syncer has no floor
+    local FLOOR_XY = 3 -- metres of XY a fall through a missing floor may drift from the pose it stood in
+    local REST_XY = 6 -- the same for one already under the world (it tumbles further on the way down)
+    local FLOOR_TRIES, FLOOR_WINDOW_MS = 3, 600000
+    local OVER_STEP = 3 -- metres per probe looking up from under the world for the lowest surface
+    local HOLD_REPORT_M = 300 -- client/floorhold.lua: the reporter must have had the vehicle streamed in
 
     local verified = setmetatable({}, { __mode = "k" }) -- vehicle -> { x, y, z } of its last "ok"
     local sizes = {} -- type uname -> size class
+    local putBack -- defined with the park pass below; the scan's rescue uses it too
 
     local function near(a, x, y, z)
         return a and math.abs(a.x - x) <= MOVED and math.abs(a.y - y) <= MOVED and math.abs(a.z - z) <= MOVED
@@ -102,10 +117,60 @@ return function(ctx)
         if not surface or (wz and math.abs(wz - z) <= WATER) then
             return "unknown"
         end
+        -- the floor it fell through: the lowest surface over it, looked for OVER_STEP metres at a time up to the top
+        local from = z
+        while from < surface - 0.5 do
+            local to = math.min(from + OVER_STEP, surface)
+            local hz = geom.below(x, y, to, 0, to - from)
+            if hz then
+                return "under", hz
+            end
+            from = to
+        end
         return "under", surface
     end
 
+    -- The pose it last stood in, when it fell nearly straight down from there (within `xy` metres) and the server's
+    -- world has a floor under that pose. A pose written while it moved (a bail-out in flight) does not count.
+    local function standing(v, x, y, z, xy)
+        local i = ctx.info[v]
+        local r = i and i.rest
+        if not r or r.still == false or r.z <= z + FALL then
+            return nil
+        end
+        local dx, dy = x - r.x, y - r.y
+        if dx * dx + dy * dy > xy * xy then
+            return nil
+        end
+        if geom.ready() and not geom.below(r.x, r.y, r.z, 0.5, FALL) then
+            return nil
+        end
+        return r
+    end
+
+    -- One more put-back onto its pose, unless it had FLOOR_TRIES in FLOOR_WINDOW_MS: then the floor is gone on every
+    -- client, and it is left to fall.
+    local function floorTry(i)
+        local now = getTickCount()
+        local tries = i.floorFalls or {}
+        for n = #tries, 1, -1 do
+            if now - tries[n] > FLOOR_WINDOW_MS then
+                table.remove(tries, n)
+            end
+        end
+        i.floorFalls = tries
+        if #tries >= FLOOR_TRIES then
+            return false
+        end
+        tries[#tries + 1] = now
+        return true
+    end
+
     local function rescue(v, x, y, z, surface)
+        if standing(v, x, y, z, REST_XY) and floorTry(ctx.info[v]) then
+            putBack(v, ctx.info[v], x, y, z, "under_map")
+            return
+        end
         local _, _, rz = getElementRotation(v)
         setElementVelocity(v, 0, 0, 0)
         setElementAngularVelocity(v, 0, 0, 0)
@@ -374,7 +439,7 @@ return function(ctx)
         rememberDeck(v, i)
     end
 
-    local function putBack(v, i, x, y, z, reason, pose)
+    putBack = function(v, i, x, y, z, reason, pose)
         local r = pose or i.rest
         if pose then
             i.rest = { x = r.x, y = r.y, z = r.z, rx = r.rx, ry = r.ry, rz = r.rz, still = true }
@@ -458,12 +523,24 @@ return function(ctx)
             putBack(v, i, x, y, z, "road_snap")
             return
         end
+        -- A floor its syncer had not loaded (a restream, a map restart: client/floorhold.lua) dropped it almost in
+        -- place. A car sinking in water is left to sink.
+        if standing(v, x, y, z, FLOOR_XY) and not isElementInWater(v) and floorTry(i) then
+            putBack(v, i, x, y, z, "floor_fall")
+            return
+        end
         if anchored(r) and getVehicleType(v) == "Helicopter" and still(v) then
             holdOcean(v, i)
         end
-        -- an unused car stays on the stall it was given; a used one may settle or be nudged a short way
+        -- an unused car stays on the stall it was given; a used one may settle or be nudged a short way. A drop
+        -- nearly straight down out of a pose it stood in is not taken over while it is still moving: that pose
+        -- would be a point in the air to put it back on. A car rolling away, downhill too, is followed as before.
         if (i.touched or i.leftSpawn) and dx * dx + dy * dy > 0.01 then
             if anchored(r) and z < r.z - 0.5 then
+                return
+            end
+            local drop = r.z - z
+            if r.still ~= false and drop > 0.5 and drop * drop > 4 * (dx * dx + dy * dy) and not still(v) then
                 return
             end
             acceptRest(v, i, x, y, z)
@@ -533,4 +610,33 @@ return function(ctx)
             end
         end
     end
+
+    -- client/floorhold.lua: the syncer held an empty vehicle frozen while its floor had not loaded. Logged only:
+    -- why it was held (streamed in or dropped with nothing under it) and how it was let go (floor: it came back;
+    -- no_floor: every object around it was in and it was left to fall; timeout; taken: someone got in, towed or
+    -- pushed it; streamed_out).
+    local HOLD_WHY = { streamed = true, dropped = true }
+    local HOLD_HOW = { floor = true, no_floor = true, timeout = true, taken = true, streamed_out = true }
+    ctx.net.handler("vehicleFloorHeld", function(p, v, ms, why, how)
+        if not isElement(v) or getElementType(v) ~= "vehicle" or not ctx.info[v] then
+            return
+        end
+        if not HOLD_WHY[why] or not HOLD_HOW[how] or type(ms) ~= "number" then
+            return
+        end
+        local x, y, z = getElementPosition(v)
+        local px, py, pz = getElementPosition(p)
+        if getDistanceBetweenPoints3D(x, y, z, px, py, pz) > HOLD_REPORT_M then
+            return
+        end
+        ctx.log.event(
+            "vehicle.floorHeld",
+            ctx.vehicleLine(v, {
+                player = p,
+                held_ms = math.max(0, math.min(math.floor(ms), 120000)),
+                why = why,
+                how = how,
+            })
+        )
+    end, { rate = 60 })
 end

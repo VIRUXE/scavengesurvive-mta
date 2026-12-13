@@ -4848,6 +4848,7 @@ do
         info = info,
         geom = assert(loadstring(exports.lib:getModule("geom"), "=lib/geom.lua"))(),
         log = log,
+        net = net,
         vehicleLine = vehicleLine,
         setSunk = setSunk,
         wreckHealth = vlogic.HEALTH_MIN,

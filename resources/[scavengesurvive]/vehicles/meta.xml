@@ -24,6 +24,7 @@
     <script src="client/pickup_bed.lua" type="client"/>
     <script src="client/tailgate.lua" type="client"/>
     <script src="client/push.lua" type="client"/>
+    <script src="client/floorhold.lua" type="client"/>
     <script src="client/ghosts.lua" type="client"/>
     <script src="client/blasts.lua" type="client"/>
     <file src="shared/logic/vehicle.lua"/>
