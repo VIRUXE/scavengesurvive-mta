@@ -82,18 +82,18 @@ local session = nil
 local scene = loadFile("client/scene.lua", "=lockpick/scene.lua")
 
 -- lang:begin
-local GRIP = { low = "Too loose", ok = "Holding", high = "Too tight" }
+local GRIP = { low = "lockpick.grip.tooLoose", ok = "lockpick.grip.holding", high = "lockpick.grip.tooTight" }
 local NOTES = {
-    spring = "Springy: this pin is not the one",
-    bind = "This pin binds: keep lifting",
-    click = "Click! Let go now",
-    ["false"] = "A false click: ease the tension right down, then lift on",
-    overset = "Lifted too far: it is jammed. Ease the tension off to free it",
-    solid = "This pin is already up",
-    set = "Set",
-    fall = "It fell back",
-    drop = "A set pin fell: more tension",
-    freed = "The jammed pins are free",
+    spring = "lockpick.pin.springy",
+    bind = "lockpick.pin.binds",
+    click = "lockpick.pin.click",
+    ["false"] = "lockpick.pin.falseClickHint",
+    overset = "lockpick.pin.overset",
+    solid = "lockpick.pin.alreadyUp",
+    set = "lockpick.pin.set",
+    fall = "lockpick.pin.fellBack",
+    drop = "lockpick.pin.setFell",
+    freed = "lockpick.pin.freed",
 }
 -- lang:end
 
@@ -348,7 +348,7 @@ local function drawTexts()
         outline = 1,
     })
     draw.text({
-        text = l.format("%d / %d pins set", #session.setOrder, session.pins),
+        text = l.format("lockpick.hud.pinsSet", #session.setOrder, session.pins),
         x = 320,
         y = session.round and 40 or 130,
         lx = 0.24,
@@ -358,7 +358,7 @@ local function drawTexts()
         outline = 1,
     })
     draw.text({
-        text = l.text("Tension"),
+        text = l.text("lockpick.hud.tension"),
         x = (session.round and GAUGE_ROUND_X or GAUGE.x) + GAUGE.w / 2,
         y = GAUGE.y + GAUGE.h + 4,
         lx = 0.2,
@@ -393,13 +393,7 @@ local function drawTexts()
             outline = 1,
         })
     end
-    local hint = session.assisted
-            and l.text(
-                "The kit holds the tension and lights the binding pin. Hold the mouse button, let go on the click."
-            )
-        or l.text(
-            "Mouse wheel: tension. Move to a pin and hold the mouse button to lift it; let go on the click to set it."
-        )
+    local hint = session.assisted and l.text("lockpick.hud.kitHelp") or l.text("lockpick.hud.pickHelp")
     draw.text({
         text = hint,
         x = 320,
@@ -412,7 +406,7 @@ local function drawTexts()
         width = 420,
     })
     draw.text({
-        text = l.text("Escape: stop"),
+        text = l.text("vehicles.wheel.escapeStop"),
         x = 320,
         y = 352,
         lx = 0.2,
@@ -423,7 +417,7 @@ local function drawTexts()
     })
     if not session.assisted then
         draw.text({
-            text = l.text("Picks"),
+            text = l.text("lockpick.hud.picks"),
             x = 190,
             y = session.round and 364 or 304,
             lx = 0.2,
@@ -662,7 +656,7 @@ addEventHandler("lockpickEnded", localPlayer, function(result)
     if result == "opened" then
         sound("open")
     elseif result == "snapped" then
-        exports.ui:actionTextShow(l.text("The pick snapped in the lock"), 3000)
+        exports.ui:actionTextShow(l.text("lockpick.msg.pickSnapped"), 3000)
     end
 end)
 

@@ -316,10 +316,10 @@ end
 -- Help tip for a driver getting in (upstream key-actions.pwn _ShowRepairTip). Derived from repairToolForHealth so the
 -- tip always names the tool that works at this health; nil when no tool would do anything (including the 990 cap).
 local REPAIR_TIP_KEYS = {
-    Spanner = "TUTORVEHVER",
-    Screwdriver = "TUTORVEHBRO",
-    Hammer = "TUTORVEHBIT",
-    Ratchet = "TUTORVEHSLI",
+    Spanner = "vehicles.repair.veryBroken",
+    Screwdriver = "vehicles.repair.broken",
+    Hammer = "vehicles.repair.bitBroken",
+    Ratchet = "vehicles.repair.slightlyBroken",
 }
 
 function M.repairTipKey(health)

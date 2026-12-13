@@ -430,7 +430,7 @@ function bayStates(vehicle)
     return math.floor(packed / 10), packed % 10
 end
 
--- export: the English labels of what the Ratchet menu at this vehicle's open bonnet would list right now (the same
+-- export: the label keys (lang) of what the Ratchet menu at this vehicle's open bonnet would list right now (the same
 -- entries the server builds: bay.menuEntries), in menu order; nil without a bay.
 function bayMenuLabels(vehicle, emptyHands)
     local battery, starter = bayStates(vehicle)
@@ -653,8 +653,9 @@ function interactionActions(heldUname)
     local doorVeh, doorOpen, doorLocked, hx, hy, hz = nearbyTrailerDoor(true)
     if doorVeh then
         local vt = exports.data:vehicleType(getElementData(doorVeh, "vehicles.type"))
-        local name = vt and interactionLang.text(vt.name) or getVehicleName(doorVeh)
-        local verb = doorOpen and "Close door" or (doorLocked and "Door locked" or "Open door")
+        local name = vt and vt.name or getVehicleName(doorVeh)
+        local verb = doorOpen and "hud.action.closeDoor"
+            or (doorLocked and "hud.action.doorLocked" or "hud.action.openDoor")
         actions[#actions + 1] = {
             id = "vdoor:" .. tostring(getElementData(doorVeh, "vehicles.id")),
             label = interactionLang.text(verb) .. " · " .. name,
@@ -689,7 +690,7 @@ function interactionActions(heldUname)
             local cowl = engineCoverKind(vehicle) == "cowl"
             local battery, starter = bayStates(vehicle)
             local vehicleType = exports.data:vehicleType(getElementData(vehicle, "vehicles.type"))
-            local name = vehicleType and lang.text(vehicleType.name) or getVehicleName(vehicle)
+            local name = vehicleType and vehicleType.name or getVehicleName(vehicle)
             local function add(id, label)
                 actions[#actions + 1] = {
                     id = "vehicle:" .. tostring(getElementData(vehicle, "vehicles.id")) .. ":" .. id,
@@ -702,15 +703,21 @@ function interactionActions(heldUname)
             end
             if not gone then
                 if cowl then
-                    add(open and "close_bonnet" or "open_bonnet", open and "Close Engine Cover" or "Open Engine Cover")
+                    add(
+                        open and "close_bonnet" or "open_bonnet",
+                        open and "hud.bay.closeEngineCover" or "hud.bay.openEngineCover"
+                    )
                 else
-                    add(open and "close_bonnet" or "open_bonnet", open and "Close Bonnet" or "Open Bonnet")
+                    add(
+                        open and "close_bonnet" or "open_bonnet",
+                        open and "hud.bay.closeBonnet" or "hud.bay.openBonnet"
+                    )
                 end
             end
             if open and battery and heldUname == "Battery" and battery == bay.MISSING then
-                add("fit_battery", "Fit battery")
+                add("fit_battery", "hud.bay.fitBattery")
             elseif open and starter and heldUname == "StarterMotor" and starter == bay.MISSING then
-                add("fit_starter", "Fit starter motor")
+                add("fit_starter", "hud.bay.fitStarter")
             end
             if open and battery and (not heldUname or heldUname == "Ratchet") then
                 for _, entry in
@@ -726,7 +733,7 @@ function interactionActions(heldUname)
                     -- Advertise the full set of applicable jobs, including the tool needed to perform them.
                     local label = entry.label
                     if not heldUname and entry.id ~= "pickup_battery" and entry.id ~= "pickup_starter" then
-                        label = lang.text(label) .. " (" .. lang.text("Ratchet") .. ")"
+                        label = lang.text(label) .. " (" .. lang.text("vehicles.wheel.ratchet") .. ")"
                     end
                     add(entry.id, label)
                 end

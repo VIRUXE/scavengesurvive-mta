@@ -19,9 +19,9 @@ return function(ctx)
     local WALK_AWAY = 1.5
     -- lang:begin
     local HINTS = {
-        dials = "Left/Right: dial   Up/Down or 0-9: turn   S: scramble",
-        open = "Space: push the shackle down   R: save these digits as the code   Esc: done",
-        shut = "Space: push the shackle (it opens on the right code)   Esc: done",
+        dials = "items.combo.dialHelp",
+        open = "items.combo.openHelp",
+        shut = "items.combo.shutHelp",
     }
     -- lang:end
 
@@ -295,7 +295,7 @@ return function(ctx)
         end
         local lines = { lang.text(HINTS.dials), lang.text(s.shut and HINTS.shut or HINTS.open) }
         if not s.shut and s.savedCode then
-            table.insert(lines, 1, lang.format("Saved combination: %s", s.savedCode))
+            table.insert(lines, 1, lang.format("items.combo.savedCode", s.savedCode))
         end
         help(table.concat(lines, "\n"))
     end)

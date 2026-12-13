@@ -11,14 +11,14 @@ drops.TYPES = {
     { name = "Industrial Supplies", table = "airdrop_industrial", interval = 2000, random = 900, required = 5 },
     { name = "Ordnance Supplies", table = "airdrop_ordnance", interval = 10800, random = 10800, required = 8 },
 }
--- the type names as the announcement shows them (lang.textFor), listed so tools/lang_qa collects them
+-- the keys of the type names the announcement shows (lang.textFor), in the order of TYPES
 -- lang:begin
 drops.TYPE_NAMES = {
-    "Food and Medical",
-    "Low Grade Weapons",
-    "Military Weapons",
-    "Industrial Supplies",
-    "Ordnance Supplies",
+    "loot.category.foodMedical",
+    "loot.category.lowGradeWeapons",
+    "loot.category.militaryWeapons",
+    "loot.category.industrial",
+    "loot.category.ordnance",
 }
 -- lang:end
 drops.DROP_HEIGHT = 1000.0 -- crates start here (upstream creates the objects at z 1000)
@@ -34,11 +34,12 @@ drops.CACHE_OBJECT = 964
 drops.CACHE_Z_OFFSET = -0.044
 drops.OPEN_RADIUS = 3.0 -- the button's range in the SIF button library
 -- lang:begin
-drops.TITLES = { supply = "Supply Crate", cache = "Weapon Cache", lockup = "Lockup Stash" }
-drops.UNKNOWN_TYPE = "Unknown"
-drops.UNKNOWN_LOCATION = "an unknown location"
-drops.SIGNAL_TEXT = "[EBS]: WEAPONS CACHE SIGNAL: BEARING: %.1fDEG DISTANCE: %.1fM FROM: %s"
-drops.SUPPLY_TEXT = '[EBS]: SUPPLY DROP: #33CCFF"%s"#FFFF00 INCOMING AT: #FFAA00"%s"'
+drops.TITLES =
+    { supply = "loot.title.supplyCrate", cache = "loot.title.weaponCache", lockup = "loot.title.lockupStash" }
+drops.UNKNOWN_TYPE = "loot.msg.unknownType"
+drops.UNKNOWN_LOCATION = "loot.msg.unknownLocation"
+drops.SIGNAL_TEXT = "loot.msg.cacheSignal"
+drops.SUPPLY_TEXT = "loot.msg.supplyDrop"
 -- lang:end
 drops.CACHE_TABLE = "airdrop_military_weapons"
 drops.CACHE_SIGNALS = 3

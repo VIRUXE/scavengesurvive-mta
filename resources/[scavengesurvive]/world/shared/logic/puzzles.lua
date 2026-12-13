@@ -25,22 +25,25 @@ M.SCREEN = { model = 19475, pos = { -690.966735, 942.852416, 13.642812, 0, 0, -1
 M.SCREEN.prompt = { "system:", "  >login terminal\\root\\user\\steve", "  >open diary\\entry\\recent" }
 -- lang:begin
 M.SCREEN.diary = {
-    "I have left the ranch, they are after me",
-    "whoever finds this, I decided to go to a friends",
-    "place on chilliad, he was dead when I got there",
-    "I've hidden the key there, they won't find it",
-    "I dont know how long it will be before they find me",
+    "world.note.ranchLeft",
+    "world.note.friendsHouse",
+    "world.note.chilliad",
+    "world.note.hiddenKey",
+    "world.note.howLong",
 }
 -- lang:end
 
--- the screen's text; tr(line) puts the diary in the reader's language (the client passes lang.text)
+-- the screen's text; tr(line) puts the diary in the reader's language (the client passes lang.text), English by default
 function M.screenText(tr)
+    tr = tr or function(key)
+        return exports.data:t("en", key)
+    end
     local lines = {}
     for i, line in ipairs(M.SCREEN.prompt) do
         lines[i] = line
     end
     for _, line in ipairs(M.SCREEN.diary) do
-        lines[#lines + 1] = "   " .. (tr and tr(line) or line)
+        lines[#lines + 1] = "   " .. tr(line)
     end
     return table.concat(lines, "\n")
 end
@@ -58,42 +61,42 @@ M.PROPS = {
 -- { id, x, y, z, world, label }; owner = "puzzles" when a press needs the puzzle's state, `to` = linked button
 local BUTTONS = {
     -- mtchill.pwn
-    { id = "chGate", -2307.81, -1650.67, 484.36, 0, "Activate" },
-    { id = "chDoor", -2311.4900, -1647.7000, 484.3600, 0, "Use", owner = "puzzles" },
+    { id = "chGate", -2307.81, -1650.67, 484.36, 0, "common.action.activate" },
+    { id = "chDoor", -2311.4900, -1647.7000, 484.3600, 0, "common.action.use", owner = "puzzles" },
     -- ranch.pwn
-    { id = "ranchPc", -691.1692, 942.1066, 13.6328, 0, "Use", owner = "puzzles" },
-    { id = "quarryDoor", 495.451873, 780.096191, -21.747426, 0, "Enter", owner = "puzzles" },
-    { id = "caveDoor", -2702.358398, 3801.477050, 52.652801, 1, "Enter", to = "quarryDoor" },
-    { id = "liftTop", -2764.0332, 3757.0466, 46.8343, 1, "Use the lift" },
-    { id = "liftBottom", -2764.3410, 3755.5153, 8.2390, 1, "Use the lift" },
-    { id = "clawDoor1", 264.316284, -171.135223, -50.206447, 1, "Activate" },
-    { id = "clawDoor2", 265.862182, -170.113632, -50.204307, 1, "Activate" },
-    { id = "metroLocked", -972.153869, 4303.185058, 48.666248, 1, "Locked" },
+    { id = "ranchPc", -691.1692, 942.1066, 13.6328, 0, "common.action.use", owner = "puzzles" },
+    { id = "quarryDoor", 495.451873, 780.096191, -21.747426, 0, "hud.action.enter", owner = "puzzles" },
+    { id = "caveDoor", -2702.358398, 3801.477050, 52.652801, 1, "hud.action.enter", to = "quarryDoor" },
+    { id = "liftTop", -2764.0332, 3757.0466, 46.8343, 1, "hud.action.useLift" },
+    { id = "liftBottom", -2764.3410, 3755.5153, 8.2390, 1, "hud.action.useLift" },
+    { id = "clawDoor1", 264.316284, -171.135223, -50.206447, 1, "common.action.activate" },
+    { id = "clawDoor2", 265.862182, -170.113632, -50.204307, 1, "common.action.activate" },
+    { id = "metroLocked", -972.153869, 4303.185058, 48.666248, 1, "common.lock.locked" },
     -- the ranch's passages: upstream creates both ends but leaves LinkTP commented out, so its "Press F to enter"
     -- did nothing and cave 2, cave 3, the metro and the Fort Claw underground could not be reached; linked here
-    { id = "cave1", -2796.933349, 3682.779785, 2.515481, 1, "Enter", to = "cave2a" },
-    { id = "cave2a", -1445.01, 3673.77, 4.08, 1, "Enter", to = "cave1" },
-    { id = "cave2b", -1618.94, 3648.38, 6.90, 1, "Enter", to = "cave3" },
-    { id = "cave3", -785.9272, 3727.1111, 0.5293, 1, "Enter", to = "cave2b" },
-    { id = "metroLadder", -1007.395263, 5782.741210, 42.951477, 1, "Climb up the ladder", to = "lsLadder" },
-    { id = "lsLadder", 2526.719482, -1648.620605, 14.471982, 0, "Climb down the ladder", to = "metroLadder" },
-    { id = "fcUnder", 250.599380, -154.643936, -50.768798, 1, "Enter", to = "fcTop" },
-    { id = "fcTop", 247.878799, -154.444061, 2.399550, 0, "Enter", to = "fcUnder" },
-    { id = "metroCave", -2276.608642, 5324.488281, 41.677970, 1, "Enter", to = "caveMetro" },
-    { id = "caveMetro", -734.773986, 3861.994628, 12.482711, 1, "Enter", to = "metroCave" },
-    { id = "clawUnder", 246.698684, -178.849655, -50.199367, 1, "Enter", to = "metroStation" },
-    { id = "metroStation", -952.559326, 5137.799804, 46.183383, 1, "Enter", to = "clawUnder" },
+    { id = "cave1", -2796.933349, 3682.779785, 2.515481, 1, "hud.action.enter", to = "cave2a" },
+    { id = "cave2a", -1445.01, 3673.77, 4.08, 1, "hud.action.enter", to = "cave1" },
+    { id = "cave2b", -1618.94, 3648.38, 6.90, 1, "hud.action.enter", to = "cave3" },
+    { id = "cave3", -785.9272, 3727.1111, 0.5293, 1, "hud.action.enter", to = "cave2b" },
+    { id = "metroLadder", -1007.395263, 5782.741210, 42.951477, 1, "hud.action.climbUpLadder", to = "lsLadder" },
+    { id = "lsLadder", 2526.719482, -1648.620605, 14.471982, 0, "hud.action.climbDownLadder", to = "metroLadder" },
+    { id = "fcUnder", 250.599380, -154.643936, -50.768798, 1, "hud.action.enter", to = "fcTop" },
+    { id = "fcTop", 247.878799, -154.444061, 2.399550, 0, "hud.action.enter", to = "fcUnder" },
+    { id = "metroCave", -2276.608642, 5324.488281, 41.677970, 1, "hud.action.enter", to = "caveMetro" },
+    { id = "caveMetro", -734.773986, 3861.994628, 12.482711, 1, "hud.action.enter", to = "metroCave" },
+    { id = "clawUnder", 246.698684, -178.849655, -50.199367, 1, "hud.action.enter", to = "metroStation" },
+    { id = "metroStation", -952.559326, 5137.799804, 46.183383, 1, "hud.action.enter", to = "clawUnder" },
     -- codehunt.pwn LoadLockup_SF: the keypad, the door outside (locked until the code is entered) and the way out
     -- (CreateLockup's "TODO: implement LinkTP", linked here: the lockup is the code hunt's reward)
-    { id = "lockupKeypad", -2493.90112, 313.94443, 29.72062, 0, "Interact", owner = "puzzles" },
-    { id = "lockupOut", -2499.1262, 315.1892, 29.4147, 0, "Go inside", owner = "puzzles", to = "lockupIn" },
-    { id = "lockupIn", -2499.1262, 318.6712, 1036.9948, 0, "Leave", to = "lockupOut" },
+    { id = "lockupKeypad", -2493.90112, 313.94443, 29.72062, 0, "common.action.interact", owner = "puzzles" },
+    { id = "lockupOut", -2499.1262, 315.1892, 29.4147, 0, "hud.action.goInside", owner = "puzzles", to = "lockupIn" },
+    { id = "lockupIn", -2499.1262, 318.6712, 1036.9948, 0, "common.prompt.leave", to = "lockupOut" },
     -- the port's own: upstream's SF/Brokenfac.map builds a copy of GTA's Sindacco abattoir up in the sky over the bay
     -- north-east of the SF airport, closed on every side and linked to nothing; the guard booth by the airport's
     -- control tower (its door already shut by COLFIX's model 10150) leads up to it, and the painted door at the end of
     -- the abattoir's walkway back down
-    { id = "abattoirOut", -1232.9, 55.35, 14.13, 0, "Go inside", to = "abattoirIn" },
-    { id = "abattoirIn", -921.0, 280.3, 1014.15, 0, "Leave", to = "abattoirOut" },
+    { id = "abattoirOut", -1232.9, 55.35, 14.13, 0, "hud.action.goInside", to = "abattoirIn" },
+    { id = "abattoirIn", -921.0, 280.3, 1014.15, 0, "common.prompt.leave", to = "abattoirOut" },
 }
 
 local DOORS = {
@@ -179,20 +182,18 @@ end
 
 -- lang:begin
 M.SAY = {
-    broken = { "Door", "The keypad seems broken" },
+    broken = { "world.puzzle.door", "world.puzzle.keypadBroken" },
     pcOff = {
-        "Computer",
-        "You try to turn on the computer but the hard disk is missing.\n"
-            .. "You wonder where it could be and think it's mighty suspicious.\nThere is nothing useful nearby.",
+        "world.puzzle.computer",
+        "world.puzzle.noHardDisk",
     },
-    hddIn = { "Computer", "You begin reattaching the hard drive to the computer." },
-    hddDone = { "Computer", "You successfully install the hard drive without electricuting yourself, well done!" },
+    hddIn = { "world.puzzle.computer", "world.puzzle.hddInstalling" },
+    hddDone = { "world.puzzle.computer", "world.puzzle.hddInstalled" },
     quarryLocked = {
-        "Door",
-        "You pull on the door but it won't budge, the lock seems sturdy.\n"
-            .. "There's no way you can get through here without a key.\nPerhaps you should search the shed?",
+        "world.puzzle.door",
+        "world.puzzle.doorLocked",
     },
-    quarryOpened = { "Door", "You have unlocked the mystery door!" },
+    quarryOpened = { "world.puzzle.door", "world.puzzle.doorUnlocked" },
 }
 -- lang:end
 
@@ -207,7 +208,7 @@ end
 
 -- A press on a puzzle-owned button `id`, with `heldTag` (the puzzle tag of the item in hand, or nil) and `holding`
 -- (anything in hand). Changes `state` and the registry's door states; returns buttons.lua's effects and:
---   { "message", title, body } · { "toast", code } · { "keypad", id } · { "consume" } the held item goes
+--   { "message", title, body } · { "toast", key } · { "keypad", id } · { "consume" } the held item goes
 --   { "hdd" } the 2.5 s hard drive install · { "view" } the PC's camera on or off · { "spark" } the shorted keypad
 function M.press(state, reg, buttons, id, heldTag, holding)
     local out = {}
@@ -254,7 +255,7 @@ function M.press(state, reg, buttons, id, heldTag, holding)
         if state.lockupOpen then
             teleportTo(reg, "lockupIn", out)
         else
-            out[#out + 1] = { "toast", "NEARBYKEYP" }
+            out[#out + 1] = { "toast", "world.puzzle.keypadNearby" }
         end
     end
     return out

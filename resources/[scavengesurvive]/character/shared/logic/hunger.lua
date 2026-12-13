@@ -19,8 +19,8 @@ M.TOXIC_START = 15 -- survival.TOXIC_COUGHS: where poison starts to show
 
 -- lang:begin
 M.CUES = {
-    hunger = { "Your stomach growls", "You feel weak from hunger" },
-    thirst = { "Your mouth is dry", "You badly need water" },
+    hunger = { "character.hunger.stomachGrowls", "character.hunger.weak" },
+    thirst = { "character.thirst.mouthDry", "character.thirst.needWater" },
 }
 -- lang:end
 

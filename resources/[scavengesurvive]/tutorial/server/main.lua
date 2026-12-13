@@ -26,14 +26,12 @@ local room, spawn = logic.ROOM, logic.SPAWN
 
 -- luacheck: push ignore 631
 -- lang:begin
-local GOAL = "To leave the tutorial, repair the Bobcat, change its flat tyres, fill its tank and drive it."
-local COMPLETE = "Tutorial complete! Type /tutorial to leave it."
-local DONE = "You have already completed the tutorial."
-local ROOM_LOADING = "The tutorial room is still loading. If this persists, reconnect to try again."
-local DASHBOARD_TIP =
-    "The dashboard: BAT lights when the battery is low, CHK when the engine is damaged. The needle on the right shows the battery charge."
-local EXTRAS_TIP =
-    "Before you go: [F] at the back of a truck opens its trunk, [G] in the driver's seat its glovebox. Out there, a Ratchet tightens loose doors and bolts the battery in."
+local GOAL = "tutorial.msg.goal"
+local COMPLETE = "tutorial.msg.complete"
+local DONE = "tutorial.msg.done"
+local ROOM_LOADING = "tutorial.msg.roomLoading"
+local DASHBOARD_TIP = "tutorial.hint.dashboard"
+local EXTRAS_TIP = "tutorial.hint.beforeYouGo"
 -- lang:end
 -- luacheck: pop
 
@@ -293,7 +291,7 @@ net.handler("tutorialRoomReady", function(player, dim)
         end
     end, logic.CHECK_MS, 0)
     showTutorial(player, s)
-    exports.ui:showTip(player, tipText(player, "TUTORINTROD"), false, logic.INTRO_MS, true)
+    exports.ui:showTip(player, tipText(player, "tutorial.hint.welcome"), false, logic.INTRO_MS, true)
     log.event("tutorial.started", { player = player, character_id = s.charId, account_id = s.accountId, dim = dim })
 end, { rate = 2 })
 
@@ -477,7 +475,7 @@ end)
 
 addEventHandler("itemHolstered", root, function()
     if sessions[source] then
-        tip(source, "TUTORITMHOL")
+        tip(source, "tutorial.hint.holstered")
     end
 end)
 

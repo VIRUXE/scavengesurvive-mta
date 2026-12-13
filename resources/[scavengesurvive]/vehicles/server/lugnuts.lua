@@ -134,8 +134,8 @@ return function(ctx)
         local turn = lug.TURN * (scaled / 1000)
         local sign = removing and -1 or 1
         local vx, vy, vz = getElementPosition(vehicle)
-        local title = removing and lang.formatFor(player, "Removing wheel: %d lug nuts", count)
-            or lang.formatFor(player, "Installing wheel: %d lug nuts", count)
+        local title = removing and lang.formatFor(player, "vehicles.wheel.removingProgress", count)
+            or lang.formatFor(player, "vehicles.wheel.installingProgress", count)
         local action = {
             actionType = "wheel",
             vehicle = vehicle,
@@ -230,11 +230,7 @@ return function(ctx)
                             )
                             toast(
                                 player,
-                                lang.formatFor(
-                                    player,
-                                    "This vehicle takes a %s",
-                                    lang.itemName("Wheel" .. stem, player)
-                                )
+                                lang.formatFor(player, "vehicles.wheel.takes", lang.itemName("Wheel" .. stem, player))
                             )
                         end
                     )

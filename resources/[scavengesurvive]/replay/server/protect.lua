@@ -159,11 +159,11 @@ return function(ctx)
             end
             if not silent then
                 if reason == "expired" then
-                    tell(player, lang.textFor(player, " >  Your replay protection has ended."))
+                    tell(player, lang.textFor(player, "replay.protect.ended"))
                 elseif reason == "attacked" then
-                    tell(player, lang.textFor(player, " >  Your replay protection ended: you attacked."))
+                    tell(player, lang.textFor(player, "replay.protect.endedAttacked"))
                 elseif reason == "vehicle" then
-                    tell(player, lang.textFor(player, " >  Your replay protection ended: you got into a vehicle."))
+                    tell(player, lang.textFor(player, "replay.protect.endedVehicle"))
                 end
             end
         end
@@ -229,15 +229,7 @@ return function(ctx)
         h.timer = setTimer(finish, ms, 1, player, "expired")
         local seconds = math.ceil(ms / 1000)
         triggerClientEvent(player, "replayGraceStarted", player, seconds)
-        tell(
-            player,
-            lang.formatFor(
-                player,
-                " >  You are protected for %d seconds: nobody can hurt you or touch you or your vehicle. Attacking"
-                    .. " anyone or getting into a vehicle ends it.",
-                seconds
-            )
-        )
+        tell(player, lang.formatFor(player, "replay.protect.protectedSeconds", seconds))
         log.event("replay.graceStarted", {
             player = player,
             vehicle_id = vehicleId(h.vehicle),

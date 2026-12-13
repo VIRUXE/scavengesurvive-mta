@@ -6,18 +6,18 @@ local prompt = {}
 
 prompt.MAX_ATTEMPTS = 5
 -- lang:begin
-prompt.BUTTONS = { "Accept", "Leave" }
+prompt.BUTTONS = { "common.prompt.accept", "common.prompt.leave" }
 -- lang:end
 
 -- The dialog for a mode ("login" | "register"); attempts > 0 is the "Incorrect password! N out of 5 tries" body.
 function prompt.dialog(mode, name, attempts)
     if mode == "register" then
-        return { titleKey = "ACCREGITITL", bodyKey = "ACCREGIBODY", args = { name } }
+        return { titleKey = "auth.prompt.registerTitle", bodyKey = "auth.prompt.registerBody", args = { name } }
     end
     if (attempts or 0) > 0 then
-        return { titleKey = "ACCLOGITITL", bodyKey = "ACCLOGWROPW", args = { attempts } }
+        return { titleKey = "auth.prompt.loginTitle", bodyKey = "auth.prompt.wrongPassword", args = { attempts } }
     end
-    return { titleKey = "ACCLOGITITL", bodyKey = "ACCLOGIBODY", args = { name } }
+    return { titleKey = "auth.prompt.loginTitle", bodyKey = "auth.prompt.loginBody", args = { name } }
 end
 
 -- What follows a refused login or registration (accounts.lua codes):
@@ -25,7 +25,7 @@ end
 --   grey broadcast) | "kick" (reason) | "none" (another path handles it), chatKey = language line to print first }
 function prompt.onRefused(code, attempts)
     if code == "WEAK_PASSWORD" then
-        return { action = "reprompt", mode = "register", chatKey = "PASSWORDREQ" }
+        return { action = "reprompt", mode = "register", chatKey = "auth.password.lengthRule" }
     elseif code == "BAD_PASSWORD" then
         if (attempts or 0) < prompt.MAX_ATTEMPTS then
             return { action = "reprompt", mode = "login", attempts = attempts }
@@ -36,11 +36,11 @@ function prompt.onRefused(code, attempts)
     elseif code == "NO_ACCOUNT" or code == "EXISTS" then
         return { action = "lookup" }
     elseif code == "INACTIVE" then
-        return { action = "kick", reason = "Account inactive" }
+        return { action = "kick", reason = "auth.login.inactive" }
     elseif code == "NOT_WHITELISTED" then
         return { action = "none" }
     end
-    return { action = "kick", reason = "Account load failed" }
+    return { action = "kick", reason = "auth.login.loadFailed" }
 end
 
 -- Welcome message (welcome-message.pwn): a message box whose only button counts down from 10 before it reads
@@ -49,24 +49,24 @@ end
 -- welcomeButton(n, tr) put them in the reader's language one paragraph at a time.
 prompt.WELCOME_COUNTDOWN = 10
 -- lang:begin
-prompt.WELCOME_TITLE = "Welcome to the Server"
+prompt.WELCOME_TITLE = "auth.prompt.welcomeTitle"
 prompt.WELCOME_LINES = {
-    "You have to fight to survive in an apocalyptic wasteland.",
+    "auth.prompt.tipFight",
     "",
-    "You will have a better chance in a group, but be careful who you trust.",
+    "auth.prompt.tipGroup",
     "",
-    "Supplies can be found scattered around, weapons are rare though.",
+    "auth.prompt.tipSupplies",
     "",
-    "Avoid attacking unarmed players, they frighten easily but will return, and in greater numbers...",
+    "auth.prompt.tipUnarmed",
     "",
     "",
-    "#008080Please take some time to look at the #33CCFF/rules #008080and #33CCFF/help #008080before diving into the"
-        .. " game.",
+    "auth.prompt.rulesLine",
 }
 -- lang:end
 
+-- the default tr: English, for a caller with no player to translate for
 local function identity(s)
-    return s
+    return exports.data:t("en", s)
 end
 
 function prompt.welcomeBody(tr)

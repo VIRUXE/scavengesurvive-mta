@@ -155,19 +155,19 @@ local dashboard = loadFile("client/dashboard.lua", "=hud/dashboard.lua")({
 
 -- lang:begin
 local METER_LABELS = {
-    health = "Health",
-    armour = "Vest",
-    food = "Food",
-    water = "Water",
-    breath = "Breath",
-    protection = "Protection",
-    poison = "Poison",
+    health = "hud.status.health",
+    armour = "hud.status.vest",
+    food = "hud.status.food",
+    water = "hud.status.water",
+    breath = "hud.status.breath",
+    protection = "hud.status.protection",
+    poison = "hud.status.poison",
 }
 local TEXTS = {
-    gas = "Breathing gas",
-    bleeding = "Bleeding",
+    gas = "hud.status.breathingGas",
+    bleeding = "hud.status.bleeding",
 }
--- the page's fixed texts (web/src/hud/types.ts HUD_TEXTS), sent translated in the view
+-- the page's fixed texts by their dotted keys (web/src/hud/types.ts HUD_TEXTS, same list), sent translated in the view
 local HUD_TEXTS = {}
 -- lang:end
 
@@ -339,16 +339,16 @@ end)
 -- the skills not named after an item type (gainSkill callers: vehicles, items, crafting, world trees, character)
 -- lang:begin
 local SKILL_NAMES = {
-    Construction = "Construction",
-    Endurance = "Endurance",
-    Fishing = "Fishing",
-    Forestry = "Forestry",
-    Hotwiring = "Hotwiring",
-    Lockpicking = "Lockpicking",
-    Medical = "Medical",
-    PoisonResistance = "Poison Resistance",
-    Repair = "Repair",
-    Strength = "Strength",
+    Construction = "common.category.construction",
+    Endurance = "hud.skill.endurance",
+    Fishing = "hud.skill.fishing",
+    Forestry = "hud.skill.forestry",
+    Hotwiring = "hud.skill.hotwiring",
+    Lockpicking = "hud.skill.lockpicking",
+    Medical = "hud.skill.medical",
+    PoisonResistance = "hud.skill.poisonResistance",
+    Repair = "hud.skill.repair",
+    Strength = "hud.skill.strength",
 }
 -- lang:end
 
@@ -692,15 +692,15 @@ end
 -- the vehicles resource's body part slot names (bodyparts.lua) as the hint shows them
 -- lang:begin
 local BODY_PART_NAMES = {
-    Hood = "Hood",
-    Trunk = "Trunk",
-    Tailgate = "Tailgate",
-    LeftDoor = "Left Door",
-    RightDoor = "Right Door",
-    RearLeftDoor = "Rear Left Door",
-    RearRightDoor = "Rear Right Door",
-    FrontBumper = "Front Bumper",
-    RearBumper = "Rear Bumper",
+    Hood = "hud.part.hood",
+    Trunk = "common.part.trunk",
+    Tailgate = "hud.part.tailgate",
+    LeftDoor = "hud.part.leftDoor",
+    RightDoor = "hud.part.rightDoor",
+    RearLeftDoor = "hud.part.rearLeftDoor",
+    RearRightDoor = "hud.part.rearRightDoor",
+    FrontBumper = "hud.part.frontBumper",
+    RearBumper = "hud.part.rearBumper",
 }
 -- lang:end
 
@@ -747,7 +747,7 @@ local function bodyPartHint(held)
         local name, condition, loose = exports.vehicles:bodyPartSlot(veh)
         if name and condition ~= "missing" then
             local part = lang.text(BODY_PART_NAMES[name] or (name:gsub("(%l)(%u)", "%1 %2")))
-            return loose and lang.format("(Hold) Tighten %s", part) or lang.format("(Hold) Remove %s", part)
+            return loose and lang.format("hud.part.holdTighten", part) or lang.format("hud.part.holdRemove", part)
         end
     end
     return nil
@@ -761,9 +761,9 @@ local function bayMenuHint(held)
     -- a lone entry is named (the hold runs it once confirmed); several are just the menu
     local labels = exports.vehicles:bayMenuLabels(openBonnetVehicle(), not held)
     if labels and #labels == 1 then
-        return lang.format("(Hold) %s", lang.text(labels[1]))
+        return lang.format("hud.action.holdLabel", lang.text(labels[1]))
     end
-    return lang.text("(Hold) Engine menu")
+    return lang.text("hud.bay.holdEngineMenu")
 end
 
 -- a Battery or a Starter Motor in hand at the open bonnet: F fits it into its empty slot
@@ -780,10 +780,10 @@ local function fitPartHint(held)
         return nil
     end
     if held.uname == "Battery" and battery == 0 then
-        return lang.text("Fit battery")
+        return lang.text("hud.bay.fitBattery")
     end
     if held.uname == "StarterMotor" and starter == 0 then
-        return lang.text("Fit starter motor")
+        return lang.text("hud.bay.fitStarter")
     end
     return nil
 end
@@ -1110,7 +1110,7 @@ local function buildKeyActions(driver)
         table.insert(
             lines,
             1,
-            { key = interactKey, text = #choices > 1 and lang.text("Choose action") or choices[1].label }
+            { key = interactKey, text = #choices > 1 and lang.text("hud.action.chooseAction") or choices[1].label }
         )
     end
     if #engineChoices > 0 and #lines > 0 then
@@ -1135,7 +1135,7 @@ local function buildKeyActions(driver)
                 outlined[#outlined + 1] = door.element
             end
         elseif engineCount > 1 then
-            text = lang.text("Engine actions")
+            text = lang.text("hud.bay.engineActions")
         else
             for _, action in ipairs(engineChoices) do
                 if action.engine == true then
@@ -1234,8 +1234,8 @@ local function buildView()
         vehicleName = { name = vt and vt.name or getVehicleName(vehicle) }
     end
     local texts = {}
-    for _, english in ipairs(HUD_TEXTS) do
-        texts[english] = lang.text(english)
+    for _, key in ipairs(HUD_TEXTS) do
+        texts[key] = lang.text(key)
     end
     local clock = nil
     if spectated or not onDuty then

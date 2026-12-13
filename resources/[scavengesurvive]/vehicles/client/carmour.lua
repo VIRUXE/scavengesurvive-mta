@@ -358,13 +358,13 @@ end)
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 -- lang:begin
 local REASONS = {
-    MISS = "Aim at the trailer",
-    DOOR_ONLY = "A door only goes on the trailer's door",
-    NOT_DOOR = "Only a door goes on the door",
-    UNSUPPORTED = "It would hang off the trailer here",
-    BLOCKS_DOOR = "It would block the door",
-    CLASH = "It would hit another defence",
-    NOT_METAL = "Only metal defences can be welded on",
+    MISS = "common.weld.attachMiss",
+    DOOR_ONLY = "common.weld.attachDoorOnly",
+    NOT_DOOR = "vehicles.armour.onlyDoor",
+    UNSUPPORTED = "vehicles.armour.hangsOffTrailer",
+    BLOCKS_DOOR = "common.weld.attachBlocksDoor",
+    CLASH = "common.weld.attachClash",
+    NOT_METAL = "common.weld.attachNotMetal",
 }
 -- lang:end
 
@@ -501,8 +501,8 @@ local function updateAttach()
             a.ghost = panelObject(vehicle, rec, 150)
         end
     end
-    local cancel = "N: " .. lang.text("cancel")
-    local text = a.rec and ("F: " .. lang.text("attach here") .. "    " .. cancel)
+    local cancel = "N: " .. lang.text("vehicles.armour.cancel")
+    local text = a.rec and ("F: " .. lang.text("vehicles.armour.attachHere") .. "    " .. cancel)
         or (lang.text(REASONS[a.why] or REASONS.MISS) .. "    " .. cancel)
     hint(text, not a.rec and "bad" or nil)
     -- the centre "+" stays in dx

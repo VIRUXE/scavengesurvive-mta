@@ -402,7 +402,7 @@ return function(ctx)
             end
         else
             takeWeapon(player, w)
-            toast(player, "WEAPNOAMMOL")
+            toast(player, "items.toast.weaponNoAmmo")
         end
     end
 
@@ -721,7 +721,7 @@ return function(ctx)
         local rowType = itemType(row.uname)
         local amount, liquid = liquids.decode(rowType, decodeData(row.data))
         if liquid ~= heldType.categoryData.liquid then
-            return toast(player, "EMPTY")
+            return toast(player, "items.inventory.empty")
         end
         local ok, code, nextData, canLeft = ammo.refuel(heldType, held.data, amount)
         if not ok then

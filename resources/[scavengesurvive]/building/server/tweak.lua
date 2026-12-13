@@ -61,7 +61,8 @@ return function(ctx)
             lift = arrow == true and tweak.canLift(row.type_uname),
         }
         util.log("building", "info", "[TWEAK] %s tweaks item %d (%s)", getPlayerName(player), row.id, row.type_uname)
-        local labels = { move = text(player, "ITEMTWKBTNM"), edit = text(player, "ITEMTWKBTNE") }
+        local labels =
+            { move = text(player, "building.tweak.moveLabel"), edit = text(player, "building.tweak.editLabel") }
         triggerClientEvent(
             player,
             "itemTweakStarted",
@@ -75,7 +76,12 @@ return function(ctx)
             labels,
             tweaks[player].lift
         )
-        exports.ui:showTip(player, text(player, arrow and "TIPTWEAKDEF" or "TIPTWEAKITM"), false, 10000)
+        exports.ui:showTip(
+            player,
+            text(player, arrow and "building.tweak.tipDefence" or "building.tweak.tipItem"),
+            false,
+            10000
+        )
         return true
     end
 
@@ -118,7 +124,7 @@ return function(ctx)
         triggerClientEvent(player, "itemTweakFinished", player, tw.id)
         if not quiet then
             exports.ui:hideTip(player)
-            toast(player, "ITEMTWKFINI")
+            toast(player, "items.tweak.finished")
         end
         return true
     end
@@ -133,13 +139,13 @@ return function(ctx)
                 if blocks(px, py, pz) then
                     any = true
                     if p ~= player then
-                        toast(p, "ITEMTWKBLOC")
+                        toast(p, "items.tweak.blockingBuild")
                     end
                 end
             end
         end
         if any then
-            toast(player, actorMessage or "ITEMTWKMOVE")
+            toast(player, actorMessage or "items.tweak.playersNearby")
         end
         return any
     end
@@ -152,7 +158,7 @@ return function(ctx)
         local nz = row.z + dz
         local range = tw.arrow and tweak.DEFENCE_RANGE or tweak.MAX_RANGE
         if not tweak.inRange(nx, ny, tw.ox, tw.oy, range) or not tweak.inLift(nz, tw.oz) then
-            return toast(player, "ITEMTWKTFAR")
+            return toast(player, "items.tweak.tooFar")
         end
         local nrz = ((row.rz or 0) + (nh - heading)) % 360
         local blocks

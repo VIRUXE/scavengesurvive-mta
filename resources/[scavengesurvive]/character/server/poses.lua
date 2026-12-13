@@ -7,8 +7,8 @@ local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 
 -- lang:begin
-local HANDS_TIP = "Your hands are up. Crouch to lower them."
-local TIP_FOOTER = "Type /tooltips to toggle these messages"
+local HANDS_TIP = "character.poses.handsUp"
+local TIP_FOOTER = "common.tips.tooltipsFooter"
 -- lang:end
 
 return function(ctx)
@@ -196,10 +196,10 @@ return function(ctx)
         end
         local text = poses.cleanShout(table.concat({ ... }, " "))
         if text == "" then
-            return outputChatBox(ctx.lang(player, "AIMSHOUTHLP"), player, 255, 255, 0)
+            return outputChatBox(ctx.lang(player, "character.poses.aimShoutHelp"), player, 255, 255, 0)
         end
         shouts[player] = text
-        outputChatBox(ctx.lang(player, "AIMSHOUTSET", text), player, 255, 255, 0)
+        outputChatBox(ctx.lang(player, "character.poses.aimShoutSet", text), player, 255, 255, 0)
     end)
 
     addEventHandler("characterDied", root, function()

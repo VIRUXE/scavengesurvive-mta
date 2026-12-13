@@ -11,6 +11,7 @@
 return function(ctx)
     local db, net, util, logic, data = ctx.db, ctx.net, ctx.util, ctx.logic, ctx.data
     local log, logAt = ctx.log, ctx.logAt
+    local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
     local index = logic.index(data)
     local felled, health = {}, {} -- tree -> true; tree -> health left
     local active = {} -- player -> { itemId, tree, x, y, z, perPointMs, timer }
@@ -119,7 +120,7 @@ return function(ctx)
         end
         if not chainsawRuns(held) then -- the last of the petrol went on the stretch before
             stop(player)
-            return triggerClientEvent(player, "toastShown", player, "CHAINSAFUEL")
+            return triggerClientEvent(player, "toastShown", player, lang.textFor(player, "world.tree.noFuel"))
         end
         exports.items:burnHeldFuel(player, logic.FUEL_PER_CHECK)
         local species = index.species[index.trees[a.tree][1]]
@@ -139,7 +140,7 @@ return function(ctx)
         local t = index.trees[i]
         local species = index.species[t[1]]
         if not chainsawRuns(held) then
-            triggerClientEvent(player, "toastShown", player, "CHAINSAFUEL")
+            triggerClientEvent(player, "toastShown", player, lang.textFor(player, "world.tree.noFuel"))
             return true -- handled: the empty saw only says so
         end
         stop(player)

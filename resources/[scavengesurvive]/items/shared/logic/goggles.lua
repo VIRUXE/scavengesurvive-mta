@@ -105,9 +105,9 @@ local function label(name, uname, data, tr)
     end
     local left = percent(battery(data))
     if left <= 0 then
-        return string.format("%s (%s)", name, tr("battery flat"))
+        return string.format("%s (%s)", name, tr("items.label.batteryFlat"))
     end
-    return string.format("%s (%s %d%%)", name, tr("battery"), left)
+    return string.format("%s (%s %d%%)", name, tr("common.label.battery"), left)
 end
 
 return {

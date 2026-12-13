@@ -13,10 +13,10 @@ end
 local LIST = "ignitionChoice"
 -- lang:begin
 local LABELS = {
-    wires = "Pry the cover off and trace the wires (hotwire)",
-    bust = "Force the ignition barrel (it never takes a key again)",
-    start = "Twist the wires to start",
-    restore = "Put the wiring back (a key works again)",
+    wires = "vehicles.ignition.hotwireOption",
+    bust = "vehicles.ignition.forceOption",
+    start = "common.step.twistWires",
+    restore = "vehicles.ignition.restoreOption",
 }
 -- lang:end
 
@@ -48,19 +48,19 @@ end)
 -- (E) or the glovebox key (G); DAMAGED names the repair tool first.
 -- lang:begin
 local HINTS = {
-    NO_KEY = "No key: look in the glovebox ([%s]), or hold [%s] with a Lock Pick Kit or a Screwdriver in hand",
-    NO_KEY_NOBOX = "No key: hold [%s] with a Lock Pick Kit or a Screwdriver in hand",
-    IGN_NEED_SCREWDRIVER = "The ignition has been forced: hold [%s] with a Screwdriver in hand to start it",
-    IGN_SPARK = "The wires only sparked: hold [%s] to twist them again",
-    NO_BATTERY = "No battery: fit a Car Battery in the engine bay ([%s]) and tighten it with a Ratchet",
-    BATTERY_LOOSE = "The battery is loose: tighten it with a Ratchet in the engine bay ([%s])",
-    BATTERY_FLAT = "The battery is flat: unbolt it with a Ratchet in the engine bay ([%s]) and fit a charged one",
-    DAMAGED = "The engine is wrecked: repair it with a %s in the engine bay ([%s])",
-    NO_FUEL = "The tank is empty: refuel it from a Petrol Can",
-    STARTER_LOOSE = "The starter motor is loose: tighten it with a Ratchet in the engine bay ([%s])",
-    STARTER_MISSING = "No starter motor: fit a Starter Motor in the engine bay ([%s]) and tighten it with a Ratchet",
-    STARTER_BAD = "The starter motor is dead: unbolt it with a Ratchet in the engine bay ([%s]) and fit a new one",
-    BONNET_OPEN = "The bonnet is open and hides the road: close it from the front of the vehicle ([%s])",
+    NO_KEY = "vehicles.ignition.noKeyBox",
+    NO_KEY_NOBOX = "vehicles.ignition.noKeyHold",
+    IGN_NEED_SCREWDRIVER = "vehicles.ignition.forcedNeedsScrewdriver",
+    IGN_SPARK = "vehicles.ignition.wiresSparked",
+    NO_BATTERY = "vehicles.ignition.noBattery",
+    BATTERY_LOOSE = "vehicles.ignition.batteryLoose",
+    BATTERY_FLAT = "vehicles.ignition.batteryFlat",
+    DAMAGED = "vehicles.ignition.engineWrecked",
+    NO_FUEL = "vehicles.ignition.tankEmpty",
+    STARTER_LOOSE = "vehicles.ignition.starterLoose",
+    STARTER_MISSING = "vehicles.ignition.starterMissing",
+    STARTER_BAD = "vehicles.ignition.starterDead",
+    BONNET_OPEN = "vehicles.ignition.bonnetOpen",
 }
 -- lang:end
 

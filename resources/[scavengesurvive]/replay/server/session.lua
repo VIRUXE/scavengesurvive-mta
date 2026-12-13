@@ -40,15 +40,15 @@ return function(ctx)
     local sessions = {} -- viewer -> session (the viewer is the staff member in a staff view, false for a dry run)
     local nextId = 0
 
-    -- marks an English chat template for tools/lang_qa.py; say() and fail() translate it for the viewer
-    local function L(text)
-        return text
+    -- marks a chat template's key; say() and fail() translate it for the viewer
+    local function L(key)
+        return key
     end
 
     -- a chat line to a player, the template translated into their language (lib lang)
-    local function say(p, fmt, ...)
+    local function say(p, key, ...)
         if isElement(p) then
-            outputChatBox(lang.formatFor(p, fmt, ...), p, 255, 255, 0, true)
+            outputChatBox(lang.formatFor(p, key, ...), p, 255, 255, 0, true)
         end
     end
 
@@ -284,15 +284,16 @@ return function(ctx)
     -- ------------------------------------------------------------------------------------------------------------
     -- gathering
 
-    -- fmt: an English template, translated for the viewer; a staff member who put a player in front of it gets
+    -- key: the template's key, translated for the viewer; a staff member who put a player in front of it gets
     -- the English line
-    local function fail(sess, fmt, ...)
-        say(sess.viewer, fmt, ...)
+    local function fail(sess, key, ...)
+        say(sess.viewer, key, ...)
+        local english = exports.data:t("en", key)
         if playerView(sess) and sess.staff ~= sess.viewer then
-            sayStaff(sess.staff, " >  Replay for %s: " .. fmt:gsub("^ >  Replay: ", ""), sess.viewerName, ...)
+            sayStaff(sess.staff, " >  Replay for %s: " .. english:gsub("^ >  Replay: ", ""), sess.viewerName, ...)
         end
         if sess.dry then
-            M.lastDry = { error = string.format(fmt, ...) }
+            M.lastDry = { error = string.format(english, ...) }
         end
         M.stop(sess.viewer, "failed")
     end
@@ -785,7 +786,7 @@ return function(ctx)
             local parts = sendSession(sess, actors, vehicles, events, world)
             sess.stats.parts = parts
             if playerView(sess) then
-                say(sess.viewer, L(" >  Replay ready: %d events. Backspace or the Stop button ends it."), #events)
+                say(sess.viewer, L("replay.session.ready"), #events)
                 if sess.staff ~= sess.viewer then
                     sayStaff(
                         sess.staff,
@@ -801,10 +802,7 @@ return function(ctx)
             else
                 say(
                     sess.viewer,
-                    L(
-                        " >  Replay of %s: %d samples, %d events, %d item versions, %d other players, %d vehicles"
-                            .. " (%d parts)."
-                    ),
+                    L("replay.session.summary"),
                     subject.name,
                     count,
                     #events,
@@ -933,7 +931,7 @@ return function(ctx)
                 return
             end
             if #samples == 0 then
-                return fail(sess, L(" >  Replay: nothing was recorded for %s in that range."), subject.name)
+                return fail(sess, L("replay.session.nothingRecorded"), subject.name)
             end
             actors[subject.id] = {
                 name = subject.name,
@@ -1101,25 +1099,21 @@ return function(ctx)
         sessions[viewer] = sess
         if view == "player" and not dry then
             protect.hold(viewer)
-            say(
-                viewer,
-                L(" >  %s is showing you a replay of your own character. Backspace or the Stop button ends it."),
-                sess.staffName
-            )
+            say(viewer, L("replay.session.showingOwn"), sess.staffName)
         end
         resolveSubject(sess, spec.target, function(row)
             if sessions[viewer] ~= sess then
                 return
             end
             if not row then
-                return fail(sess, L(" >  Replay: no such player or character: %s"), spec.target)
+                return fail(sess, L("replay.session.noSuchTarget"), spec.target)
             end
             local accountId = tonumber(row.account_id)
             if tonumber(row.admin_level) > lvl and accountId ~= (staff and exports.auth:getAccountId(staff)) then
-                return fail(sess, L(" >  Replay: that account is staff of a higher level."))
+                return fail(sess, L("replay.session.higherStaff"))
             end
             if tonumber(row.pts) == 0 then
-                return fail(sess, L(" >  Replay: %s has nothing recorded in that range."), row.name)
+                return fail(sess, L("replay.session.targetNothing"), row.name)
             end
             sess.subject = { id = tonumber(row.id), skin = tonumber(row.skin), name = row.name, account = accountId }
             local range =
@@ -1155,9 +1149,9 @@ return function(ctx)
                 )
             )
             if view == "player" then
-                say(viewer, L(" >  Replay: loading..."))
+                say(viewer, L("replay.session.loading"))
             else
-                say(viewer, L(" >  Replay: loading %s (character %d)..."), row.name, sess.subject.id)
+                say(viewer, L("replay.session.loadingCharacter"), row.name, sess.subject.id)
             end
             gather(sess)
         end)
@@ -1205,7 +1199,7 @@ return function(ctx)
                     protect.release(viewer, false)
                 end
                 if reason ~= "failed" then
-                    say(viewer, L(" >  The replay has ended."))
+                    say(viewer, L("replay.session.ended"))
                 end
             else
                 local o = sess.origin

@@ -206,7 +206,7 @@ function interactionActions()
         return {}
     end
     local on = state[s.id] and state[s.id].lever
-    local label = on and lang.text("Switch the mains off") or lang.text("Switch the mains on")
+    local label = on and lang.text("power.menu.mainsOff") or lang.text("power.menu.mainsOn")
     return {
         {
             id = "mains:" .. s.id,

@@ -62,7 +62,7 @@ return function(ctx)
     local function nearTarget(p)
         local o = nearestPlayer(p, 100)
         if not o then
-            return ctx.sayLang(p, "REPNOPF100M")
+            return ctx.sayLang(p, "staff.reports.noPlayerWithin100m")
         end
         return targetAt(getPlayerName(o), logic.REPORT_TYPES.near, o)
     end
@@ -70,7 +70,7 @@ return function(ctx)
     local function killerTarget(p)
         local name = state.lastKiller[p]
         if not name then
-            return ctx.sayLang(p, "REPNOPFOUND")
+            return ctx.sayLang(p, "staff.reports.noPlayerFound")
         end
         return targetAt(name, logic.REPORT_TYPES.killer, p)
     end

@@ -148,7 +148,7 @@ end)
 -- the server sends puzzles.SAY's English texts (and area69's code list); they are shown in the player's language
 addEventHandler("buttonMessageShown", localPlayer, function(title, body)
     local L = lang.text
-    exports.ui:dialogOpen("world:button", "msgbox", L(title), L(body), L("Close"), "")
+    exports.ui:dialogOpen("world:button", "msgbox", L(title), L(body), L("common.help.close"), "")
 end)
 
 -- ranch.pwn: a press on the working PC looks at its screen, the next one gives the camera back
@@ -193,8 +193,13 @@ end
 
 -- a button that moves a door or a gate (its label "Activate", "Activate door" or "Activate gate"): pressed with the
 -- engine-bay key (E), as every door is, through the interaction chooser's door entry
+local DOOR_LABELS = {
+    ["common.action.activate"] = true,
+    ["hud.action.activateDoor"] = true,
+    ["hud.action.activateGate"] = true,
+}
 local function isDoorButton(b)
-    return b[5]:sub(1, 8) == "Activate"
+    return DOOR_LABELS[b[5]] == true
 end
 
 -- features.lua: the interact key's first stop after ladders and ziplines (door buttons are E's)

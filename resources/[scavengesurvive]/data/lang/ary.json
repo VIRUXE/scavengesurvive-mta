@@ -1,0 +1,4870 @@
+{
+  "auth": {
+    "access": {
+      "banned": "Tbanna: %s",
+      "never": "3omr",
+      "notInWhitelist": "Machi f whitelist",
+      "notWhitelisted": "Machi f whitelist",
+      "timeRemaining": "Lwe9t li b9a: %02d:%02d"
+    },
+    "ban": {
+      "header": "Nta mbanni (mn %s, banek %s).",
+      "reason": "Sabab: %s",
+      "unban": "T7eyyed lban: %s"
+    },
+    "email": {
+      "askBody": "Bghiti twselk lakhbar dyal Scavenge & Survive? Dkhel email dyalek w ghadi nsifto lik code dyal confirmation fih 6 ar9am.\nT9der 7tta tkhtar Fowwet w tl3eb bla email.",
+      "badFormat": "Hada machi email s7i7 (name@example.com).",
+      "codeBody": "Sifftna code dyal 6 ar9am l %s.\nKtbo lta7t w brek 9bel.\n\nChouf inbox w spam; yemken ytaakhar d9i9a.\nEmail ghalet? Kteb s7i7 f lkhana.\nMa wsel walo? Khalli lkhana khawya w brek 9bel bach yjik code jdid (merra f d9i9a).",
+      "codeTitle": "Dkhel code dyal confirmation",
+      "cooldown": "Tsenna %d tanya 9bel ma ttleb code akhor.",
+      "dbError": "Chi 7aja ma mchatch mzyan, 3awed jerreb.",
+      "empty": "Kteb email dyalek.",
+      "expired": "Had code sala. Wa7ed jdid jay f triq.",
+      "leftReason": "Khrej bla ma yconfirmi email",
+      "limitReason": "Bzzaf dyal emails dyal confirmation, dkhol mn ba3d",
+      "locked": "Bzzaf dyal codes ghaltin. Wa7ed jdid jay f triq.",
+      "notCode": "Kteb code dyal 6 ar9am li f email.",
+      "registerNote": "Mn ba3d ma tsawb compte dyalek, t9der tzid email bach twselk lakhbar dyal serveur.",
+      "sent": "Code jdid jay f trig.",
+      "skip": "Fowwet",
+      "spaces": "L'email ma fihch espace.",
+      "taken": "Had email deja mkhdmin bih 3 comptes. Khdem b chi wa7ed akhor.",
+      "title": "Akhbar dyal serveur b email",
+      "tooLong": "Had email twil bzzaf.",
+      "wrongCode": "Code ghalet, b9aw lik %d dyal lmo7awalat."
+    },
+    "language": {
+      "setTo": "Lugha t7ettat %s."
+    },
+    "login": {
+      "alreadyOnline": "Had l compte deja dakhel",
+      "inactive": "Compte machi actif",
+      "leftWithoutLogin": "Khrej bla ma ydkhel",
+      "leftWithoutRegistering": "Khrej bla ma ytsejjel",
+      "loadFailed": "Fchel tchargi l compte",
+      "logInFirst": "Dkhel lewwel.",
+      "needLogin": " >  Khassek tkoun dakhel l compte dyalek bach tsta3mel had l commande"
+    },
+    "mail": {
+      "body": "Salam %s,\n\nCode dyal confirmation dyalek f Scavenge & Survive howa:\n\n    %s\n\nKtebo f dialog f l3eba. Sali7 l 15 d9i9a.\n\nIla ma tlebtihch, ma t3tich lih bal.\n\nScavenge & Survive",
+      "subject": "Code dyal confirmation dyal Scavenge & Survive: %s"
+    },
+    "password": {
+      "changeFailed": " >  W9e3 chi mochkil! 3afak twasel m3a chi admin",
+      "changed": " >  Mot de passe tbeddel b naja7 l #33CCFF%s#FFFF00!",
+      "lengthRule": " >  Mot de passe khasso ykoun bin 4 w 32 7arf.",
+      "noMatch": " >  Mot de passe li ktebti ma kaytchabehch m3a mot de passe dyalek daba.",
+      "usage": "Isti3mal: /changepass [password l9dim] [password jdid]"
+    },
+    "prompt": {
+      "loginBody": "#FFFFFFMer7ba bik mn jdid %s#FFFFFF, dkhel l compte dyalek lta7t!\n\n#FFFF00Stmte3 b wa9tek :)",
+      "loginTitle": "Dkhel l compte dyalek",
+      "registerBody": "#FFFFFFSalam %s#FFFFFF, bayn jdid hna!\nSawb compte b ktaba dyal #33CCFFpassword#FFFFFF lta7t:",
+      "registerTitle": "Sawb compte jdid",
+      "rulesLine": "#008080Khod chwiya dyal lwe9t tchouf #33CCFF/rules #008080w #33CCFF/help #0080809bel ma tbda tl3eb.",
+      "tipFight": "Khassek tt9atel bach t3ich f l2erd lkhawya dyal nihayat l3alam.",
+      "tipGroup": "Ghadi tkoun 3endek forsa kbar m3a groupe, walakin 3ndak m3a mn kat9 fih.",
+      "tipSupplies": "Lmouna katl9aha mfer9a f kolla blasa, walakin sla7 9lil.",
+      "tipUnarmed": "Ma tdrebch players li ma 3endhomch sla7, kaykhafo dghya walakin ghadi yrej3o, w b3adad kbar...",
+      "welcomeTitle": "Mer7ba bik f serveur",
+      "wrongPassword": "Password ghalet! %d mn 5 dyal lmo7awalat"
+    },
+    "tooltip": {
+      "disabled": " >  Tooltips tsddo",
+      "enabled": " >  Tooltips tch3lo"
+    },
+    "whitelist": {
+      "active": " >  Whitelist khdama.",
+      "autoDeactivated": "Auto-whitelist: Tw9ef l whitelist.",
+      "notListed": " >  Ntaya machi f whitelist."
+    }
+  },
+  "building": {
+    "progress": {
+      "building": "Kanbni %s",
+      "modifying": "Kanbeddel %s",
+      "removing": "Kan7eyyed %s"
+    },
+    "tweak": {
+      "down": "Louta",
+      "editLabel": "Beddel: [LALT]",
+      "moveLabel": "7errek",
+      "tipDefence": "Lflech kaybyen l9eddam w jwaneb li d3af\nB3ed mn l7aja bach t7errekha\nBrek [LALT] bach tban souris\nKliki 3la Salina bach tkemmel",
+      "tipItem": "B3ed mn l7aja bach t7errekha\nBrek [LALT] bach tban souris\nKliki 3la Salina bach tkemmel",
+      "up": "Fo9"
+    }
+  },
+  "calibre": {
+    "12g": "Calibre 12",
+    "film": "Film",
+    "fuel": "Lisans",
+    "rpg": "RPG"
+  },
+  "character": {
+    "activity": {
+      "crouching": "M9erfed",
+      "driving": "Kaysou9",
+      "falling": "Kayti7",
+      "running": "Jri",
+      "sprinting": "Jri b zerba",
+      "swimming": "3oum",
+      "walking": "Mchi"
+    },
+    "body": {
+      "beaten": "Tdrab 7tta mat.",
+      "bleeding": "Mat b nnzif.",
+      "burned": "Ljetta kamla m7er9a w ka7la.",
+      "camera": "Ma3reftch kifach, 9tlatou camera.",
+      "chainsaw": "Ttraf f kolla blasa, ghaliban tdrab b tronconneuse f sder.",
+      "drowned": "Ghre9.",
+      "explosion": "Tdrab drba 9wiya f rasso b tfjira.",
+      "fall": "Ktar l3dam mherrsin, bayn tay7 mn blassa 3alya bzzaf.",
+      "goggles": "Ma3reftch kifach, 9tlouh lunettes.",
+      "injectedAir": "Raghwa f lfum w 3alama d ibra: dkhel lhwa.",
+      "knife": "3endo jrou7 sghar f sder, yemken b mos.",
+      "shot": "Mat b nnzif, ban bhal ila mn rsas.",
+      "sprayed": "Trchech b mada b daght 3ali w tkhne9.",
+      "starved": "Mat b jjou3.",
+      "sword": "Jroo7 kbar 3la sder w ras, bayna sif m7dd mzyan.",
+      "toxic": "Chfayef zr9in w riya m7ro9a: tneffsou gaz sam.",
+      "unknown": "Mat b sabab ma m3roufch."
+    },
+    "combat": {
+      "combatLogged": "%s khrej f wesst l3erka!"
+    },
+    "death": {
+      "playAgain": "L3eb 3awed",
+      "youAreDead": "MATITI!"
+    },
+    "drugs": {
+      "adrenaline": "Adrenaline",
+      "morphine": "Morphine"
+    },
+    "ground": {
+      "movedOnFoot": "Kenti m7bous, so7bnak l blassa 7alla 9rib.",
+      "movedWithVehicle": "Kenti m7bous, so7bnak nta w tomobiltek l blassa 7alla 9rib."
+    },
+    "hunger": {
+      "stomachGrowls": "Kerrek katgerger",
+      "weak": "Ntaya m3ya mn ljo3"
+    },
+    "medical": {
+      "bleedReduced": "Nnzif n9es men %f l %f",
+      "infected": "Jer7ek t3effen!",
+      "taken": "Khditi %s",
+      "wornOff": "Mcha ta2tir dyal %s",
+      "woundsHealed": "Tdawaw %d jroo7"
+    },
+    "pills": {
+      "antibiotics": "Antibiotiques",
+      "lsd": "LSD",
+      "painkiller": "Dwa dyal Lwje3"
+    },
+    "poses": {
+      "aimShoutHelp": " >  Isti3mal: /aimshout [text] - Kat7et jomla dyalek tsiftha mlli tbrek 3la AIM w LOOK BEHIND f nefs lwe9t.",
+      "aimShoutSet": " >  AimShout tsetta l '%s'",
+      "handsUp": "Yeddik l fo9. Dir crouch bach thbbethom."
+    },
+    "skill": {
+      "adequate": "Kafi",
+      "experienced": "Mjerreb",
+      "intermediate": "Mtwesset",
+      "master": "Mo3allem",
+      "novice": "Mobtadi2"
+    },
+    "thirst": {
+      "mouthDry": "Fommek nashef",
+      "needWater": "Khassek lma daba"
+    },
+    "travel": {
+      "activity": "Nachat",
+      "climbs": "Tsalqat",
+      "distance": "Lmsafa",
+      "jumps": "Ngizat",
+      "ladders": "Slalem",
+      "sessionHeader": "L7araka f had session (katrja3 l zero mlli tdkhol)",
+      "title": "Arqam dyal l7araka"
+    }
+  },
+  "chat": {
+    "args": {
+      "action": "الحركة",
+      "actionAbout": "شنو كتدير، مثلا كيسلّم بيدو",
+      "frequency": "التردد",
+      "frequencyAbout": "من 87.5 حتى لـ 108.0. اللعابة اللي ف نفس التردد كيسمعوك.",
+      "globalAbout": "شنو بغيتي تقول. خلّيه خاوي باش تبدّل للشات العام",
+      "localAbout": "شنو بغيتي تقول. خلّيه خاوي باش تبدّل للشات المحلي",
+      "message": "ميساج",
+      "newPassword": "الموط دو پاس الجديد",
+      "newPasswordAbout": "الموط دو پاس اللي بغيتي تستعمل من دابا، بلا مسافات",
+      "oldPassword": "الموط دو پاس الحالي",
+      "oldPasswordAbout": "الموط دو پاس اللي كتستعمل دابا",
+      "radioAbout": "شنو بغيتي تقول. خلّيه خاوي باش تبدّل لشات الراديو",
+      "shout": "العيطة",
+      "shoutAbout": "حتى لـ 128 حرف فالشات المحلي",
+      "state": "الحالة",
+      "stateAbout": "شعّل ولا طفي الراديو. خلّيه خاوي باش تحلّ لوحة الراديو"
+    },
+    "commands": {
+      "admins": "بيّن الإدارة وشكون أونلاين",
+      "aimshout": "حدّد شنو كتعيّط ملي كتنشّن وكتشوف اللور",
+      "changepass": "بدّل الموط دو پاس ديالك",
+      "chatGlobal": "هضر مع كلشي",
+      "chatLocal": "هضر مع اللعابة اللي قراب ليك",
+      "chatRadio": "هضر فالراديو ديالك",
+      "chatinfo": "شرح كيفاش خدام الشات",
+      "craft": "صاوب باللي شاد ف يدك وباللي حداك",
+      "credits": "بيّن شكون صاوب اللعبة",
+      "dropall": "لوّح كلشي اللي هاز واستسلم",
+      "flipkick": "دير ضربة بالرجل مع سالتو",
+      "freq": "ضبط تردد الراديو ديالك",
+      "help": "حلّ شرجم المساعدة",
+      "lang": "beddel lugha dyalek",
+      "lay": "تمدّد ف بلاصتك",
+      "lock": "sedd wla 7ell tomobil li galss fiha",
+      "me": "ورّي للّعابة اللي حداك شنو كتدير",
+      "motd": "بيّن ميساج اليوم",
+      "mstats": "بيّن شحال من مسافة قطعتي",
+      "pos": "بيّن فين نتا",
+      "quiet": "خبّي ولا بيّن الشات العام",
+      "radio": "7ell radio",
+      "recipes": "ga3 lwasafat dyal sna3a",
+      "rules": "بيّن القوانين",
+      "tooltips": "شعّل ولا طفي النصائح",
+      "tutorial": "خرج من التوتوريال",
+      "welcome": "بيّن شرجم الترحيب مرة أخرى"
+    },
+    "credits": {
+      "bosnianTranslation": "Tarjama Bosniya/Croatiya/Serbiya",
+      "contribution": "Mosahama",
+      "contributor": "Mosahim",
+      "czechTranslation": "Tarjama Chikiya",
+      "frenchTranslation": "Tarjama Fransawiya",
+      "indonesianTranslation": "Tarjama Indonisiya",
+      "intro": "Scavenge and Survive sawbo Southclaws (www.southcla.ws) w nqlo l MTA:SA VIRUXE, m3a had nnas li 3awnou:",
+      "romanianTranslation": "Tarjama roumaniya",
+      "russianTranslation": "Tarjama rousiya",
+      "spanishTranslation": "Tarjama sbanyoliya",
+      "thanksCode": "Bzzaf dyal code nafe3, bibliotheques w hadra",
+      "thanksFishing": "Siyada, Chjer w bzzaf dyal tsli7at dyal bugs",
+      "thanksPort": "Port l MTA:SA, khedma 3la anti-cheat",
+      "thanksWater": "Code a7sen bach ykchef lma"
+    },
+    "help": {
+      "actionHeader": "Chnou kaydir",
+      "aliveBandage": "Bach t7bes nzif: chedd pansement w chedd {interact} 4 tawani.",
+      "aliveBleed": "Tdrebti b sla7 wla b mos? Rak katnzef w se77a dyalek kat9ess kol tanya.",
+      "aliveDrink": "Mlli lbar zr9 yn9es, chreb. Chedd lmchroub w chedd {interact} bach tchreb chwiya b chwiya.",
+      "aliveEat": "Mlli lbar lkhder yn9es, kol. Chedd lmakla w brek {interact}.",
+      "aliveInventory": "Brek {inventory} bach t7ell inventaire dyalek. 3la lisr kaywerrik jrou7, nzif w lmrd dyalek.",
+      "aliveLowBars": "Ila jjo3 wla l3tech nzel ta7t 20, se77a dyalek katbda tn9es.",
+      "aliveRaw": "L7em khder w l7out khder kaymerdouk. Tybhom 3la 3afya lewwel.",
+      "aliveTitle": "B9a 7ay",
+      "aliveWarn": "Dir pansement daghya. Nzif sghir sahel twe9fo. Nzif kbir kay9tlek.",
+      "back": "< Rje3",
+      "carsBonnet": "Batterie wla moteur: w9ef 9oddam tomobil, yeddik khawyin, w brek {enginebay} bach t7ell capot.",
+      "carsCondition": "Ktar tomobilat li ghadi tl9a m3ttlin, fihom chwiya dyal lisans wla msdoudin.",
+      "carsEngine": "Lmoteur khasso lisans w batterie.",
+      "carsEnter": "Tle3 b {interact}. Mn ba3d chedd {putaway} bach tdemarri lmoteur.",
+      "carsFuel": "Ma kaynch lisans? 3ammer Bidon dyal Lisans f pompe dyal station, mn ba3d khwih mn jnb tomobil.",
+      "carsLock": "Sedd lbibane mn ldakhel b /lock 9bel ma tkhrej mn tomobil.",
+      "carsRepair": "Bach tsl7: 7ell capot, chedd outil 9oddam tomobil w brek {enginebay}. Tomobilat m3ttlin bzzaf khasshom Cle lewwel.",
+      "carsTitle": "Tomobilat",
+      "carsTrunk": "Mn lor dyal tomobil, brek {interact} bach t7ell coffre. T9der tkhbbi fih l7wayej.",
+      "carsWarn": "Tomobil li ma sta3melha 7tta wa7ed 3 iyyam katghber, m3a kolchi li f coffre dyalha.",
+      "cmdBug": "bellegh 3la bug, tebbe3 les rapports dyalek",
+      "cmdChatModes": "hder m3a li 9rab, m3a kolchi, wla f radio",
+      "cmdReport": "bellegh 3la player l staff",
+      "commandsTitle": "Commandes",
+      "craftCombine": "Jme3: chedd 7aja wa7da, 7ell inventaire, khtar l7aja lokhra w khtar Jme3.",
+      "craftGround": "Bni f l2erd: lo7 l9ita3 f l2erd, chedd l'outil f yeddek w chedd {interact} 7dahom.",
+      "craftMake": "T9der tsne3 7wayej jdad mn l7wayej li 3endek.",
+      "craftRecipes": "Kteb /recipes bach tchouf ga3 lwasafat.",
+      "craftTip": "Kol wasfa f /recipes katgoul lik ina outil khassek.",
+      "craftTitle": "Sna3a",
+      "craftWorkbench": "Etabli: 7ett l9ita3 f Etabli, chedd l'outil w chedd {interact} 7dah.",
+      "deathFinal": "Ila wslat se77a l 0, chakhsiya dyalek katmout w ma katrje3ch.",
+      "deathLoot": "Kolchi li kan m3ak kayti7 7da ljetta dyalek. Ay wa7ed y9der yakhdo, 7tta li 9tlek.",
+      "deathQuit": "Ila khrejti mn l3ba f wesst l3erka, 7tta hadi kat9tlek.",
+      "deathRespawn": "Katbda mn jdid f chi plage w ma 3endek 7tta 7aja ta9riban.",
+      "deathTip": "Khbbi a7sen l7wayej dyalek f Khayma wla tomobil msdouda 9bel ma tkhatar.",
+      "deathTitle": "Lmout",
+      "footer": "Scavenge and Survive dyal Southclaws, nqlo l MTA:SA VIRUXE.",
+      "hint": "Kteb /help f ay we9t bach t7ell had lfenetre 3awed.",
+      "hold": "Chedd %s",
+      "itemsBag": "9elleb 3la sac! Chedo w brek {putaway} bach tlbso. Sac kayhezz kter bzzaf.",
+      "itemsBig": "L7wayej kbar kayakhdo blayes kter. L7wayej kbar bzzaf kaythezzo ghir f yeddik.",
+      "itemsChoose": "F inventaire, khtar chi 7aja bach tchouf chnou t9der dir biha.",
+      "itemsGround": "Cartons w sacs li f l2erd: brek {interact} merra bach tchouf chnou fihom, chedd {interact} bach thezzhom.",
+      "itemsHands": "Katchedd ghir 7aja wa7da f yeddik f nfs lwe9t.",
+      "itemsPockets": "Brek {putaway} bach tdkhlha f jyoubek. Jyoubek fihom 6 blayes.",
+      "itemsSee": "Brek {inventory} bach tchouf kolchi li m3ak w li labes.",
+      "itemsTip": "Awwel sac howa a7sen 7aja t9der tl9aha. 9elleb 3la wa7ed lewwel.",
+      "itemsTitle": "L7wayej w sacs",
+      "keyCarEngine": "F tomobil: chedo bach tdemarri lmoteur",
+      "keyCarLights": "F tomobil: ch3el w tfi dwaw",
+      "keyCarRadio": "F tomobil: radio",
+      "keyChat": "Hder f chat",
+      "keyDropitem": "Lo7 dakchi li f yeddek, wla 3tih l player li 7dak",
+      "keyEngine": "3end lmoteur dyal tomobil: 7ell capot, rekkeb l9ta3, sl7",
+      "keyHeader": "Touche",
+      "keyInteract": "Hezz, sta3mel, kol, 7ell",
+      "keyInteractHold": "Hezz sac wla carton (brka wa7da kat7ello)",
+      "keyInventory": "7ell w sedd inventaire dyalek",
+      "keyPutaway": "Khbbi dakchi li f yeddek, lbes sac",
+      "keyReload": "3ammer sla7 dyalek",
+      "keysTip": "Ma 3reftich chnou kaydir chi touche? Chouf touches sofer lfo9 3la limen dyal ecran. Kaywerriwk chnou kaydir kol touche daba.",
+      "keysTitle": "Touches",
+      "next": "Zid >",
+      "startBars": "Lfo9 3la limen dyal ecran: lbar l7mer howa se77a dyalek, lbar zr9 howa l3tech, lbar lkhder howa jjo3.",
+      "startDie": "Ila mtti, katkhser kolchi li m3ak w katbda mn jdid bla walo.",
+      "startFind": "9elleb 3la dakchi li khassek bach tb9a 7ay: makla, mchroubat, sac, outils w sla7.",
+      "startIntro": "Hadi l3ba dyal survie. 3endek 7ya wa7da.",
+      "startPickup": "9errb l chi 7aja w brek {interact} bach thezzha.",
+      "startPlayers": "Players lokhrin y9dro y3awnouk wla y9tlouk. 3ndak m3a mn kat9 fih.",
+      "startSearch": "9elleb f dyour, jrayen, 7wanet w tomobilat. L7wayej li f l2erd smiyathom katban sofra.",
+      "startTip": "Kliki 3la boutons li 3la lisr, wla brek Zid, bach t9ra lba9i. Katakhod ghir d9i9a.",
+      "startTitle": "Bda hna",
+      "talkAdmins": "Khassek chi wa7ed y3awnek? /admins kaywerrik staff.",
+      "talkBug": "L9iti bug? W9ef f lblasa fin kayw9e3 w kteb /bug.",
+      "talkChannels": "/l kat7der m3a players li 9rab lik, /g m3a kolchi, /r f radio dyalek.",
+      "talkPress": "Brek {chat} bach thder.",
+      "talkReport": "Chi wa7ed kaycheati wla kaykhrej 3la lqawanin? /report <smiya> kaygoul l staff.",
+      "talkRules": "/rules kaywerrik lqawanin. 9rahom: ila khrejti 3lihom ghadi tbanna.",
+      "talkTip": "Kon drif m3a players jdad. Kolchi kan jdid chi nhar.",
+      "talkTitle": "Chat w mosa3ada",
+      "tipLabel": "NASI7A",
+      "title": "Mosa3ada",
+      "warnLabel": "3NDAK",
+      "weaponsAmmo": "Kol sla7 kayakhod no3 wa7ed dyal rsas.",
+      "weaponsHolster": "Brek {putaway} bach tdkhel sla7 f lghmed. Brekha 3awed w yeddik khawyin bach tkhrjo.",
+      "weaponsLoad": "Bach t3ammer sla7: chedo, w9ef 3la rsas dyalo li f l2erd w brek {interact}.",
+      "weaponsMelee": "Mwas, bats w sla7 dyal yed lakhor ma khasshomch rsas.",
+      "weaponsReload": "Brek {reloadweapon} bach t3ammer. Chedd {dropitem} bach tkhrej rsas.",
+      "weaponsTitle": "Sla7",
+      "weaponsWarn": "Tir kaydir sda3 kbir. Players lokhrin kaysem3oh w kayjiw ychoufo."
+    },
+    "info": {
+      "chatText": "#FFFF00Ma3lomat 3la chat:\n\n\n#FFFFFFChat m9soum l 3 anwa3: Global, Local w Radio.\n\n\t#33AA33Global chat (/G) kolchi kaychoufo, t9der tsddo b #FFFFFF/quiet\n\n\t#33CCFFLocal chat (/L) kayban ghir f 40m 7da li sifto.\n\n\t#FFAA00Radio chat (/R) kaytsifet 3la frequences m7ddin, mzyan l chat khass wla dyal clan.\n\n\n#FFFFFFT9der tkteb lcommande bo7dha bach tbeddel l had lmode\nWla ktebha w mn b3d chi text bach tsift message l dak chat.\n\nIla kenti kathder m3a chi wa7ed 7dak, #FFFF00STA3MEL LOCAL WLA RADIO!\n#FFFFFFIla sifti chat ma 3ndo 3la9a f global, ghadi tmuta.",
+      "chatTitle": "Chat",
+      "commandsText": "\t#E85454/rules - l9awanin dyal server\n\n\t#33AA33/admins - staff dyal server\n\n\t#FFFF00/motd - chouf message dyal nhar\n\n\t#FFFF00/credits - nass wa3rin\n\n\t#33CCFF/chatinfo - ma3lomat 3la chat\n\n\t#FFAA00/restartinfo - ma3lomat 3la restart dyal server/7ifd l7wayej\n\n\t#FFFF00/tooltips - che33el w tfi tooltips dyal lmosa3ada\n\n\t#A52A2A/dropall - lo7 ga3 l7wayej dyalek w sellem rasek\n\n\t#00FD4D/changepass - beddel password dyalek\n\n\n#FFFFFFScript dyal server mcodi w mmlouk l #33AA33Southclaws #FFFFFF(south@cla.ws) kol l7o9o9 m7fouda.",
+      "creditsTitle": "Credits",
+      "generalTitle": "Ma3lomat 3amma",
+      "motdTitle": "Message dyal nhar",
+      "rulesTitle": "Lqawanin"
+    },
+    "language": {
+      "arabic": "العربية",
+      "bosnian": "البوسنية",
+      "brazilianPortuguese": "البرتغالية البرازيلية",
+      "chinese": "الصينية",
+      "czech": "التشيكية",
+      "dutch": "الهولندية",
+      "english": "الإنجليزية",
+      "french": "الفرنسية",
+      "german": "الألمانية",
+      "indonesian": "الإندونيسية",
+      "italian": "الإيطالية",
+      "latvian": "اللاتفية",
+      "moroccanArabic": "الدارجة المغربية",
+      "polish": "البولونية",
+      "portuguese": "البرتغالية",
+      "romanian": "الرومانية",
+      "russian": "الروسية",
+      "serbian": "الصربية",
+      "spanish": "الإسبانية",
+      "turkish": "التركية",
+      "ukrainian": "الأوكرانية"
+    },
+    "list": {
+      "command": "Commande",
+      "description": "Wasf",
+      "empty": "Mazal walo.",
+      "rank": "Rotba"
+    },
+    "mode": {
+      "everyone": "كلشي",
+      "everyoneHint": "هضر مع كلشي",
+      "metres": "%d m",
+      "near": "قريب",
+      "nearHint": "هضر مع اللعابة اللي قراب ليك",
+      "radioHint": "هضر فالراديو",
+      "staffHint": "هضر مع الإدارة"
+    },
+    "page": {
+      "optional": "اختياري",
+      "tab": "Tab"
+    },
+    "radio": {
+      "adminOn": " >  Chat dyal admin tkhdem.",
+      "frequencyOn": " >  Ch3elti radio dyalek 3la frequence %.2f.",
+      "globalOn": " >  Ch3elti radio dyalek 3la frequence l3ama.",
+      "off": " >  Tfiti radio dyalek, chat ma kaytbe3tch.",
+      "receiverOff": " >  Tfiti recepteur l3am dyal radio, ma ghadi tchouf 7ta chat l3am.",
+      "receiverOn": " >  Ch3elti recepteur l3am dyal radio, daba ghadi tchouf ga3 chat l3am."
+    },
+    "say": {
+      "historyHeader": " >  #AAAAAAAkhir messages f chat global:",
+      "joined": " >  #B8B8B8%s#FFFFFF dkhel (%s)",
+      "mutedFlood": " >  Tsketti mn chat l3am l #FFAA0030 #E85454tanya 7it kat3emmer chat (flood)",
+      "noMotd": "Ma kayn hta message dyal nhar.",
+      "noOneNearby": "7tta wa7ed 9rib ma chaf lmessage dyalek. /g <message> bach tehder m3a kolchi.",
+      "position": "Blasa: #33CCFF%.2f, %.2f, %.2f",
+      "unknownCommand": "الأمر /%s ما كاينش. /help كيشرح الأساسيات.",
+      "voiceMuted": "3endek mute: 7tta wa7ed ma kaysme3 sotek 7tta ysali lmute."
+    },
+    "staff": {
+      "empty": "Mazal ma kayn 7tta staff.",
+      "online": "connecte"
+    },
+    "tips": {
+      "antibiotics": "L7boub dyal Antibiotique kaychfi Infection Makla. Pansement Antiseptique wla Sac dyal Tbib kaychfi jer7 mt3fen.",
+      "bleeding": "Mlli katnzef, se77a dyalek ma katrj3ch. Inventaire dyalek kaywerrik ch7al katnzef b sor3a.",
+      "bothHands": "Caisses, rwayed w panneaux khassom jouj yeddin. Ma kaydkhlouch f sac abadan.",
+      "bug": "L9iti bug? W9ef f lblasa fin kayw9e3 w kteb /bug: lblasa dyalek katmchi m3a rapport.",
+      "campfire": "Dir 3afya mn 3 dyal Khachbat w che3lha b Brika. Katbqa ch3ala 10 dqayeq, 2 f chta.",
+      "carEngine": "F tomobil, chedd {putaway} bach tdemarri lmoteur. Brka wa7da kat dowwer ghir sarout.",
+      "carLights": "Tfi dwaw ({dropitem}) mlli katparki: m3a lmoteur mtfi kaykhwiw lbatterie b 12% al sa3a.",
+      "carLock": "/lock ma kaymne3ch tomobil mparkya mn annha tghber. Chi 9fel khass kaymne3ha: Kit Serrurier wla 9fel w Snsla.",
+      "carMoved": "Tomobil li t7errket mn blasstha w ma tsta3mlat 3 iyyam katghber m3a coffre. Sta3melha bach tb9a.",
+      "carStart": "Tomobil katdemarri ghir ila fiha lisans, batterie 10% ola ktar w se77a fo9 300.",
+      "channels": "/l kat7der m3a players li 9rab lik, /g m3a kolchi, /r f radio dyalek. /quiet kaykhbbi chat global.",
+      "defences": "Bni difa3at b Mterqa. Ghir Pied de Biche li kay7iydhom, w ghir mn dakhel.",
+      "dirtyBandage": "Pansement Mwessekh imken y3effen jer7. Pansement Antiseptique ma kay3effen abadan.",
+      "drawGun": "Yeddik khawyin? Brek {putaway} bach tkhrej sla7 mn lghmed.",
+      "giveItem": "7da chi player, brek {dropitem} bach t3tih dakchi li f yeddek.",
+      "holdBag": "Chedd {interact} 3la sac wla carton bach thezzo m3a kolchi li fih. Brka wa7da kat7ello.",
+      "keypad": "Rekkeb Moteur f difa3, mn ba3d Clavier. Ma tb9ach b code 0000!",
+      "language": "Beddel lugha f ay we9t b /lang. Chat dyal players khrin kaytterjem lik 7ta howa.",
+      "loot": "L7wayej ma kayban 7ta 7aja f 150 m mn chi player. Blasa li t9elbat kat3ammer mn jdid mn b3d 3 l 9 sa3at.",
+      "newHere": "Jdid hna? Kteb /help: kaychra7 lik l'asasiyat f chwiya dyal dqayeq.",
+      "oneLife": "3endek 7ya wa7da. Mlli tmout, dakchi li m3ak kayb9a 7da ljetta dyalek w katbda mn jdid bla walo.",
+      "petrol": "3emmer Bidon dyal Lisans (20 L) f pompe. Kol marra kat sebb 7ta 10 L f tomobil.",
+      "quitHurt": "Ila khrejti mn l3ba f 30 tanya mn mlli tdrebti mn chi player, kat9tlek.",
+      "radio": "Dwwer radio dyalek b /freq (87.5 l 108.0). Players f nefss lfrequence kaysm3ouk b /r.",
+      "raiseHands": "Jri + crouch kayrf3o yeddik. /dropall kayloh kolchi li m3ak w katstaslem.",
+      "rawFood": "L7em khder w l7out khder kaymerdouk. Tybhom 3la 3afya (60 s) wla 3la BBQ (30 s).",
+      "recipes": "Kteb /recipes bach tchouf ga3 lwasafat w loutil li khass kol wa7da.",
+      "report": "Chi wa7ed kaykhrej 3la lqawanin? /report <name> kaygoul l staff.",
+      "salty": "Makla mel7a katkhellik 3tchan, w lma dyal lb7er kat3tchek kter. Matchrbhch.",
+      "slots": "Jyoubek fihom 6 blayes. Sac kayzid mn 7 (Sac Sghir) l 19 (Sac a Dos dyal Safar). 9elleb 3la wa7ed lewwel!",
+      "supplyDrop": "Mouna nazla kat3lan f chat, m3a blasa fin ghatnzel. Wsel qbel!",
+      "tooltips": "Ma bghitich had tips? /tooltips kaytfihom, w kaych3elhom 3awed.",
+      "wounds": "Jrou7 ma kaybraw ghir b rassohom. Trousse dyal Dwa wla Sac dyal Tbib kay7iydohom."
+    }
+  },
+  "cinema": {
+    "list": {
+      "filmDuration": "%s, %d min",
+      "title": "Projecteur"
+    },
+    "menu": {
+      "stop": "W9ef projecteur",
+      "useProjector": "Sta3mel projecteur"
+    },
+    "msg": {
+      "noPower": "Projecteur ma fih tri9"
+    }
+  },
+  "common": {
+    "action": {
+      "accessMachine": "Dkhel l machine",
+      "activate": "Activi",
+      "cancel": "Lghi",
+      "editSign": "Beddel lpanneau",
+      "inspectPlantPot": "Chouf Pot dyal Nbata",
+      "interact": "Tfa3el",
+      "investigate": "Fettech",
+      "openStash": "7ell lkhabya",
+      "openSupplyCrate": "7ell caisse dyal lmouna",
+      "openWeaponCache": "7ell mkhba dyal sla7",
+      "pickUp": "Hezz",
+      "startGenerator": "Che3el Groupe",
+      "stopGenerator": "Tfi Groupe",
+      "takeTorch": "Hezz chalumeau",
+      "use": "Sta3mel",
+      "wear": "Lbes"
+    },
+    "battery": {
+      "alreadyIn": "Fih batterie deja",
+      "flat": "Had Batterie dyal Outil khawya",
+      "installed": "Batterie dyal Outil tterkbat: %d%%",
+      "none": "Ma fih hta batterie",
+      "takenOut": "Batterie dyal Outil tteh9at: %d%%"
+    },
+    "bay": {
+      "takeOutBattery": "Khrej lbatterie",
+      "takeOutStarter": "Khrej demarreur"
+    },
+    "bomb": {
+      "proximityPrimed": " >  Mine b Capteur wajda"
+    },
+    "box": {
+      "pockets": "Jyoub"
+    },
+    "category": {
+      "construction": "Bni"
+    },
+    "drugs": {
+      "air": "Hwa",
+      "antibiotic": "Antibiotique",
+      "heroin": "Heroine",
+      "painkill": "Tskin lwje3"
+    },
+    "dumpster": {
+      "open": "7ell poubelle"
+    },
+    "help": {
+      "close": "Sedd"
+    },
+    "inventory": {
+      "bag": "Sac",
+      "batteryLevel": "Batterie %d%%",
+      "drop": "Lo7"
+    },
+    "kind": {
+      "vehicle": "Tomobil"
+    },
+    "label": {
+      "battery": "batterie"
+    },
+    "list": {
+      "name": "Smiya",
+      "status": "L7ala"
+    },
+    "lock": {
+      "locked": "M9foul",
+      "noKey": "Bla sarout"
+    },
+    "mode": {
+      "radio": "Radio",
+      "staff": "Staff"
+    },
+    "part": {
+      "trunk": "Coffre"
+    },
+    "prompt": {
+      "accept": "9bel",
+      "leave": "Khrej"
+    },
+    "state": {
+      "knockedOut": "Tghma 3lih"
+    },
+    "step": {
+      "twistWires": "Lwi lkhyout bach tdemarri"
+    },
+    "tips": {
+      "tooltipsFooter": "Kteb /tooltips bach tch3el/ttfi had lmessages"
+    },
+    "travel": {
+      "time": "Lwe9t"
+    },
+    "tweak": {
+      "done": "Salina"
+    },
+    "vehicle": {
+      "untieRope": "7ell l7bel"
+    },
+    "weapon": {
+      "putAway": "Khbbi",
+      "reload": "3ammer"
+    },
+    "weld": {
+      "attachBlocksDoor": "Ghadi tsedd lbab",
+      "attachClash": "Ghadi tdreb f difa3 akhor",
+      "attachDoorOnly": "Lbab kayterkeb ghir f lbab dyal remorque",
+      "attachMiss": "Wejjeh 3la remorque",
+      "attachNotMetal": "Ghir difa3at dyal l7did li kaytsoudaw"
+    }
+  },
+  "crafting": {
+    "category": {
+      "all": "Kolchi",
+      "combine": "Combinaison",
+      "cooking": "Kantayeb",
+      "gathering": "Kanjme3",
+      "machines": "Machines",
+      "workbench": "Etabli"
+    },
+    "craft": {
+      "needWorkbench": "Khassek Etabli bach tjme3 hadou"
+    },
+    "note": {
+      "takeDownAgain": "Ymken t7iydo mn b3d b %s."
+    },
+    "progress": {
+      "constructing": "Kanbni %s",
+      "crafting": "Kansne3 %s",
+      "deconstructing": "Kanfekk %s"
+    },
+    "step": {
+      "antennaMast": "7ettha f 6 metro mn Poste Radio w lposte ghadi ywsel b3ed b nouss ktar.",
+      "benchCombine": "Wla 7ett ghir l7wayej li lfo9 f Etabli, w %s f yeddek, chedd [F] 3lih taqriban %d tanya; dakchi li tsna3 kayb9a fo9 Etabli.",
+      "benchF": "W9ef 7da Etabli w chedd [F] taqriban %d tanya.",
+      "combine": "Equipi %s, men b3d khtar Jme3 3la %s f inventaire dyalek.",
+      "drop": "Lo7 l7wayej li lfo9 f l2erd, 9rab l ba3dhom.",
+      "fillBench": "7ett ghir l7wayej li lfo9 f Etabli.",
+      "findBench": "9elleb 3la Etabli, wla bnih (chouf Bni).",
+      "hold": "Chedd %s.",
+      "holdF": "W9ef 7dahom w chedd [F] taqriban %d tanya.",
+      "lockCodeFirst": "L cadenas khasso ykoun m7lol. 7et fih 9bel code ghadi tfekro: l 9fel kaysedd moto wla tomobil bla bibane, w ghir dak l code li kay7elo.",
+      "lockKeyFirst": "L cadenas khasso sarout dyalo lwel. L 9fel kaysedd moto wla tomobil bla bibane, w sarout dyal l cadenas howa li kay7elo.",
+      "padlockKey": "Kay3ti l cadenas 9fel jdid w kay3tik sarout dyalo, f inventaire dyalek wla f Etabli. L kit kayb9a 3endek; sarout l9dim ma b9ach kaydkhol.",
+      "radioSet": "Kaykhdem b Groupe fih lisans f 8 metro wla f bni fih tri9. Juj jihat, kaywsel b3ed mn ay radio katthezz; f mode Idha3a sotek w lmessages dyal radio kaywslo l kolchi li mreggel 3lih."
+    },
+    "window": {
+      "hint": "Click 3la chi 7aja 3andha recette dyalha bach tchouf kifach katsne3.",
+      "kept": "katb9a",
+      "missingCount": "Na9sek %d men %d.",
+      "need": "Khassek:",
+      "none": "Hta recette ma kat9ad.",
+      "place": "blassa",
+      "ready": "3andek kolchi li khass.",
+      "search": "9elleb:",
+      "steps": "Kifach tsne3o:",
+      "title": "Wasafat",
+      "tool": "ala"
+    }
+  },
+  "dumpsters": {
+    "dumpster": {
+      "title": "Poubelle Kbira"
+    }
+  },
+  "explosives": {
+    "bomb": {
+      "armed": "Mcharja",
+      "arming": "Kantcharjiw...",
+      "disarmed": "Lmotafajirat t7bsat"
+    },
+    "radio": {
+      "phonesSynced": " >  Portablat tsynchronisaw, sta3mel portable bach tfja7ha.",
+      "triggered": "Frge3ti motafajirat b telecommande"
+    }
+  },
+  "hud": {
+    "action": {
+      "activateDoor": "Activi lbab",
+      "activateGate": "Activi portail",
+      "attachHere": "Rekkeb hna",
+      "attachTrailer": "Rekkeb f remorque",
+      "castLine": "Lo7 sannara",
+      "changeGogglesBattery": "Beddel batterie dyal nwader",
+      "chooseAction": "Khtar chi action",
+      "climbDownLadder": "Hbet mn sellum",
+      "climbLadder": "Tle3 f sellum",
+      "climbUpLadder": "Tle3 l fo9 f sellum",
+      "closeDoor": "Sedd lbab",
+      "closeTrunk": "Sedd lcoffre",
+      "cook": "Tayeb",
+      "deconstruct": "Fekk",
+      "doorLocked": "Lbab t9fel",
+      "drink": "Chreb",
+      "dropItem": "Lo7 l7aja",
+      "eat": "Kol",
+      "enter": "Dkhel",
+      "fitFilter": "Rekkeb filtre",
+      "flashlightOff": "Tfi l-pil",
+      "flashlightOn": "Che3el l-pil",
+      "giveItem": "3ti l7aja",
+      "goInside": "Dkhel l dakhel",
+      "gogglesOff": "Nwader mtfiyin",
+      "gogglesOn": "Nwader ch3lin",
+      "grabZipline": "9bed zipline",
+      "grindPanelOff": "9te3 panneau b Disqueuse",
+      "herpDerp": "Herp-a-derp",
+      "hitchTrailer": "Rbet remorque",
+      "holdGogglesOff": "(Chedd) Tfi nwader",
+      "holdGogglesOn": "(Chedd) Che3el nwader",
+      "holdLabel": "(Chedd) %s",
+      "holdMachineMenu": "(Chedd) Menu dyal machine",
+      "holdOpenRadio": "(Chedd) 7el radio",
+      "holdPickUp": "(Chedd) Hezz",
+      "holdPickUpWelder": "(Chedd) Hezz Poste Soudure",
+      "holdRefuel": "(Chedd) 3ammer lisans",
+      "hookUpWelder": "Rbet m3a Poste Soudure",
+      "installBodyPart": "Rekkeb piece dyal carrosserie",
+      "letGo": "Tle9",
+      "locatePhone": "9elleb 3la Portable",
+      "open": "7ell",
+      "openDoor": "7ell lbab",
+      "openGlovebox": "7ell Boite a Gants",
+      "openInventory": "7ell inventaire",
+      "openRadio": "7ell radio",
+      "openSatchel": "7ell sacoche",
+      "openTrunk": "7ell lcoffre",
+      "placeShield": "7ett lbouclier",
+      "putTorchBack": "Rjje3 chalumeau",
+      "readNote": "9ra lwerqa",
+      "removeBag": "7eyyed sac",
+      "removeHandcuffs": "7eyyed lmenotes",
+      "takePills": "Chreb l7boub",
+      "tapHandbrake": "(Dghta) Frayn lyed",
+      "toggleEngine": "Ch3el/Tfi lmoteur",
+      "toggleLights": "Ch3el/Tfi dwaw",
+      "toggleLocks": "Sedd/7ell sarout",
+      "unhitchTrailer": "Fekk remorque",
+      "unhookWelder": "Fekk mn Poste Soudure",
+      "useLift": "Sta3mel l'ascenseur",
+      "wearArmour": "Lbes gilet pare-balles",
+      "wearClothes": "Lbes l7wayej",
+      "wearGoggles": "Lbes nwader",
+      "weldPanel": "Soudi lpanneau"
+    },
+    "bay": {
+      "closeBonnet": "Sedd Capot",
+      "closeEngineCover": "Sedd lghta dyal lmoteur",
+      "engineActions": "Actions dyal lmoteur",
+      "fitBattery": "Rekkeb batterie",
+      "fitStarter": "Rekkeb demarreur",
+      "footerHelp": "Molette: khtar    Clic: 2akked    Escape: sedd",
+      "holdEngineMenu": "(Chedd) Menu dyal moteur",
+      "openBonnet": "7ell capot",
+      "openEngineCover": "7ell lghta dyal lmoteur"
+    },
+    "lock": {
+      "enterCombination": "Dkhel l code",
+      "forceLock": "Herres l9fel",
+      "forceTrunkLock": "Herres l9fel dyal lcoffre",
+      "holdCutKey": "(Chedd) Sne3 sarout",
+      "holdFitCombination": "(Chedd) Rekkeb 9fel b l code",
+      "holdTurnBarrel": "(Chedd) Dowwer barillet",
+      "pickLock": "7ell l9fel b lockpick",
+      "pickTrunkLock": "7ell l9fel dyal lcoffre b lockpick"
+    },
+    "part": {
+      "frontBumper": "Pare-choc 9eddami",
+      "holdRemove": "(Chedd) 7iyed %s",
+      "holdTighten": "(Chedd) Ziyyer %s",
+      "hood": "Capot",
+      "leftDoor": "Bab Liser",
+      "rearBumper": "Parechoc lor",
+      "rearLeftDoor": "Bab Liser lor",
+      "rearRightDoor": "Bab Limen lor",
+      "rightDoor": "Bab limen",
+      "tailgate": "Hayon"
+    },
+    "progress": {
+      "casting": "Kanlo7"
+    },
+    "skill": {
+      "endurance": "Ta7ammol",
+      "fishing": "Siyada",
+      "forestry": "Ghaba",
+      "hotwiring": "Kanwassel lkhyout",
+      "lockpicking": "Lockpicking",
+      "medical": "Tib",
+      "poisonResistance": "Mo9awama dyal Sem",
+      "repair": "Tsli7",
+      "strength": "Qowwa"
+    },
+    "status": {
+      "bleeding": "Kaytsal dem",
+      "breath": "Nefs",
+      "breathingGas": "Kat tneffes ghaz",
+      "food": "L makla",
+      "health": "Se77a",
+      "poison": "Ssem",
+      "protection": "L7maya",
+      "vest": "Gilet",
+      "water": "Lma"
+    },
+    "vehicle": {
+      "holdFitTowBar": "(Chedd) Rekkeb barre dial remorquage",
+      "holdHotwireOrForce": "(Chedd) Wassel lkhyout wla herres",
+      "holdPickIgnition": "(Chedd) 7ell lcontact b lockpick",
+      "holdTwistOrRewire": "(Chedd) Lwi lkhyout wla 3awed wasselhom",
+      "holdTwistWires": "(Chedd) Lwi lkhyout",
+      "hotwiredTip": "Lkhyout twesslo: chedd Y bach tlwi lkhyout",
+      "needsScrewdriver": "Khasso Tournevis",
+      "tieRopeHere": "Rbet l7bel hna",
+      "tieRopeToTowBar": "Rbet l7bel f barre dial remorquage"
+    },
+    "voice": {
+      "channelGlobal": "Global",
+      "channelLocal": "Local",
+      "nameYou": "%s (nta)",
+      "nobodyHears": "Hta wa7ed ma kaysm3ek [%s]",
+      "talking": "Kat tkellem [%s]",
+      "talkingListeners": "Kat tkellem [%s] - %d kaysm3ouk",
+      "talkingOneListener": "Kat tkellem [%s] - wa7ed kaysm3ek"
+    },
+    "weapon": {
+      "drawWeapon": "Jbed sla7",
+      "holdUnload": "(Chedd) Khwi",
+      "holsterWeapon": "Rje3 sla7"
+    }
+  },
+  "item": {
+    "AK47Rifle": {
+      "name": "AK-47",
+      "tip": "Brek [R] bach t3ammer, brek [Y] bach t7et sla7 f jnbek w chedd [N] bach t7iyed rsas"
+    },
+    "Accelerometer": {
+      "name": "Accelerometre",
+      "tip": "kaytsta3mel f sne3a"
+    },
+    "AdvancedKeypad": {
+      "name": "Clavier Avance",
+      "tip": "Brek [F] biha mn lor dyal difa3 mbni fih Moteur bach trddo bab b code"
+    },
+    "AmbulanceFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "AmbulanceFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "AmbulanceHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "AmbulanceHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "AmbulanceLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "AmbulanceLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "AmbulanceRearLeftDoorBad": {
+      "name": "Bab Liser Lorani dyal %s (Khayeb)"
+    },
+    "AmbulanceRearLeftDoorGood": {
+      "name": "Bab Liser Lorani dyal %s (Mzyan)"
+    },
+    "AmbulanceRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "AmbulanceRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "AmbulanceRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "AmbulanceRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "Ammo308": {
+      "kind": "FMJ",
+      "name": "Rsas .308",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "Ammo357": {
+      "kind": "FMJ",
+      "name": "Rsas .357",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "Ammo357Tracer": {
+      "kind": "Tracante",
+      "name": "Rsas .357",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "Ammo50": {
+      "kind": "Action Express",
+      "name": "Rsas .50",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "Ammo50BMG": {
+      "kind": "BMG",
+      "name": "Rsas .50",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "Ammo556": {
+      "kind": "FMJ",
+      "name": "Rsas 5.56",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "Ammo556HP": {
+      "kind": "Hollow Point",
+      "name": "Rsas 5.56",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "Ammo556Tracer": {
+      "kind": "Tracante",
+      "name": "Rsas 5.56",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "Ammo762": {
+      "kind": "FMJ",
+      "name": "Rsas 7.62",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "Ammo9mm": {
+      "kind": "Hollow Point",
+      "name": "Rsas 9mm",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "Ammo9mmFMJ": {
+      "kind": "FMJ",
+      "name": "Rsas 9mm",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "AmmoBuck": {
+      "kind": "N° 1",
+      "name": "Cartouches dyal Fusil a Pompe",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "AmmoFlechette": {
+      "kind": "Flechette",
+      "name": "Cartouches dyal Fusil a Pompe",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "AmmoHomeBuck": {
+      "kind": "Mbrikoli",
+      "name": "Cartouches dyal Fusil a Pompe",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "AmmoRocket": {
+      "kind": "RPG",
+      "name": "Roquettes",
+      "tip": "Brek [F] 3la had l7aja w nta 9abed sla7 wla bwat rsas khra bach t7awel rsas"
+    },
+    "AntennaMast": {
+      "name": "Poteau dyal Antenne",
+      "tip": "7ettha f 6 m mn Poste Radio w lposte ghadi ywsel b3ed b nouss ktar"
+    },
+    "AntiSepBandage": {
+      "name": "Pansement Antiseptique",
+      "tip": "Sta3mel hadi ila kan katsil mnek ddem, ma katkhallich ljer7 ytje3fen"
+    },
+    "AppleJuice": {
+      "name": "3assir Teffa7",
+      "tip": "Chedd [F] bach tchreb mnha"
+    },
+    "Armour": {
+      "name": "Dir3",
+      "tip": "Brek [F] bach tlbsha l 7imaya"
+    },
+    "AutoInjec": {
+      "name": "Injecteur",
+      "tip": "Kol naw3 dyal injecteur 3ndo ta2tir, chi mzyan w chi khayb, rd balek!"
+    },
+    "Backpack": {
+      "name": "Sac a Dos",
+      "tip": "Brek [Y] bach tlbes sac, brek [N] w yeddik khawyin bach t7iyed sac"
+    },
+    "Banana": {
+      "name": "Banane",
+      "tip": "Kol hadi bach tchb3"
+    },
+    "Bandage": {
+      "name": "Pansement Mwessekh",
+      "tip": "T9der t7bes ddem w tkhyet ljrou7 3lik wla 3la players khrin b hadi"
+    },
+    "BandanaBl": {
+      "name": "Bandana",
+      "tip": "Lbes hadi b [F]"
+    },
+    "BandanaGr": {
+      "name": "Bandana",
+      "tip": "Lbes hadi b [F]"
+    },
+    "BandanaPat": {
+      "name": "Bandana",
+      "tip": "Lbes hadi b [F]"
+    },
+    "BandanaWh": {
+      "name": "Bandana",
+      "tip": "Lbes hadi b [F]"
+    },
+    "Barbecue": {
+      "name": "BBQ",
+      "tip": "Kaytsta3mel bach ttyyeb lmakla, w9ef 7dah b lmakla w brek [F] bach t7et, sta3mel lisans w brika bach ttyyeb"
+    },
+    "BarracksFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "BarracksFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "BarracksHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "BarracksHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "BarracksLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "BarracksLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "BarracksRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "BarracksRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "BarracksRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "BarracksRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "Barstool": {
+      "name": "Tabouret",
+      "tip": "Atat: brek [F] w chi 7aja f yeddik bach t7etha fo9o, w b yeddik khawyin bach terja3ha"
+    },
+    "Bat": {
+      "name": "Bat dyal Baseball",
+      "tip": "Hada sla7 dyal ddrb, mzyan bach tey7 players f l'koma"
+    },
+    "Baton": {
+      "name": "Matraque",
+      "tip": "Hada sla7 dyal ddrb, mzyan bach tey7 players f l'koma"
+    },
+    "Battery": {
+      "name": "Batterie dyal Tomobil",
+      "tip": "Batterie dyal tomobil: brek [E] 3nd capot m7loul dyal tomobil bach trekkebha, w ziyyerha b Cliquet. Kaytsta3mel 7ta f sne3a w chi puzzles"
+    },
+    "Beanie": {
+      "name": "Bonnet",
+      "tip": "Lbes hadi b [F]"
+    },
+    "BeefJerky": {
+      "name": "Khli3"
+    },
+    "BfInjectionFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "BfInjectionFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "BfInjectionRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "BfInjectionRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "BigCrate": {
+      "name": "Caisse Kbira",
+      "tip": "7et l7wayej fiha, kayt7efdo mlli kay3awed server ybda"
+    },
+    "BigSword": {
+      "name": "Sif Kbir Bzzaf",
+      "tip": "Hada machi bach t9atta3 lfakya"
+    },
+    "BinBag": {
+      "name": "Sac dyal Zbel",
+      "tip": "7et l7wayej fiha, kayt7efdo mlli kay3awed server ybda"
+    },
+    "BlistaFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "BlistaFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "BlistaHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "BlistaHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "BlistaLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "BlistaLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "BlistaRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "BlistaRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "BlistaRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "BlistaRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "BlistaTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "BlistaTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "BloodringFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "BloodringFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "BloodringHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "BloodringHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "BloodringRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "BloodringRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "BloodringTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "BloodringTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "BoaterHat": {
+      "name": "Chapeau Canotier",
+      "tip": "Lbes hadi b [F]"
+    },
+    "BobcatFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "BobcatFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "BobcatHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "BobcatHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "BobcatLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "BobcatLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "BobcatRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "BobcatRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "BobcatRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "BobcatRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "BobcatTailgateBad": {
+      "name": "Hayon dyal %s (Khayeb)"
+    },
+    "BobcatTailgateGood": {
+      "name": "Hayon dyal %s (Mzyan)"
+    },
+    "Boombox": {
+      "name": "Boombox",
+      "tip": "Katkhrej stations dyal radio b sout l kolchi li 9rib. Ghir katsme3. Khassha Batterie dyal Outil: brek R wla kteb /radio"
+    },
+    "Boot": {
+      "name": "Sebbat",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "Bottle": {
+      "name": "9er3a",
+      "tip": "T9der tchrebha bach tchb3"
+    },
+    "BowlerHat": {
+      "name": "Chapeau Melon",
+      "tip": "Lbes hadi b [F]"
+    },
+    "BoxingGloves": {
+      "name": "Gants dyal Boxe",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "BoxvilleFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "BoxvilleFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "BoxvilleHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "BoxvilleHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "BoxvilleLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "BoxvilleLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "BoxvilleRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "BoxvilleRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "BoxvilleRearLeftDoorBad": {
+      "name": "Bab Liser Lorani dyal %s (Khayeb)"
+    },
+    "BoxvilleRearLeftDoorGood": {
+      "name": "Bab Liser Lorani dyal %s (Mzyan)"
+    },
+    "BoxvilleRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "BoxvilleRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "BoxvilleRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "BoxvilleRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "Bread": {
+      "name": "Khobz",
+      "tip": "Kol hadi bach tchb3"
+    },
+    "BreadLoaf": {
+      "name": "Khobza",
+      "tip": "Kol hadi bach tchb3"
+    },
+    "Briquettes": {
+      "name": "Fa7m",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "Broom": {
+      "name": "Chtaba",
+      "tip": "Hada sla7 dyal lyed"
+    },
+    "Bucket": {
+      "name": "Stel",
+      "tip": "Kaytsta3mel f sne3a"
+    },
+    "BucketHat": {
+      "name": "Bob",
+      "tip": "Lbes hadi b [F]"
+    },
+    "Burger": {
+      "name": "Burger",
+      "tip": "Tyyeb hadi w kolha bach tchb3"
+    },
+    "BurgerBag": {
+      "name": "Burger",
+      "tip": "Tyyeb hadi w kolha bach tchb3"
+    },
+    "BurgerBox": {
+      "name": "Burger",
+      "tip": "Tyyeb hadi w kolha bach tchb3"
+    },
+    "BurgerHat": {
+      "name": "Chapeau Burger",
+      "tip": "Lbes hadi b [F]"
+    },
+    "BurntLog": {
+      "name": "Khachba M7ro9a",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "CakeSlice": {
+      "name": "Tranch dyal Gato",
+      "tip": "Kol hadi bach tchb3"
+    },
+    "Camera": {
+      "name": "Camera",
+      "tip": "Mzyana bach tzoomi b3id w tkechef"
+    },
+    "Campfire": {
+      "name": "3afya",
+      "tip": "Chedd lmakla w brek [F] 3liha bach t7et lmakla ttyyeb, brek [F] b yeddik khawyin bach t7iyedha. Katbnaha cha3la mn 3 Khachbat b Brika"
+    },
+    "CanDrink": {
+      "name": "Boita",
+      "tip": "T9der tchrebha bach tchb3"
+    },
+    "Cane": {
+      "name": "3kkaz",
+      "tip": "Hada sla7 dyal lyed"
+    },
+    "Canister": {
+      "name": "Bouta Kbira",
+      "tip": "Gaz dyal soudure: 7etto f 2.5 m 7da Poste Soudure w brek [F] bach trebto m3ah. Kaytsta3mel 7ta f sne3a dyal machine wla Poteau dyal Terrain"
+    },
+    "Capsule": {
+      "name": "Capsule",
+      "tip": "7et l7wayej fiha, kayt7efdo mlli kay3awed server ybda"
+    },
+    "CaptainsCap": {
+      "name": "Casquette dyal Capitaine",
+      "tip": "Lbes hadi b [F]"
+    },
+    "CardboardBox": {
+      "name": "Carton dyal Karton",
+      "tip": "7et l7wayej fiha, kayt7efdo mlli kay3awed server ybda"
+    },
+    "Carton": {
+      "name": "Kartona",
+      "tip": "7et l7wayej fiha, kayt7efdo mlli kay3awed server ybda"
+    },
+    "Cereal1": {
+      "name": "Cereales",
+      "tip": "Kol hadi bach tchb3"
+    },
+    "Cereal2": {
+      "name": "Cereales",
+      "tip": "Kol hadi bach tchb3"
+    },
+    "Chain": {
+      "name": "Snsla",
+      "tip": "Jme3ha m3a Cadenas 3endo sarout bach tsawb 9fel w Snsla. Machine dyal Khorda kat7ewwelha l Khorda"
+    },
+    "Chainsaw": {
+      "name": "Tronconneuse",
+      "tip": "Brek [F] 3la Bidon dyal Lisans f l2rd bach t3ammerha, chedd [F] 7da chi chjra bach t9tt3ha w tdi Khachbat"
+    },
+    "Champagne": {
+      "name": "Champagne",
+      "tip": "Chedd [F] bach tchreb mnha"
+    },
+    "CheesyPuffs": {
+      "name": "Chips b Fromage"
+    },
+    "Clothes": {
+      "name": "Lbas",
+      "tip": "Lbes hadchi b [F]"
+    },
+    "CloverFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "CloverFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "CloverHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "CloverHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "CloverLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "CloverLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "CloverRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "CloverRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "CloverRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "CloverRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "CloverTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "CloverTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "CodePart": {
+      "name": "Code",
+      "tip": "L7aja dyal puzzle, ra9m li 7da smiyt l7aja hwa jz2 mn code dyal 4 ar9am kay7ell chi bab f chi blasa"
+    },
+    "ComboLockChain": {
+      "name": "9fel b l code w Snsla",
+      "tip": "Dghet [F] 7da l blasa dyal chifor f moto wla tomobil bla bibane bach tsedha. L code dyal l cadenas howa li kay7elha, w katsedd 3awtani mli kaynzel li rakeb"
+    },
+    "ComboPadlock": {
+      "name": "Cadenas b l code",
+      "tip": "Khdem biha bach tdawwer r9am: dfe3 l7elqa l te7t bach tsedha w dawwer r9am bach tkhbi l code. M3a l code dyalha kat7el 3awtani. M3a Snsla kat3tik 9fel b l code w Snsla"
+    },
+    "CometFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "CometFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "CometHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "CometHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "CometLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "CometLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "CometRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "CometRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "CometRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "CometRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "CometTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "CometTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "Computer": {
+      "name": "Ordinateur",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda, walakin Machine dyal Khorda kat7ewwelha l Khorda"
+    },
+    "ControlBox": {
+      "name": "Boite dyal Controle",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda, walakin Machine dyal Khorda kat7ewwelha l Khorda"
+    },
+    "Cookies": {
+      "name": "Biscuit b Chocolat"
+    },
+    "CorPanel": {
+      "name": "Tole Ondulee",
+      "tip": "7ettha f l2rd, w brek [F] 3liha b Mterqa w khtar wach tbniha waqfa (7it) wla mbsouta (ard)"
+    },
+    "CowboyHat": {
+      "name": "Chapeau Cowboy",
+      "tip": "Lbes hadi b [F]"
+    },
+    "CrateDoor": {
+      "name": "Bab dyal Caisse",
+      "tip": "7ettha f l2rd, w brek [F] 3liha b Mterqa w khtar wach tbniha waqfa (7it) wla mbsouta (ard)"
+    },
+    "Cross": {
+      "name": "Salib",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "Crowbar": {
+      "name": "Pied de Biche",
+      "tip": "Sta3mel hadi bach t7iyed difa3at mn lor, tfekk l7wayej li tsne3o, tkesser l9fal 3adiyin dyal tomobilat w t9le3 panneaux ma msoudyinch mn remorque"
+    },
+    "Cupboard": {
+      "name": "Placard",
+      "tip": "Atat: brek [F] w chi 7aja f yeddik bach t3red-ha ldakhel, w b yeddik khawyin bach terja3ha"
+    },
+    "DataInterface": {
+      "name": "Interface dyal Data",
+      "tip": "Kaytsta3mel f sne3a"
+    },
+    "Daypack": {
+      "name": "Sac dyal Nhar",
+      "tip": "Brek [Y] bach tlbes sac, brek [N] w yeddik khawyin bach t7iyed sac"
+    },
+    "DeadLeg": {
+      "name": "Rjel",
+      "tip": "Rjel dyal bnadem bnina..."
+    },
+    "DesertEagle": {
+      "name": "Desert Eagle",
+      "tip": "Brek [R] bach t3ammer, brek [Y] bach t7et sla7 f jnbek w chedd [N] bach t7iyed rsas"
+    },
+    "Desk": {
+      "name": "Biro",
+      "tip": "Atat: brek [F] w chi 7aja f yeddik bach t7etha fo9o, w b yeddik khawyin bach terja3ha"
+    },
+    "Detergent": {
+      "name": "Detergent",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "Detonator": {
+      "name": "Detonateur",
+      "tip": "Had l7aja ma khddamach, ma tdihach fiha"
+    },
+    "DevilMask": {
+      "name": "Masque dyal Chitan",
+      "tip": "Lbes hadi b [F]"
+    },
+    "Dft30FrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "Dft30FrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "Dft30LeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "Dft30LeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "Dft30RightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "Dft30RightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "Dice": {
+      "name": "Zhar",
+      "tip": "Lo7 zhar bach ydour!"
+    },
+    "Dildo1": {
+      "name": "Dildo",
+      "tip": "Mzyan l nachat w l t3dib b jouj"
+    },
+    "Dildo2": {
+      "name": "Dildo",
+      "tip": "Mzyan l nachat w l t3dib b jouj"
+    },
+    "Dildo3": {
+      "name": "Dildo",
+      "tip": "Mzyan l nachat w l t3dib b jouj"
+    },
+    "Dildo4": {
+      "name": "Dildo",
+      "tip": "Mzyan l nachat w l t3dib b jouj"
+    },
+    "DoctorBag": {
+      "name": "Sac dyal Tbib",
+      "tip": "T9der tn9es ddem li kaysil, trejje3 ddem w tdawi ljrou7 3lik wla 3la khrin b hadi"
+    },
+    "DogsBreath": {
+      "name": "Dog's Breath",
+      "tip": "Brek [R] bach t3ammer, brek [Y] bach t7et sla7 f jnbek w chedd [N] bach t7iyed rsas"
+    },
+    "Door": {
+      "name": "Bab dyal 7did",
+      "tip": "7ettha f l2rd, w brek [F] 3liha b Mterqa w khtar wach tbniha waqfa (7it) wla mbsouta (ard)"
+    },
+    "Doormat": {
+      "name": "Tapis dyal Bab",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "DuneFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "DuneFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "DuneLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "DuneLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "DuneRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "DuneRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "DuneRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "DuneRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "DustMask": {
+      "name": "Masque dyal Ghbar"
+    },
+    "Dynamite": {
+      "name": "Dinamit",
+      "tip": "Brek [F] bach tch3el lftila w tlo7ha, katfja7 mn b3d 5 tawani; tlata dyal lqwaleb m3a Tournevis f Etabli kaysne3o TNT"
+    },
+    "EasterEgg": {
+      "name": "Bida dyal Easter",
+      "tip": "Hadi mazal ma fiha 7ta fayda"
+    },
+    "EgoChaser": {
+      "name": "EgoChaser Bar"
+    },
+    "EmpPhoneBomb": {
+      "name": "EMP b Portable",
+      "tip": "Jme3ha m3a Portable mn inventaire bach tsynchronisihom, brek [F] bach tzra3ha, w brek [F] w portable f yeddik bach tfja7ha"
+    },
+    "EmpProxMine": {
+      "name": "EMP b Capteur",
+      "tip": "Brek [F] bach tcharjiha f l2rd, mn b3d 5 tawani katfja7 mlli chi wa7ed yeqrab b 6 m"
+    },
+    "EmpTimebomb": {
+      "name": "EMP b Minuterie",
+      "tip": "EMP kaytey7 players li 9rab w kaywe99ef tomobilat, katfja7 mn b3d 5 tawani, brek [F] bach tcharjiha"
+    },
+    "EmpTripMine": {
+      "name": "EMP b Fil",
+      "tip": "Brek [F] bach tcharjiha f l2rd, katfja7 mlli chi wa7ed y7awel yhezzha"
+    },
+    "EnforcerFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "EnforcerFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "EnforcerHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "EnforcerHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "EnforcerLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "EnforcerLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "EnforcerRearLeftDoorBad": {
+      "name": "Bab Liser Lorani dyal %s (Khayeb)"
+    },
+    "EnforcerRearLeftDoorGood": {
+      "name": "Bab Liser Lorani dyal %s (Mzyan)"
+    },
+    "EnforcerRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "EnforcerRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "EnforcerRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "EnforcerRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "Explosive": {
+      "name": "TNT",
+      "tip": "Sne3ha m3a 7wayej mecaniques bach tdir anwa3 dyal bombat"
+    },
+    "ExtensionCord": {
+      "name": "Ralonge"
+    },
+    "Extinguisher": {
+      "name": "Extincteur",
+      "tip": "Sta3mel hadi bach t3mi w twe99ef players chwiya"
+    },
+    "FbiTruckFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "FbiTruckFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "FbiTruckHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "FbiTruckHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "FbiTruckLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "FbiTruckLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "FbiTruckRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "FbiTruckRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "FbiTruckRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "FbiTruckRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "FieldRadio": {
+      "name": "Radio dyal Terrain",
+      "tip": "Radio juj jihat kaywsel b3ed, 7wali 3 km. Khassha Batterie dyal Outil: brek R wla kteb /radio bach trekkebha w tche3lha"
+    },
+    "Filter": {
+      "name": "Filtre"
+    },
+    "FireHelmet": {
+      "name": "Casque dyal Pompier",
+      "tip": "Lbes hadi b [F]"
+    },
+    "FireLighter": {
+      "name": "Brika",
+      "tip": "Cha3el BBQ, l3afya w fra9i3 b hadi"
+    },
+    "FiretruckFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "FiretruckFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "FiretruckLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "FiretruckLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "FiretruckRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "FiretruckRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "FireworkBox": {
+      "name": "Fra9i3",
+      "tip": "Sta3mel brika m3a hadi bach tchouf fra9i3! Wla sne3 biha motafajirat"
+    },
+    "FishRod": {
+      "name": "Sannara",
+      "tip": "Chedd [F] bach tlo7, kolma tchedd kter kolma yb3ed, tsenna 7ta t3od, w brek [F] mn jdid bach tjbed"
+    },
+    "FishyFingers": {
+      "name": "Sabe3 dyal 7out",
+      "tip": "Kol hadi bach tchb3"
+    },
+    "Flag": {
+      "name": "Drapo",
+      "tip": "Hadi mazal ma fiha 7ta fayda"
+    },
+    "FlameHelm": {
+      "name": "Casque b les flammes",
+      "tip": "Lbes hadi b [F]"
+    },
+    "Flamer": {
+      "name": "Lance-flammes",
+      "tip": "Brek [F] 3la Bidon dyal Lisans f l2rd bach t3ammer hadi, katakol lisans mlli katdreb"
+    },
+    "Flare": {
+      "name": "Fusee",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "FlareGun": {
+      "name": "Pistolet Fusee",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "Flashlight": {
+      "name": "Pil",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda, walakin Machine dyal Khorda kat7ewwelha l Khorda"
+    },
+    "FlatbedFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "FlatbedFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "FlatbedHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "FlatbedHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "FlatbedLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "FlatbedLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "FlatbedRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "FlatbedRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "FlatbedRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "FlatbedRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "FloodLight": {
+      "name": "Projecteur"
+    },
+    "Flowers": {
+      "name": "Ward",
+      "tip": "Had l7aja ma katnfe3 fwalo ka sla7"
+    },
+    "Fluctuator": {
+      "name": "Unite Fluctuator",
+      "tip": "Kaytsta3mel f sne3a"
+    },
+    "FluxCap": {
+      "name": "Flux Capacitor",
+      "tip": "Kaytsta3mel f sne3a"
+    },
+    "Fork": {
+      "name": "Forchita",
+      "tip": "Hada sla7 dyal lyed, w Machine dyal Khorda kat7ewwlo l Khorda"
+    },
+    "FruitCandy": {
+      "name": "Bonbon dyal Fakya"
+    },
+    "FruitCrate": {
+      "name": "Caisse dyal Fakya",
+      "tip": "7et l7wayej fiha, kayt7efdo mlli kay3awed server ybda"
+    },
+    "FryingPan": {
+      "name": "Me9la",
+      "tip": "Sla7 classique dyal mra dyal dar f 1940s"
+    },
+    "Fusebox": {
+      "name": "Boite dyal Fusibles",
+      "tip": "Kaytsta3mel f sne3a w chi puzzles"
+    },
+    "GarageDoor": {
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "GardenerHat": {
+      "name": "Chapeau dyal Jerrnani",
+      "tip": "Lbes hadi b [F]"
+    },
+    "GasBottle": {
+      "name": "Bouta",
+      "tip": "Bouta fiha chwiya dyal gaz: brek [F] 3nd A-frame dyal remorque bach trekkebha (b yeddik khawyin terja3ha), wla 7ettha f 2.5 m 7da Poste Soudure w brek [F] bach trebtha m3ah l soudure"
+    },
+    "GasCan": {
+      "name": "Bidon dyal Lisans",
+      "tip": "Sta3mel hadi bach t3ammer tomobilat: w9ef 9eddam wla f jnb w brek [F], 7ta l 10 L f kol merra, 3ammerha f pompe dyal lisans b [F]"
+    },
+    "GasMask": {
+      "name": "Masque dyal Gaz",
+      "tip": "Lbes hadi b [F]"
+    },
+    "GearBox": {
+      "name": "Boite dyal Vitesses",
+      "tip": "Brek [F] bach t7ell hadi w t7et fiha l7wayej"
+    },
+    "Generator": {
+      "name": "Groupe",
+      "tip": "Chedd [F] b Bidon dyal Lisans bach t3ammro, Poste Soudure f 8 m 7dah kaykhddem bih"
+    },
+    "GolfCap": {
+      "name": "Casquette dyal Golf",
+      "tip": "Lbes hadi b [F]"
+    },
+    "GolfClub": {
+      "name": "3assa dyal Golf",
+      "tip": "Hada sla7 dyal ddrb, mzyan bach tey7 players f l'koma"
+    },
+    "GreenGloop": {
+      "name": "Ma m3roufch",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "Grenade": {
+      "name": "Grenade",
+      "tip": "Sla7 kaytlo7 w kayfja7, kaydrb bzzaf w kaytey7 nass f l'koma"
+    },
+    "GrindDisc": {
+      "name": "Disque",
+      "tip": "Disque zayed l Disqueuse, kayt9ad chwiya f kol merra katgrindi biha"
+    },
+    "Grinder": {
+      "name": "Disqueuse",
+      "tip": "Brek [F] 3la difa3 msoudi bach t9t3o mn tomobil w b9a waqef; kol merra katakol charge mn Batterie dyal Outil w kat9ad Disque, li khasshom ykouno f jyoubek wla sac"
+    },
+    "GrnApple": {
+      "name": "Teffa7a Khdra",
+      "tip": "Kol hadi bach tchb3"
+    },
+    "GunCase": {
+      "name": "Valise dyal Sla7",
+      "tip": "Atat: brek [F] w chi 7aja f yeddik bach t3red-ha ldakhel, w b yeddik khawyin bach terja3ha"
+    },
+    "Gyroscope": {
+      "name": "Unite Gyroscope",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "HackDevice": {
+      "name": "Interface dyal Hack",
+      "tip": "Kaytsta3mel bach thacki claviers w tdkhel lbiban (machi biban li bnaw players)"
+    },
+    "HalfRespirator": {
+      "name": "Demi-Respirateur"
+    },
+    "Ham": {
+      "name": "Jambon",
+      "tip": "Tyyeb hadi w kolha bach tchb3"
+    },
+    "Hammer": {
+      "name": "Mterqa",
+      "tip": "Kayslle7 moteur dyal tomobil mkhsser chwiya: w9ef 9eddam w brek [E]. 7ell capot 9bel, ila 3endha."
+    },
+    "HandCuffs": {
+      "name": "Menottes",
+      "tip": "Chedd [F] 3la player bach tmenneh"
+    },
+    "HardDrive": {
+      "name": "Disque Dur",
+      "tip": "Kaytsta3mel f sne3a w chi puzzles"
+    },
+    "Headlight": {
+      "name": "Phare",
+      "tip": "Sta3mel hadi bach tslle7 phares dyal tomobil: w9ef 9eddam w brek [F]"
+    },
+    "HeartShapedBox": {
+      "name": "Carton 3la Chkel 9elb",
+      "tip": "3tiha l chi wa7ed 3ziz 3lik!"
+    },
+    "Heatseeker": {
+      "name": "Heatseeker",
+      "tip": "Brek [F] 3la bwat rsas f l2rd bach t3ammro, brek [Y] bach t7et sla7 f jnbek w chedd [N] bach t7iyed rsas"
+    },
+    "HelmArmy": {
+      "name": "Casque 3askari",
+      "tip": "Lbes hadi b [F]"
+    },
+    "HerpDerp": {
+      "name": "Unite Derpification",
+      "tip": "Brek [F] bach tderpi"
+    },
+    "HockeyMask": {
+      "name": "Masque dyal Hockey",
+      "tip": "Lbes hadi b [F]"
+    },
+    "Holdall": {
+      "name": "Sac dyal Safar",
+      "tip": "Brek [F] bach t7ell hadi w t7et fiha l7wayej"
+    },
+    "HotDog": {
+      "name": "Hotdog",
+      "tip": "Tyyeb hadi w kolha bach tchb3"
+    },
+    "HuntleyFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "HuntleyFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "HuntleyHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "HuntleyHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "HuntleyLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "HuntleyLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "HuntleyRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "HuntleyRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "HuntleyRearLeftDoorBad": {
+      "name": "Bab Liser Lorani dyal %s (Khayeb)"
+    },
+    "HuntleyRearLeftDoorGood": {
+      "name": "Bab Liser Lorani dyal %s (Mzyan)"
+    },
+    "HuntleyRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "HuntleyRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "HuntleyRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "HuntleyRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "HuntleyTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "HuntleyTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "IceCream": {
+      "name": "Glace",
+      "tip": "Kol hadi bach tchb3"
+    },
+    "IceCreamBars": {
+      "name": "Barres dyal Glace",
+      "tip": "Kol hadi bach tchb3"
+    },
+    "IedBomb": {
+      "name": "IED",
+      "tip": "Sne3ha m3a 7wayej mecaniques bach tdir anwa3 dyal bombat"
+    },
+    "IedPhoneBomb": {
+      "name": "IED b Portable",
+      "tip": "Jme3ha m3a Portable mn inventaire bach tsynchronisihom, brek [F] bach tzra3ha, w brek [F] w portable f yeddik bach tfja7ha"
+    },
+    "IedProxMine": {
+      "name": "IED b Capteur",
+      "tip": "Brek [F] bach tcharjiha f l2rd, mn b3d 5 tawani katfja7 mlli chi wa7ed yeqrab b 6 m"
+    },
+    "IedTimebomb": {
+      "name": "IED b Minuterie",
+      "tip": "Motafajirat katfja7 mn b3d 5 tawani, brek [F] bach tcharjiha"
+    },
+    "IedTripMine": {
+      "name": "IED b Fil",
+      "tip": "Brek [F] bach tcharjiha f l2rd, katfja7 mlli chi wa7ed y7awel yhezzha"
+    },
+    "InsulDoor": {
+      "name": "Bab Isole",
+      "tip": "7ettha f l2rd, w brek [F] 3liha b Mterqa w khtar wach tbniha waqfa (7it) wla mbsouta (ard)"
+    },
+    "InsulPanel": {
+      "name": "Panneau Isole",
+      "tip": "7ettha f l2rd, w brek [F] 3liha b Mterqa w khtar wach tbniha waqfa (7it) wla mbsouta (ard)"
+    },
+    "IoUnit": {
+      "name": "Unite I/O",
+      "tip": "Kaytsta3mel f sne3a"
+    },
+    "JourneyFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "JourneyFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "JourneyHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "JourneyHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "JourneyLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "JourneyLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "JourneyRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "JourneyRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "JourneyRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "JourneyRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "JourneyRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "JourneyRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "Ketchup": {
+      "name": "Ketchup",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "Key": {
+      "name": "Sarout",
+      "tip": "Brek [F] 3nd jiht chifor dyal tomobil li tsaybat liha bach tsddha wla t7ellha. M3a Moteur katsne3 Kit Serrurier f Etabli"
+    },
+    "Keycard": {
+      "name": "Carte dyal Dkhoul",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda"
+    },
+    "Keypad": {
+      "name": "Clavier",
+      "tip": "Brek [F] biha mn lor dyal difa3 mbni fih Moteur bach trddo bab b code"
+    },
+    "Knife": {
+      "name": "Mos dyal Combat",
+      "tip": "Hada sla7 dyal lyed m9tte3, kaykhlli ddem ysil bzzaf"
+    },
+    "Knife2": {
+      "name": "Mos dyal Cuisine",
+      "tip": "Tte3en chi wa7ed biha lyoum!"
+    },
+    "Knife3": {
+      "name": "Mos",
+      "tip": "Had l7aja mazal ma fiha 7ta fayda, walakin Machine dyal Khorda kat7ewwelha l Khorda"
+    },
+    "Knuckles": {
+      "name": "Poing Americain",
+      "tip": "Hada sla7 dyal ddrb, mzyan bach tey7 players f l'koma"
+    },
+    "LargeBackpack": {
+      "name": "Sac a Dos Kbir",
+      "tip": "Brek [Y] bach tlbes sac, brek [N] w ntaya ma chad walou bach t7iyed sac"
+    },
+    "LargeBox": {
+      "name": "Carton Kbir",
+      "tip": "7ett l7wayej fih bach yb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "LargeCarton": {
+      "name": "Kartona Kbira",
+      "tip": "7ett l7wayej fih, kayb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "LargeFrame": {
+      "tip": "7ettha f l2rd, w brek [F] 3liha b Mterqa w khtar wach tbniha waqfa (7it) wla mbsouta (ard)"
+    },
+    "LaserPoint": {
+      "name": "Pointeur Laser",
+      "tip": "Had l7aja ma3endha 7ta fayda daba"
+    },
+    "Lemon": {
+      "name": "7amda",
+      "tip": "Koulha bach tchba3"
+    },
+    "LenKnocksRifle": {
+      "name": "The Len-Knocks",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "LinerunnerFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "LinerunnerFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "LinerunnerHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "LinerunnerHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "LinerunnerLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "LinerunnerLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "LinerunnerRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "LinerunnerRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "Locator": {
+      "name": "Localisateur",
+      "tip": "Brek [F] 3la chi Portable bach trbto, mn ba3d brek [F] bach tchouf ch7al b3id"
+    },
+    "LockBreaker": {
+      "name": "Kit dyal Lockpick Electronique",
+      "tip": "Brek [F] biha f bab chifor wla coffre dyal tomobil msdouda bach tkesser 9fel, 7ta l9fal li tsawbo"
+    },
+    "Locker": {
+      "name": "Casier",
+      "tip": "Brek [F] bach t7lo w t7ett fih l7wayej"
+    },
+    "LockpickKit": {
+      "name": "Kit dyal Lockpick Manuel",
+      "tip": "Brek [F] biha f bab chifor wla coffre dyal tomobil msdouda bach t7ell l9fel: rekkeb kol pin b l7ass w b sout. Lockpicks kaytaklo w kayt9ette3o"
+    },
+    "LocksmithKit": {
+      "name": "Kit Serrurier",
+      "tip": "Sta3mlo f jiht chifor dyal tomobil b [F] bach trkeb 9fel jdid w tsawb sarout bach t2emmen tomobil"
+    },
+    "LongCrate": {
+      "name": "Caisse",
+      "tip": "7ett l7wayej fih, kayb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "LongPlank": {
+      "name": "Lou7a",
+      "tip": "Had l7aja ma3endha 7ta fayda daba"
+    },
+    "M16Rifle": {
+      "name": "M16",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "M77RMRifle": {
+      "name": "M77-RM",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "M9Pistol": {
+      "name": "M9",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "M9PistolSD": {
+      "name": "M9 SD",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "MP5": {
+      "name": "MP5",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "Mac10": {
+      "name": "Mac 10",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "Mailbox": {
+      "name": "Boite dyal Bra",
+      "tip": "Hada sla7 dyal lyed"
+    },
+    "Meat": {
+      "name": "L7em",
+      "tip": "Tiybo w koulo bach tchba3"
+    },
+    "Meat2": {
+      "name": "L7em",
+      "tip": "Tiybo w koulo bach tchba3"
+    },
+    "MediumBag": {
+      "name": "Sac Mtwesset",
+      "tip": "Brek [Y] bach tlbes sac, brek [N] w ntaya ma chad walou bach t7iyed sac"
+    },
+    "MediumBox": {
+      "name": "Carton Mtwesset",
+      "tip": "7ett l7wayej fih bach yb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "Medkit": {
+      "name": "Trousse dyal Dwa",
+      "tip": "B hada t9der t7bes ddem w tmne3 l7ala dyal tghmi 3lik wla 3la players khrin"
+    },
+    "MesaFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "MesaFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "MesaHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "MesaHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "MesaLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "MesaLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "MesaRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "MesaRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "MesaRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "MesaRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "MesaTailgateBad": {
+      "name": "Hayon dyal %s (Khayeb)"
+    },
+    "MesaTailgateGood": {
+      "name": "Hayon dyal %s (Mzyan)"
+    },
+    "MetPanel": {
+      "name": "Panneau dyal 7did",
+      "tip": "7ettha f l2rd, w brek [F] 3liha b Mterqa w khtar wach tbniha waqfa (7it) wla mbsouta (ard)"
+    },
+    "MetalFrame": {
+      "name": "Panneau dyal 7did",
+      "tip": "Kaytsta3mel f sne3a"
+    },
+    "MetalGate": {
+      "name": "Portail dyal 7did",
+      "tip": "7ettha f l2rd, w brek [F] 3liha b Mterqa w khtar wach tbniha waqfa (7it) wla mbsouta (ard)"
+    },
+    "MeteoriteBar": {
+      "name": "Meteorite Bar"
+    },
+    "Microphone": {
+      "name": "Micro",
+      "tip": "Had l7aja ma3endha 7ta fayda daba"
+    },
+    "MilkBottle": {
+      "name": "9er3a dyal 7lib",
+      "tip": "Chedd [F] bach tchreb mnha"
+    },
+    "MilkCarton": {
+      "name": "Brik dyal 7lib",
+      "tip": "Chedd [F] bach tchreb mnha"
+    },
+    "Minigun": {
+      "name": "Minigun",
+      "tip": "Brek [R] bach t3emmer w chedd [N] bach t7iyed rsas"
+    },
+    "MobilePhone": {
+      "name": "Portable",
+      "tip": "Kaytsta3mel f sne3a, brek [F] w hiya f yeddek bach tfrge3 bomba b portable mrbota biha"
+    },
+    "Model70Rifle": {
+      "name": "Model 70",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "Molotov": {
+      "name": "Molotov",
+      "tip": "Sla7 katlo7o, kaydir jro7 dyal l7ri9"
+    },
+    "MolotovEmpty": {
+      "name": "Molotov Khawya",
+      "tip": "Kbb fiha lisans bach tsawb bomba dyal l3afya tlo7ha"
+    },
+    "Money": {
+      "name": "Flous dyal 9bel L7erb",
+      "tip": "Had l7aja ma3endha 7ta fayda daba"
+    },
+    "MoonbeamFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "MoonbeamFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "MoonbeamHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "MoonbeamHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "MoonbeamLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "MoonbeamLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "MoonbeamRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "MoonbeamRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "MoonbeamRearLeftDoorBad": {
+      "name": "Bab Liser Lorani dyal %s (Khayeb)"
+    },
+    "MoonbeamRearLeftDoorGood": {
+      "name": "Bab Liser Lorani dyal %s (Mzyan)"
+    },
+    "MoonbeamRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "MoonbeamRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "MoonbeamRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "MoonbeamRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "MoonbeamTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "MoonbeamTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "MotionSense": {
+      "name": "Capteur dyal 7araka",
+      "tip": "Kaytsta3mel f sne3a"
+    },
+    "MotoHelmet": {
+      "name": "Casque dyal Moto",
+      "tip": "Lbesha b [F]"
+    },
+    "MotocrossHelm": {
+      "name": "Casque dyal motocross",
+      "tip": "Lbes hadi b [F]"
+    },
+    "Motor": {
+      "name": "Moteur",
+      "tip": "Brek [F] biha f lor dyal difa3 mbni bach trekkebha (khassha 9bel Clavier), w kaytsta3mel 7ta f sne3a"
+    },
+    "Mustard": {
+      "name": "Moutarde",
+      "tip": "Had l7aja ma3endha 7ta fayda daba"
+    },
+    "NULL": {
+      "tip": "Had l7aja ghalta, ma tdirch 3liha"
+    },
+    "NULL2": {
+      "tip": "Had l7aja ghalta, ma tdirch 3liha"
+    },
+    "NULL3": {
+      "tip": "Had l7aja ghalta, ma tdirch 3liha"
+    },
+    "NULL4": {
+      "tip": "Had l7aja ghalta, ma tdirch 3liha"
+    },
+    "Nailbat": {
+      "name": "Zrwata b Lmsamer",
+      "tip": "Hada sla7 dyal ddarb, mzyan bach tghmi 3la players"
+    },
+    "NightVision": {
+      "name": "Ro2ya dyal Lil",
+      "tip": "Lbeshom b [F], ch3elhom w tfihom b [J]: kaychoufo f dlam, kaykhedmo b Batterie dyal Outil"
+    },
+    "Note": {
+      "name": "Werqa",
+      "tip": "Sta3mel had l7aja bach tketeb notes"
+    },
+    "OilCan": {
+      "name": "Bidon Sghir dyal Zit",
+      "tip": "Had l7aja ma3endha 7ta fayda daba, walakin Machine dyal Khorda kat7ewwelha l Khorda"
+    },
+    "OilDrum": {
+      "name": "Bermil dyal Zit",
+      "tip": "Had l7aja ma3endha 7ta fayda daba, walakin Machine dyal Khorda kat7ewwelha l Khorda"
+    },
+    "OpenCardboardBox": {
+      "name": "Carton dyal Karton M7loul",
+      "tip": "7ett l7wayej fih, kayb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "OpenCarton": {
+      "name": "Kartona M7loula",
+      "tip": "7ett l7wayej fih, kayb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "Orange": {
+      "name": "Limouna",
+      "tip": "Koulha bach tchba3"
+    },
+    "OrangeJuice": {
+      "name": "3assir Limoun",
+      "tip": "Chedd [F] bach tchreb mnha"
+    },
+    "PackingBox": {
+      "name": "Carton dyal Tteghlif",
+      "tip": "7ett l7wayej fih, kayb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "Padlock": {
+      "name": "9fel",
+      "tip": "Jme3o m3a Kit Serrurier bach tsawb lih sarout (3awtani l 9fel w sarout jdad), mn b3d m3a Snsla bach tsawb 9fel w Snsla"
+    },
+    "Pager": {
+      "name": "Bipeur",
+      "tip": "Had l7aja ma3endha 7ta fayda daba"
+    },
+    "Pan": {
+      "name": "Me9la",
+      "tip": "Sfe3 chi wa7ed biha lyoum!"
+    },
+    "ParaBag": {
+      "name": "Sac dyal Parachute",
+      "tip": "Brek [Y] bach tlbes sac, brek [N] w ntaya ma chad walou bach t7iyed sac"
+    },
+    "Parachute": {
+      "name": "Parachute",
+      "tip": "Brek [Y] bach tlbso, ma tqderch tlbso w ntaya labes sac"
+    },
+    "Parrot": {
+      "name": "Sebastian",
+      "tip": "Hada bbagha smitou Sebastian"
+    },
+    "PatriotFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "PatriotFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "PatriotHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "PatriotHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "PatriotLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "PatriotLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "PatriotRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "PatriotRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "PatriotRearLeftDoorBad": {
+      "name": "Bab Liser Lorani dyal %s (Khayeb)"
+    },
+    "PatriotRearLeftDoorGood": {
+      "name": "Bab Liser Lorani dyal %s (Mzyan)"
+    },
+    "PatriotRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "PatriotRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "PatriotRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "PatriotRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "PatriotTailgateBad": {
+      "name": "Hayon dyal %s (Khayeb)"
+    },
+    "PatriotTailgateGood": {
+      "name": "Hayon dyal %s (Mzyan)"
+    },
+    "PetrolBomb": {
+      "name": "Bomba dyal Lisans",
+      "tip": "Had l7aja ma3endha 7ta fayda daba"
+    },
+    "PhatChips": {
+      "name": "Chips Phat"
+    },
+    "Pills": {
+      "name": "L7boub",
+      "tip": "Kol naw3 dyal l7bob 3endo ta2tir, chi mzyan w chi khayb, rd balek!"
+    },
+    "PilotCap": {
+      "name": "Casquette dyal Pilote",
+      "tip": "Lbesha b [F]"
+    },
+    "PisschBox": {
+      "name": "Pissh Box",
+      "tip": "Had l7aja ma3endha 7ta fayda daba"
+    },
+    "Pizza": {
+      "name": "Pizza",
+      "tip": "Tiybo w koulo bach tchba3"
+    },
+    "PizzaBox": {
+      "name": "Carton dyal Pizza",
+      "tip": "Tiybo w koulo bach tchba3"
+    },
+    "PizzaHat": {
+      "name": "Tagiya dyal Pizza",
+      "tip": "Lbesha b [F]"
+    },
+    "PizzaOnly": {
+      "name": "Pizza",
+      "tip": "Koulha bach tchba3"
+    },
+    "PlantPot": {
+      "name": "Pot dyal Nbata",
+      "tip": "7ttha f l2ard, mn ba3d brek [F] 3liha b Zri3a bach tzre3, b 9er3a dyal lma bach tsgi w b Mos bach tjme3, brek [F] b yeddik khawyin bach tchouf l7ala dyalha"
+    },
+    "PlotPole": {
+      "name": "Poteau dyal Terrain",
+      "tip": "7tto f l2ard bach t7ded zone dyal 20 m 7dah, Pied de Biche kayhiydo 3awtani"
+    },
+    "PoliceCap": {
+      "name": "Casquette dyal Bolis",
+      "tip": "Lbesha b [F]"
+    },
+    "PoliceFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "PoliceFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "PoliceHelm": {
+      "name": "Casque dyal Bolis",
+      "tip": "Lbesha b [F]"
+    },
+    "PoliceHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "PoliceHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "PoliceLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "PoliceLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "PoliceLvFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "PoliceLvFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "PoliceLvHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "PoliceLvHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "PoliceLvLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "PoliceLvLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "PoliceLvRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "PoliceLvRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "PoliceLvRearLeftDoorBad": {
+      "name": "Bab Liser Lorani dyal %s (Khayeb)"
+    },
+    "PoliceLvRearLeftDoorGood": {
+      "name": "Bab Liser Lorani dyal %s (Mzyan)"
+    },
+    "PoliceLvRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "PoliceLvRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "PoliceLvRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "PoliceLvRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "PoliceLvTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "PoliceLvTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "PoliceRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "PoliceRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "PoliceRearLeftDoorBad": {
+      "name": "Bab Liser Lorani dyal %s (Khayeb)"
+    },
+    "PoliceRearLeftDoorGood": {
+      "name": "Bab Liser Lorani dyal %s (Mzyan)"
+    },
+    "PoliceRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "PoliceRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "PoliceRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "PoliceRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "PoliceTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "PoliceTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "PoolCue": {
+      "name": "3assa dyal Billard",
+      "tip": "Hada sla7 dyal ddarb, mzyan bach tghmi 3la players"
+    },
+    "PowerSupply": {
+      "name": "Alimentation",
+      "tip": "Kaytsta3mel f sne3a"
+    },
+    "Pretzels": {
+      "name": "Bretzels"
+    },
+    "PumpShotgun": {
+      "name": "Fusil a Pompe",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "Pumpkin": {
+      "name": "Gar3a",
+      "tip": "Had l7aja ma3endha 7ta fayda daba"
+    },
+    "PurpleMotoHelm": {
+      "name": "Casque dyal Moto violet",
+      "tip": "Lbes hadi b [F]"
+    },
+    "PussyMask": {
+      "name": "Masque dyal Mech",
+      "tip": "Lbesha b [F]"
+    },
+    "Radio": {
+      "name": "Radio",
+      "tip": "Had l7aja ma3endha 7ta fayda daba, walakin Machine dyal Khorda kat7ewwelha l Khorda"
+    },
+    "RadioBox": {
+      "name": "Ampli Sghir",
+      "tip": "Had l7aja ma3endha 7ta fayda daba"
+    },
+    "RadioPole": {
+      "name": "Recepteur",
+      "tip": "Kaytsta3mel f sne3a"
+    },
+    "RadioSet": {
+      "name": "Poste Radio",
+      "tip": "7ettha 9rib mn Groupe khddam wla f bni fih tri9. Kaywsel b3ed, w t9der tdiffusi biha"
+    },
+    "Rake": {
+      "name": "Rateau",
+      "tip": "Hada sla7 dyal lyed"
+    },
+    "RanchHat": {
+      "name": "Chapeau dyal Mol Lferma",
+      "tip": "Lbesha b [F]"
+    },
+    "RancherFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "RancherFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "RancherHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "RancherHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "RancherLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "RancherLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "RancherRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "RancherRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "RancherRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "RancherRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "RancherTailgateBad": {
+      "name": "Hayon dyal %s (Khayeb)"
+    },
+    "RancherTailgateGood": {
+      "name": "Hayon dyal %s (Mzyan)"
+    },
+    "Ratchet": {
+      "name": "Cliquet",
+      "tip": "Kaykemmel tesli7 moteur dyal tomobil mkhessra chwiya: w9ef 9eddamha w brek [E]. Chedd [E] f capot m7loul bach tjib menu t9ad bih moteur, wla tziyyer wla tfekk batterie w demarreur. Kayziyyer w kayhiyed 7ta les pieces dyal lcarrosserie. 7ell capot lowel, ila kan."
+    },
+    "RawFish": {
+      "name": "7out",
+      "tip": "Tiybo w koulo bach tchba3"
+    },
+    "RedApple": {
+      "name": "Teffa7a 7mra",
+      "tip": "Koulha bach tchba3"
+    },
+    "RedMotoHelm": {
+      "name": "Casque dyal Moto 7mer",
+      "tip": "Lbes hadi b [F]"
+    },
+    "RedPanel": {
+      "name": "Panneau 7mer",
+      "tip": "Had l7aja ma3endha 7ta fayda daba, walakin Machine dyal Khorda kat7ewwelha l Khorda"
+    },
+    "RefineMachine": {
+      "name": "Machine dyal Tsfiya",
+      "tip": "7ett fiha Khorda w 3emmerha b Bidon dyal Lisans, kat7ewwel lm3den l 7did Msaffi"
+    },
+    "RefinedMetal": {
+      "name": "7did Msaffi",
+      "tip": "Kaytsta3mel f sne3a w lbni, b7al Etabli, Casier w lmeuble"
+    },
+    "ReginaFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "ReginaFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "ReginaHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "ReginaHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "ReginaLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "ReginaLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "ReginaRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "ReginaRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "ReginaRearLeftDoorBad": {
+      "name": "Bab Liser Lorani dyal %s (Khayeb)"
+    },
+    "ReginaRearLeftDoorGood": {
+      "name": "Bab Liser Lorani dyal %s (Mzyan)"
+    },
+    "ReginaRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "ReginaRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "ReginaRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "ReginaRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "ReginaTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "ReginaTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "RemoteBomb": {
+      "name": "Bomba b Telecommande",
+      "tip": "Had l7aja ghalta, ma tdirch 3liha"
+    },
+    "RemoteControl": {
+      "name": "Controleur IR",
+      "tip": "Had l7aja ma3endha 7ta fayda daba, walakin Machine dyal Khorda kat7ewwelha l Khorda"
+    },
+    "RoadtrainFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "RoadtrainFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "RoadtrainHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "RoadtrainHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "RoadtrainLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "RoadtrainLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "RoadtrainRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "RoadtrainRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "RocketLauncher": {
+      "name": "RPG",
+      "tip": "Brek [F] 3la bwata dyal rsas f l2ard bach t3emmro, brek [Y] bach tkhebbih w chedd [N] bach t7iyed rsas"
+    },
+    "Rope": {
+      "name": "7bel"
+    },
+    "RubbishBag": {
+      "name": "Mika dyal Zbel",
+      "tip": "7ett l7wayej fih, kayb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "Rucksack": {
+      "name": "Sac a Dos dyal Safar",
+      "tip": "Brek [Y] bach tlbes sac, brek [N] w ntaya ma chad walou bach t7iyed sac"
+    },
+    "RumpoFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "RumpoFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "RumpoHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "RumpoHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "RumpoLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "RumpoLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "RumpoRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "RumpoRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "RumpoRearLeftDoorBad": {
+      "name": "Bab Liser Lorani dyal %s (Khayeb)"
+    },
+    "RumpoRearLeftDoorGood": {
+      "name": "Bab Liser Lorani dyal %s (Mzyan)"
+    },
+    "RumpoRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "RumpoRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "RumpoRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "RumpoRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "RustyMetal": {
+      "name": "Tole Ondulee Mssadya",
+      "tip": "7ettha f l2rd, w brek [F] 3liha b Mterqa w khtar wach tbniha waqfa (7it) wla mbsouta (ard)"
+    },
+    "SabreFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "SabreFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "SabreHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "SabreHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "SabreLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "SabreLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "SabreRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "SabreRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "SabreRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "SabreRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "SabreTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "SabreTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "SadlerFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "SadlerFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "SadlerHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "SadlerHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "SadlerLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "SadlerLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "SadlerRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "SadlerRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "SadlerRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "SadlerRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "SadlerTailgateBad": {
+      "name": "Hayon dyal %s (Khayeb)"
+    },
+    "SadlerTailgateGood": {
+      "name": "Hayon dyal %s (Mzyan)"
+    },
+    "SaltedPeanuts": {
+      "name": "Kawkaw Mmel7a"
+    },
+    "SandkingFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "SandkingFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "SandkingHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "SandkingHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "SandkingLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "SandkingLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "SandkingRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "SandkingRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "SandkingRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "SandkingRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "SandkingTailgateBad": {
+      "name": "Hayon dyal %s (Khayeb)"
+    },
+    "SandkingTailgateGood": {
+      "name": "Hayon dyal %s (Mzyan)"
+    },
+    "Satchel": {
+      "name": "Sac Sghir",
+      "tip": "Brek [Y] bach tlbes sac, brek [N] w ntaya ma chad walou bach t7iyed sac"
+    },
+    "SatellitePhone": {
+      "name": "Tilifoun Satellite",
+      "tip": "Kaywsel l ay radio f nefs lfrequence mn ay blassa ta7t sma mkchoufa. Khasso Batterie dyal Outil w kaykhwiha dghya"
+    },
+    "Sawnoff": {
+      "name": "Fusil M9tou3",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "ScrapMachine": {
+      "name": "Machine dyal Khorda",
+      "tip": "7ett fiha l7wayej w 3emmerha b Bidon dyal Lisans, kat7ewwelhom l Khorda"
+    },
+    "ScrapMetal": {
+      "name": "Khorda",
+      "tip": "7ewwlo l 7did Msaffi f Machine dyal Tsfiya"
+    },
+    "Screwdriver": {
+      "name": "Tournevis",
+      "tip": "Kayslle7 moteur dyal tomobil mkhessra: w9ef 9eddamha w brek [E]. 7ell capot lowel, ila kan."
+    },
+    "SeedBag": {
+      "name": "Zri3a",
+      "tip": "Sta3mlo m3a Pot dyal Nbata bach tzre3, sgi nnebta b lma, t9der tsawb lmakla w ktar!"
+    },
+    "SemiAutoRifle": {
+      "name": "Fusil",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "SentinelFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "SentinelFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "SentinelHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "SentinelHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "SentinelLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "SentinelLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "SentinelRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "SentinelRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "SentinelRearLeftDoorBad": {
+      "name": "Bab Liser Lorani dyal %s (Khayeb)"
+    },
+    "SentinelRearLeftDoorGood": {
+      "name": "Bab Liser Lorani dyal %s (Mzyan)"
+    },
+    "SentinelRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "SentinelRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "SentinelRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "SentinelRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "SentinelTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "SentinelTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "SheriffHat": {
+      "name": "Chapeau dyal Sheriff",
+      "tip": "Lbesha b [F]"
+    },
+    "Shield": {
+      "name": "Bouclier",
+      "tip": "Kay7mik mn rsas mli katwejjho l jiht li kaydreb"
+    },
+    "ShipDoor": {
+      "name": "Bab dyal Babor",
+      "tip": "7ettha f l2rd, w brek [F] 3liha b Mterqa w khtar wach tbniha waqfa (7it) wla mbsouta (ard)"
+    },
+    "ShippingBox": {
+      "name": "Carton dyal Livraison",
+      "tip": "7ett l7wayej fih, kayb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "Sign": {
+      "name": "Plaka",
+      "tip": "Lo7o, mn ba3d brek [F] 3lih bach tketeb 3lih"
+    },
+    "SignShot": {
+      "name": "Plaka",
+      "tip": "Sta3mlo bach tkhle3 nnas (ma kayt7fedch mn ba3d restart)"
+    },
+    "Sledgehammer": {
+      "name": "Mterqa Kbira",
+      "tip": "Kaykhdem mzyan mli kaytsfe9 f wejh chi wa7ed"
+    },
+    "SmallBox": {
+      "name": "Carton Sghir",
+      "tip": "7ett l7wayej fih bach yb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "SmallCrate": {
+      "name": "Caisse Sghira",
+      "tip": "7ett l7wayej fih, kayb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "SmallPanel": {
+      "name": "Panneau dyal 7did Sghir",
+      "tip": "7ettha f l2rd, w brek [F] 3liha b Mterqa w khtar wach tbniha waqfa (7it) wla mbsouta (ard)"
+    },
+    "SmallTable": {
+      "name": "Tbila Sghira",
+      "tip": "Meuble: brek [F] w chi 7aja f yeddek bach t7ettha fo9ha, w b yeddik khawyin bach terje3ha"
+    },
+    "SnackMachine": {
+      "name": "Distributeur dyal Makla"
+    },
+    "SniperRifle": {
+      "name": "Fusil dyal Sniper",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "Spade": {
+      "name": "Bala",
+      "tip": "Hada sla7 dyal ddarb, mzyan bach tghmi 3la players"
+    },
+    "Spanner": {
+      "name": "Cle",
+      "tip": "Kayslle7 moteur dyal tomobil mkhessra bzzaf: w9ef 9eddamha w brek [E]. 7ell capot lowel, ila kan."
+    },
+    "Spas12": {
+      "name": "Spas 12",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "Spatula": {
+      "name": "Spatule",
+      "tip": "Sfe3 chi wa7ed biha lyoum!"
+    },
+    "SpecialArmour": {
+      "name": "Dir3 Khas"
+    },
+    "SprayPaint": {
+      "name": "Bombe dyal Sbagha",
+      "tip": "Sta3mlo bach t3mmi players chwiya dyal lwa9t"
+    },
+    "StarterMotor": {
+      "name": "Demarreur",
+      "tip": "Demarreur: brek [E] f capot m7loul dyal tomobil bach trekkbo, mn ba3d ziyyero b Cliquet w moteur ttfi"
+    },
+    "Steak": {
+      "name": "Bifteck",
+      "tip": "Tiybo w koulo bach tchba3"
+    },
+    "StorageUnit": {
+      "name": "Depot",
+      "tip": "Kaytsta3mel f sne3a"
+    },
+    "StrawHat": {
+      "name": "Tarazal",
+      "tip": "Lbesha b [F]"
+    },
+    "StunGun": {
+      "name": "Pistolet dyal Choc",
+      "tip": "3emmro b [F] 3la Batterie dyal Outil f l2ard, mn ba3d dreb bih players bach tchellhom 1 d9i9a"
+    },
+    "Suitcase": {
+      "name": "Valise",
+      "tip": "7ett l7wayej fih, kayb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "SultanFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "SultanFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "SultanHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "SultanHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "SultanLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "SultanLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "SultanRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "SultanRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "SultanRearLeftDoorBad": {
+      "name": "Bab Liser Lorani dyal %s (Khayeb)"
+    },
+    "SultanRearLeftDoorGood": {
+      "name": "Bab Liser Lorani dyal %s (Mzyan)"
+    },
+    "SultanRearRightDoorBad": {
+      "name": "Bab Limen Lorani dyal %s (Khayeb)"
+    },
+    "SultanRearRightDoorGood": {
+      "name": "Bab Limen Lorani dyal %s (Mzyan)"
+    },
+    "SultanRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "SultanRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "SultanTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "SultanTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "SwatHelmet": {
+      "name": "Casque dyal SWAT",
+      "tip": "Lbesha b [F]"
+    },
+    "Sword": {
+      "name": "Sif",
+      "tip": "Hada sla7 m9te3, kaykhrrej ddem bzzaf"
+    },
+    "Table": {
+      "name": "Tabla",
+      "tip": "Meuble: brek [F] w chi 7aja f yeddek bach t7ettha fo9ha, w b yeddik khawyin bach terje3ha"
+    },
+    "Taco": {
+      "name": "Taco",
+      "tip": "Tiybo w koulo bach tchba3"
+    },
+    "TallFrame": {
+      "name": "Cadre dyal 7did",
+      "tip": "Had l7aja ma3endha 7ta fayda daba, walakin Machine dyal Khorda kat7ewwelha l Khorda"
+    },
+    "TampaFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "TampaFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "TampaHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "TampaHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "TampaLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "TampaLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "TampaRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "TampaRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "TampaRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "TampaRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "TampaTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "TampaTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "Teargas": {
+      "name": "Lacrymogene",
+      "tip": "Ma kayfidch k sla7 walakin mzyan bach tlhi nnas wla t3ti signal"
+    },
+    "Tec9": {
+      "name": "Tec 9",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "TentPack": {
+      "name": "Sac dyal Khayma",
+      "tip": "Sta3mel Mterqa m3ah bach tbni khayma"
+    },
+    "ThermalVision": {
+      "name": "Ro2ya 7arariya",
+      "tip": "Lbeshom b [F], ch3elhom w tfihom b [J]: kaybeyno skhouniya dyal jism f nhar w f lil, kaykhedmo b Batterie dyal Outil"
+    },
+    "Timer": {
+      "name": "Minuterie",
+      "tip": "Kaytsta3mel f sne3a"
+    },
+    "TntPhoneBomb": {
+      "name": "TNT b Portable",
+      "tip": "Jme3ha m3a Portable mn inventaire dyalek bach trbet joj, brek [F] bach tzre3ha, mn ba3d brek [F] w portable f yeddek bach tfrge3ha"
+    },
+    "TntProxMine": {
+      "name": "TNT b Capteur",
+      "tip": "Brek [F] bach tw2jedha f l2ard, mn ba3d 5 tawani kattfrge3 mli chi wa7ed y9rrab l 6 m"
+    },
+    "TntTimebomb": {
+      "name": "TNT b Minuterie",
+      "tip": "Mtfrge3at b minuterie dyal 5 tawani, brek [F] bach tw2jedha"
+    },
+    "TntTripMine": {
+      "name": "TNT b Fil",
+      "tip": "Brek [F] bach tw2jedha f l2ard, kattfrge3 mli chi wa7ed yjerreb yhezzha"
+    },
+    "Tomato": {
+      "name": "Maticha",
+      "tip": "Maticha fiha lma!"
+    },
+    "ToolBattery": {
+      "name": "Batterie dyal Outil",
+      "tip": "Katchargi Disqueuse mn jyoubek wla sac dyalek, w kat3emmer Pistolet dyal Choc: brek [F] 3liha f l2ard w Pistolet dyal Choc f yeddek"
+    },
+    "ToolBox": {
+      "name": "Boite a Outils",
+      "tip": "Brek [F] bach t7lo w t7ett fih l7wayej"
+    },
+    "TopHat": {
+      "name": "Chapeau Haut-de-Forme",
+      "tip": "Lbesha b [F]"
+    },
+    "Torso": {
+      "name": "Sder",
+      "tip": "Sder dyal bnadem bnin... molah l2assli ymken ma ykounch fer7an"
+    },
+    "TowBar": {
+      "name": "Barre dial remorquage"
+    },
+    "TrashBag": {
+      "name": "Mika Kbira dyal Zbel",
+      "tip": "7ett l7wayej fih, kayb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "TruckCap": {
+      "name": "Casquette dyal Camionneur",
+      "tip": "Lbesha b [F]"
+    },
+    "VehicleWeapon": {
+      "tip": "Had l7aja ghalta, ma tdirch 3liha"
+    },
+    "WASR3Rifle": {
+      "name": "WASR-3",
+      "tip": "Brek [R] bach t3emmer, brek [Y] bach tkhebbi sla7 w chedd [N] bach t7iyed rsas"
+    },
+    "WalkingCane": {
+      "name": "3kkaz",
+      "tip": "Hada sla7 dyal ddarb, mzyan bach tghmi 3la players"
+    },
+    "WaltonFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "WaltonFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "WaltonHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "WaltonHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "WaltonLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "WaltonLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "WaltonRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "WaltonRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "WaltonRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "WaltonRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "WaltonTailgateBad": {
+      "name": "Hayon dyal %s (Khayeb)"
+    },
+    "WaltonTailgateGood": {
+      "name": "Hayon dyal %s (Mzyan)"
+    },
+    "WaterMachine": {
+      "name": "Msaffi dyal Lma",
+      "tip": "7ett fiha 9ra3i dyal lma dyal lb7er w 3emmerha b Bidon dyal Lisans, katn9i lma"
+    },
+    "WeaponCrate": {
+      "name": "Caisse dyal Sla7",
+      "tip": "7ett l7wayej fih, kayb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "WeddingCake": {
+      "name": "Gato dyal L3ers",
+      "tip": "Koulha bach tchba3"
+    },
+    "Welder": {
+      "name": "Poste Soudure",
+      "tip": "7tto f l2ard w brek [F] bach takhod chalumeau dyalo, khasso ykoun mrbout b Bouta Kbira wla Bouta w Groupe fih lisans f 8 m; [F] b chalumeau katsoudi difa3 mrbout f Airstream li kayterrmork"
+    },
+    "Wheel": {
+      "name": "Rwida",
+      "tip": "7ttha f l2ard 7da moyeu khawi dyal tomobil, mn ba3d brek [F] temma b Cle de Roue bach trekkebha"
+    },
+    "WheelAlloy": {
+      "name": "Rwida Alu"
+    },
+    "WheelAlloyFlat": {
+      "name": "Rwida Alu (Mcrevya)"
+    },
+    "WheelClassic": {
+      "name": "Rwida Classique"
+    },
+    "WheelClassicFlat": {
+      "name": "Rwida Classique (Mcrevya)"
+    },
+    "WheelHeavy": {
+      "name": "Rwida dyal Engins Tqal"
+    },
+    "WheelHeavyFlat": {
+      "name": "Rwida dyal Engins Tqal (Mcrevya)"
+    },
+    "WheelKart": {
+      "name": "Rwida dyal Kart"
+    },
+    "WheelKartFlat": {
+      "name": "Rwida dyal Kart (Mcrevya)"
+    },
+    "WheelLighttruck": {
+      "name": "Rwida dyal Camion Sghir"
+    },
+    "WheelLighttruckFlat": {
+      "name": "Rwida dyal Camion Sghir (Mcrevya)"
+    },
+    "WheelLightvan": {
+      "name": "Rwida dyal Van"
+    },
+    "WheelLightvanFlat": {
+      "name": "Rwida dyal Van (Mcrevya)"
+    },
+    "WheelLock": {
+      "name": "9fel w Snsla",
+      "tip": "Jme3o m3a Kit Serrurier bach t9et3o, mn ba3d brek [F] f jiht chifor dyal moto wla tomobil bla biban bach tsddha w takhod sarout dyalha"
+    },
+    "WheelMonster": {
+      "name": "Rwida dyal Monster Truck"
+    },
+    "WheelMonsterFlat": {
+      "name": "Rwida dyal Monster Truck (Mcrevya)"
+    },
+    "WheelOffroad": {
+      "name": "Rwida dyal Tout-Terrain"
+    },
+    "WheelOffroadFlat": {
+      "name": "Rwida dyal Tout-Terrain (Mcrevya)"
+    },
+    "WheelRacing": {
+      "name": "Rwida dyal Course"
+    },
+    "WheelRacingFlat": {
+      "name": "Rwida dyal Course (Mcrevya)"
+    },
+    "WheelRim": {
+      "name": "Rwida b Jante dyal 7did"
+    },
+    "WheelRimFlat": {
+      "name": "Rwida b Jante dyal 7did (Mcrevya)"
+    },
+    "WheelSaloon": {
+      "name": "Rwida dyal Berline"
+    },
+    "WheelSaloonFlat": {
+      "name": "Rwida dyal Berline (Mcrevya)"
+    },
+    "WheelSmallcar": {
+      "name": "Rwida dyal Tomobil Sghira"
+    },
+    "WheelSmallcarFlat": {
+      "name": "Rwida dyal Tomobil Sghira (Mcrevya)"
+    },
+    "WheelSport": {
+      "name": "Rwida dyal Tomobil Sport"
+    },
+    "WheelSportFlat": {
+      "name": "Rwida dyal Tomobil Sport (Mcrevya)"
+    },
+    "WheelTractor": {
+      "name": "Rwida dyal Tracteur"
+    },
+    "WheelTractorFlat": {
+      "name": "Rwida dyal Tracteur (Mcrevya)"
+    },
+    "WheelTruck": {
+      "name": "Rwida dyal Camion"
+    },
+    "WheelTruckFlat": {
+      "name": "Rwida dyal Camion (Mcrevya)"
+    },
+    "Whisky": {
+      "name": "Whisky",
+      "tip": "Chedd [F] bach tchreb mnha"
+    },
+    "WhiteMotoHelm": {
+      "name": "Casque dyal Moto byed",
+      "tip": "Lbes hadi b [F]"
+    },
+    "Wine1": {
+      "name": "Chrab",
+      "tip": "Chedd [F] bach tchreb mnha"
+    },
+    "Wine2": {
+      "name": "Chrab",
+      "tip": "Chedd [F] bach tchreb mnha"
+    },
+    "Wine3": {
+      "name": "Chrab",
+      "tip": "Chedd [F] bach tchreb mnha"
+    },
+    "WitchesHat": {
+      "name": "Chapeau dyal Sa7ira",
+      "tip": "Lbesha b [F]"
+    },
+    "WoodLog": {
+      "name": "Khachba",
+      "tip": "L9a tlata mn hadou, 7ttom fo9 ba3dhom w sta3mel Brika 3lihom bach tch3el l3afya! 9te3 chjer b Tronconneuse bach tjib ktar"
+    },
+    "WoodPanel": {
+      "name": "Rampe dyal Khchab",
+      "tip": "7ettha f l2rd, w brek [F] 3liha b Mterqa w khtar wach tbniha waqfa (7it) wla mbsouta (ard)"
+    },
+    "WoodenCrate": {
+      "name": "Caisse dyal Khchab",
+      "tip": "7ett l7wayej fih, kayb9aw m7foudin 7ta mn ba3d restart"
+    },
+    "Workbench": {
+      "name": "Etabli",
+      "tip": "7ett fih les pieces dyal sne3a, mn ba3d brek [F] 3lih b Tournevis wla Mterqa bach tsne3hom, brek [F] b yeddik khawyin bach t7lo"
+    },
+    "WrappedMeat": {
+      "name": "L7em Mlfouf",
+      "tip": "Tiybo w koulo bach tchba3"
+    },
+    "Wrench": {
+      "name": "Cle de Roue",
+      "tip": "Kayhiyed rwida wla kayrkkebha: w9ef 7da rwida w brek [F], mn ba3d dewwer kol boulon. Bach trekkeb rwida, 7ttha f l2ard 7da moyeu khawi lowel"
+    },
+    "XmasHat": {
+      "name": "Chapeau dyal Noel",
+      "tip": "Lbesha b [F]"
+    },
+    "YankeeFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "YankeeFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "YankeeHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "YankeeHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "YankeeLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "YankeeLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "YankeeRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "YankeeRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "YankeeRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "YankeeRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "YankeeTrunkBad": {
+      "name": "Ghta dyal Coffre dyal %s (Khayeb)"
+    },
+    "YankeeTrunkGood": {
+      "name": "Ghta dyal Coffre dyal %s (Mzyan)"
+    },
+    "YosemiteFrontBumperBad": {
+      "name": "Pare-choc 9eddami dyal %s (Khayeb)"
+    },
+    "YosemiteFrontBumperGood": {
+      "name": "Pare-choc 9eddami dyal %s (Mzyan)"
+    },
+    "YosemiteHoodBad": {
+      "name": "Capot dyal %s (Khayeb)"
+    },
+    "YosemiteHoodGood": {
+      "name": "Capot dyal %s (Mzyan)"
+    },
+    "YosemiteLeftDoorBad": {
+      "name": "Bab Liser dyal %s (Khayeb)"
+    },
+    "YosemiteLeftDoorGood": {
+      "name": "Bab Liser dyal %s (Mzyan)"
+    },
+    "YosemiteRearBumperBad": {
+      "name": "Pare-choc Lorani dyal %s (Khayeb)"
+    },
+    "YosemiteRearBumperGood": {
+      "name": "Pare-choc Lorani dyal %s (Mzyan)"
+    },
+    "YosemiteRightDoorBad": {
+      "name": "Bab Limen dyal %s (Khayeb)"
+    },
+    "YosemiteRightDoorGood": {
+      "name": "Bab Limen dyal %s (Mzyan)"
+    },
+    "YosemiteTailgateBad": {
+      "name": "Hayon dyal %s (Khayeb)"
+    },
+    "YosemiteTailgateGood": {
+      "name": "Hayon dyal %s (Mzyan)"
+    },
+    "ZebraBar": {
+      "name": "Barre Zebra"
+    },
+    "ZorroMask": {
+      "name": "Masque dyal Zorro",
+      "tip": "Lbesha b [F] w dir rassek Zorro"
+    }
+  },
+  "items": {
+    "ammo": {
+      "unloaded": "Khawi"
+    },
+    "bbq": {
+      "alreadyLit": "Deja ch3la",
+      "busy": "Kayn chi 7aja deja kattib",
+      "cooking": "Mazal kattib",
+      "foodAdded": "Makla tzadet",
+      "foodAddedFire": "Makla tzadet\nD9i9a dyal tayb",
+      "foodCooked": "Makla deja mtayba",
+      "grillFull": "Lbarbecue 3amer",
+      "lit": "BBQ ch3el\nWe9t tayb: 30 tanya",
+      "needsFuel": "Khasso lisans men Bidon dyal Lisans",
+      "petrolAdded": "Tzad 1L dyal lisans\nBBQ ykhdem 10 merrat",
+      "petrolEmpty": "Bidon dyal Lisans khawi"
+    },
+    "body": {
+      "alreadyHarvested": "Ljetta deja t9te3 menha dakchi li kayttakel (lbnin)",
+      "armLeft": "Dra3 L",
+      "armRight": "Dra3 R",
+      "decomposed": "Ljetta khaynza bzzaf, ma t9derch t9te3ha",
+      "groin": "Ta7t Lkerch",
+      "head": "Ras",
+      "legLeft": "Rjel L",
+      "legRight": "Rjel R",
+      "torso": "Sder"
+    },
+    "box": {
+      "dragHint": "Jerr bach t7errek. Kliki jouj merrat l l'action lewla. Kliki b limen l ga3 l'actions.",
+      "empty": "Walo hna",
+      "freeOfRoom": "Blasa khawya: {free} men {room}",
+      "full": "Ma b9atch blasa f {title}",
+      "ground": "L2erd",
+      "needsSpace": "Khasso {size}, blasa khawya ghir {free}",
+      "noDrop": "Ma t9der t7et walo hna"
+    },
+    "combo": {
+      "dialHelp": "Lisr/Limn: r9em   Lfo9/Lte7t wla 0-9: dawwer   S: khalet",
+      "openHelp": "Space: dfe3 l7elqa l te7t   R: sjjel had l ar9am homa l code   Esc: safi",
+      "savedCode": "Combinaison msejjla: %s",
+      "shutHelp": "Space: dfe3 l7elqa (kat7el ila kan l code s7i7)   Esc: safi"
+    },
+    "container": {
+      "bagSealed": "7ett sac f lard bach t9et3o",
+      "lockerFront": "7ell casier men 9oddam, w nta mwajeh lbab dyalo",
+      "notEmpty": "Container machi khawi"
+    },
+    "craft": {
+      "crafted": "Tsne3",
+      "deconstructed": "Tfekk",
+      "needTool": "Khassek l'outil lmtloub",
+      "noRecipe": "Ma ymkench tsne3 had l7wayej"
+    },
+    "defence": {
+      "adjustOwnerOnly": "Ghir lli bnah li y9der yqaddo",
+      "advancedKeypadInstalled": "Clavier Avance tterkeb f difa3",
+      "built": "Difa3 tbna",
+      "changed": "Difa3 tbeddel w nta khddam 3lih. 3awed jerreb.",
+      "codeZeroHint": "Ila khellit code 0 ghadi ymken t7ett code mn jdid.",
+      "flatFromBelow": "Ma t9derch tnzel defence mtlwya men lte7t",
+      "keypadInstalled": "Clavier tterkeb f difa3",
+      "motorFirst": "Khassek trekkeb moteur 9bel ma trekkeb clavier!",
+      "motorInstalled": "Moteur tterkeb f difa3",
+      "motorNotAllowed": "Ma t9derch trekkeb moteur f had nnou3 dyal difa3",
+      "moving": "Difa3 kayt7errek, b3ed 3afak.",
+      "noDropSpace": "Ma kayn 7tta blasa khawya 9rib. Khwi lblasa 9bel ma t7eyyed had difa3.",
+      "onlyFromInside": "Difa3 t9der t7eyydo ghir mn ldakhel",
+      "removed": "Difa3 t7iyed",
+      "roofFromBelow": "7el wla sedd ssqef mn ta7t",
+      "roofOwnerOnly": "Ghir lli bna had l'cadre li y9der y7el wla ysedd ssqef dyalo",
+      "standBehind": "Wqef mn wra l-defence nichan bach t7iydha"
+    },
+    "door": {
+      "closed": "Msdoud",
+      "lockupOpen": "Tfte7: lbab dyal lgaraj daba kaykhellik tdkhol",
+      "opened": "M7loul"
+    },
+    "drug": {
+      "lsd": "Lsd"
+    },
+    "fish": {
+      "casting": "Kansiyed...\nBrek [F] bach tlghi",
+      "lineTugging": "Lkhit kayjebed...",
+      "needCloser": "Khassek tkoun 9rib l lma",
+      "unlucky": "Ma3endekch zzher!"
+    },
+    "floodlight": {
+      "noPower": "Ma kaynach tri9: dir Batterie dyal Outil wla che3el Groupe fih lisans f 8 metro",
+      "off": "Projecteur tfa",
+      "onBattery": "Projecteur ch3el: batterie %d%%",
+      "onGenerator": "Projecteur ch3el: khddam b Groupe"
+    },
+    "furniture": {
+      "extraSlots": "Khassek %d blayes zaydin"
+    },
+    "gear": {
+      "batteryChanged": "Batterie tbeddlat: l9dima f ydek",
+      "filterFitted": "Filtre jdid trekkeb",
+      "filterNeedsMask": "Lbes respirateur wla Masque dyal Gaz bach trekkeb filtre",
+      "filterSpent": "Filtre dyal masque dyalek tsala",
+      "fuelNotPetrol": "Bidon ma fihch lisans",
+      "fuelPoured": "Lisans tkhwa f l9er3a",
+      "gogglesFlat": "Batterie dyal nwader khawya: sta3mel Batterie dyal Outil mn ydek bach tbeddelha",
+      "gogglesNoGain": "Batterie li f nwader fiha 9ed had wa7da",
+      "maskUsedUp": "Masque dyalek tsala w tfettet",
+      "outOfCharge": "Ma b9a charge",
+      "stunGunCharged": "Pistolet dyal Choc Mcharji"
+    },
+    "generator": {
+      "fuel": "Lisans dyal Groupe: %.2f / %.1f L",
+      "noFuel": "Groupe ma fih lisans",
+      "none": "Ma kayn hta Groupe f 15 metro men lprise",
+      "pluggedDistance": "Ralonge mrbouta m3a tri9: Groupe b3id %d metro",
+      "started": "Groupe che3el: %.2f L f réservoir",
+      "stopToRefuel": "Tfi Groupe 9bel ma t3amro",
+      "stopped": "Groupe tfa",
+      "unplugged": "Ralonge t9al3at"
+    },
+    "inventory": {
+      "bleed": "Nzif: %.2f",
+      "cannotPickUp": "Ma t9derch thezz hadchi",
+      "carBattery": "Batterie dyal Tomobil: %d%%",
+      "combine": "Jme3",
+      "distance": "Lmsafa: %.3f",
+      "empty": "Khawi",
+      "emptySlot": "<Khawi>",
+      "equip": "Equipi",
+      "foodInfect": "Infection Makla",
+      "grindingPasses": "Kan9te3: %s mn %s passes t9et3o",
+      "handNotEmpty": "Khass yeddek tkoun khawya l hadchi",
+      "healthStatus": "7ala dyal Se77a",
+      "hunger": "Jo3: %d%%",
+      "moveTo": "Nqel l %s",
+      "moveToPockets": "Nqel l Jyoub",
+      "myPockets": "Jyoubi",
+      "noDropSpace": "ما كايناش بلاصة خاوية باش تحط هاد الحاجة.",
+      "notWornThere": "Ma kaytlbesch temma",
+      "pickUpContainer": "Hezz sandou9",
+      "pickedUp": "Thezz",
+      "pocketsCount": "Jyoub (%d/%d)",
+      "poison": "Sem: %d%%",
+      "radioSettings": "Reglages dyal radio",
+      "rename": "Beddel smiya",
+      "storeIn": "Khbbi f %s",
+      "storeInPockets": "Khbbi f Jyoub",
+      "thirst": "L3tech: %d%%",
+      "transferredRounds": "T7awlo %d rsasat",
+      "turnOff": "Tfi",
+      "turnOn": "Che3el",
+      "unconscious": "%.1f%% Mghmi 3lih",
+      "wallBlocked": "Kayn 7it. Dor bach tweslh l7aja.",
+      "woundInfect": "Jer7 mt3fen"
+    },
+    "key": {
+      "bike": "Sarout dyal Moto",
+      "boat": "Sarout dyal Bato",
+      "car": "Sarout dyal Tomobil",
+      "helicopter": "Sarout dyal Helico",
+      "padlock": "Sarout dyal Cadenas",
+      "plane": "Sarout dyal Tayyara",
+      "trailer": "Sarout dyal Remorque",
+      "truck": "Sarout dyal Camion"
+    },
+    "keypad": {
+      "accessGranted": "Dkhoul m9boul",
+      "alreadyInstalled": "Clavier deja mrekkeb",
+      "hacked": "Clavier thaka",
+      "installed": "Clavier tterkeb",
+      "wrongPasscode": "Code ghalet"
+    },
+    "label": {
+      "batteryFlat": "batterie khawya",
+      "blank": "Abyad",
+      "charged": "Mcharji",
+      "cooked": "Mtayeb",
+      "filter": "filtre",
+      "filterSpent": "filtre sala",
+      "keyed": "B sarout",
+      "uncharged": "ma mcharjich",
+      "uncooked": "ma tayebch",
+      "unlocked": "M7lol"
+    },
+    "light": {
+      "noBattery": "%s (bla batterie)",
+      "switchOff": "Tfi",
+      "switchOn": "Che3el",
+      "takeBattery": "Hiyed l batterie",
+      "withBattery": "%s (batterie %d%%)"
+    },
+    "lock": {
+      "alreadyHasLock": "Had tomobil deja fiha 9fel",
+      "broken": "L9fel therres",
+      "cannotReach": "Ma t9derch twsel l l9fel mn hna",
+      "chainLocked": "Tsedd b 9fel w Snsla.",
+      "chainMade": "L 9fel w sensla wajdin. L combinaison dyalo hiya %s: kteb-ha.",
+      "chainNeedsNoDoors": "9fel w Snsla kaydkhlo ghir l tomobil bla bibane, sta3mel Kit Serrurier",
+      "chainNoKey": "Had 9fel w Snsla ma 3endoch sarout.",
+      "chainNoRekey": "L cadenas msdoud 3la Snsla w ma ymkench tbdel lih sarout.",
+      "codeSet": "L code tsjel.",
+      "combinationLocked": "Tsedd. L combinaison dyalek hiya %s. 3e9el 3liha: walo akhor ma kay7elo.",
+      "containerLocked": "Msdoud. Kit dyal Lockpick kay7ello, wla Pied de Biche kayherres l7elqa dyal 9fel",
+      "containerLockedHard": "Msdoud, w mzyan bzzaf 3la Pied de Biche. Khasso Kit dyal Lockpick",
+      "containerUnlocked": "L9fel t7ayyed. 7ello",
+      "customLock": "Had tomobil fiha 9fel khas, khassek sarout bach t7elha",
+      "doorArmoured": "Lbab mblindi: l9fel ma ytwsselch lih",
+      "doorLocked": "Lbab m9foul",
+      "forcedDone": "L9fel therres. 3emmro ma ghadi ysded",
+      "forcedNoLock": "Had l9fel therres. Ma b9ach kaysded",
+      "gloveboxSmall": "Ghir l7wayej sghar li kaydkhlo f Boite a Gants",
+      "hotwired": "Lkhyout twesslo. Mn daba lwi lkhyout bach tdemarriha",
+      "ignitionCutting": "Kansne3 sarout l barillet dyal lcontact...",
+      "ignitionForcedDone": "Lcontact therres. Ay Tournevis kaydemarriha daba, w 7tta sarout 3emmro ma ghadi ydemarriha",
+      "ignitionForcedNeedScrew": "Lcontact therres: ghir Tournevis li kaydowwro daba",
+      "ignitionFused": "Fusible t7ra9 f had lkhyout. Tsenna chi d9aye9",
+      "ignitionNeedCover": "Khassek Tournevis f ydek bach t7iyed lghta dyal colonne",
+      "ignitionNoKey": "Bla sarout. B Kit dyal Lockpick wla Tournevis f ydek, chedd touche dyal lmoteur bach tkhdem 3la lcontact",
+      "ignitionRestored": "Lkhyout rje3o kif kano. Sarout kaykhdem 3awed",
+      "ignitionSpark": "Lkhyout kaykhrjo chrara. Lwihom 3awed",
+      "keyCrafted": "Sarout tsne3",
+      "keyCutHotwired": "Sarout tsne3. Ma ghadich ydemarri lmoteur 7tta trejje3 lkhyout kif kano",
+      "keyNoFit": "Had sarout ma kaydkhelch f had 9fel",
+      "keyNotCut": "Had sarout ma msawbch l 7tta 9fel",
+      "keypadNeedsKit": "Keypad kay7ello ghir Kit dyal Lockpick Electronique",
+      "lockpickOrForce": "Had tomobil msdouda. 7ell l9fel b lockpick, wla herresso b Tournevis",
+      "nameKeyPrompt": "Semmi had sarout (khalli khawi bach tm7i smiya):",
+      "noDoors": "Had tomobil ma fihach biban bach tsedha",
+      "noGlovebox": "Had tomobil ma fihach Boite a Gants",
+      "noLock": "Had tomobil ma fihach 9fel",
+      "noTrunk": "Had tomobil ma fihach coffre",
+      "openPadlockFirst": "7ell l cadenas lwel: l7elqa dyalo katdouz f Snsla.",
+      "padlockNoKey": "Had l cadenas ma 3endoch sarout. Khdem 3lih b Kit Serrurier lwel.",
+      "pickBusy": "Chi wa7ed deja khddam 3la had l9fel",
+      "pickCharged": "Kit dyal Lockpick Electronique tcharja",
+      "pickFlat": "Kit dyal Lockpick Electronique khawi: brek [F] 7da Batterie dyal Outil w howa f ydek",
+      "pickFull": "Kit dyal Lockpick Electronique deja mcharji kamel",
+      "renameKey": "Beddel smiya dyal sarout",
+      "screwdriverNothing": "Ma kayn walo hna li y9der Tournevis ydowwro",
+      "screwdriverSpent": "Rass dyal Tournevis tlowa w therres",
+      "trunkForcedDone": "L9fel dyal lcoffre therres. Lcoffre 3emmro ma ghadi ysded",
+      "trunkLocked": "Lcoffre msdoud b sarout",
+      "trunkShut": "7ell lcoffre lewwel",
+      "vehicleLocked": "Tomobil tsddat",
+      "vehicleUnlocked": "Tomobil t7lat"
+    },
+    "machine": {
+      "cookTime": "We9t tayb: %s",
+      "noItems": "Ma kayn walo ldakhel.",
+      "notEnoughFuel": "Lisans ma kafich. Lmachine khassha %.1f l kol 7aja.",
+      "onlyAccepts": "Had lmachine kat9bel ghir %s",
+      "processing": "Lmachine khddama daba\nBa9i %s",
+      "refineHelpStart": "Brek 'Bda' bach tch3el lmachine w tsaffi khorda.\nKol tarf dyal khorda kaywelli 7did msaffi.\n\nKemmiya dyal lisans: %.1f",
+      "refineTitle": "Machine dyal Tsfiya",
+      "scrapHelpStart": "Brek 'Bda' bach tch3el lmachine w t7awwel chi anwa3 dyal l7wayej l khorda.\nL7wayj li ma yt7awlouch l khorda ghadi yt7errsou.\n\nKemmiya dyal lisans: %.1f",
+      "scrapMetal": "Khorda",
+      "scrapTitle": "Machine dyal Khorda",
+      "seaWaterBottle": "9er3a dyal Lma (Lma dyal Lb7er)",
+      "start": "Bda",
+      "timeFormat": "%d d9i9a %d tanya",
+      "title": "Machine",
+      "waterHelpStart": "Brek 'Bda' bach tch3el lmachine w tsaffi lma dyal lb7er.\nKol 9er3a dyal lma dyal lb7er katwelli 9er3a dyal lma.\n\nKemmiya dyal lisans: %.1f",
+      "waterTitle": "Msaffi dyal Lma"
+    },
+    "menu": {
+      "putAway": "Khbbih",
+      "takeOff": "7eyyed"
+    },
+    "note": {
+      "tear": "Cherreg",
+      "title": "Werqa",
+      "writePrompt": "Kteb message f lwerqa:"
+    },
+    "outfit": {
+      "aztecas": "Aztecas",
+      "ballas": "Ballas",
+      "biker": "Motard",
+      "business": "Business",
+      "civilian": "Madani",
+      "cop": "Bolisi",
+      "country": "Blad",
+      "criminal": "Mujrim",
+      "daNang": "Da Nang",
+      "femaleLabel": "%s (Mra)",
+      "firefighter": "Pompier",
+      "groveStreet": "Grove Street",
+      "indian": "Hindi",
+      "mafia": "Mafia",
+      "maleLabel": "%s (Rajel)",
+      "mechanic": "Mecanicien",
+      "medic": "Fermli",
+      "military": "3askari",
+      "morganFreeman": "Morgan Freeman",
+      "rifa": "Rifa",
+      "southclaws": "Southclaws",
+      "swat": "S.W.A.T.",
+      "triad": "Triade",
+      "vagos": "Vagos"
+    },
+    "phone": {
+      "locatorSynced": "Localisateur tsynchrona, daba t9der t9elleb 3la Portable.",
+      "traceFailed": "Ma9dernach ntb3o Portable"
+    },
+    "plant": {
+      "bottleEmpty": "L9er3a khawya",
+      "bottleNoWater": "L9er3a ma fihach lma",
+      "harvested": "Nbat t7ssed",
+      "invalidSeed": "No3 zri3a ma sali7ch.",
+      "no": "la",
+      "noActivePlant": "Ma kayn 7tta nbat 7ay f lpot.",
+      "notGrown": "Nbat mazal ma kber mzyan.",
+      "potTitle": "Pot dyal Nbata",
+      "seedsAdded": "Tzadet zri3a l Pot dyal Nbata",
+      "status": "Actif: %s\nNo3 zri3a: %s\nLma: %d\nNmou: %d/%d",
+      "waterAdded": "Tzad 1 dyal lma l Pot dyal Nbata",
+      "yes": "ah"
+    },
+    "plot": {
+      "entering": "Dakhel l terrain m7jouz",
+      "leaving": "Khrej mn terrain m7jouz"
+    },
+    "power": {
+      "offLabel": "%s (tafi, %.2f L)",
+      "plugCord": "Dkhel ralonge f lprise dyal tableau",
+      "runningLabel": "%s (khddam, %.2f L)",
+      "unplugCord": "9la3 ralonge"
+    },
+    "progress": {
+      "beingTreated": "Kaytdawa",
+      "changingClothes": "Kanbeddel lbas",
+      "forcingHasp": "Kanherres l7elqa dyal 9fel",
+      "handcuffing": "Kanmenotti",
+      "harvesting": "Kan7ssed",
+      "pickingLock": "Kan7ell l9fel",
+      "refuelling": "Kan3ammer...",
+      "removingHandcuffs": "Kan7eyyed lmenotes",
+      "treating": "Kandawi"
+    },
+    "recipe": {
+      "chainsaw": "Bqa wrek 3la [F] 7da chejra b Tronconneuse 3amra 7tta tti7; Lkhachbat kayti7o 7da jder. 3emmer Tronconneuse 3nd Bidon dyal Lisans f lard. Chejra li tqet3at katkber 3awed mn b3d tlata dyal simanat.",
+      "cooker": "7ett lmakla lkhedra f rcho mcha3el. Kattib f %s tanya.",
+      "fishing": "Lo7 f lma. Tsenna %s–%s tanya 9bel modificateurs dyal skill, men b3d jbed. Ma kaynch daman tsiyed chi 7aja.",
+      "grill": "Jouj blays f barbecue. 3emmer b %s L dyal lisans l %s merrat dyal tayb.",
+      "knifeMeat": "Sta3mel Mos 3la Sder 3 tawani bach tjbed l7em khder. Kol sder t9der t9te3o merra f nhar.",
+      "machinePetrol": "3ammer machine, zid lisans, men b3d khtar Bda. Katakol %s lisans l kol 7aja; katakhod %s tanya l kol 7aja w 7ta %s tanya zayda.",
+      "molotov": "Sta3mel Bidon dyal Lisans 3la Molotov lkhawi; kayakoul %s L dyal lisans.",
+      "plant": "Zre3 zzri3a dyal had nbat f Pot dyal Nbata, s9ih, w 7ssed nbat mlli ytyab b Mos. Nmou: %s mra7el dyal %s tanya.",
+      "scrapMetal": "Kol Khorda katkherrej 7did Msaffi wa7ed.",
+      "scrapValue": "9imat Khorda: %s. F kol merra ma kaykhrjouch kter men %s dyal l7wayej.",
+      "seaWater": "Khass 9er3a dyal lma dyal lb7er; katkhrej nfs lkemmiya dyal lma msaffi."
+    },
+    "sign": {
+      "body": "Kteb text li bghiti ybane lta7t\nIla ktebti '\\' ghadi tbda ster jdid.",
+      "title": "Plaka"
+    },
+    "slot": {
+      "back": "DHAR",
+      "eyes": "3ININ",
+      "face": "WJEH",
+      "hand": "YED",
+      "head": "RAS",
+      "holster": "GHMED",
+      "torso": "SDER"
+    },
+    "toast": {
+      "ammoMixTin": "Ma t9derch tkhallet jouj anwa3 dyal rsas f nfs lbwata",
+      "ammoTypeMismatch": "No3 rsas ma mtab9ch m3a rsas li f sla7",
+      "ate": "Klitiha",
+      "bagParachuteWorn": "Ma t9derch tlbes sac w nta labes parachute",
+      "bagSlotUsed": "Deja labes sac",
+      "bagWorn": "Lbesti sac",
+      "calibreMismatch": "Calibre ma mtab9ch m3a sla7",
+      "carryNoVehicle": "7ett dakchi 9bel ma tle3",
+      "clothesOnDuty": "Khrej mn service 9bel ma tbeddel lbas",
+      "clothesWrongGender": "Had l7wayej machi l jens dyalek",
+      "containerFull": "Khassek blayes zaydin",
+      "cuffedPlayer": "Player tmenotta",
+      "dbError": "Erreur f serveur",
+      "disarmedPlayer": "Player t7iyed lih sla7",
+      "equipped": "Mequipi",
+      "explosiveLive": "Explosif ch3il! Kaytfjer f %d s. B3ed.",
+      "fuseBurning": "Lfatil mazal ch3il! Lo7o w b3ed. Kaytfjer f %d s.",
+      "gaveItem": "3titiha",
+      "glassIntact": "Zjaj f triq, herrso lewwel",
+      "gotItem": "3tawk chi 7aja",
+      "handsFull": "Deja chadd chi 7aja f yeddek",
+      "inventoryFull": "Jyoubek 3amrin",
+      "liquidEmpty": "Khawya",
+      "nobodyNear": "7tta wa7ed machi 9rib kfaya",
+      "notHeld": "Walo f yeddek",
+      "notHungry": "Ma fikch jjo3",
+      "notInContainer": "Ma b9atch temma",
+      "notInWorld": "Mchat",
+      "notOwner": "Machi dyalek",
+      "notThirsty": "Ma fikch l3tech",
+      "notWearable": "Had l7aja ma tetlbesch",
+      "notWorn": "Walo f had lblasa",
+      "parachuteBagWorn": "Ma t9derch tlbes parachute w nta labes sac",
+      "parachuteWorn": "Deja labes parachute",
+      "removed": "T7eyyed",
+      "selfContainment": "Ma ymkench tdkhel f rasha",
+      "takeOnly": "Walo ma kayrja3 l lmachine",
+      "targetBusy": "Ma y9derch yakhdo daba",
+      "targetHandsFull": "Yeddih 3amrin",
+      "tooBig": "Kbir bzzaf bach tkhbbih, khasso ydkhol f tomobil wla carton",
+      "uncuffed": "Lmenotes t7eydou",
+      "weaponNoAmmo": "Ma kayn 7tta rsas m3ammer f had sla7",
+      "weaponUnloaded": "Sla7 deja khawi"
+    },
+    "tweak": {
+      "blockingBuild": "Nta m7bes lbni dyal chi 7aja, b3ed 3afak",
+      "finished": "Ta3dil sala",
+      "playersNearby": "Ma ymkench t7errek l7aja w players 9rab",
+      "tooFar": "B3id bzzaf mn lblasa fin tbna"
+    },
+    "vehicle": {
+      "alreadyRepaired": "Tomobil deja msl7a kamla",
+      "batteryAlready": "Deja kayna batterie ta7t capot",
+      "batteryFitted": "Batterie tterkbat",
+      "batteryFlat": "Lbatterie khawya",
+      "batteryPlaced": "Batterie m7tota bla tziyar: ziyyerha b Cliquet",
+      "batteryTightened": "Batterie tziyrat",
+      "batteryUnbolted": "Batterie mfekka: tomobil ma ghadich tdemarri 7ta tziyyerha",
+      "bonnetLocked": "Capot msdoud b sarout: 7ell tomobil lewwel",
+      "bonnetShut": "7ell capot lewwel",
+      "canFull": "Bidon dyal Lisans 3amer",
+      "cowlLocked": "Lghta dyal lmoteur msdoud b sarout: 7ell tomobil lewwel",
+      "cowlShut": "7ell lghta dyal lmoteur lewwel",
+      "engineBroken": "Moteur khasser",
+      "engineOn": "Tfi lmoteur lewwel",
+      "engineStalled": "Moteur t7ebes",
+      "gasBottleMounted": "Rekkebti lbouta",
+      "gasBottleNone": "Ma kaynach bouta f had support",
+      "gasBottleRemoved": "7eyyedti lbouta",
+      "gasBottleSlotFull": "Deja kayna bouta f had support",
+      "layWheel": "7ett rwida 7da tomobil, men b3d chedd Cle de Roue bach trekkebha.",
+      "needAnotherTool": "Khassek outil akhor bach tkemmel tsl7 had tomobil",
+      "needRatchet": "Khassek Cliquet",
+      "needTool": "Khassek %s bach tkemmel tsl7 had tomobil",
+      "noBattery": "Lmoteur ma bghach ydemarri: ma kaynach batterie",
+      "noBatteryIn": "Ma kaynach batterie ta7t capot",
+      "noFuel": "Salat lisans",
+      "partFailed": "Ma tbeddlatch l piece, l7wayej dyalek ba9yin",
+      "partInstalled": "Piece tterkbat rkhiya, ziyyerha b Cliquet wla ghadi tti7",
+      "partMissing": "Ma b9at 7tta piece temma bach t7eyydha",
+      "partNotHere": "W9ef 7da lblasa li katnasseb f tomobil m7loula w waqfa",
+      "partRemoved": "Piece t7iydat",
+      "partSecured": "Piece tziyrat",
+      "partSlotTaken": "Deja kayna piece temma. 7eyydha b Cliquet lewwel",
+      "partWrench": "Chedd Cliquet bach t7iyed piece",
+      "pushHandbrake": "Frayn lyed tchedd. Dkhol w 7ellou luwel.",
+      "pushTooHeavy": "T9il bzzaf bach tdfe3o. Skill dyal Qowwa a3la kaydfe3 tomobilat t9al.",
+      "refuelled": "T3ammer",
+      "repaired": "Tomobil tsl7at",
+      "starterBad": "Lmoteur ma bghach ydemarri: demarreur mat",
+      "starterFitted": "Demarreur tbeddel",
+      "starterIn": "Demarreur mazal f blasto",
+      "starterOk": "Demarreur khddam, ma kayn ma ytbeddel",
+      "starterPlaced": "Demarreur t7et merkhi: ziyyero b Cliquet",
+      "starterRemoved": "Demarreur tkhrej",
+      "starterTightened": "Demarreur tziyyer",
+      "starterUnbolted": "Demarreur mfkouk: tomobil ma ghadich tdemarri 7tta tziyyero",
+      "tankFull": "Reservoir 3amer",
+      "tightenBattery": "Ziyyer lbatterie: tomobil ma ghadich tdemarri",
+      "tightenStarter": "Ziyyer demarreur: tomobil ma ghadich tdemarri",
+      "trailerAttached": "Remorque trbtat",
+      "trailerDetached": "Remorque tfekkat"
+    },
+    "weld": {
+      "attachFar": "9errb l blassa fin katmchi",
+      "attachNotDefence": "Chedd difa3 bach trekbo",
+      "attachNotDoor": "Ghir bab li kaytrekkeb f bab dyal remorque",
+      "attachUnsupported": "Ghadi tb9a mdellya mn remorque temma",
+      "attached": "Difa3 tterkeb: soudih bach t9wwih",
+      "grindCut": "Soudure dyal lpanneau t9te3at w t7eyyed",
+      "grindNoBattery": "Disqueuse khassha Batterie dyal Outil mcharjia f jyoubek wla sac dyalek",
+      "grindNoDisc": "Disqueuse khassha Disque f jyoubek wla sac dyalek",
+      "grindNoPanel": "Ma kayn 7tta panneau msoudi 9rib bach t9te3o",
+      "hoseNoWelder": "7ett Poste Soudure f 2.5 metro menha lewwel",
+      "hoseOff": "Tfekk mn Poste Soudure",
+      "hoseOn": "Mrbout m3a Poste Soudure",
+      "noCylinder": "Rbet Bouta Kbira wla Bouta m3a Poste Soudure",
+      "noGas": "Lgaz li mrbout m3a Poste Soudure ma b9ach kafi l had difa3",
+      "noPanel": "Rekkeb difa3 lewwel, men b3d soudih b chalumeau",
+      "noPower": "Poste Soudure khasso Groupe fih lisans f 8 metro",
+      "noSlots": "Had tomobil ma kat9belch difa3at",
+      "priWelded": "Panneau msoudi ma kaytl3ch b Pied de Biche, 9et3o b Disqueuse",
+      "pried": "Lpanneau t9le3",
+      "takeTorch": "7ett Poste Soudure w khod chalumeau dyalo",
+      "torchStowed": "Chalumeau rje3 l Poste Soudure",
+      "welded": "Lpanneau tsouda"
+    },
+    "world": {
+      "adjust": "Qadd",
+      "buildFlat": "Bni mbsout",
+      "buildStanding": "Bni waqef",
+      "pitchedTent": "Khayma mnasba"
+    }
+  },
+  "lib": {
+    "webview": {
+      "needBrowser": "Lloba khassha browser dyal MTA. Activih f Settings."
+    }
+  },
+  "liquid": {
+    "Apple": "3assir Teffa7",
+    "BakingSoda": "Bicarbonate",
+    "CarbonatedWater": "Lma b Lghaz",
+    "Champagne": "Champagne",
+    "CopperOxide": "Oxyde dyal Nhas",
+    "Diesel": "Gazoil",
+    "Ethanol": "Ethanol",
+    "Fun": "Tfelya",
+    "HydroAcid": "Acide Chlorhydrique",
+    "IronOxide": "Oxyde dyal 7did",
+    "IronPowder": "Ghbra dyal 7did",
+    "Lemon": "3assir L7amed",
+    "Lemonade": "Limonada",
+    "Magnesium": "Magnesium",
+    "Milk": "7lib",
+    "Oil": "Zit",
+    "Orange": "3assir Limoun",
+    "Orangeade": "Mchroub limoun",
+    "Petrol": "Lisans",
+    "ProteinPowder": "Poudre dyal Proteine",
+    "SeaWater": "Lma dyal Lb7er",
+    "StrongThermite": "Khalita dyal Thermite II",
+    "StrongWhiskey": "Whisky Acid",
+    "Sugar": "Sokkar",
+    "Thermite": "Khalita dyal Thermite I",
+    "Turpentine": "Terebenthine",
+    "Water": "Lma",
+    "Whiskey": "Whisky",
+    "WineRed": "Chrab 7mer",
+    "WineWhite": "Chrab byed"
+  },
+  "lockpick": {
+    "force": {
+      "driveHelp": "Dekhkhel lama: drob mlli l3alama kat3eddi f lwost",
+      "tip": "Rass",
+      "twistHelp": "Dowwer: chedd bach tzid lqowwa, rkhi bach tb9a f lbande"
+    },
+    "grip": {
+      "holding": "Chadda",
+      "tooLoose": "Rkhiya bzzaf",
+      "tooTight": "Mziyra bzzaf"
+    },
+    "hud": {
+      "kitHelp": "Lkit kayched tension w kaydowwi lpin li kay7sel. Chedd bouton dyal souris, tle9 m3a lclick.",
+      "pickHelp": "Roulette dyal souris: tension. Sir l pin w chedd bouton dyal souris bach thezzo; tle9 m3a lclick bach yrekkeb.",
+      "picks": "Lockpicks",
+      "pinsSet": "%d / %d pins mrekkbin",
+      "tension": "Tension"
+    },
+    "msg": {
+      "lastPickGone": "Akher lockpick f lkit ma b9a ysla7",
+      "pickSnapped": "Lockpick therres f l9fel"
+    },
+    "pin": {
+      "alreadyUp": "Had pin deja fo9",
+      "binds": "Had pin chadd: kemmel thezz",
+      "click": "Click! Tle9 daba",
+      "falseClickHint": "Click ghalet: n9es tension bezzaf, w mn ba3d kemmel thezz",
+      "fellBack": "Ta7 3awed",
+      "freed": "Pins li t7bso tla9aw",
+      "overset": "Hezzito bzzaf: t7bes. N9es tension bach ttle9",
+      "set": "Trekkeb",
+      "setFell": "Pin mrekkeb ta7: zid tension",
+      "springy": "Kaynte9: had pin machi howa"
+    },
+    "wire": {
+      "alarm": "Hadak kan l immobiliseur",
+      "dash": "Tableau de bord ch3el",
+      "ignition": "contact",
+      "out": "Lkhit tfekk",
+      "relay": "relais",
+      "relayClacks": "Relais dar tak",
+      "spark": "Court-circuit! Chrara kattir",
+      "starter": "demarreur",
+      "whirr": "Demarreur kaydour, walakin walo ma che3el"
+    }
+  },
+  "loot": {
+    "category": {
+      "foodMedical": "Makla w Dwa",
+      "industrial": "Sel3a Sina3iya",
+      "lowGradeWeapons": "Sla7 Bsit",
+      "militaryWeapons": "Sla7 3askari",
+      "ordnance": "Mouna dyal rsas"
+    },
+    "msg": {
+      "cacheSignal": "[IDA3A D TAWARI2]: SIGNAL D MKHBA D SLA7: ITIJAH: %.1fDEG MASAFA: %.1fM MN: %s",
+      "supplyDrop": "[IDA3A D TAWARI2]: MOUNA NAZLA: #33CCFF\"%s\"#FFFF00 GHADI TTI7 F: #FFAA00\"%s\"",
+      "unknownLocation": "blasa ma m3roufach",
+      "unknownType": "Ma m3roufch"
+    },
+    "title": {
+      "lockupStash": "Lkhabya dyal lgaraj",
+      "supplyCrate": "Caisse dyal Lmouna",
+      "weaponCache": "Mkhba dyal Sla7"
+    }
+  },
+  "power": {
+    "menu": {
+      "mainsOff": "Tfi tri9",
+      "mainsOn": "Che3el tri9"
+    }
+  },
+  "radio": {
+    "command": {
+      "usage": "Isti3mal: /freq <%.1f-%.1f> (daba %.2f)"
+    },
+    "control": {
+      "power": "Tchghil",
+      "volume": "Sout"
+    },
+    "device": {
+      "boombox": "Boombox",
+      "carRadio": "Radio dyal Tomobil",
+      "cb": "Radio CB",
+      "comms": "Ittisalat",
+      "dispatch": "Radio dyal Dispatch",
+      "field": "Radio dyal Terrain",
+      "marine": "Radio dyal Bher",
+      "satellitePhone": "Tilifoun Satellite",
+      "set": "Poste Radio"
+    },
+    "error": {
+      "busy": "Kayn chi wa7ed deja kaydiffusi 3la %.2f",
+      "changed": "Chi wa7ed beddel radio f had lwe9t: 3awed jerreb",
+      "noBattery": "Ma kaynach tri9: dir Batterie dyal Outil",
+      "noPower": "Radio ma fiha tri9",
+      "noRadio": "Khassek radio ch3la bach dir hadchi",
+      "noRoom": "Ma kaynach blassa l Batterie dyal Outil: khwi ydik wla khwi blassa f jyoubek",
+      "noSky": "Tilifoun Satellite khasso sma mkchoufa",
+      "noSupply": "Ma kaynach tri9: che3el Groupe fih lisans f 8 metro, wla sta3mel bni fih tri9",
+      "noToolBattery": "Khassek Batterie dyal Outil f ydik, f jyoubek wla f sac",
+      "notHeld": "Chedd radio f ydek bach treglih",
+      "receiveOnly": "Had radio ghir katsme3",
+      "reserved": "%.2f dyal chi station"
+    },
+    "hint": {
+      "listenOnly": "Ghir katsme3: kathder f radio li ch3elti lwel",
+      "memory": "Chedd bouton dyal memoire bach tkhbbi lfrequence",
+      "tabs": "Lisser w limen kaybeddlo radio"
+    },
+    "menu": {
+      "useRadio": "Sta3mel radio"
+    },
+    "mode": {
+      "broadcast": "Idha3a",
+      "earpiece": "Ecouteur",
+      "speaker": "Haut-parleur",
+      "twoWay": "Juj jihat"
+    },
+    "power": {
+      "eject": "Khrej batterie",
+      "install": "Dkhel batterie",
+      "mainsOrGenerator": "Tri9 wla Groupe",
+      "noBattery": "Bla batterie",
+      "vehicle": "Tri9 dyal tomobil"
+    },
+    "station": {
+      "blueParlor": "Blue Parlor Radio",
+      "capitolWire": "Capitol Wire",
+      "emergencyBroadcast": "Idha3a dyal Tawari2",
+      "jazzAgeBallroom": "Jazz Age Ballroom",
+      "midnightReadings": "Midnight Readings",
+      "staticOrbit": "Static Orbit"
+    },
+    "status": {
+      "broadcasting": "Kat-diffusi 3la %.2f",
+      "memorySet": "Memoire %d 3la %.2f",
+      "off": "MTFI",
+      "radioOff": "Radio tfat",
+      "radioOn": "Radio ch3la: %.2f",
+      "static": "TCHWICH",
+      "tuned": "Mreggel 3la %.2f",
+      "twoWay": "JUJ JIHAT"
+    },
+    "tune": {
+      "askFrequency": "Dkhel frequence bin %.1f w %.1f",
+      "frequency": "Frequence"
+    }
+  },
+  "ranking": {
+    "column": {
+      "best": "A7san",
+      "current": "L7aliya",
+      "ping": "Ping",
+      "timeAlive": "Mddat l7ayat"
+    },
+    "status": {
+      "dead": "Mayet"
+    },
+    "time": {
+      "days": "%dd",
+      "hours": "%dh",
+      "minutes": "%dm"
+    },
+    "window": {
+      "onlineNow": "Connectin daba",
+      "title": "Tartib dyal Lb9a",
+      "topTen": "Top 10 dyal a7san natayej chakhsiya"
+    }
+  },
+  "replay": {
+    "camera": {
+      "follow": "Tbe3",
+      "free": "7orr",
+      "orbit": "Orbita",
+      "side": "Mn jenb",
+      "top": "Mn fo9"
+    },
+    "carried": {
+      "hands": "Yeddin",
+      "holster": "Blast sla7",
+      "title": "Chno kan 3ando",
+      "worn": "Lâbes"
+    },
+    "control": {
+      "accelerate": "Zid sor3a",
+      "aim": "Nichan",
+      "backward": "Lur",
+      "brake": "Frayn",
+      "crouch": "Tkemmech",
+      "engineBay": "Blast lmotor",
+      "enterExit": "Dkhol/khroj",
+      "fire": "Tir",
+      "forward": "Lgoddam",
+      "glovebox": "Boite a Gants",
+      "handbrake": "Frayn lyed",
+      "horn": "Klaxon",
+      "inventory": "Inventaire",
+      "jump": "Nqez",
+      "left": "Lisser",
+      "lock": "Sedd",
+      "lookBehind": "Chouf lur",
+      "nextWeapon": "Sla7 jay",
+      "previousWeapon": "Sla7 li qbel",
+      "right": "Limen",
+      "sprint": "Jri",
+      "walk": "Tmcha"
+    },
+    "event": {
+      "broadcastStarted": "Bda ybetth 3la {freq}",
+      "broadcastStopped": "Wqef lbath",
+      "buildingMoved": "7errek {uname} ({pose})",
+      "buildingPlaced": "7ett {uname}",
+      "buildingRemoved": "Hdem {uname}",
+      "buildingRoofed": "Seqqef {uname}",
+      "buttonPressed": "Brek 3la bouton",
+      "clothesChanged": "Beddel 7wayjo",
+      "cookerFoodPlaced": "7ett lmakla 3la réchaud",
+      "crafted": "Sawb {uname}",
+      "crateOpened": "7ell caisse",
+      "died": "Mat ({cause})",
+      "doorDropped": "Lo7 bab",
+      "doorHauled": "Hezz bab",
+      "dumpsterOpened": "7ell poubelle kbira",
+      "dutyChanged": "Service dyal staff tbeddel",
+      "explosiveArmed": "Arma {uname}",
+      "explosiveDetonated": "{uname} tfjer",
+      "floodlightSwitched": "Che3el/tfa projecteur",
+      "foodCooked": "Lmakla tyebat",
+      "generatorStarted": "Che3el Groupe",
+      "generatorStopped": "Tfa Groupe",
+      "hitByWeapon": "Tdreb b slah {weapon}, khser {loss}",
+      "itemCreated": "{uname} tsawb ({source})",
+      "itemDestroyed": "{uname} tkhesser ({reason})",
+      "itemDropped": "Lo7 {uname}",
+      "itemGiven": "3ta {uname} l {to}",
+      "itemLoaded": "Chargea {uname} mn {world_uname}",
+      "itemMoved": "7errek {uname} ({direction})",
+      "itemPickedUp": "Hezz {uname}",
+      "itemPutAway": "Khebba {uname}",
+      "itemTaken": "Khda {uname} mn container",
+      "itemUnworn": "7iyyed l7aja dyal {slot}",
+      "itemWorn": "Lbes {uname} ({slot})",
+      "joined": "Dkhel l serveur",
+      "keypadBypassed": "Dowez clavier dyal {uname}",
+      "keypadFitted": "Rekkeb clavier f {uname}",
+      "keypadOpened": "7ell clavier dyal {uname}",
+      "keypadWrongCode": "Code ghalet f clavier dyal {uname} (#{attempts})",
+      "left": "Khrej mn serveur ({quit_reason})",
+      "leverPulled": "Jbed manette dyal do",
+      "lockupUnlocked": "7ell lgaraj",
+      "loggedIn": "Dkhel l compte",
+      "machineFinished": "Machine kemmlat {uname}",
+      "radioBattery": "Batterie dyal radio: {action}",
+      "radioRefused": "Radio refusat: {code}",
+      "radioSetting": "Beddel {key} dyal radio",
+      "radioSwitched": "Che3el/tfa radio {device}",
+      "radioTuned": "Reggel radio 3la {freq}",
+      "rescuedFromMap": "Tnja mn ta7t lkharita",
+      "roofRefused": "Sqef trefed f {uname}",
+      "spawned": "Ban f lkharita",
+      "staffAction": "Staff: {action} mn 3end {actor}",
+      "vehicleEngine": "Contact dyal tomobil {vehicle_id}",
+      "vehicleEntered": "Tla3 f tomobil {vehicle_id} (model {model}, blassa {seat})",
+      "vehicleExited": "Nzel mn tomobil {vehicle_id}",
+      "vehicleExploded": "Tomobil {vehicle_id} tfejrat",
+      "vehicleGloveboxOpened": "7ell Boite a Gants dyal tomobil {vehicle_id}",
+      "vehicleGunOverheated": "Slah dyal tomobil {vehicle_id} skhon bzaf",
+      "vehicleLocked": "Sedd/7ell tomobil {vehicle_id}",
+      "vehiclePartFitted": "Rekkeb pièce f tomobil {vehicle_id}",
+      "vehiclePartRemoved": "7iyyed pièce mn tomobil {vehicle_id}",
+      "vehiclePushed": "Dfe3 tomobil {vehicle_id}",
+      "vehicleRefuelled": "3ammer lessence f tomobil {vehicle_id}",
+      "vehicleRemoved": "Tomobil {vehicle_id} t7eydat ({reason})",
+      "vehicleRescued": "Tomobil {vehicle_id} tnjat",
+      "vehicleRopeTied": "Rbet 7bel f tomobil {vehicle_id}",
+      "vehicleRopeUntied": "7ell 7bel mn tomobil {vehicle_id}",
+      "vehicleSank": "Tomobil {vehicle_id} ghreqat",
+      "vehicleStalled": "Moteur dyal tomobil {vehicle_id} tfa ({code})",
+      "vehicleTowbarFitted": "Rekkeb barre dial remorquage f tomobil {vehicle_id}",
+      "vehicleTowbarRemoved": "7iyyed barre dial remorquage mn tomobil {vehicle_id}",
+      "vehicleTrailerAttached": "Rbet remorque f tomobil {vehicle_id}",
+      "vehicleTrailerDetached": "Fekk remorque mn tomobil {vehicle_id}",
+      "vehicleWheelFitted": "Rekkeb roue f tomobil {vehicle_id}",
+      "vehicleWheelRemoved": "7iyyed roue mn tomobil {vehicle_id}",
+      "vendingBroken": "Hrres machine dyal lbi3",
+      "wokeUp": "Fa9"
+    },
+    "protect": {
+      "ended": " >  Lhimaya dyalk mn ba3d replay salat.",
+      "endedAttacked": " >  Lhimaya dyalk mn ba3d replay salat: nta hjamti.",
+      "endedVehicle": " >  Lhimaya dyalk mn ba3d replay salat: dkhelti l tomobil.",
+      "protectedSeconds": " >  Nta mhmi %d tanya: 7ta wa7ed ma ymken ijre7ek wla imess fik wla f tomobil dyalk. Ila hjamti 3la chi wa7ed wla dkhelti l tomobil kat-sali.",
+      "timeLeft": "Lhimaya dyal replay: %d s"
+    },
+    "session": {
+      "ended": " >  Replay sala.",
+      "higherStaff": " >  Replay: had compte dyal staff b niveau kter.",
+      "loading": " >  Replay: kaytchargé...",
+      "loadingCharacter": " >  Replay: kaytchargé %s (personnage %d)...",
+      "noSuchTarget": " >  Replay: ma kaynch had lla3eb wla personnage: %s",
+      "nothingRecorded": " >  Replay: ma tsejjel walo l %s f had lwe9t.",
+      "ready": " >  Replay wajed: %d l7adat. Backspace wla l bouton Wqef kaysaliha.",
+      "showingOwn": " >  %s kaywerrik replay dyal personnage dyalk. Backspace wla l bouton Wqef kaysaliha.",
+      "summary": " >  Replay dyal %s: %d échantillons, %d l7adat, %d versions dyal l7wayej, %d la3ibin khrin, %d tomobilat (%d ajza2).",
+      "targetNothing": " >  Replay: %s ma 3endo walo msejjel f had lwe9t."
+    },
+    "ui": {
+      "banner": "REPLAY",
+      "event": "L7adat",
+      "go": "Sir",
+      "goTo": "Sir l",
+      "helpLine": "Tab: souris   Espace: le3eb   [ ]: sor3a   Fléches: khetwa   PgUp/PgDn: l7adat   C: caméra   Backspace: wqef",
+      "pause": "Pause",
+      "paused": "(f pause)",
+      "play": "Le3eb",
+      "player": "Lla3eb",
+      "skipIdle": "Fowet lwe9t lkhawi",
+      "stop": "Wqef",
+      "title": "Replay",
+      "view": "Chouf"
+    }
+  },
+  "seed": {
+    "apple": "Teffa7a",
+    "banana": "Banane",
+    "lemon": "7amda",
+    "orange": "Limouna",
+    "tomato": "Maticha",
+    "unknown": "Ma m3roufch"
+  },
+  "staff": {
+    "bugs": {
+      "alreadyListed": "Deja kayn hna? Ma tbelleghch 3lih 3awed: sir fin kayw9e3 lik w brek 3la bouton.",
+      "attachShot": "Zid screenshot li ttakhed mnin ktebti /bug",
+      "closedNote": "Had rapport msdoud. Ila jawebti kayt7ell 3awed.",
+      "colIssue": "Mochkil",
+      "colKind": "No3",
+      "colPlayers": "La3bin",
+      "colReport": "Rapport",
+      "expectLabel": "Chnou kenti katsenna yw9e3? (ikhtiyari)",
+      "happensToMe": "Kayw9e3 liya 7tta ana",
+      "howToTitle": "Kifach tkteb rapport li n9edro nsel7oh",
+      "kindLabel": "Achmen no3 dyal bug hada?",
+      "noReports": "Mazal ma bellaghti 3la 7tta 7aja.",
+      "notedThanks": "Tsejjel, choukran. Ghatl9a had lmochkil f Rapports dyali.",
+      "reply": "Jaweb",
+      "sendAnyway": "Sifet wakha hakka",
+      "sendReport": "Sifet rapport",
+      "sending": "Kansifet...",
+      "sentWithNote": "Kaymchi m3a rapport dyalek: fin nta, tomobil dyalek, l7aja li f yeddik, ping, FPS w les erreurs dyal script lekhrin.",
+      "stepsFirstNudge": "Les rapports li fihom les etapes kaytsel7o homa lwlin. Zidhom ila 9derti, wla sifto kif ma howa.",
+      "stepsLabel": "Kifach n9edro n3awdoh? Etape b etape.",
+      "tabKnown": "Machakil me3roufin",
+      "tabMine": "Rapports dyali",
+      "tabReport": "Bellegh 3la bug",
+      "thanksNumber": "Choukran! Rapport dyalek howa ra9m %d. Les reponses kayban hna.",
+      "tipLanguage": "Kteb b logha dyalek. 7na kantarjmoh.",
+      "tipOne": "Bug wa7ed f kol rapport.",
+      "tipOtherPlaces": "Les cheaters f /report. Talab dyal 7iyed lban w les idees f Discord dyalna, machi hna.",
+      "tipScreenshot": "Kayttakhed screenshot dyal l'ecran dyalek mnin katkteb /bug. Nta li katkhtar wach tzido.",
+      "tipSteps": "Goul chnou derti, etape b etape, bach n9edro n3awdoh.",
+      "tipWhere": "Bellegh 3lih f lblasa fin kayw9e3. Lblasa dyalek, tomobil dyalek w l7aja li f yeddik kaymchiw m3ah.",
+      "updateToast": "Rapport dyal bug %d fih jdid. Kteb /bug bach t9rah.",
+      "updatesLogin": "Rapports dyal bugs dyalek fihom %d dyal jdid. Kteb /bug bach t9rahom.",
+      "whatHappened": "Chnou w9e3?",
+      "windowTitle": "Rapports dyal bugs",
+      "writeReport": "Kteb rapport"
+    },
+    "command": {
+      "insufficientAuthority": " >  Ma 3ndekch sola bach tsta3mel had lcommande."
+    },
+    "duty": {
+      "teleportedToYou": " >  %s#FFFF00 tteleporta 3endek",
+      "teleportedYou": " >  %s#FFFF00 teleportak"
+    },
+    "error": {
+      "alreadyOn": "Nta deja f had lmochkil.",
+      "dailyLimit": "Wselti l 7edd dyal rapports dyal bugs dyal lyoum. Choukran 3lihom kamlin!",
+      "emptyMessage": "Kteb message b3da.",
+      "issueClosed": "Had lmochkil msdoud.",
+      "notFound": "Had rapport ma b9ach kayn.",
+      "notYours": "Had rapport machi dyalek.",
+      "saveFailed": "Ma t9derch ytsejjel; 3awed jerreb mn b3d chwiya.",
+      "slowDown": "Tsenna chi secondes 9bel message jay.",
+      "tooShort": "Wsef chnou w9e3 b chwiya dyal tafasil kter (20 7arf 3la l9all).",
+      "tooSoon": "Yallah sifetti rapport. Tsenna d9i9a 9bel ma tsifet wa7ed akhor."
+    },
+    "hint": {
+      "building": "W9ef 7da lbni: lblasa dyalek katsejjel m3a rapport.",
+      "combat": "Goul chkoun kan tmma w achmen sla7. Bellegh 3lih fin w9e3 ila 9derti.",
+      "crash": "Goul chnou kenti katdir f les secondes li 9bel. FPS dyalek w les erreurs lekhrin kaytsejjlo.",
+      "interface": "Goul achmen fenetre wla menu w 3lach brekti. Machi kol fenetre katban f screenshot.",
+      "item": "Hezz l7aja wla w9ef fo9ha: l7aja li f yeddik katsejjel m3a rapport.",
+      "other": "Bellegh 3lih f lblasa fin kayw9e3: lblasa dyalek katsejjel m3a rapport.",
+      "vehicle": "Gles f tomobil wla w9ef 7daha: katsejjel m3a rapport.",
+      "world": "W9ef f lblasa b ddebt: lblasa dyalek katsejjel m3a rapport."
+    },
+    "kind": {
+      "building": "Lbni",
+      "combat": "Combat",
+      "crash": "Crash wla lag",
+      "interface": "Interface",
+      "item": "7aja",
+      "other": "7aja khra",
+      "world": "L3alam wla lkharita"
+    },
+    "moderation": {
+      "banned": " >  #E85454Nta mbanni! #FFFF00Sabab: #33CCFF%s",
+      "frozen": " >  Admin jemmdek",
+      "frozenTimed": " >  Admin jemmdek l %d tanya",
+      "kicked": " >  Tjrrti, sabab: #33CCFF%s",
+      "mutedFor": " >  Tsketti mn chat l3am l #FFAA00%d #FFFF00tanya, Sabab: #33CCFF%s",
+      "mutedForever": " >  Ntaya msketti l dima.",
+      "mutedReason": " >  Tsketti mn chat l3am, Sabab: #33CCFF%s",
+      "mutedRemaining": " >  Ntaya msketti. Lwa9t li b9a: %s",
+      "unfrozen": " >  Daba t9der tt7rrek.",
+      "unmuted": " >  Daba t9der tketeb 3awtani.",
+      "warned": " >  Tnebbhti (%d/5) 3la: %s. 5 tanbihat = ban dyal nhar."
+    },
+    "reports": {
+      "noPlayerFound": " >  Ma tl9a 7ta player.",
+      "noPlayerWithin100m": " >  Ma tl9a 7ta player f 100m"
+    },
+    "status": {
+      "confirmed": "Mconfirmi",
+      "duplicate": "Mkerrer",
+      "fixed": "Tsella7",
+      "inProgress": "Kaytsella7",
+      "invalid": "Machi bug",
+      "needInfo": "Khass ma3loumat kter",
+      "new": "Jdid",
+      "retest": "Tsella7, 3afak jerreb 3awed",
+      "wontfix": "Ma ghaytsella7ch"
+    }
+  },
+  "tutorial": {
+    "hint": {
+      "accessBag": "T9der t7el sac dyalek b [H] w tkhtar sac dyalek lte7t f liste.",
+      "addedBag": "Zedti 7aja l sac dyalek. T9der t7el sac dyalek b [H] w tkhtar sac dyalek lte7t f liste.",
+      "addedContainer": "Zedti 7aja l container. Containers homa blayes bach t7ett fihom l7wayej, b7al coffre, caissat w sacat.",
+      "addedPockets": "Dkhelti 7aja l jyoubek. Ila kanu jyoubek 3amrin, l7aja ghadi tt7et f sac dyalek.",
+      "bagOnGround": "Brek [F] mra wa7da bach t7el sac li f l2erd; chedd [F] bach thezzo.",
+      "bars": "Se77a, dir3, jjo3 w l3tech homa fiches dyal wra9 b 3echr dyal lmrab3at. Kolma 9allou lmrab3at lmlawnin, kolma kan khtir: sfer ila kan na9es, 7mer ila kan khtir bzzaf, w f l7mer katbda tkhser se77a. F s7ab sam, kaybano fiches khrin dyal l7maya dyal lmask w ssem.",
+      "beforeYouGo": "9bel ma temchi: [F] mn lor dyal camion kat7el coffre dyalo, [G] f korsi dyal chifor kat7el Boite a Gants. Temma, Cliquet kayziyyer l bibane li rkhawin w kaychedd batterie f blasstha.",
+      "bonnetEmpty": "7ett dakchi li f yeddek b [N]. Mn ba3d w9ef 9oddam camion w brek [E] bach t7ell capot.",
+      "bonnetOpen": "W9ef 9oddam camion, yeddik khawyin, w brek [E] bach t7ell capot.",
+      "bonnetShut": "Khwi ydik lewwel b [N]. Men b3d brek [E] 9eddam camion bach t7el capot.",
+      "chat": "Brek [T] bach tehder. Katbda f chat global, li kay9rah kolchi. /l <message> katwsel ghir l les joueurs li 9rib mennek b 40 m, /r <message> katkhrej f radio li m3ak. Ila ktebti /g, /l wla /r bo7dhom, katbeddel fin kayhder [T].",
+      "dashboard": "Tableau de bord: BAT katch3el mlli lbatterie tay7a, CHK mlli lmoteur m3tel. L3a9rab 3la limen kaywerri charge dyal lbatterie.",
+      "driveForward": "Chedd [W] bach tsou9 l 9eddam.",
+      "dropItem": "Mli katlo7 chi 7aja, players khrin y9dro yhezzouha. Ktar l7wayej t9der t3awed thezzhom b [F].",
+      "engineFix": "W %s f yeddek, w9ef 7da capot m7loul w brek [E]. Tsenna 7tta yt9ad.",
+      "engineOff": "Lmoteur khddam. Gles f camion w brek [Y] bach ttfih.",
+      "fitWheel": "Brek [F] 7da lmoyeu lkhawi. Kliki 3la ecrou w chedd bouton dyal souris 7tta yt9iyyed. Dir 6 kamlin.",
+      "fuelPour": "وقف فالجهة ليسر، نيشان مورا باب الشيفور وقدّام الرويضة اللورانية. دور لغطا ديال الريزيرفوار وشوف فيه. بقى ضاغط على [F] وبلا ما تتحرك.",
+      "getIn": "Tle3 l camion: w9ef 7da bab chifor w brek [F].",
+      "getInEmpty": "7ett dakchi li f yeddek b [N]. Mn ba3d tle3 l camion: w9ef 7da bab chauffeur w brek [F].",
+      "getOutForSeat": "خرج بـ [F] وعاود طلع من جهة الشيفور.",
+      "getOutForTool": "خرج بـ [F] وسير جيب هاد الأداة: %s.",
+      "handAmmo": "Hadi katbyen ~>~ l item li f yddek w rsas dyalo",
+      "help": "Tlefti? Kteb /help f ay we9t: kaycher7 l2assasiyat, lbouttonat w lcommandes. /recipes kaywerrik ach t9der tsawb.",
+      "holstered": "Khebbiti 7aja. L7wayej mkhebbyin t9der tjibhom bzerba b [Y] 3awtani.",
+      "introBag": "Hada sac dyalek. Sacat homa blassa zayda l tkhzin. Kaynin bzzaf dyal anwa3 sacat b 7jam mkhtalfin.",
+      "introPockets": "Hado jyoub dyal chakhsiya dyalek. Hado machi sac dyalek.",
+      "itemOptions": "Hadou homa les options dyal l7aja li khtariti. Equipi kat7ettha f yeddek. Jme3 katjerreb tjme3ha m3a l7aja li f yeddek.",
+      "keyPrompts": "Hadi katgoul lik ~>~ ach men touches tbrek",
+      "noFuel": "Reservoir khawi. 3emmro b Bidon dyal Lisans lewwel.",
+      "noKey": "ما كاينش الساروت. بقى ضاغط على [Y] واختار توصل الخيوط ولا تفتح الكونتاكت بالقوة.",
+      "nuts": "Kliki 3la ecrou w chedd bouton dyal souris bach tdoro. Dir ga3 %d ecrous.",
+      "pickUpTool": "Hezz %s men l2erd: w9ef 3lih w brek [F].",
+      "placeWheel": "W9ef 7da lmoyeu lkhawi w brek [N] bach t7ett rrwida f l2erd.",
+      "putDownPickUp": "7ett dakchi li f yeddek b [N]. Mn ba3d hezz %s.",
+      "radio": "Chat dyal radio khasso radio: l9a wa7ed, rekkeb fih Batterie dyal Outil w che3lo. /radio wla [R] kat7elo bach treglih (87.5-108). Les joueurs li f nefs lfrequence w f lmasafa dyalha kaywselhom /r dyalek. Ktar tomobilat fihom radio dyalhom.",
+      "startForced": "شد هاد الأداة %s فيدك وبقى ضاغط على [Y] باش تشعل الموتور.",
+      "toolDone": "Had l'outil dar khdmto. Lista katwerrik ina wa7ed khassek daba.",
+      "twistMenu": "بقى ضاغط على [Y] واختار «%s». إلا خرج غير الشرار من الخيوط، عاود جرّب.",
+      "twistWires": "بقى ضاغط على [Y] باش تلوي الخيوط على بعضياتهم. إلا خرج غير الشرار، عاود جرّب.",
+      "tyresRemove": "W9ef 7da rwida mcrevya w brek [F]. Kliki 3la ecrou w chedd bouton dyal souris 7tta yt7ell. Dir 6 kamlin.",
+      "welcome": "Mer7ba bik f tutorial! Chouf 7dak w jerreb. Rasa2il dyal l3awn ghadi ybanou hna! Ketteb /exit bach tkhrej mn tutorial.",
+      "wheelLay": "Brek [N] bach t7ett rrwida f l2erd 7da camion. Mn ba3d chedd Cle de Roue f yeddek w brek [F].",
+      "wheelOff": "Rrwida t7eydat. Hezz rwida dyal sekour w 7ettha 7da lmoyeu b [N]. Mn ba3d chedd %s w brek [F]."
+    },
+    "msg": {
+      "complete": "Ta3lim sala! Kteb /tutorial bach tkhrej.",
+      "done": "Deja kmmelti ta3lim.",
+      "goal": "Bach tkhrej mn ta3lim, sl7 Bobcat, beddel pneus mcreviyin dyalo, 3emmer reservoir w sougo.",
+      "roomLoading": "بيت التدريب ما زال كيتحمّل. إلا طال الحال، عاود دخل باش تجرّب من جديد."
+    },
+    "step": {
+      "changeTyres": "Beddel pneus li mcreviyin",
+      "checklist": "Liste",
+      "drive": "Sou9",
+      "fillTank": "3ammer reservoir",
+      "good": "Mzyan!",
+      "openBonnet": "7ell capot",
+      "repairEngine": "Sl7 lmoteur",
+      "startEngine": "Demarri lmoteur"
+    }
+  },
+  "ui": {
+    "list": {
+      "back": "Rje3",
+      "options": "Options"
+    }
+  },
+  "vehicles": {
+    "armour": {
+      "attachHere": "rbet hna",
+      "cancel": "lghi",
+      "grinding": "Kan9te3",
+      "hangsOffTrailer": "Ghadi tb9a mdellya mn remorque hna",
+      "onlyDoor": "Ghir bab li kaytrekkeb f lbab",
+      "prying": "Kan9le3",
+      "welding": "Soudure"
+    },
+    "bay": {
+      "repairEngine": "Sl7 lmoteur",
+      "repairing": "Kansl7",
+      "tightenBattery": "Ziyyer lbatterie",
+      "tightenStarter": "Ziyyer demarreur",
+      "tighteningBattery": "Kanziyyer lbatterie",
+      "tighteningStarter": "Kanziyyer demarreur",
+      "unboltBattery": "Fekk lbatterie",
+      "unboltStarter": "Fekk demarreur",
+      "unboltingBattery": "Kanfekk lbatterie",
+      "unboltingStarter": "Kanfekk demarreur"
+    },
+    "bodypart": {
+      "fitting": "Kanrekkeb piece",
+      "removing": "Kan7eyyed piece",
+      "tightening": "Kanziyyer piece"
+    },
+    "bottle": {
+      "mounting": "Kanrekkeb Bouta",
+      "taking": "Kan7eyyed lbouta"
+    },
+    "fuel": {
+      "fillCan": "Kan3ammer bidon dyal lisans",
+      "hangUpNozzle": "Rjje3 l pistolet dyal lkerosène",
+      "hoseLimit": "Ttiyo ma kaywselch kter: l pistolet rje3 l pompe",
+      "jetOnly": "Had tiyyara kat5dem b lkerosène dyal tiyyarat, machi b lisans.",
+      "petrolOnly": "Had tomobil kat5dem b lisans, machi b lkerosène.",
+      "pumpNoPower": "Lpompe ma fihach do",
+      "refuelling": "Kan3ammer",
+      "standAtCap": "3ammer men bouchon dyal lisans: w9ef 7dah, wajho w chouf fih",
+      "takeNozzle": "Khod l pistolet dyal lkerosène"
+    },
+    "general": {
+      "finishFirst": "Kemmel l khedma li f tomobil lewla",
+      "getOutFirst": "Hbet mn tomobil lewla",
+      "needOtherTool": "Khassek outil akhor"
+    },
+    "ghost": {
+      "chainAgo": "Tfjer f tfjira mtsalsla hadi %s",
+      "chainBy": "Tfjer f tfjira mtsalsla dyal %s hadi %s",
+      "days": "%d d",
+      "explodedAgo": "Tfjer hadi %s",
+      "explodedBy": "Tfjer b sbab %s hadi %s",
+      "hours": "%d h",
+      "minutes": "%d min",
+      "sunkAgo": "Ghre9 hadi %s"
+    },
+    "handbrake": {
+      "off": "Frayn lyed t7ell",
+      "on": "Frayn lyed tchedd"
+    },
+    "ignition": {
+      "batteryFlat": "Lbatterie khawya: 7ellha b Cliquet f blast lmotor ([%s]) w 7ett wa7da 3amra",
+      "batteryLoose": "Lbatterie merkhiya: ziyyerha b Cliquet f blast lmotor ([%s])",
+      "bonnetOpen": "Capot m7lol w kaysedd triq: seddo men l9eddam dyal tomobil ([%s])",
+      "engineWrecked": "Lmoteur mherres: sle7o b %s f blast lmotor ([%s])",
+      "forceOption": "Herres barillet dyal lcontact (3emmro ma ghadi y9bel sarout)",
+      "forceProgress": "Kanherres lcontact",
+      "forcedNeedsScrewdriver": "Lcontact therres: chedd [%s] b Tournevis f ydek bach tdemarri lmoteur",
+      "hotwireOption": "7iyed lghta w tbe3 lkhyout (wassel lkhyout)",
+      "hotwireProgress": "Kanwassel lkhyout dyal lcontact",
+      "noBattery": "Ma kaynach batterie: 7ett Batterie dyal Tomobil f blast lmotor ([%s]) w ziyyerha b Cliquet",
+      "noKeyBox": "Bla sarout: qelleb f Boite a Gants ([%s]), wla chedd [%s] b Kit dyal Lockpick wla Tournevis f ydek",
+      "noKeyHold": "Bla sarout: chedd [%s] b Kit dyal Lockpick wla Tournevis f ydek",
+      "pickProgress": "Kan7ell lcontact b lockpick",
+      "restoreOption": "Rejje3 lkhyout kif kano (sarout ghadi ykhdem 3awed)",
+      "restoreProgress": "Kanrejje3 lkhyout",
+      "starterDead": "Demarreur mat: 7ello b Cliquet f blast lmotor ([%s]) w 7ett wa7ed jdid",
+      "starterLoose": "Demarreur merkhi: ziyyero b Cliquet f blast lmotor ([%s])",
+      "starterMissing": "Ma kaynch demarreur: 7ett Demarreur f blast lmotor ([%s]) w ziyyero b Cliquet",
+      "tankEmpty": "Rreservoir khawi: 3ammro men Bidon dyal Lisans",
+      "wiresSparked": "Lkhyout ghir khrrjo chrara: chedd [%s] bach tlwihom 3awed"
+    },
+    "lock": {
+      "craftingKey": "Kansne3 sarout",
+      "fittingChain": "Kanrekkeb 9fel w Snsla",
+      "forceDoor": "Kanherres l9fel dyal lbab",
+      "forceTrunk": "Kanherres l9fel dyal lcoffre",
+      "installingKeypad": "Kanrekkeb clavier",
+      "nothingLeft": "Ma b9a walo yetsedd f had tomobil",
+      "pickDoor": "Kan7ell l9fel dyal lbab",
+      "pickTrunk": "Kan7ell l9fel dyal lcoffre"
+    },
+    "push": {
+      "handbrakeOn": "frayn lyed tchedd",
+      "push": "Dfe3",
+      "stop": "Hbes ma tdfe3ch",
+      "tooHeavy": "t9il bzzaf"
+    },
+    "repair": {
+      "bitBroken": "Had tomobil mkhessra chwiya! Bach tsl7ha, chedd Mterqa f yeddek w brek [E] w ntaya 9eddam tomobil. 7ell capot lowel, ila kan.",
+      "broken": "Had tomobil mkhessra! Bach tsl7ha, chedd Tournevis f yeddek w brek [E] w ntaya 9eddam tomobil. 7ell capot lowel, ila kan.",
+      "slightlyBroken": "Had tomobil fiha chi 3iba sghira! Bach tsl7ha, chedd Cliquet f yeddek w brek [E] w ntaya 9eddam tomobil. 7ell capot lowel, ila kan.",
+      "veryBroken": "Had tomobil mkhessra bzzaf! Bach tsl7ha, chedd Cle f yeddek w brek [E] w ntaya 9eddam tomobil. 7ell capot lowel, ila kan."
+    },
+    "towing": {
+      "alreadyHasBar": "Had tomobil fiha deja barre dial remorquage",
+      "alreadyHitched": "Kayna chi 7aja mchedda tmma deja",
+      "barFitted": "Barre dial remorquage tterkbat",
+      "barOnRear": "Barre dial remorquage katrekkeb mn lor",
+      "barRemoved": "Barre dial remorquage t7iydat",
+      "doesNotFit": "Barre dial remorquage ma katji9ch m3a had tomobil",
+      "fitBarFirst": "Rekkeb barre dial remorquage bach terbet l7bel hna",
+      "fittingBar": "Kanrekkeb barre dial remorquage",
+      "removeBar": "7iyed barre dial remorquage",
+      "removingBar": "Kan7iyed barre dial remorquage",
+      "ropeOffFirst": "7iyed l7bel wla remorque mn barre dial remorquage lewla",
+      "ropeTied": "L7bel trbet: zid b chwiya",
+      "ropeTooFar": "L7bel ma kaywselch 7tal tmma",
+      "ropeUntied": "L7bel t7ell",
+      "tieFirst": "Rbet l7bel f barre dial remorquage lewla",
+      "tieToOther": "Daba rbet l7bel f l9eddam dial chi tomobil khra"
+    },
+    "trunk": {
+      "gloveboxTitle": "Boite a Gants %s",
+      "occupied": "Kayn chi wa7ed kaychouf f had lkoffre",
+      "open": "7ell l coffre",
+      "title": "Coffre %s"
+    },
+    "wheel": {
+      "escapeStop": "Escape: w9ef",
+      "installingProgress": "Kanrekkeb rwida: %d ecrous",
+      "ratchet": "Cliquet",
+      "removingProgress": "Kan7eyyed rrwida: %d ecrous",
+      "standBeside": "W9ef 7da rrwida w Cle de Roue f yeddek",
+      "takes": "Had tomobil katakhod %s",
+      "threadHint": "Kliki 3la ecrou, wla khtar wa7ed b [A] w [D]. Chedd bouton dyal souris wla [Space] bach tdkhlo.",
+      "unavailable": "Khdma dyal rwayed ma mmkinach daba; 3awed jerreb mn ba3d chwiya",
+      "undoHint": "Kliki 3la ecrou, wla khtar wa7ed b [A] w [D]. Chedd bouton dyal souris wla [Space] bach t7ello."
+    }
+  },
+  "weapons": {
+    "damage": {
+      "bleeding": "(kaynzef)",
+      "wounded": "Mjrou7: %s  -%d hp"
+    },
+    "part": {
+      "body": "ljessd",
+      "groin": "l3ana",
+      "head": "ras",
+      "leftArm": "dra3 lisr",
+      "leftLeg": "rjel lisriya",
+      "rightArm": "dra3 limen",
+      "rightLeg": "rjel limniya",
+      "torso": "sder"
+    }
+  },
+  "world": {
+    "door": {
+      "pullChain": "(Chedd) Jbed sensla"
+    },
+    "facility": {
+      "airstripGate": "Portail dyal Piste",
+      "blastDoor": "Bab Blinde",
+      "catwalk": "Passerelle",
+      "codeListHeader": "Codes dyal systeme dyal securite. %s:",
+      "controlTower": "Tour dyal Controle",
+      "generator": "Groupe",
+      "headquarters": "Lmerkez",
+      "innerDoor1": "Bab Dakhli 1",
+      "innerDoor2": "Bab Dakhli 2",
+      "mainControl": "Controle Ra2issi",
+      "mainGate": "Portail Ra2issi",
+      "passage1": "Mamar 1",
+      "passage2": "Mamar 2",
+      "shaft": "Bir"
+    },
+    "note": {
+      "chilliad": "f Chiliad, kan deja mayt mlli wselt",
+      "friendsHouse": "li l9a hadi, 9rrert nmchi 3and wa7ed sa7bi",
+      "hiddenKey": "Khebbit sarout temma, ma ghadich yl9awh",
+      "howLong": "Ma 3reftch ch7al ba9i 9bel ma yl9awni",
+      "ranchLeft": "Khrejt mn ranch, rahom tab3ini"
+    },
+    "puzzle": {
+      "computer": "Ordinateur",
+      "door": "Bab",
+      "doorLocked": "Jbedti lbab walakin ma t7errekch, 9fel ban 9we.\nMa kayn kifach dduz mn hna bla sarout.\nYemken khassek t9elleb f lbrraka?",
+      "doorUnlocked": "7elliti lbab lghamed!",
+      "hddInstalled": "Rekkebti disque dur bla ma dorbek trisinti, brafo!",
+      "hddInstalling": "Bditi trje3 disque dur l pc.",
+      "keypadBroken": "Clavier ban m3tel",
+      "keypadNearby": "Had lbab msdoud b l electronique, kaytcontrola b clavier 9rib.",
+      "noHardDisk": "Bghiti tch3el pc walakin disque dur ma kaynch.\nKatsowwel fin yemken ykoun w katban lik l7aja mcheckiya bzzaf.\nMa kayn 7tta 7aja nafe3a 9rib."
+    },
+    "tree": {
+      "noFuel": "Ma kaynach lisans f Tronconneuse"
+    }
+  }
+}

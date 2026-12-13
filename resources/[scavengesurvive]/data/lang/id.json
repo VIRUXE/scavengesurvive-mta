@@ -1,0 +1,4870 @@
+{
+  "auth": {
+    "access": {
+      "banned": "Dibanned: %s",
+      "never": "Tidak pernah",
+      "notInWhitelist": "Tidak ada di whitelist",
+      "notWhitelisted": "Tidak ada di whitelist",
+      "timeRemaining": "Sisa waktu: %02d:%02d"
+    },
+    "ban": {
+      "header": "Kamu dibanned (sejak %s oleh %s).",
+      "reason": "Alasan: %s",
+      "unban": "Ban dicabut: %s"
+    },
+    "email": {
+      "askBody": "Mau menerima berita tentang Scavenge & Survive? Masukkan alamat email kamu dan kami akan mengirim kode konfirmasi 6 digit.\nKamu juga bisa memilih Lewati dan bermain tanpa alamat email.",
+      "badFormat": "Itu bukan alamat email yang valid (nama@contoh.com).",
+      "codeBody": "Kami sudah mengirim kode 6 digit ke %s.\nKetik di bawah lalu tekan Terima.\n\nPeriksa kotak masuk dan folder spam; bisa butuh satu menit.\nAlamat salah? Ketik alamat yang benar di kotak ini.\nBelum ada email yang masuk? Biarkan kotak kosong dan tekan Terima untuk meminta kode baru (sekali per menit).",
+      "codeTitle": "Masukkan kode konfirmasi",
+      "cooldown": "Tunggu %d detik sebelum meminta kode lain.",
+      "dbError": "Terjadi kesalahan, coba lagi.",
+      "empty": "Ketik alamat email kamu.",
+      "expired": "Kode itu sudah kedaluwarsa. Kode baru sedang dikirim.",
+      "leftReason": "Keluar tanpa mengonfirmasi email",
+      "limitReason": "Terlalu banyak email konfirmasi, masuk lagi nanti",
+      "locked": "Terlalu banyak kode salah. Kode baru sedang dikirim.",
+      "notCode": "Ketik kode 6 digit dari email.",
+      "registerNote": "Setelah membuat akun, kamu bisa menambahkan alamat email untuk menerima berita server.",
+      "sent": "Kode baru sedang dikirim.",
+      "skip": "Lewati",
+      "spaces": "Alamat email tidak boleh mengandung spasi.",
+      "taken": "Alamat email itu sudah dipakai 3 akun. Pakai yang lain.",
+      "title": "Berita server lewat email",
+      "tooLong": "Alamat email itu terlalu panjang.",
+      "wrongCode": "Kode salah, sisa %d percobaan."
+    },
+    "language": {
+      "setTo": "Bahasa diatur ke %s."
+    },
+    "login": {
+      "alreadyOnline": "Akun sudah online",
+      "inactive": "Akun tidak aktif",
+      "leftWithoutLogin": "Keluar tanpa login",
+      "leftWithoutRegistering": "Keluar tanpa mendaftar",
+      "loadFailed": "Gagal memuat akun",
+      "logInFirst": "Masuk dulu.",
+      "needLogin": " >  Kamu harus log in terlebih dahulu untuk menggunakan command itu"
+    },
+    "mail": {
+      "body": "Halo %s,\n\nKode konfirmasi Scavenge & Survive kamu adalah:\n\n    %s\n\nKetik kode ini di jendela dalam game. Berlaku selama 15 menit.\n\nJika kamu tidak memintanya, abaikan email ini.\n\nScavenge & Survive",
+      "subject": "Kode konfirmasi Scavenge & Survive kamu: %s"
+    },
+    "password": {
+      "changeFailed": " >  Kesalahan terjadi!!! Mohon kontak Pengurus server (Administrator)",
+      "changed": " >  Password berhasil dirubah menjadi #33CCFF%s#FFFF00!",
+      "lengthRule": " >  Password harus terdiri dari 4 sampai 32 karakter.",
+      "noMatch": " >  Password yang kamu ketik tidak cocok dengan passwordmu sekarang.",
+      "usage": "Penggunaan: /changepass [old pass] [new pass]"
+    },
+    "prompt": {
+      "loginBody": "#FFFFFFSelamat Datang Kembali %s#FFFFFF, Silakan login ke akunmu di bawah!\n\n#FFFF00Selamat bersenang-senang :)",
+      "loginTitle": "Login ke Akunmu",
+      "registerBody": "#FFFFFFHalo %s#FFFFFF, kamu pasti orang baru di sini!\nSilakan buat akun dengan memasukkan #33CCFFpassword#FFFFFF di bawah:",
+      "registerTitle": "Daftar Akun Baru",
+      "rulesLine": "#008080Luangkan waktu untuk melihat #33CCFF/rules #008080dan #33CCFF/help #008080sebelum terjun ke dalam game.",
+      "tipFight": "Kamu harus berjuang untuk bertahan hidup di tanah tandus pasca-apokalips.",
+      "tipGroup": "Peluangmu lebih besar dalam kelompok, tapi hati-hati siapa yang kamu percaya.",
+      "tipSupplies": "Perbekalan bisa ditemukan berserakan, tapi senjata jarang ada.",
+      "tipUnarmed": "Hindari menyerang pemain tak bersenjata, mereka mudah takut tapi akan kembali, dengan jumlah lebih banyak...",
+      "welcomeTitle": "Selamat Datang di Server",
+      "wrongPassword": "Password salah! %d dari 5 percobaan"
+    },
+    "tooltip": {
+      "disabled": " >  Tooltips dinonaktifkan",
+      "enabled": " >  Tooltips diaktifkan"
+    },
+    "whitelist": {
+      "active": " >  Whitelist aktif.",
+      "autoDeactivated": "Auto-whitelist: whitelist dinonaktifkan.",
+      "notListed": " >  Kamu tidak dalam Whitelist."
+    }
+  },
+  "building": {
+    "progress": {
+      "building": "Membangun %s",
+      "modifying": "Memodifikasi %s",
+      "removing": "Melepas %s"
+    },
+    "tweak": {
+      "down": "Turun",
+      "editLabel": "Ubah: [LALT]",
+      "moveLabel": "Pindah",
+      "tipDefence": "Panah menunjukkan bagian depan dan sisi yang rentan\nMenjauhlah dari benda untuk memindahkannya\nTekan [LALT] untuk menampilkan mouse\nKlik Done untuk selesai",
+      "tipItem": "Menjauhlah dari benda untuk memindahkannya\nTekan [LALT] untuk menampilkan mouse\nKlik Done untuk selesai",
+      "up": "Naik"
+    }
+  },
+  "calibre": {
+    "12g": "Kaliber 12",
+    "film": "Film",
+    "fuel": "Bahan Bakar",
+    "rpg": "RPG"
+  },
+  "character": {
+    "activity": {
+      "crouching": "Berjongkok",
+      "driving": "Mengemudi",
+      "falling": "Jatuh",
+      "running": "Berlari",
+      "sprinting": "Berlari cepat",
+      "swimming": "Berenang",
+      "walking": "Berjalan"
+    },
+    "body": {
+      "beaten": "Dia dipukuli sampai mati.",
+      "bleeding": "Dia mati karena pendarahan.",
+      "burned": "Seluruh tubuhnya hangus terbakar.",
+      "camera": "Entah bagaimana, dia terbunuh oleh kamera.",
+      "chainsaw": "Ada serpihan tubuh di mana-mana, kemungkinan terkena gergaji mesin di badan.",
+      "drowned": "Dia tenggelam.",
+      "explosion": "Dia mengalami gegar otak parah akibat ledakan.",
+      "fall": "Sebagian besar tulangnya patah, sepertinya jatuh dari ketinggian.",
+      "goggles": "Entah bagaimana, dia terbunuh oleh kacamata.",
+      "injectedAir": "Busa di mulut dan bekas jarum: disuntik udara.",
+      "knife": "Ada luka sayatan kecil di badan, mungkin dari pisau.",
+      "shot": "Dia mati kehabisan darah akibat sesuatu yang tampak seperti peluru.",
+      "sprayed": "Dia disemprot dan mati lemas oleh zat bertekanan tinggi.",
+      "starved": "Dia mati kelaparan.",
+      "sword": "Luka sayatan besar menutupi badan dan kepala, tampaknya dari pedang yang sangat tajam.",
+      "toxic": "Bibirnya biru dan paru-parunya terbakar: dia menghirup gas beracun.",
+      "unknown": "Dia mati karena sebab yang tidak diketahui."
+    },
+    "combat": {
+      "combatLogged": "%s keluar saat bertempur!"
+    },
+    "death": {
+      "playAgain": "Main Lagi",
+      "youAreDead": "KAMU MATI!"
+    },
+    "drugs": {
+      "adrenaline": "Adrenalin",
+      "morphine": "Morfin"
+    },
+    "ground": {
+      "movedOnFoot": "Kamu terjebak, jadi kamu dipindahkan ke tanah terbuka di dekatnya.",
+      "movedWithVehicle": "Kamu terjebak, jadi kamu dan kendaraanmu dipindahkan ke tanah terbuka di dekatnya."
+    },
+    "hunger": {
+      "stomachGrowls": "Perutmu keroncongan",
+      "weak": "Kamu merasa lemas karena lapar"
+    },
+    "medical": {
+      "bleedReduced": "Laju pendarahan turun dari %f menjadi %f",
+      "infected": "Lukamu terinfeksi!",
+      "taken": "%s diminum",
+      "wornOff": "Efek %s telah habis",
+      "woundsHealed": "%d luka disembuhkan"
+    },
+    "pills": {
+      "antibiotics": "Antibiotik",
+      "lsd": "LSD",
+      "painkiller": "Pereda Nyeri"
+    },
+    "poses": {
+      "aimShoutHelp": " >  Penggunaan: /aimshout [text] - Atur kata kata yang dapat kamu gunakan untuk mengirim dengan menekan AIM dan LOOK BACK pada waktu yang sama.(Untuk 'AIM' dan 'LOOK BACK' periksa option pada ESC)",
+      "aimShoutSet": " >  AimShout dirubah menjadi '%s'",
+      "handsUp": "Tanganmu terangkat. Jongkok untuk menurunkannya."
+    },
+    "skill": {
+      "adequate": "Memadai",
+      "experienced": "Berpengalaman",
+      "intermediate": "Menengah",
+      "master": "Ahli",
+      "novice": "Pemula"
+    },
+    "thirst": {
+      "mouthDry": "Mulutmu kering",
+      "needWater": "Kamu sangat butuh air"
+    },
+    "travel": {
+      "activity": "Aktivitas",
+      "climbs": "Panjatan",
+      "distance": "Jarak",
+      "jumps": "Lompatan",
+      "ladders": "Tangga",
+      "sessionHeader": "Pergerakan sesi ini (direset saat kamu masuk)",
+      "title": "Statistik perjalanan"
+    }
+  },
+  "chat": {
+    "args": {
+      "action": "aksi",
+      "actionAbout": "tindakanmu, misalnya melambaikan tangan",
+      "frequency": "frekuensi",
+      "frequencyAbout": "87.5 hingga 108.0. Pemain pada frekuensi yang sama bisa mendengarmu.",
+      "globalAbout": "isi pesan. Kosongkan untuk beralih ke chat global",
+      "localAbout": "isi pesan. Kosongkan untuk beralih ke chat lokal",
+      "message": "pesan",
+      "newPassword": "kata sandi baru",
+      "newPasswordAbout": "kata sandi yang ingin kamu gunakan mulai sekarang, tanpa spasi",
+      "oldPassword": "kata sandi lama",
+      "oldPasswordAbout": "kata sandi yang sekarang kamu gunakan",
+      "radioAbout": "isi pesan. Kosongkan untuk beralih ke chat radio",
+      "shout": "teriakan",
+      "shoutAbout": "hingga 128 karakter di chat lokal",
+      "state": "status",
+      "stateAbout": "nyalakan atau matikan radio. Kosongkan untuk membuka panelnya"
+    },
+    "commands": {
+      "admins": "tampilkan staf dan siapa saja yang sedang online",
+      "aimshout": "atur teriakanmu saat membidik dan menoleh ke belakang",
+      "changepass": "ubah kata sandimu",
+      "chatGlobal": "bicara dengan semua orang",
+      "chatLocal": "bicara dengan pemain di sekitarmu",
+      "chatRadio": "bicara lewat radiomu",
+      "chatinfo": "jelaskan cara kerja chat",
+      "craft": "buat barang dari bahan di tangan dan di sekitarmu",
+      "credits": "tampilkan siapa yang membuat game ini",
+      "dropall": "jatuhkan semua bawaanmu dan menyerah",
+      "flipkick": "lakukan tendangan salto",
+      "freq": "setel frekuensi radiomu",
+      "help": "buka jendela bantuan",
+      "lang": "ganti bahasamu",
+      "lay": "berbaring di tempat",
+      "lock": "kunci atau buka kunci mobil yang kamu naiki",
+      "me": "tunjukkan tindakanmu kepada pemain di sekitar",
+      "motd": "tampilkan pesan hari ini",
+      "mstats": "tampilkan jarak yang sudah kamu tempuh",
+      "pos": "tampilkan lokasimu",
+      "quiet": "sembunyikan atau tampilkan chat global",
+      "radio": "buka radio",
+      "recipes": "semua resep membuat barang",
+      "rules": "tampilkan peraturan",
+      "tooltips": "aktifkan atau nonaktifkan tips",
+      "tutorial": "keluar dari tutorial",
+      "welcome": "tampilkan kembali jendela sambutan"
+    },
+    "credits": {
+      "bosnianTranslation": "Terjemahan Bosnia/Kroasia/Serbia",
+      "contribution": "Kontribusi",
+      "contributor": "Kontributor",
+      "czechTranslation": "Terjemahan Ceko",
+      "frenchTranslation": "Terjemahan Prancis",
+      "indonesianTranslation": "Terjemahan Indonesia",
+      "intro": "Scavenge and Survive dibuat oleh Southclaws (www.southcla.ws) dan diporting ke MTA:SA oleh VIRUXE, bersama para kontributor berikut:",
+      "romanianTranslation": "Terjemahan Rumania",
+      "russianTranslation": "Terjemahan Rusia",
+      "spanishTranslation": "Terjemahan Spanyol",
+      "thanksCode": "Banyak kode berguna, library, dan diskusi",
+      "thanksFishing": "Memancing, Pohon, dan banyak perbaikan bug",
+      "thanksPort": "Port MTA:SA, pekerjaan anti-cheat",
+      "thanksWater": "Kode deteksi air yang lebih baik"
+    },
+    "help": {
+      "actionHeader": "Fungsinya",
+      "aliveBandage": "Untuk menghentikan pendarahan: pegang perban lalu tahan {interact} selama 4 detik.",
+      "aliveBleed": "Kena tembak atau tusuk pisau? Kamu berdarah dan kesehatanmu berkurang setiap detik.",
+      "aliveDrink": "Kalau bar biru mulai rendah, minumlah. Pegang minuman lalu tahan {interact} untuk minum sedikit-sedikit.",
+      "aliveEat": "Kalau bar hijau mulai rendah, makanlah. Pegang makanan lalu tekan {interact}.",
+      "aliveInventory": "Tekan {inventory} untuk membuka inventarismu. Di sebelah kiri terlihat luka, pendarahan, dan penyakitmu.",
+      "aliveLowBars": "Kalau lapar atau haus turun di bawah 20, kesehatanmu mulai berkurang.",
+      "aliveRaw": "Daging mentah dan ikan mentah membuatmu sakit. Masak dulu di api unggun.",
+      "aliveTitle": "Tetap hidup",
+      "aliveWarn": "Segera pasang perban. Pendarahan kecil mudah dihentikan. Pendarahan besar bisa membunuhmu.",
+      "back": "< Kembali",
+      "carsBonnet": "Aki atau mesin: berdiri di depan mobil dengan tangan kosong lalu tekan {enginebay} untuk membuka kap mesin.",
+      "carsCondition": "Kebanyakan mobil yang kamu temukan rusak, hampir kehabisan bensin, atau terkunci.",
+      "carsEngine": "Mesin butuh bensin dan aki.",
+      "carsEnter": "Masuk dengan {interact}. Lalu tahan {putaway} untuk menyalakan mesin.",
+      "carsFuel": "Tidak ada bensin? Isi Jeriken Bensin di pompa pom bensin, lalu tuang ke tangki di samping mobil.",
+      "carsLock": "Kunci pintu dari dalam dengan /lock sebelum kamu keluar dari mobil.",
+      "carsRepair": "Untuk memperbaiki: buka kap mesin, pegang alat di depan mobil lalu tekan {enginebay}. Mobil yang rusak parah butuh Kunci Pas dulu.",
+      "carsTitle": "Mobil",
+      "carsTrunk": "Di belakang mobil, tekan {interact} untuk membuka bagasi. Kamu bisa menyimpan benda di dalamnya.",
+      "carsWarn": "Mobil yang tidak dipakai siapa pun selama 3 hari akan hilang, beserta semua isi bagasinya.",
+      "cmdBug": "laporkan bug, pantau laporanmu",
+      "cmdChatModes": "bicara ke yang di dekatmu, ke semua orang, atau lewat radio",
+      "cmdReport": "laporkan pemain ke staf",
+      "commandsTitle": "Perintah",
+      "craftCombine": "Gabungkan: pegang satu benda, buka inventaris, pilih benda yang lain lalu pilih Gabungkan.",
+      "craftGround": "Membangun di tanah: jatuhkan bahan-bahannya, pegang alatnya lalu tahan {interact} di dekatnya.",
+      "craftMake": "Kamu bisa membuat benda baru dari benda yang kamu punya.",
+      "craftRecipes": "Ketik /recipes untuk melihat semua resep.",
+      "craftTip": "Setiap resep di /recipes menyebutkan alat yang kamu butuhkan.",
+      "craftTitle": "Membuat barang",
+      "craftWorkbench": "Meja Kerja: masukkan bahan-bahan ke dalam Meja Kerja, pegang alatnya lalu tahan {interact} di depannya.",
+      "deathFinal": "Saat kesehatan 0, karaktermu mati untuk selamanya.",
+      "deathLoot": "Semua yang kamu bawa jatuh di dekat mayatmu. Siapa pun bisa mengambilnya, bahkan pembunuhmu.",
+      "deathQuit": "Keluar dari game di tengah pertarungan juga membuatmu mati.",
+      "deathRespawn": "Kamu mulai lagi di pantai dengan hampir tidak membawa apa-apa.",
+      "deathTip": "Sembunyikan barang terbaikmu di tenda atau mobil yang terkunci sebelum kamu mengambil risiko.",
+      "deathTitle": "Kematian",
+      "footer": "Scavenge and Survive oleh Southclaws, diporting ke MTA:SA oleh VIRUXE.",
+      "hint": "Ketik /help kapan saja untuk membuka jendela ini lagi.",
+      "hold": "Tahan %s",
+      "itemsBag": "Cari tas! Pegang lalu tekan {putaway} untuk memakainya. Tas bisa membawa jauh lebih banyak.",
+      "itemsBig": "Benda besar memakai lebih banyak slot. Benda yang sangat besar hanya bisa dibawa di tangan.",
+      "itemsChoose": "Di inventaris, pilih benda untuk melihat apa yang bisa kamu lakukan dengannya.",
+      "itemsGround": "Kotak dan tas di tanah: tekan {interact} sekali untuk melihat isinya, tahan {interact} untuk mengambilnya.",
+      "itemsHands": "Kamu hanya bisa memegang satu benda di tangan dalam satu waktu.",
+      "itemsPockets": "Tekan {putaway} untuk memasukkannya ke saku. Sakumu punya 6 slot.",
+      "itemsSee": "Tekan {inventory} untuk melihat semua yang kamu bawa dan pakai.",
+      "itemsTip": "Tas pertamamu adalah barang terbaik yang bisa kamu temukan. Cari tas dulu.",
+      "itemsTitle": "Benda dan tas",
+      "keyCarEngine": "Di mobil: tahan untuk menyalakan mesin",
+      "keyCarLights": "Di mobil: nyalakan dan matikan lampu",
+      "keyCarRadio": "Di mobil: radio",
+      "keyChat": "Bicara di obrolan",
+      "keyDropitem": "Jatuhkan benda yang kamu pegang, atau berikan ke pemain di sebelahmu",
+      "keyEngine": "Di mesin kendaraan: buka kap mesin, pasang suku cadang, perbaiki",
+      "keyHeader": "Tombol keyboard",
+      "keyInteract": "Ambil, pakai, makan, buka",
+      "keyInteractHold": "Ambil tas atau kotak (tekan sekali untuk membukanya)",
+      "keyInventory": "Buka dan tutup inventarismu",
+      "keyPutaway": "Simpan benda yang kamu pegang, pakai tas",
+      "keyReload": "Isi ulang senjatamu",
+      "keysTip": "Tidak yakin apa fungsi sebuah tombol? Lihat tombol kuning di kanan atas layar. Di situ terlihat fungsi tiap tombol saat ini.",
+      "keysTitle": "Tombol",
+      "next": "Lanjut >",
+      "startBars": "Di kanan atas layar: bar merah adalah kesehatanmu, bar biru adalah rasa hausmu, bar hijau adalah rasa laparmu.",
+      "startDie": "Kalau kamu mati, semua yang kamu bawa hilang dan kamu mulai lagi tanpa apa-apa.",
+      "startFind": "Cari yang kamu butuhkan untuk tetap hidup: makanan, minuman, tas, alat, dan senjata.",
+      "startIntro": "Ini game bertahan hidup. Kamu hanya punya satu nyawa.",
+      "startPickup": "Dekati benda lalu tekan {interact} untuk mengambilnya.",
+      "startPlayers": "Pemain lain bisa membantumu atau membunuhmu. Hati-hati memilih siapa yang kamu percaya.",
+      "startSearch": "Geledah rumah, halaman, toko, dan mobil. Benda di tanah punya nama berwarna kuning.",
+      "startTip": "Klik tombol di kiri, atau tekan Lanjut, untuk membaca sisanya. Cuma butuh semenit.",
+      "startTitle": "Mulai di sini",
+      "talkAdmins": "Butuh orang untuk membantumu? /admins menampilkan staf.",
+      "talkBug": "Menemukan bug? Berdiri di tempat kejadiannya dan ketik /bug.",
+      "talkChannels": "/l untuk bicara ke pemain di dekatmu, /g ke semua orang, /r lewat radiomu.",
+      "talkPress": "Tekan {chat} untuk bicara.",
+      "talkReport": "Ada yang curang atau melanggar aturan? /report <nama> memberi tahu staf.",
+      "talkRules": "/rules menampilkan aturan. Bacalah: melanggarnya bisa membuatmu dibanned.",
+      "talkTip": "Bersikap baiklah ke pemain baru. Semua orang pernah jadi pemain baru.",
+      "talkTitle": "Obrolan dan bantuan",
+      "tipLabel": "TIPS",
+      "title": "Bantuan",
+      "warnLabel": "AWAS",
+      "weaponsAmmo": "Setiap senjata api hanya memakai satu jenis amunisi.",
+      "weaponsHolster": "Tekan {putaway} untuk menyimpan senjata di sarungnya. Tekan lagi dengan tangan kosong untuk mengeluarkannya.",
+      "weaponsLoad": "Untuk mengisi senjata: pegang senjatanya, berdiri di atas amunisinya di tanah, lalu tekan {interact}.",
+      "weaponsMelee": "Pisau, tongkat pemukul, dan senjata jarak dekat lainnya tidak butuh amunisi.",
+      "weaponsReload": "Tekan {reloadweapon} untuk isi ulang. Tahan {dropitem} untuk mengeluarkan amunisi.",
+      "weaponsTitle": "Senjata",
+      "weaponsWarn": "Suara tembakan keras. Pemain lain mendengarnya dan datang mencari."
+    },
+    "info": {
+      "chatText": "#FFFF00Informasi Komunikasi:\n\n\n#FFFFFFChat dibagi menjadi 3 jenis: Global, Lokal dan Radio.\n\n\t#33AA33Chat global (/G) bisa dilihat semua orang, kamu bisa mengabaikannya dengan #FFFFFF/quiet\n\n\t#33CCFFChat lokal (/L) hanya terlihat dalam radius 40m dari pengirim.\n\n\t#FFAA00Chat radio (/R) dikirim pada frekuensi tertentu, berguna untuk chat pribadi atau klan.\n\n\n#FFFFFFKamu bisa mengetik perintahnya saja untuk beralih ke mode itu\nAtau ketik perintah diikuti teks untuk mengirim pesan ke chat tersebut.\n\nJika kamu berbicara dengan orang di sebelahmu, #FFFF00GUNAKAN LOKAL ATAU RADIO!\n#FFFFFFJika kamu mengirim chat yang tidak perlu ke global, kamu akan dibisukan.",
+      "chatTitle": "Obrolan",
+      "commandsText": "\t#E85454/rules - daftar peraturan server\n\n\t#33AA33/admins - staf server\n\n\t#FFFF00/motd - lihat pesan hari ini\n\n\t#FFFF00/credits - orang-orang hebat\n\n\t#33CCFF/chatinfo - informasi tentang chat\n\n\t#FFAA00/restartinfo - informasi tentang restart server/penyimpanan benda\n\n\t#FFFF00/tooltips - aktifkan dan nonaktifkan tooltip bantuan\n\n\t#A52A2A/dropall - jatuhkan semua bendamu dan menyerah\n\n\t#00FD4D/changepass - ganti passwordmu\n\n\n#FFFFFFScript server dibuat dan dimiliki oleh #33AA33Southclaws #FFFFFF(south@cla.ws) hak cipta dilindungi.",
+      "creditsTitle": "Kredit",
+      "generalTitle": "Informasi Umum",
+      "motdTitle": "Pesan hari ini",
+      "rulesTitle": "Aturan"
+    },
+    "language": {
+      "arabic": "Arab",
+      "bosnian": "Bosnia",
+      "brazilianPortuguese": "Portugis Brasil",
+      "chinese": "Tionghoa",
+      "czech": "Ceko",
+      "dutch": "Belanda",
+      "english": "Inggris",
+      "french": "Prancis",
+      "german": "Jerman",
+      "indonesian": "Indonesia",
+      "italian": "Italia",
+      "latvian": "Latvia",
+      "moroccanArabic": "Arab Maroko",
+      "polish": "Polandia",
+      "portuguese": "Portugis",
+      "romanian": "Rumania",
+      "russian": "Rusia",
+      "serbian": "Serbia",
+      "spanish": "Spanyol",
+      "turkish": "Turki",
+      "ukrainian": "Ukraina"
+    },
+    "list": {
+      "command": "Perintah",
+      "description": "Deskripsi",
+      "empty": "Belum ada yang terdaftar.",
+      "rank": "Peringkat"
+    },
+    "mode": {
+      "everyone": "Semua",
+      "everyoneHint": "Bicara dengan semua orang",
+      "metres": "%d m",
+      "near": "Dekat",
+      "nearHint": "Bicara dengan pemain di dekatmu",
+      "radioHint": "Bicara lewat radio",
+      "staffHint": "Bicara dengan staf"
+    },
+    "page": {
+      "optional": "opsional",
+      "tab": "Tab"
+    },
+    "radio": {
+      "adminOn": " >  Pembicaraan dengan Admin diaktifkan.",
+      "frequencyOn": " >  Kamu menyalakan radio privasimu ke Freq %.2f.",
+      "globalOn": " >  Kamu berubah ke radio global.Semua pemain bisa membaca chatmu",
+      "off": " >   Kamu mematikan radio global.Hanya orang yang dekat denganmu yang bisa membaca chatmu",
+      "receiverOff": " >  Kamu mematikan radiomu.Pembicaraan global tidak akan terbaca olehmu",
+      "receiverOn": " >  Kamu menyalakan radio global. Apa yang kamu bicarakan akan dapat dibaca pemain lain"
+    },
+    "say": {
+      "historyHeader": " >  #AAAAAAChat global terbaru:",
+      "joined": " >  #B8B8B8%s#FFFFFF telah bergabung (%s)",
+      "mutedFlood": " >  Dibisukan dari global chat #FFAA0030 #E85454detik karena spam di chat",
+      "noMotd": "Tidak ada pesan hari ini.",
+      "noOneNearby": "Tidak ada yang melihat pesanmu di sekitar. /g <pesan> bicara ke semua orang.",
+      "position": "Posisi: #33CCFF%.2f, %.2f, %.2f",
+      "unknownCommand": "Perintah /%s tidak ada. /help menjelaskan dasar-dasarnya.",
+      "voiceMuted": "Kamu dibisukan: tidak ada yang mendengar suaramu sampai pembisuan berakhir."
+    },
+    "staff": {
+      "empty": "Belum ada staf.",
+      "online": "daring"
+    },
+    "tips": {
+      "antibiotics": "Pil Antibiotik menyembuhkan infeksi makanan. Perban Antiseptik atau Tas Dokter menyembuhkan luka terinfeksi.",
+      "bleeding": "Selama berdarah, kesehatanmu tidak pulih. Inventarismu menunjukkan seberapa cepat kamu berdarah.",
+      "bothHands": "Peti, roda, dan panel butuh kedua tangan. Tidak pernah muat di dalam tas.",
+      "bug": "Menemukan bug? Berdiri di tempat kejadiannya dan ketik /bug: posisimu ikut terkirim bersama laporan.",
+      "campfire": "Buat Api Unggun dari 3 Batang Kayu dan nyalakan dengan Korek Api. Menyala 10 menit, 2 menit saat hujan.",
+      "carEngine": "Di mobil, tahan {putaway} untuk menyalakan mesin. Sekali tekan hanya memutar kunci.",
+      "carLights": "Matikan lampu ({dropitem}) saat parkir: dengan mesin mati, lampu menguras 12% aki per jam.",
+      "carLock": "/lock tidak mencegah mobil yang diparkir menghilang. Kunci khusus bisa: Peralatan Tukang Kunci atau Gembok dan Rantai.",
+      "carMoved": "Mobil yang dipindah dari tempat ditemukan dan tidak dipakai 3 hari akan hilang, beserta bagasinya. Pakai agar tetap ada.",
+      "carStart": "Tanpa bensin, kesehatan di atas 300 dan aki minimal 10% otomatis mobil tidak mau menyala.",
+      "channels": "/l untuk bicara ke pemain di dekatmu, /g ke semua orang, /r lewat radiomu. /quiet menyembunyikan chat global.",
+      "defences": "Bangun pertahanan dengan Palu. Hanya Linggis yang bisa membongkarnya, dan hanya dari dalam.",
+      "dirtyBandage": "Perban Kotor bisa membuat luka terinfeksi. Perban Antiseptik tidak pernah.",
+      "drawGun": "Dengan tangan kosong, tekan {putaway} untuk mengeluarkan senjatamu dari sarung.",
+      "giveItem": "Di dekat pemain lain, tekan {dropitem} untuk memberi mereka apa yang kamu pegang.",
+      "holdBag": "Tahan {interact} pada tas atau kotak untuk mengambilnya beserta isinya. Sekali tekan untuk membukanya.",
+      "keypad": "Pasang Motor Listrik pada pertahanan, lalu Papan Kunci Angka. Jangan pakai kode 0000!",
+      "language": "Ganti bahasamu kapan saja dengan /lang. Chat pemain lain juga diterjemahkan untukmu.",
+      "loot": "Barang jarahan tidak pernah muncul dalam 150 m dari pemain. Tempat yang sudah digeledah terisi lagi setelah 3 sampai 9 jam.",
+      "newHere": "Baru di sini? Ketik /help: isinya dasar-dasar permainan, bisa dibaca dalam beberapa menit.",
+      "oneLife": "Nyawamu cuma satu. Kalau mati, barangmu tertinggal di dekat jasadmu dan kamu mulai lagi tanpa apa-apa.",
+      "petrol": "Isi Jeriken Bensin (20 L) di pompa. Setiap tuangan memasukkan hingga 10 L ke mobil.",
+      "quitHurt": "Keluar dari game dalam 30 detik setelah diserang pemain akan membuat karaktermu mati.",
+      "radio": "Atur radiomu dengan /freq (87.5 sampai 108.0). Pemain di frekuensi yang sama mendengarmu lewat /r.",
+      "raiseHands": "Sprint + jongkok mengangkat tanganmu. /dropall menjatuhkan semua yang kamu bawa dan menyerah.",
+      "rawFood": "Daging mentah dan ikan mentah membuatmu sakit. Masak di Api Unggun (60 s) atau Panggangan BBQ (30 s).",
+      "recipes": "Ketik /recipes untuk melihat semua resep dan alat yang dibutuhkan masing-masing.",
+      "report": "Ada yang melanggar aturan? /report <name> memberi tahu staf.",
+      "salty": "Camilan asin membuatmu haus, dan air laut membuatmu makin haus. Jangan diminum.",
+      "slots": "Sakumu punya 6 slot. Tas menambah 7 (Tas Kecil) sampai 19 (Ransel Perjalanan). Cari satu dulu!",
+      "supplyDrop": "Drop suplai diumumkan di chat, beserta lokasi mendaratnya. Sampai di sana duluan!",
+      "tooltips": "Tidak mau tips ini? /tooltips mematikannya, dan menyalakannya lagi.",
+      "wounds": "Luka tidak sembuh sendiri. Kotak P3K atau Tas Dokter bisa menyembuhkannya."
+    }
+  },
+  "cinema": {
+    "list": {
+      "filmDuration": "%s, %d mnt",
+      "title": "Proyektor"
+    },
+    "menu": {
+      "stop": "Matikan proyektor",
+      "useProjector": "Pakai proyektor"
+    },
+    "msg": {
+      "noPower": "Proyektor tidak ada listrik"
+    }
+  },
+  "common": {
+    "action": {
+      "accessMachine": "Akses mesin",
+      "activate": "Aktifkan",
+      "cancel": "Batal",
+      "editSign": "Ubah tanda",
+      "inspectPlantPot": "Periksa pot tanaman",
+      "interact": "Interaksi",
+      "investigate": "Selidiki",
+      "openStash": "Buka simpanan",
+      "openSupplyCrate": "Buka peti perbekalan",
+      "openWeaponCache": "Buka gudang senjata",
+      "pickUp": "Ambil",
+      "startGenerator": "Nyalakan generator",
+      "stopGenerator": "Matikan generator",
+      "takeTorch": "Ambil obor",
+      "use": "Pakai",
+      "wear": "Kenakan"
+    },
+    "battery": {
+      "alreadyIn": "Sudah ada baterai di dalamnya",
+      "flat": "Baterai Perkakas itu habis",
+      "installed": "Baterai Perkakas terpasang: %d%%",
+      "none": "Tidak ada baterai di dalamnya",
+      "takenOut": "Baterai Perkakas dilepas: %d%%"
+    },
+    "bay": {
+      "takeOutBattery": "Lepas aki",
+      "takeOutStarter": "Lepas motor starter"
+    },
+    "bomb": {
+      "proximityPrimed": " >  Bom telah diaktifkan ditanah. SEGERA MENJAUH!"
+    },
+    "box": {
+      "pockets": "Saku"
+    },
+    "category": {
+      "construction": "Konstruksi"
+    },
+    "drugs": {
+      "air": "Udara",
+      "antibiotic": "Antibiotik",
+      "heroin": "Heroin",
+      "painkill": "Pereda Nyeri"
+    },
+    "dumpster": {
+      "open": "Buka bak sampah"
+    },
+    "help": {
+      "close": "Tutup"
+    },
+    "inventory": {
+      "bag": "Tas",
+      "batteryLevel": "Baterai %d%%",
+      "drop": "Jatuhkan"
+    },
+    "kind": {
+      "vehicle": "Kendaraan"
+    },
+    "label": {
+      "battery": "baterai"
+    },
+    "list": {
+      "name": "Nama",
+      "status": "Status"
+    },
+    "lock": {
+      "locked": "Terkunci",
+      "noKey": "Belum Dibuat Kuncinya"
+    },
+    "mode": {
+      "radio": "Radio",
+      "staff": "Staf"
+    },
+    "part": {
+      "trunk": "Bagasi"
+    },
+    "prompt": {
+      "accept": "Terima",
+      "leave": "Keluar"
+    },
+    "state": {
+      "knockedOut": "Pingsan"
+    },
+    "step": {
+      "twistWires": "Puntir kabel untuk menyalakan"
+    },
+    "tips": {
+      "tooltipsFooter": "Ketik /tooltips untuk menyalakan/mematikan pesan ini"
+    },
+    "travel": {
+      "time": "Waktu"
+    },
+    "tweak": {
+      "done": "Selesai"
+    },
+    "vehicle": {
+      "untieRope": "Lepas tali"
+    },
+    "weapon": {
+      "putAway": "Simpan",
+      "reload": "Isi ulang"
+    },
+    "weld": {
+      "attachBlocksDoor": "Akan menghalangi pintu",
+      "attachClash": "Akan menabrak pertahanan lain",
+      "attachDoorOnly": "Pintu hanya bisa dipasang di pintu trailer",
+      "attachMiss": "Bidik ke trailer",
+      "attachNotMetal": "Hanya pertahanan logam yang bisa dilas"
+    }
+  },
+  "crafting": {
+    "category": {
+      "all": "Semua",
+      "combine": "Kombinasi",
+      "cooking": "Memasak",
+      "gathering": "Mengumpulkan",
+      "machines": "Mesin",
+      "workbench": "Meja Kerja"
+    },
+    "craft": {
+      "needWorkbench": "Kamu harus mengcombine di workbench"
+    },
+    "note": {
+      "takeDownAgain": "Bisa dibongkar lagi dengan %s."
+    },
+    "progress": {
+      "constructing": "Membangun %s",
+      "crafting": "Membuat %s",
+      "deconstructing": "Membongkar %s"
+    },
+    "step": {
+      "antennaMast": "Dirikan dalam jarak 6 meter dari Pesawat Radio, dan jangkauan pesawat itu bertambah setengahnya.",
+      "benchCombine": "Atau masukkan hanya benda-benda di atas ke Meja Kerja dan, dengan %s di tangan, tahan [F] di sana sekitar %d detik; hasilnya ada di atas meja.",
+      "benchF": "Berdiri di Meja Kerja dan tahan [F] sekitar %d detik.",
+      "combine": "Pakai %s, lalu pilih 'Gabungkan' pada %s di inventarismu.",
+      "drop": "Jatuhkan benda-benda di atas ke tanah, saling berdekatan.",
+      "fillBench": "Masukkan hanya benda-benda di atas ke Meja Kerja.",
+      "findBench": "Cari Meja Kerja, atau bangun satu (lihat Konstruksi).",
+      "hold": "Pegang: %s.",
+      "holdF": "Berdiri di dekatnya dan tahan [F] sekitar %d detik.",
+      "lockCodeFirst": "Gemboknya harus terbuka. Pasang dulu kode yang akan kamu ingat: gembok dan rantai mengunci motor atau kendaraan tanpa pintu lainnya, dan hanya kode itu yang membukanya.",
+      "lockKeyFirst": "Gemboknya perlu dibuatkan kunci dulu. Gembok dan rantai mengunci motor atau kendaraan tanpa pintu lainnya, dan kunci gembok membukanya.",
+      "padlockKey": "Memberi gembok kunci baru dan kamu kuncinya, di inventarismu atau di Meja Kerja. Peralatannya tidak habis; kunci lama tidak cocok lagi.",
+      "radioSet": "Memakai daya Generator berbahan bakar dalam jarak 8 meter atau bangunan yang listrik utamanya menyala. Dua arah, jangkauannya lebih jauh dari radio bawaan mana pun; dalam mode Siaran, suara dan pesan radiomu sampai ke semua yang menyetel ke frekuensinya."
+    },
+    "window": {
+      "hint": "Klik item yang punya resep sendiri untuk melihat cara membuatnya.",
+      "kept": "tetap",
+      "missingCount": "Kamu kurang %d dari %d.",
+      "need": "Kamu butuh:",
+      "none": "Tidak ada resep yang cocok.",
+      "place": "tempat",
+      "ready": "Kamu membawa semua yang dibutuhkan.",
+      "search": "Cari:",
+      "steps": "Cara membuatnya:",
+      "title": "Resep",
+      "tool": "alat"
+    }
+  },
+  "dumpsters": {
+    "dumpster": {
+      "title": "Bak sampah"
+    }
+  },
+  "explosives": {
+    "bomb": {
+      "armed": "Aktif",
+      "arming": "Mengaktifkan...",
+      "disarmed": "Bom dipadamkan"
+    },
+    "radio": {
+      "phonesSynced": " >  Ponsel tersambung, gunakan ponsel untuk meledakkan.",
+      "triggered": "Bom dikendalikan"
+    }
+  },
+  "hud": {
+    "action": {
+      "activateDoor": "Aktifkan pintu",
+      "activateGate": "Aktifkan gerbang",
+      "attachHere": "Pasang di sini",
+      "attachTrailer": "Pasang ke trailer",
+      "castLine": "Lempar tali pancing",
+      "changeGogglesBattery": "Ganti baterai kacamata",
+      "chooseAction": "Pilih aksi",
+      "climbDownLadder": "Turun tangga",
+      "climbLadder": "Panjat tangga",
+      "climbUpLadder": "Naik tangga",
+      "closeDoor": "Tutup pintu",
+      "closeTrunk": "Tutup bagasi",
+      "cook": "Masak",
+      "deconstruct": "Bongkar",
+      "doorLocked": "Pintu terkunci",
+      "drink": "Minum",
+      "dropItem": "Jatuhkan item",
+      "eat": "Makan",
+      "enter": "Masuk",
+      "fitFilter": "Pasang filter",
+      "flashlightOff": "Matikan senter",
+      "flashlightOn": "Nyalakan senter",
+      "giveItem": "Berikan item",
+      "goInside": "Masuk ke dalam",
+      "gogglesOff": "Matikan kacamata",
+      "gogglesOn": "Nyalakan kacamata",
+      "grabZipline": "Pegang tali luncur",
+      "grindPanelOff": "Gerinda panel",
+      "herpDerp": "Bertingkah konyol",
+      "hitchTrailer": "Pasang trailer",
+      "holdGogglesOff": "(Tahan) Matikan kacamata",
+      "holdGogglesOn": "(Tahan) Nyalakan kacamata",
+      "holdLabel": "(Tahan) %s",
+      "holdMachineMenu": "(Tahan) Menu mesin",
+      "holdOpenRadio": "(Tahan) Buka radio",
+      "holdPickUp": "(Tahan) Ambil",
+      "holdPickUpWelder": "(Tahan) Ambil alat las",
+      "holdRefuel": "(Tahan) Isi bensin",
+      "hookUpWelder": "Sambungkan ke alat las",
+      "installBodyPart": "Pasang bagian bodi",
+      "letGo": "Lepaskan",
+      "locatePhone": "Cari telepon",
+      "open": "Buka",
+      "openDoor": "Buka pintu",
+      "openGlovebox": "Buka laci dasbor",
+      "openInventory": "Buka inventaris",
+      "openRadio": "Buka radio",
+      "openSatchel": "Buka tas selempang",
+      "openTrunk": "Buka bagasi",
+      "placeShield": "Pasang perisai",
+      "putTorchBack": "Kembalikan obor",
+      "readNote": "Baca catatan",
+      "removeBag": "Lepas tas",
+      "removeHandcuffs": "Lepas borgol",
+      "takePills": "Minum pil",
+      "tapHandbrake": "(Ketuk) Rem tangan",
+      "toggleEngine": "Nyalakan/matikan mesin",
+      "toggleLights": "Nyalakan/matikan lampu",
+      "toggleLocks": "Kunci/buka kunci",
+      "unhitchTrailer": "Lepas trailer",
+      "unhookWelder": "Lepas dari alat las",
+      "useLift": "Naik lift",
+      "wearArmour": "Pakai rompi pelindung",
+      "wearClothes": "Pakai pakaian",
+      "wearGoggles": "Pakai kacamata",
+      "weldPanel": "Las panel"
+    },
+    "bay": {
+      "closeBonnet": "Tutup kap mesin",
+      "closeEngineCover": "Tutup penutup mesin",
+      "engineActions": "Aksi mesin",
+      "fitBattery": "Pasang aki",
+      "fitStarter": "Pasang motor starter",
+      "footerHelp": "Gulir: pilih    Klik: konfirmasi    Escape: tutup",
+      "holdEngineMenu": "(Tahan) Menu mesin",
+      "openBonnet": "Buka kap mesin",
+      "openEngineCover": "Buka penutup mesin"
+    },
+    "lock": {
+      "enterCombination": "Masukkan kombinasi",
+      "forceLock": "Paksa kuncinya",
+      "forceTrunkLock": "Paksa kunci bagasi",
+      "holdCutKey": "(Tahan) Buat kunci baru",
+      "holdFitCombination": "(Tahan) Pasang gembok kombinasi",
+      "holdTurnBarrel": "(Tahan) Putar silinder",
+      "pickLock": "Bobol kuncinya",
+      "pickTrunkLock": "Bobol kunci bagasi"
+    },
+    "part": {
+      "frontBumper": "Bemper Depan",
+      "holdRemove": "(Tahan) Lepas %s",
+      "holdTighten": "(Tahan) Kencangkan %s",
+      "hood": "Kap Mesin",
+      "leftDoor": "Pintu Kiri",
+      "rearBumper": "Bemper Belakang",
+      "rearLeftDoor": "Pintu Belakang Kiri",
+      "rearRightDoor": "Pintu Belakang Kanan",
+      "rightDoor": "Pintu Kanan",
+      "tailgate": "Pintu Bak"
+    },
+    "progress": {
+      "casting": "Melempar"
+    },
+    "skill": {
+      "endurance": "Daya Tahan",
+      "fishing": "Memancing",
+      "forestry": "Kehutanan",
+      "hotwiring": "Menyambung Kabel",
+      "lockpicking": "Membobol Kunci",
+      "medical": "Medis",
+      "poisonResistance": "Ketahanan Racun",
+      "repair": "Perbaikan",
+      "strength": "Kekuatan"
+    },
+    "status": {
+      "bleeding": "Berdarah",
+      "breath": "Napas",
+      "breathingGas": "Menghirup gas",
+      "food": "Makanan",
+      "health": "Kesehatan",
+      "poison": "Racun",
+      "protection": "Perlindungan",
+      "vest": "Rompi",
+      "water": "Air"
+    },
+    "vehicle": {
+      "holdFitTowBar": "(Tahan) Pasang batang derek",
+      "holdHotwireOrForce": "(Tahan) Sambung kabel atau congkel",
+      "holdPickIgnition": "(Tahan) Bobol kunci kontak",
+      "holdTwistOrRewire": "(Tahan) Puntir atau pasang ulang kabel",
+      "holdTwistWires": "(Tahan) Puntir kabel",
+      "hotwiredTip": "Kabel tersambung: tahan Y untuk memuntir kabel",
+      "needsScrewdriver": "Butuh Obeng",
+      "tieRopeHere": "Ikat tali di sini",
+      "tieRopeToTowBar": "Ikat tali ke batang derek"
+    },
+    "voice": {
+      "channelGlobal": "Global",
+      "channelLocal": "Lokal",
+      "nameYou": "%s (kamu)",
+      "nobodyHears": "Tidak ada yang mendengarmu [%s]",
+      "talking": "Berbicara [%s]",
+      "talkingListeners": "Berbicara [%s] - %d orang mendengarmu",
+      "talkingOneListener": "Berbicara [%s] - 1 orang mendengarmu"
+    },
+    "weapon": {
+      "drawWeapon": "Keluarkan senjata",
+      "holdUnload": "(Tahan) Kosongkan",
+      "holsterWeapon": "Simpan senjata"
+    }
+  },
+  "item": {
+    "AK47Rifle": {
+      "name": "AK-47",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "Accelerometer": {
+      "name": "Akselerometer",
+      "tip": "Dipakai untuk crafting"
+    },
+    "AdvancedKeypad": {
+      "name": "Papan Kunci Canggih",
+      "tip": "Tekan [F] dengan benda ini di bagian belakang pertahanan yang sudah dibangun dan terpasang Motor Listrik untuk mengubahnya menjadi pintu berpengaman kode"
+    },
+    "AmbulanceFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "AmbulanceFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "AmbulanceHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "AmbulanceHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "AmbulanceLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "AmbulanceLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "AmbulanceRearLeftDoorBad": {
+      "name": "Pintu Belakang Kiri %s (Rusak)"
+    },
+    "AmbulanceRearLeftDoorGood": {
+      "name": "Pintu Belakang Kiri %s (Bagus)"
+    },
+    "AmbulanceRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "AmbulanceRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "AmbulanceRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "AmbulanceRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "Ammo308": {
+      "kind": "FMJ",
+      "name": "Peluru .308",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "Ammo357": {
+      "kind": "FMJ",
+      "name": "Peluru .357",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "Ammo357Tracer": {
+      "kind": "Pelacak",
+      "name": "Peluru .357",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "Ammo50": {
+      "kind": "Action Express",
+      "name": "Peluru .50",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "Ammo50BMG": {
+      "kind": "BMG",
+      "name": "Peluru .50",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "Ammo556": {
+      "kind": "FMJ",
+      "name": "Peluru 5.56",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "Ammo556HP": {
+      "kind": "Ujung Berongga",
+      "name": "Peluru 5.56",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "Ammo556Tracer": {
+      "kind": "Pelacak",
+      "name": "Peluru 5.56",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "Ammo762": {
+      "kind": "FMJ",
+      "name": "Peluru 7.62",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "Ammo9mm": {
+      "kind": "Ujung Berongga",
+      "name": "Peluru 9mm",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "Ammo9mmFMJ": {
+      "kind": "FMJ",
+      "name": "Peluru 9mm",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "AmmoBuck": {
+      "kind": "No. 1",
+      "name": "Peluru Senapan Gentel",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "AmmoFlechette": {
+      "kind": "Peluru Panah",
+      "name": "Peluru Senapan Gentel",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "AmmoHomeBuck": {
+      "kind": "Rakitan",
+      "name": "Peluru Senapan Gentel",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "AmmoRocket": {
+      "kind": "RPG",
+      "name": "Roket",
+      "tip": "Tekan [F] pada benda ini saat memegang senjata atau kotak amunisi lain untuk memindahkan amunisi"
+    },
+    "AntennaMast": {
+      "name": "Tiang Antena",
+      "tip": "Dirikan dalam jarak 6 m dari Pesawat Radio, dan jangkauan pesawat itu bertambah setengahnya"
+    },
+    "AntiSepBandage": {
+      "name": "Perban Antiseptik",
+      "tip": "Gunakan ini jika kamu berdarah, luka tidak akan terinfeksi"
+    },
+    "AppleJuice": {
+      "name": "Jus Apel",
+      "tip": "Tahan [F] untuk minum dari ini"
+    },
+    "Armour": {
+      "name": "Rompi Pelindung",
+      "tip": "Tekan [F] untuk memakai rompi anti peluru"
+    },
+    "AutoInjec": {
+      "name": "Injektor",
+      "tip": "Setiap suntikan memiliki efek yang berbeda beda, ada yang memberi efek positif ada yang negatif, hati-hati! (periksa inventory untuk mengetahui kandungan suntikan)"
+    },
+    "Backpack": {
+      "name": "Ransel",
+      "tip": "Tekan [Y] untuk menggunakan tas, tekan [N] ketika tangan kosong untuk melepas tas"
+    },
+    "Banana": {
+      "name": "Pisang",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "Bandage": {
+      "name": "Perban Kotor",
+      "tip": "Kamu bisa mengobati luka atau menghentikan Bleeding pada dirimu atau orang lain dengan ini"
+    },
+    "BandanaBl": {
+      "name": "Bandana",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "BandanaGr": {
+      "name": "Bandana",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "BandanaPat": {
+      "name": "Bandana",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "BandanaWh": {
+      "name": "Bandana",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "Barbecue": {
+      "name": "Panggangan BBQ",
+      "tip": "Dipakai untuk memasak makanan, berdiri di dekatnya sambil memegang makanan lalu tekan [F] untuk menaruhnya, gunakan bahan bakar dan Korek Api untuk memasak"
+    },
+    "BarracksFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "BarracksFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "BarracksHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "BarracksHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "BarracksLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "BarracksLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "BarracksRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "BarracksRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "BarracksRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "BarracksRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "Barstool": {
+      "name": "Kursi Bar",
+      "tip": "Furnitur: tekan [F] sambil memegang benda untuk menaruhnya di atas, dan dengan tangan kosong untuk mengambilnya kembali"
+    },
+    "Bat": {
+      "name": "Tongkat Bisbol",
+      "tip": "Ini adalah senjata tumpul jarak dekat, berguna untuk membuat lawan pingsan"
+    },
+    "Baton": {
+      "name": "Pentungan",
+      "tip": "Ini adalah senjata tumpul jarak dekat, berguna untuk membuat lawan pingsan"
+    },
+    "Battery": {
+      "name": "Aki Mobil",
+      "tip": "Aki mobil: tekan [E] di kap mesin kendaraan yang terbuka untuk memasangnya, lalu kencangkan dengan Kunci Ratchet. Juga dipakai untuk crafting dan beberapa teka-teki"
+    },
+    "Beanie": {
+      "name": "Kupluk",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "BeefJerky": {
+      "name": "Dendeng sapi"
+    },
+    "BfInjectionFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "BfInjectionFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "BfInjectionRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "BfInjectionRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "BigCrate": {
+      "name": "Peti Besar",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "BigSword": {
+      "name": "Pedang Gede Banget",
+      "tip": "Ini bukan untuk memotong buah"
+    },
+    "BinBag": {
+      "name": "Kantong Sampah Hitam",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "BlistaFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "BlistaFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "BlistaHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "BlistaHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "BlistaLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "BlistaLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "BlistaRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "BlistaRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "BlistaRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "BlistaRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "BlistaTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "BlistaTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "BloodringFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "BloodringFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "BloodringHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "BloodringHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "BloodringRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "BloodringRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "BloodringTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "BloodringTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "BoaterHat": {
+      "name": "Topi Jerami Datar",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "BobcatFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "BobcatFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "BobcatHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "BobcatHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "BobcatLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "BobcatLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "BobcatRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "BobcatRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "BobcatRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "BobcatRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "BobcatTailgateBad": {
+      "name": "Pintu Bak %s (Rusak)"
+    },
+    "BobcatTailgateGood": {
+      "name": "Pintu Bak %s (Bagus)"
+    },
+    "Boombox": {
+      "name": "Boombox",
+      "tip": "Memutar stasiun radio dengan keras untuk semua orang di dekatnya. Hanya menerima. Butuh Baterai Perkakas: tekan R atau ketik /radio"
+    },
+    "Boot": {
+      "name": "Sepatu Bot",
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "Bottle": {
+      "name": "Botol",
+      "tip": "Bisa diminum untuk mendapatkan nilai makanan"
+    },
+    "BowlerHat": {
+      "name": "Topi Bowler",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "BoxingGloves": {
+      "name": "Sarung Tinju",
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "BoxvilleFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "BoxvilleFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "BoxvilleHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "BoxvilleHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "BoxvilleLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "BoxvilleLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "BoxvilleRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "BoxvilleRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "BoxvilleRearLeftDoorBad": {
+      "name": "Pintu Belakang Kiri %s (Rusak)"
+    },
+    "BoxvilleRearLeftDoorGood": {
+      "name": "Pintu Belakang Kiri %s (Bagus)"
+    },
+    "BoxvilleRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "BoxvilleRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "BoxvilleRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "BoxvilleRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "Bread": {
+      "name": "Roti",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "BreadLoaf": {
+      "name": "Roti Tawar Utuh",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "Briquettes": {
+      "name": "Briket",
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "Broom": {
+      "name": "Sapu",
+      "tip": "Ini adalah senjata jarak dekat"
+    },
+    "Bucket": {
+      "name": "Ember",
+      "tip": "Dipakai untuk crafting"
+    },
+    "BucketHat": {
+      "name": "Topi Bucket",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "Burger": {
+      "name": "Burger",
+      "tip": "Masak dan makan ini untuk menambah bar hijau (bar yang menandakan apabila anda lapar)"
+    },
+    "BurgerBag": {
+      "name": "Burger",
+      "tip": "Masak dan makan ini untuk menambah bar hijau (bar yang menandakan apabila anda lapar)"
+    },
+    "BurgerBox": {
+      "name": "Burger",
+      "tip": "Masak dan makan ini untuk menambah bar hijau (bar yang menandakan apabila anda lapar)"
+    },
+    "BurgerHat": {
+      "name": "Topi Burger",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "BurntLog": {
+      "name": "Kayu Gosong",
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "CakeSlice": {
+      "name": "Potongan Kue",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "Camera": {
+      "name": "Kamera",
+      "tip": "Berguna untuk memperbesar pandangan jauh saat mengintai"
+    },
+    "Campfire": {
+      "name": "Api Unggun",
+      "tip": "Pegang makanan dan tekan [F] padanya untuk menaruh makanan agar dimasak, tekan [F] dengan tangan kosong untuk mengambilnya. Dibangun langsung menyala dari 3 Batang Kayu dengan Korek Api"
+    },
+    "CanDrink": {
+      "name": "Kaleng",
+      "tip": "Bisa diminum untuk mendapatkan nilai makanan"
+    },
+    "Cane": {
+      "name": "Tongkat Jalan",
+      "tip": "Ini adalah senjata jarak dekat"
+    },
+    "Canister": {
+      "name": "Tabung Gas",
+      "tip": "Gas untuk mengelas: letakkan dalam jarak 2,5 m dari Alat Las dan tekan [F] untuk menyambungkannya. Juga dipakai untuk membuat mesin atau Tiang Lahan"
+    },
+    "Capsule": {
+      "name": "Kapsul",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "CaptainsCap": {
+      "name": "Topi Kapten",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "CardboardBox": {
+      "name": "Kotak Kardus",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "Carton": {
+      "name": "Kardus",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "Cereal1": {
+      "name": "Sereal",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "Cereal2": {
+      "name": "Sereal",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "Chain": {
+      "name": "Rantai",
+      "tip": "Gabungkan dengan Gembok yang sudah punya kunci untuk membuat Gembok dan Rantai. Mesin Penghancur Besi dapat menguraikannya menjadi Besi Tua"
+    },
+    "Chainsaw": {
+      "name": "Gergaji Mesin",
+      "tip": "Tekan [F] pada Jeriken Bensin di tanah untuk mengisi bahan bakarnya, tahan [F] di dekat pohon untuk menebangnya menjadi Batang Kayu"
+    },
+    "Champagne": {
+      "name": "Sampanye",
+      "tip": "Tahan [F] untuk minum dari ini"
+    },
+    "CheesyPuffs": {
+      "name": "Camilan keju"
+    },
+    "Clothes": {
+      "name": "Pakaian",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "CloverFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "CloverFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "CloverHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "CloverHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "CloverLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "CloverLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "CloverRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "CloverRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "CloverRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "CloverRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "CloverTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "CloverTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "CodePart": {
+      "name": "Kode",
+      "tip": "Benda teka-teki, angka di sebelah nama benda ini adalah bagian dari kode 4 digit untuk membuka sebuah pintu di suatu tempat"
+    },
+    "ComboLockChain": {
+      "name": "Gembok Kombinasi dan Rantai",
+      "tip": "Tekan [F] di sisi pengemudi sepeda atau kendaraan tanpa pintu lainnya untuk menguncinya. Kode gemboknya membukanya, dan terkunci lagi saat pengendara turun"
+    },
+    "ComboPadlock": {
+      "name": "Gembok Kombinasi",
+      "tip": "Gunakan untuk memutar rodanya: tekan kait ke bawah untuk mengunci dan putar roda untuk menyembunyikan kode. Pada kodenya, gembok terbuka lagi. Dengan Rantai menjadi Gembok Kombinasi dan Rantai"
+    },
+    "CometFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "CometFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "CometHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "CometHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "CometLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "CometLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "CometRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "CometRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "CometRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "CometRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "CometTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "CometTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "Computer": {
+      "name": "Komputer",
+      "tip": "Benda ini belum ada kegunaannya, tetapi Mesin Penghancur Besi dapat menguraikannya menjadi Besi Tua"
+    },
+    "ControlBox": {
+      "name": "Kotak Kontrol",
+      "tip": "Benda ini belum ada kegunaannya, tetapi Mesin Penghancur Besi dapat menguraikannya menjadi Besi Tua"
+    },
+    "Cookies": {
+      "name": "Kue kering cokelat"
+    },
+    "CorPanel": {
+      "name": "Seng Gelombang",
+      "tip": "Letakkan benda ini, lalu tekan [F] padanya dengan Palu dan pilih untuk membangunnya berdiri (dinding) atau mendatar (lantai)"
+    },
+    "CowboyHat": {
+      "name": "Topi Koboi",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "CrateDoor": {
+      "name": "Pintu Peti",
+      "tip": "Letakkan benda ini, lalu tekan [F] padanya dengan Palu dan pilih untuk membangunnya berdiri (dinding) atau mendatar (lantai)"
+    },
+    "Cross": {
+      "name": "Salib",
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "Crowbar": {
+      "name": "Linggis",
+      "tip": "Gunakan ini untuk merobohkan pertahanan dari belakang, membongkar bangunan hasil crafting, merusak kunci standar kendaraan, dan mencongkel panel yang tidak dilas dari trailer"
+    },
+    "Cupboard": {
+      "name": "Lemari",
+      "tip": "Furnitur: tekan [F] sambil memegang benda untuk memajangnya di dalam, dan dengan tangan kosong untuk mengambilnya kembali"
+    },
+    "DataInterface": {
+      "name": "Antarmuka Data",
+      "tip": "Dipakai untuk crafting"
+    },
+    "Daypack": {
+      "name": "Tas Harian",
+      "tip": "Tekan [Y] untuk memakai tas, tekan [N] ketika tangan kosong untuk melepas tas"
+    },
+    "DeadLeg": {
+      "name": "Kaki",
+      "tip": "Daging kaki manusia yang lezat"
+    },
+    "DesertEagle": {
+      "name": "Desert Eagle",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "Desk": {
+      "name": "Meja Tulis",
+      "tip": "Furnitur: tekan [F] sambil memegang benda untuk menaruhnya di atas, dan dengan tangan kosong untuk mengambilnya kembali"
+    },
+    "Detergent": {
+      "name": "Deterjen",
+      "tip": "Item ini tidak berguna"
+    },
+    "Detonator": {
+      "name": "Detonator",
+      "tip": "Item ini salah, abaikan"
+    },
+    "DevilMask": {
+      "name": "Topeng Setan",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "Dft30FrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "Dft30FrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "Dft30LeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "Dft30LeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "Dft30RightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "Dft30RightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "Dice": {
+      "name": "Dadu",
+      "tip": "Jatuhkan dadu ini untuk mengocoknya!"
+    },
+    "Dildo1": {
+      "name": "Dildo",
+      "tip": "Berguna untuk kesenangan dan penyiksaan"
+    },
+    "Dildo2": {
+      "name": "Dildo",
+      "tip": "Berguna untuk kesenangan dan penyiksaan"
+    },
+    "Dildo3": {
+      "name": "Dildo",
+      "tip": "Berguna untuk kesenangan dan penyiksaan"
+    },
+    "Dildo4": {
+      "name": "Dildo",
+      "tip": "Berguna untuk kesenangan dan penyiksaan"
+    },
+    "DoctorBag": {
+      "name": "Tas Dokter",
+      "tip": "Kamu bisa memperlambat pendarahan, memulihkan darah, dan mengobati luka pada dirimu atau orang lain dengan ini"
+    },
+    "DogsBreath": {
+      "name": "Napas Anjing",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "Door": {
+      "name": "Pintu Logam",
+      "tip": "Letakkan benda ini, lalu tekan [F] padanya dengan Palu dan pilih untuk membangunnya berdiri (dinding) atau mendatar (lantai)"
+    },
+    "Doormat": {
+      "name": "Keset",
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "DuneFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "DuneFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "DuneLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "DuneLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "DuneRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "DuneRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "DuneRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "DuneRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "DustMask": {
+      "name": "Masker Debu"
+    },
+    "Dynamite": {
+      "name": "Dinamit",
+      "tip": "Tekan [F] untuk menyalakan sumbu dan menjatuhkannya, meledak 5 detik kemudian; tiga batang dan Obeng di Meja Kerja menjadi satu TNT"
+    },
+    "EasterEgg": {
+      "name": "Telur Paskah",
+      "tip": "Item ini tidak berguna"
+    },
+    "EgoChaser": {
+      "name": "Batang energi EgoChaser"
+    },
+    "EmpPhoneBomb": {
+      "name": "EMP Remot Ponsel",
+      "tip": "Gabungkan dengan Ponsel dari inventarismu untuk menyambungkan keduanya, tekan [F] untuk memasangnya, lalu tekan [F] sambil memegang ponsel untuk meledakkan"
+    },
+    "EmpProxMine": {
+      "name": "EMP Jarak Dekat",
+      "tip": "Tekan [F] untuk mengaktifkannya di tanah, 5 detik kemudian meledak saat ada orang dalam jarak 6 m"
+    },
+    "EmpTimebomb": {
+      "name": "EMP Berwaktu",
+      "tip": "EMP yang melumpuhkan pemain di sekitar dan menghentikan kendaraan, dengan waktu peledakan 5 detik, tekan [F] untuk mengaktifkan"
+    },
+    "EmpTripMine": {
+      "name": "EMP Ranjau Jebakan",
+      "tip": "Tekan [F] untuk mengaktifkannya di tanah, meledak saat seseorang mencoba mengambilnya"
+    },
+    "EnforcerFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "EnforcerFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "EnforcerHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "EnforcerHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "EnforcerLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "EnforcerLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "EnforcerRearLeftDoorBad": {
+      "name": "Pintu Belakang Kiri %s (Rusak)"
+    },
+    "EnforcerRearLeftDoorGood": {
+      "name": "Pintu Belakang Kiri %s (Bagus)"
+    },
+    "EnforcerRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "EnforcerRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "EnforcerRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "EnforcerRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "Explosive": {
+      "name": "TNT",
+      "tip": "Gabungkan dengan berbagai benda mekanis untuk membuat berbagai jenis bom"
+    },
+    "ExtensionCord": {
+      "name": "Kabel Roll"
+    },
+    "Extinguisher": {
+      "name": "Pemadam Api",
+      "tip": "Gunakan ini untuk membutakan dan melumpuhkan pemain untuk sementara"
+    },
+    "FbiTruckFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "FbiTruckFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "FbiTruckHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "FbiTruckHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "FbiTruckLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "FbiTruckLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "FbiTruckRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "FbiTruckRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "FbiTruckRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "FbiTruckRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "FieldRadio": {
+      "name": "Radio Lapangan",
+      "tip": "Radio dua arah dengan jangkauan jauh, sekitar 3 km. Butuh Baterai Perkakas: tekan R atau ketik /radio untuk memasangnya dan menyalakan radio"
+    },
+    "Filter": {
+      "name": "Filter"
+    },
+    "FireHelmet": {
+      "name": "Helm Pemadam Kebakaran",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "FireLighter": {
+      "name": "Korek Api",
+      "tip": "Nyalakan BBQ, Campfire, dan Firework dengan ini"
+    },
+    "FiretruckFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "FiretruckFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "FiretruckLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "FiretruckLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "FiretruckRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "FiretruckRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "FireworkBox": {
+      "name": "Kembang Api",
+      "tip": "Gunakan Korek Api pada benda ini untuk melihat kembang api! Atau gunakan untuk membuat bahan peledak"
+    },
+    "FishRod": {
+      "name": "Joran Pancing",
+      "tip": "Tahan [F] untuk melempar kail, makin lama ditahan makin jauh lemparannya, lalu tunggu umpan dimakan, tekan [F] lagi untuk menarik"
+    },
+    "FishyFingers": {
+      "name": "Jari Ikan Amis",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "Flag": {
+      "name": "Bendera",
+      "tip": "Item ini tidak berguna"
+    },
+    "FlameHelm": {
+      "name": "Helm api",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "Flamer": {
+      "name": "Penyembur Api",
+      "tip": "Tekan [F] pada Jeriken Bensin di tanah untuk mengisi bahan bakarnya, benda ini membakar bensin saat ditembakkan"
+    },
+    "Flare": {
+      "name": "Suar",
+      "tip": "Item ini tidak berfungsi"
+    },
+    "FlareGun": {
+      "name": "Pistol Suar",
+      "tip": "Item ini tidak berfungsi"
+    },
+    "Flashlight": {
+      "name": "Senter",
+      "tip": "Benda ini belum ada kegunaannya, tetapi Mesin Penghancur Besi dapat menguraikannya menjadi Besi Tua"
+    },
+    "FlatbedFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "FlatbedFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "FlatbedHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "FlatbedHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "FlatbedLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "FlatbedLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "FlatbedRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "FlatbedRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "FlatbedRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "FlatbedRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "FloodLight": {
+      "name": "Lampu Sorot"
+    },
+    "Flowers": {
+      "name": "Bunga",
+      "tip": "Benda ini sama sekali tidak berguna sebagai senjata"
+    },
+    "Fluctuator": {
+      "name": "Unit Fluktuator",
+      "tip": "Dipakai untuk crafting"
+    },
+    "FluxCap": {
+      "name": "Kapasitor Fluks",
+      "tip": "Dipakai untuk crafting"
+    },
+    "Fork": {
+      "name": "Garpu",
+      "tip": "Ini adalah senjata jarak dekat, dan Mesin Penghancur Besi dapat menguraikannya menjadi Besi Tua"
+    },
+    "FruitCandy": {
+      "name": "Permen buah"
+    },
+    "FruitCrate": {
+      "name": "Peti Buah",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "FryingPan": {
+      "name": "Wajan",
+      "tip": "Senjata pilihan klasik ibu rumah tangga tahun 1940-an"
+    },
+    "Fusebox": {
+      "name": "Kotak Sekering",
+      "tip": "Dipakai untuk crafting dan beberapa teka-teki"
+    },
+    "GarageDoor": {
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "GardenerHat": {
+      "name": "Topi Tukang Kebun",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "GasBottle": {
+      "name": "Botol Gas",
+      "tip": "Tabung propana dengan sisa gas: tekan [F] pada rangka-A trailer untuk memasangnya (tangan kosong mengambilnya kembali), atau letakkan dalam jarak 2,5 m dari Alat Las dan tekan [F] untuk menyambungkannya untuk mengelas"
+    },
+    "GasCan": {
+      "name": "Jeriken Bensin",
+      "tip": "Gunakan ini untuk mengisi bensin kendaraan dengan berdiri di depan atau di samping kendaraan dan menekan [F], hingga 10 L sekali isi, isi ulang jeriken ini di pompa bensin dengan [F]"
+    },
+    "GasMask": {
+      "name": "Masker Gas",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "GearBox": {
+      "name": "Kotak Gigi",
+      "tip": "Tekan [F] untuk membuka ini dan menyimpan benda di dalamnya"
+    },
+    "Generator": {
+      "name": "Generator",
+      "tip": "Tahan [F] dengan Jeriken Bensin untuk mengisi bahan bakarnya, Alat Las dalam jarak 8 m berjalan menggunakannya"
+    },
+    "GolfCap": {
+      "name": "Topi Golf",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "GolfClub": {
+      "name": "Stik Golf",
+      "tip": "Ini adalah senjata tumpul jarak dekat, berguna untuk membuat lawan pingsan"
+    },
+    "GreenGloop": {
+      "name": "Tidak Diketahui",
+      "tip": "Item ini tidak berguna"
+    },
+    "Grenade": {
+      "name": "Granat",
+      "tip": "Senjata lempar yang meledak, menyebabkan gegar otak parah dan membuat pingsan"
+    },
+    "GrindDisc": {
+      "name": "Mata Gerinda",
+      "tip": "Cakram cadangan untuk Angle Grinder, aus sedikit pada setiap lintasan penggerindaan"
+    },
+    "Grinder": {
+      "name": "Gerinda",
+      "tip": "Tekan [F] pada pertahanan yang dilas untuk menggerindanya dari kendaraan lalu diam di tempat; setiap lintasan menghabiskan satu muatan Baterai Perkakas dan mengikis Mata Gerinda, yang dibawa di saku atau tas"
+    },
+    "GrnApple": {
+      "name": "Apel Hijau",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "GunCase": {
+      "name": "Kotak Senjata",
+      "tip": "Furnitur: tekan [F] sambil memegang benda untuk memajangnya di dalam, dan dengan tangan kosong untuk mengambilnya kembali"
+    },
+    "Gyroscope": {
+      "name": "Unit Giroskop",
+      "tip": "Item ini tidak berfungsi"
+    },
+    "HackDevice": {
+      "name": "Antarmuka Peretas",
+      "tip": "Dipakai untuk meretas papan kunci dan membuka pintu (bukan pintu buatan pemain)"
+    },
+    "HalfRespirator": {
+      "name": "Respirator Setengah Wajah"
+    },
+    "Ham": {
+      "name": "Daging ham",
+      "tip": "Masak dan makan ini untuk mendapatkan nilai makanan"
+    },
+    "Hammer": {
+      "name": "Palu",
+      "tip": "Memperbaiki mesin kendaraan yang sedikit rusak: berdiri di depan dan tekan [E]. Jika ada kap mesin, buka dulu."
+    },
+    "HandCuffs": {
+      "name": "Borgol",
+      "tip": "Tekan dan tahan [F] pada pemain lain untuk memborgolnya sehingga ia tak akan bisa bergerak"
+    },
+    "HardDrive": {
+      "name": "Hard Disk",
+      "tip": "Dipakai untuk crafting dan beberapa teka-teki"
+    },
+    "Headlight": {
+      "name": "Lampu Depan",
+      "tip": "Gunakan ini untuk memeperbaiki lampu mobil dengan cara berdiri di depan mobil dan menekan tombol [F]"
+    },
+    "HeartShapedBox": {
+      "name": "Kotak Berbentuk Hati",
+      "tip": "Berikan ini kepada orang yang spesial!"
+    },
+    "Heatseeker": {
+      "name": "Peluncur Roket Pelacak Panas",
+      "tip": "Tekan [F] pada kotak amunisi di tanah untuk mengisinya, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "HelmArmy": {
+      "name": "Helm Tentara",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "HerpDerp": {
+      "name": "Unit Derpifikasi",
+      "tip": "Tekan [F] untuk ngelawak"
+    },
+    "HockeyMask": {
+      "name": "Topeng Hoki",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "Holdall": {
+      "name": "Tas Jinjing",
+      "tip": "Tekan [F] untuk membuka ini dan menyimpan benda di dalamnya"
+    },
+    "HotDog": {
+      "name": "Roti Sosis",
+      "tip": "Masak dan makan ini untuk menambah bar hijau (bar yang menandakan apabila anda lapar)"
+    },
+    "HuntleyFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "HuntleyFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "HuntleyHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "HuntleyHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "HuntleyLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "HuntleyLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "HuntleyRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "HuntleyRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "HuntleyRearLeftDoorBad": {
+      "name": "Pintu Belakang Kiri %s (Rusak)"
+    },
+    "HuntleyRearLeftDoorGood": {
+      "name": "Pintu Belakang Kiri %s (Bagus)"
+    },
+    "HuntleyRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "HuntleyRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "HuntleyRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "HuntleyRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "HuntleyTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "HuntleyTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "IceCream": {
+      "name": "Es Krim",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "IceCreamBars": {
+      "name": "Es Krim Batang",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "IedBomb": {
+      "name": "Bom Rakitan",
+      "tip": "Gabungkan dengan berbagai benda mekanis untuk membuat berbagai jenis bom"
+    },
+    "IedPhoneBomb": {
+      "name": "Bom Rakitan Remot Ponsel",
+      "tip": "Gabungkan dengan Ponsel dari inventarismu untuk menyambungkan keduanya, tekan [F] untuk memasangnya, lalu tekan [F] sambil memegang ponsel untuk meledakkan"
+    },
+    "IedProxMine": {
+      "name": "Bom Rakitan Jarak Dekat",
+      "tip": "Tekan [F] untuk mengaktifkannya di tanah, 5 detik kemudian meledak saat ada orang dalam jarak 6 m"
+    },
+    "IedTimebomb": {
+      "name": "Bom Rakitan Berwaktu",
+      "tip": "Sebuah peledak kecil dengan waktu peledakan 5 detik, tekan [F] untuk mengaktifkan"
+    },
+    "IedTripMine": {
+      "name": "Bom Rakitan Ranjau Jebakan",
+      "tip": "Tekan [F] untuk mengaktifkannya di tanah, meledak saat seseorang mencoba mengambilnya"
+    },
+    "InsulDoor": {
+      "name": "Pintu Berinsulasi",
+      "tip": "Letakkan benda ini, lalu tekan [F] padanya dengan Palu dan pilih untuk membangunnya berdiri (dinding) atau mendatar (lantai)"
+    },
+    "InsulPanel": {
+      "name": "Panel Berinsulasi",
+      "tip": "Letakkan benda ini, lalu tekan [F] padanya dengan Palu dan pilih untuk membangunnya berdiri (dinding) atau mendatar (lantai)"
+    },
+    "IoUnit": {
+      "name": "Unit I/O",
+      "tip": "Dipakai untuk crafting"
+    },
+    "JourneyFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "JourneyFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "JourneyHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "JourneyHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "JourneyLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "JourneyLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "JourneyRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "JourneyRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "JourneyRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "JourneyRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "JourneyRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "JourneyRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "Ketchup": {
+      "name": "Saus Tomat",
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "Key": {
+      "name": "Kunci",
+      "tip": "Tekan [F] di sisi pengemudi kendaraan yang cocok dengan kunci ini, atau sepeda yang dikunci gemboknya, untuk mengunci atau membukanya. Dengan Motor Listrik, kunci ini menjadi Peralatan Tukang Kunci di Meja Kerja"
+    },
+    "Keycard": {
+      "name": "Kartu Kunci",
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "Keypad": {
+      "name": "Papan Kunci Angka",
+      "tip": "Tekan [F] dengan benda ini di bagian belakang pertahanan yang sudah dibangun dan terpasang Motor Listrik untuk mengubahnya menjadi pintu berpengaman kode"
+    },
+    "Knife": {
+      "name": "Pisau Tempur",
+      "tip": "Ini adalah senjata tajam jarak dekat, efektif untuk menyebabkan pendarahan parah"
+    },
+    "Knife2": {
+      "name": "Pisau Dapur",
+      "tip": "Tusuk seseorang dengan ini hari ini!"
+    },
+    "Knife3": {
+      "name": "Pisau",
+      "tip": "Benda ini belum ada kegunaannya, tetapi Mesin Penghancur Besi dapat menguraikannya menjadi Besi Tua"
+    },
+    "Knuckles": {
+      "name": "Buku Jari Besi",
+      "tip": "Ini adalah senjata tumpul jarak dekat, berguna untuk membuat lawan pingsan"
+    },
+    "LargeBackpack": {
+      "name": "Ransel Besar",
+      "tip": "Tekan [Y] Untuk memakai tas, tekan [N] ketika tangan kosong untuk melepas tas"
+    },
+    "LargeBox": {
+      "name": "Kotak Besar",
+      "tip": "Simpan barang barang dalam kotak ini agar tidak hilang setelah server restart, untuk informasi lebih lanjut: /restartinfo"
+    },
+    "LargeCarton": {
+      "name": "Kardus Besar",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "LargeFrame": {
+      "tip": "Letakkan benda ini, lalu tekan [F] padanya dengan Palu dan pilih untuk membangunnya berdiri (dinding) atau mendatar (lantai)"
+    },
+    "LaserPoint": {
+      "name": "Penunjuk Laser",
+      "tip": "Item ini tidak berguna"
+    },
+    "Lemon": {
+      "name": "Jeruk lemon",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "LenKnocksRifle": {
+      "name": "The Len-Knocks",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "LinerunnerFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "LinerunnerFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "LinerunnerHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "LinerunnerHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "LinerunnerLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "LinerunnerLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "LinerunnerRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "LinerunnerRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "Locator": {
+      "name": "Pelacak Lokasi",
+      "tip": "Tekan [F] pada ponsel untuk menyinkronkannya, lalu tekan [F] untuk menampilkan jarak ke ponsel itu"
+    },
+    "LockBreaker": {
+      "name": "Kit Pembuka Kunci Elektronik",
+      "tip": "Tekan [F] dengan benda ini pada pintu pengemudi atau bagasi kendaraan yang terkunci untuk merusak kuncinya, termasuk kunci buatan"
+    },
+    "Locker": {
+      "name": "Loker",
+      "tip": "Tekan [F] untuk membuka ini dan menyimpan benda di dalamnya"
+    },
+    "LockpickKit": {
+      "name": "Kit Pembuka Kunci Manual",
+      "tip": "Ketuk [F] dengan benda ini pada pintu pengemudi atau bagasi kendaraan yang terkunci untuk membobol kuncinya: pasang setiap pin dengan rasa dan suara. Alat pembobol bisa aus dan patah"
+    },
+    "LocksmithKit": {
+      "name": "Peralatan Tukang Kunci",
+      "tip": "Gunakan ini di sisi pengemudi kendaraan dengan [F] untuk memasang kunci baru dan membuat kunci untuk mengamankan kendaraan. Jika digabungkan dengan Gembok, alat ini membuat kunci baru untuk gembok itu dan tidak habis terpakai"
+    },
+    "LongCrate": {
+      "name": "Peti",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "LongPlank": {
+      "name": "Papan Kayu",
+      "tip": "Item ini tidak berguna"
+    },
+    "M16Rifle": {
+      "name": "M16",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "M77RMRifle": {
+      "name": "M77-RM",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "M9Pistol": {
+      "name": "M9",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "M9PistolSD": {
+      "name": "M9 SD",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "MP5": {
+      "name": "MP5",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "Mac10": {
+      "name": "Mac 10",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "Mailbox": {
+      "name": "Kotak Surat",
+      "tip": "Ini adalah senjata jarak dekat"
+    },
+    "Meat": {
+      "name": "Daging",
+      "tip": "Masak dan makan ini untuk menambah bar hijau (bar yang menandakan apabila anda lapar)"
+    },
+    "Meat2": {
+      "name": "Daging",
+      "tip": "Masak dan makan ini untuk mendapatkan nilai makanan"
+    },
+    "MediumBag": {
+      "name": "Tas Sedang",
+      "tip": "Tekan [Y] untuk memakai tas, tekan [N] ketika tangan kosong untuk melepas tas"
+    },
+    "MediumBox": {
+      "name": "Kotak Sedang",
+      "tip": "Simpan barang barang dalam kotak ini agar tidak hilang setelah server restart, untuk informasi lebih lanjut: /restartinfo"
+    },
+    "Medkit": {
+      "name": "Kotak P3K",
+      "tip": "Kamu bisa menghentikan pendarahan dan mencegah pingsan pada dirimu atau pemain lain dengan ini"
+    },
+    "MesaFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "MesaFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "MesaHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "MesaHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "MesaLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "MesaLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "MesaRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "MesaRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "MesaRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "MesaRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "MesaTailgateBad": {
+      "name": "Pintu Bak %s (Rusak)"
+    },
+    "MesaTailgateGood": {
+      "name": "Pintu Bak %s (Bagus)"
+    },
+    "MetPanel": {
+      "name": "Panel Logam",
+      "tip": "Letakkan benda ini, lalu tekan [F] padanya dengan Palu dan pilih untuk membangunnya berdiri (dinding) atau mendatar (lantai)"
+    },
+    "MetalFrame": {
+      "name": "Panel Logam",
+      "tip": "Dipakai untuk crafting"
+    },
+    "MetalGate": {
+      "name": "Gerbang Logam",
+      "tip": "Letakkan benda ini, lalu tekan [F] padanya dengan Palu dan pilih untuk membangunnya berdiri (dinding) atau mendatar (lantai)"
+    },
+    "MeteoriteBar": {
+      "name": "Cokelat batang Meteorite"
+    },
+    "Microphone": {
+      "name": "Mikrofon",
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "MilkBottle": {
+      "name": "Botol Susu",
+      "tip": "Tahan [F] untuk minum dari ini"
+    },
+    "MilkCarton": {
+      "name": "Kotak Susu",
+      "tip": "Tahan [F] untuk minum dari ini"
+    },
+    "Minigun": {
+      "name": "Senapan Mini",
+      "tip": "Tekan [R] untuk mengisi ulang dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "MobilePhone": {
+      "name": "Ponsel",
+      "tip": "Dipakai untuk crafting, tekan [F] sambil memegangnya untuk meledakkan bom ponsel yang tersambung dengannya"
+    },
+    "Model70Rifle": {
+      "name": "Model 70",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "Molotov": {
+      "name": "Bom Molotov",
+      "tip": "Senjata lempar yang menyebabkan luka bakar"
+    },
+    "MolotovEmpty": {
+      "name": "Molotov Kosong",
+      "tip": "Tuangkan bensin ke benda ini untuk membuat bom api yang bisa dilempar"
+    },
+    "Money": {
+      "name": "Uang Pra-Perang",
+      "tip": "Item ini tidak berguna"
+    },
+    "MoonbeamFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "MoonbeamFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "MoonbeamHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "MoonbeamHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "MoonbeamLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "MoonbeamLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "MoonbeamRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "MoonbeamRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "MoonbeamRearLeftDoorBad": {
+      "name": "Pintu Belakang Kiri %s (Rusak)"
+    },
+    "MoonbeamRearLeftDoorGood": {
+      "name": "Pintu Belakang Kiri %s (Bagus)"
+    },
+    "MoonbeamRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "MoonbeamRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "MoonbeamRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "MoonbeamRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "MoonbeamTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "MoonbeamTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "MotionSense": {
+      "name": "Sensor Gerak",
+      "tip": "Dipakai untuk crafting"
+    },
+    "MotoHelmet": {
+      "name": "Helm Motor",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "MotocrossHelm": {
+      "name": "Helm motocross",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "Motor": {
+      "name": "Motor Listrik",
+      "tip": "Tekan [F] dengan benda ini di bagian belakang pertahanan yang sudah dibangun untuk memasangnya (diperlukan sebelum Papan Kunci Angka), juga dipakai untuk crafting"
+    },
+    "Mustard": {
+      "name": "Saus Mustar",
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "NULL": {
+      "tip": "Item ini salah, Abaikan"
+    },
+    "NULL2": {
+      "tip": "Item ini salah, abaikan"
+    },
+    "NULL3": {
+      "tip": "Item ini salah, abaikan"
+    },
+    "NULL4": {
+      "tip": "Item ini salah, abaikan"
+    },
+    "Nailbat": {
+      "name": "Tongkat Paku",
+      "tip": "Ini adalah senjata tumpul jarak dekat, berguna untuk membuat lawan pingsan"
+    },
+    "NightVision": {
+      "name": "Teropong Malam",
+      "tip": "Kenakan dengan [F], nyalakan dan matikan dengan [J]: melihat dalam gelap, memakai Baterai Perkakas"
+    },
+    "Note": {
+      "name": "Catatan",
+      "tip": "Gunakan benda ini untuk menulis catatan"
+    },
+    "OilCan": {
+      "name": "Kaleng Oli",
+      "tip": "Benda ini belum ada kegunaannya, tetapi Mesin Penghancur Besi dapat menguraikannya menjadi Besi Tua"
+    },
+    "OilDrum": {
+      "name": "Drum Minyak",
+      "tip": "Benda ini belum ada kegunaannya, tetapi Mesin Penghancur Besi dapat menguraikannya menjadi Besi Tua"
+    },
+    "OpenCardboardBox": {
+      "name": "Kotak Kardus Terbuka",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "OpenCarton": {
+      "name": "Kardus Terbuka",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "Orange": {
+      "name": "Jeruk",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "OrangeJuice": {
+      "name": "Jus Jeruk",
+      "tip": "Tahan [F] untuk minum dari ini"
+    },
+    "PackingBox": {
+      "name": "Kotak Kemasan",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "Padlock": {
+      "name": "Gembok",
+      "tip": "Gabungkan dengan Peralatan Tukang Kunci untuk membuat kuncinya (lagi untuk gembok dan kunci baru), lalu dengan Rantai untuk membuat Gembok dan Rantai"
+    },
+    "Pager": {
+      "name": "Penyeranta",
+      "tip": "Item ini tidak berguna"
+    },
+    "Pan": {
+      "name": "Panci",
+      "tip": "Tampar seseorang dengan ini hari ini!"
+    },
+    "ParaBag": {
+      "name": "Tas Parasut",
+      "tip": "Tekan [Y] Untuk memakai tas, tekan [N] ketika tangan kosong untuk melepas tas"
+    },
+    "Parachute": {
+      "name": "Parasut",
+      "tip": "Tekan [Y] untuk memakai, kamu tidak bisa memakai ini ketika memakai tas lain"
+    },
+    "Parrot": {
+      "name": "Sebastian",
+      "tip": "Ini adalah burung beo bernama Sebastian"
+    },
+    "PatriotFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "PatriotFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "PatriotHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "PatriotHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "PatriotLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "PatriotLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "PatriotRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "PatriotRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "PatriotRearLeftDoorBad": {
+      "name": "Pintu Belakang Kiri %s (Rusak)"
+    },
+    "PatriotRearLeftDoorGood": {
+      "name": "Pintu Belakang Kiri %s (Bagus)"
+    },
+    "PatriotRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "PatriotRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "PatriotRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "PatriotRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "PatriotTailgateBad": {
+      "name": "Pintu Bak %s (Rusak)"
+    },
+    "PatriotTailgateGood": {
+      "name": "Pintu Bak %s (Bagus)"
+    },
+    "PetrolBomb": {
+      "name": "Bom Bensin",
+      "tip": "Item ini tidak berfungsi"
+    },
+    "PhatChips": {
+      "name": "Keripik Phat"
+    },
+    "Pills": {
+      "name": "Pil",
+      "tip": "Setiap pil memiliki efek yang berbeda beda, ada yang memberi efek positif ada yang negatif, hati-hati! (periksa inventory untuk mengetahui kandungan pil)"
+    },
+    "PilotCap": {
+      "name": "Topi Pilot",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "PisschBox": {
+      "name": "Kotak Pissh",
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "Pizza": {
+      "name": "Piza",
+      "tip": "Masak dan makan ini untuk menambah bar hijau (bar yang menandakan apabila anda lapar)"
+    },
+    "PizzaBox": {
+      "name": "Kotak Piza",
+      "tip": "Masak dan makan ini untuk mendapatkan nilai makanan"
+    },
+    "PizzaHat": {
+      "name": "Topi Piza",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "PizzaOnly": {
+      "name": "Piza",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "PlantPot": {
+      "name": "Pot Tanaman",
+      "tip": "Letakkan, lalu tekan [F] padanya dengan Benih untuk menanam, dengan sebotol air untuk menyiram, dan dengan Pisau untuk memanen, tekan [F] dengan tangan kosong untuk memeriksanya"
+    },
+    "PlotPole": {
+      "name": "Tiang Lahan",
+      "tip": "Letakkan untuk menandai zona lahan 20 m di sekitarnya, Linggis bisa merobohkannya lagi"
+    },
+    "PoliceCap": {
+      "name": "Topi Polisi",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "PoliceFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "PoliceFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "PoliceHelm": {
+      "name": "Helm Polisi",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "PoliceHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "PoliceHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "PoliceLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "PoliceLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "PoliceLvFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "PoliceLvFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "PoliceLvHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "PoliceLvHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "PoliceLvLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "PoliceLvLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "PoliceLvRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "PoliceLvRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "PoliceLvRearLeftDoorBad": {
+      "name": "Pintu Belakang Kiri %s (Rusak)"
+    },
+    "PoliceLvRearLeftDoorGood": {
+      "name": "Pintu Belakang Kiri %s (Bagus)"
+    },
+    "PoliceLvRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "PoliceLvRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "PoliceLvRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "PoliceLvRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "PoliceLvTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "PoliceLvTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "PoliceRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "PoliceRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "PoliceRearLeftDoorBad": {
+      "name": "Pintu Belakang Kiri %s (Rusak)"
+    },
+    "PoliceRearLeftDoorGood": {
+      "name": "Pintu Belakang Kiri %s (Bagus)"
+    },
+    "PoliceRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "PoliceRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "PoliceRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "PoliceRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "PoliceTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "PoliceTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "PoolCue": {
+      "name": "Stik Biliar",
+      "tip": "Ini adalah senjata tumpul jarak dekat, berguna untuk membuat lawan pingsan"
+    },
+    "PowerSupply": {
+      "name": "Catu Daya",
+      "tip": "Dipakai untuk crafting"
+    },
+    "Pretzels": {
+      "name": "Pretzel"
+    },
+    "PumpShotgun": {
+      "name": "Senapan Gentel",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "Pumpkin": {
+      "name": "Labu",
+      "tip": "Item ini tidak berguna"
+    },
+    "PurpleMotoHelm": {
+      "name": "Helm motor ungu",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "PussyMask": {
+      "name": "Topeng Memek",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "Radio": {
+      "name": "Radio",
+      "tip": "Benda ini belum ada kegunaannya, tetapi Mesin Penghancur Besi dapat menguraikannya menjadi Besi Tua"
+    },
+    "RadioBox": {
+      "name": "Ampli Kecil",
+      "tip": "Benda ini belum ada kegunaannya"
+    },
+    "RadioPole": {
+      "name": "Penerima",
+      "tip": "Dipakai untuk crafting"
+    },
+    "RadioSet": {
+      "name": "Pesawat Radio",
+      "tip": "Letakkan di dekat Generator yang menyala atau di bangunan yang listrik utamanya menyala. Jangkauan jauh, dan bisa menyiarkan"
+    },
+    "Rake": {
+      "name": "Garu",
+      "tip": "Ini adalah senjata jarak dekat"
+    },
+    "RanchHat": {
+      "name": "Topi Peternak",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "RancherFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "RancherFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "RancherHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "RancherHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "RancherLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "RancherLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "RancherRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "RancherRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "RancherRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "RancherRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "RancherTailgateBad": {
+      "name": "Pintu Bak %s (Rusak)"
+    },
+    "RancherTailgateGood": {
+      "name": "Pintu Bak %s (Bagus)"
+    },
+    "Ratchet": {
+      "name": "Kunci Ratchet",
+      "tip": "Menyelesaikan perbaikan mesin kendaraan yang rusak ringan: berdiri di depan dan tekan [E]. Tahan [E] di kap mesin yang terbuka untuk menu: perbaiki mesin, atau kencangkan dan lepas aki serta motor starter. Juga mengencangkan dan melepas bagian bodi. Jika ada kap mesin, buka dulu."
+    },
+    "RawFish": {
+      "name": "Ikan",
+      "tip": "Masak dan makan ini untuk mendapatkan nilai makanan"
+    },
+    "RedApple": {
+      "name": "Apel Merah",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "RedMotoHelm": {
+      "name": "Helm motor merah",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "RedPanel": {
+      "name": "Panel Merah",
+      "tip": "Benda ini belum ada kegunaannya, tetapi Mesin Penghancur Besi dapat menguraikannya menjadi Besi Tua"
+    },
+    "RefineMachine": {
+      "name": "Mesin Pemurni",
+      "tip": "Masukkan Besi Tua ke dalamnya dan isi bahan bakarnya dengan Jeriken Bensin, mesin ini mengolah logam menjadi Logam Murni"
+    },
+    "RefinedMetal": {
+      "name": "Logam Murni",
+      "tip": "Dipakai untuk crafting dan membangun, seperti Meja Kerja, Loker, dan furnitur"
+    },
+    "ReginaFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "ReginaFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "ReginaHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "ReginaHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "ReginaLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "ReginaLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "ReginaRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "ReginaRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "ReginaRearLeftDoorBad": {
+      "name": "Pintu Belakang Kiri %s (Rusak)"
+    },
+    "ReginaRearLeftDoorGood": {
+      "name": "Pintu Belakang Kiri %s (Bagus)"
+    },
+    "ReginaRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "ReginaRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "ReginaRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "ReginaRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "ReginaTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "ReginaTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "RemoteBomb": {
+      "name": "Bom Jarak Jauh",
+      "tip": "Item ini salah, abaikan"
+    },
+    "RemoteControl": {
+      "name": "Pengendali IR",
+      "tip": "Benda ini belum ada kegunaannya, tetapi Mesin Penghancur Besi dapat menguraikannya menjadi Besi Tua"
+    },
+    "RoadtrainFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "RoadtrainFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "RoadtrainHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "RoadtrainHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "RoadtrainLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "RoadtrainLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "RoadtrainRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "RoadtrainRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "RocketLauncher": {
+      "name": "RPG",
+      "tip": "Tekan [F] pada kotak amunisi di tanah untuk mengisinya, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "Rope": {
+      "name": "Tali"
+    },
+    "RubbishBag": {
+      "name": "Kantong Rongsokan",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "Rucksack": {
+      "name": "Ransel Perjalanan",
+      "tip": "Tekan [Y] untuk memakai tas, tekan [N] ketika tangan kosong untuk melepas tas"
+    },
+    "RumpoFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "RumpoFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "RumpoHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "RumpoHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "RumpoLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "RumpoLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "RumpoRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "RumpoRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "RumpoRearLeftDoorBad": {
+      "name": "Pintu Belakang Kiri %s (Rusak)"
+    },
+    "RumpoRearLeftDoorGood": {
+      "name": "Pintu Belakang Kiri %s (Bagus)"
+    },
+    "RumpoRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "RumpoRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "RumpoRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "RumpoRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "RustyMetal": {
+      "name": "Seng Gelombang Berkarat",
+      "tip": "Letakkan benda ini, lalu tekan [F] padanya dengan Palu dan pilih untuk membangunnya berdiri (dinding) atau mendatar (lantai)"
+    },
+    "SabreFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "SabreFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "SabreHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "SabreHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "SabreLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "SabreLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "SabreRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "SabreRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "SabreRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "SabreRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "SabreTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "SabreTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "SadlerFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "SadlerFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "SadlerHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "SadlerHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "SadlerLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "SadlerLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "SadlerRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "SadlerRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "SadlerRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "SadlerRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "SadlerTailgateBad": {
+      "name": "Pintu Bak %s (Rusak)"
+    },
+    "SadlerTailgateGood": {
+      "name": "Pintu Bak %s (Bagus)"
+    },
+    "SaltedPeanuts": {
+      "name": "Kacang asin"
+    },
+    "SandkingFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "SandkingFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "SandkingHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "SandkingHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "SandkingLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "SandkingLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "SandkingRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "SandkingRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "SandkingRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "SandkingRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "SandkingTailgateBad": {
+      "name": "Pintu Bak %s (Rusak)"
+    },
+    "SandkingTailgateGood": {
+      "name": "Pintu Bak %s (Bagus)"
+    },
+    "Satchel": {
+      "name": "Tas Kecil",
+      "tip": "Tekan [Y] untuk menggunakan tas, tekan [N] ketika tangan kosong untuk melepas tas"
+    },
+    "SatellitePhone": {
+      "name": "Telepon Satelit",
+      "tip": "Menjangkau setiap radio di frekuensinya dari mana saja di bawah langit terbuka. Butuh Baterai Perkakas dan cepat menghabiskannya"
+    },
+    "Sawnoff": {
+      "name": "Senapan Laras Pendek",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "ScrapMachine": {
+      "name": "Mesin Penghancur Besi",
+      "tip": "Masukkan benda ke dalamnya dan isi bahan bakarnya dengan Jeriken Bensin, mesin ini menguraikannya menjadi Besi Tua"
+    },
+    "ScrapMetal": {
+      "name": "Besi Tua",
+      "tip": "Olah menjadi Logam Murni di Mesin Pemurni"
+    },
+    "Screwdriver": {
+      "name": "Obeng",
+      "tip": "Memperbaiki mesin kendaraan yang rusak: berdiri di depan dan tekan [E]. Jika ada kap mesin, buka dulu."
+    },
+    "SeedBag": {
+      "name": "Benih",
+      "tip": "Gunakan ini dengan Pot Tanaman untuk menanam benih, gunakan air untuk menyiram tanaman, kamu bisa membuat makanan dan lainnya!"
+    },
+    "SemiAutoRifle": {
+      "name": "Senapan",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "SentinelFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "SentinelFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "SentinelHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "SentinelHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "SentinelLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "SentinelLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "SentinelRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "SentinelRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "SentinelRearLeftDoorBad": {
+      "name": "Pintu Belakang Kiri %s (Rusak)"
+    },
+    "SentinelRearLeftDoorGood": {
+      "name": "Pintu Belakang Kiri %s (Bagus)"
+    },
+    "SentinelRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "SentinelRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "SentinelRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "SentinelRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "SentinelTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "SentinelTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "SheriffHat": {
+      "name": "Topi Sheriff",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "Shield": {
+      "name": "Perisai",
+      "tip": "Melindungimu dari tembakan (hanya jika peluru mengenai shield)"
+    },
+    "ShipDoor": {
+      "name": "Pintu Kapal",
+      "tip": "Letakkan benda ini, lalu tekan [F] padanya dengan Palu dan pilih untuk membangunnya berdiri (dinding) atau mendatar (lantai)"
+    },
+    "ShippingBox": {
+      "name": "Kotak Pengiriman",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "Sign": {
+      "name": "Papan Tanda",
+      "tip": "Jatuhkan, lalu tekan [F] padanya untuk menulis di atasnya"
+    },
+    "SignShot": {
+      "name": "Papan Tanda",
+      "tip": "Gunakan ini untuk menakut-nakuti orang (tidak tersimpan setelah restart)"
+    },
+    "Sledgehammer": {
+      "name": "Palu Godam",
+      "tip": "Ampuh jika diayunkan ke arah wajah seseorang"
+    },
+    "SmallBox": {
+      "name": "Kotak Kecil",
+      "tip": "Simpan barang barang dalam kotak ini agar tidak hilang setelah server restart, untuk informasi lebih lanjut: /restartinfo"
+    },
+    "SmallCrate": {
+      "name": "Peti Kecil",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "SmallPanel": {
+      "name": "Panel Logam Kecil",
+      "tip": "Letakkan benda ini, lalu tekan [F] padanya dengan Palu dan pilih untuk membangunnya berdiri (dinding) atau mendatar (lantai)"
+    },
+    "SmallTable": {
+      "name": "Meja Kecil",
+      "tip": "Furnitur: tekan [F] sambil memegang benda untuk menaruhnya di atas, dan dengan tangan kosong untuk mengambilnya kembali"
+    },
+    "SnackMachine": {
+      "name": "Mesin camilan"
+    },
+    "SniperRifle": {
+      "name": "Senapan Runduk",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "Spade": {
+      "name": "Sekop",
+      "tip": "Ini adalah senjata tumpul jarak dekat, berguna untuk membuat lawan pingsan"
+    },
+    "Spanner": {
+      "name": "Kunci Pas",
+      "tip": "Memperbaiki mesin kendaraan yang rusak parah: berdiri di depan dan tekan [E]. Jika ada kap mesin, buka dulu."
+    },
+    "Spas12": {
+      "name": "Spas 12",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "Spatula": {
+      "name": "Sudip",
+      "tip": "Tampar seseorang dengan ini hari ini!"
+    },
+    "SpecialArmour": {
+      "name": "Rompi Pelindung Khusus"
+    },
+    "SprayPaint": {
+      "name": "Cat Semprot",
+      "tip": "Gunakan ini untuk membutakan pemain untuk sementara"
+    },
+    "StarterMotor": {
+      "name": "Motor Starter",
+      "tip": "Motor starter: tekan [E] di kap mesin kendaraan yang terbuka untuk memasangnya, lalu kencangkan dengan Kunci Ratchet saat mesin mati"
+    },
+    "Steak": {
+      "name": "Steik",
+      "tip": "Masak dan makan ini untuk mendapatkan nilai makanan"
+    },
+    "StorageUnit": {
+      "name": "Unit Penyimpanan",
+      "tip": "Dipakai untuk crafting"
+    },
+    "StrawHat": {
+      "name": "Topi Jerami",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "StunGun": {
+      "name": "Senjata Kejut",
+      "tip": "Isi dayanya dengan menekan [F] pada Baterai Perkakas di tanah, lalu serang pemain dengannya untuk melumpuhkan mereka selama 1 menit"
+    },
+    "Suitcase": {
+      "name": "Koper",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "SultanFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "SultanFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "SultanHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "SultanHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "SultanLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "SultanLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "SultanRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "SultanRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "SultanRearLeftDoorBad": {
+      "name": "Pintu Belakang Kiri %s (Rusak)"
+    },
+    "SultanRearLeftDoorGood": {
+      "name": "Pintu Belakang Kiri %s (Bagus)"
+    },
+    "SultanRearRightDoorBad": {
+      "name": "Pintu Belakang Kanan %s (Rusak)"
+    },
+    "SultanRearRightDoorGood": {
+      "name": "Pintu Belakang Kanan %s (Bagus)"
+    },
+    "SultanRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "SultanRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "SultanTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "SultanTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "SwatHelmet": {
+      "name": "Helm SWAT",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "Sword": {
+      "name": "Pedang",
+      "tip": "Ini adalah senjata tajam jarak dekat, efektif untuk menyebabkan pendarahan parah"
+    },
+    "Table": {
+      "name": "Meja",
+      "tip": "Furnitur: tekan [F] sambil memegang benda untuk menaruhnya di atas, dan dengan tangan kosong untuk mengambilnya kembali"
+    },
+    "Taco": {
+      "name": "Taco",
+      "tip": "Masak dan makan ini untuk menambah bar hijau (bar yang menandakan apabila anda lapar)"
+    },
+    "TallFrame": {
+      "name": "Rangka Logam",
+      "tip": "Benda ini belum ada kegunaannya, tetapi Mesin Penghancur Besi dapat menguraikannya menjadi Besi Tua"
+    },
+    "TampaFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "TampaFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "TampaHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "TampaHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "TampaLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "TampaLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "TampaRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "TampaRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "TampaRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "TampaRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "TampaTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "TampaTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "Teargas": {
+      "name": "Gas Air Mata",
+      "tip": "Tidak berguna sebagai senjata, tetapi berguna sebagai pengalih perhatian atau sinyal"
+    },
+    "Tec9": {
+      "name": "Tec 9",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "TentPack": {
+      "name": "Paket Tenda",
+      "tip": "Gunakan Palu pada benda ini untuk membangun tenda"
+    },
+    "ThermalVision": {
+      "name": "Teropong Termal",
+      "tip": "Kenakan dengan [F], nyalakan dan matikan dengan [J]: menampilkan panas tubuh siang dan malam, memakai Baterai Perkakas"
+    },
+    "Timer": {
+      "name": "Perangkat Pengatur Waktu",
+      "tip": "Dipakai untuk crafting"
+    },
+    "TntPhoneBomb": {
+      "name": "TNT Remot Ponsel",
+      "tip": "Gabungkan dengan Ponsel dari inventarismu untuk menyambungkan keduanya, tekan [F] untuk memasangnya, lalu tekan [F] sambil memegang ponsel untuk meledakkan"
+    },
+    "TntProxMine": {
+      "name": "TNT Jarak Dekat",
+      "tip": "Tekan [F] untuk mengaktifkannya di tanah, 5 detik kemudian meledak saat ada orang dalam jarak 6 m"
+    },
+    "TntTimebomb": {
+      "name": "TNT Berwaktu",
+      "tip": "Sebuah bom dengan waktu peledakan 5 detik, tekan [F] untuk mengaktifkan"
+    },
+    "TntTripMine": {
+      "name": "TNT Ranjau Jebakan",
+      "tip": "Tekan [F] untuk mengaktifkannya di tanah, meledak saat seseorang mencoba mengambilnya"
+    },
+    "Tomato": {
+      "name": "Tomat",
+      "tip": "Tomat yang segar!"
+    },
+    "ToolBattery": {
+      "name": "Baterai Perkakas",
+      "tip": "Memberi daya pada Gerinda dari saku atau tasmu, dan mengisi daya Senjata Kejut: tekan [F] padanya di tanah sambil memegang Senjata Kejut"
+    },
+    "ToolBox": {
+      "name": "Kotak Perkakas",
+      "tip": "Tekan [F] untuk membuka ini dan menyimpan benda di dalamnya"
+    },
+    "TopHat": {
+      "name": "Topi Tinggi",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "Torso": {
+      "name": "Badan",
+      "tip": "Badan manusia yang lezat... pemilik aslinya mungkin tidak senang"
+    },
+    "TowBar": {
+      "name": "Batang Derek"
+    },
+    "TrashBag": {
+      "name": "Kantong Sampah",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "TruckCap": {
+      "name": "Topi Truker",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "VehicleWeapon": {
+      "tip": "Item ini salah, abaikan"
+    },
+    "WASR3Rifle": {
+      "name": "WASR-3",
+      "tip": "Tekan [R] untuk mengisi ulang, tekan [Y] untuk menyarungkan dan tahan [N] untuk mengeluarkan amunisi"
+    },
+    "WalkingCane": {
+      "name": "Tongkat Jalan",
+      "tip": "Ini adalah senjata tumpul jarak dekat, berguna untuk membuat lawan pingsan"
+    },
+    "WaltonFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "WaltonFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "WaltonHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "WaltonHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "WaltonLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "WaltonLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "WaltonRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "WaltonRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "WaltonRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "WaltonRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "WaltonTailgateBad": {
+      "name": "Pintu Bak %s (Rusak)"
+    },
+    "WaltonTailgateGood": {
+      "name": "Pintu Bak %s (Bagus)"
+    },
+    "WaterMachine": {
+      "name": "Penjernih Air",
+      "tip": "Masukkan Botol Air berisi air laut ke dalamnya dan isi bahan bakarnya dengan Jeriken Bensin, mesin ini memurnikan airnya"
+    },
+    "WeaponCrate": {
+      "name": "Peti Senjata",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "WeddingCake": {
+      "name": "Kue Pengantin",
+      "tip": "Makan ini untuk mendapatkan nilai makanan"
+    },
+    "Welder": {
+      "name": "Alat Las",
+      "tip": "Letakkan dan tekan [F] untuk mengambil obornya, dengan Tabung Gas atau Botol Gas terpasang padanya dan Generator berbahan bakar dalam jarak 8 m; [F] dengan obor mengelas pertahanan yang terpasang pada Airstream yang bisa ditarik"
+    },
+    "Wheel": {
+      "name": "Roda",
+      "tip": "Letakkan di samping hub roda kendaraan yang kosong, lalu tekan [F] di sana dengan Kunci Roda untuk memasangnya"
+    },
+    "WheelAlloy": {
+      "name": "Roda Pelek Alloy"
+    },
+    "WheelAlloyFlat": {
+      "name": "Roda Pelek Alloy (Kempes)"
+    },
+    "WheelClassic": {
+      "name": "Roda Klasik"
+    },
+    "WheelClassicFlat": {
+      "name": "Roda Klasik (Kempes)"
+    },
+    "WheelHeavy": {
+      "name": "Roda Alat Berat"
+    },
+    "WheelHeavyFlat": {
+      "name": "Roda Alat Berat (Kempes)"
+    },
+    "WheelKart": {
+      "name": "Roda Gokart"
+    },
+    "WheelKartFlat": {
+      "name": "Roda Gokart (Kempes)"
+    },
+    "WheelLighttruck": {
+      "name": "Roda Truk Ringan"
+    },
+    "WheelLighttruckFlat": {
+      "name": "Roda Truk Ringan (Kempes)"
+    },
+    "WheelLightvan": {
+      "name": "Roda Van Ringan"
+    },
+    "WheelLightvanFlat": {
+      "name": "Roda Van Ringan (Kempes)"
+    },
+    "WheelLock": {
+      "name": "Gembok dan Rantai",
+      "tip": "Tekan [F] di sisi pengemudi sepeda atau kendaraan tanpa pintu lainnya untuk menguncinya; kunci gemboknya bisa membukanya"
+    },
+    "WheelMonster": {
+      "name": "Roda Truk Monster"
+    },
+    "WheelMonsterFlat": {
+      "name": "Roda Truk Monster (Kempes)"
+    },
+    "WheelOffroad": {
+      "name": "Roda Offroad"
+    },
+    "WheelOffroadFlat": {
+      "name": "Roda Offroad (Kempes)"
+    },
+    "WheelRacing": {
+      "name": "Roda Balap"
+    },
+    "WheelRacingFlat": {
+      "name": "Roda Balap (Kempes)"
+    },
+    "WheelRim": {
+      "name": "Roda Pelek Baja"
+    },
+    "WheelRimFlat": {
+      "name": "Roda Pelek Baja (Kempes)"
+    },
+    "WheelSaloon": {
+      "name": "Roda Sedan"
+    },
+    "WheelSaloonFlat": {
+      "name": "Roda Sedan (Kempes)"
+    },
+    "WheelSmallcar": {
+      "name": "Roda Mobil Kecil"
+    },
+    "WheelSmallcarFlat": {
+      "name": "Roda Mobil Kecil (Kempes)"
+    },
+    "WheelSport": {
+      "name": "Roda Sport"
+    },
+    "WheelSportFlat": {
+      "name": "Roda Sport (Kempes)"
+    },
+    "WheelTractor": {
+      "name": "Roda Traktor"
+    },
+    "WheelTractorFlat": {
+      "name": "Roda Traktor (Kempes)"
+    },
+    "WheelTruck": {
+      "name": "Roda Truk"
+    },
+    "WheelTruckFlat": {
+      "name": "Roda Truk (Kempes)"
+    },
+    "Whisky": {
+      "name": "Wiski",
+      "tip": "Tahan [F] untuk minum dari ini"
+    },
+    "WhiteMotoHelm": {
+      "name": "Helm motor putih",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "Wine1": {
+      "name": "Anggur",
+      "tip": "Tahan [F] untuk minum dari ini"
+    },
+    "Wine2": {
+      "name": "Anggur",
+      "tip": "Tahan [F] untuk minum dari ini"
+    },
+    "Wine3": {
+      "name": "Anggur",
+      "tip": "Tahan [F] untuk minum dari ini"
+    },
+    "WitchesHat": {
+      "name": "Topi Penyihir",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "WoodLog": {
+      "name": "Batang Kayu",
+      "tip": "Temukan tiga buah, letakkan dalam satu tumpukan dan gunakan Korek Api pada tumpukan itu untuk membuat api! Tebang pohon dengan Gergaji Mesin untuk mendapatkan lebih banyak"
+    },
+    "WoodPanel": {
+      "name": "Ramp Kayu",
+      "tip": "Letakkan benda ini, lalu tekan [F] padanya dengan Palu dan pilih untuk membangunnya berdiri (dinding) atau mendatar (lantai)"
+    },
+    "WoodenCrate": {
+      "name": "Peti Kayu",
+      "tip": "Simpan benda di dalam ini, isinya tersimpan setelah restart"
+    },
+    "Workbench": {
+      "name": "Meja Kerja",
+      "tip": "Masukkan bahan crafting ke dalamnya, lalu tekan [F] padanya dengan Obeng atau Palu untuk membuatnya, tekan [F] dengan tangan kosong untuk membukanya"
+    },
+    "WrappedMeat": {
+      "name": "Daging Bungkus",
+      "tip": "Masak dan makan ini untuk mendapatkan nilai makanan"
+    },
+    "Wrench": {
+      "name": "Kunci Roda",
+      "tip": "Melepas atau memasang roda: berdiri di samping roda dan tekan [F], lalu putar setiap mur roda. Untuk memasang roda, letakkan dulu roda di samping hub yang kosong"
+    },
+    "XmasHat": {
+      "name": "Topi Natal",
+      "tip": "Kenakan ini dengan menekan [F]"
+    },
+    "YankeeFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "YankeeFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "YankeeHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "YankeeHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "YankeeLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "YankeeLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "YankeeRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "YankeeRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "YankeeRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "YankeeRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "YankeeTrunkBad": {
+      "name": "Tutup Bagasi %s (Rusak)"
+    },
+    "YankeeTrunkGood": {
+      "name": "Tutup Bagasi %s (Bagus)"
+    },
+    "YosemiteFrontBumperBad": {
+      "name": "Bemper Depan %s (Rusak)"
+    },
+    "YosemiteFrontBumperGood": {
+      "name": "Bemper Depan %s (Bagus)"
+    },
+    "YosemiteHoodBad": {
+      "name": "Kap Mesin %s (Rusak)"
+    },
+    "YosemiteHoodGood": {
+      "name": "Kap Mesin %s (Bagus)"
+    },
+    "YosemiteLeftDoorBad": {
+      "name": "Pintu Kiri %s (Rusak)"
+    },
+    "YosemiteLeftDoorGood": {
+      "name": "Pintu Kiri %s (Bagus)"
+    },
+    "YosemiteRearBumperBad": {
+      "name": "Bemper Belakang %s (Rusak)"
+    },
+    "YosemiteRearBumperGood": {
+      "name": "Bemper Belakang %s (Bagus)"
+    },
+    "YosemiteRightDoorBad": {
+      "name": "Pintu Kanan %s (Rusak)"
+    },
+    "YosemiteRightDoorGood": {
+      "name": "Pintu Kanan %s (Bagus)"
+    },
+    "YosemiteTailgateBad": {
+      "name": "Pintu Bak %s (Rusak)"
+    },
+    "YosemiteTailgateGood": {
+      "name": "Pintu Bak %s (Bagus)"
+    },
+    "ZebraBar": {
+      "name": "Cokelat batang Zebra"
+    },
+    "ZorroMask": {
+      "name": "Topeng Zorro",
+      "tip": "Kenakan ini dengan menekan [F] dan berpura-puralah kamu adalah Zorro"
+    }
+  },
+  "items": {
+    "ammo": {
+      "unloaded": "Kosong"
+    },
+    "bbq": {
+      "alreadyLit": "Sudah menyala",
+      "busy": "Sedang ada yang dimasak",
+      "cooking": "Masih dimasak",
+      "foodAdded": "Makanan ditambahkan",
+      "foodAddedFire": "Makanan ditambahkan\nWaktu masak 1 menit",
+      "foodCooked": "Makanan sudah matang",
+      "grillFull": "Panggangan penuh",
+      "lit": "Panggangan menyala\nWaktu masak: 30 detik",
+      "needsFuel": "Butuh bahan bakar dari Jeriken Bensin",
+      "petrolAdded": "1L bensin ditambahkan\n10 kali pakai panggangan",
+      "petrolEmpty": "Jeriken bensin kosong"
+    },
+    "body": {
+      "alreadyHarvested": "Bagian yang bisa dimakan (yang enak) dari mayat ini sudah dipanen",
+      "armLeft": "Lengan Kr",
+      "armRight": "Lengan K",
+      "decomposed": "Mayat sudah terlalu membusuk untuk dipanen",
+      "groin": "Pangkal Paha",
+      "head": "Kpl",
+      "legLeft": "Kaki Kr",
+      "legRight": "Kaki K",
+      "torso": "Badan"
+    },
+    "box": {
+      "dragHint": "Seret untuk memindahkan. Klik dua kali untuk aksi pertama. Klik kanan untuk semua aksi.",
+      "empty": "Tidak ada apa-apa di sini",
+      "freeOfRoom": "Sisa {free} dari {room}",
+      "full": "{title} penuh",
+      "ground": "Tanah",
+      "needsSpace": "Butuh {size}, sisa hanya {free}",
+      "noDrop": "Tidak ada yang bisa dimasukkan ke sini"
+    },
+    "combo": {
+      "dialHelp": "Kiri/Kanan: roda   Atas/Bawah atau 0-9: putar   S: acak",
+      "openHelp": "Spasi: tekan kait ke bawah   R: simpan angka ini sebagai kode   Esc: selesai",
+      "savedCode": "Kombinasi tersimpan: %s",
+      "shutHelp": "Spasi: tekan kait (terbuka pada kode yang benar)   Esc: selesai"
+    },
+    "container": {
+      "bagSealed": "Letakkan kantongnya dulu untuk merobeknya",
+      "lockerFront": "Buka loker dari depan, menghadap pintunya",
+      "notEmpty": "Wadah tidak kosong"
+    },
+    "craft": {
+      "crafted": "Dibuat",
+      "deconstructed": "Dibongkar",
+      "needTool": "Alat yang dibutuhkan tidak ada",
+      "noRecipe": "Benda-benda ini tidak bisa dibuat"
+    },
+    "defence": {
+      "adjustOwnerOnly": "Hanya pembuatnya yang bisa mengatur posisinya",
+      "advancedKeypadInstalled": "Keypad Canggih terpasang pada pertahanan",
+      "built": "Pertahanan dibangun",
+      "changed": "Pertahanan berubah saat kamu mengerjakannya. Coba lagi.",
+      "codeZeroHint": "Membiarkan kode tetap 0 akan memungkinkan kode diatur ulang.",
+      "flatFromBelow": "Pertahanan yang terbaring datar tidak bisa dilepas dari bawah",
+      "keypadInstalled": "Keypad terpasang pada pertahanan",
+      "motorFirst": "Kamu harus memasang motor sebelum memasang keypad!",
+      "motorInstalled": "Motor terpasang pada pertahanan",
+      "motorNotAllowed": "Kamu tidak bisa memasang motor pada jenis pertahanan itu",
+      "moving": "Memindahkan pertahanan, harap menjauh.",
+      "noDropSpace": "Tidak ada ruang kosong di dekat sini. Kosongkan tempat sebelum melepas pertahanan ini.",
+      "onlyFromInside": "Pertahanan hanya bisa dilepas dari dalam",
+      "removed": "Pertahanan dilepas",
+      "roofFromBelow": "Buka atau tutup atap dari bawahnya",
+      "roofOwnerOnly": "Hanya pembuat rangka ini yang bisa membuka atau menutup atapnya",
+      "standBehind": "Berdirilah tepat di belakang pertahanan untuk melepasnya"
+    },
+    "door": {
+      "closed": "Ditutup",
+      "lockupOpen": "Terbuka: pintu gudang sekarang bisa kamu masuki",
+      "opened": "Dibuka"
+    },
+    "drug": {
+      "lsd": "LSD"
+    },
+    "fish": {
+      "casting": "Memancing...\nTekan [F] untuk batal",
+      "lineTugging": "Senar ditarik-tarik...",
+      "needCloser": "Kamu harus lebih dekat ke air",
+      "unlucky": "Sial!"
+    },
+    "floodlight": {
+      "noPower": "Tidak ada daya: pasang Baterai Perkakas, atau nyalakan Generator berbahan bakar dalam jarak 8 meter",
+      "off": "Lampu Sorot mati",
+      "onBattery": "Lampu Sorot menyala: baterai %d%%",
+      "onGenerator": "Lampu Sorot menyala: memakai daya Generator"
+    },
+    "furniture": {
+      "extraSlots": "Butuh %d slot tambahan"
+    },
+    "gear": {
+      "batteryChanged": "Baterai diganti: yang lama ada di tanganmu",
+      "filterFitted": "Filter baru terpasang",
+      "filterNeedsMask": "Pakai respirator atau masker gas untuk memasang filter",
+      "filterSpent": "Filter maskermu sudah habis",
+      "fuelNotPetrol": "Jeriken tidak berisi bensin",
+      "fuelPoured": "Bahan bakar dituang ke botol",
+      "gogglesFlat": "Baterai kacamata habis: gunakan Baterai Perkakas dari tanganmu untuk menggantinya",
+      "gogglesNoGain": "Baterai di kacamata sama penuhnya dengan yang ini",
+      "maskUsedUp": "Maskermu habis terpakai dan hancur",
+      "outOfCharge": "Daya habis",
+      "stunGunCharged": "Senjata Setrum terisi"
+    },
+    "generator": {
+      "fuel": "Bahan bakar generator: %.2f / %.1f L",
+      "noFuel": "Generator tidak punya bahan bakar",
+      "none": "Tidak ada generator dalam 15 meter dari stopkontak",
+      "pluggedDistance": "Kabel terpasang ke listrik: generator %d meter jauhnya",
+      "started": "Generator menyala: %.2f L di tangki",
+      "stopToRefuel": "Matikan generator sebelum mengisi bahan bakar",
+      "stopped": "Generator dimatikan",
+      "unplugged": "Kabel dicabut"
+    },
+    "inventory": {
+      "bleed": "Berdarah: %.2f",
+      "cannotPickUp": "Itu tidak bisa diambil",
+      "carBattery": "Aki Mobil: %d%%",
+      "combine": "Gabungkan",
+      "distance": "Jarak: %.3f",
+      "empty": "Kosong",
+      "emptySlot": "<Kosong>",
+      "equip": "Pegang",
+      "foodInfect": "Infeksi Makanan",
+      "grindingPasses": "Menggerinda: %s dari %s lintasan terpotong",
+      "handNotEmpty": "Tanganmu harus kosong untuk itu",
+      "healthStatus": "Status Kesehatan",
+      "hunger": "Lapar: %d%%",
+      "moveTo": "Pindah ke %s",
+      "moveToPockets": "Pindah ke Saku",
+      "myPockets": "Sakuku",
+      "noDropSpace": "Tidak ada ruang kosong untuk meletakkan barang ini.",
+      "notWornThere": "Tidak dipakai di situ",
+      "pickUpContainer": "Ambil wadah",
+      "pickedUp": "Diambil",
+      "pocketsCount": "Saku (%d/%d)",
+      "poison": "Racun: %d%%",
+      "radioSettings": "Pengaturan radio",
+      "rename": "Ganti nama",
+      "storeIn": "Simpan di %s",
+      "storeInPockets": "Simpan di Saku",
+      "thirst": "Haus: %d%%",
+      "transferredRounds": "%d peluru dipindahkan",
+      "turnOff": "Matikan",
+      "turnOn": "Nyalakan",
+      "unconscious": "%.1f%% Pingsan",
+      "wallBlocked": "Terhalang dinding. Berputarlah untuk menjangkau benda itu.",
+      "woundInfect": "Infeksi Luka"
+    },
+    "key": {
+      "bike": "Kunci Motor",
+      "boat": "Kunci Kapal",
+      "car": "Kunci Mobil",
+      "helicopter": "Kunci Helikopter",
+      "padlock": "Kunci Gembok",
+      "plane": "Kunci Pesawat",
+      "trailer": "Kunci Trailer",
+      "truck": "Kunci Truk"
+    },
+    "keypad": {
+      "accessGranted": "Akses diberikan",
+      "alreadyInstalled": "Keypad sudah terpasang",
+      "hacked": "Keypad diretas",
+      "installed": "Keypad terpasang",
+      "wrongPasscode": "Kode sandi salah"
+    },
+    "label": {
+      "batteryFlat": "baterai habis",
+      "blank": "Kosong",
+      "charged": "Terisi",
+      "cooked": "Matang",
+      "filter": "filter",
+      "filterSpent": "filter habis",
+      "keyed": "Sudah Dibuat Kuncinya",
+      "uncharged": "Tidak Terisi",
+      "uncooked": "Mentah",
+      "unlocked": "Terbuka"
+    },
+    "light": {
+      "noBattery": "%s (tanpa baterai)",
+      "switchOff": "Matikan",
+      "switchOn": "Nyalakan",
+      "takeBattery": "Lepas baterai",
+      "withBattery": "%s (baterai %d%%)"
+    },
+    "lock": {
+      "alreadyHasLock": "Kendaraan ini sudah punya kunci",
+      "broken": "Kunci rusak",
+      "cannotReach": "Kamu tidak bisa menjangkau kunci dari sini",
+      "chainLocked": "Dikunci dengan gembok dan rantai.",
+      "chainMade": "Gembok dan rantai jadi. Kombinasinya %s: catat.",
+      "chainNeedsNoDoors": "Gembok dan rantai hanya cocok untuk kendaraan tanpa pintu, pakai Peralatan Tukang Kunci",
+      "chainNoKey": "Gembok dan rantai itu belum punya kunci.",
+      "chainNoRekey": "Gemboknya sudah terkunci di rantai dan kuncinya tidak bisa diganti lagi.",
+      "codeSet": "Kode disimpan.",
+      "combinationLocked": "Terkunci. Kombinasimu %s. Ingat baik-baik: tidak ada yang lain bisa membukanya.",
+      "containerLocked": "Terkunci. Kit Pembuka Kunci bisa membukanya, atau Linggis bisa mencongkel engselnya",
+      "containerLockedHard": "Terkunci, dan terlalu kuat untuk Linggis. Butuh Kit Pembuka Kunci",
+      "containerUnlocked": "Gemboknya sudah lepas. Buka",
+      "customLock": "Kendaraan ini punya kunci khusus, kamu butuh kunci untuk membukanya",
+      "doorArmoured": "Pintunya berlapis baja: kuncinya tidak terjangkau",
+      "doorLocked": "Pintu terkunci",
+      "forcedDone": "Kunci dipaksa. Tidak akan pernah mengunci lagi",
+      "forcedNoLock": "Kunci ini sudah dipaksa. Tidak bisa mengunci lagi",
+      "gloveboxSmall": "Hanya barang kecil yang muat di laci dasbor",
+      "hotwired": "Kabel tersambung. Mulai sekarang puntir kabelnya untuk menyalakannya",
+      "ignitionCutting": "Membuat kunci untuk silinder kunci kontak...",
+      "ignitionForcedDone": "Kunci kontak dicongkel. Sekarang Obeng apa pun bisa menyalakannya, dan kunci tidak akan pernah bisa lagi",
+      "ignitionForcedNeedScrew": "Kunci kontak sudah dicongkel: sekarang hanya Obeng yang bisa memutarnya",
+      "ignitionFused": "Sekering di rangkaian kabel ini putus. Tunggu beberapa menit",
+      "ignitionNeedCover": "Kamu perlu Obeng di tangan untuk mencongkel penutup kolom setir",
+      "ignitionNoKey": "Tidak ada kunci. Dengan Kit Pembuka Kunci atau Obeng di tangan, tahan tombol mesin untuk mengutak-atik kunci kontak",
+      "ignitionRestored": "Kabel sudah kembali seperti semula. Kunci bisa dipakai lagi",
+      "ignitionSpark": "Kabelnya memercik. Puntir lagi",
+      "keyCrafted": "Kunci dibuat",
+      "keyCutHotwired": "Kunci jadi. Kunci ini tidak akan menyalakan mesin sampai kabelnya dikembalikan",
+      "keyNoFit": "Kunci ini tidak cocok dengan gembok ini",
+      "keyNotCut": "Kunci ini tidak dibuat untuk gembok mana pun",
+      "keypadNeedsKit": "Keypad hanya bisa ditembus Kit Pembuka Kunci Elektronik",
+      "lockpickOrForce": "Kendaraan ini terkunci. Bobol kuncinya, atau paksa dengan Obeng",
+      "nameKeyPrompt": "Beri nama kunci ini (kosongkan untuk menghapusnya):",
+      "noDoors": "Kendaraan ini tidak punya pintu untuk dikunci",
+      "noGlovebox": "Kendaraan ini tidak punya laci dasbor",
+      "noLock": "Kendaraan ini tidak punya kunci",
+      "noTrunk": "Kendaraan ini tidak punya bagasi",
+      "openPadlockFirst": "Buka gemboknya dulu: kaitnya dimasukkan ke rantai.",
+      "padlockNoKey": "Gembok itu belum punya kunci. Gunakan Peralatan Tukang Kunci padanya terlebih dahulu.",
+      "pickBusy": "Seseorang sedang mengerjakan kunci ini",
+      "pickCharged": "Kit Pembuka Kunci Elektronik terisi",
+      "pickFlat": "Kit Pembuka Kunci Elektronik kehabisan daya: tekan [F] di dekat Baterai Perkakas sambil memegangnya",
+      "pickFull": "Kit Pembuka Kunci Elektronik sudah terisi penuh",
+      "renameKey": "Ganti nama kunci",
+      "screwdriverNothing": "Tidak ada yang bisa diputar Obeng di sini",
+      "screwdriverSpent": "Ujung Obeng terpuntir dan patah",
+      "trunkForcedDone": "Kunci bagasi dipaksa. Bagasi tidak akan pernah mengunci lagi",
+      "trunkLocked": "Bagasi terkunci",
+      "trunkShut": "Buka bagasi dulu",
+      "vehicleLocked": "Kendaraan dikunci",
+      "vehicleUnlocked": "Kendaraan dibuka"
+    },
+    "machine": {
+      "cookTime": "Waktu masak: %s",
+      "noItems": "Tidak ada benda di dalamnya.",
+      "notEnoughFuel": "Bahan bakar tidak cukup. Mesin butuh %.1f per benda.",
+      "onlyAccepts": "Mesin ini hanya menerima %s",
+      "processing": "Mesin sedang memproses\nSisa %s",
+      "refineHelpStart": "Tekan 'Mulai' untuk menyalakan mesin dan memurnikan besi tua.\nSetiap potong besi tua menjadi logam murni.\n\nJumlah bahan bakar: %.1f",
+      "refineTitle": "Mesin Pemurni",
+      "scrapHelpStart": "Tekan 'Mulai' untuk menyalakan mesin dan mengubah jenis benda tertentu menjadi besi tua.\nBenda yang tidak bisa dijadikan besi tua akan dihancurkan.\n\nJumlah bahan bakar: %.1f",
+      "scrapMetal": "Besi Tua",
+      "scrapTitle": "Mesin Penghancur Besi",
+      "seaWaterBottle": "Botol Air (Air Laut)",
+      "start": "Mulai",
+      "timeFormat": "%d menit %d detik",
+      "title": "Mesin",
+      "waterHelpStart": "Tekan 'Mulai' untuk menyalakan mesin dan memurnikan air laut.\nSetiap botol air laut menjadi sebotol air.\n\nJumlah bahan bakar: %.1f",
+      "waterTitle": "Penjernih Air"
+    },
+    "menu": {
+      "putAway": "Simpan",
+      "takeOff": "Lepas"
+    },
+    "note": {
+      "tear": "Sobek",
+      "title": "Catatan",
+      "writePrompt": "Tulis pesan di catatan:"
+    },
+    "outfit": {
+      "aztecas": "Aztecas",
+      "ballas": "Ballas",
+      "biker": "Pengendara Motor",
+      "business": "Bisnis",
+      "civilian": "Sipil",
+      "cop": "Polisi",
+      "country": "Pedesaan",
+      "criminal": "Penjahat",
+      "daNang": "Da Nang",
+      "femaleLabel": "%s Wanita",
+      "firefighter": "Pemadam Kebakaran",
+      "groveStreet": "Grove Street",
+      "indian": "India",
+      "mafia": "Mafia",
+      "maleLabel": "%s Pria",
+      "mechanic": "Montir",
+      "medic": "Paramedis",
+      "military": "Militer",
+      "morganFreeman": "Morgan Freeman",
+      "rifa": "Rifa",
+      "southclaws": "Southclaws",
+      "swat": "S.W.A.T.",
+      "triad": "Triad",
+      "vagos": "Vagos"
+    },
+    "phone": {
+      "locatorSynced": "Pelacak tersinkron, kamu sekarang bisa melacak ponsel.",
+      "traceFailed": "Tidak dapat melacak ponsel"
+    },
+    "plant": {
+      "bottleEmpty": "Botol kosong",
+      "bottleNoWater": "Botol tidak berisi air",
+      "harvested": "Tanaman dipanen",
+      "invalidSeed": "Jenis biji tidak valid.",
+      "no": "tidak",
+      "noActivePlant": "Pot tidak berisi tanaman aktif.",
+      "notGrown": "Tanaman belum tumbuh sepenuhnya.",
+      "potTitle": "Pot Tanaman",
+      "seedsAdded": "Biji ditambahkan ke pot tanaman",
+      "status": "Aktif: %s\nJenis biji: %s\nAir: %d\nPertumbuhan: %d/%d",
+      "waterAdded": "1 air ditambahkan ke pot tanaman",
+      "yes": "ya"
+    },
+    "plot": {
+      "entering": "Memasuki wilayah yang diklaim",
+      "leaving": "Meninggalkan wilayah yang diklaim"
+    },
+    "power": {
+      "offLabel": "%s (mati, %.2f L)",
+      "plugCord": "Colokkan kabel ke stopkontak panel",
+      "runningLabel": "%s (menyala, %.2f L)",
+      "unplugCord": "Cabut kabel"
+    },
+    "progress": {
+      "beingTreated": "Sedang diobati",
+      "changingClothes": "Berganti pakaian",
+      "forcingHasp": "Mencongkel engsel gembok",
+      "handcuffing": "Memborgol",
+      "harvesting": "Memanen",
+      "pickingLock": "Membobol kunci",
+      "refuelling": "Mengisi bahan bakar...",
+      "removingHandcuffs": "Melepas borgol",
+      "treating": "Mengobati"
+    },
+    "recipe": {
+      "chainsaw": "Tahan [F] di samping pohon dengan Gergaji Mesin yang terisi bensin sampai pohonnya tumbang; Batang Kayu jatuh di sekitar batangnya. Isi Gergaji Mesin di Jeriken Bensin yang ada di tanah. Pohon yang ditebang tumbuh lagi setelah tiga minggu.",
+      "cooker": "Taruh makanan mentah di kompor yang menyala. Menghasilkan makanan matang dalam %s detik.",
+      "fishing": "Lempar kail ke air. Tunggu %s–%s detik sebelum pengaruh keahlian, lalu tarik. Tangkapan tidak dijamin.",
+      "grill": "Dua tempat panggangan. Isi %s L Bensin untuk %s kali masak.",
+      "knifeMeat": "Gunakan Pisau pada Badan selama 3 detik untuk memanen daging mentah. Setiap badan hanya bisa dipanen sekali dalam sehari.",
+      "machinePetrol": "Isi mesin, tambahkan Bensin, lalu pilih Mulai. Memakai %s bahan bakar per benda masukan; butuh %s detik per masukan ditambah hingga %s detik.",
+      "molotov": "Gunakan Jeriken Bensin pada Molotov kosong; memakai %s L Bensin.",
+      "plant": "Tanam benih tanaman ini di Pot Tanaman, siram, lalu panen tanaman yang sudah matang dengan Pisau. Pertumbuhan: %s tahap, masing-masing %s detik.",
+      "scrapMetal": "Setiap Besi Tua menghasilkan satu Logam Murni.",
+      "scrapValue": "Nilai besi tua: %s. Hasil per proses dibatasi %s benda.",
+      "seaWater": "Membutuhkan sebotol air laut; menghasilkan air murni dengan volume yang sama."
+    },
+    "sign": {
+      "body": "Masukkan teks yang akan ditampilkan di bawah\nKetik '\\' untuk baris baru.",
+      "title": "Papan Tanda"
+    },
+    "slot": {
+      "back": "PUNGGUNG",
+      "eyes": "MATA",
+      "face": "WAJAH",
+      "hand": "TANGAN",
+      "head": "KEPALA",
+      "holster": "SARUNG",
+      "torso": "BADAN"
+    },
+    "toast": {
+      "ammoMixTin": "Kamu tidak bisa mencampur dua jenis amunisi dalam satu kaleng",
+      "ammoTypeMismatch": "Jenis amunisi tidak cocok dengan amunisi di senjata",
+      "ate": "Kamu memakannya",
+      "bagParachuteWorn": "Kamu tidak bisa memakai tas saat memakai parasut",
+      "bagSlotUsed": "Kamu sudah memakai tas",
+      "bagWorn": "Kamu memakai tas",
+      "calibreMismatch": "Kaliber tidak cocok dengan senjata",
+      "carryNoVehicle": "Letakkan itu dulu sebelum masuk",
+      "clothesOnDuty": "Akhiri tugas sebelum berganti pakaian",
+      "clothesWrongGender": "Jenis kelamin tidak cocok untuk pakaian",
+      "containerFull": "Butuh slot tambahan",
+      "cuffedPlayer": "Pemain diborgol",
+      "dbError": "Kesalahan server",
+      "disarmedPlayer": "Pemain dilucuti",
+      "equipped": "Dipegang",
+      "explosiveLive": "Bahan peledak aktif! Meledak dalam %d detik. Menjauhlah.",
+      "fuseBurning": "Sumbu masih menyala! Jatuhkan dan menjauhlah. Meledak dalam %d detik.",
+      "gaveItem": "Kamu menyerahkannya",
+      "glassIntact": "Kacanya menghalangi, pecahkan dulu",
+      "gotItem": "Kamu diberi sebuah benda",
+      "handsFull": "Kamu sudah memegang benda",
+      "inventoryFull": "Saku penuh",
+      "liquidEmpty": "Isinya kosong",
+      "nobodyNear": "Tidak ada yang cukup dekat",
+      "notHeld": "Tidak ada yang dipegang",
+      "notHungry": "Kamu tidak lapar",
+      "notInContainer": "Sudah tidak ada di sana",
+      "notInWorld": "Sudah hilang",
+      "notOwner": "Bukan milikmu",
+      "notThirsty": "Kamu tidak haus",
+      "notWearable": "Benda ini tidak bisa dikenakan",
+      "notWorn": "Tidak ada yang terpasang di slot itu",
+      "parachuteBagWorn": "Kamu tidak bisa memakai parasut saat memakai tas",
+      "parachuteWorn": "Kamu sudah memakai parasut",
+      "removed": "Dilepas",
+      "selfContainment": "Tidak bisa dimasukkan ke dirinya sendiri",
+      "takeOnly": "Tidak ada yang bisa dimasukkan kembali ke mesin",
+      "targetBusy": "Mereka tidak bisa menerimanya sekarang",
+      "targetHandsFull": "Tangan mereka penuh",
+      "tooBig": "Terlalu besar untuk disimpan, taruh di kendaraan atau kotak",
+      "uncuffed": "Borgol dilepas",
+      "weaponNoAmmo": "Tidak ada amunisi di senjata ini",
+      "weaponUnloaded": "Senjata sudah kosong"
+    },
+    "tweak": {
+      "blockingBuild": "Kamu menghalangi pembangunan sebuah benda, harap menjauh",
+      "finished": "Penyesuaian selesai",
+      "playersNearby": "Tidak bisa memindahkan benda saat ada pemain di dekatnya",
+      "tooFar": "Terlalu jauh dari posisi bangun semula"
+    },
+    "vehicle": {
+      "alreadyRepaired": "Kendaraan sudah diperbaiki sepenuhnya",
+      "batteryAlready": "Sudah ada aki di bawah kap mesin",
+      "batteryFitted": "Aki terpasang",
+      "batteryFlat": "Akinya habis",
+      "batteryPlaced": "Aki terpasang longgar: kencangkan dengan Kunci Ratchet",
+      "batteryTightened": "Aki dikencangkan",
+      "batteryUnbolted": "Baut aki dilepas: mobil tidak akan menyala sampai dikencangkan",
+      "bonnetLocked": "Kap mesin terkunci: buka kunci kendaraan dulu",
+      "bonnetShut": "Buka kap mesin dulu",
+      "canFull": "Jeriken bensin penuh",
+      "cowlLocked": "Penutup mesin terkunci: buka kunci kendaraan dulu",
+      "cowlShut": "Buka penutup mesin dulu",
+      "engineBroken": "Mesin rusak",
+      "engineOn": "Matikan mesin dulu",
+      "engineStalled": "Mesin mati",
+      "gasBottleMounted": "Kamu memasang botol gas",
+      "gasBottleNone": "Tidak ada botol di dudukan itu",
+      "gasBottleRemoved": "Kamu melepas botol gas",
+      "gasBottleSlotFull": "Sudah ada botol di dudukan itu",
+      "layWheel": "Letakkan roda di samping kendaraan, lalu pegang Kunci Roda untuk memasangnya.",
+      "needAnotherTool": "Kamu butuh alat lain untuk melanjutkan perbaikan kendaraan ini",
+      "needRatchet": "Kamu butuh Kunci Ratchet",
+      "needTool": "Untuk melanjutkan perbaikan kendaraan ini kamu butuh: %s",
+      "noBattery": "Mesin tidak mau menyala: tidak ada aki",
+      "noBatteryIn": "Tidak ada aki di bawah kap mesin",
+      "noFuel": "Bahan bakar habis",
+      "partFailed": "Bagian bodi gagal diganti, bendamu tetap aman",
+      "partInstalled": "Bagian bodi terpasang longgar, kencangkan dengan Kunci Ratchet atau akan lepas",
+      "partMissing": "Tidak ada komponen tersisa di sana untuk dilepas",
+      "partNotHere": "Berdirilah di dekat bagian yang sesuai pada kendaraan terparkir yang tidak terkunci",
+      "partRemoved": "Bagian bodi dilepas",
+      "partSecured": "Bagian bodi dikencangkan",
+      "partSlotTaken": "Sudah ada komponen di sana. Lepas dulu dengan Kunci Ratchet",
+      "partWrench": "Pegang Kunci Ratchet untuk melepas bagian bodi",
+      "pushHandbrake": "Rem tangan sedang ditarik. Naiklah dan lepaskan dulu.",
+      "pushTooHeavy": "Terlalu berat untuk didorong. Keahlian Kekuatan yang lebih tinggi bisa memindahkan kendaraan yang lebih berat.",
+      "refuelled": "Bahan bakar terisi",
+      "repaired": "Kendaraan diperbaiki",
+      "starterBad": "Mesin tidak mau hidup: dinamo starternya mati",
+      "starterFitted": "Dinamo starter diganti",
+      "starterIn": "Motor starter masih terpasang",
+      "starterOk": "Dinamo starter masih berfungsi, tidak ada yang perlu diganti",
+      "starterPlaced": "Motor starter terpasang longgar: kencangkan dengan Kunci Ratchet",
+      "starterRemoved": "Motor starter dikeluarkan",
+      "starterTightened": "Motor starter dikencangkan",
+      "starterUnbolted": "Baut motor starter dilepas: mobil tidak akan menyala sampai dikencangkan",
+      "tankFull": "Tangki penuh",
+      "tightenBattery": "Kencangkan aki: mobil tidak akan menyala",
+      "tightenStarter": "Kencangkan motor starter: mobil tidak akan menyala",
+      "trailerAttached": "Trailer terpasang",
+      "trailerDetached": "Trailer dilepas"
+    },
+    "weld": {
+      "attachFar": "Dekati tempat pemasangannya",
+      "attachNotDefence": "Pegang pertahanan untuk memasangnya",
+      "attachNotDoor": "Hanya pintu yang bisa dipasang di pintu trailer",
+      "attachUnsupported": "Di sana akan menjuntai keluar dari trailer",
+      "attached": "Pertahanan terpasang: las untuk memperkuat",
+      "grindCut": "Lasan panel terpotong dan panel pun lepas",
+      "grindNoBattery": "Gerinda butuh Baterai Perkakas yang terisi di saku atau tasmu",
+      "grindNoDisc": "Gerinda butuh Mata Gerinda di saku atau tasmu",
+      "grindNoPanel": "Tidak ada panel las yang terjangkau untuk digerinda",
+      "hoseNoWelder": "Letakkan Alat Las dalam jarak 2,5 meter darinya dulu",
+      "hoseOff": "Dilepas dari Alat Las",
+      "hoseOn": "Tersambung ke Alat Las",
+      "noCylinder": "Sambungkan Tabung Gas atau Botol Gas ke Alat Las",
+      "noGas": "Gas yang tersambung ke Alat Las terlalu sedikit untuk pertahanan ini",
+      "noPanel": "Pasang pertahanan dulu, lalu las dengan obornya",
+      "noPower": "Alat Las butuh Generator berbahan bakar dalam jarak 8 meter",
+      "noSlots": "Kendaraan ini tidak bisa dipasangi pertahanan",
+      "priWelded": "Panel yang dilas tidak bisa dicongkel dengan linggis, gerinda dengan Gerinda",
+      "pried": "Panel dicongkel lepas",
+      "takeTorch": "Letakkan Alat Las dan ambil obornya",
+      "torchStowed": "Obor kembali ke Alat Las",
+      "welded": "Panel dilas"
+    },
+    "world": {
+      "adjust": "Atur posisi",
+      "buildFlat": "Bangun mendatar",
+      "buildStanding": "Bangun berdiri",
+      "pitchedTent": "Tenda Terpasang"
+    }
+  },
+  "lib": {
+    "webview": {
+      "needBrowser": "Game butuh browser MTA. Aktifkan di Pengaturan lalu coba lagi."
+    }
+  },
+  "liquid": {
+    "Apple": "Jus Apel",
+    "BakingSoda": "Soda Kue",
+    "CarbonatedWater": "Air Soda",
+    "Champagne": "Sampanye",
+    "CopperOxide": "Tembaga Oksida",
+    "Diesel": "Solar",
+    "Ethanol": "Etanol",
+    "Fun": "Asyik",
+    "HydroAcid": "Asam Klorida",
+    "IronOxide": "Besi Oksida",
+    "IronPowder": "Serbuk Besi",
+    "Lemon": "Air Lemon",
+    "Lemonade": "Limun",
+    "Magnesium": "Magnesium",
+    "Milk": "Susu",
+    "Oil": "Oli",
+    "Orange": "Jus Jeruk",
+    "Orangeade": "Air Jeruk Soda",
+    "Petrol": "Bensin",
+    "ProteinPowder": "Bubuk Protein",
+    "SeaWater": "Air Laut",
+    "StrongThermite": "Campuran Termit II",
+    "StrongWhiskey": "Wiski Asam",
+    "Sugar": "Gula",
+    "Thermite": "Campuran Termit I",
+    "Turpentine": "Terpentin",
+    "Water": "Air",
+    "Whiskey": "Wiski",
+    "WineRed": "Anggur Merah",
+    "WineWhite": "Anggur Putih"
+  },
+  "lockpick": {
+    "force": {
+      "driveHelp": "Tancapkan bilahnya: pukul saat penanda melewati tengah",
+      "tip": "Ujung",
+      "twistHelp": "Puntir: tahan untuk menambah tenaga, kendurkan agar tetap di dalam pita"
+    },
+    "grip": {
+      "holding": "Tertahan",
+      "tooLoose": "Terlalu longgar",
+      "tooTight": "Terlalu kencang"
+    },
+    "hud": {
+      "kitHelp": "Kit menahan tegangan dan menyalakan pin yang mengikat. Tahan tombol mouse, lepas saat terdengar klik.",
+      "pickHelp": "Roda mouse: tegangan. Arahkan ke pin dan tahan tombol mouse untuk mengangkatnya; lepas saat klik untuk memasangnya.",
+      "picks": "Kawat",
+      "pinsSet": "%d / %d pin terpasang",
+      "tension": "Tegangan"
+    },
+    "msg": {
+      "lastPickGone": "Kawat pembuka terakhir di kit sudah rusak",
+      "pickSnapped": "Kawat pembuka patah di dalam kunci"
+    },
+    "pin": {
+      "alreadyUp": "Pin ini sudah terangkat",
+      "binds": "Pin ini mengikat: terus angkat",
+      "click": "Klik! Lepaskan sekarang",
+      "falseClickHint": "Klik palsu: kendurkan tegangan sampai habis, lalu angkat lagi",
+      "fellBack": "Jatuh lagi",
+      "freed": "Pin yang macet sudah lepas",
+      "overset": "Terangkat terlalu tinggi: macet. Kendurkan tegangan untuk melepasnya",
+      "set": "Terpasang",
+      "setFell": "Pin yang terpasang jatuh: tambah tegangan",
+      "springy": "Memantul: bukan pin ini"
+    },
+    "wire": {
+      "alarm": "Itu tadi immobilizer",
+      "dash": "Dasbor menyala",
+      "ignition": "kontak",
+      "out": "Kabelnya terlepas",
+      "relay": "relai",
+      "relayClacks": "Relai berbunyi klak",
+      "spark": "Korsleting! Percikan api beterbangan",
+      "starter": "starter",
+      "whirr": "Dinamo starter berputar, tapi mesin tidak hidup"
+    }
+  },
+  "loot": {
+    "category": {
+      "foodMedical": "Makanan dan Medis",
+      "industrial": "Perlengkapan Industri",
+      "lowGradeWeapons": "Senjata Kelas Rendah",
+      "militaryWeapons": "Senjata Militer",
+      "ordnance": "Perlengkapan Amunisi"
+    },
+    "msg": {
+      "cacheSignal": "[SIARAN DARURAT]: SINYAL TIMBUNAN SENJATA: ARAH: %.1fDEG JARAK: %.1fM DARI: %s",
+      "supplyDrop": "[SIARAN DARURAT]: DROP SUPLAI: #33CCFF\"%s\"#FFFF00 AKAN TIBA DI: #FFAA00\"%s\"",
+      "unknownLocation": "lokasi tak dikenal",
+      "unknownType": "Tidak Diketahui"
+    },
+    "title": {
+      "lockupStash": "Simpanan Gudang",
+      "supplyCrate": "Peti Suplai",
+      "weaponCache": "Timbunan Senjata"
+    }
+  },
+  "power": {
+    "menu": {
+      "mainsOff": "Matikan listrik utama",
+      "mainsOn": "Nyalakan listrik utama"
+    }
+  },
+  "radio": {
+    "command": {
+      "usage": "Penggunaan: /freq <%.1f-%.1f> (sekarang %.2f)"
+    },
+    "control": {
+      "power": "Daya",
+      "volume": "Volume"
+    },
+    "device": {
+      "boombox": "Boombox",
+      "carRadio": "Radio Mobil",
+      "cb": "Radio CB",
+      "comms": "Komunikasi",
+      "dispatch": "Radio Dispatch",
+      "field": "Radio Lapangan",
+      "marine": "Radio Kapal",
+      "satellitePhone": "Telepon Satelit",
+      "set": "Pesawat Radio"
+    },
+    "error": {
+      "busy": "Seseorang sudah menyiarkan di %.2f",
+      "changed": "Seseorang sudah mengubah radio itu sementara: coba lagi",
+      "noBattery": "Tidak ada daya: pasang Baterai Perkakas",
+      "noPower": "Radio tidak ada daya",
+      "noRadio": "Kamu butuh radio yang menyala untuk melakukan itu",
+      "noRoom": "Tidak ada tempat untuk Baterai Perkakas: kosongkan tanganmu atau sediakan ruang di sakumu",
+      "noSky": "Telepon Satelit butuh langit terbuka",
+      "noSupply": "Tidak ada daya: nyalakan Generator berbahan bakar dalam jarak 8 meter, atau pakai bangunan yang listrik utamanya menyala",
+      "noToolBattery": "Kamu butuh Baterai Perkakas di tangan, saku, atau tasmu",
+      "notHeld": "Pegang radio di tanganmu untuk menyetelnya",
+      "receiveOnly": "Radio ini hanya menerima",
+      "reserved": "%.2f milik sebuah stasiun"
+    },
+    "hint": {
+      "listenOnly": "Hanya mendengar: kamu bicara lewat radio yang pertama kamu nyalakan",
+      "memory": "Tahan tombol memori untuk menyimpan frekuensi",
+      "tabs": "Kiri dan kanan untuk ganti radio"
+    },
+    "menu": {
+      "useRadio": "Pakai radio"
+    },
+    "mode": {
+      "broadcast": "Siaran",
+      "earpiece": "Earphone",
+      "speaker": "Pengeras suara",
+      "twoWay": "Dua arah"
+    },
+    "power": {
+      "eject": "Lepas baterai",
+      "install": "Pasang baterai",
+      "mainsOrGenerator": "Listrik atau generator",
+      "noBattery": "Tanpa baterai",
+      "vehicle": "Daya kendaraan"
+    },
+    "station": {
+      "blueParlor": "Blue Parlor Radio",
+      "capitolWire": "Capitol Wire",
+      "emergencyBroadcast": "Siaran Darurat",
+      "jazzAgeBallroom": "Ruang Dansa Era Jazz",
+      "midnightReadings": "Bacaan Tengah Malam",
+      "staticOrbit": "Static Orbit"
+    },
+    "status": {
+      "broadcasting": "Menyiarkan di %.2f",
+      "memorySet": "Memori %d disetel ke %.2f",
+      "off": "MATI",
+      "radioOff": "Radio mati",
+      "radioOn": "Radio menyala: %.2f",
+      "static": "DESIS",
+      "tuned": "Disetel ke %.2f",
+      "twoWay": "DUA ARAH"
+    },
+    "tune": {
+      "askFrequency": "Masukkan frekuensi antara %.1f dan %.1f",
+      "frequency": "Frekuensi"
+    }
+  },
+  "ranking": {
+    "column": {
+      "best": "Terbaik",
+      "current": "Saat ini",
+      "ping": "Ping",
+      "timeAlive": "Waktu hidup"
+    },
+    "status": {
+      "dead": "Mati"
+    },
+    "time": {
+      "days": "%dhr",
+      "hours": "%dj",
+      "minutes": "%dm"
+    },
+    "window": {
+      "onlineNow": "Sedang daring",
+      "title": "Peringkat bertahan hidup",
+      "topTen": "10 rekor pribadi teratas"
+    }
+  },
+  "replay": {
+    "camera": {
+      "follow": "Ikuti",
+      "free": "Bebas",
+      "orbit": "Orbit",
+      "side": "Samping",
+      "top": "Atas"
+    },
+    "carried": {
+      "hands": "Tangan",
+      "holster": "Sarung senjata",
+      "title": "Barang bawaan",
+      "worn": "Dipakai"
+    },
+    "control": {
+      "accelerate": "Gas",
+      "aim": "Bidik",
+      "backward": "Mundur",
+      "brake": "Rem",
+      "crouch": "Jongkok",
+      "engineBay": "Ruang mesin",
+      "enterExit": "Masuk/keluar",
+      "fire": "Tembak",
+      "forward": "Maju",
+      "glovebox": "Laci dasbor",
+      "handbrake": "Rem tangan",
+      "horn": "Klakson",
+      "inventory": "Inventaris",
+      "jump": "Lompat",
+      "left": "Kiri",
+      "lock": "Kunci",
+      "lookBehind": "Lihat belakang",
+      "nextWeapon": "Senjata berikutnya",
+      "previousWeapon": "Senjata sebelumnya",
+      "right": "Kanan",
+      "sprint": "Lari cepat",
+      "walk": "Jalan"
+    },
+    "event": {
+      "broadcastStarted": "Mulai menyiarkan di {freq}",
+      "broadcastStopped": "Berhenti menyiarkan",
+      "buildingMoved": "Memindahkan {uname} ({pose})",
+      "buildingPlaced": "Menaruh {uname}",
+      "buildingRemoved": "Membongkar {uname}",
+      "buildingRoofed": "Memasang atap pada {uname}",
+      "buttonPressed": "Menekan tombol",
+      "clothesChanged": "Ganti pakaian",
+      "cookerFoodPlaced": "Menaruh makanan di kompor",
+      "crafted": "Membuat {uname}",
+      "crateOpened": "Membuka peti",
+      "died": "Mati ({cause})",
+      "doorDropped": "Menjatuhkan pintu",
+      "doorHauled": "Mengangkut pintu",
+      "dumpsterOpened": "Membuka bak sampah",
+      "dutyChanged": "Tugas staf berubah",
+      "explosiveArmed": "Mengaktifkan {uname}",
+      "explosiveDetonated": "{uname} meledak",
+      "floodlightSwitched": "Menyalakan/mematikan lampu sorot",
+      "foodCooked": "Makanan matang",
+      "generatorStarted": "Menyalakan generator",
+      "generatorStopped": "Mematikan generator",
+      "hitByWeapon": "Terkena senjata {weapon}, kehilangan {loss}",
+      "itemCreated": "{uname} dibuat ({source})",
+      "itemDestroyed": "{uname} hancur ({reason})",
+      "itemDropped": "Menjatuhkan {uname}",
+      "itemGiven": "Memberi {uname} kepada {to}",
+      "itemLoaded": "Memuat {uname} dari {world_uname}",
+      "itemMoved": "Memindahkan {uname} ({direction})",
+      "itemPickedUp": "Memungut {uname}",
+      "itemPutAway": "Menyimpan {uname}",
+      "itemTaken": "Mengambil {uname} dari wadah",
+      "itemUnworn": "Melepas barang di {slot}",
+      "itemWorn": "Memakai {uname} ({slot})",
+      "joined": "Masuk ke server",
+      "keypadBypassed": "Membobol keypad {uname}",
+      "keypadFitted": "Memasang keypad pada {uname}",
+      "keypadOpened": "Membuka keypad {uname}",
+      "keypadWrongCode": "Kode keypad salah pada {uname} (#{attempts})",
+      "left": "Keluar dari server ({quit_reason})",
+      "leverPulled": "Menarik tuas listrik",
+      "lockupUnlocked": "Membuka kunci gudang",
+      "loggedIn": "Login",
+      "machineFinished": "Mesin menyelesaikan {uname}",
+      "radioBattery": "Baterai radio: {action}",
+      "radioRefused": "Radio menolak: {code}",
+      "radioSetting": "Mengatur {key} radio",
+      "radioSwitched": "Menyalakan/mematikan radio {device}",
+      "radioTuned": "Menyetel radio ke {freq}",
+      "rescuedFromMap": "Diselamatkan dari bawah peta",
+      "roofRefused": "Atap ditolak pada {uname}",
+      "spawned": "Muncul di peta",
+      "staffAction": "Staf: {action} oleh {actor}",
+      "vehicleEngine": "Kontak kendaraan {vehicle_id}",
+      "vehicleEntered": "Masuk kendaraan {vehicle_id} (model {model}, kursi {seat})",
+      "vehicleExited": "Keluar dari kendaraan {vehicle_id}",
+      "vehicleExploded": "Kendaraan {vehicle_id} meledak",
+      "vehicleGloveboxOpened": "Membuka laci dasbor kendaraan {vehicle_id}",
+      "vehicleGunOverheated": "Senjata kendaraan {vehicle_id} terlalu panas",
+      "vehicleLocked": "Mengunci/membuka kunci kendaraan {vehicle_id}",
+      "vehiclePartFitted": "Memasang bagian ke kendaraan {vehicle_id}",
+      "vehiclePartRemoved": "Melepas bagian kendaraan {vehicle_id}",
+      "vehiclePushed": "Mendorong kendaraan {vehicle_id}",
+      "vehicleRefuelled": "Mengisi bensin kendaraan {vehicle_id}",
+      "vehicleRemoved": "Kendaraan {vehicle_id} dihapus ({reason})",
+      "vehicleRescued": "Kendaraan {vehicle_id} diselamatkan",
+      "vehicleRopeTied": "Mengikat tali ke kendaraan {vehicle_id}",
+      "vehicleRopeUntied": "Melepas tali dari kendaraan {vehicle_id}",
+      "vehicleSank": "Kendaraan {vehicle_id} tenggelam",
+      "vehicleStalled": "Mesin kendaraan {vehicle_id} mati ({code})",
+      "vehicleTowbarFitted": "Memasang batang derek ke kendaraan {vehicle_id}",
+      "vehicleTowbarRemoved": "Melepas batang derek dari kendaraan {vehicle_id}",
+      "vehicleTrailerAttached": "Memasang trailer ke kendaraan {vehicle_id}",
+      "vehicleTrailerDetached": "Melepas trailer dari kendaraan {vehicle_id}",
+      "vehicleWheelFitted": "Memasang roda ke kendaraan {vehicle_id}",
+      "vehicleWheelRemoved": "Melepas roda kendaraan {vehicle_id}",
+      "vendingBroken": "Merusak mesin penjual",
+      "wokeUp": "Bangun"
+    },
+    "protect": {
+      "ended": " >  Perlindungan replay-mu sudah berakhir.",
+      "endedAttacked": " >  Perlindungan replay-mu berakhir: kamu menyerang.",
+      "endedVehicle": " >  Perlindungan replay-mu berakhir: kamu masuk ke kendaraan.",
+      "protectedSeconds": " >  Kamu terlindungi selama %d detik: tidak ada yang bisa melukai atau menyentuhmu maupun kendaraanmu. Menyerang siapa pun atau masuk ke kendaraan akan mengakhirinya.",
+      "timeLeft": "Perlindungan replay: %d dtk"
+    },
+    "session": {
+      "ended": " >  Replay telah berakhir.",
+      "higherStaff": " >  Replay: akun itu milik staf dengan level lebih tinggi.",
+      "loading": " >  Replay: memuat...",
+      "loadingCharacter": " >  Replay: memuat %s (karakter %d)...",
+      "noSuchTarget": " >  Replay: pemain atau karakter tidak ditemukan: %s",
+      "nothingRecorded": " >  Replay: tidak ada yang terekam untuk %s dalam rentang itu.",
+      "ready": " >  Replay siap: %d kejadian. Backspace atau tombol Berhenti mengakhirinya.",
+      "showingOwn": " >  %s sedang menunjukkan replay karaktermu sendiri. Backspace atau tombol Berhenti mengakhirinya.",
+      "summary": " >  Replay %s: %d sampel, %d kejadian, %d versi barang, %d pemain lain, %d kendaraan (%d bagian).",
+      "targetNothing": " >  Replay: %s tidak punya rekaman dalam rentang itu."
+    },
+    "ui": {
+      "banner": "REPLAY",
+      "event": "Kejadian",
+      "go": "Pergi",
+      "goTo": "Ke waktu",
+      "helpLine": "Tab: mouse   Spasi: putar   [ ]: kecepatan   Panah: langkah   PgUp/PgDn: kejadian   C: kamera   Backspace: berhenti",
+      "pause": "Jeda",
+      "paused": "(dijeda)",
+      "play": "Putar",
+      "player": "Pemain",
+      "skipIdle": "Lewati diam",
+      "stop": "Berhenti",
+      "title": "Replay",
+      "view": "Tampilan"
+    }
+  },
+  "seed": {
+    "apple": "Apel",
+    "banana": "Pisang",
+    "lemon": "Jeruk lemon",
+    "orange": "Jeruk",
+    "tomato": "Tomat",
+    "unknown": "Tidak Diketahui"
+  },
+  "staff": {
+    "bugs": {
+      "alreadyListed": "Sudah ada di daftar ini? Jangan laporkan lagi: pergi ke tempat kamu mengalaminya dan tekan tombolnya.",
+      "attachShot": "Lampirkan tangkapan layar yang diambil saat kamu mengetik /bug",
+      "closedNote": "Laporan ini sudah ditutup. Balasan darimu akan membukanya lagi.",
+      "colIssue": "Masalah",
+      "colKind": "Jenis",
+      "colPlayers": "Pemain",
+      "colReport": "Laporan",
+      "expectLabel": "Apa yang kamu harapkan terjadi? (opsional)",
+      "happensToMe": "Aku juga mengalaminya",
+      "howToTitle": "Cara menulis laporan yang bisa kami perbaiki",
+      "kindLabel": "Bug jenis apa ini?",
+      "noReports": "Kamu belum melaporkan apa pun.",
+      "notedThanks": "Sudah dicatat, terima kasih. Masalah ini bisa kamu lihat di Laporanku.",
+      "reply": "Balas",
+      "sendAnyway": "Kirim saja",
+      "sendReport": "Kirim laporan",
+      "sending": "Mengirim...",
+      "sentWithNote": "Ikut terkirim bersama laporanmu: lokasimu, kendaraanmu, benda di tanganmu, ping, FPS, dan error skrip terbaru.",
+      "stepsFirstNudge": "Laporan yang ada langkah-langkahnya diperbaiki lebih dulu. Tambahkan kalau bisa, atau kirim apa adanya.",
+      "stepsLabel": "Bagaimana cara kami mengulanginya? Langkah demi langkah.",
+      "tabKnown": "Masalah yang diketahui",
+      "tabMine": "Laporanku",
+      "tabReport": "Laporkan bug",
+      "thanksNumber": "Terima kasih! Laporanmu bernomor %d. Balasan akan muncul di sini.",
+      "tipLanguage": "Tulis dalam bahasamu sendiri. Kami yang menerjemahkannya.",
+      "tipOne": "Satu bug per laporan.",
+      "tipOtherPlaces": "Cheater dilaporkan lewat /report. Banding ban dan ide dikirim ke Discord kami, bukan di sini.",
+      "tipScreenshot": "Tangkapan layarmu diambil saat kamu mengetik /bug. Kamu yang memilih mau melampirkannya atau tidak.",
+      "tipSteps": "Ceritakan apa yang kamu lakukan, langkah demi langkah, supaya kami bisa mengulanginya.",
+      "tipWhere": "Laporkan di tempat kejadiannya. Posisimu, kendaraanmu, dan benda di tanganmu ikut terkirim.",
+      "updateToast": "Laporan bug %d ada pembaruan. Ketik /bug untuk membacanya.",
+      "updatesLogin": "Laporan bug-mu punya %d pembaruan. Ketik /bug untuk membacanya.",
+      "whatHappened": "Apa yang terjadi?",
+      "windowTitle": "Laporan bug",
+      "writeReport": "Tulis laporan"
+    },
+    "command": {
+      "insufficientAuthority": " >  Kamu tidak punya ijin sah untuk melakukan command itu"
+    },
+    "duty": {
+      "teleportedToYou": " >  %s #FFFF00Telah berpindah ke posisimu",
+      "teleportedYou": " >  %s #FFFF00Telah memindahkanmu"
+    },
+    "error": {
+      "alreadyOn": "Kamu sudah terdaftar di masalah itu.",
+      "dailyLimit": "Kamu sudah mencapai batas laporan bug hari ini. Terima kasih untuk semuanya!",
+      "emptyMessage": "Tulis pesan dulu.",
+      "issueClosed": "Masalah itu sudah ditutup.",
+      "notFound": "Laporan itu sudah tidak ada.",
+      "notYours": "Laporan itu bukan milikmu.",
+      "saveFailed": "Gagal disimpan; coba lagi sebentar lagi.",
+      "slowDown": "Tunggu beberapa detik sebelum pesan berikutnya.",
+      "tooShort": "Jelaskan apa yang terjadi sedikit lebih rinci (minimal 20 karakter).",
+      "tooSoon": "Kamu baru saja mengirim laporan. Tunggu semenit sebelum mengirim lagi."
+    },
+    "hint": {
+      "building": "Berdiri di sebelah bangunannya: posisimu ikut tercatat dalam laporan.",
+      "combat": "Sebutkan siapa yang terlibat dan senjata apa. Kalau bisa, laporkan di tempat kejadiannya.",
+      "crash": "Ceritakan apa yang kamu lakukan beberapa detik sebelumnya. FPS dan error terbarumu ikut tercatat.",
+      "interface": "Sebutkan jendela atau menu yang mana dan apa yang kamu tekan. Tidak semua jendela terlihat di tangkapan layar.",
+      "item": "Pegang bendanya atau berdiri di atasnya: benda di tanganmu ikut tercatat dalam laporan.",
+      "other": "Laporkan di tempat kejadiannya: posisimu ikut tercatat dalam laporan.",
+      "vehicle": "Duduk di dalam kendaraan atau berdiri di sebelahnya: kendaraan itu ikut tercatat dalam laporan.",
+      "world": "Berdiri tepat di titiknya: posisimu ikut tercatat dalam laporan."
+    },
+    "kind": {
+      "building": "Bangunan",
+      "combat": "Pertempuran",
+      "crash": "Crash atau lag",
+      "interface": "Antarmuka",
+      "item": "Benda",
+      "other": "Lainnya",
+      "world": "Dunia atau peta"
+    },
+    "moderation": {
+      "banned": " >  #E85454Kamu telah di BANNED dari server! Mohon kontak admin #FFFF00Alasan: #33CCFF%s",
+      "frozen": " >  Dibekukan oleh admin",
+      "frozenTimed": " >  Dibekukan oleh admin untuk %d detik",
+      "kicked": " >  Diusir, alasannya: #33CCFF%s",
+      "mutedFor": " >  Dibisukan dari global chat untuk #FFAA00%d #FFFF00detik, Alasannya: #33CCFF%s",
+      "mutedForever": " >  Kamu dibisukan permanen.",
+      "mutedReason": " >  Dibisukan dari global chat, Alasannya: #33CCFF%s",
+      "mutedRemaining": " >  Kamu dibisukan. Sisa waktu: %s",
+      "unfrozen": " >  Kamu sekarang bisa bergerak!",
+      "unmuted": " >  Kamu sekarang sudah bisa bicara di global chat.",
+      "warned": " >  Kamu telah diberi peringatan (%d/5) untuk: %s. 5 peringatan = ban 1 hari."
+    },
+    "reports": {
+      "noPlayerFound": " >  Tidak ada player yang bisa ditemukan.",
+      "noPlayerWithin100m": " >  Tidak ada player yang ditemukan pada radius 100 meter."
+    },
+    "status": {
+      "confirmed": "Dikonfirmasi",
+      "duplicate": "Duplikat",
+      "fixed": "Sudah diperbaiki",
+      "inProgress": "Sedang diperbaiki",
+      "invalid": "Bukan bug",
+      "needInfo": "Butuh info lebih lanjut",
+      "new": "Baru",
+      "retest": "Sudah diperbaiki, tolong coba lagi",
+      "wontfix": "Tidak akan diperbaiki"
+    }
+  },
+  "tutorial": {
+    "hint": {
+      "accessBag": "Kamu bisa membuka tasmu dengan menekan [H] lalu memilih tasmu di bagian bawah daftar.",
+      "addedBag": "Kamu menambahkan benda ke tasmu. Kamu bisa membuka tasmu dengan menekan [H] lalu memilih tasmu di bagian bawah daftar.",
+      "addedContainer": "Kamu menambahkan benda ke wadah. Wadah adalah tempat untuk menyimpan benda, seperti bagasi, peti, dan tas.",
+      "addedPockets": "Kamu memasukkan benda ke sakumu. Jika saku penuh, benda akan dimasukkan ke tasmu.",
+      "bagOnGround": "Tekan [F] sekali untuk membuka tas yang tergeletak di tanah; tahan [F] untuk mengambilnya.",
+      "bars": "Kesehatan, rompi, lapar, dan haus adalah kartu kertas dengan sepuluh kotak. Makin sedikit kotak yang diarsir, makin buruk: kuning tua saat rendah, merah saat kritis, dan di merah kesehatanmu mulai berkurang. Di awan beracun, ada kartu tambahan yang menunjukkan perlindungan maskermu dan racunnya.",
+      "beforeYouGo": "Sebelum pergi: [F] di belakang kendaraan membuka bagasi, [G] di kursi pengemudi membuka laci dasbor. Di luar sana, kunci ratchet mengencangkan pintu yang longgar dan memasang aki.",
+      "bonnetEmpty": "Letakkan benda yang kamu pegang dengan [N]. Lalu berdiri di depan kendaraan dan tekan [E] untuk membuka kap mesin.",
+      "bonnetOpen": "Berdiri di depan kendaraan dengan tangan kosong, lalu tekan [E] untuk membuka kap mesin.",
+      "bonnetShut": "Kosongkan tanganmu dulu dengan [N]. Lalu tekan [E] di depan kendaraan untuk membuka kap mesin.",
+      "chat": "Tekan [T] untuk bicara. Kamu mulai di chat global, yang dibaca semua pemain. /l <pesan> hanya sampai ke pemain dalam jarak 40 m, /r <pesan> dikirim lewat radio yang kamu bawa. Diketik sendiri, /g, /l atau /r mengubah ke mana [T] bicara.",
+      "dashboard": "Dasbor: BAT menyala saat aki lemah, CHK saat mesin rusak. Jarum di kanan menunjukkan muatan aki.",
+      "driveForward": "Tahan [W] untuk maju.",
+      "dropItem": "Saat kamu menjatuhkan benda, pemain lain bisa mengambilnya. Kebanyakan jenis benda bisa diambil lagi dengan [F].",
+      "engineFix": "Pegang ini: %s. Berdiri di dekat kap mesin yang terbuka dan tekan [E]. Tunggu sampai selesai diperbaiki.",
+      "engineOff": "Mesin menyala. Masuk ke kendaraan dan tekan [Y] untuk mematikannya.",
+      "fitWheel": "Tekan [F] di samping hub roda kosong. Klik sebuah mur dan tahan tombol mouse sampai terpasang. Pasang semua 6.",
+      "fuelPour": "Berdirilah di sisi kiri, tepat di belakang pintu pengemudi dan di depan roda belakang. Hadap dan lihat tutup tangki. Tahan [F] dan jangan bergerak.",
+      "getIn": "Masuk ke kendaraan: berdiri di dekat pintu pengemudi dan tekan [F].",
+      "getInEmpty": "Letakkan benda yang kamu pegang dengan [N]. Lalu masuk ke kendaraan: berdiri di dekat pintu pengemudi dan tekan [F].",
+      "getOutForSeat": "Keluar dengan [F], lalu masuk dari sisi pengemudi.",
+      "getOutForTool": "Keluar dengan [F], lalu ambil alat ini: %s.",
+      "handAmmo": "Ini menunjukkan ~>~ item di tanganmu dan amunisinya",
+      "help": "Bingung? Ketik /help kapan saja: menjelaskan dasar-dasar, tombol, dan perintah. /recipes menampilkan apa yang bisa kamu buat.",
+      "holstered": "Kamu menyarungkan sebuah benda. Benda yang disarungkan bisa diambil cepat dengan menekan [Y] lagi.",
+      "introBag": "Ini tasmu. Tas adalah penyimpanan tambahan. Ada banyak jenis tas dengan ukuran berbeda.",
+      "introPockets": "Ini saku karaktermu. Ini bukan tasmu.",
+      "itemOptions": "Ini pilihan untuk benda yang dipilih. Equip memegangnya di tangan. Combine mencoba menggabungkannya dengan benda di tanganmu.",
+      "keyPrompts": "Ini menunjukkan ~>~ tombol apa yang harus ditekan",
+      "noFuel": "Tangki kosong. Isi dulu dengan jeriken bensin.",
+      "noKey": "Tidak ada kunci. Tahan [Y], lalu pilih untuk menyambung kabel atau mencongkel silinder kunci kontak.",
+      "nuts": "Klik sebuah mur dan tahan tombol mouse untuk memutarnya. Putar semua %d mur.",
+      "pickUpTool": "Ambil dari tanah: %s. Berdiri di atasnya dan tekan [F].",
+      "placeWheel": "Berdiri di samping hub roda kosong dan tekan [N] untuk meletakkan roda di tanah.",
+      "putDownPickUp": "Letakkan benda yang kamu pegang dengan [N]. Lalu ambil: %s.",
+      "radio": "Chat radio butuh radio: cari satu, pasang Baterai Perkakas, lalu nyalakan. /radio atau [R] membukanya untuk menyetel (87.5-108). Pemain di frekuensi yang sama dan dalam jangkauannya menerima /r-mu. Kebanyakan kendaraan punya radio sendiri.",
+      "startForced": "Pegang %s dan tahan [Y] untuk menyalakan mesin.",
+      "toolDone": "Alat itu sudah selesai dipakai. Daftar tugas menunjukkan alat yang kamu butuhkan sekarang.",
+      "twistMenu": "Tahan [Y] dan pilih '%s'. Coba lagi jika kabel hanya memercik.",
+      "twistWires": "Tahan [Y] untuk memuntir kabel. Coba lagi jika hanya muncul percikan.",
+      "tyresRemove": "Berdiri di samping ban yang kempes dan tekan [F]. Klik sebuah mur dan tahan tombol mouse sampai terlepas. Lepas semua 6.",
+      "welcome": "Selamat datang di tutorial! Lihat sekeliling dan coba berbagai hal. Pesan bantuan akan muncul di sini! Ketik /exit untuk keluar dari tutorial.",
+      "wheelLay": "Tekan [N] untuk meletakkan roda di tanah di samping kendaraan. Lalu pegang kunci roda dan tekan [F].",
+      "wheelOff": "Roda sudah terlepas. Ambil roda cadangan dan letakkan di samping hub roda dengan [N]. Lalu pegang ini dan tekan [F]: %s."
+    },
+    "msg": {
+      "complete": "Tutorial selesai! Ketik /tutorial untuk keluar.",
+      "done": "Kamu sudah menyelesaikan tutorial.",
+      "goal": "Untuk keluar dari tutorial, perbaiki Bobcat, ganti ban yang kempes, isi tangkinya, lalu kendarai.",
+      "roomLoading": "Ruang tutorial masih dimuat. Jika ini berlanjut, sambungkan kembali untuk mencoba lagi."
+    },
+    "step": {
+      "changeTyres": "Ganti ban yang kempes",
+      "checklist": "Daftar tugas",
+      "drive": "Berkendara",
+      "fillTank": "Isi tangki",
+      "good": "Bagus!",
+      "openBonnet": "Buka kap mesin",
+      "repairEngine": "Perbaiki mesin",
+      "startEngine": "Nyalakan mesin"
+    }
+  },
+  "ui": {
+    "list": {
+      "back": "Kembali",
+      "options": "Opsi"
+    }
+  },
+  "vehicles": {
+    "armour": {
+      "attachHere": "pasang di sini",
+      "cancel": "batal",
+      "grinding": "Menggerinda",
+      "hangsOffTrailer": "Di sini benda ini akan menjuntai dari trailer",
+      "onlyDoor": "Hanya pintu yang bisa dipasang di pintu",
+      "prying": "Mencongkel",
+      "welding": "Mengelas"
+    },
+    "bay": {
+      "repairEngine": "Perbaiki mesin",
+      "repairing": "Memperbaiki",
+      "tightenBattery": "Kencangkan aki",
+      "tightenStarter": "Kencangkan motor starter",
+      "tighteningBattery": "Mengencangkan aki",
+      "tighteningStarter": "Mengencangkan motor starter",
+      "unboltBattery": "Lepas baut aki",
+      "unboltStarter": "Lepas baut motor starter",
+      "unboltingBattery": "Melepas baut aki",
+      "unboltingStarter": "Melepas baut motor starter"
+    },
+    "bodypart": {
+      "fitting": "Memasang bagian bodi",
+      "removing": "Melepas bagian bodi",
+      "tightening": "Mengencangkan bagian bodi"
+    },
+    "bottle": {
+      "mounting": "Memasang botol gas",
+      "taking": "Melepas botol"
+    },
+    "fuel": {
+      "fillCan": "Mengisi jeriken bensin",
+      "hangUpNozzle": "Gantung kembali nozel bahan bakar jet",
+      "hoseLimit": "Selang tidak bisa lebih jauh lagi: nozel kembali ke pompa",
+      "jetOnly": "Pesawat ini memakai bahan bakar jet, bukan bensin.",
+      "petrolOnly": "Kendaraan ini memakai bensin, bukan bahan bakar jet.",
+      "pumpNoPower": "Pompa tidak ada listrik",
+      "refuelling": "Mengisi bahan bakar",
+      "standAtCap": "Isi bensin di tutup tangki: berdiri di dekatnya, menghadap dan melihat ke arahnya",
+      "takeNozzle": "Ambil nozel bahan bakar jet"
+    },
+    "general": {
+      "finishFirst": "Selesaikan dulu pekerjaan kendaraan yang sedang berjalan",
+      "getOutFirst": "Keluar dari kendaraan dulu",
+      "needOtherTool": "Kamu harus menggunakan alat selanjutnya."
+    },
+    "ghost": {
+      "chainAgo": "Hancur dalam ledakan berantai %s lalu",
+      "chainBy": "Hancur dalam ledakan berantai yang disebabkan oleh %s %s lalu",
+      "days": "%d hr",
+      "explodedAgo": "Hancur dalam ledakan %s lalu",
+      "explodedBy": "Hancur dalam ledakan yang disebabkan oleh %s %s lalu",
+      "hours": "%d jam",
+      "minutes": "%d mnt",
+      "sunkAgo": "Tenggelam %s lalu"
+    },
+    "handbrake": {
+      "off": "Rem tangan dilepas",
+      "on": "Rem tangan ditarik"
+    },
+    "ignition": {
+      "batteryFlat": "Akinya habis: lepas bautnya dengan Kunci Ratchet di ruang mesin ([%s]) lalu pasang aki yang terisi",
+      "batteryLoose": "Akinya longgar: kencangkan dengan Kunci Ratchet di ruang mesin ([%s])",
+      "bonnetOpen": "Kap mesin terbuka dan menghalangi pandangan ke jalan: tutup dari depan kendaraan ([%s])",
+      "engineWrecked": "Mesinnya hancur: perbaiki dengan %s di ruang mesin ([%s])",
+      "forceOption": "Congkel silinder kunci kontak (tidak akan bisa pakai kunci lagi)",
+      "forceProgress": "Mencongkel kunci kontak",
+      "forcedNeedsScrewdriver": "Kunci kontak sudah dicongkel: tahan [%s] dengan Obeng di tangan untuk menyalakan mesin",
+      "hotwireOption": "Congkel penutupnya dan telusuri kabelnya (sambung kabel)",
+      "hotwireProgress": "Menyambung kabel kontak",
+      "noBattery": "Tidak ada aki: pasang Aki Mobil di ruang mesin ([%s]) lalu kencangkan dengan Kunci Ratchet",
+      "noKeyBox": "Tidak ada kunci: cari di laci dasbor ([%s]), atau tahan [%s] dengan Kit Pembuka Kunci atau Obeng di tangan",
+      "noKeyHold": "Tidak ada kunci: tahan [%s] dengan Kit Pembuka Kunci atau Obeng di tangan",
+      "pickProgress": "Membobol kunci kontak",
+      "restoreOption": "Kembalikan kabelnya (kunci bisa dipakai lagi)",
+      "restoreProgress": "Mengembalikan kabel",
+      "starterDead": "Motor starternya mati: lepas dengan Kunci Ratchet di ruang mesin ([%s]) lalu pasang yang baru",
+      "starterLoose": "Motor starternya longgar: kencangkan dengan Kunci Ratchet di ruang mesin ([%s])",
+      "starterMissing": "Tidak ada motor starter: pasang Motor Starter di ruang mesin ([%s]) lalu kencangkan dengan Kunci Ratchet",
+      "tankEmpty": "Tangkinya kosong: isi dengan Jeriken Bensin",
+      "wiresSparked": "Kabelnya hanya memercik: tahan [%s] untuk memuntirnya lagi"
+    },
+    "lock": {
+      "craftingKey": "Membuat kunci",
+      "fittingChain": "Memasang gembok dan rantai",
+      "forceDoor": "Memaksa kunci pintu",
+      "forceTrunk": "Memaksa kunci bagasi",
+      "installingKeypad": "Memasang keypad",
+      "nothingLeft": "Tidak ada lagi yang bisa dikunci di kendaraan ini",
+      "pickDoor": "Membobol kunci pintu",
+      "pickTrunk": "Membobol kunci bagasi"
+    },
+    "push": {
+      "handbrakeOn": "rem tangan ditarik",
+      "push": "Dorong",
+      "stop": "Berhenti mendorong",
+      "tooHeavy": "terlalu berat"
+    },
+    "repair": {
+      "bitBroken": "Kendaraan ini sedikit rusak! Untuk memperbaikinya, pegang palu dan tekan [E] di bagian depan kendaraan. Jika ada kap mesin, buka dulu.",
+      "broken": "Kendaraan ini rusak! Untuk memperbaikinya, pegang obeng dan tekan [E] di bagian depan kendaraan. Jika ada kap mesin, buka dulu.",
+      "slightlyBroken": "Kendaraan ini rusak ringan! Untuk memperbaikinya, pegang kunci ratchet dan tekan [E] di bagian depan kendaraan. Jika ada kap mesin, buka dulu.",
+      "veryBroken": "Kendaraan ini rusak parah! Untuk memperbaikinya, pegang kunci pas dan tekan [E] di bagian depan kendaraan. Jika ada kap mesin, buka dulu."
+    },
+    "towing": {
+      "alreadyHasBar": "Kendaraan ini sudah punya batang derek",
+      "alreadyHitched": "Sudah ada yang terkait di sana",
+      "barFitted": "Batang derek terpasang",
+      "barOnRear": "Batang derek dipasang di belakang",
+      "barRemoved": "Batang derek dilepas",
+      "doesNotFit": "Batang derek tidak cocok untuk kendaraan ini",
+      "fitBarFirst": "Pasang batang derek untuk mengikat tali di sini",
+      "fittingBar": "Memasang batang derek",
+      "removeBar": "Lepas batang derek",
+      "removingBar": "Melepas batang derek",
+      "ropeOffFirst": "Lepas dulu tali atau trailer dari batang derek",
+      "ropeTied": "Tali terikat: jalan pelan-pelan",
+      "ropeTooFar": "Talinya tidak sampai sejauh itu",
+      "ropeUntied": "Tali dilepas",
+      "tieFirst": "Ikat dulu tali ke batang derek atau pengait",
+      "tieToOther": "Sekarang ikat tali ke bagian depan kendaraan lain"
+    },
+    "trunk": {
+      "gloveboxTitle": "Laci dasbor %s",
+      "occupied": "Ada yang sedang melihat isi bagasi ini",
+      "open": "Buka bagasi",
+      "title": "Bagasi %s"
+    },
+    "wheel": {
+      "escapeStop": "Escape: berhenti",
+      "installingProgress": "Memasang roda: %d mur",
+      "ratchet": "Kunci Ratchet",
+      "removingProgress": "Melepas roda: %d mur",
+      "standBeside": "Berdirilah di samping roda dengan Kunci Roda",
+      "takes": "Kendaraan ini memakai: %s",
+      "threadHint": "Klik sebuah mur, atau pilih dengan [A] dan [D]. Tahan tombol mouse atau [Spasi] untuk mengencangkannya.",
+      "unavailable": "Pekerjaan roda sedang tidak tersedia; coba lagi sebentar lagi",
+      "undoHint": "Klik sebuah mur, atau pilih dengan [A] dan [D]. Tahan tombol mouse atau [Spasi] untuk melepasnya."
+    }
+  },
+  "weapons": {
+    "damage": {
+      "bleeding": "(berdarah)",
+      "wounded": "Luka: %s  -%d hp"
+    },
+    "part": {
+      "body": "badan",
+      "groin": "selangkangan",
+      "head": "kepala",
+      "leftArm": "lengan kiri",
+      "leftLeg": "kaki kiri",
+      "rightArm": "lengan kanan",
+      "rightLeg": "kaki kanan",
+      "torso": "badan"
+    }
+  },
+  "world": {
+    "door": {
+      "pullChain": "(Tahan) Tarik rantai"
+    },
+    "facility": {
+      "airstripGate": "Gerbang Landasan",
+      "blastDoor": "Pintu Anti-Ledakan",
+      "catwalk": "Titian",
+      "codeListHeader": "Kode akses sistem keamanan. %s:",
+      "controlTower": "Menara Kontrol",
+      "generator": "Generator",
+      "headquarters": "Markas Besar",
+      "innerDoor1": "Pintu Dalam 1",
+      "innerDoor2": "Pintu Dalam 2",
+      "mainControl": "Kontrol Utama",
+      "mainGate": "Gerbang utama",
+      "passage1": "Lorong 1",
+      "passage2": "Lorong 2",
+      "shaft": "Poros"
+    },
+    "note": {
+      "chilliad": "di chilliad, dia sudah mati waktu aku tiba",
+      "friendsHouse": "siapa pun yang menemukan ini, aku memutuskan pergi ke rumah teman",
+      "hiddenKey": "kuncinya kusembunyikan di sana, mereka tidak akan menemukannya",
+      "howLong": "entah berapa lama lagi sampai mereka menemukanku",
+      "ranchLeft": "aku meninggalkan peternakan, mereka mengejarku"
+    },
+    "puzzle": {
+      "computer": "Komputer",
+      "door": "Pintu",
+      "doorLocked": "Kamu menarik pintu tapi tidak bergeming, kuncinya tampak kokoh.\nTidak mungkin lewat sini tanpa kunci.\nMungkin sebaiknya kamu menggeledah gudang?",
+      "doorUnlocked": "Kamu membuka pintu misterius!",
+      "hddInstalled": "Kamu berhasil memasang hard drive tanpa tersengat listrik, kerja bagus!",
+      "hddInstalling": "Kamu mulai memasang kembali hard drive ke komputer.",
+      "keypadBroken": "Keypad tampaknya rusak",
+      "keypadNearby": "Pintu ini telah terkunci elektronik dan dikendalikan oleh keypad disekitar",
+      "noHardDisk": "Kamu mencoba menyalakan komputer, tapi hard disk-nya hilang.\nKamu bertanya-tanya di mana benda itu dan merasa ini sangat mencurigakan.\nTidak ada yang berguna di dekat sini."
+    },
+    "tree": {
+      "noFuel": "Gergaji Mesin ini tidak memiliki bensin"
+    }
+  }
+}

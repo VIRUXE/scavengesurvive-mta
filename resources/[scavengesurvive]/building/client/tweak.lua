@@ -84,11 +84,11 @@ addEventHandler("onClientRender", root, function()
         if not b.lift or state.lift then
             local label = b.label
             if b.id == "done" then
-                label = lang.text("Done")
+                label = lang.text("common.tweak.done")
             elseif b.id == "up" then
-                label = lang.text("Up")
+                label = lang.text("building.tweak.up")
             elseif b.id == "down" then
-                label = lang.text("Down")
+                label = lang.text("building.tweak.down")
             end
             if b.id == "toggle" then
                 label = state.cursor and (state.labels.move or "Move") or (state.labels.edit or "Edit: LALT")

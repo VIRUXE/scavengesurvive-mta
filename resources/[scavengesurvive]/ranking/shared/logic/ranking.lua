@@ -1,8 +1,9 @@
 -- Survival ranking rules: how a life's online seconds read (days, hours, minutes), the order of the online players
 -- and the merge of the stored longest lives with the lives running right now.
 local M = {}
+-- M.tr(key): the client sets it to lib lang.text; English by default
 M.tr = function(s)
-    return s
+    return exports.data:t("en", s)
 end
 
 M.TOP = 10 -- rows of the longest lives
@@ -17,12 +18,12 @@ function M.duration(s)
     local m = math.floor((s % 3600) / 60)
     local parts = {}
     if d > 0 then
-        parts[#parts + 1] = string.format(tr("%dd"), d)
+        parts[#parts + 1] = string.format(tr("ranking.time.days"), d)
     end
     if d > 0 or h > 0 then
-        parts[#parts + 1] = string.format(tr("%dh"), h)
+        parts[#parts + 1] = string.format(tr("ranking.time.hours"), h)
     end
-    parts[#parts + 1] = string.format(tr("%dm"), m)
+    parts[#parts + 1] = string.format(tr("ranking.time.minutes"), m)
     return table.concat(parts, " ")
 end
 

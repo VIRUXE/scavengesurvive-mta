@@ -385,7 +385,7 @@ function interactionActions()
     return {
         {
             id = "projector:" .. s.id,
-            label = lang.text("Use the projector"),
+            label = lang.text("cinema.menu.useProjector"),
             clientResource = "cinema",
             clientFunction = "openProjector",
             target = s.id,
@@ -405,21 +405,21 @@ function openProjector(siteId)
     local power = getResourceFromName("power")
     local powered = power and getResourceState(power) == "running" and exports.power:litSites()[s.power]
     if not powered then
-        exports.ui:toast(lang.text("The projector has no power"))
+        exports.ui:toast(lang.text("cinema.msg.noPower"))
         return
     end
     local rows = {}
     if shows[s.id] then
-        rows[#rows + 1] = { id = STOP_ROW, label = lang.text("Stop the projector") }
+        rows[#rows + 1] = { id = STOP_ROW, label = lang.text("cinema.menu.stop") }
     end
     for _, f in ipairs(films) do
         rows[#rows + 1] = {
             id = f.file,
-            label = lang.format("%s, %d min", f.title, math.floor(f.seconds / 60 + 0.5)),
+            label = lang.format("cinema.list.filmDuration", f.title, math.floor(f.seconds / 60 + 0.5)),
         }
     end
     chosenSite = s.id
-    exports.ui:listOpen(LIST, lang.text("Projector"), rows)
+    exports.ui:listOpen(LIST, lang.text("cinema.list.title"), rows)
 end
 
 addEventHandler("uiListActionSelected", root, function(listId, rowId)

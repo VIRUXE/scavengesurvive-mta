@@ -18,32 +18,31 @@ local KINDS = { "combine", "ground", "workbench", "machines", "cooking", "gather
 -- the window's own texts (client/recipes.lua), the ones the bot shows
 -- lang:begin
 local KIND_NAMES = {
-    combine = "Combination",
-    ground = "Construction",
-    workbench = "Workbench",
-    machines = "Machines",
-    cooking = "Cooking",
-    gathering = "Gathering",
+    combine = "crafting.category.combine",
+    ground = "common.category.construction",
+    workbench = "crafting.category.workbench",
+    machines = "crafting.category.machines",
+    cooking = "crafting.category.cooking",
+    gathering = "crafting.category.gathering",
 }
 local LABELS = {
-    need = "You need:",
-    kept = "kept",
-    tool = "tool",
-    place = "place",
-    steps = "How to make it:",
-    none = "No recipe matches.",
-    removal = "Can be taken down again with a %s.",
+    need = "crafting.window.need",
+    kept = "crafting.window.kept",
+    tool = "crafting.window.tool",
+    place = "crafting.window.place",
+    steps = "crafting.window.steps",
+    none = "crafting.window.none",
+    removal = "crafting.note.takeDownAgain",
 }
 -- lang:end
 
 -- texts in a language by its code (lib's lang module works per player)
-local function text(code, english)
-    return exports.data:translate(code, english)
+local function text(code, key)
+    return exports.data:t(code, key)
 end
 
-local function format(code, fmt, ...)
-    local ok, out = pcall(string.format, text(code, fmt), ...)
-    return ok and out or string.format(fmt, ...)
+local function format(code, key, ...)
+    return exports.data:t(code, key, ...)
 end
 
 local function itemName(code, uname)

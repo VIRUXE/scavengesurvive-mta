@@ -45,10 +45,10 @@ return function(ctx)
             ctx.setMuted(target, true, seconds)
             if seconds > 0 then
                 ctx.say(p, " >  Muted %s #FFFFFFfor %s.", getPlayerName(target), logic.formatDuration(seconds))
-                ctx.sayLang(target, "MUTEDANTIME", seconds, reason)
+                ctx.sayLang(target, "staff.moderation.mutedFor", seconds, reason)
             else
                 ctx.say(p, " >  Muted %s permanently.", getPlayerName(target))
-                ctx.sayLang(target, "MUTEDREASON", reason)
+                ctx.sayLang(target, "staff.moderation.mutedReason", reason)
             end
             local details = logic.formatDuration(seconds) .. ": " .. reason
             ctx.log(p, "mute", getPlayerName(target), ctx.accountId(target), details)
@@ -70,7 +70,7 @@ return function(ctx)
             end
             ctx.setMuted(target, false)
             ctx.say(p, " >  Un-muted %s", getPlayerName(target))
-            ctx.sayLang(target, "MUTEDUNMUTE")
+            ctx.sayLang(target, "staff.moderation.unmuted")
             ctx.log(p, "unmute", getPlayerName(target), ctx.accountId(target))
         end,
     })
@@ -123,9 +123,9 @@ return function(ctx)
                 local fmt = " >  #FFAA00%s#FFFF00 has been warned (%d/%d) for: %s"
                 ctx.say(c.actor, fmt, c.name, warnings, maxWarnings, c.reason)
                 if isElement(c.target) then
-                    ctx.sayLang(c.target, "WARNEDMESSG", warnings, c.reason)
+                    ctx.sayLang(c.target, "staff.moderation.warned", warnings, c.reason)
                     if tonumber(res.payload.banned) == 1 then
-                        ctx.sayLang(c.target, "BANNEDMESSG", "Getting " .. maxWarnings .. " warnings")
+                        ctx.sayLang(c.target, "staff.moderation.banned", "Getting " .. maxWarnings .. " warnings")
                         ctx.kick(c.target, c.actor, "Banned: " .. maxWarnings .. " warnings")
                     end
                 end
@@ -159,7 +159,7 @@ return function(ctx)
             if target == p then
                 ctx.msgAll(" >  #FF80FF%s failed and kicked themselves", getPlayerName(target))
             end
-            ctx.sayLang(target, "KICKMESSAGE", reason)
+            ctx.sayLang(target, "staff.moderation.kicked", reason)
             ctx.msgStaff(1, " >  %s kicked, reason: #33CCFF%s", getPlayerName(target), reason)
             ctx.log(p, "kick", getPlayerName(target), ctx.accountId(target), reason)
             ctx.kick(target, p, reason)
@@ -445,7 +445,7 @@ return function(ctx)
             toggleAllControls(target, true, true, false)
         end
         if not silent then
-            ctx.sayLang(target, "FREEZEUNFRE")
+            ctx.sayLang(target, "staff.moderation.unfrozen")
         end
     end
     M.unfreeze = unfreeze
@@ -477,10 +477,10 @@ return function(ctx)
             if seconds > 0 then
                 state.frozen[target] = setTimer(unfreeze, seconds * 1000, 1, target)
                 ctx.say(p, " >  Frozen %s for %d seconds", getPlayerName(target), seconds)
-                ctx.sayLang(target, "FREEZETIMER", seconds)
+                ctx.sayLang(target, "staff.moderation.frozenTimed", seconds)
             else
                 ctx.say(p, " >  Frozen %s", getPlayerName(target))
-                ctx.sayLang(target, "FREEZEFROZE")
+                ctx.sayLang(target, "staff.moderation.frozen")
             end
             ctx.log(p, "freeze", getPlayerName(target), ctx.accountId(target), seconds > 0 and (seconds .. "s") or nil)
         end,

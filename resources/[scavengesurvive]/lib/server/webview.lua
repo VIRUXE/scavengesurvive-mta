@@ -8,10 +8,10 @@ local log = assert(loadstring(getModule("log"), "=lib/log.lua"))()
 
 local lang = assert(loadstring(getModule("lang"), "=lib/lang.lua"))()
 
--- Kick reason: MTA allows 64 characters, so the English and every translation of it (data/generated/strings_<code>.lua)
+-- Kick reason: MTA allows 64 characters, so the English and every translation of it (data/lang/<code>.json)
 -- stay within that.
 -- lang:begin
-local KICK_TEXT = "The game needs MTA's browser. Enable it in Settings and retry."
+local KICK_TEXT = "lib.webview.needBrowser"
 -- lang:end
 local KICK_MAX_BYTES = 64
 

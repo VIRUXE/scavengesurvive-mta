@@ -148,7 +148,7 @@ end
 
 local function commandRows()
     local code = lang.code()
-    local upstream = chatLogic.helpWindow(exports.data:t(code, "GENCOMDHELP"), lang.text).rows
+    local upstream = chatLogic.helpWindow(exports.data:t(code, "chat.info.commandsText"), lang.text).rows
     return help.commandRows(upstream, lang.text)
 end
 

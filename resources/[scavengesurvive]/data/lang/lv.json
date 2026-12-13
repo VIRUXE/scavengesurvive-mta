@@ -1,0 +1,4874 @@
+{
+  "auth": {
+    "access": {
+      "banned": "Bloķēts: %s",
+      "never": "Nekad",
+      "notInWhitelist": "Nav atļauto sarakstā",
+      "notWhitelisted": "Nav atļauto sarakstā",
+      "timeRemaining": "Atlikušais laiks: %02d:%02d"
+    },
+    "ban": {
+      "header": "Tev ir bans (kopš %s, piešķīra %s).",
+      "reason": "Iemesls: %s",
+      "unban": "Bans noņemts: %s"
+    },
+    "email": {
+      "askBody": "Vēlies saņemt jaunumus par Scavenge & Survive? Ievadi savu e-pasta adresi, un mēs tev nosūtīsim 6 ciparu apstiprinājuma kodu.\nVari arī izvēlēties Izlaist un spēlēt bez e-pasta adreses.",
+      "badFormat": "Tā nav derīga e-pasta adrese (vards@piemers.lv).",
+      "codeBody": "Mēs nosūtījām 6 ciparu kodu uz %s.\nIevadi to zemāk un nospied Pieņemt.\n\nPārbaudi iesūtni un surogātpastu; tas var aizņemt minūti.\nNepareiza adrese? Ieraksti laukā pareizo.\nNekas nepienāca? Atstāj lauku tukšu un nospied Pieņemt, lai saņemtu jaunu kodu (reizi minūtē).",
+      "codeTitle": "Ievadi savu apstiprinājuma kodu",
+      "cooldown": "Pagaidi %d s, pirms pieprasi citu kodu.",
+      "dbError": "Kaut kas nogāja greizi, mēģini vēlreiz.",
+      "empty": "Ievadi savu e-pasta adresi.",
+      "expired": "Šim kodam beidzies derīgums. Jauns jau ir ceļā.",
+      "leftReason": "Aizgāja bez e-pasta apstiprināšanas",
+      "limitReason": "Pārāk daudz apstiprinājuma e-pastu, pievienojies vēlāk",
+      "locked": "Pārāk daudz nepareizu kodu. Jauns jau ir ceļā.",
+      "notCode": "Ievadi 6 ciparu kodu no e-pasta.",
+      "registerNote": "Kad būsi izveidojis kontu, vari pievienot e-pasta adresi, lai saņemtu servera jaunumus.",
+      "sent": "Jauns kods jau ir ceļā.",
+      "skip": "Izlaist",
+      "spaces": "E-pasta adresē nedrīkst būt atstarpju.",
+      "taken": "Šo e-pasta adresi jau izmanto 3 konti. Izmanto citu.",
+      "title": "Servera jaunumi e-pastā",
+      "tooLong": "Šī e-pasta adrese ir pārāk gara.",
+      "wrongCode": "Nepareizs kods, atlikuši mēģinājumi: %d."
+    },
+    "language": {
+      "setTo": "Valoda iestatīta: %s."
+    },
+    "login": {
+      "alreadyOnline": "Konts jau ir tiešsaistē",
+      "inactive": "Konts neaktīvs",
+      "leftWithoutLogin": "Aizgāja bez pieteikšanās",
+      "leftWithoutRegistering": "Aizgāja bez reģistrācijas",
+      "loadFailed": "Konta ielāde neizdevās",
+      "logInFirst": "Vispirms piesakies.",
+      "needLogin": " >  Lai izmantotu šo komandu, tev jāpiesakās kontā"
+    },
+    "mail": {
+      "body": "Sveiks, %s!\n\nTavs Scavenge & Survive apstiprinājuma kods ir:\n\n    %s\n\nIevadi to spēles logā. Tas ir derīgs 15 minūtes.\n\nJa tu to nepieprasīji, ignorē šo e-pastu.\n\nScavenge & Survive",
+      "subject": "Tavs Scavenge & Survive apstiprinājuma kods: %s"
+    },
+    "password": {
+      "changeFailed": " >  Radās kļūda! Lūdzu, sazinies ar administratoru",
+      "changed": " >  Parole veiksmīgi nomainīta uz #33CCFF%s#FFFF00!",
+      "lengthRule": " >  Parolei jābūt no 4 līdz 32 rakstzīmēm garai.",
+      "noMatch": " >  Ievadītā parole nesakrīt ar tavu pašreizējo paroli.",
+      "usage": "Lietošana: /changepass [vecā parole] [jaunā parole]"
+    },
+    "prompt": {
+      "loginBody": "#FFFFFFLaipni lūgts atpakaļ %s#FFFFFF, lūdzu, piesakies savā kontā zemāk!\n\n#FFFF00Jauku spēli :)",
+      "loginTitle": "Pieteikšanās kontā",
+      "registerBody": "#FFFFFFSveiks %s#FFFFFF, tu droši vien esi šeit jauns!\nLūdzu, izveido kontu, zemāk ievadot #33CCFFparoli#FFFFFF:",
+      "registerTitle": "Jauna konta reģistrācija",
+      "rulesLine": "#008080Pirms ķeries pie spēles, veltī nedaudz laika, lai apskatītu #33CCFF/rules #008080un #33CCFF/help#008080.",
+      "tipFight": "Apokalipses postažā tev jācīnās par izdzīvošanu.",
+      "tipGroup": "Grupā tev būs lielākas izredzes, bet uzmanies, kam uzticies.",
+      "tipSupplies": "Krājumus var atrast izmētātus visapkārt, bet ieroči ir reti.",
+      "tipUnarmed": "Neuzbrūc nebruņotiem spēlētājiem: viņi viegli nobīstas, bet atgriezīsies, turklāt lielākā skaitā...",
+      "welcomeTitle": "Laipni lūdzam serverī",
+      "wrongPassword": "Nepareiza parole! %d no 5 mēģinājumiem"
+    },
+    "tooltip": {
+      "disabled": " >  Padomi izslēgti",
+      "enabled": " >  Padomi ieslēgti"
+    },
+    "whitelist": {
+      "active": " >  Baltais saraksts ir aktīvs.",
+      "autoDeactivated": "Auto-whitelist: atļauto spēlētāju saraksts izslēgts.",
+      "notListed": " >  Tu neesi baltajā sarakstā."
+    }
+  },
+  "building": {
+    "progress": {
+      "building": "Būvēju: %s",
+      "modifying": "Pārveidoju: %s",
+      "removing": "Noņem: %s"
+    },
+    "tweak": {
+      "down": "Lejup",
+      "editLabel": "Rediģēt: [LALT]",
+      "moveLabel": "Pārvietot",
+      "tipDefence": "Bulta norāda priekšpusi un neaizsargātās puses\nAtkāpies no priekšmeta, lai to pārvietotu\nNospied [LALT], lai parādītu peli\nNoklikšķini uz Gatavs, lai pabeigtu",
+      "tipItem": "Atkāpies no priekšmeta, lai to pārvietotu\nNospied [LALT], lai parādītu peli\nNoklikšķini uz Gatavs, lai pabeigtu",
+      "up": "Augšup"
+    }
+  },
+  "calibre": {
+    "12g": "12. kalibrs",
+    "film": "Filma",
+    "fuel": "Degviela",
+    "rpg": "RPG"
+  },
+  "character": {
+    "activity": {
+      "crouching": "Pietupiens",
+      "driving": "Vadīšana",
+      "falling": "Kritiens",
+      "running": "Skriešana",
+      "sprinting": "Sprints",
+      "swimming": "Peldēšana",
+      "walking": "Iešana"
+    },
+    "body": {
+      "beaten": "Tika nosists.",
+      "bleeding": "Nāves cēlonis: noasiņošana.",
+      "burned": "Viss ķermenis ir apdedzis un pārogļojies.",
+      "camera": "Kaut kā viņu nogalināja fotoaparāts.",
+      "chainsaw": "Visur ir gabali, droši vien rumpī iegāja motorzāģis.",
+      "drowned": "Noslīka.",
+      "explosion": "Guva smagu satricinājumu sprādziena dēļ.",
+      "fall": "Lielākā daļa kaulu ir lauzti, izskatās pēc kritiena no liela augstuma.",
+      "goggles": "Kaut kā viņu nogalināja brilles.",
+      "injectedAir": "Putas mutē un adatas pēdas: ievadīts gaiss.",
+      "knife": "Uz rumpja ir nelieli griezumi, iespējams, no naža.",
+      "shot": "Nāves cēlonis: asins zudums, šķiet, no ložu ievainojumiem.",
+      "sprayed": "Tika apsmidzināts ar augstspiediena vielu un nosmaka.",
+      "starved": "Nomira badā.",
+      "sword": "Rumpi un galvu klāj lielas plēstas brūces, izskatās pēc smalki uzasināta zobena.",
+      "toxic": "Lūpas zilas, plaušas apdegušas: ieelpota indīga gāze.",
+      "unknown": "Miris nezināma iemesla dēļ."
+    },
+    "combat": {
+      "combatLogged": "%s atslēdzās kaujas vidū!"
+    },
+    "death": {
+      "playAgain": "Spēlēt vēlreiz",
+      "youAreDead": "TU NOMIRI!"
+    },
+    "drugs": {
+      "adrenaline": "Adrenalīns",
+      "morphine": "Morfijs"
+    },
+    "ground": {
+      "movedOnFoot": "Tu biji iestrēdzis, tāpēc tevi pārvietoja uz brīvu vietu tuvumā.",
+      "movedWithVehicle": "Tu biji iestrēdzis, tāpēc tevi un tavu transportlīdzekli pārvietoja uz brīvu vietu tuvumā."
+    },
+    "hunger": {
+      "stomachGrowls": "Tev kurkst vēderā",
+      "weak": "Tu jūties vājš no bada"
+    },
+    "medical": {
+      "bleedReduced": "Asiņošanas ātrums samazināts no %f uz %f",
+      "infected": "Tavs ievainojums ir inficējies!",
+      "taken": "Lietots: %s",
+      "wornOff": "Iedarbība beigusies: %s",
+      "woundsHealed": "Izdziedināti ievainojumi: %d"
+    },
+    "pills": {
+      "antibiotics": "Antibiotikas",
+      "lsd": "LSD",
+      "painkiller": "Pretsāpju līdzeklis"
+    },
+    "poses": {
+      "aimShoutHelp": " >  Lietošana: /aimshout [teksts] - Iestata tavu ziņu, ko vari nosūtīt, vienlaikus nospiežot mērķēšanas un apskatīšanās atpakaļ taustiņus.",
+      "aimShoutSet": " >  AimShout ziņa iestatīta: '%s'",
+      "handsUp": "Tavas rokas ir paceltas. Pietupies, lai tās nolaistu."
+    },
+    "skill": {
+      "adequate": "Pietiekams",
+      "experienced": "Pieredzējis",
+      "intermediate": "Vidējs",
+      "master": "Meistars",
+      "novice": "Iesācējs"
+    },
+    "thirst": {
+      "mouthDry": "Tev ir sausa mute",
+      "needWater": "Tev steidzami vajag ūdeni"
+    },
+    "travel": {
+      "activity": "Aktivitāte",
+      "climbs": "Kāpšana",
+      "distance": "Attālums",
+      "jumps": "Lēcieni",
+      "ladders": "Kāpnes",
+      "sessionHeader": "Pārvietošanās šajā sesijā (sākas no jauna, kad pieslēdzies)",
+      "title": "Kustības statistika"
+    }
+  },
+  "chat": {
+    "args": {
+      "action": "darbība",
+      "actionAbout": "ko tu dari, piemēram, pamāj sveicienam",
+      "frequency": "frekvence",
+      "frequencyAbout": "No 87.5 līdz 108.0. Tevi dzird spēlētāji tajā pašā frekvencē.",
+      "globalAbout": "ziņas teksts. Atstāj tukšu, lai pārslēgtos uz globālo čatu",
+      "localAbout": "ziņas teksts. Atstāj tukšu, lai pārslēgtos uz vietējo čatu",
+      "message": "ziņa",
+      "newPassword": "jaunā parole",
+      "newPasswordAbout": "parole, ko gribi lietot turpmāk, bez atstarpēm",
+      "oldPassword": "pašreizējā parole",
+      "oldPasswordAbout": "parole, ko tu pašlaik lieto",
+      "radioAbout": "ziņas teksts. Atstāj tukšu, lai pārslēgtos uz radio čatu",
+      "shout": "kliedziens",
+      "shoutAbout": "līdz 128 rakstzīmēm vietējā čatā",
+      "state": "stāvoklis",
+      "stateAbout": "ieslēdz vai izslēdz radio. Atstāj tukšu, lai atvērtu tā paneli"
+    },
+    "commands": {
+      "admins": "parādīt personālu un to, kas ir tiešsaistē",
+      "aimshout": "iestatīt, ko tu kliedz, kad tēmē un skaties atpakaļ",
+      "changepass": "mainīt paroli",
+      "chatGlobal": "runāt ar visiem",
+      "chatLocal": "runāt ar tuvumā esošajiem spēlētājiem",
+      "chatRadio": "runāt pa radio",
+      "chatinfo": "paskaidrot, kā darbojas čats",
+      "craft": "izgatavot priekšmetus no tā, kas ir rokās un tuvumā",
+      "credits": "parādīt, kas izveidoja spēli",
+      "dropall": "nomest visu, ko nes, un padoties",
+      "flipkick": "izpildīt spērienu ar salto",
+      "freq": "noskaņot radio",
+      "help": "atvērt palīdzības logu",
+      "lang": "mainīt valodu",
+      "lay": "apgulties turpat",
+      "lock": "aizslēgt vai atslēgt auto, kurā sēdi",
+      "me": "parādīt tuvumā esošajiem spēlētājiem, ko tu dari",
+      "motd": "parādīt dienas ziņu",
+      "mstats": "parādīt veikto attālumu",
+      "pos": "parādīt tavu atrašanās vietu",
+      "quiet": "paslēpt vai parādīt globālo čatu",
+      "radio": "atvērt radio",
+      "recipes": "visas izgatavošanas receptes",
+      "rules": "parādīt noteikumus",
+      "tooltips": "ieslēgt vai izslēgt padomus",
+      "tutorial": "iziet no apmācības",
+      "welcome": "vēlreiz parādīt sveiciena logu"
+    },
+    "credits": {
+      "bosnianTranslation": "Bosniešu/horvātu/serbu tulkojums",
+      "contribution": "Ieguldījums",
+      "contributor": "Atbalstītājs",
+      "czechTranslation": "Čehu tulkojums",
+      "frenchTranslation": "Franču tulkojums",
+      "indonesianTranslation": "Indonēziešu tulkojums",
+      "intro": "Scavenge and Survive radīja Southclaws (www.southcla.ws), uz MTA:SA to portēja VIRUXE ar šo līdzautoru palīdzību:",
+      "romanianTranslation": "Rumāņu tulkojums",
+      "russianTranslation": "Krievu tulkojums",
+      "spanishTranslation": "Spāņu tulkojums",
+      "thanksCode": "Daudz noderīga koda, bibliotēku un sarunu",
+      "thanksFishing": "Zvejošana, koki un daudz kļūdu labojumu",
+      "thanksPort": "MTA:SA ports, darbs pie pretkrāpšanas sistēmas",
+      "thanksWater": "Labāks ūdens noteikšanas kods"
+    },
+    "help": {
+      "actionHeader": "Ko tas dara",
+      "aliveBandage": "Lai apturētu asiņošanu: turi rokās pārsēju un turi {interact} 4 sekundes.",
+      "aliveBleed": "Tevī iešāva vai tevi sadūra ar nazi? Tu asiņo un katru sekundi zaudē veselību.",
+      "aliveDrink": "Kad zilā josla ir zema, padzeries. Turi dzērienu rokās un turi {interact}, lai dzertu pa malkam.",
+      "aliveEat": "Kad zaļā josla ir zema, paēd. Turi ēdienu rokās un nospied {interact}.",
+      "aliveInventory": "Nospied {inventory}, lai atvērtu inventāru. Kreisajā pusē redzami tavi ievainojumi, asiņošana un slimības.",
+      "aliveLowBars": "Ja izsalkums vai slāpes nokrīt zem 20, tu sāc zaudēt veselību.",
+      "aliveRaw": "No jēlas gaļas un jēlas zivs tu saslimsi. Vispirms izcep tās uz ugunskura.",
+      "aliveTitle": "Paliec dzīvs",
+      "aliveWarn": "Pārsien brūci uzreiz. Mazu asiņošanu ir viegli apturēt. Liela tevi nogalina.",
+      "back": "< Atpakaļ",
+      "carsBonnet": "Akumulators vai motors: stāvi auto priekšā ar tukšām rokām un nospied {enginebay}, lai atvērtu motora pārsegu.",
+      "carsCondition": "Lielākā daļa atrasto auto ir bojāti, ar maz degvielas vai aizslēgti.",
+      "carsEngine": "Motoram vajag degvielu un akumulatoru.",
+      "carsEnter": "Iekāp ar {interact}. Tad turi {putaway}, lai iedarbinātu motoru.",
+      "carsFuel": "Nav degvielas? Piepildi Benzīna kannu pie degvielas uzpildes stacijas sūkņa, tad ielej to bākā auto sānos.",
+      "carsLock": "Pirms izkāp no auto, aizslēdz durvis no iekšpuses ar /lock.",
+      "carsRepair": "Lai salabotu: atver motora pārsegu, turi darbarīku rokās auto priekšā un nospied {enginebay}. Ļoti bojātiem auto vispirms vajag Uzgriežņatslēgu.",
+      "carsTitle": "Automašīnas",
+      "carsTrunk": "Pie auto aizmugures nospied {interact}, lai atvērtu bagāžnieku. Tajā var glabāt priekšmetus.",
+      "carsWarn": "Auto, ko neviens neizmanto 3 dienas, pazūd kopā ar visu, kas ir tā bagāžniekā.",
+      "cmdBug": "ziņot par kļūdu, sekot saviem ziņojumiem",
+      "cmdChatModes": "runāt ar tuvumā esošajiem, ar visiem vai pa radio",
+      "cmdReport": "ziņot personālam par spēlētāju",
+      "commandsTitle": "Komandas",
+      "craftCombine": "Apvienot: turi rokās vienu priekšmetu, atver inventāru, izvēlies otru priekšmetu un spied Apvienot.",
+      "craftGround": "Būvēt uz zemes: nomet detaļas, turi rokās darbarīku un turi {interact} blakus tām.",
+      "craftMake": "No priekšmetiem, kas tev ir, vari izgatavot jaunus.",
+      "craftRecipes": "Raksti /recipes, lai redzētu visas receptes.",
+      "craftTip": "Katra recepte logā /recipes parāda, kāds darbarīks tev vajadzīgs.",
+      "craftTitle": "Izgatavošana",
+      "craftWorkbench": "Darbgalds: ieliec detaļas darbgaldā, turi rokās darbarīku un turi {interact} pie darbgalda.",
+      "deathFinal": "Kad veselība ir 0, tavs tēls ir miris uz visiem laikiem.",
+      "deathLoot": "Viss, ko nesi, nokrīt blakus tavam ķermenim. Jebkurš to var paņemt, pat tavs slepkava.",
+      "deathQuit": "Ja iziesi no spēles kautiņa vidū, tu arī nomirsi.",
+      "deathRespawn": "Tu sāc no jauna pludmalē gandrīz tukšām rokām.",
+      "deathTip": "Pirms riskē, paslēp savas labākās mantas teltī vai aizslēgtā auto.",
+      "deathTitle": "Nāve",
+      "footer": "Scavenge and Survive no Southclaws, uz MTA:SA portējis VIRUXE.",
+      "hint": "Raksti /help jebkurā brīdī, lai atkal atvērtu šo logu.",
+      "hold": "Turi %s",
+      "itemsBag": "Atrodi somu! Turi to rokās un nospied {putaway}, lai uzliktu to mugurā. Somā var ielikt daudz vairāk.",
+      "itemsBig": "Lieli priekšmeti aizņem vairāk vietu. Ļoti lielus priekšmetus var nest tikai rokās.",
+      "itemsChoose": "Inventārā izvēlies priekšmetu, lai redzētu, ko ar to var darīt.",
+      "itemsGround": "Kastes un somas uz zemes: īsi nospied {interact}, lai ieskatītos iekšā, turi {interact}, lai tās paceltu.",
+      "itemsHands": "Rokās vienlaikus vari turēt tikai vienu priekšmetu.",
+      "itemsPockets": "Nospied {putaway}, lai ieliktu to kabatās. Tavās kabatās ir 6 vietas.",
+      "itemsSee": "Nospied {inventory}, lai redzētu visu, kas tev ir līdzi un mugurā.",
+      "itemsTip": "Pirmā soma ir labākais, ko vari atrast. Meklē to vispirms.",
+      "itemsTitle": "Priekšmeti un somas",
+      "keyCarEngine": "Sēžot auto: turi, lai iedarbinātu motoru",
+      "keyCarLights": "Sēžot auto: ieslēgt un izslēgt lukturus",
+      "keyCarRadio": "Sēžot auto: radio",
+      "keyChat": "Rakstīt čatā",
+      "keyDropitem": "Nomest to, kas rokās, vai iedot to blakus stāvošam spēlētājam",
+      "keyEngine": "Pie transportlīdzekļa dzinēja: atvērt pārsegu, uzstādīt detaļas, labot",
+      "keyHeader": "Taustiņš",
+      "keyInteract": "Pacelt, lietot, ēst, atvērt",
+      "keyInteractHold": "Pacelt somu vai kasti (īss spiediens to atver)",
+      "keyInventory": "Atvērt un aizvērt inventāru",
+      "keyPutaway": "Ielikt kabatā to, kas rokās, uzlikt somu mugurā",
+      "keyReload": "Pārlādēt ieroci",
+      "keysTip": "Nezini, ko dara kāds taustiņš? Paskaties uz dzeltenajiem taustiņiem ekrāna augšējā labajā stūrī. Tie rāda, ko katrs taustiņš dara tieši tagad.",
+      "keysTitle": "Taustiņi",
+      "next": "Tālāk >",
+      "startBars": "Ekrāna augšējā labajā stūrī: sarkanā josla ir tava veselība, zilā josla ir tavas slāpes, zaļā josla ir tavs izsalkums.",
+      "startDie": "Ja nomirsi, tu zaudēsi visu, ko nes līdzi, un sāksi no jauna tukšām rokām.",
+      "startFind": "Atrodi to, kas vajadzīgs, lai izdzīvotu: ēdienu, dzērienus, somu, darbarīkus un ieročus.",
+      "startIntro": "Šī ir izdzīvošanas spēle. Tev ir tikai viena dzīvība.",
+      "startPickup": "Pieej pie priekšmeta un nospied {interact}, lai to paceltu.",
+      "startPlayers": "Citi spēlētāji var tev palīdzēt vai tevi nogalināt. Uzmanies, kam uzticies.",
+      "startSearch": "Pārmeklē mājas, pagalmus, veikalus un auto. Priekšmetiem uz zemes ir dzeltens nosaukums.",
+      "startTip": "Spied pogas kreisajā pusē vai spied Tālāk, lai izlasītu pārējo. Tas aizņem tikai minūti.",
+      "startTitle": "Sāc šeit",
+      "talkAdmins": "Vajag, lai kāds cilvēks palīdz? /admins parāda personālu.",
+      "talkBug": "Atradi kļūdu? Nostājies tur, kur tā notiek, un raksti /bug.",
+      "talkChannels": "/l runā ar tuvumā esošajiem spēlētājiem, /g ar visiem, /r pa tavu radio.",
+      "talkPress": "Nospied {chat}, lai rakstītu čatā.",
+      "talkReport": "Kāds krāpjas vai pārkāpj noteikumus? /report <vārds> paziņo personālam.",
+      "talkRules": "/rules parāda noteikumus. Izlasi tos: par to pārkāpšanu tevi bloķēs.",
+      "talkTip": "Izturies labi pret jaunajiem spēlētājiem. Katrs kādreiz bija jauns.",
+      "talkTitle": "Čats un palīdzība",
+      "tipLabel": "PADOMS",
+      "title": "Palīdzība",
+      "warnLabel": "UZMANIES",
+      "weaponsAmmo": "Katram ierocim der tikai viena veida munīcija.",
+      "weaponsHolster": "Nospied {putaway}, lai ieliktu ieroci futrālī. Nospied vēlreiz ar tukšām rokām, lai to izņemtu.",
+      "weaponsLoad": "Lai pielādētu ieroci: turi to rokās, nostājies virs tā munīcijas uz zemes un nospied {interact}.",
+      "weaponsMelee": "Nažiem, nūjām un citiem rokas ieročiem munīcija nav vajadzīga.",
+      "weaponsReload": "Nospied {reloadweapon}, lai pārlādētu. Turi {dropitem}, lai izņemtu munīciju.",
+      "weaponsTitle": "Ieroči",
+      "weaponsWarn": "Šaušana ir skaļa. Citi spēlētāji to dzird un nāk paskatīties."
+    },
+    "info": {
+      "chatText": "#FFFF00Informācija par saziņu:\n\n\n#FFFFFFČats ir sadalīts 3 veidos: globālais, lokālais un radio.\n\n\t#33AA33Globālo čatu (/G) redz visi, to vari ignorēt ar #FFFFFF/quiet\n\n\t#33CCFFLokālo čatu (/L) redz tikai 40 m rādiusā ap sūtītāju.\n\n\t#FFAA00Radio čats (/R) tiek sūtīts uz konkrētām frekvencēm, noderīgs privātai vai klana saziņai.\n\n\n#FFFFFFVari ierakstīt komandu atsevišķi, lai pārslēgtos uz šo režīmu\nVai ierakstīt komandu un tekstu, lai nosūtītu ziņu tieši uz šo čatu.\n\nJa runā ar kādu, kas stāv blakus, #FFFF00IZMANTO LOKĀLO VAI RADIO!\n#FFFFFFJa sūtīsi nevajadzīgas ziņas globālajā čatā, tev tiks liegta runāšana.",
+      "chatTitle": "Čats",
+      "commandsText": "\t#E85454/rules - servera noteikumu saraksts\n\n\t#33AA33/admins - servera personāls\n\n\t#FFFF00/motd - apskatīt dienas ziņu\n\n\t#FFFF00/credits - lieliski cilvēki\n\n\t#33CCFF/chatinfo - informācija par čatu\n\n\t#FFAA00/restartinfo - informācija par servera restartiem un priekšmetu saglabāšanu\n\n\t#FFFF00/tooltips - ieslēgt un izslēgt noderīgos padomus\n\n\t#A52A2A/dropall - nomest visus savus priekšmetus un padoties\n\n\t#00FD4D/changepass - nomainīt paroli\n\n\n#FFFFFFServera skriptu izstrādājis un tā īpašnieks ir #33AA33Southclaws #FFFFFF(south@cla.ws), visas tiesības aizsargātas.",
+      "creditsTitle": "Veidotāji",
+      "generalTitle": "Vispārīga informācija",
+      "motdTitle": "Dienas ziņa",
+      "rulesTitle": "Noteikumi"
+    },
+    "language": {
+      "arabic": "arābu",
+      "bosnian": "bosniešu",
+      "brazilianPortuguese": "Brazīlijas portugāļu",
+      "chinese": "ķīniešu",
+      "czech": "čehu",
+      "dutch": "nīderlandiešu",
+      "english": "angļu",
+      "french": "franču",
+      "german": "vācu",
+      "indonesian": "indonēziešu",
+      "italian": "itāļu",
+      "latvian": "latviešu",
+      "moroccanArabic": "marokāņu arābu",
+      "polish": "poļu",
+      "portuguese": "portugāļu",
+      "romanian": "rumāņu",
+      "russian": "krievu",
+      "serbian": "serbu",
+      "spanish": "spāņu",
+      "turkish": "turku",
+      "ukrainian": "ukraiņu"
+    },
+    "list": {
+      "command": "Komanda",
+      "description": "Apraksts",
+      "empty": "Vēl nekas nav norādīts.",
+      "rank": "Pakāpe"
+    },
+    "mode": {
+      "everyone": "Visi",
+      "everyoneHint": "Raksti visiem",
+      "metres": "%d m",
+      "near": "Tuvumā",
+      "nearHint": "Raksti tuvumā esošajiem spēlētājiem",
+      "radioHint": "Runā pa radio",
+      "staffHint": "Raksti administrācijai"
+    },
+    "page": {
+      "optional": "nav obligāti",
+      "tab": "Tab"
+    },
+    "radio": {
+      "adminOn": " >  Administratoru čats aktivizēts.",
+      "frequencyOn": " >  Tu ieslēdzi radio uz frekvenci %.2f.",
+      "globalOn": " >  Tu ieslēdzi radio uz globālo frekvenci.",
+      "off": " >  Tu izslēdzi radio, čats netiek pārraidīts.",
+      "receiverOff": " >  Tu izslēdzi sava radio globālo uztvērēju, neredzēsi globālo čatu.",
+      "receiverOn": " >  Tu ieslēdzi sava radio globālo uztvērēju, tagad redzēsi visu globālo čatu."
+    },
+    "say": {
+      "historyHeader": " >  #AAAAAAPēdējās globālā čata ziņas:",
+      "joined": " >  #B8B8B8%s#FFFFFF pievienojās (%s)",
+      "mutedFlood": " >  Tev liegta runāšana globālajā čatā uz #FFAA0030 #E85454sekundēm par čata pārpludināšanu",
+      "noMotd": "Dienas ziņas nav.",
+      "noOneNearby": "Neviens tuvumā neredzēja tavu ziņu. /g <ziņa> runā ar visiem.",
+      "position": "Pozīcija: #33CCFF%.2f, %.2f, %.2f",
+      "unknownCommand": "Komanda /%s nepastāv. Pamatus skaidro /help.",
+      "voiceMuted": "Tu esi apklusināts: neviens nedzird tavu balsi, kamēr apklusinājums nebeigsies."
+    },
+    "staff": {
+      "empty": "Personāla vēl nav.",
+      "online": "tiešsaistē"
+    },
+    "tips": {
+      "antibiotics": "Antibiotikas ārstē inficēšanos no ēdiena. Antiseptisks pārsējs vai Ārsta soma izārstē inficētu brūci.",
+      "bleeding": "Kamēr asiņo, veselība neatjaunojas. Inventārs rāda, cik ātri asiņo.",
+      "bothHands": "Lādēm, riteņiem un paneļiem vajag abas rokas. Somā tie neietilpst.",
+      "bug": "Atradi kļūdu? Nostājies tur, kur tā notiek, un raksti /bug: ziņojumam tiek pievienota tava atrašanās vieta.",
+      "campfire": "Uztaisi Ugunskuru no 3 Malkas pagalēm un iedegi ar Šķiltavām. Deg 10 minūtes, lietū 2.",
+      "carEngine": "Auto turi {putaway}, lai iedarbinātu motoru. Īss piespiediens tikai pagriež atslēgu.",
+      "carLights": "Izslēdz gaismas ({dropitem}), kad novieto auto: ar izslēgtu motoru tās stundā iztukšo 12% akumulatora.",
+      "carLock": "/lock neglābj novietotu auto no pazušanas. Īpaša slēdzene glābj: Atslēdznieka komplekts vai Slēdzene ar ķēdi.",
+      "carMoved": "Auto, kas pārvietots no atrašanās vietas un 3 dienas neizmantots, pazūd kopā ar bagāžnieku. Lieto to, lai paturētu.",
+      "carStart": "Auto aizdegas tikai tad, ja ir degviela, veselība virs 300 un akumulatora uzlāde vismaz 10% obligāti.",
+      "channels": "/l runā ar tuvumā esošajiem, /g ar visiem, /r pa radio. /quiet paslēpj globālo čatu.",
+      "defences": "Būvē aizsargbarjeras ar Āmuru. Tās nojauc tikai Lauznis, un tikai no iekšpuses.",
+      "dirtyBandage": "Netīri pārsēji var inficēt brūci. Antiseptiski pārsēji nekad.",
+      "drawGun": "Ar tukšām rokām nospied {putaway}, lai izņemtu ieroci no futrāļa.",
+      "giveItem": "Blakus spēlētājam nospied {dropitem}, lai atdotu viņam to, ko tur rokās.",
+      "holdBag": "Tur {interact} uz somas vai kastes, lai paņemtu to ar visu saturu. Īss piespiediens to atver.",
+      "keypad": "Uzstādi aizsargbarjerai Motoru, tad Kodu paneli. Neatstāj kodu 0000!",
+      "language": "Valodu vari mainīt jebkurā laikā ar /lang. Citu spēlētāju čats tev arī tiek tulkots.",
+      "loot": "Krājumi neparādās 150 m attālumā no spēlētāja. Izmeklēta vieta atkal piepildās pēc 3 līdz 9 stundām.",
+      "newHere": "Jauns šeit? Raksti /help: tur pamati paskaidroti dažās minūtēs.",
+      "oneLife": "Tev ir tikai viena dzīvība. Kad nomirsi, tas, ko nesi, paliek pie ķermeņa, un tu sāc no jauna ar tukšām rokām.",
+      "petrol": "Piepildi Benzīna kannu (20 L) pie pumpja. Katrā ielejā auto tiek līdz 10 L.",
+      "quitHurt": "Ja iziesi no spēles 30 sekunžu laikā pēc spēlētāja nodarīta ievainojuma, tavs tēls nomirs.",
+      "radio": "Noskaņo radio ar /freq (no 87.5 līdz 108.0). Spēlētāji uz tās pašas frekvences tevi dzird caur /r.",
+      "raiseHands": "Sprints + pietupšanās paceļ rokas. /dropall nomet visu, ko nes, un padodas.",
+      "rawFood": "No jēlas gaļas un zivs tu saslimsi. Izcep tās uz Ugunskura (60 s) vai Grilā (30 s).",
+      "recipes": "Raksti /recipes, lai redzētu visas receptes un katrai vajadzīgo rīku.",
+      "report": "Kāds lauž noteikumus? /report <name> paziņo personālam.",
+      "salty": "No sāļiem našķiem gribas dzert, no jūras ūdens vēl vairāk. Nekad to nedzer.",
+      "slots": "Kabatās ir 6 vietas. Soma pievieno no 7 (Maza soma) līdz 19 (Ceļojuma mugursoma). Vispirms atrodi somu!",
+      "supplyDrop": "Krājumu kravas tiek paziņotas čatā kopā ar nolaišanās vietu. Nokļūsti tur pirmais!",
+      "tooltips": "Negribi šos padomus? /tooltips tos izslēdz un atkal ieslēdz.",
+      "wounds": "Brūces pašas nedzīst. Tās novērš Aptieciņa vai Ārsta soma."
+    }
+  },
+  "cinema": {
+    "list": {
+      "filmDuration": "%s, %d min",
+      "title": "Projektors"
+    },
+    "menu": {
+      "stop": "Apturēt projektoru",
+      "useProjector": "Izmantot projektoru"
+    },
+    "msg": {
+      "noPower": "Projektoram nav strāvas"
+    }
+  },
+  "common": {
+    "action": {
+      "accessMachine": "Piekļūt iekārtai",
+      "activate": "Aktivizēt",
+      "cancel": "Atcelt",
+      "editSign": "Rediģēt zīmi",
+      "inspectPlantPot": "Apskatīt puķu podu",
+      "interact": "Darbība",
+      "investigate": "Izpētīt",
+      "openStash": "Atvērt slēptuvi",
+      "openSupplyCrate": "Atvērt krājumu lādi",
+      "openWeaponCache": "Atvērt ieroču slēptuvi",
+      "pickUp": "Pacelt",
+      "startGenerator": "Iedarbināt ģeneratoru",
+      "stopGenerator": "Apturēt ģeneratoru",
+      "takeTorch": "Paņemt degli",
+      "use": "Lietot",
+      "wear": "Uzvilkt"
+    },
+    "battery": {
+      "alreadyIn": "Tajā jau ir akumulators",
+      "flat": "Šis Instrumentu akumulators ir izlādējies",
+      "installed": "Instrumentu akumulators ielikts: %d%%",
+      "none": "Tajā nav akumulatora",
+      "takenOut": "Instrumentu akumulators izņemts: %d%%"
+    },
+    "bay": {
+      "takeOutBattery": "Izņemt akumulatoru",
+      "takeOutStarter": "Izņemt starteri"
+    },
+    "bomb": {
+      "proximityPrimed": " >  Tuvuma mīna aktivizēta"
+    },
+    "box": {
+      "pockets": "Kabatas"
+    },
+    "category": {
+      "construction": "Būvniecība"
+    },
+    "drugs": {
+      "air": "Gaiss",
+      "antibiotic": "Antibiotika",
+      "heroin": "Heroīns",
+      "painkill": "Sāpju remdēšana"
+    },
+    "dumpster": {
+      "open": "Atvērt atkritumu konteineru"
+    },
+    "help": {
+      "close": "Aizvērt"
+    },
+    "inventory": {
+      "bag": "Soma",
+      "batteryLevel": "Akumulators %d%%",
+      "drop": "Nomest"
+    },
+    "kind": {
+      "vehicle": "Transportlīdzeklis"
+    },
+    "label": {
+      "battery": "akumulators"
+    },
+    "list": {
+      "name": "Vārds",
+      "status": "Stāvoklis"
+    },
+    "lock": {
+      "locked": "Aizslēgts",
+      "noKey": "Bez atslēgas"
+    },
+    "mode": {
+      "radio": "Radio",
+      "staff": "Personāls"
+    },
+    "part": {
+      "trunk": "Bagāžnieks"
+    },
+    "prompt": {
+      "accept": "Pieņemt",
+      "leave": "Iziet"
+    },
+    "state": {
+      "knockedOut": "Bezsamaņā"
+    },
+    "step": {
+      "twistWires": "Savīt vadus, lai iedarbinātu"
+    },
+    "tips": {
+      "tooltipsFooter": "Raksti /tooltips, lai ieslēgtu/izslēgtu šos ziņojumus"
+    },
+    "travel": {
+      "time": "Laiks"
+    },
+    "tweak": {
+      "done": "Gatavs"
+    },
+    "vehicle": {
+      "untieRope": "Atsiet virvi"
+    },
+    "weapon": {
+      "putAway": "Noglabāt",
+      "reload": "Pārlādēt"
+    },
+    "weld": {
+      "attachBlocksDoor": "Tas aizsprostotu durvis",
+      "attachClash": "Tas saskartos ar citu aizsargbarjeru",
+      "attachDoorOnly": "Durvis var uzlikt tikai piekabes durvju vietā",
+      "attachMiss": "Mērķē uz piekabi",
+      "attachNotMetal": "Sametināt var tikai metāla aizsargbarjeras"
+    }
+  },
+  "crafting": {
+    "category": {
+      "all": "Visas",
+      "combine": "Apvienošana",
+      "cooking": "Gatavošana",
+      "gathering": "Vākšana",
+      "machines": "Iekārtas",
+      "workbench": "Darbgalds"
+    },
+    "craft": {
+      "needWorkbench": "Lai tos apvienotu, tev vajag darbgaldu"
+    },
+    "note": {
+      "takeDownAgain": "Var atkal demontēt, izmantojot: %s."
+    },
+    "progress": {
+      "constructing": "Būvēju: %s",
+      "crafting": "Izgatavoju: %s",
+      "deconstructing": "Demontēju: %s"
+    },
+    "step": {
+      "antennaMast": "Novieto to ne tālāk kā 6 metrus no Radioiekārtas, un tā sniegsies vēl pusi tālāk.",
+      "benchCombine": "Vai ieliec Darbgaldā tikai augstāk minētos priekšmetus un, ar %s rokā, turi pie tā [F] apmēram %d sekundes; rezultāts paliek uz galda.",
+      "benchF": "Nostājies pie Darbgalda un turi [F] apmēram %d sekundes.",
+      "combine": "Paņem rokā %s, tad inventārā uz %s izvēlies 'Apvienot'.",
+      "drop": "Nomet zemē augstāk minētos priekšmetus cieši kopā.",
+      "fillBench": "Ieliec Darbgaldā tikai augstāk minētos priekšmetus.",
+      "findBench": "Atrodi Darbgaldu vai uzbūvē to (skat. Būvniecība).",
+      "hold": "Turi rokā: %s.",
+      "holdF": "Nostājies blakus tiem un turi [F] apmēram %d sekundes.",
+      "lockCodeFirst": "Slēdzenei jābūt atvērtai. Vispirms iestati tai kodu, ko atcerēsies: slēdzene ar ķēdi aizslēdz motociklu vai citu transportlīdzekli bez durvīm, un to atver tikai šis kods.",
+      "lockKeyFirst": "Piekaramajai slēdzenei vispirms vajag atslēgu. Slēdzene ar ķēdi aizslēdz motociklu vai citu transportlīdzekli bez durvīm, un to atver piekaramās slēdzenes atslēga.",
+      "padlockKey": "Piekaramajai slēdzenei – jauna slēdzene, tev – tās atslēga, inventārā vai uz Darbgalda. Komplekts paliek; vecā atslēga vairs neder.",
+      "radioSet": "Darbojas no uzpildīta Ģeneratora 8 metru attālumā vai ēkā ar ieslēgtu elektrību. Divvirzienu, tā sniedzas tālāk par jebkuru līdzi nesamu rāciju; Apraides režīmā tava balss un radio ziņas nonāk pie visiem, kas uz to noskaņojušies."
+    },
+    "window": {
+      "hint": "Noklikšķini uz priekšmeta ar savu recepti, lai redzētu, kā to izgatavot.",
+      "kept": "paliek",
+      "missingCount": "Tev trūkst %d no %d.",
+      "need": "Tev vajag:",
+      "none": "Neviena recepte neatbilst.",
+      "place": "vieta",
+      "ready": "Tev ir viss nepieciešamais.",
+      "search": "Meklēt:",
+      "steps": "Kā to izgatavot:",
+      "title": "Receptes",
+      "tool": "rīks"
+    }
+  },
+  "dumpsters": {
+    "dumpster": {
+      "title": "Atkritumu konteiners"
+    }
+  },
+  "explosives": {
+    "bomb": {
+      "armed": "Aktivizēts",
+      "arming": "Aktivizē...",
+      "disarmed": "Sprāgstviela deaktivizēta"
+    },
+    "radio": {
+      "phonesSynced": " >  Mobilie tālruņi sinhronizēti, izmanto tālruni, lai uzspridzinātu.",
+      "triggered": "Attālinātā sprāgstviela aktivizēta"
+    }
+  },
+  "hud": {
+    "action": {
+      "activateDoor": "Aktivizēt durvis",
+      "activateGate": "Aktivizēt vārtus",
+      "attachHere": "Piestiprināt šeit",
+      "attachTrailer": "Piestiprināt pie piekabes",
+      "castLine": "Iemest makšķeri",
+      "changeGogglesBattery": "Nomainīt briļļu akumulatoru",
+      "chooseAction": "Izvēlies darbību",
+      "climbDownLadder": "Kāpt lejā pa kāpnēm",
+      "climbLadder": "Kāpt pa kāpnēm",
+      "climbUpLadder": "Kāpt augšā pa kāpnēm",
+      "closeDoor": "Aizvērt durvis",
+      "closeTrunk": "Aizvērt bagāžnieku",
+      "cook": "Gatavot",
+      "deconstruct": "Demontēt",
+      "doorLocked": "Durvis aizslēgtas",
+      "drink": "Dzert",
+      "dropItem": "Nomest priekšmetu",
+      "eat": "Ēst",
+      "enter": "Ieiet",
+      "fitFilter": "Ielikt filtru",
+      "flashlightOff": "Izslēgt lukturi",
+      "flashlightOn": "Ieslēgt lukturi",
+      "giveItem": "Iedot priekšmetu",
+      "goInside": "Ieiet iekšā",
+      "gogglesOff": "Izslēgt brilles",
+      "gogglesOn": "Ieslēgt brilles",
+      "grabZipline": "Satvert trosi",
+      "grindPanelOff": "Nogriezt paneli",
+      "herpDerp": "Herp-a-derp",
+      "hitchTrailer": "Pieslēgt piekabi",
+      "holdGogglesOff": "(Turi) Izslēgt brilles",
+      "holdGogglesOn": "(Turi) Ieslēgt brilles",
+      "holdLabel": "(Turi) %s",
+      "holdMachineMenu": "(Turi) Iekārtas izvēlne",
+      "holdOpenRadio": "(Turi) Atvērt radio",
+      "holdPickUp": "(Turi) Pacelt",
+      "holdPickUpWelder": "(Turi) Pacelt metināšanas aparātu",
+      "holdRefuel": "(Turi) Uzpildīt degvielu",
+      "hookUpWelder": "Pieslēgt metināšanas aparātam",
+      "installBodyPart": "Uzstādīt virsbūves detaļu",
+      "letGo": "Atlaist",
+      "locatePhone": "Atrast telefonu",
+      "open": "Atvērt",
+      "openDoor": "Atvērt durvis",
+      "openGlovebox": "Atvērt cimdu nodalījumu",
+      "openInventory": "Atvērt inventāru",
+      "openRadio": "Atvērt radio",
+      "openSatchel": "Atvērt somu",
+      "openTrunk": "Atvērt bagāžnieku",
+      "placeShield": "Novietot vairogu",
+      "putTorchBack": "Nolikt degli atpakaļ",
+      "readNote": "Izlasīt zīmīti",
+      "removeBag": "Noņemt somu",
+      "removeHandcuffs": "Noņemt rokudzelžus",
+      "takePills": "Iedzert tabletes",
+      "tapHandbrake": "(Piesitiens) Rokas bremze",
+      "toggleEngine": "Ieslēgt/izslēgt motoru",
+      "toggleLights": "Ieslēgt/izslēgt gaismas",
+      "toggleLocks": "Aizslēgt/atslēgt",
+      "unhitchTrailer": "Atvienot piekabi",
+      "unhookWelder": "Atvienot no metināšanas aparāta",
+      "useLift": "Izmantot liftu",
+      "wearArmour": "Uzvilkt bruņuvesti",
+      "wearClothes": "Uzvilkt apģērbu",
+      "wearGoggles": "Uzlikt brilles",
+      "weldPanel": "Sametināt paneli"
+    },
+    "bay": {
+      "closeBonnet": "Aizvērt motora pārsegu",
+      "closeEngineCover": "Aizvērt dzinēja pārsegu",
+      "engineActions": "Dzinēja darbības",
+      "fitBattery": "Ielikt akumulatoru",
+      "fitStarter": "Ielikt starteri",
+      "footerHelp": "Peles ritenis: izvēlēties    Klikšķis: apstiprināt    Escape: aizvērt",
+      "holdEngineMenu": "(Turi) Motora izvēlne",
+      "openBonnet": "Atvērt motora pārsegu",
+      "openEngineCover": "Atvērt dzinēja pārsegu"
+    },
+    "lock": {
+      "enterCombination": "Ievadīt kombināciju",
+      "forceLock": "Uzlauzt slēdzeni",
+      "forceTrunkLock": "Uzlauzt bagāžnieka slēdzeni",
+      "holdCutKey": "(Turēt) Izgatavot atslēgu",
+      "holdFitCombination": "(Turi) Uzlikt kombinācijas slēdzeni",
+      "holdTurnBarrel": "(Turēt) Pagriezt cilindru",
+      "pickLock": "Atmūķēt slēdzeni",
+      "pickTrunkLock": "Atmūķēt bagāžnieka slēdzeni"
+    },
+    "part": {
+      "frontBumper": "Priekšējais bamperis",
+      "holdRemove": "(Turi) Noņemt: %s",
+      "holdTighten": "(Turi) Pievilkt: %s",
+      "hood": "Motora pārsegs",
+      "leftDoor": "Kreisās durvis",
+      "rearBumper": "Aizmugurējais bamperis",
+      "rearLeftDoor": "Aizmugurējās kreisās durvis",
+      "rearRightDoor": "Aizmugurējās labās durvis",
+      "rightDoor": "Labās durvis",
+      "tailgate": "Bagāžnieka vāks"
+    },
+    "progress": {
+      "casting": "Iemet makšķeri"
+    },
+    "skill": {
+      "endurance": "Izturība",
+      "fishing": "Zvejošana",
+      "forestry": "Mežsaimniecība",
+      "hotwiring": "Saslēgšana bez atslēgas",
+      "lockpicking": "Slēdzeņu atmūķēšana",
+      "medical": "Medicīna",
+      "poisonResistance": "Izturība pret indi",
+      "repair": "Remonts",
+      "strength": "Spēks"
+    },
+    "status": {
+      "bleeding": "Asiņošana",
+      "breath": "Elpa",
+      "breathingGas": "Ieelpo gāzi",
+      "food": "Ēdiens",
+      "health": "Veselība",
+      "poison": "Inde",
+      "protection": "Aizsardzība",
+      "vest": "Veste",
+      "water": "Ūdens"
+    },
+    "vehicle": {
+      "holdFitTowBar": "(Turi) Uzstādīt sakabes āķi",
+      "holdHotwireOrForce": "(Turēt) Saslēgt vadus vai uzlauzt",
+      "holdPickIgnition": "(Turēt) Atmūķēt aizdedzi",
+      "holdTwistOrRewire": "(Turēt) Savīt vai salikt vadus atpakaļ",
+      "holdTwistWires": "(Turēt) Savīt vadus",
+      "hotwiredTip": "Saslēgts bez atslēgas: turi Y, lai savītu vadus",
+      "needsScrewdriver": "Vajag Skrūvgriezi",
+      "tieRopeHere": "Piesiet virvi šeit",
+      "tieRopeToTowBar": "Piesiet virvi pie sakabes āķa"
+    },
+    "voice": {
+      "channelGlobal": "Globālais",
+      "channelLocal": "Vietējais",
+      "nameYou": "%s (tu)",
+      "nobodyHears": "Neviens tevi nedzird [%s]",
+      "talking": "Runā [%s]",
+      "talkingListeners": "Runā [%s] - tevi dzird %d",
+      "talkingOneListener": "Runā [%s] - tevi dzird 1"
+    },
+    "weapon": {
+      "drawWeapon": "Izvilkt ieroci",
+      "holdUnload": "(Turi) Izlādēt",
+      "holsterWeapon": "Paslēpt ieroci"
+    }
+  },
+  "item": {
+    "AK47Rifle": {
+      "name": "AK-47",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "Accelerometer": {
+      "name": "Akselerometrs",
+      "tip": "Izmanto izgatavošanai"
+    },
+    "AdvancedKeypad": {
+      "name": "Uzlabotais kodu panelis",
+      "tip": "Nospied [F] ar šo rokā pie uzbūvētas aizsargbarjeras aizmugures, kurā uzstādīts Motors, lai to pārvērstu par durvīm ar kodu"
+    },
+    "AmbulanceFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "AmbulanceFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "AmbulanceHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "AmbulanceHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "AmbulanceLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "AmbulanceLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "AmbulanceRearLeftDoorBad": {
+      "name": "%s aizmugurējās kreisās durvis (bojātas)"
+    },
+    "AmbulanceRearLeftDoorGood": {
+      "name": "%s aizmugurējās kreisās durvis (labas)"
+    },
+    "AmbulanceRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "AmbulanceRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "AmbulanceRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "AmbulanceRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "Ammo308": {
+      "kind": "FMJ",
+      "name": ".308 patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "Ammo357": {
+      "kind": "FMJ",
+      "name": ".357 patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "Ammo357Tracer": {
+      "kind": "Trasējošās",
+      "name": ".357 patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "Ammo50": {
+      "kind": "Action Express",
+      "name": ".50 patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "Ammo50BMG": {
+      "kind": "BMG",
+      "name": ".50 patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "Ammo556": {
+      "kind": "FMJ",
+      "name": "5.56 patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "Ammo556HP": {
+      "kind": "Dobumlode",
+      "name": "5.56 patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "Ammo556Tracer": {
+      "kind": "Trasējošās",
+      "name": "5.56 patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "Ammo762": {
+      "kind": "FMJ",
+      "name": "7.62 patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "Ammo9mm": {
+      "kind": "Dobumlode",
+      "name": "9mm patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "Ammo9mmFMJ": {
+      "kind": "FMJ",
+      "name": "9mm patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "AmmoBuck": {
+      "kind": "Nr. 1",
+      "name": "Bises patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "AmmoFlechette": {
+      "kind": "Flechette",
+      "name": "Bises patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "AmmoHomeBuck": {
+      "kind": "Improvizēts",
+      "name": "Bises patronas",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "AmmoRocket": {
+      "kind": "RPG",
+      "name": "Raķetes",
+      "tip": "Nospied [F] pie šī priekšmeta, turot rokā ieroci vai citu munīcijas kārbu, lai pārliktu munīciju"
+    },
+    "AntennaMast": {
+      "name": "Antenas masts",
+      "tip": "Novieto to ne tālāk kā 6 m no Radioiekārtas, un tā sniegsies vēl pusi tālāk"
+    },
+    "AntiSepBandage": {
+      "name": "Antiseptisks pārsējs",
+      "tip": "Izmanto, ja asiņo, – tas neinficēs ievainojumu"
+    },
+    "AppleJuice": {
+      "name": "Ābolu sula",
+      "tip": "Turi [F], lai iedzertu"
+    },
+    "Armour": {
+      "name": "Bruņas",
+      "tip": "Nospied [F], lai uzvilktu aizsardzībai"
+    },
+    "AutoInjec": {
+      "name": "Injektors",
+      "tip": "Dažādi injektori iedarbojas dažādi: daži labi, daži slikti, esi uzmanīgs!"
+    },
+    "Backpack": {
+      "name": "Mugursoma",
+      "tip": "Nospied [Y], lai uzvilktu somu, un nospied [N] ar tukšām rokām, lai to noņemtu"
+    },
+    "Banana": {
+      "name": "Banāns",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "Bandage": {
+      "name": "Netīrs pārsējs",
+      "tip": "Ar šo vari pārsiet ievainojumus un apturēt asiņošanu sev vai citiem spēlētājiem"
+    },
+    "BandanaBl": {
+      "name": "Bandana",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "BandanaGr": {
+      "name": "Bandana",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "BandanaPat": {
+      "name": "Bandana",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "BandanaWh": {
+      "name": "Bandana",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "Barbecue": {
+      "name": "Grils",
+      "tip": "Ēdiena gatavošanai: stāvi tuvumā ar ēdienu rokā un nospied [F], lai to uzliktu; gatavošanai vajag degvielu un šķiltavas"
+    },
+    "BarracksFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "BarracksFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "BarracksHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "BarracksHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "BarracksLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "BarracksLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "BarracksRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "BarracksRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "BarracksRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "BarracksRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "Barstool": {
+      "name": "Bāra krēsls",
+      "tip": "Mēbele: nospied [F] ar priekšmetu rokā, lai to uzliktu virsū, un ar tukšām rokām, lai to paņemtu atpakaļ"
+    },
+    "Bat": {
+      "name": "Beisbola nūja",
+      "tip": "Šis ir truls tuvcīņas ierocis, ar to var spēlētājus notriekt bezsamaņā"
+    },
+    "Baton": {
+      "name": "Steks",
+      "tip": "Šis ir truls tuvcīņas ierocis, ar to var spēlētājus notriekt bezsamaņā"
+    },
+    "Battery": {
+      "name": "Auto akumulators",
+      "tip": "Auto akumulators: nospied [E] pie transportlīdzekļa atvērta motora pārsega, lai to ievietotu, tad pievelc ar Terkšķatslēgu. Izmanto arī izgatavošanai un dažās mīklās"
+    },
+    "Beanie": {
+      "name": "Adīta cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "BeefJerky": {
+      "name": "Žāvēta liellopa gaļa"
+    },
+    "BfInjectionFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "BfInjectionFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "BfInjectionRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "BfInjectionRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "BigCrate": {
+      "name": "Liela lāde",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "BigSword": {
+      "name": "Velnišķīgi liels zobens",
+      "tip": "Šis nav paredzēts augļu griešanai"
+    },
+    "BinBag": {
+      "name": "Atkritumu maiss",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "BlistaFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "BlistaFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "BlistaHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "BlistaHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "BlistaLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "BlistaLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "BlistaRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "BlistaRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "BlistaRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "BlistaRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "BlistaTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "BlistaTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "BloodringFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "BloodringFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "BloodringHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "BloodringHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "BloodringRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "BloodringRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "BloodringTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "BloodringTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "BoaterHat": {
+      "name": "Salmu platmale",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "BobcatFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "BobcatFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "BobcatHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "BobcatHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "BobcatLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "BobcatLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "BobcatRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "BobcatRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "BobcatRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "BobcatRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "BobcatTailgateBad": {
+      "name": "%s kravas kastes vāks (bojāts)"
+    },
+    "BobcatTailgateGood": {
+      "name": "%s kravas kastes vāks (labs)"
+    },
+    "Boombox": {
+      "name": "Magnetola",
+      "tip": "Skaļi atskaņo radiostacijas visiem tuvumā. Tā tikai uztver. Vajag Instrumentu akumulatoru: nospied R vai raksti /radio"
+    },
+    "Boot": {
+      "name": "Zābaks",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "Bottle": {
+      "name": "Pudele",
+      "tip": "Izdzer, lai remdētu izsalkumu"
+    },
+    "BowlerHat": {
+      "name": "Katliņa cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "BoxingGloves": {
+      "name": "Boksa cimdi",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "BoxvilleFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "BoxvilleFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "BoxvilleHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "BoxvilleHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "BoxvilleLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "BoxvilleLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "BoxvilleRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "BoxvilleRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "BoxvilleRearLeftDoorBad": {
+      "name": "%s aizmugurējās kreisās durvis (bojātas)"
+    },
+    "BoxvilleRearLeftDoorGood": {
+      "name": "%s aizmugurējās kreisās durvis (labas)"
+    },
+    "BoxvilleRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "BoxvilleRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "BoxvilleRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "BoxvilleRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "Bread": {
+      "name": "Maize",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "BreadLoaf": {
+      "name": "Maizes klaips",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "Briquettes": {
+      "name": "Briketes",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "Broom": {
+      "name": "Slota",
+      "tip": "Šis ir tuvcīņas ierocis"
+    },
+    "Bucket": {
+      "name": "Spainis",
+      "tip": "Izmanto izgatavošanai"
+    },
+    "BucketHat": {
+      "name": "Zvejnieka cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "Burger": {
+      "name": "Burgers",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "BurgerBag": {
+      "name": "Burgers",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "BurgerBox": {
+      "name": "Burgers",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "BurgerHat": {
+      "name": "Burgera cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "BurntLog": {
+      "name": "Apdegusi pagale",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "CakeSlice": {
+      "name": "Kūkas gabaliņš",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "Camera": {
+      "name": "Fotoaparāts",
+      "tip": "Noder izlūkošanai: ļauj stipri pietuvināt tālus objektus"
+    },
+    "Campfire": {
+      "name": "Ugunskurs",
+      "tip": "Turi rokā ēdienu un nospied [F] pie ugunskura, lai liktu to gatavoties; nospied [F] ar tukšām rokām, lai to noņemtu. Izgatavo no 3 Malkas pagalēm ar Šķiltavām, un tas uzreiz deg"
+    },
+    "CanDrink": {
+      "name": "Skārdene",
+      "tip": "Izdzer, lai remdētu izsalkumu"
+    },
+    "Cane": {
+      "name": "Spieķis",
+      "tip": "Šis ir tuvcīņas ierocis"
+    },
+    "Canister": {
+      "name": "Gāzes balons",
+      "tip": "Gāze metināšanai: noliec to ne tālāk par 2,5 m no Metināšanas aparāta un nospied [F], lai to pieslēgtu. Izmanto arī iekārtas vai Teritorijas staba izgatavošanai"
+    },
+    "Capsule": {
+      "name": "Kapsula",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "CaptainsCap": {
+      "name": "Kapteiņa cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "CardboardBox": {
+      "name": "Kartona kaste",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "Carton": {
+      "name": "Pakete",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "Cereal1": {
+      "name": "Pārslas",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "Cereal2": {
+      "name": "Pārslas",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "Chain": {
+      "name": "Ķēde",
+      "tip": "Apvieno to ar Piekaramo slēdzeni, kurai ir atslēga, lai izgatavotu Slēdzeni ar ķēdi. Lūžņu iekārta to pārstrādā Metāllūžņos"
+    },
+    "Chainsaw": {
+      "name": "Motorzāģis",
+      "tip": "Nospied [F] pie Benzīna kannas uz zemes, lai to uzpildītu; turi [F] pie koka, lai to nozāģētu un iegūtu Malkas pagales"
+    },
+    "Champagne": {
+      "name": "Šampanietis",
+      "tip": "Turi [F], lai iedzertu"
+    },
+    "CheesyPuffs": {
+      "name": "Siera bumbiņas"
+    },
+    "Clothes": {
+      "name": "Apģērbs",
+      "tip": "Nospied [F], lai uzvilktu"
+    },
+    "CloverFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "CloverFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "CloverHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "CloverHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "CloverLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "CloverLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "CloverRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "CloverRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "CloverRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "CloverRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "CloverTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "CloverTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "CodePart": {
+      "name": "Kods",
+      "tip": "Mīklas priekšmets, skaitlis blakus priekšmeta nosaukumam ir daļa no 4 ciparu koda, ar ko kaut kur atvērt durvis"
+    },
+    "ComboLockChain": {
+      "name": "Kombinācijas slēdzene ar ķēdi",
+      "tip": "Nospied [F] pie velosipēda vai cita transportlīdzekļa bez durvīm vadītāja puses, lai to aizslēgtu. To atver slēdzenes kods, un tā atkal aizslēdzas, kad braucējs nokāpj"
+    },
+    "ComboPadlock": {
+      "name": "Kombinācijas slēdzene",
+      "tip": "Izmanto to, lai grieztu ripas: iespied loku, lai to aizslēgtu, un sagriez ripas, lai paslēptu kodu. Ar pareizo kodu tā atkal atveras. Ar Ķēdi no tās iznāk Kombinācijas slēdzene ar ķēdi"
+    },
+    "CometFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "CometFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "CometHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "CometHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "CometLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "CometLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "CometRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "CometRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "CometRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "CometRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "CometTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "CometTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "Computer": {
+      "name": "Dators",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma, bet Lūžņu iekārta to pārstrādā Metāllūžņos"
+    },
+    "ControlBox": {
+      "name": "Vadības kārba",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma, bet Lūžņu iekārta to pārstrādā Metāllūžņos"
+    },
+    "Cookies": {
+      "name": "Šokolādes cepumi"
+    },
+    "CorPanel": {
+      "name": "Gofrēts skārds",
+      "tip": "Noliec to, tad nospied [F] pie tā ar Āmuru un izvēlies būvēt to stāvus (siena) vai guļus (grīda)"
+    },
+    "CowboyHat": {
+      "name": "Kovboja cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "CrateDoor": {
+      "name": "Lādes durvis",
+      "tip": "Noliec to, tad nospied [F] pie tā ar Āmuru un izvēlies būvēt to stāvus (siena) vai guļus (grīda)"
+    },
+    "Cross": {
+      "name": "Krusts",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "Crowbar": {
+      "name": "Lauznis",
+      "tip": "Ar to vari nojaukt aizsargbarjeras no aizmugures, izjaukt izgatavotas konstrukcijas, uzlauzt parastās transportlīdzekļu slēdzenes un atplēst nesametinātus paneļus no piekabes"
+    },
+    "Cupboard": {
+      "name": "Skapis",
+      "tip": "Mēbele: nospied [F] ar priekšmetu rokā, lai to ieliktu iekšā, un ar tukšām rokām, lai to paņemtu atpakaļ"
+    },
+    "DataInterface": {
+      "name": "Datu saskarne",
+      "tip": "Izmanto izgatavošanai"
+    },
+    "Daypack": {
+      "name": "Dienas mugursoma",
+      "tip": "Nospied [Y], lai uzvilktu somu, un nospied [N] ar tukšām rokām, lai to noņemtu"
+    },
+    "DeadLeg": {
+      "name": "Kāja",
+      "tip": "Garda cilvēka kāja..."
+    },
+    "DesertEagle": {
+      "name": "Desert Eagle",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "Desk": {
+      "name": "Rakstāmgalds",
+      "tip": "Mēbele: nospied [F] ar priekšmetu rokā, lai to uzliktu virsū, un ar tukšām rokām, lai to paņemtu atpakaļ"
+    },
+    "Detergent": {
+      "name": "Mazgāšanas līdzeklis",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "Detonator": {
+      "name": "Detonators",
+      "tip": "Šis priekšmets ir nederīgs, ignorē to"
+    },
+    "DevilMask": {
+      "name": "Velna maska",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "Dft30FrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "Dft30FrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "Dft30LeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "Dft30LeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "Dft30RightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "Dft30RightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "Dice": {
+      "name": "Kauliņi",
+      "tip": "Nomet kauliņu, lai to izmestu!"
+    },
+    "Dildo1": {
+      "name": "Dildo",
+      "tip": "Noder gan baudai, gan spīdzināšanai"
+    },
+    "Dildo2": {
+      "name": "Dildo",
+      "tip": "Noder gan baudai, gan spīdzināšanai"
+    },
+    "Dildo3": {
+      "name": "Dildo",
+      "tip": "Noder gan baudai, gan spīdzināšanai"
+    },
+    "Dildo4": {
+      "name": "Dildo",
+      "tip": "Noder gan baudai, gan spīdzināšanai"
+    },
+    "DoctorBag": {
+      "name": "Ārsta soma",
+      "tip": "Ar šo vari palēnināt asiņošanu, atjaunot asinis un sadziedēt ievainojumus sev vai citiem"
+    },
+    "DogsBreath": {
+      "name": "Suņa elpa",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "Door": {
+      "name": "Metāla durvis",
+      "tip": "Noliec to, tad nospied [F] pie tā ar Āmuru un izvēlies būvēt to stāvus (siena) vai guļus (grīda)"
+    },
+    "Doormat": {
+      "name": "Kājslauķis",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "DuneFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "DuneFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "DuneLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "DuneLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "DuneRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "DuneRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "DuneRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "DuneRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "DustMask": {
+      "name": "Putekļu maska"
+    },
+    "Dynamite": {
+      "name": "Dinamīts",
+      "tip": "Nospied [F], lai aizdedzinātu degli un nomestu to, tas uzsprāgst pēc 5 sekundēm; no trim stieņiem ar Skrūvgriezi Darbgaldā izgatavo vienu TNT"
+    },
+    "EasterEgg": {
+      "name": "Lieldienu ola",
+      "tip": "Šim pagaidām nav pielietojuma"
+    },
+    "EgoChaser": {
+      "name": "EgoChaser batoniņš"
+    },
+    "EmpPhoneBomb": {
+      "name": "Ar telefonu vadāms EMP",
+      "tip": "Apvieno to ar Mobilo tālruni inventārā, lai tos sinhronizētu, nospied [F], lai to novietotu, tad nospied [F] ar tālruni rokā, lai uzspridzinātu"
+    },
+    "EmpProxMine": {
+      "name": "EMP ar tuvuma sensoru",
+      "tip": "Nospied [F], lai noliktu un aktivizētu to uz zemes; pēc 5 sekundēm tā uzsprāgst, tiklīdz kāds pienāk tuvāk par 6 m"
+    },
+    "EmpTimebomb": {
+      "name": "EMP ar taimeri",
+      "tip": "EMP, kas izsit no samaņas tuvumā esošos spēlētājus un apstādina transportlīdzekļus; uzsprāgst pēc 5 sekundēm, nospied [F], lai to aktivizētu"
+    },
+    "EmpTripMine": {
+      "name": "EMP ar stieples slazdu",
+      "tip": "Nospied [F], lai noliktu un aktivizētu to uz zemes; tā uzsprāgst, kad kāds mēģina to pacelt"
+    },
+    "EnforcerFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "EnforcerFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "EnforcerHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "EnforcerHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "EnforcerLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "EnforcerLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "EnforcerRearLeftDoorBad": {
+      "name": "%s aizmugurējās kreisās durvis (bojātas)"
+    },
+    "EnforcerRearLeftDoorGood": {
+      "name": "%s aizmugurējās kreisās durvis (labas)"
+    },
+    "EnforcerRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "EnforcerRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "EnforcerRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "EnforcerRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "Explosive": {
+      "name": "TNT",
+      "tip": "Izgatavo kopā ar dažādiem mehāniskiem priekšmetiem, lai iegūtu dažāda veida bumbas"
+    },
+    "ExtensionCord": {
+      "name": "Pagarinātājs"
+    },
+    "Extinguisher": {
+      "name": "Ugunsdzēšamais aparāts",
+      "tip": "Izmanto, lai uz laiku apžilbinātu un apturētu spēlētājus"
+    },
+    "FbiTruckFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "FbiTruckFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "FbiTruckHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "FbiTruckHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "FbiTruckLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "FbiTruckLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "FbiTruckRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "FbiTruckRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "FbiTruckRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "FbiTruckRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "FieldRadio": {
+      "name": "Lauka rācija",
+      "tip": "Divvirzienu rācija ar lielu darbības rādiusu, ap 3 km. Vajag Instrumentu akumulatoru: nospied R vai raksti /radio, lai to ieliktu un ieslēgtu rāciju"
+    },
+    "Filter": {
+      "name": "Filtrs"
+    },
+    "FireHelmet": {
+      "name": "Ugunsdzēsēja ķivere",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "FireLighter": {
+      "name": "Šķiltavas",
+      "tip": "Ar šo vari aizdedzināt grilus, ugunskurus un salūtus"
+    },
+    "FiretruckFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "FiretruckFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "FiretruckLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "FiretruckLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "FiretruckRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "FiretruckRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "FireworkBox": {
+      "name": "Salūts",
+      "tip": "Aizdedzini ar šķiltavām un vēro salūtu! Vai izgatavo no tā sprāgstvielas"
+    },
+    "FishRod": {
+      "name": "Makšķere",
+      "tip": "Turi [F], lai iemestu – jo ilgāk turi, jo tālāk aizlido aukla; tad gaidi, kad ķersies, un nospied [F] vēlreiz, lai izvilktu"
+    },
+    "FishyFingers": {
+      "name": "Zivju pirkstiņi",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "Flag": {
+      "name": "Karogs",
+      "tip": "Šim pagaidām nav pielietojuma"
+    },
+    "FlameHelm": {
+      "name": "Ķivere ar liesmām",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "Flamer": {
+      "name": "Liesmmetējs",
+      "tip": "Nospied [F] pie Benzīna kannas uz zemes, lai to uzpildītu; šaujot tas patērē benzīnu"
+    },
+    "Flare": {
+      "name": "Signālraķete",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "FlareGun": {
+      "name": "Signālraķešu pistole",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "Flashlight": {
+      "name": "Lukturis",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma, bet Lūžņu iekārta to pārstrādā Metāllūžņos"
+    },
+    "FlatbedFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "FlatbedFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "FlatbedHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "FlatbedHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "FlatbedLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "FlatbedLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "FlatbedRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "FlatbedRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "FlatbedRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "FlatbedRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "FloodLight": {
+      "name": "Prožektors"
+    },
+    "Flowers": {
+      "name": "Ziedi",
+      "tip": "Kā ierocis šis priekšmets ir pilnīgi bezjēdzīgs"
+    },
+    "Fluctuator": {
+      "name": "Fluktuatora bloks",
+      "tip": "Izmanto izgatavošanai"
+    },
+    "FluxCap": {
+      "name": "Plūsmas kondensators",
+      "tip": "Izmanto izgatavošanai"
+    },
+    "Fork": {
+      "name": "Dakšiņa",
+      "tip": "Šis ir tuvcīņas ierocis, un Lūžņu iekārta to pārstrādā Metāllūžņos"
+    },
+    "FruitCandy": {
+      "name": "Augļu konfektes"
+    },
+    "FruitCrate": {
+      "name": "Augļu kaste",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "FryingPan": {
+      "name": "Panna",
+      "tip": "1940. gadu mājsaimnieces klasiskais ierocis"
+    },
+    "Fusebox": {
+      "name": "Drošinātāju kārba",
+      "tip": "Izmanto izgatavošanai un dažās mīklās"
+    },
+    "GarageDoor": {
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "GardenerHat": {
+      "name": "Dārznieka cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "GasBottle": {
+      "name": "Gāzes baloniņš",
+      "tip": "Propāna balons ar nedaudz gāzes: nospied [F] pie piekabes A-rāmja, lai to piestiprinātu (ar tukšām rokām to var noņemt), vai noliec to ne tālāk par 2,5 m no Metināšanas aparāta un nospied [F], lai pieslēgtu to metināšanai"
+    },
+    "GasCan": {
+      "name": "Benzīna kanna",
+      "tip": "Ar to uzpildi transportlīdzekļus: stāvi priekšā vai sānos un nospied [F], līdz 10 L vienā reizē; pašu kannu uzpildi degvielas sūknī ar [F]"
+    },
+    "GasMask": {
+      "name": "Gāzes maska",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "GearBox": {
+      "name": "Pārnesumkārba",
+      "tip": "Nospied [F], lai to atvērtu un glabātu priekšmetus iekšā"
+    },
+    "Generator": {
+      "name": "Ģenerators",
+      "tip": "Turi [F] ar Benzīna kannu rokā, lai to uzpildītu; no tā darbojas Metināšanas aparāts 8 m rādiusā"
+    },
+    "GolfCap": {
+      "name": "Golfa cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "GolfClub": {
+      "name": "Golfa nūja",
+      "tip": "Šis ir truls tuvcīņas ierocis, ar to var spēlētājus notriekt bezsamaņā"
+    },
+    "GreenGloop": {
+      "name": "Nezināms",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "Grenade": {
+      "name": "Granāta",
+      "tip": "Metams ierocis, kas uzsprāgst, radot spēcīgu triecienu un izsitot no samaņas"
+    },
+    "GrindDisc": {
+      "name": "Slīpripa",
+      "tip": "Rezerves Slīpripa Leņķa slīpmašīnai, katra griešanas reize to nedaudz nodeldē"
+    },
+    "Grinder": {
+      "name": "Leņķa slīpmašīna",
+      "tip": "Nospied [F] pie sametinātas aizsargbarjeras, lai to nogrieztu no transportlīdzekļa, un stāvi uz vietas; katra reize iztērē vienu Instrumentu akumulatora lādiņu un nodeldē Slīpripu, kam jābūt kabatās vai somā"
+    },
+    "GrnApple": {
+      "name": "Zaļais ābols",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "GunCase": {
+      "name": "Ieroču futrālis",
+      "tip": "Mēbele: nospied [F] ar priekšmetu rokā, lai to ieliktu iekšā, un ar tukšām rokām, lai to paņemtu atpakaļ"
+    },
+    "Gyroscope": {
+      "name": "Žiroskopa bloks",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "HackDevice": {
+      "name": "Uzlaušanas saskarne",
+      "tip": "Izmanto kodu paneļu uzlaušanai un durvju atvēršanai (neder spēlētāju būvētām durvīm)"
+    },
+    "HalfRespirator": {
+      "name": "Pusmaskas respirators"
+    },
+    "Ham": {
+      "name": "Šķiņķis",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "Hammer": {
+      "name": "Āmurs",
+      "tip": "Salabo nedaudz bojāta transportlīdzekļa motoru: stāvi priekšā un nospied [E]. Vispirms atver motora pārsegu, ja tāds ir."
+    },
+    "HandCuffs": {
+      "name": "Rokudzelži",
+      "tip": "Turi [F] pie spēlētāja, lai uzliktu viņam rokudzelžus"
+    },
+    "HardDrive": {
+      "name": "Cietais disks",
+      "tip": "Izmanto izgatavošanai un dažās mīklās"
+    },
+    "Headlight": {
+      "name": "Priekšējais lukturis",
+      "tip": "Izmanto, lai salabotu transportlīdzekļa lukturus, stāvot priekšā un nospiežot [F]"
+    },
+    "HeartShapedBox": {
+      "name": "Sirds formas kārba",
+      "tip": "Uzdāvini kādam īpašam!"
+    },
+    "Heatseeker": {
+      "name": "Mērķmeklējošais raķešmetējs",
+      "tip": "Nospied [F] pie munīcijas kārbas uz zemes, lai to ielādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "HelmArmy": {
+      "name": "Armijas ķivere",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "HerpDerp": {
+      "name": "Derpifikācijas bloks",
+      "tip": "Nospied [F], lai muļķotos"
+    },
+    "HockeyMask": {
+      "name": "Hokeja maska",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "Holdall": {
+      "name": "Ceļasoma",
+      "tip": "Nospied [F], lai to atvērtu un glabātu priekšmetus iekšā"
+    },
+    "HotDog": {
+      "name": "Hotdogs",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "HuntleyFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "HuntleyFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "HuntleyHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "HuntleyHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "HuntleyLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "HuntleyLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "HuntleyRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "HuntleyRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "HuntleyRearLeftDoorBad": {
+      "name": "%s aizmugurējās kreisās durvis (bojātas)"
+    },
+    "HuntleyRearLeftDoorGood": {
+      "name": "%s aizmugurējās kreisās durvis (labas)"
+    },
+    "HuntleyRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "HuntleyRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "HuntleyRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "HuntleyRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "HuntleyTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "HuntleyTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "IceCream": {
+      "name": "Saldējums",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "IceCreamBars": {
+      "name": "Saldējuma batoniņi",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "IedBomb": {
+      "name": "IED",
+      "tip": "Izgatavo kopā ar dažādiem mehāniskiem priekšmetiem, lai iegūtu dažāda veida bumbas"
+    },
+    "IedPhoneBomb": {
+      "name": "Ar telefonu vadāms IED",
+      "tip": "Apvieno to ar Mobilo tālruni inventārā, lai tos sinhronizētu, nospied [F], lai to novietotu, tad nospied [F] ar tālruni rokā, lai uzspridzinātu"
+    },
+    "IedProxMine": {
+      "name": "IED ar tuvuma sensoru",
+      "tip": "Nospied [F], lai noliktu un aktivizētu to uz zemes; pēc 5 sekundēm tā uzsprāgst, tiklīdz kāds pienāk tuvāk par 6 m"
+    },
+    "IedTimebomb": {
+      "name": "IED ar taimeri",
+      "tip": "Sprāgstviela ar 5 sekunžu taimeri, nospied [F], lai to aktivizētu"
+    },
+    "IedTripMine": {
+      "name": "IED ar stieples slazdu",
+      "tip": "Nospied [F], lai noliktu un aktivizētu to uz zemes; tā uzsprāgst, kad kāds mēģina to pacelt"
+    },
+    "InsulDoor": {
+      "name": "Izolēta ieeja",
+      "tip": "Noliec to, tad nospied [F] pie tā ar Āmuru un izvēlies būvēt to stāvus (siena) vai guļus (grīda)"
+    },
+    "InsulPanel": {
+      "name": "Izolēts panelis",
+      "tip": "Noliec to, tad nospied [F] pie tā ar Āmuru un izvēlies būvēt to stāvus (siena) vai guļus (grīda)"
+    },
+    "IoUnit": {
+      "name": "I/O bloks",
+      "tip": "Izmanto izgatavošanai"
+    },
+    "JourneyFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "JourneyFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "JourneyHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "JourneyHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "JourneyLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "JourneyLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "JourneyRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "JourneyRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "JourneyRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "JourneyRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "JourneyRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "JourneyRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "Ketchup": {
+      "name": "Kečups",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "Key": {
+      "name": "Atslēga",
+      "tip": "Nospied [F] pie tā transportlīdzekļa vadītāja puses, kuram atslēga izgriezta, vai pie velosipēda, ko aizslēdz tās piekaramā slēdzene, lai to aizslēgtu vai atslēgtu. Darbgaldā kopā ar Motoru no tās izgatavo Atslēdznieka komplektu"
+    },
+    "Keycard": {
+      "name": "Piekļuves karte",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "Keypad": {
+      "name": "Kodu panelis",
+      "tip": "Nospied [F] ar šo rokā pie uzbūvētas aizsargbarjeras aizmugures, kurā uzstādīts Motors, lai to pārvērstu par durvīm ar kodu"
+    },
+    "Knife": {
+      "name": "Kaujas nazis",
+      "tip": "Šis ir ass tuvcīņas ierocis, kas efektīvi izraisa stipru asiņošanu"
+    },
+    "Knife2": {
+      "name": "Virtuves nazis",
+      "tip": "Sadur kādu ar šo jau šodien!"
+    },
+    "Knife3": {
+      "name": "Nazis",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma, bet Lūžņu iekārta to pārstrādā Metāllūžņos"
+    },
+    "Knuckles": {
+      "name": "Kastete",
+      "tip": "Šis ir truls tuvcīņas ierocis, ar to var spēlētājus notriekt bezsamaņā"
+    },
+    "LargeBackpack": {
+      "name": "Liela mugursoma",
+      "tip": "Nospied [Y], lai uzvilktu somu, un nospied [N] ar tukšām rokām, lai to noņemtu"
+    },
+    "LargeBox": {
+      "name": "Liela kaste",
+      "tip": "Glabā tajā priekšmetus, lai tie saglabātos arī pēc servera restarta"
+    },
+    "LargeCarton": {
+      "name": "Liela kartona kaste",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "LargeFrame": {
+      "tip": "Noliec to, tad nospied [F] pie tā ar Āmuru un izvēlies būvēt to stāvus (siena) vai guļus (grīda)"
+    },
+    "LaserPoint": {
+      "name": "Lāzera rādītājs",
+      "tip": "Šim pagaidām nav pielietojuma"
+    },
+    "Lemon": {
+      "name": "Citrons",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "LenKnocksRifle": {
+      "name": "The Len-Knocks",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "LinerunnerFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "LinerunnerFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "LinerunnerHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "LinerunnerHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "LinerunnerLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "LinerunnerLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "LinerunnerRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "LinerunnerRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "Locator": {
+      "name": "Lokators",
+      "tip": "Nospied [F] pie mobilā tālruņa, lai to sinhronizētu, tad nospied [F], lai redzētu attālumu līdz tam"
+    },
+    "LockBreaker": {
+      "name": "Elektroniskais atslēdznieka komplekts",
+      "tip": "Nospied [F] ar to pie aizslēgta transportlīdzekļa vadītāja durvīm vai bagāžnieka, lai uzlauztu slēdzeni – arī izgatavotu"
+    },
+    "Locker": {
+      "name": "Skapītis",
+      "tip": "Nospied [F], lai to atvērtu un glabātu priekšmetus iekšā"
+    },
+    "LockpickKit": {
+      "name": "Rokas atslēdznieka komplekts",
+      "tip": "Nospied [F] ar to pie aizslēgta transportlīdzekļa vadītāja durvīm vai bagāžnieka, lai atmūķētu slēdzeni: iestati katru tapiņu pēc sajūtas un skaņas. Mūķi nodilst un lūst"
+    },
+    "LocksmithKit": {
+      "name": "Atslēdznieka komplekts",
+      "tip": "Nospied [F] ar to pie transportlīdzekļa vadītāja puses, lai uzstādītu jaunu slēdzeni un izgatavotu atslēgu, ar ko to aizslēgt. Apvienots ar Piekaramo slēdzeni, tas izgriež tai jaunu atslēgu, un komplekts paliek"
+    },
+    "LongCrate": {
+      "name": "Lāde",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "LongPlank": {
+      "name": "Dēlis",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "M16Rifle": {
+      "name": "M16",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "M77RMRifle": {
+      "name": "M77-RM",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "M9Pistol": {
+      "name": "M9",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "M9PistolSD": {
+      "name": "M9 SD",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "MP5": {
+      "name": "MP5",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "Mac10": {
+      "name": "Mac 10",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "Mailbox": {
+      "name": "Pastkaste",
+      "tip": "Šis ir tuvcīņas ierocis"
+    },
+    "Meat": {
+      "name": "Gaļa",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "Meat2": {
+      "name": "Gaļa",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "MediumBag": {
+      "name": "Vidēja soma",
+      "tip": "Nospied [Y], lai uzvilktu somu, un nospied [N] ar tukšām rokām, lai to noņemtu"
+    },
+    "MediumBox": {
+      "name": "Vidēja kaste",
+      "tip": "Glabā tajā priekšmetus, lai tie saglabātos arī pēc servera restarta"
+    },
+    "Medkit": {
+      "name": "Aptieciņa",
+      "tip": "Ar šo vari apturēt asiņošanu un novērst samaņas zaudēšanu sev vai citiem spēlētājiem"
+    },
+    "MesaFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "MesaFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "MesaHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "MesaHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "MesaLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "MesaLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "MesaRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "MesaRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "MesaRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "MesaRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "MesaTailgateBad": {
+      "name": "%s kravas kastes vāks (bojāts)"
+    },
+    "MesaTailgateGood": {
+      "name": "%s kravas kastes vāks (labs)"
+    },
+    "MetPanel": {
+      "name": "Metāla panelis",
+      "tip": "Noliec to, tad nospied [F] pie tā ar Āmuru un izvēlies būvēt to stāvus (siena) vai guļus (grīda)"
+    },
+    "MetalFrame": {
+      "name": "Metāla panelis",
+      "tip": "Izmanto izgatavošanai"
+    },
+    "MetalGate": {
+      "name": "Metāla vārti",
+      "tip": "Noliec to, tad nospied [F] pie tā ar Āmuru un izvēlies būvēt to stāvus (siena) vai guļus (grīda)"
+    },
+    "MeteoriteBar": {
+      "name": "Meteorite batoniņš"
+    },
+    "Microphone": {
+      "name": "Mikrofons",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "MilkBottle": {
+      "name": "Piena pudele",
+      "tip": "Turi [F], lai iedzertu"
+    },
+    "MilkCarton": {
+      "name": "Piena pakete",
+      "tip": "Turi [F], lai iedzertu"
+    },
+    "Minigun": {
+      "name": "Minigun",
+      "tip": "Nospied [R], lai pārlādētu, un turi [N], lai izņemtu munīciju"
+    },
+    "MobilePhone": {
+      "name": "Mobilais tālrunis",
+      "tip": "Izmanto izgatavošanai; nospied [F] ar to rokā, lai uzspridzinātu ar to sinhronizētu tālruņa bumbu"
+    },
+    "Model70Rifle": {
+      "name": "Model 70",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "Molotov": {
+      "name": "Molotova kokteilis",
+      "tip": "Metams ierocis, kas rada apdegumus"
+    },
+    "MolotovEmpty": {
+      "name": "Tukšs Molotova kokteilis",
+      "tip": "Ielej tajā benzīnu, lai iegūtu metamu degbumbu"
+    },
+    "Money": {
+      "name": "Pirmskara nauda",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "MoonbeamFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "MoonbeamFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "MoonbeamHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "MoonbeamHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "MoonbeamLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "MoonbeamLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "MoonbeamRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "MoonbeamRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "MoonbeamRearLeftDoorBad": {
+      "name": "%s aizmugurējās kreisās durvis (bojātas)"
+    },
+    "MoonbeamRearLeftDoorGood": {
+      "name": "%s aizmugurējās kreisās durvis (labas)"
+    },
+    "MoonbeamRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "MoonbeamRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "MoonbeamRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "MoonbeamRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "MoonbeamTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "MoonbeamTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "MotionSense": {
+      "name": "Kustības sensors",
+      "tip": "Izmanto izgatavošanai"
+    },
+    "MotoHelmet": {
+      "name": "Motociklista ķivere",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "MotocrossHelm": {
+      "name": "Motokrosa ķivere",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "Motor": {
+      "name": "Motors",
+      "tip": "Nospied [F] ar šo rokā pie uzbūvētas aizsargbarjeras aizmugures, lai to uzstādītu (vajadzīgs pirms Kodu paneļa); izmanto arī izgatavošanā"
+    },
+    "Mustard": {
+      "name": "Sinepes",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "NULL": {
+      "tip": "Šis priekšmets ir nederīgs, ignorē to"
+    },
+    "NULL2": {
+      "tip": "Šis priekšmets ir nederīgs, ignorē to"
+    },
+    "NULL3": {
+      "tip": "Šis priekšmets ir nederīgs, ignorē to"
+    },
+    "NULL4": {
+      "tip": "Šis priekšmets ir nederīgs, ignorē to"
+    },
+    "Nailbat": {
+      "name": "Nūja ar naglām",
+      "tip": "Šis ir truls tuvcīņas ierocis, ar to var spēlētājus notriekt bezsamaņā"
+    },
+    "NightVision": {
+      "name": "Nakts redze",
+      "tip": "Uzliec ar [F], ieslēdz un izslēdz ar [J]: redz tumsā, darbojas ar Instrumentu akumulatoru"
+    },
+    "Note": {
+      "name": "Zīmīte",
+      "tip": "Izmanto šo priekšmetu, lai rakstītu piezīmes"
+    },
+    "OilCan": {
+      "name": "Eļļas kanniņa",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma, bet Lūžņu iekārta to pārstrādā Metāllūžņos"
+    },
+    "OilDrum": {
+      "name": "Eļļas muca",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma, bet Lūžņu iekārta to pārstrādā Metāllūžņos"
+    },
+    "OpenCardboardBox": {
+      "name": "Atvērta kartona kaste",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "OpenCarton": {
+      "name": "Atvērts kartons",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "Orange": {
+      "name": "Apelsīns",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "OrangeJuice": {
+      "name": "Apelsīnu sula",
+      "tip": "Turi [F], lai iedzertu"
+    },
+    "PackingBox": {
+      "name": "Iepakojuma kaste",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "Padlock": {
+      "name": "Piekaramā slēdzene",
+      "tip": "Apvieno to ar Atslēdznieka komplektu, lai izgrieztu tai atslēgu (atkārtoti – jaunai slēdzenei un atslēgai), tad ar Ķēdi, lai izgatavotu Slēdzeni ar ķēdi"
+    },
+    "Pager": {
+      "name": "Peidžers",
+      "tip": "Šim pagaidām nav pielietojuma"
+    },
+    "Pan": {
+      "name": "Panna",
+      "tip": "Uzsit kādam ar šo jau šodien!"
+    },
+    "ParaBag": {
+      "name": "Izpletņa soma",
+      "tip": "Nospied [Y], lai uzvilktu somu, un nospied [N] ar tukšām rokām, lai to noņemtu"
+    },
+    "Parachute": {
+      "name": "Izpletnis",
+      "tip": "Nospied [Y], lai uzvilktu; to nevar valkāt kopā ar somu"
+    },
+    "Parrot": {
+      "name": "Sebastian",
+      "tip": "Šis ir papagailis vārdā Sebastians"
+    },
+    "PatriotFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "PatriotFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "PatriotHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "PatriotHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "PatriotLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "PatriotLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "PatriotRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "PatriotRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "PatriotRearLeftDoorBad": {
+      "name": "%s aizmugurējās kreisās durvis (bojātas)"
+    },
+    "PatriotRearLeftDoorGood": {
+      "name": "%s aizmugurējās kreisās durvis (labas)"
+    },
+    "PatriotRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "PatriotRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "PatriotRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "PatriotRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "PatriotTailgateBad": {
+      "name": "%s kravas kastes vāks (bojāts)"
+    },
+    "PatriotTailgateGood": {
+      "name": "%s kravas kastes vāks (labs)"
+    },
+    "PetrolBomb": {
+      "name": "Benzīna bumba",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "PhatChips": {
+      "name": "Phat čipsi"
+    },
+    "Pills": {
+      "name": "Tabletes",
+      "tip": "Dažādas tabletes iedarbojas dažādi: dažas labas, dažas sliktas, esi uzmanīgs!"
+    },
+    "PilotCap": {
+      "name": "Pilota cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "PisschBox": {
+      "name": "Pissh Box",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "Pizza": {
+      "name": "Pica",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "PizzaBox": {
+      "name": "Picas kārba",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "PizzaHat": {
+      "name": "Picerijas cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "PizzaOnly": {
+      "name": "Pica",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "PlantPot": {
+      "name": "Puķu pods",
+      "tip": "Noliec to, tad nospied [F] pie tā ar Sēklām, lai iestādītu, ar ūdens pudeli, lai aplaistītu, un ar Nazi, lai novāktu ražu; nospied [F] ar tukšām rokām, lai apskatītu augu"
+    },
+    "PlotPole": {
+      "name": "Teritorijas stabs",
+      "tip": "Noliec to, lai iezīmētu 20 m teritorijas zonu ap to; ar Lauzni to var atkal nojaukt"
+    },
+    "PoliceCap": {
+      "name": "Policijas cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "PoliceFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "PoliceFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "PoliceHelm": {
+      "name": "Policijas ķivere",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "PoliceHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "PoliceHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "PoliceLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "PoliceLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "PoliceLvFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "PoliceLvFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "PoliceLvHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "PoliceLvHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "PoliceLvLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "PoliceLvLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "PoliceLvRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "PoliceLvRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "PoliceLvRearLeftDoorBad": {
+      "name": "%s aizmugurējās kreisās durvis (bojātas)"
+    },
+    "PoliceLvRearLeftDoorGood": {
+      "name": "%s aizmugurējās kreisās durvis (labas)"
+    },
+    "PoliceLvRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "PoliceLvRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "PoliceLvRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "PoliceLvRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "PoliceLvTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "PoliceLvTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "PoliceRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "PoliceRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "PoliceRearLeftDoorBad": {
+      "name": "%s aizmugurējās kreisās durvis (bojātas)"
+    },
+    "PoliceRearLeftDoorGood": {
+      "name": "%s aizmugurējās kreisās durvis (labas)"
+    },
+    "PoliceRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "PoliceRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "PoliceRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "PoliceRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "PoliceTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "PoliceTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "PoolCue": {
+      "name": "Biljarda kijs",
+      "tip": "Šis ir truls tuvcīņas ierocis, ar to var spēlētājus notriekt bezsamaņā"
+    },
+    "PowerSupply": {
+      "name": "Barošanas bloks",
+      "tip": "Izmanto izgatavošanai"
+    },
+    "Pretzels": {
+      "name": "Kliņģeri"
+    },
+    "PumpShotgun": {
+      "name": "Bise",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "Pumpkin": {
+      "name": "Ķirbis",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "PurpleMotoHelm": {
+      "name": "Violeta motocikla ķivere",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "PussyMask": {
+      "name": "Kaķenes maska",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "Radio": {
+      "name": "Radio",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma, bet Lūžņu iekārta to pārstrādā Metāllūžņos"
+    },
+    "RadioBox": {
+      "name": "Mazs pastiprinātājs",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma"
+    },
+    "RadioPole": {
+      "name": "Uztvērējs",
+      "tip": "Izmanto izgatavošanai"
+    },
+    "RadioSet": {
+      "name": "Radioiekārta",
+      "tip": "Novieto to pie strādājoša Ģeneratora vai ēkā ar ieslēgtu elektrību. Liels darbības rādiuss, un tā var raidīt"
+    },
+    "Rake": {
+      "name": "Grābeklis",
+      "tip": "Šis ir tuvcīņas ierocis"
+    },
+    "RanchHat": {
+      "name": "Rančera cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "RancherFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "RancherFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "RancherHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "RancherHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "RancherLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "RancherLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "RancherRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "RancherRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "RancherRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "RancherRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "RancherTailgateBad": {
+      "name": "%s kravas kastes vāks (bojāts)"
+    },
+    "RancherTailgateGood": {
+      "name": "%s kravas kastes vāks (labs)"
+    },
+    "Ratchet": {
+      "name": "Terkšķatslēga",
+      "tip": "Pabeidz viegli bojāta transportlīdzekļa motora remontu: stāvi priekšā un nospied [E]. Turi [E] pie atvērta motora pārsega, lai atvērtu izvēlni: salabot motoru vai pievilkt/atskrūvēt akumulatoru un starteri. Ar to arī pieskrūvē un noņem virsbūves daļas. Vispirms atver motora pārsegu, ja tāds ir."
+    },
+    "RawFish": {
+      "name": "Zivs",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "RedApple": {
+      "name": "Sarkanais ābols",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "RedMotoHelm": {
+      "name": "Sarkana motocikla ķivere",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "RedPanel": {
+      "name": "Sarkans panelis",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma, bet Lūžņu iekārta to pārstrādā Metāllūžņos"
+    },
+    "RefineMachine": {
+      "name": "Attīrīšanas iekārta",
+      "tip": "Ieliec tajā Metāllūžņus un uzpildi to ar Benzīna kannu – tā pārstrādā tos par Attīrītu metālu"
+    },
+    "RefinedMetal": {
+      "name": "Attīrīts metāls",
+      "tip": "Izmanto izgatavošanai un būvēšanai, piemēram, Darbgaldam, Skapītim un mēbelēm"
+    },
+    "ReginaFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "ReginaFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "ReginaHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "ReginaHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "ReginaLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "ReginaLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "ReginaRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "ReginaRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "ReginaRearLeftDoorBad": {
+      "name": "%s aizmugurējās kreisās durvis (bojātas)"
+    },
+    "ReginaRearLeftDoorGood": {
+      "name": "%s aizmugurējās kreisās durvis (labas)"
+    },
+    "ReginaRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "ReginaRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "ReginaRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "ReginaRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "ReginaTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "ReginaTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "RemoteBomb": {
+      "name": "Tālvadības bumba",
+      "tip": "Šis priekšmets ir nederīgs, ignorē to"
+    },
+    "RemoteControl": {
+      "name": "IR vadība",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma, bet Lūžņu iekārta to pārstrādā Metāllūžņos"
+    },
+    "RoadtrainFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "RoadtrainFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "RoadtrainHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "RoadtrainHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "RoadtrainLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "RoadtrainLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "RoadtrainRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "RoadtrainRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "RocketLauncher": {
+      "name": "RPG",
+      "tip": "Nospied [F] pie munīcijas kārbas uz zemes, lai to ielādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "Rope": {
+      "name": "Virve"
+    },
+    "RubbishBag": {
+      "name": "Atkritumu maiss",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "Rucksack": {
+      "name": "Ceļojuma mugursoma",
+      "tip": "Nospied [Y], lai uzvilktu somu, un nospied [N] ar tukšām rokām, lai to noņemtu"
+    },
+    "RumpoFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "RumpoFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "RumpoHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "RumpoHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "RumpoLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "RumpoLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "RumpoRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "RumpoRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "RumpoRearLeftDoorBad": {
+      "name": "%s aizmugurējās kreisās durvis (bojātas)"
+    },
+    "RumpoRearLeftDoorGood": {
+      "name": "%s aizmugurējās kreisās durvis (labas)"
+    },
+    "RumpoRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "RumpoRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "RumpoRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "RumpoRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "RustyMetal": {
+      "name": "Sarūsējis gofrēts skārds",
+      "tip": "Noliec to, tad nospied [F] pie tā ar Āmuru un izvēlies būvēt to stāvus (siena) vai guļus (grīda)"
+    },
+    "SabreFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "SabreFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "SabreHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "SabreHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "SabreLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "SabreLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "SabreRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "SabreRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "SabreRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "SabreRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "SabreTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "SabreTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "SadlerFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "SadlerFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "SadlerHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "SadlerHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "SadlerLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "SadlerLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "SadlerRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "SadlerRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "SadlerRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "SadlerRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "SadlerTailgateBad": {
+      "name": "%s kravas kastes vāks (bojāts)"
+    },
+    "SadlerTailgateGood": {
+      "name": "%s kravas kastes vāks (labs)"
+    },
+    "SaltedPeanuts": {
+      "name": "Sālīti zemesrieksti"
+    },
+    "SandkingFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "SandkingFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "SandkingHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "SandkingHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "SandkingLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "SandkingLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "SandkingRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "SandkingRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "SandkingRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "SandkingRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "SandkingTailgateBad": {
+      "name": "%s kravas kastes vāks (bojāts)"
+    },
+    "SandkingTailgateGood": {
+      "name": "%s kravas kastes vāks (labs)"
+    },
+    "Satchel": {
+      "name": "Maza soma",
+      "tip": "Nospied [Y], lai uzvilktu somu, un nospied [N] ar tukšām rokām, lai to noņemtu"
+    },
+    "SatellitePhone": {
+      "name": "Satelīttālrunis",
+      "tip": "Sasniedz katru radio savā frekvencē no jebkuras vietas zem klajas debess. Vajag Instrumentu akumulatoru, un tas to ātri iztukšo"
+    },
+    "Sawnoff": {
+      "name": "Nozāģēta bise",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "ScrapMachine": {
+      "name": "Lūžņu iekārta",
+      "tip": "Ieliec tajā priekšmetus un uzpildi to ar Benzīna kannu – tā pārstrādā tos Metāllūžņos"
+    },
+    "ScrapMetal": {
+      "name": "Metāllūžņi",
+      "tip": "Attīrīšanas iekārtā to var pārstrādāt par Attīrītu metālu"
+    },
+    "Screwdriver": {
+      "name": "Skrūvgriezis",
+      "tip": "Salabo bojāta transportlīdzekļa motoru: stāvi priekšā un nospied [E]. Vispirms atver motora pārsegu, ja tāds ir."
+    },
+    "SeedBag": {
+      "name": "Sēklas",
+      "tip": "Iestādi tās Puķu podā un laisti augu ar ūdeni – tā vari izaudzēt ēdienu un ne tikai!"
+    },
+    "SemiAutoRifle": {
+      "name": "Šautene",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "SentinelFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "SentinelFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "SentinelHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "SentinelHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "SentinelLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "SentinelLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "SentinelRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "SentinelRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "SentinelRearLeftDoorBad": {
+      "name": "%s aizmugurējās kreisās durvis (bojātas)"
+    },
+    "SentinelRearLeftDoorGood": {
+      "name": "%s aizmugurējās kreisās durvis (labas)"
+    },
+    "SentinelRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "SentinelRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "SentinelRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "SentinelRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "SentinelTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "SentinelTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "SheriffHat": {
+      "name": "Šerifa cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "Shield": {
+      "name": "Vairogs",
+      "tip": "Pasargā tevi no lodēm, ja ir vērsts pret šāvēju"
+    },
+    "ShipDoor": {
+      "name": "Kuģa durvis",
+      "tip": "Noliec to, tad nospied [F] pie tā ar Āmuru un izvēlies būvēt to stāvus (siena) vai guļus (grīda)"
+    },
+    "ShippingBox": {
+      "name": "Piegādes kaste",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "Sign": {
+      "name": "Zīme",
+      "tip": "Nomet to, tad nospied [F] pie tā, lai uz tā kaut ko uzrakstītu"
+    },
+    "SignShot": {
+      "name": "Zīme",
+      "tip": "Izmanto, lai biedētu cilvēkus (nesaglabājas pēc servera restarta)"
+    },
+    "Sledgehammer": {
+      "name": "Veseris",
+      "tip": "Lieliski noder, ja to raida kādam sejā"
+    },
+    "SmallBox": {
+      "name": "Maza kaste",
+      "tip": "Glabā tajā priekšmetus, lai tie saglabātos arī pēc servera restarta"
+    },
+    "SmallCrate": {
+      "name": "Maza lāde",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "SmallPanel": {
+      "name": "Mazs metāla panelis",
+      "tip": "Noliec to, tad nospied [F] pie tā ar Āmuru un izvēlies būvēt to stāvus (siena) vai guļus (grīda)"
+    },
+    "SmallTable": {
+      "name": "Galdiņš",
+      "tip": "Mēbele: nospied [F] ar priekšmetu rokā, lai to uzliktu virsū, un ar tukšām rokām, lai to paņemtu atpakaļ"
+    },
+    "SnackMachine": {
+      "name": "Našķu automāts"
+    },
+    "SniperRifle": {
+      "name": "Snaiperšautene",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "Spade": {
+      "name": "Lāpsta",
+      "tip": "Šis ir truls tuvcīņas ierocis, ar to var spēlētājus notriekt bezsamaņā"
+    },
+    "Spanner": {
+      "name": "Uzgriežņatslēga",
+      "tip": "Salabo ļoti bojāta transportlīdzekļa motoru: stāvi priekšā un nospied [E]. Vispirms atver motora pārsegu, ja tāds ir."
+    },
+    "Spas12": {
+      "name": "Spas 12",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "Spatula": {
+      "name": "Lāpstiņa",
+      "tip": "Uzsit kādam ar šo jau šodien!"
+    },
+    "SpecialArmour": {
+      "name": "Speciālās bruņas"
+    },
+    "SprayPaint": {
+      "name": "Aerosola krāsa",
+      "tip": "Izmanto, lai uz laiku apžilbinātu spēlētājus"
+    },
+    "StarterMotor": {
+      "name": "Starteris",
+      "tip": "Starteris: nospied [E] pie transportlīdzekļa atvērta motora pārsega, lai to ievietotu, tad pievelc ar Terkšķatslēgu, kamēr motors ir izslēgts"
+    },
+    "Steak": {
+      "name": "Steiks",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "StorageUnit": {
+      "name": "Glabātuve",
+      "tip": "Izmanto izgatavošanai"
+    },
+    "StrawHat": {
+      "name": "Salmu cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "StunGun": {
+      "name": "Elektrošoka ierocis",
+      "tip": "Uzlādē to, nospiežot [F] pie Instrumentu akumulatora uz zemes, tad uzbrūc spēlētājiem, lai tos uz 1 minūti paralizētu"
+    },
+    "Suitcase": {
+      "name": "Čemodāns",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "SultanFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "SultanFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "SultanHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "SultanHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "SultanLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "SultanLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "SultanRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "SultanRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "SultanRearLeftDoorBad": {
+      "name": "%s aizmugurējās kreisās durvis (bojātas)"
+    },
+    "SultanRearLeftDoorGood": {
+      "name": "%s aizmugurējās kreisās durvis (labas)"
+    },
+    "SultanRearRightDoorBad": {
+      "name": "%s aizmugurējās labās durvis (bojātas)"
+    },
+    "SultanRearRightDoorGood": {
+      "name": "%s aizmugurējās labās durvis (labas)"
+    },
+    "SultanRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "SultanRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "SultanTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "SultanTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "SwatHelmet": {
+      "name": "SWAT ķivere",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "Sword": {
+      "name": "Zobens",
+      "tip": "Šis ir ass tuvcīņas ierocis, kas efektīvi izraisa stipru asiņošanu"
+    },
+    "Table": {
+      "name": "Galds",
+      "tip": "Mēbele: nospied [F] ar priekšmetu rokā, lai to uzliktu virsū, un ar tukšām rokām, lai to paņemtu atpakaļ"
+    },
+    "Taco": {
+      "name": "Tako",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "TallFrame": {
+      "name": "Metāla karkass",
+      "tip": "Šim priekšmetam pagaidām nav pielietojuma, bet Lūžņu iekārta to pārstrādā Metāllūžņos"
+    },
+    "TampaFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "TampaFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "TampaHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "TampaHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "TampaLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "TampaLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "TampaRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "TampaRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "TampaRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "TampaRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "TampaTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "TampaTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "Teargas": {
+      "name": "Asaru gāze",
+      "tip": "Kā ierocis nederīgs, bet noder, lai novērstu uzmanību vai dotu signālu"
+    },
+    "Tec9": {
+      "name": "Tec 9",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "TentPack": {
+      "name": "Telts iepakojums",
+      "tip": "Izmanto ar to āmuru, lai uzceltu telti"
+    },
+    "ThermalVision": {
+      "name": "Termovīzija",
+      "tip": "Uzliec ar [F], ieslēdz un izslēdz ar [J]: rāda ķermeņa siltumu dienā un naktī, darbojas ar Instrumentu akumulatoru"
+    },
+    "Timer": {
+      "name": "Taimeris",
+      "tip": "Izmanto izgatavošanai"
+    },
+    "TntPhoneBomb": {
+      "name": "Ar telefonu vadāms TNT",
+      "tip": "Apvieno to ar Mobilo tālruni inventārā, lai tos sinhronizētu, nospied [F], lai to novietotu, tad nospied [F] ar tālruni rokā, lai uzspridzinātu"
+    },
+    "TntProxMine": {
+      "name": "TNT ar tuvuma sensoru",
+      "tip": "Nospied [F], lai noliktu un aktivizētu to uz zemes; pēc 5 sekundēm tā uzsprāgst, tiklīdz kāds pienāk tuvāk par 6 m"
+    },
+    "TntTimebomb": {
+      "name": "TNT ar taimeri",
+      "tip": "Sprāgstviela ar 5 sekunžu taimeri, nospied [F], lai to aktivizētu"
+    },
+    "TntTripMine": {
+      "name": "TNT ar stieples slazdu",
+      "tip": "Nospied [F], lai noliktu un aktivizētu to uz zemes; tā uzsprāgst, kad kāds mēģina to pacelt"
+    },
+    "Tomato": {
+      "name": "Tomāts",
+      "tip": "Sulīgs tomāts!"
+    },
+    "ToolBattery": {
+      "name": "Instrumentu akumulators",
+      "tip": "Darbina Leņķa slīpmašīnu no kabatām vai somas un uzlādē Elektrošoka ieroci: nospied [F] pie tā uz zemes ar Elektrošoka ieroci rokā"
+    },
+    "ToolBox": {
+      "name": "Instrumentu kaste",
+      "tip": "Nospied [F], lai to atvērtu un glabātu priekšmetus iekšā"
+    },
+    "TopHat": {
+      "name": "Cilindrs",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "Torso": {
+      "name": "Rumpis",
+      "tip": "Gards cilvēka rumpis... sākotnējais īpašnieks varētu nebūt priecīgs"
+    },
+    "TowBar": {
+      "name": "Sakabes āķis"
+    },
+    "TrashBag": {
+      "name": "Atkritumu maiss",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "TruckCap": {
+      "name": "Kravas auto šofera cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "VehicleWeapon": {
+      "tip": "Šis priekšmets ir nederīgs, ignorē to"
+    },
+    "WASR3Rifle": {
+      "name": "WASR-3",
+      "tip": "Nospied [R], lai pārlādētu, nospied [Y], lai paslēptu ieroci, un turi [N], lai izņemtu munīciju"
+    },
+    "WalkingCane": {
+      "name": "Spieķis",
+      "tip": "Šis ir truls tuvcīņas ierocis, ar to var spēlētājus notriekt bezsamaņā"
+    },
+    "WaltonFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "WaltonFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "WaltonHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "WaltonHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "WaltonLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "WaltonLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "WaltonRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "WaltonRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "WaltonRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "WaltonRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "WaltonTailgateBad": {
+      "name": "%s kravas kastes vāks (bojāts)"
+    },
+    "WaltonTailgateGood": {
+      "name": "%s kravas kastes vāks (labs)"
+    },
+    "WaterMachine": {
+      "name": "Ūdens attīrītājs",
+      "tip": "Ieliec tajā Ūdens pudeles ar jūras ūdeni un uzpildi to ar Benzīna kannu – tā attīra ūdeni"
+    },
+    "WeaponCrate": {
+      "name": "Ieroču lāde",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "WeddingCake": {
+      "name": "Kāzu kūka",
+      "tip": "Apēd, lai remdētu izsalkumu"
+    },
+    "Welder": {
+      "name": "Metināšanas aparāts",
+      "tip": "Noliec to un nospied [F], lai paņemtu tā degli; tam jābūt pieslēgtam Gāzes balonam vai Gāzes baloniņam un 8 m rādiusā jābūt uzpildītam Ģeneratoram. Ar degli rokā nospied [F], lai sametinātu aizsargbarjeru, kas piestiprināta pie velkamās Airstream piekabes"
+    },
+    "Wheel": {
+      "name": "Ritenis",
+      "tip": "Noliec to blakus transportlīdzekļa tukšajai riteņa rumbai, tad nospied [F] turpat ar Riteņu atslēgu, lai to uzstādītu"
+    },
+    "WheelAlloy": {
+      "name": "Vieglmetāla ritenis"
+    },
+    "WheelAlloyFlat": {
+      "name": "Vieglmetāla ritenis (pārdurts)"
+    },
+    "WheelClassic": {
+      "name": "Klasiskais ritenis"
+    },
+    "WheelClassicFlat": {
+      "name": "Klasiskais ritenis (pārdurts)"
+    },
+    "WheelHeavy": {
+      "name": "Smagās tehnikas ritenis"
+    },
+    "WheelHeavyFlat": {
+      "name": "Smagās tehnikas ritenis (pārdurts)"
+    },
+    "WheelKart": {
+      "name": "Kartinga ritenis"
+    },
+    "WheelKartFlat": {
+      "name": "Kartinga ritenis (pārdurts)"
+    },
+    "WheelLighttruck": {
+      "name": "Vieglās kravas auto ritenis"
+    },
+    "WheelLighttruckFlat": {
+      "name": "Vieglās kravas auto ritenis (pārdurts)"
+    },
+    "WheelLightvan": {
+      "name": "Furgona ritenis"
+    },
+    "WheelLightvanFlat": {
+      "name": "Furgona ritenis (pārdurts)"
+    },
+    "WheelLock": {
+      "name": "Slēdzene ar ķēdi",
+      "tip": "Nospied [F] pie velosipēda vai cita transportlīdzekļa bez durvīm vadītāja puses, lai to aizslēgtu; to atver piekaramās slēdzenes atslēga"
+    },
+    "WheelMonster": {
+      "name": "Monstru auto ritenis"
+    },
+    "WheelMonsterFlat": {
+      "name": "Monstru auto ritenis (pārdurts)"
+    },
+    "WheelOffroad": {
+      "name": "Apvidus ritenis"
+    },
+    "WheelOffroadFlat": {
+      "name": "Apvidus ritenis (pārdurts)"
+    },
+    "WheelRacing": {
+      "name": "Sacīkšu ritenis"
+    },
+    "WheelRacingFlat": {
+      "name": "Sacīkšu ritenis (pārdurts)"
+    },
+    "WheelRim": {
+      "name": "Tērauda diska ritenis"
+    },
+    "WheelRimFlat": {
+      "name": "Tērauda diska ritenis (pārdurts)"
+    },
+    "WheelSaloon": {
+      "name": "Sedana ritenis"
+    },
+    "WheelSaloonFlat": {
+      "name": "Sedana ritenis (pārdurts)"
+    },
+    "WheelSmallcar": {
+      "name": "Mazā auto ritenis"
+    },
+    "WheelSmallcarFlat": {
+      "name": "Mazā auto ritenis (pārdurts)"
+    },
+    "WheelSport": {
+      "name": "Sporta auto ritenis"
+    },
+    "WheelSportFlat": {
+      "name": "Sporta auto ritenis (pārdurts)"
+    },
+    "WheelTractor": {
+      "name": "Traktora ritenis"
+    },
+    "WheelTractorFlat": {
+      "name": "Traktora ritenis (pārdurts)"
+    },
+    "WheelTruck": {
+      "name": "Kravas auto ritenis"
+    },
+    "WheelTruckFlat": {
+      "name": "Kravas auto ritenis (pārdurts)"
+    },
+    "Whisky": {
+      "name": "Viskijs",
+      "tip": "Turi [F], lai iedzertu"
+    },
+    "WhiteMotoHelm": {
+      "name": "Balta motocikla ķivere",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "Wine1": {
+      "name": "Vīns",
+      "tip": "Turi [F], lai iedzertu"
+    },
+    "Wine2": {
+      "name": "Vīns",
+      "tip": "Turi [F], lai iedzertu"
+    },
+    "Wine3": {
+      "name": "Vīns",
+      "tip": "Turi [F], lai iedzertu"
+    },
+    "WitchesHat": {
+      "name": "Raganas cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "WoodLog": {
+      "name": "Malkas pagale",
+      "tip": "Atrodi trīs šādas, saliec tās kaudzē un aizdedzini ar Šķiltavām, lai iekurtu ugunskuru! Vairāk vari iegūt, zāģējot kokus ar Motorzāģi"
+    },
+    "WoodPanel": {
+      "name": "Koka rampa",
+      "tip": "Noliec to, tad nospied [F] pie tā ar Āmuru un izvēlies būvēt to stāvus (siena) vai guļus (grīda)"
+    },
+    "WoodenCrate": {
+      "name": "Koka lāde",
+      "tip": "Glabā tajā priekšmetus, tie saglabājas arī pēc servera restarta"
+    },
+    "Workbench": {
+      "name": "Darbgalds",
+      "tip": "Ieliec tajā izgatavošanas detaļas, tad nospied [F] pie tā ar Skrūvgriezi vai Āmuru, lai tās izgatavotu; nospied [F] ar tukšām rokām, lai to atvērtu"
+    },
+    "WrappedMeat": {
+      "name": "Ietīta gaļa",
+      "tip": "Pagatavo un apēd, lai remdētu izsalkumu"
+    },
+    "Wrench": {
+      "name": "Riteņu atslēga",
+      "tip": "Noņem vai uzstāda riteni: stāvi blakus ritenim un nospied [F], tad pieskrūvē katru riteņa uzgriezni. Lai uzstādītu riteni, vispirms noliec to blakus tukšajai rumbai"
+    },
+    "XmasHat": {
+      "name": "Ziemassvētku cepure",
+      "tip": "Nospied [F], lai uzliktu"
+    },
+    "YankeeFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "YankeeFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "YankeeHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "YankeeHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "YankeeLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "YankeeLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "YankeeRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "YankeeRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "YankeeRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "YankeeRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "YankeeTrunkBad": {
+      "name": "%s bagāžnieka vāks (bojāts)"
+    },
+    "YankeeTrunkGood": {
+      "name": "%s bagāžnieka vāks (labs)"
+    },
+    "YosemiteFrontBumperBad": {
+      "name": "%s priekšējais bamperis (bojāts)"
+    },
+    "YosemiteFrontBumperGood": {
+      "name": "%s priekšējais bamperis (labs)"
+    },
+    "YosemiteHoodBad": {
+      "name": "%s motora pārsegs (bojāts)"
+    },
+    "YosemiteHoodGood": {
+      "name": "%s motora pārsegs (labs)"
+    },
+    "YosemiteLeftDoorBad": {
+      "name": "%s kreisās durvis (bojātas)"
+    },
+    "YosemiteLeftDoorGood": {
+      "name": "%s kreisās durvis (labas)"
+    },
+    "YosemiteRearBumperBad": {
+      "name": "%s aizmugurējais bamperis (bojāts)"
+    },
+    "YosemiteRearBumperGood": {
+      "name": "%s aizmugurējais bamperis (labs)"
+    },
+    "YosemiteRightDoorBad": {
+      "name": "%s labās durvis (bojātas)"
+    },
+    "YosemiteRightDoorGood": {
+      "name": "%s labās durvis (labas)"
+    },
+    "YosemiteTailgateBad": {
+      "name": "%s kravas kastes vāks (bojāts)"
+    },
+    "YosemiteTailgateGood": {
+      "name": "%s kravas kastes vāks (labs)"
+    },
+    "ZebraBar": {
+      "name": "Zebra batoniņš"
+    },
+    "ZorroMask": {
+      "name": "Zorro maska",
+      "tip": "Nospied [F], lai uzliktu, un izliecies, ka esi Zorro"
+    }
+  },
+  "items": {
+    "ammo": {
+      "unloaded": "Izlādēts"
+    },
+    "bbq": {
+      "alreadyLit": "Tas jau deg",
+      "busy": "Kaut kas jau tiek gatavots",
+      "cooking": "Joprojām gatavojas",
+      "foodAdded": "Ēdiens ielikts",
+      "foodAddedFire": "Ēdiens ielikts\nGatavošanas laiks: 1 minūte",
+      "foodCooked": "Ēdiens jau ir pagatavots",
+      "grillFull": "Grils ir pilns",
+      "lit": "Grils iedegts\nGatavošanas laiks: 30 sekundes",
+      "needsFuel": "Nepieciešama degviela no Benzīna kannas",
+      "petrolAdded": "Pievienots 1 l benzīna\nGrilu var lietot 10 reizes",
+      "petrolEmpty": "Benzīna kanna tukša"
+    },
+    "body": {
+      "alreadyHarvested": "No ķermeņa jau ir izgrieztas ēdamās (garšīgās) daļas",
+      "armLeft": "Kr. roka",
+      "armRight": "Lab. roka",
+      "decomposed": "Ķermenis ir pārāk sadalījies, lai to sagrieztu",
+      "groin": "Cirksnis",
+      "head": "Galva",
+      "legLeft": "Kr. kāja",
+      "legRight": "Lab. kāja",
+      "torso": "Rumpis"
+    },
+    "box": {
+      "dragHint": "Velc, lai pārvietotu. Dubultklikšķis: pirmā darbība. Labais klikšķis: visas darbības.",
+      "empty": "Šeit nekā nav",
+      "freeOfRoom": "Brīvā vieta: {free} no {room}",
+      "full": "{title}: vietas vairs nav",
+      "ground": "Zeme",
+      "needsSpace": "Vajag {size}, brīvā vieta: {free}",
+      "noDrop": "Šeit neko nevar ielikt"
+    },
+    "combo": {
+      "dialHelp": "Pa kreisi/pa labi: ripa   Augšup/lejup vai 0-9: griezt   S: sajaukt",
+      "openHelp": "Atstarpe: iespiest loku   R: saglabāt šos ciparus kā kodu   Esc: beigt",
+      "savedCode": "Saglabātā kombinācija: %s",
+      "shutHelp": "Atstarpe: iespiest loku (atveras ar pareizo kodu)   Esc: beigt"
+    },
+    "container": {
+      "bagSealed": "Noliec maisu zemē, lai to pārplēstu",
+      "lockerFront": "Atver skapīti no priekšas, pagriezies pret tā durvīm",
+      "notEmpty": "Konteiners nav tukšs"
+    },
+    "craft": {
+      "crafted": "Izgatavots",
+      "deconstructed": "Demontēts",
+      "needTool": "Trūkst nepieciešamā rīka",
+      "noRecipe": "Šos priekšmetus nevar izgatavot"
+    },
+    "defence": {
+      "adjustOwnerOnly": "To pielāgot var tikai tas, kurš to uzbūvēja",
+      "advancedKeypadInstalled": "Uzlabotais kodu panelis uzstādīts aizsargbarjerai",
+      "built": "Aizsargbarjera uzbūvēta",
+      "changed": "Aizsargbarjera mainījās, kamēr tu ar to strādāji. Mēģini vēlreiz.",
+      "codeZeroHint": "Atstājot kodu uz 0, to varēs iestatīt no jauna.",
+      "flatFromBelow": "Guļošu aizsargkonstrukciju nevar noņemt no apakšas",
+      "keypadInstalled": "Kodu panelis uzstādīts aizsargbarjerai",
+      "motorFirst": "Pirms kodu paneļa uzstādīšanas tev jāuzstāda motors!",
+      "motorInstalled": "Motors uzstādīts aizsargbarjerai",
+      "motorNotAllowed": "Uz šāda veida aizsargbarjeras nevar uzstādīt motoru",
+      "moving": "Aizsargbarjera pārvietojas, lūdzu, atkāpies.",
+      "noDropSpace": "Apkārt nav brīvas vietas. Atbrīvo vietu, pirms noņem šo aizsargbarjeru.",
+      "onlyFromInside": "Aizsargbarjeru var noņemt tikai no iekšpuses",
+      "removed": "Aizsargbarjera noņemta",
+      "roofFromBelow": "Atver vai aizver jumtu no apakšas",
+      "roofOwnerOnly": "Tikai tas, kurš uzbūvēja šo rāmi, var atvērt vai aizvērt tā jumtu",
+      "standBehind": "Nostājies tieši aiz aizsargkonstrukcijas, lai to noņemtu"
+    },
+    "door": {
+      "closed": "Aizvērts",
+      "lockupOpen": "Atslēgts: noliktavas durvis tagad tevi ielaiž",
+      "opened": "Atvērts"
+    },
+    "drug": {
+      "lsd": "LSD"
+    },
+    "fish": {
+      "casting": "Zvejošana...\nNospied [F], lai atceltu",
+      "lineTugging": "Aukla raustās...",
+      "needCloser": "Tev jābūt tuvāk ūdenim",
+      "unlucky": "Neveiksme!"
+    },
+    "floodlight": {
+      "noPower": "Nav strāvas: ieliec Instrumentu akumulatoru vai iedarbini uzpildītu Ģeneratoru 8 metru attālumā",
+      "off": "Prožektors izslēgts",
+      "onBattery": "Prožektors ieslēgts: akumulators %d%%",
+      "onGenerator": "Prožektors ieslēgts: darbojas no Ģeneratora"
+    },
+    "furniture": {
+      "extraSlots": "Nepieciešamas vēl %d vietas"
+    },
+    "gear": {
+      "batteryChanged": "Akumulators nomainīts: vecais ir tavā rokā",
+      "filterFitted": "Ielikts jauns filtrs",
+      "filterNeedsMask": "Uzliec respiratoru vai gāzes masku, lai ieliktu filtru",
+      "filterSpent": "Tavas maskas filtrs ir izlietots",
+      "fuelNotPetrol": "Kannā nav benzīna",
+      "fuelPoured": "Degviela ielieta pudelē",
+      "gogglesFlat": "Briļļu akumulators ir izlādējies: nomaini to ar Instrumentu akumulatoru no rokas",
+      "gogglesNoGain": "Briļļu akumulatorā ir tikpat daudz lādiņa kā šajā",
+      "maskUsedUp": "Tava maska ir nolietota un sabrūk",
+      "outOfCharge": "Izlādējies",
+      "stunGunCharged": "Elektrošoka ierocis uzlādēts"
+    },
+    "generator": {
+      "fuel": "Ģeneratora degviela: %.2f / %.1f L",
+      "noFuel": "Ģeneratoram nav degvielas",
+      "none": "15 metru attālumā no ievada nav ģeneratora",
+      "pluggedDistance": "Pagarinātājs pieslēgts tīklam: ģenerators %d metru attālumā",
+      "started": "Ģenerators iedarbināts: %.2f L tvertnē",
+      "stopToRefuel": "Pirms uzpildes aptur ģeneratoru",
+      "stopped": "Ģenerators apturēts",
+      "unplugged": "Pagarinātājs atvienots"
+    },
+    "inventory": {
+      "bleed": "Asiņošana: %.2f",
+      "cannotPickUp": "To nevar pacelt",
+      "carBattery": "Auto akumulators: %d%%",
+      "combine": "Apvienot",
+      "distance": "Attālums: %.3f",
+      "empty": "Tukšs",
+      "emptySlot": "<Tukšs>",
+      "equip": "Paņemt rokā",
+      "foodInfect": "Saindēšanās ar ēdienu",
+      "grindingPasses": "Griešana: %s no %s piegājieniem",
+      "handNotEmpty": "Tam vajag brīvu roku",
+      "healthStatus": "Veselības stāvoklis",
+      "hunger": "Izsalkums: %d%%",
+      "moveTo": "Pārvietot uz: %s",
+      "moveToPockets": "Pārvietot uz kabatām",
+      "myPockets": "Manas kabatas",
+      "noDropSpace": "Nav brīvas vietas, kur nolikt šo priekšmetu.",
+      "notWornThere": "Šeit to nevalkā",
+      "pickUpContainer": "Pacelt konteineru",
+      "pickedUp": "Pacelts",
+      "pocketsCount": "Kabatas (%d/%d)",
+      "poison": "Inde: %d%%",
+      "radioSettings": "Radio iestatījumi",
+      "rename": "Pārdēvēt",
+      "storeIn": "Noglabāt: %s",
+      "storeInPockets": "Noglabāt kabatās",
+      "thirst": "Slāpes: %d%%",
+      "transferredRounds": "Pārnestas %d patronas",
+      "turnOff": "Izslēgt",
+      "turnOn": "Ieslēgt",
+      "unconscious": "%.1f%% bezsamaņā",
+      "wallBlocked": "Siena traucē. Pārvietojies, lai tiktu pie priekšmeta.",
+      "woundInfect": "Ievainojuma infekcija"
+    },
+    "key": {
+      "bike": "Motocikla atslēga",
+      "boat": "Laivas atslēga",
+      "car": "Auto atslēga",
+      "helicopter": "Helikoptera atslēga",
+      "padlock": "Piekaramās slēdzenes atslēga",
+      "plane": "Lidmašīnas atslēga",
+      "trailer": "Piekabes atslēga",
+      "truck": "Kravas auto atslēga"
+    },
+    "keypad": {
+      "accessGranted": "Piekļuve atļauta",
+      "alreadyInstalled": "Kodu panelis jau uzstādīts",
+      "hacked": "Kodu panelis uzlauzts",
+      "installed": "Kodu panelis uzstādīts",
+      "wrongPasscode": "Nepareizs kods"
+    },
+    "label": {
+      "batteryFlat": "akumulators izlādējies",
+      "blank": "Tukšs",
+      "charged": "Uzlādēts",
+      "cooked": "Pagatavots",
+      "filter": "filtrs",
+      "filterSpent": "filtrs izlietots",
+      "keyed": "Ar atslēgu",
+      "uncharged": "izlādēts",
+      "uncooked": "negatavots",
+      "unlocked": "Atslēgts"
+    },
+    "light": {
+      "noBattery": "%s (bez akumulatora)",
+      "switchOff": "Izslēgt",
+      "switchOn": "Ieslēgt",
+      "takeBattery": "Izņemt akumulatoru",
+      "withBattery": "%s (akumulators %d%%)"
+    },
+    "lock": {
+      "alreadyHasLock": "Šim transportlīdzeklim jau ir slēdzene",
+      "broken": "Slēdzene salauzta",
+      "cannotReach": "No šejienes slēdzeni nevar aizsniegt",
+      "chainLocked": "Aizslēgts ar slēdzeni un ķēdi.",
+      "chainMade": "Slēdzene ar ķēdi gatava. Tās kombinācija ir %s: pieraksti to.",
+      "chainNeedsNoDoors": "Slēdzeni ar ķēdi var uzlikt tikai transportlīdzeklim bez durvīm, izmanto Atslēdznieka komplektu",
+      "chainNoKey": "Šai slēdzenei ar ķēdi nav atslēgas.",
+      "chainNoRekey": "Piekaramā slēdzene ir aizslēgta uz ķēdes, un tai vairs nevar izgriezt jaunu atslēgu.",
+      "codeSet": "Kods iestatīts.",
+      "combinationLocked": "Aizslēgts. Tava kombinācija ir %s. Atceries to: nekas cits to neatver.",
+      "containerLocked": "Aizslēgts. Atslēdznieka komplekts to atver, vai Lauznis uzlauž aizbīdni",
+      "containerLockedHard": "Aizslēgts, un Lauznim par stipru. Vajag atslēdznieka komplektu",
+      "containerUnlocked": "Slēdzene ir nost. Ver vaļā",
+      "customLock": "Šim transportlīdzeklim ir īpaša slēdzene, lai to atvērtu, vajag atslēgu",
+      "doorArmoured": "Durvis ir bruņotas: slēdzenei nevar piekļūt",
+      "doorLocked": "Durvis ir aizslēgtas",
+      "forcedDone": "Slēdzene uzlauzta. Tā vairs nekad neslēgsies",
+      "forcedNoLock": "Šī slēdzene ir uzlauzta. Tā vairs neslēdzas",
+      "gloveboxSmall": "Cimdu nodalījumā ietilpst tikai mazi priekšmeti",
+      "hotwired": "Saslēgts bez atslēgas. Turpmāk savij vadus, lai iedarbinātu",
+      "ignitionCutting": "Izgatavo atslēgu aizdedzes cilindram...",
+      "ignitionForcedDone": "Aizdedze uzlauzta. Tagad to iedarbina jebkurš Skrūvgriezis, un neviena atslēga vairs ne",
+      "ignitionForcedNeedScrew": "Aizdedze ir uzlauzta: tagad to pagriež tikai Skrūvgriezis",
+      "ignitionFused": "Šajā vadu kūlī izdega drošinātājs. Pagaidi dažas minūtes",
+      "ignitionNeedCover": "Vajag Skrūvgriezi rokā, lai noņemtu stūres statņa pārsegu",
+      "ignitionNoKey": "Nav atslēgas. Ar atslēdznieka komplektu vai Skrūvgriezi rokā turi dzinēja taustiņu, lai strādātu pie aizdedzes",
+      "ignitionRestored": "Vadi ir kā bija. Atslēga atkal darbojas",
+      "ignitionSpark": "Vadi dzirksteļo. Savij tos vēlreiz",
+      "keyCrafted": "Atslēga izgatavota",
+      "keyCutHotwired": "Atslēga gatava. Tā neiedarbinās dzinēju, kamēr vadi nav salikti atpakaļ",
+      "keyNoFit": "Šī atslēga šai slēdzenei neder",
+      "keyNotCut": "Šī atslēga neder nevienai slēdzenei",
+      "keypadNeedsKit": "Kodu tastatūra padodas tikai Elektroniskajam atslēdznieka komplektam",
+      "lockpickOrForce": "Transportlīdzeklis ir aizslēgts. Atmūķē slēdzeni vai uzlauz to ar Skrūvgriezi",
+      "nameKeyPrompt": "Nosauc šo atslēgu (atstāj tukšu, lai nosaukumu notīrītu):",
+      "noDoors": "Šim transportlīdzeklim nav durvju, ko aizslēgt",
+      "noGlovebox": "Šim transportlīdzeklim nav cimdu nodalījuma",
+      "noLock": "Šim transportlīdzeklim nav slēdzenes",
+      "noTrunk": "Šim transportlīdzeklim nav bagāžnieka",
+      "openPadlockFirst": "Vispirms atver slēdzeni: tās loks iet caur ķēdi.",
+      "padlockNoKey": "Šai piekaramajai slēdzenei nav atslēgas. Vispirms izmanto uz tās Atslēdznieka komplektu.",
+      "pickBusy": "Kāds jau strādā pie šīs slēdzenes",
+      "pickCharged": "Elektroniskais atslēdznieka komplekts uzlādēts",
+      "pickFlat": "Elektroniskais atslēdznieka komplekts ir izlādējies: turot to rokā, nospied [F] pie Instrumentu akumulatora",
+      "pickFull": "Elektroniskais atslēdznieka komplekts jau ir pilnībā uzlādēts",
+      "renameKey": "Pārdēvēt atslēgu",
+      "screwdriverNothing": "Te Skrūvgriezim nav ko pagriezt",
+      "screwdriverSpent": "Skrūvgrieža gals ir savērpies un nolūzis",
+      "trunkForcedDone": "Bagāžnieka slēdzene uzlauzta. Bagāžnieks vairs nekad neslēgsies",
+      "trunkLocked": "Bagāžnieks ir aizslēgts",
+      "trunkShut": "Vispirms atver bagāžnieku",
+      "vehicleLocked": "Transportlīdzeklis aizslēgts",
+      "vehicleUnlocked": "Transportlīdzeklis atslēgts"
+    },
+    "machine": {
+      "cookTime": "Gatavošanas laiks: %s",
+      "noItems": "Iekšā nav priekšmetu.",
+      "notEnoughFuel": "Nepietiek degvielas. Iekārtai vajag %.1f uz priekšmetu.",
+      "onlyAccepts": "Šī iekārta pieņem tikai: %s",
+      "processing": "Iekārta pašlaik strādā\nPalicis: %s",
+      "refineHelpStart": "Nospied 'Sākt', lai ieslēgtu iekārtu un attīrītu metāllūžņus.\nKatrs metāllūžņu gabals kļūst par attīrītu metālu.\n\nDegvielas daudzums: %.1f",
+      "refineTitle": "Attīrīšanas iekārta",
+      "scrapHelpStart": "Nospied 'Sākt', lai ieslēgtu iekārtu un pārvērstu noteiktus priekšmetus metāllūžņos.\nPriekšmeti, ko nevar pārvērst metāllūžņos, tiks iznīcināti.\n\nDegvielas daudzums: %.1f",
+      "scrapMetal": "Metāllūžņi",
+      "scrapTitle": "Lūžņu iekārta",
+      "seaWaterBottle": "Ūdens pudele (jūras ūdens)",
+      "start": "Sākt",
+      "timeFormat": "%d minūtes %d sekundes",
+      "title": "Iekārta",
+      "waterHelpStart": "Nospied 'Sākt', lai ieslēgtu iekārtu un attīrītu jūras ūdeni.\nKatra jūras ūdens pudele kļūst par dzeramā ūdens pudeli.\n\nDegvielas daudzums: %.1f",
+      "waterTitle": "Ūdens attīrītājs"
+    },
+    "menu": {
+      "putAway": "Noglabāt",
+      "takeOff": "Noņemt"
+    },
+    "note": {
+      "tear": "Plēst",
+      "title": "Zīmīte",
+      "writePrompt": "Uzraksti ziņu uz zīmītes:"
+    },
+    "outfit": {
+      "aztecas": "Aztecas",
+      "ballas": "Ballas",
+      "biker": "Motociklists",
+      "business": "Biznesmenis",
+      "civilian": "Civilists",
+      "cop": "Policists",
+      "country": "Lauku puisis",
+      "criminal": "Noziedznieks",
+      "daNang": "Da Nang",
+      "femaleLabel": "%s (sieviete)",
+      "firefighter": "Ugunsdzēsējs",
+      "groveStreet": "Grove Street",
+      "indian": "Indietis",
+      "mafia": "Mafija",
+      "maleLabel": "%s (vīrietis)",
+      "mechanic": "Mehāniķis",
+      "medic": "Mediķis",
+      "military": "Karavīrs",
+      "morganFreeman": "Morgan Freeman",
+      "rifa": "Rifa",
+      "southclaws": "Southclaws",
+      "swat": "S.W.A.T.",
+      "triad": "Triāda",
+      "vagos": "Vagos"
+    },
+    "phone": {
+      "locatorSynced": "Lokators sinhronizēts, tagad vari atrast telefonu.",
+      "traceFailed": "Mobilo telefonu nevar izsekot"
+    },
+    "plant": {
+      "bottleEmpty": "Pudele ir tukša",
+      "bottleNoWater": "Pudelē nav ūdens",
+      "harvested": "Augs novākts",
+      "invalidSeed": "Nederīgs sēklu veids.",
+      "no": "nē",
+      "noActivePlant": "Podā neaug neviens augs.",
+      "notGrown": "Augs vēl nav pilnībā izaudzis.",
+      "potTitle": "Puķu pods",
+      "seedsAdded": "Sēklas pievienotas puķu podam",
+      "status": "Aktīvs: %s\nSēklu veids: %s\nŪdens: %d\nAugšana: %d/%d",
+      "waterAdded": "Puķu podam pievienota 1 ūdens vienība",
+      "yes": "jā"
+    },
+    "plot": {
+      "entering": "Ieej aizņemtā teritorijā",
+      "leaving": "Atstāj aizņemto teritoriju"
+    },
+    "power": {
+      "offLabel": "%s (izslēgts, %.2f L)",
+      "plugCord": "Pievienot pagarinātāju sadales skapja ievadam",
+      "runningLabel": "%s (darbojas, %.2f L)",
+      "unplugCord": "Atvienot pagarinātāju"
+    },
+    "progress": {
+      "beingTreated": "Tiek ārstēts",
+      "changingClothes": "Pārģērbšanās",
+      "forcingHasp": "Uzlauž aizbīdni",
+      "handcuffing": "Saistīšana ar rokudzelžiem",
+      "harvesting": "Ražas novākšana",
+      "pickingLock": "Atmūķē slēdzeni",
+      "refuelling": "Uzpilda...",
+      "removingHandcuffs": "Noņem rokudzelžus",
+      "treating": "Ārstēšana"
+    },
+    "recipe": {
+      "chainsaw": "Turi [F] pie koka ar uzpildītu Motorzāģi, līdz tas nokrīt; Malkas pagales nokrīt ap stumbru. Motorzāģi uzpildi pie Benzīna kannas uz zemes. Nozāģēts koks ataug pēc trim nedēļām.",
+      "cooker": "Novieto jēlu ēdienu uz iedegtās plīts. Pēc %s sekundēm tas būs pagatavots.",
+      "fishing": "Iemet makšķeri ūdenī. Pagaidi %s–%s sekundes (bez prasmju ietekmes), tad velc ārā. Loms nav garantēts.",
+      "grill": "Divas grila vietas. Uzpildi ar %s L Benzīna, pietiek %s gatavošanas reizēm.",
+      "knifeMeat": "Lieto Nazi uz Rumpja 3 sekundes, lai iegūtu jēlu gaļu. Katru rumpi var sagriezt reizi dienā.",
+      "machinePetrol": "Ielādē iekārtu, uzpildi to ar Benzīnu un izvēlies Sākt. Patērē %s degvielas uz katru ievietoto priekšmetu; katrs priekšmets aizņem %s sekundes, plus vēl līdz %s sekundēm.",
+      "molotov": "Lieto Benzīna kannu uz tukšā Molotova kokteiļa; patērē %s L Benzīna.",
+      "plant": "Iestādi šīs kultūras sēklas Puķu podā, aplaisti to un nogatavojušos augu novāc ar Nazi. Augšana: %s soļi pa %s sekundēm.",
+      "scrapMetal": "Katrs Metāllūžņu gabals dod vienu Attīrīta metāla gabalu.",
+      "scrapValue": "Lūžņu vērtība: %s. Vienā reizē iznāk ne vairāk kā %s priekšmeti.",
+      "seaWater": "Vajag pudeli jūras ūdens; iegūsi tikpat daudz attīrīta ūdens."
+    },
+    "sign": {
+      "body": "Ievadi tekstu, kas tiks parādīts zemāk\nIerakstot '\\', sāksies jauna rindiņa.",
+      "title": "Zīme"
+    },
+    "slot": {
+      "back": "MUGURA",
+      "eyes": "ACIS",
+      "face": "SEJA",
+      "hand": "ROKA",
+      "head": "GALVA",
+      "holster": "FUTRĀLIS",
+      "torso": "RUMPIS"
+    },
+    "toast": {
+      "ammoMixTin": "Vienā kārbā nevar sajaukt divus munīcijas veidus",
+      "ammoTypeMismatch": "Munīcijas veids neatbilst ieroča ielādētajai munīcijai",
+      "ate": "Tu to apēdi",
+      "bagParachuteWorn": "Nevari nēsāt somu, kamēr tev ir izpletnis mugurā",
+      "bagSlotUsed": "Tu jau nēsā somu",
+      "bagWorn": "Tu uzliki somu",
+      "calibreMismatch": "Kalibrs neatbilst ierocim",
+      "carryNoVehicle": "Vispirms noliec to, kas tev rokā",
+      "clothesOnDuty": "Pirms pārģērbšanās beidz dežūru",
+      "clothesWrongGender": "Šis apģērbs neder tava tēla dzimumam",
+      "containerFull": "Nepieciešams vairāk vietu",
+      "cuffedPlayer": "Spēlētājs saistīts ar rokudzelžiem",
+      "dbError": "Servera kļūda",
+      "disarmedPlayer": "Spēlētājs atbruņots",
+      "equipped": "Rokā",
+      "explosiveLive": "Aktivizēta sprāgstviela! Uzsprāgs %d s laikā. Ej prom.",
+      "fuseBurning": "Deglis vēl deg! Nomet to un ej prom. Uzsprāgs %d s laikā.",
+      "gaveItem": "Tu to nodevi",
+      "glassIntact": "Stikls traucē, vispirms to izsit",
+      "gotItem": "Tev iedeva priekšmetu",
+      "handsFull": "Tu jau kaut ko tur rokā",
+      "inventoryFull": "Kabatas ir pilnas",
+      "liquidEmpty": "Tas ir tukšs",
+      "nobodyNear": "Neviens nav pietiekami tuvu",
+      "notHeld": "Rokās nekā nav",
+      "notHungry": "Tu neesi izsalcis",
+      "notInContainer": "Tā vairs tur nav",
+      "notInWorld": "Tā vairs nav",
+      "notOwner": "Tas nav tavs",
+      "notThirsty": "Tev neslāpst",
+      "notWearable": "Šo priekšmetu nevar uzvilkt",
+      "notWorn": "Šajā vietā nekā nav",
+      "parachuteBagWorn": "Nevari nēsāt izpletni, kamēr tev ir soma mugurā",
+      "parachuteWorn": "Tev jau ir uzvilkts izpletnis",
+      "removed": "Noņemts",
+      "selfContainment": "Tas neietilpst pats sevī",
+      "takeOnly": "Iekārtā neko nevar ielikt atpakaļ",
+      "targetBusy": "Viņš šobrīd to nevar paņemt",
+      "targetHandsFull": "Viņam ir pilnas rokas",
+      "tooBig": "Pārāk liels, lai noglabātu: tas jāliek transportlīdzeklī vai kastē",
+      "uncuffed": "Rokudzelži noņemti",
+      "weaponNoAmmo": "Šajā ierocī nav ielādētas munīcijas",
+      "weaponUnloaded": "Ierocis jau ir izlādēts"
+    },
+    "tweak": {
+      "blockingBuild": "Tu traucē būvēt priekšmetu, lūdzu, atkāpies",
+      "finished": "Pielāgošana pabeigta",
+      "playersNearby": "Priekšmetu nevar pārvietot, kamēr tuvumā ir spēlētāji",
+      "tooFar": "Pārāk tālu no sākotnējās būvniecības vietas"
+    },
+    "vehicle": {
+      "alreadyRepaired": "Transportlīdzeklis jau ir pilnībā salabots",
+      "batteryAlready": "Zem motora pārsega jau ir akumulators",
+      "batteryFitted": "Akumulators ievietots",
+      "batteryFlat": "Akumulators ir izlādējies",
+      "batteryPlaced": "Akumulators ievietots vaļīgi: pievelc to ar Terkšķatslēgu",
+      "batteryTightened": "Akumulators pievilkts",
+      "batteryUnbolted": "Akumulators atskrūvēts: auto neiedarbināsies, kamēr to nepievilksi",
+      "bonnetLocked": "Motora pārsegs ir aizslēgts: vispirms atslēdz transportlīdzekli",
+      "bonnetShut": "Vispirms atver motora pārsegu",
+      "canFull": "Benzīna kanna ir pilna",
+      "cowlLocked": "Dzinēja pārsegs ir aizslēgts: vispirms atslēdz transportlīdzekli",
+      "cowlShut": "Vispirms atver dzinēja pārsegu",
+      "engineBroken": "Motors ir bojāts",
+      "engineOn": "Vispirms izslēdz motoru",
+      "engineStalled": "Motors noslāpa",
+      "gasBottleMounted": "Tu uzstādīji gāzes balonu",
+      "gasBottleNone": "Uz šī stiprinājuma pudeles nav",
+      "gasBottleRemoved": "Tu noņēmi gāzes balonu",
+      "gasBottleSlotFull": "Uz šī stiprinājuma pudele jau ir",
+      "layWheel": "Noliec riteni blakus transportlīdzeklim, tad paņem rokā Riteņu atslēgu, lai to uzstādītu.",
+      "needAnotherTool": "Lai turpinātu šī transportlīdzekļa remontu, tev vajag citu rīku",
+      "needRatchet": "Tev vajag Terkšķatslēgu",
+      "needTool": "Lai turpinātu šī transportlīdzekļa remontu, tev vajag: %s",
+      "noBattery": "Motors negriežas: nav akumulatora",
+      "noBatteryIn": "Zem motora pārsega nav akumulatora",
+      "noFuel": "Beigusies degviela",
+      "partFailed": "Neizdevās nomainīt virsbūves detaļu, tavi priekšmeti saglabāti",
+      "partInstalled": "Detaļa uzlikta vaļīgi: pievelc to ar Terkšķatslēgu, citādi tā nokritīs",
+      "partMissing": "Tur vairs nav detaļas, ko noņemt",
+      "partNotHere": "Nostājies pie atbilstošās vietas atslēgtam, stāvošam transportlīdzeklim",
+      "partRemoved": "Virsbūves detaļa noņemta",
+      "partSecured": "Virsbūves detaļa pievilkta",
+      "partSlotTaken": "Tur jau ir detaļa. Vispirms noņem to ar Terkšķatslēgu",
+      "partWrench": "Lai noņemtu virsbūves detaļu, paņem rokā Terkšķatslēgu",
+      "pushHandbrake": "Rokas bremze ir ieslēgta. Iekāp un vispirms to atlaid.",
+      "pushTooHeavy": "Par smagu, lai pastumtu. Ar augstāku Spēka prasmi var pastumt smagākus transportlīdzekļus.",
+      "refuelled": "Uzpildīts",
+      "repaired": "Transportlīdzeklis salabots",
+      "starterBad": "Motors negriežas: starteris ir sabojāts",
+      "starterFitted": "Starteris nomainīts",
+      "starterIn": "Starteris joprojām ir iekšā",
+      "starterOk": "Starteris darbojas, nav ko mainīt",
+      "starterPlaced": "Starteris ievietots vaļīgi: pievelc to ar Terkšķatslēgu",
+      "starterRemoved": "Starteris izņemts",
+      "starterTightened": "Starteris pievilkts",
+      "starterUnbolted": "Starteris atskrūvēts: auto neiedarbosies, kamēr to nepievilksi",
+      "tankFull": "Tvertne ir pilna",
+      "tightenBattery": "Pievelc akumulatoru: citādi auto neiedarbosies",
+      "tightenStarter": "Pievelc starteri: citādi auto neiedarbosies",
+      "trailerAttached": "Piekabe pievienota",
+      "trailerDetached": "Piekabe atvienota"
+    },
+    "weld": {
+      "attachFar": "Pieej tuvāk vietai, kur tas jāliek",
+      "attachNotDefence": "Lai piestiprinātu aizsargbarjeru, turi to rokā",
+      "attachNotDoor": "Uz piekabes durvīm var likt tikai durvis",
+      "attachUnsupported": "Tur tas karātos ārā no piekabes",
+      "attached": "Aizsargbarjera piestiprināta: sametini to, lai nostiprinātu",
+      "grindCut": "Paneļa šuves ir pārgrieztas, un tas nokrīt",
+      "grindNoBattery": "Leņķa slīpmašīnai kabatās vai somā vajag uzlādētu Instrumentu akumulatoru",
+      "grindNoDisc": "Leņķa slīpmašīnai kabatās vai somā vajag Slīpripu",
+      "grindNoPanel": "Tuvumā nav neviena sametināta paneļa, ko nogriezt",
+      "hoseNoWelder": "Vispirms noliec Metināšanas aparātu ne tālāk kā 2,5 metru attālumā no tā",
+      "hoseOff": "Atvienots no Metināšanas aparāta",
+      "hoseOn": "Pieslēgts Metināšanas aparātam",
+      "noCylinder": "Pieslēdz Metināšanas aparātam Gāzes balonu vai Gāzes baloniņu",
+      "noGas": "Metināšanas aparātam pieslēgtajā balonā gāzes šai aizsargbarjerai ir par maz",
+      "noPanel": "Vispirms piestiprini aizsargbarjeru, tad sametini to ar degli",
+      "noPower": "Metināšanas aparātam vajag uzpildītu Ģeneratoru 8 metru attālumā",
+      "noSlots": "Šim transportlīdzeklim aizsargbarjeras neder",
+      "priWelded": "Sametinātu paneli ar lauzni nenoņemsi, nogriez to ar Leņķa slīpmašīnu",
+      "pried": "Panelis atlauzts",
+      "takeTorch": "Noliec Metināšanas aparātu un paņem tā degli",
+      "torchStowed": "Deglis nolikts atpakaļ uz Metināšanas aparāta",
+      "welded": "Panelis sametināts"
+    },
+    "world": {
+      "adjust": "Pielāgot",
+      "buildFlat": "Būvēt guļus",
+      "buildStanding": "Būvēt stāvus",
+      "pitchedTent": "Uzcelta telts"
+    }
+  },
+  "lib": {
+    "webview": {
+      "needBrowser": "Spēlei vajag MTA pārlūku. Ieslēdz to iestatījumos."
+    }
+  },
+  "liquid": {
+    "Apple": "Ābolu sula",
+    "BakingSoda": "Cepamā soda",
+    "CarbonatedWater": "Gāzēts ūdens",
+    "Champagne": "Šampanietis",
+    "CopperOxide": "Vara oksīds",
+    "Diesel": "Dīzeļdegviela",
+    "Ethanol": "Etanols",
+    "Fun": "Jautrība",
+    "HydroAcid": "Sālsskābe",
+    "IronOxide": "Dzelzs oksīds",
+    "IronPowder": "Dzelzs pulveris",
+    "Lemon": "Citronu sula",
+    "Lemonade": "Limonāde",
+    "Magnesium": "Magnijs",
+    "Milk": "Piens",
+    "Oil": "Eļļa",
+    "Orange": "Apelsīnu sula",
+    "Orangeade": "Apelsīnu limonāde",
+    "Petrol": "Benzīns",
+    "ProteinPowder": "Proteīna pulveris",
+    "SeaWater": "Jūras ūdens",
+    "StrongThermite": "Termīta maisījums II",
+    "StrongWhiskey": "Skābais viskijs",
+    "Sugar": "Cukurs",
+    "Thermite": "Termīta maisījums I",
+    "Turpentine": "Terpentīns",
+    "Water": "Ūdens",
+    "Whiskey": "Viskijs",
+    "WineRed": "Sarkanvīns",
+    "WineWhite": "Baltvīns"
+  },
+  "lockpick": {
+    "force": {
+      "driveHelp": "Iedzen asmeni: sit, kad atzīme šķērso vidu",
+      "tip": "Gals",
+      "twistHelp": "Griez: turi, lai pieliktu spēku, atlaid, lai paliktu joslā"
+    },
+    "grip": {
+      "holding": "Tur",
+      "tooLoose": "Par vaļīgu",
+      "tooTight": "Par ciešu"
+    },
+    "hud": {
+      "kitHelp": "Komplekts tur spriegojumu un izgaismo tapiņu, kas ķeras. Turi peles pogu, atlaid, kad noklikšķ.",
+      "pickHelp": "Peles ritenītis: spriegojums. Pārej uz tapiņu un turi peles pogu, lai to paceltu; atlaid, kad noklikšķ, lai to nostiprinātu.",
+      "picks": "Mūķīzeri",
+      "pinsSet": "%d / %d tapiņas nostiprinātas",
+      "tension": "Spriegojums"
+    },
+    "msg": {
+      "lastPickGone": "Pēdējais mūķīzeris komplektā ir sabojāts",
+      "pickSnapped": "Mūķīzeris nolūza slēdzenē"
+    },
+    "pin": {
+      "alreadyUp": "Šī tapiņa jau ir augšā",
+      "binds": "Šī tapiņa ķeras: cel tālāk",
+      "click": "Klikšķis! Atlaid tagad",
+      "falseClickHint": "Viltus klikšķis: atlaid spriegojumu līdz pašai apakšai un cel tālāk",
+      "fellBack": "Nokrita atpakaļ",
+      "freed": "Iestrēgušās tapiņas ir brīvas",
+      "overset": "Pacelta par augstu: iestrēga. Atlaid spriegojumu, lai atbrīvotu",
+      "set": "Nostiprināta",
+      "setFell": "Nostiprināta tapiņa nokrita: vairāk spriegojuma",
+      "springy": "Atsperīga: šī nav īstā tapiņa"
+    },
+    "wire": {
+      "alarm": "Tas bija imobilaizera vads",
+      "dash": "Iedegas panelis",
+      "fuseBlew": "Izdega drošinātājs. Vadu kūlis dažas minūtes ir beigts",
+      "fusesLeft": "Atlikuši drošinātāji: %d",
+      "ignition": "aizdedze",
+      "out": "Vads atbrīvojas",
+      "relay": "relejs",
+      "relayClacks": "Noklikšķ relejs",
+      "restoreHelp": "Atdali savītos vadus: vispirms starteri, akumulatoru pēdējo",
+      "spark": "Īssavienojums! Lec dzirksteles",
+      "starter": "starteris",
+      "touchHelp": "Noklikšķini uz viena kaila gala, tad uz cita, lai tos saliktu kopā",
+      "whirr": "Starteris griežas, bet nekas neaizdegas"
+    }
+  },
+  "loot": {
+    "category": {
+      "foodMedical": "Ēdiens un medicīna",
+      "industrial": "Rūpniecības krājumi",
+      "lowGradeWeapons": "Zemas kvalitātes ieroči",
+      "militaryWeapons": "Militārie ieroči",
+      "ordnance": "Munīcijas krājumi"
+    },
+    "msg": {
+      "cacheSignal": "[ĀRKĀRTAS APRAIDE]: IEROČU SLĒPTUVES SIGNĀLS: AZIMUTS: %.1fDEG ATTĀLUMS: %.1fM NO: %s",
+      "supplyDrop": "[ĀRKĀRTAS APRAIDE]: KRĀJUMU KRAVA: #33CCFF\"%s\"#FFFF00 NOLAIDĪSIES: #FFAA00\"%s\"",
+      "unknownLocation": "nezināma vieta",
+      "unknownType": "Nezināms"
+    },
+    "title": {
+      "lockupStash": "Noliktavas slēptuve",
+      "supplyCrate": "Krājumu lāde",
+      "weaponCache": "Ieroču slēptuve"
+    }
+  },
+  "power": {
+    "menu": {
+      "mainsOff": "Izslēgt galveno slēdzi",
+      "mainsOn": "Ieslēgt galveno slēdzi"
+    }
+  },
+  "radio": {
+    "command": {
+      "usage": "Lietošana: /freq <%.1f-%.1f> (tagad %.2f)"
+    },
+    "control": {
+      "power": "Barošana",
+      "volume": "Skaļums"
+    },
+    "device": {
+      "boombox": "Magnetola",
+      "carRadio": "Auto radio",
+      "cb": "CB radio",
+      "comms": "Sakari",
+      "dispatch": "Dispečera radio",
+      "field": "Lauka rācija",
+      "marine": "Jūras radio",
+      "satellitePhone": "Satelīttālrunis",
+      "set": "Radioiekārta"
+    },
+    "error": {
+      "busy": "Uz %.2f jau kāds raida",
+      "changed": "Kāds tikmēr nomainīja radio iestatījumus: mēģini vēlreiz",
+      "noBattery": "Nav strāvas: ieliec Instrumentu akumulatoru",
+      "noPower": "Radio nav strāvas",
+      "noRadio": "Tam vajag ieslēgtu radio",
+      "noRoom": "Instrumentu akumulatoram nav vietas: atbrīvo rokas vai atbrīvo vietu kabatās",
+      "noSky": "Satelīttālrunim vajag klaju debesi",
+      "noSupply": "Nav strāvas: iedarbini uzpildītu Ģeneratoru 8 metru attālumā vai izmanto ēku ar ieslēgtu elektrību",
+      "noToolBattery": "Tev vajag Instrumentu akumulatoru rokās, kabatās vai somā",
+      "notHeld": "Turi radio rokā, lai to noskaņotu",
+      "receiveOnly": "Šis radio tikai uztver",
+      "reserved": "%.2f pieder radiostacijai"
+    },
+    "hint": {
+      "listenOnly": "Tikai klausies: tu runā pa rāciju, ko ieslēdzi pirmo",
+      "memory": "Turi atmiņas pogu, lai saglabātu frekvenci",
+      "tabs": "Pa kreisi un pa labi pārslēdz rācijas"
+    },
+    "menu": {
+      "useRadio": "Lietot radio"
+    },
+    "mode": {
+      "broadcast": "Apraide",
+      "earpiece": "Austiņa",
+      "speaker": "Skaļrunis",
+      "twoWay": "Divvirzienu"
+    },
+    "power": {
+      "eject": "Izņemt akumulatoru",
+      "install": "Ielikt akumulatoru",
+      "mainsOrGenerator": "Tīkls vai ģenerators",
+      "noBattery": "Nav akumulatora",
+      "vehicle": "Transportlīdzekļa strāva"
+    },
+    "station": {
+      "blueParlor": "Blue Parlor Radio",
+      "capitolWire": "Capitol Wire",
+      "emergencyBroadcast": "Ārkārtas apraide",
+      "jazzAgeBallroom": "Džeza laikmeta balles zāle",
+      "midnightReadings": "Pusnakts lasījumi",
+      "staticOrbit": "Static Orbit"
+    },
+    "status": {
+      "broadcasting": "Raidīšana uz %.2f",
+      "memorySet": "Atmiņā %d saglabāts %.2f",
+      "off": "IZSL.",
+      "radioOff": "Radio izslēgts",
+      "radioOn": "Radio ieslēgts: %.2f",
+      "static": "ŠŅĀKOŅA",
+      "tuned": "Noskaņots uz %.2f",
+      "twoWay": "DIVVIRZ."
+    },
+    "tune": {
+      "askFrequency": "Ievadi frekvenci no %.1f līdz %.1f",
+      "frequency": "Frekvence"
+    }
+  },
+  "ranking": {
+    "column": {
+      "best": "Labākais",
+      "current": "Pašreizējais",
+      "ping": "Pings",
+      "timeAlive": "Nodzīvotais laiks"
+    },
+    "status": {
+      "dead": "Miris"
+    },
+    "time": {
+      "days": "%dd",
+      "hours": "%dh",
+      "minutes": "%dmin"
+    },
+    "window": {
+      "onlineNow": "Tagad tiešsaistē",
+      "title": "Izdzīvošanas reitings",
+      "topTen": "10 labākie personīgie rekordi"
+    }
+  },
+  "replay": {
+    "camera": {
+      "follow": "Sekot",
+      "free": "Brīvi",
+      "orbit": "Orbīta",
+      "side": "Sānis",
+      "top": "Augšā"
+    },
+    "carried": {
+      "hands": "Rokas",
+      "holster": "Maksts",
+      "title": "Līdzi nestās mantas",
+      "worn": "Uzvilkts"
+    },
+    "control": {
+      "accelerate": "Gāze",
+      "aim": "Tēmēt",
+      "backward": "Atpakaļ",
+      "brake": "Bremze",
+      "crouch": "Pietupties",
+      "engineBay": "Motora nodalījums",
+      "enterExit": "Iekāpt/izkāpt",
+      "fire": "Šaut",
+      "forward": "Uz priekšu",
+      "glovebox": "Cimdu nodalījums",
+      "handbrake": "Rokas bremze",
+      "horn": "Taure",
+      "inventory": "Inventārs",
+      "jump": "Lēkt",
+      "left": "Pa kreisi",
+      "lock": "Aizslēgt",
+      "lookBehind": "Skatīties atpakaļ",
+      "nextWeapon": "Nākamais ierocis",
+      "previousWeapon": "Iepriekšējais ierocis",
+      "right": "Pa labi",
+      "sprint": "Sprints",
+      "walk": "Iet"
+    },
+    "event": {
+      "broadcastStarted": "Sāka raidīt uz {freq}",
+      "broadcastStopped": "Beidza raidīt",
+      "buildingMoved": "Pārvietoja {uname} ({pose})",
+      "buildingPlaced": "Novietoja {uname}",
+      "buildingRemoved": "Nojauca {uname}",
+      "buildingRoofed": "Uzlika jumtu {uname}",
+      "buttonPressed": "Nospieda pogu",
+      "clothesChanged": "Pārģērbās",
+      "cookerFoodPlaced": "Uzlika ēdienu uz plīts",
+      "crafted": "Izgatavoja {uname}",
+      "crateOpened": "Atvēra lādi",
+      "died": "Nomira ({cause})",
+      "doorDropped": "Nometa durvis",
+      "doorHauled": "Nesa durvis",
+      "dumpsterOpened": "Atvēra atkritumu konteineru",
+      "dutyChanged": "Dienests mainīts",
+      "explosiveArmed": "Uzvilka {uname}",
+      "explosiveDetonated": "{uname} detonēja",
+      "floodlightSwitched": "Ieslēdza/izslēdza prožektoru",
+      "foodCooked": "Ēdiens pagatavots",
+      "generatorStarted": "Iedarbināja ģeneratoru",
+      "generatorStopped": "Apturēja ģeneratoru",
+      "hitByWeapon": "Trāpīts ar ieroci {weapon}, zaudēja {loss}",
+      "itemCreated": "{uname} izveidots ({source})",
+      "itemDestroyed": "{uname} iznīcināts ({reason})",
+      "itemDropped": "Nometa {uname}",
+      "itemGiven": "Iedeva {uname} spēlētājam {to}",
+      "itemLoaded": "Iekrāva {uname} no {world_uname}",
+      "itemMoved": "Pārvietoja {uname} ({direction})",
+      "itemPickedUp": "Pacēla {uname}",
+      "itemPutAway": "Nolika {uname}",
+      "itemTaken": "Paņēma {uname} no konteinera",
+      "itemUnworn": "Novilka {slot} priekšmetu",
+      "itemWorn": "Uzvilka {uname} ({slot})",
+      "joined": "Pievienojās serverim",
+      "keypadBypassed": "Apgāja {uname} kodu paneli",
+      "keypadFitted": "Uzstādīja kodu paneli uz {uname}",
+      "keypadOpened": "Atvēra {uname} kodu paneli",
+      "keypadWrongCode": "Nepareizs kods {uname} kodu panelī (#{attempts})",
+      "left": "Pameta serveri ({quit_reason})",
+      "leverPulled": "Pavilka strāvas sviru",
+      "lockupUnlocked": "Atslēdza noliktavu",
+      "loggedIn": "Pieteicās",
+      "machineFinished": "Iekārta pabeidza {uname}",
+      "radioBattery": "Radio baterija: {action}",
+      "radioRefused": "Radio atteica: {code}",
+      "radioSetting": "Iestatīja radio {key}",
+      "radioSwitched": "Ieslēdza/izslēdza {device} radio",
+      "radioTuned": "Noskaņoja radio uz {freq}",
+      "rescuedFromMap": "Izglābts no zem kartes",
+      "roofRefused": "Jumts atteikts uz {uname}",
+      "spawned": "Parādījās kartē",
+      "staffAction": "Personāls: {action}, veica {actor}",
+      "vehicleEngine": "Transportlīdzekļa {vehicle_id} aizdedze",
+      "vehicleEntered": "Iekāpa transportlīdzeklī {vehicle_id} (modelis {model}, sēdeklis {seat})",
+      "vehicleExited": "Izkāpa no transportlīdzekļa {vehicle_id}",
+      "vehicleExploded": "Transportlīdzeklis {vehicle_id} uzsprāga",
+      "vehicleGloveboxOpened": "Atvēra transportlīdzekļa {vehicle_id} cimdu nodalījumu",
+      "vehicleGunOverheated": "Transportlīdzekļa {vehicle_id} ierocis pārkarsa",
+      "vehicleLocked": "Aizslēdza/atslēdza transportlīdzekli {vehicle_id}",
+      "vehiclePartFitted": "Uzstādīja detaļu transportlīdzeklim {vehicle_id}",
+      "vehiclePartRemoved": "Noņēma detaļu transportlīdzeklim {vehicle_id}",
+      "vehiclePushed": "Pagrūda transportlīdzekli {vehicle_id}",
+      "vehicleRefuelled": "Uzpildīja transportlīdzekli {vehicle_id}",
+      "vehicleRemoved": "Transportlīdzeklis {vehicle_id} noņemts ({reason})",
+      "vehicleRescued": "Transportlīdzeklis {vehicle_id} izglābts",
+      "vehicleRopeTied": "Piesēja virvi transportlīdzeklim {vehicle_id}",
+      "vehicleRopeUntied": "Atsēja virvi no transportlīdzekļa {vehicle_id}",
+      "vehicleSank": "Transportlīdzeklis {vehicle_id} nogrima",
+      "vehicleStalled": "Transportlīdzekļa {vehicle_id} dzinējs noslāpa ({code})",
+      "vehicleTowbarFitted": "Uzstādīja sakabes āķi transportlīdzeklim {vehicle_id}",
+      "vehicleTowbarRemoved": "Noņēma sakabes āķi transportlīdzeklim {vehicle_id}",
+      "vehicleTrailerAttached": "Piekabināja piekabi transportlīdzeklim {vehicle_id}",
+      "vehicleTrailerDetached": "Atkabināja piekabi no transportlīdzekļa {vehicle_id}",
+      "vehicleWheelFitted": "Uzlika riteni transportlīdzeklim {vehicle_id}",
+      "vehicleWheelRemoved": "Noņēma riteni transportlīdzeklim {vehicle_id}",
+      "vendingBroken": "Izsita tirdzniecības automātu",
+      "wokeUp": "Pamodās"
+    },
+    "protect": {
+      "ended": " >  Tava aizsardzība pēc atkārtojuma ir beigusies.",
+      "endedAttacked": " >  Tava aizsardzība pēc atkārtojuma beidzās: tu uzbruki.",
+      "endedVehicle": " >  Tava aizsardzība pēc atkārtojuma beidzās: tu iekāpi transportlīdzeklī.",
+      "protectedSeconds": " >  Tu esi aizsargāts %d sekundes: neviens nevar ievainot vai aizskart tevi vai tavu transportlīdzekli. Uzbrukums kādam vai iekāpšana transportlīdzeklī to izbeidz.",
+      "timeLeft": "Aizsardzība pēc atkārtojuma: %d s"
+    },
+    "session": {
+      "ended": " >  Atkārtojums ir beidzies.",
+      "higherStaff": " >  Atkārtojums: šis konts pieder augstāka līmeņa personālam.",
+      "loading": " >  Atkārtojums: ielādē...",
+      "loadingCharacter": " >  Atkārtojums: ielādē %s (tēls %d)...",
+      "noSuchTarget": " >  Atkārtojums: nav tāda spēlētāja vai tēla: %s",
+      "nothingRecorded": " >  Atkārtojums: %s šajā laikā nekas nav ierakstīts.",
+      "ready": " >  Atkārtojums gatavs: %d notikumi. Backspace vai poga Apturēt to izbeidz.",
+      "showingOwn": " >  %s tev rāda tava paša tēla atkārtojumu. Backspace vai poga Apturēt to izbeidz.",
+      "summary": " >  %s atkārtojums: %d paraugi, %d notikumi, %d priekšmetu versijas, %d citi spēlētāji, %d transportlīdzekļi (%d daļas).",
+      "targetNothing": " >  Atkārtojums: %s šajā laikā nav nekā ierakstīta."
+    },
+    "ui": {
+      "banner": "ATKĀRTOJUMS",
+      "event": "Notikums",
+      "go": "Aiziet",
+      "goTo": "Pāriet uz",
+      "helpLine": "Tab: pele   Atstarpe: atskaņot   [ ]: ātrums   Bultiņas: solis   PgUp/PgDn: notikums   C: kamera   Backspace: apturēt",
+      "pause": "Pauze",
+      "paused": "(pauze)",
+      "play": "Atskaņot",
+      "player": "Spēlētājs",
+      "skipIdle": "Izlaist dīkstāvi",
+      "stop": "Apturēt",
+      "title": "Atkārtojums",
+      "view": "Skats"
+    }
+  },
+  "seed": {
+    "apple": "Ābols",
+    "banana": "Banāns",
+    "lemon": "Citrons",
+    "orange": "Apelsīns",
+    "tomato": "Tomāts",
+    "unknown": "Nezināms"
+  },
+  "staff": {
+    "bugs": {
+      "alreadyListed": "Jau ir šajā sarakstā? Neziņo vēlreiz: aizej tur, kur tas notiek tev, un nospied pogu.",
+      "attachShot": "Pievienot ekrānuzņēmumu, kas uzņemts, kad rakstīji /bug",
+      "closedNote": "Šis ziņojums ir slēgts. Tava atbilde to atvērs no jauna.",
+      "colIssue": "Problēma",
+      "colKind": "Veids",
+      "colPlayers": "Spēlētāji",
+      "colReport": "Ziņojums",
+      "expectLabel": "Kam, tavuprāt, bija jānotiek? (nav obligāti)",
+      "happensToMe": "Man arī tā notiek",
+      "howToTitle": "Kā uzrakstīt ziņojumu, pēc kura varam salabot kļūdu",
+      "kindLabel": "Kāda veida kļūda tā ir?",
+      "noReports": "Tu vēl neko neesi ziņojis.",
+      "notedThanks": "Pieņemts, paldies. Šo problēmu atradīsi sadaļā Mani ziņojumi.",
+      "reply": "Atbildēt",
+      "sendAnyway": "Sūtīt tāpat",
+      "sendReport": "Sūtīt ziņojumu",
+      "sending": "Sūta...",
+      "sentWithNote": "Ar ziņojumu tiek nosūtīts: kur tu atrodies, tavs transportlīdzeklis, priekšmets rokās, ping, FPS un nesenās skriptu kļūdas.",
+      "stepsFirstNudge": "Ziņojumus ar soļiem salabojam vispirms. Pievieno tos, ja vari, vai sūti tādu, kāds tas ir.",
+      "stepsLabel": "Kā mēs varam to atkārtot? Soli pa solim.",
+      "tabKnown": "Zināmās problēmas",
+      "tabMine": "Mani ziņojumi",
+      "tabReport": "Ziņot par kļūdu",
+      "thanksNumber": "Paldies! Tava ziņojuma numurs ir %d. Atbildes parādīsies šeit.",
+      "tipLanguage": "Raksti savā valodā. Mēs to iztulkosim.",
+      "tipOne": "Viens ziņojums, viena kļūda.",
+      "tipOtherPlaces": "Par krāpniekiem ziņo ar /report. Bloķēšanas apstrīdēšanu un idejas raksti mūsu Discord, nevis šeit.",
+      "tipScreenshot": "Kad raksti /bug, tiek uzņemts ekrānuzņēmums. Tu pats izvēlies, vai to pievienot.",
+      "tipSteps": "Pastāsti soli pa solim, ko darīji, lai mēs varētu to atkārtot.",
+      "tipWhere": "Ziņo tur, kur tas notiek. Līdzi tiek nosūtīta tava atrašanās vieta, transportlīdzeklis un priekšmets tavās rokās.",
+      "updateToast": "Kļūdas ziņojumam %d ir jaunumi. Raksti /bug, lai tos izlasītu.",
+      "updatesLogin": "Taviem kļūdu ziņojumiem ir jaunumi: %d. Raksti /bug, lai tos izlasītu.",
+      "whatHappened": "Kas notika?",
+      "windowTitle": "Kļūdu ziņojumi",
+      "writeReport": "Rakstīt ziņojumu"
+    },
+    "command": {
+      "insufficientAuthority": " >  Tev nav pietiekamu tiesību, lai izmantotu šo komandu."
+    },
+    "duty": {
+      "teleportedToYou": " >  %s#FFFF00 ir teleportējies pie tevis",
+      "teleportedYou": " >  %s#FFFF00 ir tevi teleportējis"
+    },
+    "error": {
+      "alreadyOn": "Tu jau esi pievienojies šai problēmai.",
+      "dailyLimit": "Esi sasniedzis šodienas kļūdu ziņojumu limitu. Paldies par visiem!",
+      "emptyMessage": "Vispirms uzraksti ziņu.",
+      "issueClosed": "Šī problēma ir slēgta.",
+      "notFound": "Šis ziņojums vairs nepastāv.",
+      "notYours": "Šis ziņojums nav tavs.",
+      "saveFailed": "To neizdevās saglabāt; pēc brīža mēģini vēlreiz.",
+      "slowDown": "Pagaidi dažas sekundes līdz nākamajai ziņai.",
+      "tooShort": "Apraksti notikušo mazliet sīkāk (vismaz 20 rakstzīmes).",
+      "tooSoon": "Tu tikko nosūtīji ziņojumu. Pagaidi minūti līdz nākamajam."
+    },
+    "hint": {
+      "building": "Nostājies blakus būvei: tava atrašanās vieta tiek pierakstīta ziņojumā.",
+      "combat": "Pastāsti, kas bija iesaistīts un kāds ierocis. Ja vari, ziņo tur, kur tas notika.",
+      "crash": "Pastāsti, ko darīji dažas sekundes pirms tam. Tavs FPS un nesenās kļūdas tiek pierakstītas.",
+      "interface": "Pastāsti, kurš logs vai izvēlne tā ir un ko tu nospiedi. Ne katrs logs ir redzams ekrānuzņēmumā.",
+      "item": "Turi priekšmetu rokās vai nostājies virs tā: priekšmets tavās rokās tiek pierakstīts ziņojumā.",
+      "other": "Ziņo tur, kur tas notiek: tava atrašanās vieta tiek pierakstīta ziņojumā.",
+      "vehicle": "Iesēdies transportlīdzeklī vai nostājies tam blakus: tas tiek pierakstīts ziņojumā.",
+      "world": "Nostājies tieši tajā vietā: tava atrašanās vieta tiek pierakstīta ziņojumā."
+    },
+    "kind": {
+      "building": "Būvēšana",
+      "combat": "Cīņa",
+      "crash": "Spēles avārija vai lags",
+      "interface": "Saskarne",
+      "item": "Priekšmets",
+      "other": "Kaut kas cits",
+      "world": "Pasaule vai karte"
+    },
+    "moderation": {
+      "banned": " >  #E85454Tu esi banots! #FFFF00Iemesls: #33CCFF%s",
+      "frozen": " >  Administrators tevi iesaldēja",
+      "frozenTimed": " >  Administrators tevi iesaldēja uz %d sekundēm",
+      "kicked": " >  Tevi izmeta no servera, iemesls: #33CCFF%s",
+      "mutedFor": " >  Tev liegta runāšana globālajā čatā uz #FFAA00%d #FFFF00sekundēm, iemesls: #33CCFF%s",
+      "mutedForever": " >  Tev ir liegta runāšana uz visiem laikiem.",
+      "mutedReason": " >  Tev liegta runāšana globālajā čatā, iemesls: #33CCFF%s",
+      "mutedRemaining": " >  Tev ir liegta runāšana. Atlikušais laiks: %s",
+      "unfrozen": " >  Tu vairs neesi iesaldēts.",
+      "unmuted": " >  Tev atkal atļauts runāt.",
+      "warned": " >  Tu esi brīdināts (%d/5) par: %s. 5 brīdinājumi = 1 dienas bans."
+    },
+    "reports": {
+      "noPlayerFound": " >  Neviens spēlētājs nav atrasts.",
+      "noPlayerWithin100m": " >  100 m attālumā nav atrasts neviens spēlētājs"
+    },
+    "status": {
+      "confirmed": "Apstiprināts",
+      "duplicate": "Dublikāts",
+      "fixed": "Salabots",
+      "inProgress": "Tiek labots",
+      "invalid": "Nav kļūda",
+      "needInfo": "Vajag vairāk informācijas",
+      "new": "Jauns",
+      "retest": "Salabots, lūdzu, pārbaudi vēlreiz",
+      "wontfix": "Netiks labots"
+    }
+  },
+  "tutorial": {
+    "hint": {
+      "accessBag": "Savai somai vari piekļūt, nospiežot [H] un saraksta apakšā izvēloties somu.",
+      "addedBag": "Tu ieliki priekšmetu somā. Savai somai vari piekļūt, nospiežot [H] un saraksta apakšā izvēloties somu.",
+      "addedContainer": "Tu ieliki priekšmetu konteinerā. Konteineri ir vietas priekšmetu glabāšanai, piemēram, bagāžnieki, kastes un somas.",
+      "addedPockets": "Tu ieliki priekšmetu kabatās. Ja kabatas ir pilnas, priekšmets tiks ielikts somā.",
+      "bagOnGround": "Īsi nospied [F], lai atvērtu somu, kas guļ uz zemes; turi [F] nospiestu, lai to paceltu.",
+      "bars": "Veselība, bruņas, izsalkums un slāpes ir papīra lapiņas ar desmit rūtiņām. Jo mazāk rūtiņu iekrāsots, jo sliktāk: dzintarkrāsā, kad maz, sarkanā, kad kritiski, un sarkanā tu sāc zaudēt veselību. Toksiskajā mākonī vairāk lapiņu rāda maskas aizsardzību un indi.",
+      "beforeYouGo": "Pirms dodies ceļā: [F] pie kravas auto aizmugures atver bagāžnieku, [G] vadītāja sēdeklī atver cimdu nodalījumu. Ar Terkšķatslēgu var pievilkt vaļīgas durvis un nostiprināt akumulatoru.",
+      "bonnetEmpty": "Nospied [N], lai noliktu to, kas tev rokā. Tad nostājies auto priekšā un nospied [E], lai atvērtu motora pārsegu.",
+      "bonnetOpen": "Nostājies auto priekšā ar tukšām rokām un nospied [E], lai atvērtu motora pārsegu.",
+      "bonnetShut": "Vispirms atbrīvo rokas ar [N]. Tad nostājies kravas auto priekšā un nospied [E], lai atvērtu motora pārsegu.",
+      "chat": "Nospied [T], lai runātu. Tu sāc globālajā čatā, ko lasa visi spēlētāji. /l <ziņa> sasniedz tikai spēlētājus 40 m attālumā, /r <ziņa> aiziet pa tavu līdzi nesto rāciju. Ierakstīti vieni paši, /g, /l vai /r maina, kur runā [T].",
+      "dashboard": "Mērinstrumentu panelis: BAT iedegas, kad akumulators ir vājš, CHK, kad motors ir bojāts. Rādītājs labajā pusē rāda akumulatora uzlādi.",
+      "driveForward": "Turi [W], lai brauktu uz priekšu.",
+      "dropItem": "Kad nomet priekšmetu, citi spēlētāji var to pacelt. Lielāko daļu priekšmetu var atkal pacelt ar [F].",
+      "engineFix": "Paņem rokā rīku (%s), nostājies pie atvērta motora pārsega un nospied [E]. Pagaidi, līdz remonts pabeigts.",
+      "engineOff": "Motors darbojas. Iekāp auto un nospied [Y], lai to izslēgtu.",
+      "fitWheel": "Nospied [F] blakus tukšajai rumbai. Noklikšķini uz uzgriežņa un turi peles pogu, līdz tas ir uzskrūvēts. Uzskrūvē visus 6.",
+      "fuelPour": "Nostājies kreisajā pusē, tieši aiz vadītāja durvīm un pirms aizmugurējā riteņa. Pagriezies pret degvielas tvertnes vāciņu un skaties uz to. Turi nospiestu [F] un nekusties.",
+      "getIn": "Iekāp auto: nostājies pie vadītāja durvīm un nospied [F].",
+      "getInEmpty": "Nospied [N], lai noliktu to, kas tev rokā. Tad iekāp auto: nostājies pie vadītāja durvīm un nospied [F].",
+      "getOutForSeat": "Izkāp ar [F] un tad iekāp no vadītāja puses.",
+      "getOutForTool": "Izkāp ar [F] un paņem rīku: %s.",
+      "handAmmo": "Šeit redzams ~>~ priekšmets tavā rokā un tā munīcija",
+      "help": "Apmaldījies? Jebkurā brīdī raksti /help: tur izskaidroti pamati, taustiņi un komandas. /recipes parāda, ko vari izgatavot.",
+      "holstered": "Tu paslēpi priekšmetu. Paslēptu priekšmetu var ātri paņemt, vēlreiz nospiežot [Y].",
+      "introBag": "Šī ir tava soma. Somas ir papildu glabātuve. Ir daudz dažādu somu ar dažādiem izmēriem.",
+      "introPockets": "Šīs ir tava tēla kabatas. Tā nav tava soma.",
+      "itemOptions": "Šīs ir izvēlētā priekšmeta darbības. \"Paņemt rokā\" ieliek to tev rokā. \"Apvienot\" mēģina to apvienot ar priekšmetu, kas ir tavā rokā.",
+      "keyPrompts": "Šeit redzams ~>~ kādi taustiņi jānospiež",
+      "noFuel": "Tvertne ir tukša. Vispirms piepildi to ar Benzīna kannu.",
+      "noKey": "Atslēgas nav. Turi nospiestu [Y] un izvēlies savienot vadus vai uzlauzt aizdedzes slēdzeni.",
+      "nuts": "Noklikšķini uz uzgriežņa un turi peles pogu, lai to grieztu. Pagriez visus %d uzgriežņus.",
+      "pickUpTool": "Pacel no zemes: %s. Nostājies tam virsū un nospied [F].",
+      "placeWheel": "Nostājies blakus tukšajai rumbai un nospied [N], lai noliktu riteni uz zemes.",
+      "putDownPickUp": "Nospied [N], lai noliktu to, kas tev rokā. Tad pacel: %s.",
+      "radio": "Radio čatam vajag rāciju: atrodi to, ieliec Instrumentu akumulatoru un ieslēdz. /radio vai [R] to atver noskaņošanai (87.5-108). Spēlētāji tajā pašā frekvencē un tās darbības rādiusā saņem tavu /r. Lielākajai daļai transportlīdzekļu ir savs radio.",
+      "startForced": "Paņem rokā rīku %s un turi nospiestu [Y], lai iedarbinātu dzinēju.",
+      "toolDone": "Šis rīks savu uzdevumu ir izpildījis. Uzdevumu saraksts rāda, kurš tev vajadzīgs tagad.",
+      "twistMenu": "Turi nospiestu [Y] un izvēlies „%s”. Ja vadi tikai dzirksteļo, mēģini vēlreiz.",
+      "twistWires": "Turi nospiestu [Y], lai savītu vadus. Ja tie tikai dzirksteļo, mēģini vēlreiz.",
+      "tyresRemove": "Nostājies blakus pārdurtam ritenim un nospied [F]. Noklikšķini uz uzgriežņa un turi peles pogu, līdz tas ir atskrūvēts. Atskrūvē visus 6.",
+      "welcome": "Laipni lūgts mācību režīmā! Paskaties apkārt un izmēģini dažādas lietas. Šeit parādīsies padomi! Ieraksti /exit, lai izietu no mācību režīma.",
+      "wheelLay": "Nospied [N], lai noliktu riteni uz zemes blakus auto. Tad paņem rokā Riteņu atslēgu un nospied [F].",
+      "wheelOff": "Ritenis ir noņemts. Pacel rezerves riteni un noliec to pie rumbas ar [N]. Tad nospied [F], turot rokā rīku: %s."
+    },
+    "msg": {
+      "complete": "Apmācība pabeigta! Raksti /tutorial, lai izietu.",
+      "done": "Tu jau esi pabeidzis apmācību.",
+      "goal": "Lai izietu no apmācības, salabo Bobcat, nomaini tā pārdurtās riepas, piepildi tvertni un aizbrauc ar to.",
+      "roomLoading": "Apmācības telpa vēl tiek ielādēta. Ja ielāde ieilgst, pieslēdzies no jauna un mēģini vēlreiz."
+    },
+    "step": {
+      "changeTyres": "Nomaini pārdurtās riepas",
+      "checklist": "Uzdevumi",
+      "drive": "Brauc",
+      "fillTank": "Uzpildi degvielas bāku",
+      "good": "Labi!",
+      "openBonnet": "Atver motora pārsegu",
+      "repairEngine": "Salabo motoru",
+      "startEngine": "Iedarbini motoru"
+    }
+  },
+  "ui": {
+    "list": {
+      "back": "Atpakaļ",
+      "options": "Opcijas"
+    }
+  },
+  "vehicles": {
+    "armour": {
+      "attachHere": "piestiprināt šeit",
+      "cancel": "atcelt",
+      "grinding": "Griešana",
+      "hangsOffTrailer": "Šeit tas karātos ārā no piekabes",
+      "onlyDoor": "Uz durvīm var likt tikai durvis",
+      "prying": "Atlauž",
+      "welding": "Metināšana"
+    },
+    "bay": {
+      "repairEngine": "Salabot motoru",
+      "repairing": "Remontē",
+      "tightenBattery": "Pievilkt akumulatoru",
+      "tightenStarter": "Pievilkt starteri",
+      "tighteningBattery": "Pievelk akumulatoru",
+      "tighteningStarter": "Pievelk starteri",
+      "unboltBattery": "Atskrūvēt akumulatoru",
+      "unboltStarter": "Atskrūvēt starteri",
+      "unboltingBattery": "Atskrūvē akumulatoru",
+      "unboltingStarter": "Atskrūvē starteri"
+    },
+    "bodypart": {
+      "fitting": "Uzstāda virsbūves detaļu",
+      "removing": "Noņem detaļu",
+      "tightening": "Pievelk detaļu"
+    },
+    "bottle": {
+      "mounting": "Uzstāda gāzes balonu",
+      "taking": "Noņem pudeli"
+    },
+    "fuel": {
+      "fillCan": "Pilda degvielas kannu",
+      "hangUpNozzle": "Pakārt reaktīvās degvielas pistoli",
+      "hoseLimit": "Šļūtene tālāk nesniedzas: pistole atgriezās uz sūkņa",
+      "jetOnly": "Šis gaisa kuģis darbojas ar reaktīvo degvielu, nevis benzīnu.",
+      "petrolOnly": "Šis transportlīdzeklis darbojas ar benzīnu, nevis reaktīvo degvielu.",
+      "pumpNoPower": "Sūknim nav strāvas",
+      "refuelling": "Uzpilda degvielu",
+      "standAtCap": "Uzpildi pie degvielas tvertnes vāciņa: nostājies pie tā un skaties uz to",
+      "takeNozzle": "Paņemt reaktīvās degvielas pistoli"
+    },
+    "general": {
+      "finishFirst": "Vispirms pabeidz pašreizējo darbu ar transportlīdzekli",
+      "getOutFirst": "Vispirms izkāp no transportlīdzekļa",
+      "needOtherTool": "Tev vajag citu instrumentu"
+    },
+    "ghost": {
+      "chainAgo": "Iznīcināts ķēdes sprādzienā pirms %s",
+      "chainBy": "Iznīcināts ķēdes sprādzienā, ko izraisīja %s, pirms %s",
+      "days": "%d d",
+      "explodedAgo": "Iznīcināts sprādzienā pirms %s",
+      "explodedBy": "Iznīcināts sprādzienā, ko izraisīja %s, pirms %s",
+      "hours": "%d h",
+      "minutes": "%d min",
+      "sunkAgo": "Nogrimis pirms %s"
+    },
+    "handbrake": {
+      "off": "Rokas bremze atlaista",
+      "on": "Rokas bremze ieslēgta"
+    },
+    "ignition": {
+      "batteryFlat": "Akumulators ir izlādējies: atskrūvē to ar Terkšķatslēgu motora nodalījumā ([%s]) un ieliec uzlādētu",
+      "batteryLoose": "Akumulators ir vaļīgs: pievelc to ar Terkšķatslēgu motora nodalījumā ([%s])",
+      "bonnetOpen": "Motora pārsegs ir vaļā un aizsedz ceļu: aizver to no transportlīdzekļa priekšas ([%s])",
+      "engineWrecked": "Motors ir sagrauts: salabo to ar rīku %s motora nodalījumā ([%s])",
+      "forceOption": "Uzlauzt aizdedzes cilindru (tas vairs nekad neņems atslēgu)",
+      "forceProgress": "Uzlauž aizdedzi",
+      "forcedNeedsScrewdriver": "Aizdedze ir uzlauzta: turi [%s] ar Skrūvgriezi rokā, lai iedarbinātu motoru",
+      "hotwireOption": "Noņemt pārsegu un izsekot vadus (saslēgt bez atslēgas)",
+      "hotwireProgress": "Saslēdz vadus",
+      "noBattery": "Nav akumulatora: ieliec Auto akumulatoru motora nodalījumā ([%s]) un pievelc to ar Terkšķatslēgu",
+      "noKeyBox": "Nav atslēgas: paskaties cimdu nodalījumā ([%s]) vai turi [%s] ar atslēdznieka komplektu vai Skrūvgriezi rokā",
+      "noKeyHold": "Nav atslēgas: turi [%s] ar atslēdznieka komplektu vai Skrūvgriezi rokā",
+      "pickProgress": "Atmūķē aizdedzi",
+      "restoreOption": "Salikt vadus atpakaļ (atslēga atkal darbosies)",
+      "restoreProgress": "Liek vadus atpakaļ",
+      "starterDead": "Starteris ir sabojāts: atskrūvē to ar Terkšķatslēgu motora nodalījumā ([%s]) un ieliec jaunu",
+      "starterLoose": "Starteris ir vaļīgs: pievelc to ar Terkšķatslēgu motora nodalījumā ([%s])",
+      "starterMissing": "Nav startera: ieliec Starteri motora nodalījumā ([%s]) un pievelc to ar Terkšķatslēgu",
+      "tankEmpty": "Bāka ir tukša: iepildi degvielu no Benzīna kannas",
+      "wiresSparked": "Vadi tikai nodzirksteļoja: turi [%s], lai savītu tos vēlreiz"
+    },
+    "lock": {
+      "craftingKey": "Atslēgas izgatavošana",
+      "fittingChain": "Uzliek slēdzeni ar ķēdi",
+      "forceDoor": "Uzlauž durvju slēdzeni",
+      "forceTrunk": "Uzlauž bagāžnieka slēdzeni",
+      "installingKeypad": "Uzstāda kodu paneli",
+      "nothingLeft": "Šim transportlīdzeklim vairs nav ko aizslēgt",
+      "pickDoor": "Atmūķē durvju slēdzeni",
+      "pickTrunk": "Atmūķē bagāžnieka slēdzeni"
+    },
+    "push": {
+      "handbrakeOn": "rokas bremze ieslēgta",
+      "push": "Stumt",
+      "stop": "Beigt stumt",
+      "tooHeavy": "par smagu"
+    },
+    "repair": {
+      "bitBroken": "Šis transportlīdzeklis ir nedaudz bojāts! Lai to salabotu, paņem rokā āmuru un nospied [E], stāvot transportlīdzekļa priekšā. Vispirms atver motora pārsegu, ja tāds ir.",
+      "broken": "Šis transportlīdzeklis ir bojāts! Lai to salabotu, paņem rokā skrūvgriezi un nospied [E], stāvot transportlīdzekļa priekšā. Vispirms atver motora pārsegu, ja tāds ir.",
+      "slightlyBroken": "Šis transportlīdzeklis ir viegli bojāts! Lai to salabotu, paņem rokā Terkšķatslēgu un nospied [E], stāvot transportlīdzekļa priekšā. Vispirms atver motora pārsegu, ja tāds ir.",
+      "veryBroken": "Šis transportlīdzeklis ir ļoti bojāts! Lai to salabotu, paņem rokā Uzgriežņatslēgu un nospied [E], stāvot transportlīdzekļa priekšā. Vispirms atver motora pārsegu, ja tāds ir."
+    },
+    "towing": {
+      "alreadyHasBar": "Šim transportlīdzeklim jau ir sakabes āķis",
+      "alreadyHitched": "Tur jau kaut kas ir piekabināts",
+      "barFitted": "Sakabes āķis uzstādīts",
+      "barOnRear": "Sakabes āķi uzstāda aizmugurē",
+      "barRemoved": "Sakabes āķis noņemts",
+      "doesNotFit": "Sakabes āķis neder šim transportlīdzeklim",
+      "fitBarFirst": "Uzstādi sakabes āķi, lai šeit piesietu virvi",
+      "fittingBar": "Uzstāda sakabes āķi",
+      "removeBar": "Noņemt sakabes āķi",
+      "removingBar": "Noņem sakabes āķi",
+      "ropeOffFirst": "Vispirms noņem no sakabes āķa virvi vai piekabi",
+      "ropeTied": "Virve piesieta: brauc uzmanīgi",
+      "ropeTooFar": "Virve tik tālu nesniedzas",
+      "ropeUntied": "Virve atsieta",
+      "tieFirst": "Vispirms piesien virvi pie sakabes āķa",
+      "tieToOther": "Tagad piesien virvi pie cita transportlīdzekļa priekšas"
+    },
+    "trunk": {
+      "gloveboxTitle": "Cimdu nodalījums: %s",
+      "occupied": "Kāds skatās šajā bagāžniekā",
+      "open": "Atvērt bagāžnieku",
+      "title": "Bagāžnieks: %s"
+    },
+    "wheel": {
+      "escapeStop": "Escape: pārtraukt",
+      "installingProgress": "Uzstāda riteni: %d uzgriežņi",
+      "ratchet": "Terkšķatslēga",
+      "removingProgress": "Noņem riteni: %d uzgriežņi",
+      "standBeside": "Nostājies pie riteņa ar Riteņu atslēgu rokā",
+      "takes": "Šim transportlīdzeklim der: %s",
+      "threadHint": "Noklikšķini uz uzgriežņa vai izvēlies to ar [A] un [D]. Turi peles pogu vai [Space], lai to uzskrūvētu.",
+      "unavailable": "Darbs ar riteņiem pašlaik nav pieejams; pēc brīža mēģini vēlreiz",
+      "undoHint": "Noklikšķini uz uzgriežņa vai izvēlies to ar [A] un [D]. Turi peles pogu vai [Space], lai to atskrūvētu."
+    }
+  },
+  "weapons": {
+    "damage": {
+      "bleeding": "(asiņo)",
+      "wounded": "Ievainots: %s  -%d hp"
+    },
+    "part": {
+      "body": "ķermenis",
+      "groin": "cirksnis",
+      "head": "galva",
+      "leftArm": "kreisā roka",
+      "leftLeg": "kreisā kāja",
+      "rightArm": "labā roka",
+      "rightLeg": "labā kāja",
+      "torso": "rumpis"
+    }
+  },
+  "world": {
+    "door": {
+      "pullChain": "(Turi) Vilkt ķēdi"
+    },
+    "facility": {
+      "airstripGate": "Skrejceļa vārti",
+      "blastDoor": "Sprādzienizturīgas durvis",
+      "catwalk": "Laipa",
+      "codeListHeader": "Drošības sistēmas kodi. %s:",
+      "controlTower": "Vadības tornis",
+      "generator": "Ģenerators",
+      "headquarters": "Štābs",
+      "innerDoor1": "Iekšējās durvis 1",
+      "innerDoor2": "Iekšējās durvis 2",
+      "mainControl": "Galvenā vadība",
+      "mainGate": "Galvenie vārti",
+      "passage1": "Eja 1",
+      "passage2": "Eja 2",
+      "shaft": "Šahta"
+    },
+    "note": {
+      "chilliad": "pie Chiliad, viņš jau bija miris, kad es tur nonācu",
+      "friendsHouse": "tam, kas šo atradīs: es nolēmu aiziet pie drauga",
+      "hiddenKey": "Es tur paslēpu atslēgu, viņi to neatradīs",
+      "howLong": "Nezinu, cik ilgi paies, kamēr viņi mani atradīs",
+      "ranchLeft": "Es pametu rančo, viņi man dzenas pakaļ"
+    },
+    "puzzle": {
+      "computer": "Dators",
+      "door": "Durvis",
+      "doorLocked": "Tu pavelc durvis, bet tās nekustas, slēdzene šķiet cieta.\nBez atslēgas tu šeit netiksi cauri.\nVarbūt tev vajadzētu pameklēt šķūnī?",
+      "doorUnlocked": "Tu atslēdzi noslēpumaino durvju slēdzeni!",
+      "hddInstalled": "Tev izdevās uzstādīt cieto disku, sevi nenositot ar strāvu, labs darbs!",
+      "hddInstalling": "Tu sāc pieslēgt cieto disku atpakaļ datoram.",
+      "keypadBroken": "Kodu panelis izskatās bojāts",
+      "keypadNearby": "Šīs durvis ir aizslēgtas elektroniski, tās vada tuvumā esošs kodu panelis.",
+      "noHardDisk": "Tu mēģini ieslēgt datoru, bet cietā diska nav.\nTu brīnies, kur tas varētu būt, un domā, ka tas ir ļoti aizdomīgi.\nTuvumā nav nekā noderīga."
+    },
+    "tree": {
+      "noFuel": "Motorzāģī nav degvielas"
+    }
+  }
+}

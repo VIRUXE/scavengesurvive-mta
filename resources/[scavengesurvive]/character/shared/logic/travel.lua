@@ -148,13 +148,13 @@ end
 
 -- lang:begin
 M.LABELS = {
-    walking = "Walking",
-    running = "Running",
-    sprinting = "Sprinting",
-    crouching = "Crouching",
-    swimming = "Swimming",
-    driving = "Driving",
-    air = "Falling",
+    walking = "character.activity.walking",
+    running = "character.activity.running",
+    sprinting = "character.activity.sprinting",
+    crouching = "character.activity.crouching",
+    swimming = "character.activity.swimming",
+    driving = "character.activity.driving",
+    air = "character.activity.falling",
 }
 -- lang:end
 
@@ -180,22 +180,22 @@ function M.duration(ms)
 end
 
 -- The /mstats window (ui showInfo spec): one row per kind of movement, then jumps and time knocked out. tr(text)
--- puts the labels in the reader's language (the server passes lang.textFor for the player), identity by default.
+-- puts the labels in the reader's language (the server passes lang.textFor for the player), English by default.
 function M.window(t, tr)
     tr = tr or function(s)
-        return s
+        return exports.data:t("en", s)
     end
     local rows = {}
     for _, kind in ipairs(M.KINDS) do
         rows[#rows + 1] = { tr(M.LABELS[kind]), M.distance(t.dist[kind]), M.duration(t.time[kind]) }
     end
-    rows[#rows + 1] = { tr("Jumps"), tostring(t.jumps or 0), "", colour = "#33CCFF" }
-    rows[#rows + 1] = { tr("Climbs"), tostring(t.climbs or 0), "", colour = "#33CCFF" }
-    rows[#rows + 1] = { tr("Ladders"), M.distance(t.ladderM), "", colour = "#33CCFF" }
-    rows[#rows + 1] = { tr("Knocked out"), "", M.duration(t.knockedOutMs), colour = "#33CCFF" }
-    local header = "#FFFFFF" .. tr("Movement this session (resets when you log in)")
-    local columns = { tr("Activity"), tr("Distance"), tr("Time") }
-    return { title = tr("Travel stats"), header = header, columns = columns, rows = rows }
+    rows[#rows + 1] = { tr("character.travel.jumps"), tostring(t.jumps or 0), "", colour = "#33CCFF" }
+    rows[#rows + 1] = { tr("character.travel.climbs"), tostring(t.climbs or 0), "", colour = "#33CCFF" }
+    rows[#rows + 1] = { tr("character.travel.ladders"), M.distance(t.ladderM), "", colour = "#33CCFF" }
+    rows[#rows + 1] = { tr("common.state.knockedOut"), "", M.duration(t.knockedOutMs), colour = "#33CCFF" }
+    local header = "#FFFFFF" .. tr("character.travel.sessionHeader")
+    local columns = { tr("character.travel.activity"), tr("character.travel.distance"), tr("common.travel.time") }
+    return { title = tr("character.travel.title"), header = header, columns = columns, rows = rows }
 end
 
 return M

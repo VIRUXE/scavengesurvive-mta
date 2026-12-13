@@ -76,10 +76,10 @@ return function(ctx)
         end
         local miss = exports.character:skillTimeModifier(player, fishing.MISS_PER_MILLE, "Fishing")
         if not fishing.caught(math.random(0, 999), miss) then
-            toast(player, "FISHUNLUCKY")
+            toast(player, "items.fish.unlucky")
             return M.cancel(player)
         end
-        toast(player, "FISHLINETUG")
+        toast(player, "items.fish.lineTugging")
         setPedAnimation(player, "SWORD", "sword_block", -1, true, false, false, false)
         exports.character:gainSkill(player, "Fishing")
         a.landing = true
@@ -100,7 +100,7 @@ return function(ctx)
         local _, _, pz = getElementPosition(player)
         local level = tonumber(water)
         if not level or level > pz + 1.0 then
-            return toast(player, "FISHNCLOSER")
+            return toast(player, "items.fish.needCloser")
         end
         local wait = exports.character:skillTimeModifier(player, fishing.waitMs(), "Fishing")
         local a = { rodId = held.id, dist = dist }
@@ -111,7 +111,7 @@ return function(ctx)
         end, wait, 1)
         active[player] = a
         triggerClientEvent(player, "fishingStarted", player)
-        toast(player, "FISHFISHING")
+        toast(player, "items.fish.casting")
     end, { rate = 3 })
 
     net.handler("fishCancelRequested", function(player)

@@ -156,7 +156,12 @@ local function setMode(p, mode, announce)
     persist(p)
     triggerClientEvent(p, "chatModeChanged", p, mode)
     if announce then
-        local key = ({ [0] = "RADIOLOCAL", [1] = "RADIOGLOBAL", [2] = "RADIOFREQUN", [3] = "RADIOADMINC" })[mode]
+        local key = ({
+            [0] = "chat.radio.off",
+            [1] = "chat.radio.globalOn",
+            [2] = "chat.radio.frequencyOn",
+            [3] = "chat.radio.adminOn",
+        })[mode]
         sayLang(p, key, freq)
     end
     return true
@@ -468,8 +473,7 @@ local function deliver(p, text, mode)
         local alone = #players <= 1 -- the speaker is in the list too: no one else within range
         each = function(reader)
             if reader == p then
-                return alone
-                    and { note = lang.textFor(p, "No one nearby saw your message. /g <message> talks to everyone.") }
+                return alone and { note = lang.textFor(p, "chat.say.noOneNearby") }
             end
             local rx, ry, rz = getElementPosition(exports.staff:getSpectateTarget(reader) or reader)
             return { dist = math.floor(getDistanceBetweenPoints3D(x, y, z, rx, ry, rz) + 0.5) }
@@ -503,7 +507,7 @@ local function accept(p, text)
     end
     if logic.flood(get(p), getTickCount()) then
         exports.staff:mutePlayer(p, logic.FLOOD_MUTE_S, "chat flooding")
-        sayLang(p, "MUTEDFLOODM")
+        sayLang(p, "chat.say.mutedFlood")
         return false
     end
     text = tostring(text or ""):gsub("^%s+", ""):gsub("%s+$", "")
@@ -573,7 +577,7 @@ addCommandHandler("quiet", function(p)
     end
     local st = get(p)
     st.quiet = not st.quiet
-    sayLang(p, st.quiet and "RADIOQUIET1" or "RADIOQUIET0")
+    sayLang(p, st.quiet and "chat.radio.receiverOff" or "chat.radio.receiverOn")
 end)
 
 -- the web chat's channel tabs (setMode refuses the staff channel to a player who is not staff)
@@ -705,7 +709,7 @@ net.handler("chatCommandIssued", function(p, name, args, ranOnClient)
         log.event("chat.commandUsed", { player = p, command = name }, "debug")
     end
     if not ran then
-        local unknown = lang.formatFor(p, "There is no /%s command. /help explains the basics.", name)
+        local unknown = lang.formatFor(p, "chat.say.unknownCommand", name)
         outputChatBox(unknown, p, 255, 80, 80)
     end
 end, { rate = 5 })
@@ -825,13 +829,16 @@ playerCommand("help", function(p)
 end)
 
 playerCommand("chatinfo", function(p)
-    exports.ui:showInfo(p, logic.textWindow(lang.textFor(p, "Chat"), exports.data:t(langOf(p), "GENCOMDCHAT")))
+    exports.ui:showInfo(
+        p,
+        logic.textWindow(lang.textFor(p, "chat.info.chatTitle"), exports.data:t(langOf(p), "chat.info.chatText"))
+    )
 end)
 
 playerCommand("rules", function(p)
     db.one("SELECT svalue FROM settings WHERE skey = 'server.rules'", {}, function(row, pl)
         if isElement(pl) then
-            local title = lang.textFor(pl, "Rules")
+            local title = lang.textFor(pl, "chat.info.rulesTitle")
             exports.ui:showInfo(pl, logic.listWindow(title, logic.listSetting(row and row.svalue), trFor(pl)))
         end
     end, p)
@@ -870,7 +877,7 @@ end)
 
 playerCommand("pos", function(p)
     local x, y, z = getElementPosition(p)
-    outputChatBox(" >  " .. lang.formatFor(p, "Position: #33CCFF%.2f, %.2f, %.2f", x, y, z), p, 255, 255, 0, true)
+    outputChatBox(" >  " .. lang.formatFor(p, "chat.say.position", x, y, z), p, 255, 255, 0, true)
 end)
 
 -- The MoTD as data: the web chat shows it as a slip of its own (client/webchat.lua). Nothing when none is set,
@@ -880,7 +887,7 @@ local function sendMotd(p, asked)
     if type(motd) == "string" and motd ~= "" then
         triggerClientEvent(p, "chatMotdSent", p, motd)
     elseif asked then
-        outputChatBox(" >  " .. lang.textFor(p, "There is no message of the day."), p, 255, 255, 0, true)
+        outputChatBox(" >  " .. lang.textFor(p, "chat.say.noMotd"), p, 255, 255, 0, true)
     end
 end
 
@@ -938,21 +945,17 @@ end)
 -- The "has joined" line for everyone, in each reader's language, with the joiner's language after it.
 addEventHandler("playerJoinAnnounced", root, function(code)
     if #history > 0 then
-        outputChatBox(exports.data:translate(code, logic.HISTORY_HEADER), source, 255, 255, 255, true)
+        outputChatBox(exports.data:t(code, logic.HISTORY_HEADER), source, 255, 255, 255, true)
         triggerClientEvent(source, "chatHistorySent", source, history)
     end
     local name = nameOf(source)
-    local english = logic.languageName(code)
+    local nameKey = logic.languageName(code)
     for _, recipient in ipairs(getElementsByType("player")) do
         -- the joiner has no session yet, so auth cannot say their language: use the one the event carries
         local readerLang = recipient == source and code or lang.code(recipient)
-        local template = exports.data:translate(readerLang, logic.JOINED)
         -- the joiner's language under the name the reader calls it by
-        local langName = exports.data:translate(readerLang, english)
-        local ok, line = pcall(string.format, template, name, langName)
-        if not ok then
-            line = string.format(logic.JOINED, name, english)
-        end
+        local langName = exports.data:t(readerLang, nameKey)
+        local line = exports.data:t(readerLang, logic.JOINED, name, langName)
         outputChatBox(line, recipient, 255, 255, 255, true)
     end
 end)

@@ -9,11 +9,11 @@ return function(ctx)
 
     -- lang:begin
     local SECTION_LABELS = {
-        held = "Hands",
-        holster = "Holster",
-        worn = "Worn",
-        bag = "Bag",
-        pockets = "Pockets",
+        held = "replay.carried.hands",
+        holster = "replay.carried.holster",
+        worn = "replay.carried.worn",
+        bag = "common.inventory.bag",
+        pockets = "common.box.pockets",
     }
     -- lang:end
     local ORDER = { "held", "holster", "worn", "bag", "pockets" }
@@ -29,7 +29,8 @@ return function(ctx)
             return
         end
         local sw, sh = guiGetScreenSize()
-        win = guiCreateWindow(sw - W - 12, math.max(60, sh * 0.5 - H / 2), W, H, lang.text("Carried items"), false)
+        win =
+            guiCreateWindow(sw - W - 12, math.max(60, sh * 0.5 - H / 2), W, H, lang.text("replay.carried.title"), false)
         guiWindowSetSizable(win, false)
         grid = guiCreateGridList(10, 26, W - 20, H - 36, false, win)
         guiGridListAddColumn(grid, "", 0.66)
@@ -115,7 +116,7 @@ return function(ctx)
         end
         shown = text
         guiGridListClear(grid)
-        local title = lang.text("Carried items")
+        local title = lang.text("replay.carried.title")
         guiSetText(win, actor and actor.name and (title .. ": " .. actor.name) or title)
         if #rows == 0 then
             local row = guiGridListAddRow(grid)

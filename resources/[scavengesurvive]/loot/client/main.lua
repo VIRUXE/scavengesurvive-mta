@@ -10,6 +10,7 @@ local function loadFile(path)
 end
 local drops = loadFile("shared/logic/drops.lua")
 local models = loadstring(exports.lib:getModule("models"), "=lib/models.lua")()
+local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 
 -- smoke_flare blows along the effect's local Y axis, so a -90 pitch points it up instead of sideways (#112)
 local FLARE_RX = -90
@@ -191,7 +192,7 @@ addEventHandler("onClientRender", root, function()
             local sx, sy = getScreenFromWorldPosition(c.x, c.y, c.z + 1.2, 0, false)
             if sx then
                 local scale = (sh / 1080) * (d2 < 9 and 1.1 or 0.9)
-                local text = drops.TITLES[c.kind] or "Crate"
+                local text = lang.text(drops.TITLES[c.kind] or drops.TITLES.supply)
                 local shadow, fill = tocolor(0, 0, 0, 200), tocolor(255, 255, 0, 230)
                 dxDrawText(text, sx + 1, sy + 1, sx + 1, sy + 1, shadow, scale, "default-bold", "center", "center")
                 dxDrawText(text, sx, sy, sx, sy, fill, scale, "default-bold", "center", "center")
@@ -278,9 +279,12 @@ addEventHandler("onClientResourceStop", resourceRoot, function()
     spots = {}
 end)
 
-local interactionLang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 -- lang:begin
-local CRATE_ACTIONS = { supply = "Open supply crate", cache = "Open weapon cache", lockup = "Open the stash" }
+local CRATE_ACTIONS = {
+    supply = "common.action.openSupplyCrate",
+    cache = "common.action.openWeaponCache",
+    lockup = "common.action.openStash",
+}
 -- lang:end
 function interactionActions()
     local c = crateNear()
@@ -290,7 +294,7 @@ function interactionActions()
     return {
         {
             id = "crate:" .. c.id,
-            label = interactionLang.text(CRATE_ACTIONS[c.kind] or CRATE_ACTIONS.supply),
+            label = lang.text(CRATE_ACTIONS[c.kind] or CRATE_ACTIONS.supply),
             event = "supplyCrateOpenRequested",
             target = c.id,
             element = c.obj, -- hud outlines the selected entry's object in the world

@@ -782,10 +782,10 @@ return function(ctx)
         local spec = { lockKey = key, seed = cRow.id, x = pos.x, y = pos.y, z = pos.z + 0.3 }
         local started, code
         if uname == "LockpickKit" or uname == "LockBreaker" then
-            spec.tier, spec.title = tier, lang.textFor(player, "Picking the lock")
+            spec.tier, spec.title = tier, lang.textFor(player, "items.progress.pickingLock")
             started, code = exports.lockpick:startSession(player, spec)
         elseif uname == "Crowbar" and tier <= CROWBAR_TIER then
-            spec.level, spec.tool, spec.title = tier, "Crowbar", lang.textFor(player, "Forcing the hasp")
+            spec.level, spec.tool, spec.title = tier, "Crowbar", lang.textFor(player, "items.progress.forcingHasp")
             started, code = exports.lockpick:startForce(player, spec)
         else
             return toast(player, tier <= CROWBAR_TIER and "CONTAINERLOCKED" or "CONTAINERLOCKEDHARD")

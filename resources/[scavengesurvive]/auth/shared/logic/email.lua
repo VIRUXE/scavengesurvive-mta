@@ -1,7 +1,7 @@
 -- Optional email confirmation for server news. The server mails a 6-digit code
 -- (a row in email_outbox, sent by ops/mailer) and the player types it
 -- into an input dialog. Pure: validation, the code checks and the dialog and mail texts; the server keeps the
--- state per player and passes tr (its translation for the player's dialog language), identity by default.
+-- state per player and passes tr (its translation for the player's dialog language), English by default.
 local email = {}
 
 email.MAX_LEN = 254 -- RFC 5321 path limit
@@ -13,8 +13,9 @@ email.RESEND_MS = 60 * 1000
 email.MAX_SENDS = 5 -- codes mailed per connection
 email.MAX_ACCOUNTS = 3 -- confirmed accounts sharing one address
 
+-- the default tr: English, for a caller with no player to translate for
 local function identity(s)
-    return s
+    return exports.data:t("en", s)
 end
 
 local function trim(s)
@@ -127,33 +128,28 @@ end
 
 -- lang:begin
 email.TEXTS = {
-    emailTitle = "Server news by email",
-    codeTitle = "Enter your confirmation code",
-    registerNote = "After creating your account, you can add an email address to receive server news.",
-    emailBody = "Want to receive news about Scavenge & Survive? Enter your email address and we'll send you a"
-        .. " 6-digit confirmation code.\nYou can also choose Skip and play without an email address.",
-    skip = "Skip",
-    codeBody = "We sent a 6-digit code to %s.\nType it below and press Accept.\n\nCheck your inbox and spam folder;"
-        .. " it can take a minute.\nWrong address? Type the right one in the box instead.\nNothing arrived? Leave the"
-        .. " box empty and press Accept for a new code (once a minute).",
-    EMPTY = "Type your email address.",
-    TOO_LONG = "That email address is too long.",
-    SPACES = "An email address has no spaces.",
-    FORMAT = "That is not a valid email address (name@example.com).",
-    TAKEN = "That email address is already used by 3 accounts. Use another one.",
-    DB_ERROR = "Something went wrong, try again.",
-    COOLDOWN = "Wait %d seconds before asking for another code.",
-    SENT = "A new code is on its way.",
-    WRONG = "Wrong code, %d tries left.",
-    EXPIRED = "That code has expired. A new one is on its way.",
-    LOCKED = "Too many wrong codes. A new one is on its way.",
-    NOT_CODE = "Type the 6-digit code from the email.",
-    leftReason = "Left without confirming email",
-    limitReason = "Too many confirmation emails, rejoin later",
-    mailSubject = "Your Scavenge & Survive confirmation code: %s",
-    mailBody = "Hello %s,\n\nYour Scavenge & Survive confirmation code is:\n\n    %s\n\nType it into the dialog in"
-        .. " the game. It is valid for 15 minutes.\n\nIf you didn't request this, ignore this email.\n\n"
-        .. "Scavenge & Survive",
+    emailTitle = "auth.email.title",
+    codeTitle = "auth.email.codeTitle",
+    registerNote = "auth.email.registerNote",
+    emailBody = "auth.email.askBody",
+    skip = "auth.email.skip",
+    codeBody = "auth.email.codeBody",
+    EMPTY = "auth.email.empty",
+    TOO_LONG = "auth.email.tooLong",
+    SPACES = "auth.email.spaces",
+    FORMAT = "auth.email.badFormat",
+    TAKEN = "auth.email.taken",
+    DB_ERROR = "auth.email.dbError",
+    COOLDOWN = "auth.email.cooldown",
+    SENT = "auth.email.sent",
+    WRONG = "auth.email.wrongCode",
+    EXPIRED = "auth.email.expired",
+    LOCKED = "auth.email.locked",
+    NOT_CODE = "auth.email.notCode",
+    leftReason = "auth.email.leftReason",
+    limitReason = "auth.email.limitReason",
+    mailSubject = "auth.mail.subject",
+    mailBody = "auth.mail.body",
 }
 -- lang:end
 
@@ -162,7 +158,7 @@ local function fmt(tr, key, ...)
     if ok then
         return out
     end
-    return string.format(email.TEXTS[key], ...)
+    return tr(email.TEXTS[key])
 end
 
 local ERROR_COLOUR, TEXT_COLOUR = "#FF6060", "#FFFFFF"

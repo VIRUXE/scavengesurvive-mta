@@ -193,16 +193,16 @@ end
 -- container a held item went into ("inventory", "bag" or anything else).
 function M.moveTipKey(from, to, containerKind)
     if from == "held" and to == "bag" then
-        return "TUTORACCBAG"
+        return "tutorial.hint.accessBag"
     elseif from == "held" and to == "world" then
-        return "TUTORDROITM"
+        return "tutorial.hint.dropItem"
     elseif from == "held" and to == "container" then
         if containerKind == "inventory" then
-            return "TUTORINVADD"
+            return "tutorial.hint.addedPockets"
         elseif containerKind == "bag" then
-            return "TUTORADDBAG"
+            return "tutorial.hint.addedBag"
         end
-        return "TUTORADDCNT"
+        return "tutorial.hint.addedContainer"
     end
     return nil
 end

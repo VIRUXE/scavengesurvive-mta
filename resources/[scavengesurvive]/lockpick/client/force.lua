@@ -140,7 +140,7 @@ local function drawDriving(now)
     local pos = force.marker(now - session.startedAt, p)
     draw.box(b.x + b.w * pos - 1.2, b.y - 4, 2.4, b.h + 8, COL.marker, "center")
     draw.progressBar(b.x, b.y + 26, b.w, 5, session.depth, 205, 205, 210, 235, "center")
-    title(strings().text("Drive the blade in: strike as the marker crosses the middle"), b.y + 40)
+    title(strings().text("lockpick.force.driveHelp"), b.y + 40)
 end
 
 local function drawTwisting(now)
@@ -158,7 +158,7 @@ local function drawTwisting(now)
     local over = session.torque > centre + p.zone
     draw.box(gx - 4, g.y + g.h * (1 - torque) - 1.2, g.w + 8, 2.4, over and COL.over or COL.needle, "center")
     draw.progressBar(BAR.x, BAR.y + 26, BAR.w, 5, session.twisted, 120, 220, 130, 235, "center")
-    title(strings().text("Twist: hold to wind it on, ease off to stay inside the band"), BAR.y + 40)
+    title(strings().text("lockpick.force.twistHelp"), BAR.y + 40)
 end
 
 addEventHandler("onClientRender", root, function()
@@ -190,7 +190,7 @@ addEventHandler("onClientRender", root, function()
     end
     local l = strings()
     draw.text({
-        text = l.text("Tip"),
+        text = l.text("lockpick.force.tip"),
         x = 200,
         y = 304,
         lx = 0.2,
@@ -201,7 +201,7 @@ addEventHandler("onClientRender", root, function()
     })
     local left = math.max(0, 1 - session.wear - session.slips * 0.5 / force.WEAR_MAX)
     draw.progressBar(222, 307, 60, 4, left, 200, 200, 205, 235, "center")
-    title(l.text("Escape: stop"), 330)
+    title(l.text("vehicles.wheel.escapeStop"), 330)
     if isPedDead(localPlayer) then
         return leave()
     end

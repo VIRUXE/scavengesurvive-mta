@@ -56,7 +56,7 @@ local function table_(x, y, w, title, heads, rows, rowH, nRows)
     y = y + rowH
     dxDrawRectangle(x, y, w, rowH * (nRows + 1), COL.list)
     local nameRight = x + w - pad - cellW * #heads
-    text(lang.text("Name"), x + pad + 14 * s, y, nameRight, y + rowH, COL.dim, 0.5)
+    text(lang.text("common.list.name"), x + pad + 14 * s, y, nameRight, y + rowH, COL.dim, 0.5)
     for k, head in ipairs(heads) do
         local right = x + w - pad - cellW * (#heads - k)
         text(head, right - cellW, y, right, y + rowH, COL.dim, 0.5, nil, "right")
@@ -92,7 +92,7 @@ local function onlineRows(elapsed)
             -- paused (staff on duty): shown, not ticking
             cell = { logic.duration(logic.secondsAt(r.s, r.run, elapsed)), r.run and COL.running or COL.resting }
         elseif r.state == "dead" then
-            cell = { lang.text("Dead"), COL.dead }
+            cell = { lang.text("ranking.status.dead"), COL.dead }
         else
             cell = { "-", COL.dim }
         end
@@ -110,7 +110,7 @@ local function topRows(elapsed)
         if r.cur then
             cur = { logic.duration(logic.secondsAt(r.cur, r.curRun, elapsed)), r.curRun and COL.running or COL.resting }
         else
-            cur = { lang.text("Dead"), COL.dead }
+            cur = { lang.text("ranking.status.dead"), COL.dead }
         end
         out[#out + 1] = { name = r.name, me = r.me, cells = { best, cur } }
     end
@@ -132,7 +132,7 @@ local function render()
     local x, y = (sw - w) / 2, math.max(4 * s, (sh - h) / 2)
     dxDrawRectangle(x, y, w, h, COL.box)
     text(
-        lang.text("Survival ranking"),
+        lang.text("ranking.window.title"),
         x + margin,
         y + margin,
         x + w - margin,
@@ -148,14 +148,14 @@ local function render()
         x + margin,
         cy,
         leftW,
-        lang.text("Online now"),
-        { lang.text("Time alive"), lang.text("Ping") },
+        lang.text("ranking.window.onlineNow"),
+        { lang.text("ranking.column.timeAlive"), lang.text("ranking.column.ping") },
         online,
         rowH,
         nRows
     )
-    local heads = { lang.text("Best"), lang.text("Current") }
-    table_(x + margin + leftW + gap, cy, rightW, lang.text("Top 10 personal bests"), heads, top, rowH, nRows)
+    local heads = { lang.text("ranking.column.best"), lang.text("ranking.column.current") }
+    table_(x + margin + leftW + gap, cy, rightW, lang.text("ranking.window.topTen"), heads, top, rowH, nRows)
 end
 
 local function show()

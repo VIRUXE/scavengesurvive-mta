@@ -1,0 +1,4870 @@
+{
+  "auth": {
+    "access": {
+      "banned": "Zabanován: %s",
+      "never": "Nikdy",
+      "notInWhitelist": "Není na whitelistu",
+      "notWhitelisted": "Není na whitelistu",
+      "timeRemaining": "Zbývající čas: %02d:%02d"
+    },
+    "ban": {
+      "header": "Máš ban (od %s, udělil %s).",
+      "reason": "Důvod: %s",
+      "unban": "Odbanován: %s"
+    },
+    "email": {
+      "askBody": "Chceš dostávat novinky o Scavenge & Survive? Zadej svou e-mailovou adresu a pošleme ti šestimístný potvrzovací kód.\nMůžeš také zvolit Přeskočit a hrát bez e-mailové adresy.",
+      "badFormat": "To není platná e-mailová adresa (jmeno@priklad.cz).",
+      "codeBody": "Poslali jsme šestimístný kód na %s.\nNapiš ho níže a stiskni Přijmout.\n\nZkontroluj doručenou poštu i spam; může to trvat minutu.\nŠpatná adresa? Napiš do pole správnou.\nNic nepřišlo? Nech pole prázdné a stiskni Přijmout pro nový kód (jednou za minutu).",
+      "codeTitle": "Zadej potvrzovací kód",
+      "cooldown": "Počkej %d s, než si vyžádáš další kód.",
+      "dbError": "Něco se pokazilo, zkus to znovu.",
+      "empty": "Napiš svou e-mailovou adresu.",
+      "expired": "Platnost kódu vypršela. Nový je na cestě.",
+      "leftReason": "Odešel bez potvrzení e-mailu",
+      "limitReason": "Příliš mnoho potvrzovacích e-mailů, připoj se později",
+      "locked": "Příliš mnoho špatných kódů. Nový je na cestě.",
+      "notCode": "Napiš šestimístný kód z e-mailu.",
+      "registerNote": "Po vytvoření účtu si můžeš přidat e-mailovou adresu a dostávat novinky ze serveru.",
+      "sent": "Nový kód je na cestě.",
+      "skip": "Přeskočit",
+      "spaces": "E-mailová adresa nesmí obsahovat mezery.",
+      "taken": "Tuto e-mailovou adresu už používají 3 účty. Použij jinou.",
+      "title": "Novinky ze serveru e-mailem",
+      "tooLong": "Tato e-mailová adresa je příliš dlouhá.",
+      "wrongCode": "Špatný kód, zbývá pokusů: %d."
+    },
+    "language": {
+      "setTo": "Jazyk nastaven na %s."
+    },
+    "login": {
+      "alreadyOnline": "Účet je již online",
+      "inactive": "Neaktivní účet",
+      "leftWithoutLogin": "Odešel bez přihlášení",
+      "leftWithoutRegistering": "Odešel bez registrace",
+      "loadFailed": "Načtení účtu selhalo",
+      "logInFirst": "Nejdřív se přihlas.",
+      "needLogin": " >  Musíš být přihlášen k použití příkazu"
+    },
+    "mail": {
+      "body": "Ahoj %s,\n\ntvůj potvrzovací kód pro Scavenge & Survive je:\n\n    %s\n\nNapiš ho do okna ve hře. Platí 15 minut.\n\nPokud to nebyl tvůj požadavek, tento e-mail ignoruj.\n\nScavenge & Survive",
+      "subject": "Tvůj potvrzovací kód pro Scavenge & Survive: %s"
+    },
+    "password": {
+      "changeFailed": " >  Objevila se chyba! Prosím kontaktuj administrátora",
+      "changed": " >  Heslo úspěšně změněno na #33CCFF%s#FFFF00!",
+      "lengthRule": " >  Heslo musí mít mezi 4 a 32 znaky.",
+      "noMatch": " >  Zadané heslo nesouhlasí se současným heslem.",
+      "usage": "Použití: /changepass [staré heslo] [nové heslo]"
+    },
+    "prompt": {
+      "loginBody": "#FFFFFFVítej zpět %s#FFFFFF, přihlas se prosím ke svému účtu níže!\n\n#FFFF00Užij si hru :)",
+      "loginTitle": "Přihlášení k účtu",
+      "registerBody": "#FFFFFFAhoj %s#FFFFFF, asi jsi tu nový!\nVytvoř si prosím účet zadáním #33CCFFhesla#FFFFFF níže:",
+      "registerTitle": "Registrace nového účtu",
+      "rulesLine": "#008080Přečti si #33CCFF/rules #008080a #33CCFF/help #008080dřív, než se pustíš do hry.",
+      "tipFight": "V apokalyptické pustině musíš bojovat o přežití.",
+      "tipGroup": "Ve skupině budeš mít větší šanci, ale dávej pozor, komu věříš.",
+      "tipSupplies": "Zásoby jsou rozeseté všude kolem, zbraně jsou ale vzácné.",
+      "tipUnarmed": "Nenapadej neozbrojené hráče, snadno se vyplaší, ale vrátí se, a to ve větším počtu...",
+      "welcomeTitle": "Vítej na serveru",
+      "wrongPassword": "Špatné heslo! %d z 5 pokusů"
+    },
+    "tooltip": {
+      "disabled": " >  Tooltips vypnuty",
+      "enabled": " >  Tooltips zapnuty"
+    },
+    "whitelist": {
+      "active": " >  Whitelist aktivován.",
+      "autoDeactivated": "Auto-whitelist: whitelist byl vypnut.",
+      "notListed": " >  Nejsi na seznamu povolených hráčů - Whitelist."
+    }
+  },
+  "building": {
+    "progress": {
+      "building": "Stavím: %s",
+      "modifying": "Upravuji: %s",
+      "removing": "Odstraňuji: %s"
+    },
+    "tweak": {
+      "down": "Dolů",
+      "editLabel": "Upravit: [LALT]",
+      "moveLabel": "Přesunout",
+      "tipDefence": "Šipka označuje přední a zranitelné strany\nOdejdi od předmětu pro jeho přesunutí\nZmáčkni [LALT] pro zobrazení myši\nKlikni na Hotovo pro dokončení",
+      "tipItem": "Odejdi od předmětu pro jeho přesunutí\nZmáčkni [LALT] pro zobrazení myši\nKlikni na Hotovo pro dokončení",
+      "up": "Nahoru"
+    }
+  },
+  "calibre": {
+    "12g": "Ráže 12",
+    "film": "Film",
+    "fuel": "Palivo",
+    "rpg": "RPG"
+  },
+  "character": {
+    "activity": {
+      "crouching": "Dřep",
+      "driving": "Řízení",
+      "falling": "Pád",
+      "running": "Běh",
+      "sprinting": "Sprint",
+      "swimming": "Plavání",
+      "walking": "Chůze"
+    },
+    "body": {
+      "beaten": "Byl ubit k smrti.",
+      "bleeding": "Vykrvácel.",
+      "burned": "Celé tělo je ožehlé a spálené.",
+      "camera": "Nějak ho zabil fotoaparát.",
+      "chainsaw": "Kusy jsou všude, pravděpodobně motorová pila do trupu.",
+      "drowned": "Utonul.",
+      "explosion": "Utrpěl těžký otřes způsobený výbuchem.",
+      "fall": "Většina kostí je zlomená, vypadá to na pád z velké výšky.",
+      "goggles": "Nějak ho zabily brýle.",
+      "injectedAir": "Pěna u úst a stopa po jehle: vpíchl si vzduch.",
+      "knife": "Utrpěl drobné řezné rány na trupu, možná od nože.",
+      "shot": "Vykrvácel po zásahu něčím, co vypadá jako kulky.",
+      "sprayed": "Byl postříkán a udušen látkou pod vysokým tlakem.",
+      "starved": "Umřel hlady.",
+      "sword": "Velké řezné rány pokrývají trup a hlavu, vypadá to na jemně nabroušený meč.",
+      "toxic": "Rty jsou modré a plíce spálené: vdechl jedovatý plyn.",
+      "unknown": "Zemřel z neznámého důvodu."
+    },
+    "combat": {
+      "combatLogged": "%s se odpojil uprostřed boje!"
+    },
+    "death": {
+      "playAgain": "Hrát znovu",
+      "youAreDead": "JSI MRTVÝ!"
+    },
+    "drugs": {
+      "adrenaline": "Adrenalin",
+      "morphine": "Morfium"
+    },
+    "ground": {
+      "movedOnFoot": "Zasekl ses, takže jsi byl přesunut na volné místo poblíž.",
+      "movedWithVehicle": "Zasekl ses, takže jsi byl i se svým vozidlem přesunut na volné místo poblíž."
+    },
+    "hunger": {
+      "stomachGrowls": "Kručí ti v břiše",
+      "weak": "Cítíš se slabý hlady"
+    },
+    "medical": {
+      "bleedReduced": "Krvácení sníženo z %f na %f",
+      "infected": "Tvoje rána se nakazila!",
+      "taken": "Užito: %s",
+      "wornOff": "Účinek skončil: %s",
+      "woundsHealed": "Vyléčeno ran: %d"
+    },
+    "pills": {
+      "antibiotics": "Antibiotika",
+      "lsd": "LSD",
+      "painkiller": "Lék proti bolesti"
+    },
+    "poses": {
+      "aimShoutHelp": " >  Použití: /aimshout [text] - Nastaví tvojí zprávu v lokálním chatu, použitím dohromady AIM a LOOK BEHIND kláves.",
+      "aimShoutSet": " >  AimShout nastaven na '%s'",
+      "handsUp": "Máš ruce nahoře. Přikrč se, abys je spustil."
+    },
+    "skill": {
+      "adequate": "Způsobilý",
+      "experienced": "Zkušený",
+      "intermediate": "Pokročilý",
+      "master": "Mistr",
+      "novice": "Nováček"
+    },
+    "thirst": {
+      "mouthDry": "Máš vyprahlo v puse",
+      "needWater": "Naléhavě potřebuješ vodu"
+    },
+    "travel": {
+      "activity": "Aktivita",
+      "climbs": "Lezení",
+      "distance": "Vzdálenost",
+      "jumps": "Skoky",
+      "ladders": "Žebříky",
+      "sessionHeader": "Pohyb v této relaci (po přihlášení se vynuluje)",
+      "title": "Statistiky pohybu"
+    }
+  },
+  "chat": {
+    "args": {
+      "action": "akce",
+      "actionAbout": "co děláš, například mává na pozdrav",
+      "frequency": "frekvence",
+      "frequencyAbout": "Od 87.5 do 108.0. Uslyší tě hráči na stejné frekvenci.",
+      "globalAbout": "text zprávy. Nech prázdné pro přepnutí do globálního chatu",
+      "localAbout": "text zprávy. Nech prázdné pro přepnutí do místního chatu",
+      "message": "zpráva",
+      "newPassword": "nové heslo",
+      "newPasswordAbout": "heslo, které chceš používat odteď, bez mezer",
+      "oldPassword": "stávající heslo",
+      "oldPasswordAbout": "heslo, které právě používáš",
+      "radioAbout": "text zprávy. Nech prázdné pro přepnutí na vysílačku",
+      "shout": "výkřik",
+      "shoutAbout": "až 128 znaků v místním chatu",
+      "state": "stav",
+      "stateAbout": "zapni nebo vypni vysílačku. Nech prázdné, pokud chceš otevřít její panel"
+    },
+    "commands": {
+      "admins": "zobrazit správce a kdo je online",
+      "aimshout": "nastavit, co vykřikneš, když míříš a ohlédneš se",
+      "changepass": "změnit heslo",
+      "chatGlobal": "mluvit ke všem",
+      "chatLocal": "mluvit k hráčům poblíž",
+      "chatRadio": "mluvit přes vysílačku",
+      "chatinfo": "vysvětlit, jak funguje chat",
+      "craft": "vyrábět z toho, co držíš a co máš poblíž",
+      "credits": "ukázat, kdo vytvořil hru",
+      "dropall": "odhodit všechno, co neseš, a vzdát se",
+      "flipkick": "kopnout s přemetem",
+      "freq": "naladit vysílačku",
+      "help": "otevřít okno nápovědy",
+      "lang": "změnit jazyk",
+      "lay": "lehnout si na místě",
+      "lock": "zamknout nebo odemknout auto, ve kterém sedíš",
+      "me": "ukázat hráčům poblíž, co děláš",
+      "motd": "zobrazit zprávu dne",
+      "mstats": "zobrazit uraženou vzdálenost",
+      "pos": "zobrazit svou polohu",
+      "quiet": "skrýt nebo zobrazit globální chat",
+      "radio": "otevřít rádio",
+      "recipes": "všechny recepty na výrobu",
+      "rules": "zobrazit pravidla",
+      "tooltips": "zapnout nebo vypnout tipy",
+      "tutorial": "opustit tutoriál",
+      "welcome": "znovu zobrazit uvítací okno"
+    },
+    "credits": {
+      "bosnianTranslation": "Bosenský/chorvatský/srbský překlad",
+      "contribution": "Příspěvek",
+      "contributor": "Přispěvatel",
+      "czechTranslation": "Český překlad",
+      "frenchTranslation": "Francouzský překlad",
+      "indonesianTranslation": "Indonéský překlad",
+      "intro": "Scavenge and Survive vytvořil Southclaws (www.southcla.ws) a na MTA:SA ho portoval VIRUXE s pomocí těchto přispěvatelů:",
+      "romanianTranslation": "Rumunský překlad",
+      "russianTranslation": "Ruský překlad",
+      "spanishTranslation": "Španělský překlad",
+      "thanksCode": "Spousta užitečného kódu, knihoven a diskusí",
+      "thanksFishing": "Rybaření, stromy a spousta oprav chyb",
+      "thanksPort": "Port na MTA:SA, práce na anti-cheatu",
+      "thanksWater": "Lepší kód pro detekci vody"
+    },
+    "help": {
+      "actionHeader": "Co to dělá",
+      "aliveBandage": "Jak zastavit krvácení: vezmi obvaz do ruky a drž {interact} 4 sekundy.",
+      "aliveBleed": "Trefil tě někdo zbraní nebo nožem? Krvácíš a každou sekundu ztrácíš zdraví.",
+      "aliveDrink": "Když je modrý pruh nízko, napij se. Vezmi pití do ruky a drž {interact}, budeš pít po doušcích.",
+      "aliveEat": "Když je zelený pruh nízko, najez se. Vezmi jídlo do ruky a stiskni {interact}.",
+      "aliveInventory": "Stiskni {inventory} a otevřeš inventář. Vlevo vidíš svoje zranění, krvácení a nemoc.",
+      "aliveLowBars": "Když hlad nebo žízeň klesne pod 20, začneš ztrácet zdraví.",
+      "aliveRaw": "Ze syrového masa a syrové ryby onemocníš. Nejdřív je opeč na táboráku.",
+      "aliveTitle": "Zůstaň naživu",
+      "aliveWarn": "Obvaž se hned. Malé krvácení zastavíš snadno. Velké tě zabije.",
+      "back": "< Zpět",
+      "carsBonnet": "Baterie nebo motor: stoupni si před auto s prázdnýma rukama a stiskni {enginebay}, tím otevřeš kapotu.",
+      "carsCondition": "Většina aut, která najdeš, je rozbitá, má málo paliva nebo je zamčená.",
+      "carsEngine": "Motor potřebuje palivo a baterii.",
+      "carsEnter": "Nastup klávesou {interact}. Pak podrž {putaway} a nastartuješ motor.",
+      "carsFuel": "Nemáš palivo? Naplň Kanystr na benzín u stojanu na benzínce a pak ho nalij do auta z boku.",
+      "carsLock": "Než z auta odejdeš, zamkni dveře zevnitř příkazem /lock.",
+      "carsRepair": "Oprava: otevři kapotu, stoupni si před auto s nářadím v ruce a stiskni {enginebay}. Hodně rozbitá auta nejdřív potřebují Plochý klíč.",
+      "carsTitle": "Auta",
+      "carsTrunk": "Vzadu u auta stiskni {interact} a otevřeš kufr. Můžeš do něj uložit předměty.",
+      "carsWarn": "Auto, které nikdo 3 dny nepoužije, zmizí i se vším, co je v kufru.",
+      "cmdBug": "nahlásit chybu, sledovat svá hlášení",
+      "cmdChatModes": "psát poblíž, všem, nebo do rádia",
+      "cmdReport": "nahlásit hráče personálu",
+      "commandsTitle": "Příkazy",
+      "craftCombine": "Kombinovat: vezmi jeden předmět do ruky, otevři inventář, vyber druhý předmět a zvol Kombinovat.",
+      "craftGround": "Stavba na zemi: polož díly na zem, vezmi nářadí do ruky a drž {interact} vedle nich.",
+      "craftMake": "Z předmětů, které máš, můžeš vyrobit nové předměty.",
+      "craftRecipes": "Napiš /recipes a uvidíš všechny recepty.",
+      "craftTip": "Každý recept v /recipes říká, jaké nářadí potřebuješ.",
+      "craftTitle": "Výroba",
+      "craftWorkbench": "Pracovní stůl: dej díly do pracovního stolu, vezmi nářadí do ruky a drž {interact} u stolu.",
+      "deathFinal": "Při 0 zdraví je tvoje postava navždy mrtvá.",
+      "deathLoot": "Všechno, co jsi nesl, spadne vedle tvého těla. Kdokoli si to může vzít, i tvůj vrah.",
+      "deathQuit": "Když odejdeš ze hry uprostřed boje, taky tě to zabije.",
+      "deathRespawn": "Začneš znovu na pláži skoro bez ničeho.",
+      "deathTip": "Než začneš riskovat, schovej svoje nejlepší věci do stanu nebo do zamčeného auta.",
+      "deathTitle": "Smrt",
+      "footer": "Scavenge and Survive od Southclaws, na MTA:SA portoval VIRUXE.",
+      "hint": "Napiš /help kdykoli a toto okno se znovu otevře.",
+      "hold": "Podrž %s",
+      "itemsBag": "Najdi tašku! Vezmi ji do ruky a stiskni {putaway}, tím si ji nasadíš. Taška unese mnohem víc.",
+      "itemsBig": "Velké předměty zaberou víc míst. Hodně velké předměty uneseš jen v rukou.",
+      "itemsChoose": "V inventáři vyber předmět a uvidíš, co s ním můžeš dělat.",
+      "itemsGround": "Krabice a tašky na zemi: klepni na {interact} a podíváš se dovnitř, podrž {interact} a sebereš je.",
+      "itemsHands": "V rukou držíš vždy jen jeden předmět.",
+      "itemsPockets": "Stiskni {putaway} a dáš ho do kapes. Kapsy mají 6 míst.",
+      "itemsSee": "Stiskni {inventory} a uvidíš všechno, co neseš a co máš na sobě.",
+      "itemsTip": "Tvoje první taška je to nejlepší, co můžeš najít. Hledej ji jako první.",
+      "itemsTitle": "Předměty a tašky",
+      "keyCarEngine": "V autě: podrž pro nastartování motoru",
+      "keyCarLights": "V autě: zapnout a vypnout světla",
+      "keyCarRadio": "V autě: rádio",
+      "keyChat": "Psát do chatu",
+      "keyDropitem": "Položit, co držíš, nebo to dát hráči vedle tebe",
+      "keyEngine": "U motoru vozidla: otevřít kapotu, namontovat díly, opravit",
+      "keyHeader": "Klávesa",
+      "keyInteract": "Zvednout, použít, jíst, otevřít",
+      "keyInteractHold": "Zvednout tašku nebo krabici (klepnutím ji otevřeš)",
+      "keyInventory": "Otevřít a zavřít inventář",
+      "keyPutaway": "Schovat, co držíš, nasadit tašku",
+      "keyReload": "Přebít zbraň",
+      "keysTip": "Nevíš, co klávesa dělá? Podívej se na žluté klávesy vpravo nahoře na obrazovce. Ukazují, co která klávesa právě dělá.",
+      "keysTitle": "Klávesy",
+      "next": "Další >",
+      "startBars": "Vpravo nahoře na obrazovce: červený pruh je tvoje zdraví, modrý pruh je žízeň, zelený pruh je hlad.",
+      "startDie": "Když umřeš, přijdeš o všechno, co neseš, a začneš znovu bez ničeho.",
+      "startFind": "Najdi, co potřebuješ k přežití: jídlo, pití, tašku, nářadí a zbraně.",
+      "startIntro": "Toto je hra o přežití. Máš jen jeden život.",
+      "startPickup": "Jdi k předmětu a stiskni {interact}, tím ho sebereš.",
+      "startPlayers": "Ostatní hráči ti můžou pomoct, nebo tě zabít. Dej si pozor, komu věříš.",
+      "startSearch": "Prohledávej domy, dvorky, obchody a auta. Předměty na zemi mají žlutý název.",
+      "startTip": "Klikni na tlačítka vlevo nebo stiskni Další a přečti si zbytek. Zabere to jen minutu.",
+      "startTitle": "Začni tady",
+      "talkAdmins": "Potřebuješ pomoc od člověka? /admins ukáže personál.",
+      "talkBug": "Našel jsi chybu? Stoupni si tam, kde se děje, a napiš /bug.",
+      "talkChannels": "/l píše hráčům blízko tebe, /g všem, /r do tvého rádia.",
+      "talkPress": "Stiskni {chat} a můžeš psát.",
+      "talkReport": "Někdo podvádí nebo porušuje pravidla? /report <jméno> to řekne personálu.",
+      "talkRules": "/rules ukáže pravidla. Přečti si je: kdo je porušuje, dostane ban.",
+      "talkTip": "Buď hodný na nové hráče. Každý byl jednou nový.",
+      "talkTitle": "Chat a pomoc",
+      "tipLabel": "TIP",
+      "title": "Nápověda",
+      "warnLabel": "POZOR",
+      "weaponsAmmo": "Každá zbraň bere jeden druh munice.",
+      "weaponsHolster": "Stiskni {putaway} a dáš zbraň do pouzdra. Stiskni klávesu znovu s prázdnýma rukama a zbraň vytáhneš.",
+      "weaponsLoad": "Jak nabít zbraň: vezmi ji do ruky, stoupni si nad její munici na zemi a stiskni {interact}.",
+      "weaponsMelee": "Nože, pálky a jiné zbraně do ruky nepotřebují munici.",
+      "weaponsReload": "Stiskni {reloadweapon} a přebiješ. Podrž {dropitem} a vyndáš munici ven.",
+      "weaponsTitle": "Zbraně",
+      "weaponsWarn": "Střelba je hlasitá. Ostatní hráči ji uslyší a přijdou se podívat."
+    },
+    "info": {
+      "chatText": "#FFFF00Informace o komunikaci:\n\n\n#FFFFFFChat se dělí na 3 typy: Globální, Lokální a Rádio.\n\n\t#33AA33Globální chat (/G) vidí všichni, můžeš ho ignorovat pomocí #FFFFFF/quiet\n\n\t#33CCFFLokální chat (/L) vidí jen hráči do 40 m od odesílatele.\n\n\t#FFAA00Rádio chat (/R) se vysílá na konkrétních frekvencích, užitečné pro soukromý nebo klanový chat.\n\n\n#FFFFFFPříkaz můžeš napsat samotný pro přepnutí do toho režimu\nNebo ho napsat s textem pro odeslání zprávy do konkrétního chatu.\n\nPokud mluvíš s někým vedle sebe, #FFFF00POUŽIJ LOKÁLNÍ CHAT NEBO RÁDIO!\n#FFFFFFPokud budeš posílat zbytečné zprávy do globálního chatu, dostaneš umlčení.",
+      "chatTitle": "Chat",
+      "commandsText": "\t#E85454/rules - seznam pravidel serveru\n\n\t#33AA33/admins - správci serveru\n\n\t#FFFF00/motd - zobrazí zprávu dne\n\n\t#FFFF00/credits - skvělí lidé\n\n\t#33CCFF/chatinfo - informace o chatu\n\n\t#FFAA00/restartinfo - informace o restartech serveru a ukládání předmětů\n\n\t#FFFF00/tooltips - zapne a vypne užitečné nápovědy\n\n\t#A52A2A/dropall - zahodí všechny tvé předměty a vzdáš se\n\n\t#00FD4D/changepass - změna hesla\n\n\n#FFFFFFServerový skript napsal a vlastní #33AA33Southclaws #FFFFFF(south@cla.ws), všechna práva vyhrazena.",
+      "creditsTitle": "Autoři",
+      "generalTitle": "Obecné informace",
+      "motdTitle": "Zpráva dne",
+      "rulesTitle": "Pravidla"
+    },
+    "language": {
+      "arabic": "arabština",
+      "bosnian": "bosenština",
+      "brazilianPortuguese": "brazilská portugalština",
+      "chinese": "čínština",
+      "czech": "čeština",
+      "dutch": "nizozemština",
+      "english": "angličtina",
+      "french": "francouzština",
+      "german": "němčina",
+      "indonesian": "indonéština",
+      "italian": "italština",
+      "latvian": "lotyština",
+      "moroccanArabic": "marocká arabština",
+      "polish": "polština",
+      "portuguese": "portugalština",
+      "romanian": "rumunština",
+      "russian": "ruština",
+      "serbian": "srbština",
+      "spanish": "španělština",
+      "turkish": "turečtina",
+      "ukrainian": "ukrajinština"
+    },
+    "list": {
+      "command": "Příkaz",
+      "description": "Popis",
+      "empty": "Zatím nic není uvedeno.",
+      "rank": "Hodnost"
+    },
+    "mode": {
+      "everyone": "Všichni",
+      "everyoneHint": "Napiš všem",
+      "metres": "%d m",
+      "near": "Poblíž",
+      "nearHint": "Napiš hráčům v okolí",
+      "radioHint": "Mluv do vysílačky",
+      "staffHint": "Napiš správcům"
+    },
+    "page": {
+      "optional": "volitelné",
+      "tab": "Tab"
+    },
+    "radio": {
+      "adminOn": " >  Zapnutý chat pro Adminy.",
+      "frequencyOn": " >  Přepnul jsi rádio na frekvenci %.2f.",
+      "globalOn": " >  Přepnul jsi rádio na globální frekvenci.",
+      "off": " >  Vypnul jsi rádio, chat se nevysílá.",
+      "receiverOff": " >  Vypnul jsi příjem globálního chatu, tyto zprávy neuvidíš.",
+      "receiverOn": " >  Zapnul jsi příjem globálního chatu, nyní uvidíš všechny zprávy."
+    },
+    "say": {
+      "historyHeader": " >  #AAAAAANedávný globální chat:",
+      "joined": " >  #B8B8B8%s#FFFFFF se připojil/a (%s)",
+      "mutedFlood": " >  Nemůžeš mluvit v globalu #FFAA0030 #E85454sekund kvůli hodně keců",
+      "noMotd": "Žádná zpráva dne není.",
+      "noOneNearby": "Nikdo v okolí tvou zprávu neviděl. /g <zpráva> mluví ke všem.",
+      "position": "Pozice: #33CCFF%.2f, %.2f, %.2f",
+      "unknownCommand": "Příkaz /%s neexistuje. Základy vysvětluje /help.",
+      "voiceMuted": "Jsi umlčen: nikdo neslyší tvůj hlas, dokud umlčení neskončí."
+    },
+    "staff": {
+      "empty": "Zatím žádný personál.",
+      "online": "online"
+    },
+    "tips": {
+      "antibiotics": "Antibiotika léčí infekci z jídla. Antiseptický obvaz nebo lékařská brašna vyléčí infikovanou ránu.",
+      "bleeding": "Dokud krvácíš, zdraví se ti nevrací. Inventář ukazuje, jak rychle krvácíš.",
+      "bothHands": "Bedny, kola a panely chtějí obě ruce. Do tašky se nikdy nevejdou.",
+      "bug": "Našel jsi chybu? Stoupni si tam, kde se děje, a napiš /bug: tvoje poloha se odešle s hlášením.",
+      "campfire": "Ze 3 polen postav táborák a zapal ho zapalovačem. Hoří 10 minut, v dešti 2.",
+      "carEngine": "V autě drž {putaway} a nastartuješ motor. Krátké stisknutí jen otočí klíčem.",
+      "carLights": "Při parkování zhasni světla ({dropitem}): s vypnutým motorem vybijí za hodinu 12% autobaterie.",
+      "carLock": "/lock nezabrání tomu, aby zaparkované auto zmizelo. Vlastní zámek ano: zámečnická sada nebo zámek s řetězem.",
+      "carMoved": "Auto přemístěné z místa nálezu a 3 dny nepoužité zmizí i s kufrem. Používej ho, ať ti zůstane.",
+      "carStart": "Auto nastartuje jen s palivem, nad 300 zdraví a s baterií nabitou alespoň na 10% obvyklé kapacity.",
+      "channels": "/l mluví s hráči poblíž, /g se všemi, /r do tvé vysílačky. /quiet skryje globální chat.",
+      "defences": "Zábrany stavíš kladivem. Zbourá je jen páčidlo, a to jen zevnitř.",
+      "dirtyBandage": "Špinavé obvazy mohou ránu infikovat. Antiseptické obvazy nikdy.",
+      "drawGun": "S prázdnýma rukama stiskni {putaway} a vytáhneš zbraň z pouzdra.",
+      "giveItem": "Vedle hráče stiskni {dropitem} a dáš mu, co držíš.",
+      "holdBag": "Drž {interact} na tašce nebo bedně a zvedneš ji i s obsahem. Krátké stisknutí ji otevře.",
+      "keypad": "Na zábranu dej motor, pak kódovou klávesnici. Nenechávej kód 0000!",
+      "language": "Jazyk změníš kdykoli příkazem /lang. Chat ostatních hráčů se ti také překládá.",
+      "loot": "Kořist se nikdy neobjeví do 150 m od hráče. Prohledané místo se znovu naplní za 3 až 9 hodin.",
+      "newHere": "Jsi tu nový? Napiš /help: za pár minut vysvětlí základy.",
+      "oneLife": "Máš jen jeden život. Když zemřeš, co neseš, zůstane u tvého těla a začínáš znovu s ničím.",
+      "petrol": "Naplň kanystr na benzín (20 L) u pumpy. Každé nalití dá do auta až 10 L.",
+      "quitHurt": "Odejdeš-li ze hry do 30 sekund po zranění od hráče, tvoje postava zemře.",
+      "radio": "Vysílačku naladíš příkazem /freq (87.5 až 108.0). Hráči na stejné frekvenci tě slyší na /r.",
+      "raiseHands": "Sprint + dřep zvedne ruce. /dropall zahodí vše, co neseš, a vzdáš se.",
+      "rawFood": "Ze syrového masa a syrové ryby onemocníš. Uvař je na táboráku (60 s) nebo na grilu (30 s).",
+      "recipes": "Napiš /recipes a uvidíš všechny recepty i nástroj, který každý potřebuje.",
+      "report": "Někdo porušuje pravidla? /report <name> to řekne personálu.",
+      "salty": "Ze slaných pochutin máš žízeň a z mořské vody ještě větší. Nikdy ji nepij.",
+      "slots": "Kapsy mají 6 míst. Taška přidá 7 (malá taška) až 19 (cestovní krosna). Nejdřív si nějakou najdi!",
+      "supplyDrop": "Zásobovací shozy se hlásí v chatu i s místem dopadu. Buď tam první!",
+      "tooltips": "Nechceš tyto rady? /tooltips je vypne a zase zapne.",
+      "wounds": "Rány se nikdy samy nezahojí. Lékárnička nebo lékařská brašna je vyléčí."
+    }
+  },
+  "cinema": {
+    "list": {
+      "filmDuration": "%s, %d min",
+      "title": "Projektor"
+    },
+    "menu": {
+      "stop": "Zastavit projektor",
+      "useProjector": "Použít projektor"
+    },
+    "msg": {
+      "noPower": "Projektor nemá proud"
+    }
+  },
+  "common": {
+    "action": {
+      "accessMachine": "Přistoupit ke stroji",
+      "activate": "Aktivovat",
+      "cancel": "Zrušit",
+      "editSign": "Upravit cedulu",
+      "inspectPlantPot": "Prohlédnout květináč",
+      "interact": "Interagovat",
+      "investigate": "Prozkoumat",
+      "openStash": "Otevřít skrýš",
+      "openSupplyCrate": "Otevřít zásobovací bednu",
+      "openWeaponCache": "Otevřít skrýš se zbraněmi",
+      "pickUp": "Zvednout",
+      "startGenerator": "Nastartovat generátor",
+      "stopGenerator": "Vypnout generátor",
+      "takeTorch": "Vzít hořák",
+      "use": "Použít",
+      "wear": "Obléct"
+    },
+    "battery": {
+      "alreadyIn": "Akumulátor už v něm je",
+      "flat": "Ten Akumulátor k nářadí je vybitý",
+      "installed": "Akumulátor k nářadí vložen: %d%%",
+      "none": "Není v něm žádný akumulátor",
+      "takenOut": "Akumulátor k nářadí vyndán: %d%%"
+    },
+    "bay": {
+      "takeOutBattery": "Vyjmout baterii",
+      "takeOutStarter": "Vyjmout startér"
+    },
+    "bomb": {
+      "proximityPrimed": " >  Mina s čidlem přiblížení nastražena"
+    },
+    "box": {
+      "pockets": "Kapsy"
+    },
+    "category": {
+      "construction": "Stavění"
+    },
+    "drugs": {
+      "air": "Vzduch",
+      "antibiotic": "Antibiotikum",
+      "heroin": "Heroin",
+      "painkill": "Utišení bolesti"
+    },
+    "dumpster": {
+      "open": "Otevřít kontejner na odpadky"
+    },
+    "help": {
+      "close": "Zavřít"
+    },
+    "inventory": {
+      "bag": "Taška",
+      "batteryLevel": "Akumulátor %d%%",
+      "drop": "Zahodit"
+    },
+    "kind": {
+      "vehicle": "Vozidlo"
+    },
+    "label": {
+      "battery": "baterie"
+    },
+    "list": {
+      "name": "Jméno",
+      "status": "Stav"
+    },
+    "lock": {
+      "locked": "Zamčeno",
+      "noKey": "bez klíče"
+    },
+    "mode": {
+      "radio": "Rádio",
+      "staff": "Personál"
+    },
+    "part": {
+      "trunk": "Kufr"
+    },
+    "prompt": {
+      "accept": "Přijmout",
+      "leave": "Odejít"
+    },
+    "state": {
+      "knockedOut": "V bezvědomí"
+    },
+    "step": {
+      "twistWires": "Stočit dráty a nastartovat"
+    },
+    "tips": {
+      "tooltipsFooter": "Napiš /tooltips pro přepnutí těchto zpráv"
+    },
+    "travel": {
+      "time": "Čas"
+    },
+    "tweak": {
+      "done": "Hotovo"
+    },
+    "vehicle": {
+      "untieRope": "Odvázat lano"
+    },
+    "weapon": {
+      "putAway": "Uložit",
+      "reload": "Přebít"
+    },
+    "weld": {
+      "attachBlocksDoor": "Zablokovalo by to dveře",
+      "attachClash": "Narazilo by to do jiné zábrany",
+      "attachDoorOnly": "Dveře patří jen na dveře přívěsu",
+      "attachMiss": "Zamiř na přívěs",
+      "attachNotMetal": "Přivařit lze jen kovové zábrany"
+    }
+  },
+  "crafting": {
+    "category": {
+      "all": "Vše",
+      "combine": "Kombinování",
+      "cooking": "Vaření",
+      "gathering": "Sběr",
+      "machines": "Stroje",
+      "workbench": "Pracovní stůl"
+    },
+    "craft": {
+      "needWorkbench": "Potřebuješ Pracovní stůl pro zkombinování"
+    },
+    "note": {
+      "takeDownAgain": "Lze znovu rozebrat pomocí: %s."
+    },
+    "progress": {
+      "constructing": "Stavím: %s",
+      "crafting": "Vyrábím: %s",
+      "deconstructing": "Rozebírám: %s"
+    },
+    "step": {
+      "antennaMast": "Postav ho do 6 metrů od Rádiové stanice a stanice dosáhne o polovinu dál.",
+      "benchCombine": "Nebo dej do Pracovního stolu jen předměty výše a s %s v ruce u něj drž [F] asi %d sekund; výsledek zůstane ležet na stole.",
+      "benchF": "Stoupni si k Pracovnímu stolu a drž [F] asi %d sekund.",
+      "combine": "Vezmi do ruky %s a pak zvol 'Kombinovat' na %s v inventáři.",
+      "drop": "Polož předměty výše na zem, blízko u sebe.",
+      "fillBench": "Dej do Pracovního stolu jen předměty výše.",
+      "findBench": "Najdi Pracovní stůl, nebo si ho postav (viz Stavba).",
+      "hold": "Drž v ruce: %s.",
+      "holdF": "Stoupni si k nim a drž [F] asi %d sekund.",
+      "lockCodeFirst": "Zámek musí být otevřený. Nejdřív na něm nastav kód, který si zapamatuješ: zámek s řetězem zamkne motorku nebo jiné vozidlo bez dveří a otevře ho jen ten kód.",
+      "lockKeyFirst": "Visací zámek nejdřív potřebuje klíč. Zámek s řetězem zamkne motorku nebo jiné vozidlo bez dveří a otevře ho klíč od visacího zámku.",
+      "padlockKey": "Dá visacímu zámku nový zámek a tobě jeho klíč, v inventáři nebo na Pracovním stole. Sada zůstane; starší klíč už nepasuje.",
+      "radioSet": "Běží z natankovaného Generátoru do 8 metrů nebo v budově se zapnutým hlavním vypínačem. Je obousměrná a dosáhne dál než jakákoli nesená vysílačka; v režimu Vysílání jde tvůj hlas i zprávy do rádia všem, kdo jsou na ni naladěni."
+    },
+    "window": {
+      "hint": "Klikněte na předmět s vlastním receptem a uvidíte, jak se vyrábí.",
+      "kept": "zůstává",
+      "missingCount": "Chybí vám %d z %d.",
+      "need": "Potřebuješ:",
+      "none": "Žádný recept neodpovídá.",
+      "place": "místo",
+      "ready": "Máte u sebe vše potřebné.",
+      "search": "Hledat:",
+      "steps": "Jak to vyrobit:",
+      "title": "Recepty",
+      "tool": "nástroj"
+    }
+  },
+  "dumpsters": {
+    "dumpster": {
+      "title": "Kontejner na odpadky"
+    }
+  },
+  "explosives": {
+    "bomb": {
+      "armed": "Aktivováno",
+      "arming": "Aktivuji...",
+      "disarmed": "Výbušnina zneškodněna"
+    },
+    "radio": {
+      "phonesSynced": " >  Mobily synchronizovány, použij mobil k odpálení.",
+      "triggered": "Spuštěna dálková výbušnina"
+    }
+  },
+  "hud": {
+    "action": {
+      "activateDoor": "Aktivovat dveře",
+      "activateGate": "Aktivovat bránu",
+      "attachHere": "Připevnit sem",
+      "attachTrailer": "Připevnit k přívěsu",
+      "castLine": "Hodit vlasec",
+      "changeGogglesBattery": "Vyměnit akumulátor v brýlích",
+      "chooseAction": "Vyber akci",
+      "climbDownLadder": "Slézt po žebříku",
+      "climbLadder": "Vylézt po žebříku",
+      "climbUpLadder": "Vylézt po žebříku",
+      "closeDoor": "Zavřít dveře",
+      "closeTrunk": "Zavřít kufr",
+      "cook": "Vařit",
+      "deconstruct": "Rozebrat",
+      "doorLocked": "Dveře zamčené",
+      "drink": "Pít",
+      "dropItem": "Zahodit předmět",
+      "eat": "Jíst",
+      "enter": "Vstoupit",
+      "fitFilter": "Nasadit filtr",
+      "flashlightOff": "Vypnout svítilnu",
+      "flashlightOn": "Zapnout svítilnu",
+      "giveItem": "Dát předmět",
+      "goInside": "Jít dovnitř",
+      "gogglesOff": "Brýle vypnuty",
+      "gogglesOn": "Brýle zapnuty",
+      "grabZipline": "Chytit lanovku",
+      "grindPanelOff": "Odbrousit panel",
+      "herpDerp": "Herp-a-derp",
+      "hitchTrailer": "Připojit přívěs",
+      "holdGogglesOff": "(Podržet) Vypnout brýle",
+      "holdGogglesOn": "(Podržet) Zapnout brýle",
+      "holdLabel": "(Podržet) %s",
+      "holdMachineMenu": "(Podržet) Nabídka stroje",
+      "holdOpenRadio": "(Podržet) Otevřít rádio",
+      "holdPickUp": "(Podržet) Zvednout",
+      "holdPickUpWelder": "(Podržet) Zvednout svářečku",
+      "holdRefuel": "(Podržet) Natankovat",
+      "hookUpWelder": "Připojit ke svářečce",
+      "installBodyPart": "Nainstalovat díl karoserie",
+      "letGo": "Pustit",
+      "locatePhone": "Najít telefon",
+      "open": "Otevřít",
+      "openDoor": "Otevřít dveře",
+      "openGlovebox": "Otevřít přihrádku",
+      "openInventory": "Otevřít inventář",
+      "openRadio": "Otevřít rádio",
+      "openSatchel": "Otevřít brašnu",
+      "openTrunk": "Otevřít kufr",
+      "placeShield": "Postavit štít",
+      "putTorchBack": "Vrátit hořák",
+      "readNote": "Přečíst poznámku",
+      "removeBag": "Sundat tašku",
+      "removeHandcuffs": "Sundat pouta",
+      "takePills": "Vzít prášky",
+      "tapHandbrake": "(Klepnutí) Ruční brzda",
+      "toggleEngine": "Zapnout/vypnout motor",
+      "toggleLights": "Zapnout/vypnout světla",
+      "toggleLocks": "Zamknout/odemknout",
+      "unhitchTrailer": "Odpojit přívěs",
+      "unhookWelder": "Odpojit od svářečky",
+      "useLift": "Použít výtah",
+      "wearArmour": "Obléct vestu",
+      "wearClothes": "Obléct oblečení",
+      "wearGoggles": "Nasadit brýle",
+      "weldPanel": "Přivařit panel"
+    },
+    "bay": {
+      "closeBonnet": "Zavřít kapotu",
+      "closeEngineCover": "Zavřít kryt motoru",
+      "engineActions": "Akce u motoru",
+      "fitBattery": "Nasadit baterii",
+      "fitStarter": "Nasadit startér",
+      "footerHelp": "Kolečko: výběr    Klik: potvrdit    Escape: zavřít",
+      "holdEngineMenu": "(Podržet) Nabídka motoru",
+      "openBonnet": "Otevřít kapotu",
+      "openEngineCover": "Otevřít kryt motoru"
+    },
+    "lock": {
+      "enterCombination": "Zadej kombinaci",
+      "forceLock": "Vylomit zámek",
+      "forceTrunkLock": "Vylomit zámek kufru",
+      "holdCutKey": "(Podržet) Vyrobit klíč",
+      "holdFitCombination": "(Podržet) Nasadit kombinační zámek",
+      "holdTurnBarrel": "(Podržet) Otočit vložkou",
+      "pickLock": "Otevřít zámek paklíčem",
+      "pickTrunkLock": "Otevřít zámek kufru paklíčem"
+    },
+    "part": {
+      "frontBumper": "Přední nárazník",
+      "holdRemove": "(Podržet) Sundat %s",
+      "holdTighten": "(Podržet) Utáhnout %s",
+      "hood": "Kapota",
+      "leftDoor": "Levé dveře",
+      "rearBumper": "Zadní nárazník",
+      "rearLeftDoor": "Zadní levé dveře",
+      "rearRightDoor": "Zadní pravé dveře",
+      "rightDoor": "Pravé dveře",
+      "tailgate": "Zadní čelo"
+    },
+    "progress": {
+      "casting": "Nahazování"
+    },
+    "skill": {
+      "endurance": "Výdrž",
+      "fishing": "Rybaření",
+      "forestry": "Lesnictví",
+      "hotwiring": "Propojování drátů",
+      "lockpicking": "Otevírání zámků",
+      "medical": "Medicína",
+      "poisonResistance": "Odolnost vůči jedu",
+      "repair": "Opravy",
+      "strength": "Síla"
+    },
+    "status": {
+      "bleeding": "Krvácení",
+      "breath": "Dech",
+      "breathingGas": "Dýcháš plyn",
+      "food": "Jídlo",
+      "health": "Zdraví",
+      "poison": "Jed",
+      "protection": "Ochrana",
+      "vest": "Vesta",
+      "water": "Voda"
+    },
+    "vehicle": {
+      "holdFitTowBar": "(Podržet) Namontovat tažné zařízení",
+      "holdHotwireOrForce": "(Podržet) Propojit dráty nebo vypáčit",
+      "holdPickIgnition": "(Podržet) Otevřít zapalování paklíčem",
+      "holdTwistOrRewire": "(Podržet) Stočit dráty nebo vrátit zapojení",
+      "holdTwistWires": "(Podržet) Stočit dráty",
+      "hotwiredTip": "Dráty propojeny: podrž Y a stoč je",
+      "needsScrewdriver": "Potřebuje Šroubovák",
+      "tieRopeHere": "Uvázat lano sem",
+      "tieRopeToTowBar": "Uvázat lano k tažnému zařízení"
+    },
+    "voice": {
+      "channelGlobal": "Globální",
+      "channelLocal": "Místní",
+      "nameYou": "%s (ty)",
+      "nobodyHears": "Nikdo tě neslyší [%s]",
+      "talking": "Mluvíš [%s]",
+      "talkingListeners": "Mluvíš [%s] - slyší tě %d",
+      "talkingOneListener": "Mluvíš [%s] - slyší tě 1"
+    },
+    "weapon": {
+      "drawWeapon": "Vytasit zbraň",
+      "holdUnload": "(Podržet) Vybít",
+      "holsterWeapon": "Schovat zbraň"
+    }
+  },
+  "item": {
+    "AK47Rifle": {
+      "name": "AK-47",
+      "tip": "Stiskni [R] pro přebití, stiskni [Y] pro uložení do pouzdra a podrž [N] pro vysypání zásobníku"
+    },
+    "Accelerometer": {
+      "name": "Akcelerometr",
+      "tip": "Používá se ke kombinování"
+    },
+    "AdvancedKeypad": {
+      "name": "Pokročilá kódová klávesnice",
+      "tip": "Zmáčkni [F] s tímto u zadní strany postavené zábrany s namontovaným Motorem a uděláš z ní dveře chráněné kódem"
+    },
+    "AmbulanceFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "AmbulanceFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "AmbulanceHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "AmbulanceHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "AmbulanceLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "AmbulanceLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "AmbulanceRearLeftDoorBad": {
+      "name": "Zadní levé dveře %s (poškozené)"
+    },
+    "AmbulanceRearLeftDoorGood": {
+      "name": "Zadní levé dveře %s (neporušené)"
+    },
+    "AmbulanceRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "AmbulanceRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "AmbulanceRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "AmbulanceRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "Ammo308": {
+      "kind": "FMJ",
+      "name": "Náboje .308",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "Ammo357": {
+      "kind": "FMJ",
+      "name": "Náboje .357",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "Ammo357Tracer": {
+      "kind": "Svítící",
+      "name": "Náboje .357",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "Ammo50": {
+      "kind": "Action Express",
+      "name": "Náboje .50",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "Ammo50BMG": {
+      "kind": "BMG",
+      "name": "Náboje .50",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "Ammo556": {
+      "kind": "FMJ",
+      "name": "Náboje 5.56",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "Ammo556HP": {
+      "kind": "Expanzní",
+      "name": "Náboje 5.56",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "Ammo556Tracer": {
+      "kind": "Svítící",
+      "name": "Náboje 5.56",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "Ammo762": {
+      "kind": "FMJ",
+      "name": "Náboje 7.62",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "Ammo9mm": {
+      "kind": "Expanzní",
+      "name": "Náboje 9mm",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "Ammo9mmFMJ": {
+      "kind": "FMJ",
+      "name": "Náboje 9mm",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "AmmoBuck": {
+      "kind": "Č. 1",
+      "name": "Brokové náboje",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "AmmoFlechette": {
+      "kind": "Šipkové",
+      "name": "Brokové náboje",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "AmmoHomeBuck": {
+      "kind": "Improvizované",
+      "name": "Brokové náboje",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "AmmoRocket": {
+      "kind": "RPG",
+      "name": "Rakety",
+      "tip": "Zmáčkni [F] pokud držíš zbraň nebo jinou plechovku na náboje a převedeš náboje z té na zemi do toho co držíš"
+    },
+    "AntennaMast": {
+      "name": "Anténní stožár",
+      "tip": "Postav ho do 6 m od Rádiové stanice a stanice dosáhne o polovinu dál"
+    },
+    "AntiSepBandage": {
+      "name": "Antiseptický obvaz",
+      "tip": "Použij to, pokud krvácíš, rána se nenakazí"
+    },
+    "AppleJuice": {
+      "name": "Jablečný džus",
+      "tip": "Podrž [F] pro napití"
+    },
+    "Armour": {
+      "name": "Neprůstřelná vesta",
+      "tip": "Zmáčkni [F] pro nandání a ochranu"
+    },
+    "AutoInjec": {
+      "name": "Injektor",
+      "tip": "Různé druhy injekcí mají různé účinky, některé dobré, některé špatné, dávej si bacha!"
+    },
+    "Backpack": {
+      "name": "Batoh",
+      "tip": "Zmáčkni [Y] k nasazení na záda, zmáčkni [N] když nic nedržíš k sundání"
+    },
+    "Banana": {
+      "name": "Banán",
+      "tip": "Sněz to pro zasycení"
+    },
+    "Bandage": {
+      "name": "Špinavý obvaz",
+      "tip": "Můžeš obvázat rány a zastavit krvácení na sobě a ostatních hráčích"
+    },
+    "BandanaBl": {
+      "name": "Šátek",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "BandanaGr": {
+      "name": "Šátek",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "BandanaPat": {
+      "name": "Šátek",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "BandanaWh": {
+      "name": "Šátek",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "Barbecue": {
+      "name": "Gril",
+      "tip": "K vaření jídla, zmáčkni [F] pro položení jídla, použij benzín a zapalovač pro zapálení"
+    },
+    "BarracksFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "BarracksFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "BarracksHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "BarracksHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "BarracksLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "BarracksLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "BarracksRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "BarracksRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "BarracksRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "BarracksRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "Barstool": {
+      "name": "Barová stolička",
+      "tip": "Nábytek: zmáčkni [F] s předmětem v ruce pro položení nahoru a s prázdnýma rukama pro vzetí zpět"
+    },
+    "Bat": {
+      "name": "Baseballová pálka",
+      "tip": "Toto je tupá ruční zbraň na blízko, vhodná ke sražení hráče na zem"
+    },
+    "Baton": {
+      "name": "Obušek",
+      "tip": "Toto je tupá ruční zbraň na blízko, vhodná ke sražení hráče na zem"
+    },
+    "Battery": {
+      "name": "Autobaterie",
+      "tip": "Autobaterie: klepni [E] u otevřené kapoty vozidla pro její vložení, pak ji utáhni Ráčnou. Používá se také pro kombinování a některé hádanky"
+    },
+    "Beanie": {
+      "name": "Kulich",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "BeefJerky": {
+      "name": "Sušené hovězí"
+    },
+    "BfInjectionFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "BfInjectionFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "BfInjectionRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "BfInjectionRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "BigCrate": {
+      "name": "Velká bedna",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "BigSword": {
+      "name": "Zasraně velkej meč",
+      "tip": "Tohle není na krájení ovoce"
+    },
+    "BinBag": {
+      "name": "Pytel na odpadky",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "BlistaFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "BlistaFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "BlistaHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "BlistaHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "BlistaLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "BlistaLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "BlistaRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "BlistaRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "BlistaRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "BlistaRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "BlistaTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "BlistaTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "BloodringFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "BloodringFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "BloodringHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "BloodringHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "BloodringRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "BloodringRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "BloodringTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "BloodringTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "BoaterHat": {
+      "name": "Kanotiér",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "BobcatFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "BobcatFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "BobcatHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "BobcatHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "BobcatLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "BobcatLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "BobcatRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "BobcatRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "BobcatRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "BobcatRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "BobcatTailgateBad": {
+      "name": "Zadní čelo %s (poškozené)"
+    },
+    "BobcatTailgateGood": {
+      "name": "Zadní čelo %s (neporušené)"
+    },
+    "Boombox": {
+      "name": "Radiomagnetofon",
+      "tip": "Hraje rozhlasové stanice nahlas pro všechny poblíž. Jen přijímá. Potřebuje Akumulátor k nářadí: stiskni R nebo napiš /radio"
+    },
+    "Boot": {
+      "name": "Bota",
+      "tip": "Zatím žádné využití"
+    },
+    "Bottle": {
+      "name": "Láhev",
+      "tip": "Můžeš se napít"
+    },
+    "BowlerHat": {
+      "name": "Buřinka",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "BoxingGloves": {
+      "name": "Boxerské rukavice",
+      "tip": "Zatím žádné využití"
+    },
+    "BoxvilleFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "BoxvilleFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "BoxvilleHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "BoxvilleHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "BoxvilleLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "BoxvilleLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "BoxvilleRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "BoxvilleRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "BoxvilleRearLeftDoorBad": {
+      "name": "Zadní levé dveře %s (poškozené)"
+    },
+    "BoxvilleRearLeftDoorGood": {
+      "name": "Zadní levé dveře %s (neporušené)"
+    },
+    "BoxvilleRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "BoxvilleRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "BoxvilleRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "BoxvilleRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "Bread": {
+      "name": "Chléb",
+      "tip": "Sněz to pro zasycení"
+    },
+    "BreadLoaf": {
+      "name": "Bochník chleba",
+      "tip": "Sněz to pro zasycení"
+    },
+    "Briquettes": {
+      "name": "Brikety",
+      "tip": "Zatím žádné využití"
+    },
+    "Broom": {
+      "name": "Koště",
+      "tip": "Toto je ruční zbraň na blízko"
+    },
+    "Bucket": {
+      "name": "Kbelík",
+      "tip": "Používá se ke kombinování"
+    },
+    "BucketHat": {
+      "name": "Rybářský klobouk",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "Burger": {
+      "name": "Hamburger",
+      "tip": "Uvař ho a nebudeš hladový"
+    },
+    "BurgerBag": {
+      "name": "Hamburger",
+      "tip": "Uvař ho a nebudeš hladový"
+    },
+    "BurgerBox": {
+      "name": "Hamburger",
+      "tip": "Uvař ho a nebudeš hladový"
+    },
+    "BurgerHat": {
+      "name": "Burgerová čepice",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "BurntLog": {
+      "name": "Ohořelé poleno",
+      "tip": "Zatím žádné využití"
+    },
+    "CakeSlice": {
+      "name": "Kousek dortu",
+      "tip": "Sněz to pro zasycení"
+    },
+    "Camera": {
+      "name": "Fotoaparát",
+      "tip": "Hodí se na vzdálený průzkum okolí"
+    },
+    "Campfire": {
+      "name": "Táborák",
+      "tip": "Drž jídlo a zmáčkni u něj [F] pro položení jídla k vaření, s prázdnýma rukama ho zmáčknutím [F] sundáš. Postaví se už zapálený ze 3 Polen pomocí Zapalovače"
+    },
+    "CanDrink": {
+      "name": "Plechovka",
+      "tip": "Můžeš vypít a trochu zaženeš hlad"
+    },
+    "Cane": {
+      "name": "Vycházková hůl",
+      "tip": "Toto je ruční zbraň na blízko"
+    },
+    "Canister": {
+      "name": "Plynová bomba",
+      "tip": "Plyn pro svařování: polož ho do 2.5 m od Svářečky a klepni [F] pro připojení. Používá se také k výrobě stroje nebo Pozemkového kůlu"
+    },
+    "Capsule": {
+      "name": "Kapsle",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "CaptainsCap": {
+      "name": "Kapitánská čepice",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "CardboardBox": {
+      "name": "Lepenková krabice",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "Carton": {
+      "name": "Kartón",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "Cereal1": {
+      "name": "Cereálie",
+      "tip": "Sněz to pro zasycení"
+    },
+    "Cereal2": {
+      "name": "Cereálie",
+      "tip": "Sněz to pro zasycení"
+    },
+    "Chain": {
+      "name": "Řetěz",
+      "tip": "Zkombinuj ho s Visacím zámkem, který má klíč, pro výrobu Zámku s řetězem. Šrotovací stroj ho rozloží na Kovový šrot"
+    },
+    "Chainsaw": {
+      "name": "Motorová pila",
+      "tip": "Zmáčkni [F] u Kanystru na benzín na zemi pro natankování, podrž [F] u stromu pro jeho pokácení na Polena"
+    },
+    "Champagne": {
+      "name": "Šampaňské",
+      "tip": "Podrž [F] pro napití"
+    },
+    "CheesyPuffs": {
+      "name": "Sýrové křupky"
+    },
+    "Clothes": {
+      "name": "Oblečení",
+      "tip": "Obleč si to zmáčknutím [F]"
+    },
+    "CloverFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "CloverFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "CloverHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "CloverHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "CloverLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "CloverLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "CloverRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "CloverRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "CloverRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "CloverRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "CloverTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "CloverTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "CodePart": {
+      "name": "Kód",
+      "tip": "Předmět pro hádanku, číslice je část 4-místného kódu pro otevření dveří někde ve světě"
+    },
+    "ComboLockChain": {
+      "name": "Kombinační zámek s řetězem",
+      "tip": "Klepni [F] u strany řidiče motorky, kola nebo jiného vozidla bez dveří pro zamknutí. Otevře ho kód jeho zámku a zamkne se znovu, když jezdec sesedne"
+    },
+    "ComboPadlock": {
+      "name": "Kombinační visací zámek",
+      "tip": "Použij ho k ovládání koleček: zatlač třmen dolů pro zamčení a otoč kolečky, abys skryl kód. Na svém kódu se zase otevře. S Řetězem z něj vznikne Kombinační zámek s řetězem"
+    },
+    "CometFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "CometFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "CometHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "CometHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "CometLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "CometLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "CometRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "CometRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "CometRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "CometRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "CometTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "CometTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "Computer": {
+      "name": "Počítač",
+      "tip": "Zatím žádné využití, ale Šrotovací stroj ho rozloží na Kovový šrot"
+    },
+    "ControlBox": {
+      "name": "Ovládací skříňka",
+      "tip": "Zatím žádné využití, ale Šrotovací stroj ho rozloží na Kovový šrot"
+    },
+    "Cookies": {
+      "name": "Sušenky s čokoládou"
+    },
+    "CorPanel": {
+      "name": "Vlnitý plech",
+      "tip": "Polož to na zem, pak u toho zmáčkni [F] s Kladivem a vyber, jestli to postavit nastojato (zeď) nebo naležato (podlaha)"
+    },
+    "CowboyHat": {
+      "name": "Kovbojský klobouk",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "CrateDoor": {
+      "name": "Dveře z bedny",
+      "tip": "Polož to na zem, pak u toho zmáčkni [F] s Kladivem a vyber, jestli to postavit nastojato (zeď) nebo naležato (podlaha)"
+    },
+    "Cross": {
+      "name": "Kříž",
+      "tip": "Zatím žádné využití"
+    },
+    "Crowbar": {
+      "name": "Páčidlo",
+      "tip": "Slouží k odstranění zábran zezadu, rozebrání vyrobených staveb, rozbití běžných zámků vozidel a vypáčení nepřivařených panelů z přívěsu"
+    },
+    "Cupboard": {
+      "name": "Skříň",
+      "tip": "Nábytek: zmáčkni [F] s předmětem v ruce pro vystavení uvnitř a s prázdnýma rukama pro vzetí zpět"
+    },
+    "DataInterface": {
+      "name": "Datové rozhraní",
+      "tip": "Používá se ke kombinování"
+    },
+    "Daypack": {
+      "name": "Městský batoh",
+      "tip": "Zmáčkni [Y] pro nasazení, zmáčkni [N] pro sundání"
+    },
+    "DeadLeg": {
+      "name": "Noha",
+      "tip": "Chutná lidská noha..."
+    },
+    "DesertEagle": {
+      "name": "Desert Eagle",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "Desk": {
+      "name": "Psací stůl",
+      "tip": "Nábytek: zmáčkni [F] s předmětem v ruce pro položení nahoru a s prázdnýma rukama pro vzetí zpět"
+    },
+    "Detergent": {
+      "name": "Prací prášek",
+      "tip": "Zatím žádné využití"
+    },
+    "Detonator": {
+      "name": "Rozbuška",
+      "tip": "Tento předmět je k ničemu, ignoruj to"
+    },
+    "DevilMask": {
+      "name": "Čertovská maska",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "Dft30FrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "Dft30FrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "Dft30LeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "Dft30LeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "Dft30RightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "Dft30RightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "Dice": {
+      "name": "Kostky",
+      "tip": "Polož a kostka se pokutálí!"
+    },
+    "Dildo1": {
+      "name": "Dildo",
+      "tip": "Užitečné pro potěšení a mučení"
+    },
+    "Dildo2": {
+      "name": "Dildo",
+      "tip": "Užitečné pro potěšení a mučení"
+    },
+    "Dildo3": {
+      "name": "Dildo",
+      "tip": "Užitečné pro potěšení a mučení"
+    },
+    "Dildo4": {
+      "name": "Dildo",
+      "tip": "Užitečné pro potěšení a mučení"
+    },
+    "DoctorBag": {
+      "name": "Lékařská brašna",
+      "tip": "Můžeš zpomalit krvácení, obnovit zdraví a uzdravit rány na sobě nebo ostatních hráčích"
+    },
+    "DogsBreath": {
+      "name": "Psí dech",
+      "tip": "Stiskni [R] pro přebití, stiskni [Y] pro uložení do pouzdra a podrž [N] pro vysypání zásobníku"
+    },
+    "Door": {
+      "name": "Kovové dveře",
+      "tip": "Polož to na zem, pak u toho zmáčkni [F] s Kladivem a vyber, jestli to postavit nastojato (zeď) nebo naležato (podlaha)"
+    },
+    "Doormat": {
+      "name": "Rohožka",
+      "tip": "Zatím žádné využití"
+    },
+    "DuneFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "DuneFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "DuneLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "DuneLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "DuneRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "DuneRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "DuneRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "DuneRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "DustMask": {
+      "name": "Prachová rouška"
+    },
+    "Dynamite": {
+      "name": "Dynamit",
+      "tip": "Zmáčkni [F] pro zapálení doutnáku a položení, vybuchne za 5 sekund; ze tří náloží vyrobíš se Šroubovákem na Pracovním stole jedno TNT"
+    },
+    "EasterEgg": {
+      "name": "Velikonoční vajíčko",
+      "tip": "Zatím žádné využití"
+    },
+    "EgoChaser": {
+      "name": "Tyčinka EgoChaser"
+    },
+    "EmpPhoneBomb": {
+      "name": "EMP ovládané telefonem",
+      "tip": "Zkombinuj to s Mobilním telefonem z inventáře pro jejich synchronizaci, zmáčkni [F] pro nastražení, pak zmáčkni [F] s telefonem v ruce pro odpálení"
+    },
+    "EmpProxMine": {
+      "name": "EMP s čidlem přiblížení",
+      "tip": "Zmáčkni [F] pro nastražení na zem, o 5 sekund později vybuchne, jakmile se kdokoli přiblíží na 6 m"
+    },
+    "EmpTimebomb": {
+      "name": "EMP s časovačem",
+      "tip": "EMP, které omráčí hráče poblíž a zastaví vozidla, s časovanou detonací 5 sekund, zmáčkni [F] pro nastražení"
+    },
+    "EmpTripMine": {
+      "name": "EMP s nástražným drátem",
+      "tip": "Zmáčkni [F] pro nastražení na zem, vybuchne, když se to někdo pokusí sebrat"
+    },
+    "EnforcerFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "EnforcerFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "EnforcerHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "EnforcerHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "EnforcerLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "EnforcerLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "EnforcerRearLeftDoorBad": {
+      "name": "Zadní levé dveře %s (poškozené)"
+    },
+    "EnforcerRearLeftDoorGood": {
+      "name": "Zadní levé dveře %s (neporušené)"
+    },
+    "EnforcerRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "EnforcerRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "EnforcerRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "EnforcerRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "Explosive": {
+      "name": "TNT",
+      "tip": "Zkombinuj s různými předměty pro vytvoření několika typů výbušnin"
+    },
+    "ExtensionCord": {
+      "name": "Prodlužovačka"
+    },
+    "Extinguisher": {
+      "name": "Hasicí přístroj",
+      "tip": "Použij to k dočasnému oslepení a znehybnění hráčů"
+    },
+    "FbiTruckFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "FbiTruckFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "FbiTruckHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "FbiTruckHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "FbiTruckLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "FbiTruckLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "FbiTruckRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "FbiTruckRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "FbiTruckRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "FbiTruckRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "FieldRadio": {
+      "name": "Polní vysílačka",
+      "tip": "Obousměrná vysílačka s dlouhým dosahem, asi 3 km. Potřebuje Akumulátor k nářadí: stiskni R nebo napiš /radio, vlož ho a vysílačku zapni"
+    },
+    "Filter": {
+      "name": "Filtr"
+    },
+    "FireHelmet": {
+      "name": "Hasičská helma",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "FireLighter": {
+      "name": "Zapalovač",
+      "tip": "S tímto zapálíš BBQ, ohniště nebo fireworks"
+    },
+    "FiretruckFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "FiretruckFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "FiretruckLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "FiretruckLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "FiretruckRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "FiretruckRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "FireworkBox": {
+      "name": "Ohňostroj",
+      "tip": "Použij zapalovač a uvidíš silvestr! Nebo to zkombinuj a vytvoř výbušninu"
+    },
+    "FishRod": {
+      "name": "Rybářský prut",
+      "tip": "Podrž [F] pro nahození, čím déle držíš, tím dál doletí, pak počkej na záběr a znovu zmáčkni [F] pro navinutí"
+    },
+    "FishyFingers": {
+      "name": "Rybí prsty",
+      "tip": "Sněz to pro zasycení"
+    },
+    "Flag": {
+      "name": "Vlajka",
+      "tip": "Zatím žádné využití"
+    },
+    "FlameHelm": {
+      "name": "Helma s plameny",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "Flamer": {
+      "name": "Plamenomet",
+      "tip": "Zmáčkni [F] u Kanystru na benzín na zemi pro natankování, při střelbě spaluje benzín"
+    },
+    "Flare": {
+      "name": "Světlice",
+      "tip": "Zatím žádné využití"
+    },
+    "FlareGun": {
+      "name": "Světlicová pistole",
+      "tip": "Zatím žádné využití"
+    },
+    "Flashlight": {
+      "name": "Svítilna",
+      "tip": "Zatím žádné využití, ale Šrotovací stroj ho rozloží na Kovový šrot"
+    },
+    "FlatbedFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "FlatbedFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "FlatbedHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "FlatbedHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "FlatbedLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "FlatbedLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "FlatbedRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "FlatbedRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "FlatbedRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "FlatbedRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "FloodLight": {
+      "name": "Stavební reflektor"
+    },
+    "Flowers": {
+      "name": "Květiny",
+      "tip": "Kytka je nepoužitelná jako zbraň"
+    },
+    "Fluctuator": {
+      "name": "Fluktuační jednotka",
+      "tip": "Používá se ke kombinování"
+    },
+    "FluxCap": {
+      "name": "Tokový kondenzátor",
+      "tip": "Používá se ke kombinování"
+    },
+    "Fork": {
+      "name": "Vidlička",
+      "tip": "Toto je ruční zbraň na blízko a Šrotovací stroj ji rozloží na Kovový šrot"
+    },
+    "FruitCandy": {
+      "name": "Ovocné bonbony"
+    },
+    "FruitCrate": {
+      "name": "Bedýnka na ovoce",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "FryingPan": {
+      "name": "Pánev",
+      "tip": "Klasická zbraň první volby pro hospodyňku ze 40. let"
+    },
+    "Fusebox": {
+      "name": "Pojistková skříň",
+      "tip": "Používá se pro kombinování a některé hádanky"
+    },
+    "GarageDoor": {
+      "tip": "Zatím žádné využití"
+    },
+    "GardenerHat": {
+      "name": "Zahradnický klobouk",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "GasBottle": {
+      "name": "Plynová láhev",
+      "tip": "Propanová lahev s trochou plynu: klepni [F] u oje přívěsu pro její namontování (prázdné ruce ji vezmou zpět), nebo ji polož do 2,5 m od Svářečky a klepni [F] pro připojení ke svařování"
+    },
+    "GasCan": {
+      "name": "Kanystr na benzín",
+      "tip": "Tímto natankuješ vozidlo: postav se k jeho přední části nebo boku a klepni [F], najednou až 10 L. Kanystr doplníš u benzínové pumpy pomocí [F]"
+    },
+    "GasMask": {
+      "name": "Plynová maska",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "GearBox": {
+      "name": "Převodovka",
+      "tip": "Zmáčkni [F] pro otevření a ukládání předmětů dovnitř"
+    },
+    "Generator": {
+      "name": "Generátor",
+      "tip": "Podrž [F] s Kanystrem na benzín pro natankování, Svářečka do 8 m z něj čerpá energii"
+    },
+    "GolfCap": {
+      "name": "Golfová kšiltovka",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "GolfClub": {
+      "name": "Golfová hůl",
+      "tip": "Toto je tupá ruční zbraň na blízko, vhodná ke sražení hráče na zem"
+    },
+    "GreenGloop": {
+      "name": "Neznámé",
+      "tip": "Zatím žádné využití"
+    },
+    "Grenade": {
+      "name": "Granát",
+      "tip": "Házecí zbraň která exploduje, způsobuje vážné omráčení a sražení hráče na zem"
+    },
+    "GrindDisc": {
+      "name": "Brusný kotouč",
+      "tip": "Náhradní kotouč do Úhlové brusky, každým průchodem broušení se trochu opotřebí"
+    },
+    "Grinder": {
+      "name": "Úhlová bruska",
+      "tip": "Klepni [F] u přivařené zábrany pro její odbroušení z vozidla a stůj na místě; každý průchod spotřebuje jedno nabití Akumulátoru k nářadí a opotřebí Brusný kotouč, nošené v kapsách nebo batohu"
+    },
+    "GrnApple": {
+      "name": "Zelené jablko",
+      "tip": "Sněz to pro zasycení"
+    },
+    "GunCase": {
+      "name": "Pouzdro na zbraň",
+      "tip": "Nábytek: zmáčkni [F] s předmětem v ruce pro vystavení uvnitř a s prázdnýma rukama pro vzetí zpět"
+    },
+    "Gyroscope": {
+      "name": "Gyroskopická jednotka",
+      "tip": "Zatím žádné využití"
+    },
+    "HackDevice": {
+      "name": "Hackovací rozhraní",
+      "tip": "K hekování klávesnic na dveřích (ne postavené hráči)"
+    },
+    "HalfRespirator": {
+      "name": "Polomaska s filtrem"
+    },
+    "Ham": {
+      "name": "Šunka",
+      "tip": "Uvař to a sněz pro zasycení"
+    },
+    "Hammer": {
+      "name": "Kladivo",
+      "tip": "Opraví motor trochu rozbitého vozidla: stoupni si před něj a klepni na [E]. Pokud má kapotu, nejdřív ji otevři."
+    },
+    "HandCuffs": {
+      "name": "Pouta",
+      "tip": "Podrž [F] pro zpoutání hráče"
+    },
+    "HardDrive": {
+      "name": "Pevný disk",
+      "tip": "Používá se pro kombinování a některé hádanky"
+    },
+    "Headlight": {
+      "name": "Světlomet",
+      "tip": "Pro opravení světel vozidla, postav se před vozidlo a zmáčkni [F]"
+    },
+    "HeartShapedBox": {
+      "name": "Krabička ve tvaru srdce",
+      "tip": "Dej to někomu výjimečnému!"
+    },
+    "Heatseeker": {
+      "name": "Samonaváděcí raketomet",
+      "tip": "Zmáčkni [F] u pixly s municí na zemi pro nabití, zmáčkni [Y] pro uložení do pouzdra a podrž [N] pro vysypání zásobníku"
+    },
+    "HelmArmy": {
+      "name": "Vojenská helma",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "HerpDerp": {
+      "name": "Derpifikační jednotka",
+      "tip": "Zmáčkni [F] pro sebezkurvení"
+    },
+    "HockeyMask": {
+      "name": "Hokejová maska",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "Holdall": {
+      "name": "Cestovní taška",
+      "tip": "Zmáčkni [F] pro otevření a ukládání předmětů dovnitř"
+    },
+    "HotDog": {
+      "name": "Párek v rohlíku",
+      "tip": "Uvař ho a nebudeš hladový"
+    },
+    "HuntleyFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "HuntleyFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "HuntleyHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "HuntleyHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "HuntleyLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "HuntleyLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "HuntleyRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "HuntleyRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "HuntleyRearLeftDoorBad": {
+      "name": "Zadní levé dveře %s (poškozené)"
+    },
+    "HuntleyRearLeftDoorGood": {
+      "name": "Zadní levé dveře %s (neporušené)"
+    },
+    "HuntleyRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "HuntleyRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "HuntleyRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "HuntleyRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "HuntleyTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "HuntleyTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "IceCream": {
+      "name": "Zmrzlina",
+      "tip": "Sněz to pro zasycení"
+    },
+    "IceCreamBars": {
+      "name": "Nanuky",
+      "tip": "Sněz to pro zasycení"
+    },
+    "IedBomb": {
+      "name": "IED",
+      "tip": "Zkombinuj s různými předměty pro vytvoření několika typů výbušnin"
+    },
+    "IedPhoneBomb": {
+      "name": "IED ovládané telefonem",
+      "tip": "Zkombinuj to s Mobilním telefonem z inventáře pro jejich synchronizaci, zmáčkni [F] pro nastražení, pak zmáčkni [F] s telefonem v ruce pro odpálení"
+    },
+    "IedProxMine": {
+      "name": "IED s čidlem přiblížení",
+      "tip": "Zmáčkni [F] pro nastražení na zem, o 5 sekund později vybuchne, jakmile se kdokoli přiblíží na 6 m"
+    },
+    "IedTimebomb": {
+      "name": "IED s časovačem",
+      "tip": "Výbušnina s časovou detonací 5 sekund, zmáčkni [F] pro nastražení"
+    },
+    "IedTripMine": {
+      "name": "IED s nástražným drátem",
+      "tip": "Zmáčkni [F] pro nastražení na zem, vybuchne, když se to někdo pokusí sebrat"
+    },
+    "InsulDoor": {
+      "name": "Izolovaný vchod",
+      "tip": "Polož to na zem, pak u toho zmáčkni [F] s Kladivem a vyber, jestli to postavit nastojato (zeď) nebo naležato (podlaha)"
+    },
+    "InsulPanel": {
+      "name": "Izolovaný panel",
+      "tip": "Polož to na zem, pak u toho zmáčkni [F] s Kladivem a vyber, jestli to postavit nastojato (zeď) nebo naležato (podlaha)"
+    },
+    "IoUnit": {
+      "name": "Jednotka I/O",
+      "tip": "Používá se ke kombinování"
+    },
+    "JourneyFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "JourneyFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "JourneyHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "JourneyHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "JourneyLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "JourneyLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "JourneyRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "JourneyRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "JourneyRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "JourneyRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "JourneyRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "JourneyRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "Ketchup": {
+      "name": "Kečup",
+      "tip": "Zatím žádné využití"
+    },
+    "Key": {
+      "name": "Klíč",
+      "tip": "Klepni [F] u strany řidiče vozidla, pro které byl vyříznut, nebo u kola, které zamyká jeho visací zámek, pro zamčení nebo odemčení. S Motorem z něj na Pracovním stole vyrobíš Zámečnickou sadu"
+    },
+    "Keycard": {
+      "name": "Přístupová karta",
+      "tip": "Zatím žádné využití"
+    },
+    "Keypad": {
+      "name": "Kódová klávesnice",
+      "tip": "Zmáčkni [F] s tímto u zadní strany postavené zábrany s namontovaným Motorem a uděláš z ní dveře chráněné kódem"
+    },
+    "Knife": {
+      "name": "Bojový nůž",
+      "tip": "Toto je ostrá ruční zbraň na blízko, efektivní ke způsobení krvácení"
+    },
+    "Knife2": {
+      "name": "Kuchyňský nůž",
+      "tip": "Bodni s tím dnes někoho!"
+    },
+    "Knife3": {
+      "name": "Nůž",
+      "tip": "Zatím žádné využití, ale Šrotovací stroj ho rozloží na Kovový šrot"
+    },
+    "Knuckles": {
+      "name": "Boxer",
+      "tip": "Toto je tupá ruční zbraň na blízko, vhodná ke sražení hráče na zem"
+    },
+    "LargeBackpack": {
+      "name": "Velký batoh",
+      "tip": "Zmáčkni [Y] pro nasazení, zmáčkni [N] pro sundání"
+    },
+    "LargeBox": {
+      "name": "Velká krabice",
+      "tip": "Ulož vevnitř předměty aby nezmizely když je restart, čti více: /restartinfo"
+    },
+    "LargeCarton": {
+      "name": "Velký kartón",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "LargeFrame": {
+      "tip": "Polož to na zem, pak u toho zmáčkni [F] s Kladivem a vyber, jestli to postavit nastojato (zeď) nebo naležato (podlaha)"
+    },
+    "LaserPoint": {
+      "name": "Laserové ukazovátko",
+      "tip": "Zatím žádné využití"
+    },
+    "Lemon": {
+      "name": "Citron",
+      "tip": "Sněz to pro zasycení"
+    },
+    "LenKnocksRifle": {
+      "name": "The Len-Knocks",
+      "tip": "Stiskni [R] pro přebití, stiskni [Y] pro uložení do pouzdra a podrž [N] pro vysypání zásobníku"
+    },
+    "LinerunnerFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "LinerunnerFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "LinerunnerHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "LinerunnerHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "LinerunnerLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "LinerunnerLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "LinerunnerRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "LinerunnerRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "Locator": {
+      "name": "Lokátor",
+      "tip": "Zmáčkni [F] u mobilního telefonu pro synchronizaci, pak zmáčkni [F] pro zobrazení vzdálenosti k němu"
+    },
+    "LockBreaker": {
+      "name": "Elektronická sada paklíčů",
+      "tip": "Klepni [F] s ním u dveří řidiče nebo kufru zamčeného vozidla pro rozbití zámku, včetně vyrobených zámků"
+    },
+    "Locker": {
+      "name": "Skříňka",
+      "tip": "Zmáčkni [F] pro otevření a ukládání předmětů dovnitř"
+    },
+    "LockpickKit": {
+      "name": "Ruční sada paklíčů",
+      "tip": "Klepni s ní [F] u dveří řidiče nebo kufru zamčeného vozidla a otevři zámek: každé stavítko usaď podle citu a zvuku. Paklíče se opotřebují a lámou"
+    },
+    "LocksmithKit": {
+      "name": "Zámečnická sada",
+      "tip": "Použij na vozidlo na straně řidiče zmáčknutím [F] pro instalaci zámku a ochraně vozidla před ukradením. Zkombinovaná s Visacím zámkem mu vyřízne nový klíč a sada zůstane"
+    },
+    "LongCrate": {
+      "name": "Bedna",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "LongPlank": {
+      "name": "Prkno",
+      "tip": "Zatím žádné využití"
+    },
+    "M16Rifle": {
+      "name": "M16",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "M77RMRifle": {
+      "name": "M77-RM",
+      "tip": "Stiskni [R] pro přebití, stiskni [Y] pro uložení do pouzdra a podrž [N] pro vysypání zásobníku"
+    },
+    "M9Pistol": {
+      "name": "M9",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "M9PistolSD": {
+      "name": "M9 SD",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "MP5": {
+      "name": "MP5",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "Mac10": {
+      "name": "Mac 10",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "Mailbox": {
+      "name": "Poštovní schránka",
+      "tip": "Toto je ruční zbraň na blízko"
+    },
+    "Meat": {
+      "name": "Maso",
+      "tip": "Uvař to a nebudeš hladový"
+    },
+    "Meat2": {
+      "name": "Maso",
+      "tip": "Uvař to a sněz pro zasycení"
+    },
+    "MediumBag": {
+      "name": "Střední taška",
+      "tip": "Zmáčkni [Y] pro nasazení, zmáčkni [N] pro sundání"
+    },
+    "MediumBox": {
+      "name": "Střední krabice",
+      "tip": "Ulož vevnitř předměty aby nezmizely když je restart, čti více: /restartinfo"
+    },
+    "Medkit": {
+      "name": "Lékárnička",
+      "tip": "Můžeš zastavit krvácení a zabránit omráčení sebe a ostatních hráčů"
+    },
+    "MesaFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "MesaFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "MesaHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "MesaHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "MesaLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "MesaLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "MesaRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "MesaRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "MesaRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "MesaRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "MesaTailgateBad": {
+      "name": "Zadní čelo %s (poškozené)"
+    },
+    "MesaTailgateGood": {
+      "name": "Zadní čelo %s (neporušené)"
+    },
+    "MetPanel": {
+      "name": "Kovový panel",
+      "tip": "Polož to na zem, pak u toho zmáčkni [F] s Kladivem a vyber, jestli to postavit nastojato (zeď) nebo naležato (podlaha)"
+    },
+    "MetalFrame": {
+      "name": "Kovový panel",
+      "tip": "Používá se ke kombinování"
+    },
+    "MetalGate": {
+      "name": "Kovová brána",
+      "tip": "Polož to na zem, pak u toho zmáčkni [F] s Kladivem a vyber, jestli to postavit nastojato (zeď) nebo naležato (podlaha)"
+    },
+    "MeteoriteBar": {
+      "name": "Tyčinka Meteorite"
+    },
+    "Microphone": {
+      "name": "Mikrofon",
+      "tip": "Zatím žádné využití"
+    },
+    "MilkBottle": {
+      "name": "Láhev mléka",
+      "tip": "Podrž [F] pro napití"
+    },
+    "MilkCarton": {
+      "name": "Krabice mléka",
+      "tip": "Podrž [F] pro napití"
+    },
+    "Minigun": {
+      "name": "Rotační kulomet",
+      "tip": "Zmáčkni [R] k nabití a podrž [N] k vysypání zásobníku"
+    },
+    "MobilePhone": {
+      "name": "Mobilní telefon",
+      "tip": "Používá se ke kombinování, zmáčkni [F] s ním v ruce pro odpálení telefonní bomby s ním synchronizované"
+    },
+    "Model70Rifle": {
+      "name": "Model 70",
+      "tip": "Stiskni [R] pro přebití, stiskni [Y] pro uložení do pouzdra a podrž [N] pro vysypání zásobníku"
+    },
+    "Molotov": {
+      "name": "Molotovův koktejl",
+      "tip": "Házecí zbraň způsobující popáleniny"
+    },
+    "MolotovEmpty": {
+      "name": "Prázdný Molotovův koktejl",
+      "tip": "Naplň benzínem pro vytvoření hořlavé bomby"
+    },
+    "Money": {
+      "name": "Předválečné peníze",
+      "tip": "Zatím žádné využití"
+    },
+    "MoonbeamFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "MoonbeamFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "MoonbeamHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "MoonbeamHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "MoonbeamLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "MoonbeamLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "MoonbeamRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "MoonbeamRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "MoonbeamRearLeftDoorBad": {
+      "name": "Zadní levé dveře %s (poškozené)"
+    },
+    "MoonbeamRearLeftDoorGood": {
+      "name": "Zadní levé dveře %s (neporušené)"
+    },
+    "MoonbeamRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "MoonbeamRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "MoonbeamRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "MoonbeamRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "MoonbeamTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "MoonbeamTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "MotionSense": {
+      "name": "Pohybové čidlo",
+      "tip": "Používá se ke kombinování"
+    },
+    "MotoHelmet": {
+      "name": "Motorkářská helma",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "MotocrossHelm": {
+      "name": "Motokrosová helma",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "Motor": {
+      "name": "Motor",
+      "tip": "Zmáčkni [F] s tímto u zadní strany postavené zábrany pro namontování (potřebné před Kódovou klávesnicí), používá se také ke kombinování"
+    },
+    "Mustard": {
+      "name": "Hořčice",
+      "tip": "Zatím žádné využití"
+    },
+    "NULL": {
+      "tip": "Tento předmět je k ničemu, ignoruj to"
+    },
+    "NULL2": {
+      "tip": "Tento předmět je k ničemu, ignoruj to"
+    },
+    "NULL3": {
+      "tip": "Tento předmět je k ničemu, ignoruj to"
+    },
+    "NULL4": {
+      "tip": "Tento předmět je k ničemu, ignoruj to"
+    },
+    "Nailbat": {
+      "name": "Pálka s hřebíky",
+      "tip": "Toto je tupá ruční zbraň na blízko, vhodná ke sražení hráče na zem"
+    },
+    "NightVision": {
+      "name": "Noční vidění",
+      "tip": "Nasaď zmáčknutím [F], zapni a vypni pomocí [J]: vidí ve tmě, běží na Akumulátor k nářadí"
+    },
+    "Note": {
+      "name": "Vzkaz",
+      "tip": "Použij tento předmět k psaní poznámek"
+    },
+    "OilCan": {
+      "name": "Olejnička",
+      "tip": "Zatím žádné využití, ale Šrotovací stroj ho rozloží na Kovový šrot"
+    },
+    "OilDrum": {
+      "name": "Sud od oleje",
+      "tip": "Zatím žádné využití, ale Šrotovací stroj ho rozloží na Kovový šrot"
+    },
+    "OpenCardboardBox": {
+      "name": "Otevřená lepenková krabice",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "OpenCarton": {
+      "name": "Otevřený kartón",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "Orange": {
+      "name": "Pomeranč",
+      "tip": "Sněz to pro zasycení"
+    },
+    "OrangeJuice": {
+      "name": "Pomerančový džus",
+      "tip": "Podrž [F] pro napití"
+    },
+    "PackingBox": {
+      "name": "Balicí krabice",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "Padlock": {
+      "name": "Visací zámek",
+      "tip": "Zkombinuj ho se Zámečnickou sadou pro vyříznutí klíče (znovu pro nový zámek a klíč), pak s Řetězem pro výrobu Zámku s řetězem"
+    },
+    "Pager": {
+      "name": "Pager",
+      "tip": "Zatím žádné využití"
+    },
+    "Pan": {
+      "name": "Hrnec",
+      "tip": "Plácni s tím dnes někoho!"
+    },
+    "ParaBag": {
+      "name": "Vak s padákem",
+      "tip": "Dej [Y] pro nasazení, zmáčkni [N] pro sundání"
+    },
+    "Parachute": {
+      "name": "Padák",
+      "tip": "Zmáčkni [Y] k použití, nemůžeš ho používat současně s batohem"
+    },
+    "Parrot": {
+      "name": "Sebastian",
+      "tip": "Papoušek se jménem Sebastian"
+    },
+    "PatriotFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "PatriotFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "PatriotHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "PatriotHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "PatriotLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "PatriotLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "PatriotRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "PatriotRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "PatriotRearLeftDoorBad": {
+      "name": "Zadní levé dveře %s (poškozené)"
+    },
+    "PatriotRearLeftDoorGood": {
+      "name": "Zadní levé dveře %s (neporušené)"
+    },
+    "PatriotRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "PatriotRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "PatriotRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "PatriotRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "PatriotTailgateBad": {
+      "name": "Zadní čelo %s (poškozené)"
+    },
+    "PatriotTailgateGood": {
+      "name": "Zadní čelo %s (neporušené)"
+    },
+    "PetrolBomb": {
+      "name": "Zápalná láhev",
+      "tip": "Zatím žádné využití"
+    },
+    "PhatChips": {
+      "name": "Chipsy Phat"
+    },
+    "Pills": {
+      "name": "Prášky",
+      "tip": "Různé druhy pilulek mají různé účinky, některé dobré, některé špatné, dávej si bacha!"
+    },
+    "PilotCap": {
+      "name": "Pilotní čepice",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "PisschBox": {
+      "name": "Pissh Box",
+      "tip": "Zatím žádné využití"
+    },
+    "Pizza": {
+      "name": "Pizza",
+      "tip": "Uvař jí a nebudeš hladový"
+    },
+    "PizzaBox": {
+      "name": "Krabice od pizzy",
+      "tip": "Uvař to a sněz pro zasycení"
+    },
+    "PizzaHat": {
+      "name": "Čepice z pizzerie",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "PizzaOnly": {
+      "name": "Pizza",
+      "tip": "Sněz to pro zasycení"
+    },
+    "PlantPot": {
+      "name": "Květináč",
+      "tip": "Polož ho na zem, pak u něj zmáčkni [F] se Semeny pro zasazení, s lahví vody pro zalití a s Nožem pro sklizeň, s prázdnýma rukama zmáčknutím [F] zkontroluješ stav"
+    },
+    "PlotPole": {
+      "name": "Pozemkový kůl",
+      "tip": "Polož ho na zem a vyznačí kolem sebe zónu pozemku 20 m, Páčidlem ho zase odstraníš"
+    },
+    "PoliceCap": {
+      "name": "Policejní čepice",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "PoliceFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "PoliceFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "PoliceHelm": {
+      "name": "Policejní helma",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "PoliceHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "PoliceHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "PoliceLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "PoliceLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "PoliceLvFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "PoliceLvFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "PoliceLvHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "PoliceLvHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "PoliceLvLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "PoliceLvLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "PoliceLvRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "PoliceLvRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "PoliceLvRearLeftDoorBad": {
+      "name": "Zadní levé dveře %s (poškozené)"
+    },
+    "PoliceLvRearLeftDoorGood": {
+      "name": "Zadní levé dveře %s (neporušené)"
+    },
+    "PoliceLvRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "PoliceLvRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "PoliceLvRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "PoliceLvRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "PoliceLvTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "PoliceLvTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "PoliceRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "PoliceRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "PoliceRearLeftDoorBad": {
+      "name": "Zadní levé dveře %s (poškozené)"
+    },
+    "PoliceRearLeftDoorGood": {
+      "name": "Zadní levé dveře %s (neporušené)"
+    },
+    "PoliceRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "PoliceRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "PoliceRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "PoliceRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "PoliceTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "PoliceTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "PoolCue": {
+      "name": "Kulečníkové tágo",
+      "tip": "Toto je tupá ruční zbraň na blízko, vhodná ke sražení hráče na zem"
+    },
+    "PowerSupply": {
+      "name": "Napájecí zdroj",
+      "tip": "Používá se ke kombinování"
+    },
+    "Pretzels": {
+      "name": "Preclíky"
+    },
+    "PumpShotgun": {
+      "name": "Brokovnice",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "Pumpkin": {
+      "name": "Dýně",
+      "tip": "Zatím žádné využití"
+    },
+    "PurpleMotoHelm": {
+      "name": "Fialová motorkářská helma",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "PussyMask": {
+      "name": "Maska kočičky",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "Radio": {
+      "name": "Rádio",
+      "tip": "Zatím žádné využití, ale Šrotovací stroj ho rozloží na Kovový šrot"
+    },
+    "RadioBox": {
+      "name": "Malý zesilovač",
+      "tip": "Zatím žádné využití"
+    },
+    "RadioPole": {
+      "name": "Přijímač",
+      "tip": "Používá se k výrobě"
+    },
+    "RadioSet": {
+      "name": "Rádiová stanice",
+      "tip": "Postav ji poblíž běžícího Generátoru nebo do budovy se zapnutým hlavním vypínačem. Má dlouhý dosah a umí vysílat do éteru"
+    },
+    "Rake": {
+      "name": "Hrábě",
+      "tip": "Toto je ruční zbraň na blízko"
+    },
+    "RanchHat": {
+      "name": "Ranšerský klobouk",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "RancherFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "RancherFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "RancherHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "RancherHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "RancherLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "RancherLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "RancherRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "RancherRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "RancherRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "RancherRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "RancherTailgateBad": {
+      "name": "Zadní čelo %s (poškozené)"
+    },
+    "RancherTailgateGood": {
+      "name": "Zadní čelo %s (neporušené)"
+    },
+    "Ratchet": {
+      "name": "Ráčna",
+      "tip": "Dokončí opravu motoru lehce poškozeného vozidla: stoupni si před něj a klepni na [E]. Podrž [E] u otevřené kapoty pro nabídku: oprava motoru, nebo utažení a povolení baterie a startéru. Také utahuje a sundává díly karoserie. Pokud má kapotu, nejdřív ji otevři."
+    },
+    "RawFish": {
+      "name": "Ryba",
+      "tip": "Uvař to a sněz pro zasycení"
+    },
+    "RedApple": {
+      "name": "Červené jablko",
+      "tip": "Sněz to pro zasycení"
+    },
+    "RedMotoHelm": {
+      "name": "Červená motorkářská helma",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "RedPanel": {
+      "name": "Červený panel",
+      "tip": "Zatím žádné využití, ale Šrotovací stroj ho rozloží na Kovový šrot"
+    },
+    "RefineMachine": {
+      "name": "Rafinační stroj",
+      "tip": "Vlož dovnitř Kovový šrot a natankuj ho Kanystrem na benzín, kov přetaví na Rafinovaný kov"
+    },
+    "RefinedMetal": {
+      "name": "Rafinovaný kov",
+      "tip": "Používá se ke kombinování a stavbě, například Pracovního stolu, Skříňky a nábytku"
+    },
+    "ReginaFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "ReginaFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "ReginaHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "ReginaHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "ReginaLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "ReginaLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "ReginaRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "ReginaRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "ReginaRearLeftDoorBad": {
+      "name": "Zadní levé dveře %s (poškozené)"
+    },
+    "ReginaRearLeftDoorGood": {
+      "name": "Zadní levé dveře %s (neporušené)"
+    },
+    "ReginaRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "ReginaRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "ReginaRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "ReginaRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "ReginaTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "ReginaTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "RemoteBomb": {
+      "name": "Bomba na dálkové ovládání",
+      "tip": "Tento předmět je k ničemu, ignoruj to"
+    },
+    "RemoteControl": {
+      "name": "IR ovladač",
+      "tip": "Zatím žádné využití, ale Šrotovací stroj ho rozloží na Kovový šrot"
+    },
+    "RoadtrainFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "RoadtrainFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "RoadtrainHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "RoadtrainHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "RoadtrainLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "RoadtrainLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "RoadtrainRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "RoadtrainRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "RocketLauncher": {
+      "name": "RPG",
+      "tip": "Zmáčkni [F] u pixly s municí na zemi pro nabití, zmáčkni [Y] pro uložení do pouzdra a podrž [N] pro vysypání zásobníku"
+    },
+    "Rope": {
+      "name": "Lano"
+    },
+    "RubbishBag": {
+      "name": "Pytel s odpadky",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "Rucksack": {
+      "name": "Cestovní krosna",
+      "tip": "Zmáčkni [Y] pro nasazení, zmáčkni [N] pro sundání"
+    },
+    "RumpoFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "RumpoFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "RumpoHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "RumpoHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "RumpoLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "RumpoLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "RumpoRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "RumpoRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "RumpoRearLeftDoorBad": {
+      "name": "Zadní levé dveře %s (poškozené)"
+    },
+    "RumpoRearLeftDoorGood": {
+      "name": "Zadní levé dveře %s (neporušené)"
+    },
+    "RumpoRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "RumpoRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "RumpoRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "RumpoRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "RustyMetal": {
+      "name": "Rezavý vlnitý plech",
+      "tip": "Polož to na zem, pak u toho zmáčkni [F] s Kladivem a vyber, jestli to postavit nastojato (zeď) nebo naležato (podlaha)"
+    },
+    "SabreFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "SabreFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "SabreHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "SabreHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "SabreLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "SabreLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "SabreRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "SabreRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "SabreRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "SabreRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "SabreTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "SabreTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "SadlerFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "SadlerFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "SadlerHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "SadlerHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "SadlerLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "SadlerLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "SadlerRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "SadlerRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "SadlerRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "SadlerRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "SadlerTailgateBad": {
+      "name": "Zadní čelo %s (poškozené)"
+    },
+    "SadlerTailgateGood": {
+      "name": "Zadní čelo %s (neporušené)"
+    },
+    "SaltedPeanuts": {
+      "name": "Solené arašídy"
+    },
+    "SandkingFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "SandkingFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "SandkingHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "SandkingHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "SandkingLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "SandkingLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "SandkingRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "SandkingRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "SandkingRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "SandkingRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "SandkingTailgateBad": {
+      "name": "Zadní čelo %s (poškozené)"
+    },
+    "SandkingTailgateGood": {
+      "name": "Zadní čelo %s (neporušené)"
+    },
+    "Satchel": {
+      "name": "Malá taška",
+      "tip": "Zmáčkni [Y] k nasazení na záda, zmáčkni [N] když nic nedržíš k sundání"
+    },
+    "SatellitePhone": {
+      "name": "Satelitní telefon",
+      "tip": "Dosáhne na každé rádio na své frekvenci odkudkoli pod širým nebem. Potřebuje Akumulátor k nářadí a rychle ho vybíjí"
+    },
+    "Sawnoff": {
+      "name": "Upilovaná brokovnice",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "ScrapMachine": {
+      "name": "Šrotovací stroj",
+      "tip": "Vlož dovnitř předměty a natankuj ho Kanystrem na benzín, rozloží je na Kovový šrot"
+    },
+    "ScrapMetal": {
+      "name": "Kovový šrot",
+      "tip": "Přetav ho na Rafinovaný kov v Rafinačním stroji"
+    },
+    "Screwdriver": {
+      "name": "Šroubovák",
+      "tip": "Opraví motor rozbitého vozidla: stoupni si před něj a klepni na [E]. Pokud má kapotu, nejdřív ji otevři."
+    },
+    "SeedBag": {
+      "name": "Semena",
+      "tip": "Použij to s Květináčem k zasazení semínek, zalévej vodou, můžeš vypěstovat jídlo a další!"
+    },
+    "SemiAutoRifle": {
+      "name": "Puška",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "SentinelFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "SentinelFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "SentinelHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "SentinelHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "SentinelLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "SentinelLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "SentinelRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "SentinelRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "SentinelRearLeftDoorBad": {
+      "name": "Zadní levé dveře %s (poškozené)"
+    },
+    "SentinelRearLeftDoorGood": {
+      "name": "Zadní levé dveře %s (neporušené)"
+    },
+    "SentinelRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "SentinelRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "SentinelRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "SentinelRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "SentinelTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "SentinelTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "SheriffHat": {
+      "name": "Šerifský klobouk",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "Shield": {
+      "name": "Štít",
+      "tip": "Ochrání tě proti střelbě když se za to schováš"
+    },
+    "ShipDoor": {
+      "name": "Lodní dveře",
+      "tip": "Polož to na zem, pak u toho zmáčkni [F] s Kladivem a vyber, jestli to postavit nastojato (zeď) nebo naležato (podlaha)"
+    },
+    "ShippingBox": {
+      "name": "Přepravní krabice",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "Sign": {
+      "name": "Cedule",
+      "tip": "Polož ji na zem, pak u ní zmáčkni [F] a napiš na ni něco"
+    },
+    "SignShot": {
+      "name": "Cedule",
+      "tip": "Použij to k vyděšení lidí (neukládá se přes restarty)"
+    },
+    "Sledgehammer": {
+      "name": "Perlík",
+      "tip": "Funguje skvěle, když to letí někomu do obličeje"
+    },
+    "SmallBox": {
+      "name": "Malá krabice",
+      "tip": "Ulož vevnitř předměty aby nezmizely když je restart, čti více: /restartinfo"
+    },
+    "SmallCrate": {
+      "name": "Malá bedna",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "SmallPanel": {
+      "name": "Malý kovový panel",
+      "tip": "Polož to na zem, pak u toho zmáčkni [F] s Kladivem a vyber, jestli to postavit nastojato (zeď) nebo naležato (podlaha)"
+    },
+    "SmallTable": {
+      "name": "Stolek",
+      "tip": "Nábytek: zmáčkni [F] s předmětem v ruce pro položení nahoru a s prázdnýma rukama pro vzetí zpět"
+    },
+    "SnackMachine": {
+      "name": "Automat na sladkosti"
+    },
+    "SniperRifle": {
+      "name": "Odstřelovačka",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "Spade": {
+      "name": "Rýč",
+      "tip": "Toto je tupá ruční zbraň na blízko, vhodná ke sražení hráče na zem"
+    },
+    "Spanner": {
+      "name": "Plochý klíč",
+      "tip": "Opraví motor hodně rozbitého vozidla: stoupni si před něj a klepni na [E]. Pokud má kapotu, nejdřív ji otevři."
+    },
+    "Spas12": {
+      "name": "Spas 12",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "Spatula": {
+      "name": "Obracečka",
+      "tip": "Plácni s tím dnes někoho!"
+    },
+    "SpecialArmour": {
+      "name": "Speciální vesta"
+    },
+    "SprayPaint": {
+      "name": "Sprej",
+      "tip": "Použij to k dočasnému oslepení hráčů"
+    },
+    "StarterMotor": {
+      "name": "Startér",
+      "tip": "Startér: klepni [E] u otevřené kapoty vozidla pro jeho vložení, pak ho utáhni Ráčnou, když je motor vypnutý"
+    },
+    "Steak": {
+      "name": "Biftek",
+      "tip": "Uvař to a sněz pro zasycení"
+    },
+    "StorageUnit": {
+      "name": "Paměťová jednotka",
+      "tip": "Používá se ke kombinování"
+    },
+    "StrawHat": {
+      "name": "Slaměný klobouk",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "StunGun": {
+      "name": "Paralyzér",
+      "tip": "Nabij ho zmáčknutím [F] u Akumulátoru k nářadí na zemi, pak zaútoč na hráče a na 1 minutu je vyřadíš"
+    },
+    "Suitcase": {
+      "name": "Kufr",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "SultanFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "SultanFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "SultanHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "SultanHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "SultanLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "SultanLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "SultanRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "SultanRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "SultanRearLeftDoorBad": {
+      "name": "Zadní levé dveře %s (poškozené)"
+    },
+    "SultanRearLeftDoorGood": {
+      "name": "Zadní levé dveře %s (neporušené)"
+    },
+    "SultanRearRightDoorBad": {
+      "name": "Zadní pravé dveře %s (poškozené)"
+    },
+    "SultanRearRightDoorGood": {
+      "name": "Zadní pravé dveře %s (neporušené)"
+    },
+    "SultanRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "SultanRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "SultanTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "SultanTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "SwatHelmet": {
+      "name": "Helma SWAT",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "Sword": {
+      "name": "Meč",
+      "tip": "Toto je ostrá ruční zbraň na blízko, efektivní ke způsobení vážného krvácení"
+    },
+    "Table": {
+      "name": "Stůl",
+      "tip": "Nábytek: zmáčkni [F] s předmětem v ruce pro položení nahoru a s prázdnýma rukama pro vzetí zpět"
+    },
+    "Taco": {
+      "name": "Taco",
+      "tip": "Uvař ho a nebudeš hladový"
+    },
+    "TallFrame": {
+      "name": "Kovový rám",
+      "tip": "Zatím žádné využití, ale Šrotovací stroj ho rozloží na Kovový šrot"
+    },
+    "TampaFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "TampaFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "TampaHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "TampaHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "TampaLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "TampaLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "TampaRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "TampaRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "TampaRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "TampaRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "TampaTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "TampaTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "Teargas": {
+      "name": "Slzný plyn",
+      "tip": "Na nic jako zbraň, ale vhodná k odvedení pozornosti"
+    },
+    "Tec9": {
+      "name": "Tec 9",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "TentPack": {
+      "name": "Sbalený stan",
+      "tip": "Použij kladivo pro postavení stanu"
+    },
+    "ThermalVision": {
+      "name": "Termovize",
+      "tip": "Nasaď zmáčknutím [F], zapni a vypni pomocí [J]: ukazuje tělesné teplo ve dne i v noci, běží na Akumulátor k nářadí"
+    },
+    "Timer": {
+      "name": "Časovač",
+      "tip": "Používá se pro různé kombinování"
+    },
+    "TntPhoneBomb": {
+      "name": "TNT ovládané telefonem",
+      "tip": "Zkombinuj to s Mobilním telefonem z inventáře pro jejich synchronizaci, zmáčkni [F] pro nastražení, pak zmáčkni [F] s telefonem v ruce pro odpálení"
+    },
+    "TntProxMine": {
+      "name": "TNT s čidlem přiblížení",
+      "tip": "Zmáčkni [F] pro nastražení na zem, o 5 sekund později vybuchne, jakmile se kdokoli přiblíží na 6 m"
+    },
+    "TntTimebomb": {
+      "name": "TNT s časovačem",
+      "tip": "Výbušnina s časovanou detonací 5 sekund, zmáčkni [F] pro nastražení"
+    },
+    "TntTripMine": {
+      "name": "TNT s nástražným drátem",
+      "tip": "Zmáčkni [F] pro nastražení na zem, vybuchne, když se to někdo pokusí sebrat"
+    },
+    "Tomato": {
+      "name": "Rajče",
+      "tip": "Šťavnaté rajče!"
+    },
+    "ToolBattery": {
+      "name": "Akumulátor k nářadí",
+      "tip": "Napájí Úhlovou brusku z kapes nebo batohu a nabíjí Paralyzér: zmáčkni u něj [F] na zemi s Paralyzérem v ruce"
+    },
+    "ToolBox": {
+      "name": "Bedna na nářadí",
+      "tip": "Zmáčkni [F] pro otevření a ukládání předmětů dovnitř"
+    },
+    "TopHat": {
+      "name": "Cylindr",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "Torso": {
+      "name": "Trup",
+      "tip": "Chutné lidské tělíčko... původní majitel asi nebude nadšený"
+    },
+    "TowBar": {
+      "name": "Tažné zařízení"
+    },
+    "TrashBag": {
+      "name": "Pytel na smetí",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "TruckCap": {
+      "name": "Truckerská kšiltovka",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "VehicleWeapon": {
+      "tip": "Nic, ignoruj to"
+    },
+    "WASR3Rifle": {
+      "name": "WASR-3",
+      "tip": "Zmáčkni [R] k nabití, zmáčkni [Y] k uložení do pouzdra a podrž [N] k vysypání zásobníku"
+    },
+    "WalkingCane": {
+      "name": "Vycházková hůl",
+      "tip": "Toto je tupá ruční zbraň na blízko, vhodná ke sražení hráče na zem"
+    },
+    "WaltonFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "WaltonFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "WaltonHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "WaltonHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "WaltonLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "WaltonLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "WaltonRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "WaltonRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "WaltonRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "WaltonRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "WaltonTailgateBad": {
+      "name": "Zadní čelo %s (poškozené)"
+    },
+    "WaltonTailgateGood": {
+      "name": "Zadní čelo %s (neporušené)"
+    },
+    "WaterMachine": {
+      "name": "Čistička vody",
+      "tip": "Vlož dovnitř Lahve s mořskou vodou a natankuj ho Kanystrem na benzín, vodu vyčistí"
+    },
+    "WeaponCrate": {
+      "name": "Bedna se zbraněmi",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "WeddingCake": {
+      "name": "Svatební dort",
+      "tip": "Sněz to pro zasycení"
+    },
+    "Welder": {
+      "name": "Svářečka",
+      "tip": "Polož ji na zem a klepni [F] pro vzetí hořáku, s připojenou Plynovou bombou nebo Plynovou lahví a natankovaným Generátorem do 8 m; [F] s hořákem navaří zábranu připevněnou k vlečnému Airstreamu"
+    },
+    "Wheel": {
+      "name": "Kolo",
+      "tip": "Polož ho na zem vedle prázdného náboje kola vozidla, pak tam klepni [F] s Kolovým klíčem pro jeho namontování"
+    },
+    "WheelAlloy": {
+      "name": "Kolo s litým diskem"
+    },
+    "WheelAlloyFlat": {
+      "name": "Kolo s litým diskem (píchlé)"
+    },
+    "WheelClassic": {
+      "name": "Klasické kolo"
+    },
+    "WheelClassicFlat": {
+      "name": "Klasické kolo (píchlé)"
+    },
+    "WheelHeavy": {
+      "name": "Kolo stavebního stroje"
+    },
+    "WheelHeavyFlat": {
+      "name": "Kolo stavebního stroje (píchlé)"
+    },
+    "WheelKart": {
+      "name": "Kolo motokáry"
+    },
+    "WheelKartFlat": {
+      "name": "Kolo motokáry (píchlé)"
+    },
+    "WheelLighttruck": {
+      "name": "Kolo lehkého nákladního auta"
+    },
+    "WheelLighttruckFlat": {
+      "name": "Kolo lehkého nákladního auta (píchlé)"
+    },
+    "WheelLightvan": {
+      "name": "Kolo dodávky"
+    },
+    "WheelLightvanFlat": {
+      "name": "Kolo dodávky (píchlé)"
+    },
+    "WheelLock": {
+      "name": "Zámek s řetězem",
+      "tip": "Klepni [F] u strany řidiče motorky, kola nebo jiného vozidla bez dveří pro zamknutí; otevře ho klíč od jeho visacího zámku"
+    },
+    "WheelMonster": {
+      "name": "Kolo monster trucku"
+    },
+    "WheelMonsterFlat": {
+      "name": "Kolo monster trucku (píchlé)"
+    },
+    "WheelOffroad": {
+      "name": "Terénní kolo"
+    },
+    "WheelOffroadFlat": {
+      "name": "Terénní kolo (píchlé)"
+    },
+    "WheelRacing": {
+      "name": "Závodní kolo"
+    },
+    "WheelRacingFlat": {
+      "name": "Závodní kolo (píchlé)"
+    },
+    "WheelRim": {
+      "name": "Kolo s ocelovým diskem"
+    },
+    "WheelRimFlat": {
+      "name": "Kolo s ocelovým diskem (píchlé)"
+    },
+    "WheelSaloon": {
+      "name": "Kolo sedanu"
+    },
+    "WheelSaloonFlat": {
+      "name": "Kolo sedanu (píchlé)"
+    },
+    "WheelSmallcar": {
+      "name": "Kolo malého auta"
+    },
+    "WheelSmallcarFlat": {
+      "name": "Kolo malého auta (píchlé)"
+    },
+    "WheelSport": {
+      "name": "Kolo sportovního auta"
+    },
+    "WheelSportFlat": {
+      "name": "Kolo sportovního auta (píchlé)"
+    },
+    "WheelTractor": {
+      "name": "Kolo traktoru"
+    },
+    "WheelTractorFlat": {
+      "name": "Kolo traktoru (píchlé)"
+    },
+    "WheelTruck": {
+      "name": "Kolo nákladního auta"
+    },
+    "WheelTruckFlat": {
+      "name": "Kolo nákladního auta (píchlé)"
+    },
+    "Whisky": {
+      "name": "Whisky",
+      "tip": "Podrž [F] pro napití"
+    },
+    "WhiteMotoHelm": {
+      "name": "Bílá motorkářská helma",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "Wine1": {
+      "name": "Víno",
+      "tip": "Podrž [F] pro napití"
+    },
+    "Wine2": {
+      "name": "Víno",
+      "tip": "Podrž [F] pro napití"
+    },
+    "Wine3": {
+      "name": "Víno",
+      "tip": "Podrž [F] pro napití"
+    },
+    "WitchesHat": {
+      "name": "Čarodějnický klobouk",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "WoodLog": {
+      "name": "Poleno",
+      "tip": "Najdi tři kusy, polož je na hromadu a zapal je zapalovačem, vznikne oheň! Další získáš kácením stromů motorovou pilou"
+    },
+    "WoodPanel": {
+      "name": "Dřevěná rampa",
+      "tip": "Polož to na zem, pak u toho zmáčkni [F] s Kladivem a vyber, jestli to postavit nastojato (zeď) nebo naležato (podlaha)"
+    },
+    "WoodenCrate": {
+      "name": "Dřevěná bedna",
+      "tip": "Ukládej do toho předměty, zůstanou uložené i po restartu"
+    },
+    "Workbench": {
+      "name": "Pracovní stůl",
+      "tip": "Vlož dovnitř díly na výrobu, pak u něj zmáčkni [F] se Šroubovákem nebo Kladivem pro jejich výrobu, s prázdnýma rukama ho zmáčknutím [F] otevřeš"
+    },
+    "WrappedMeat": {
+      "name": "Zabalené maso",
+      "tip": "Uvař to a sněz pro zasycení"
+    },
+    "Wrench": {
+      "name": "Kolový klíč",
+      "tip": "Sundá nebo namontuje kolo: stoupni si vedle kola a klepni [F], pak našroubuj každou matici. Pro namontování kola ho nejdřív polož vedle prázdného náboje"
+    },
+    "XmasHat": {
+      "name": "Vánoční čepice",
+      "tip": "Nasaď si to zmáčknutím [F]"
+    },
+    "YankeeFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "YankeeFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "YankeeHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "YankeeHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "YankeeLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "YankeeLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "YankeeRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "YankeeRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "YankeeRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "YankeeRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "YankeeTrunkBad": {
+      "name": "Víko kufru %s (poškozené)"
+    },
+    "YankeeTrunkGood": {
+      "name": "Víko kufru %s (neporušené)"
+    },
+    "YosemiteFrontBumperBad": {
+      "name": "Přední nárazník %s (poškozený)"
+    },
+    "YosemiteFrontBumperGood": {
+      "name": "Přední nárazník %s (neporušený)"
+    },
+    "YosemiteHoodBad": {
+      "name": "Kapota %s (poškozená)"
+    },
+    "YosemiteHoodGood": {
+      "name": "Kapota %s (neporušená)"
+    },
+    "YosemiteLeftDoorBad": {
+      "name": "Levé dveře %s (poškozené)"
+    },
+    "YosemiteLeftDoorGood": {
+      "name": "Levé dveře %s (neporušené)"
+    },
+    "YosemiteRearBumperBad": {
+      "name": "Zadní nárazník %s (poškozený)"
+    },
+    "YosemiteRearBumperGood": {
+      "name": "Zadní nárazník %s (neporušený)"
+    },
+    "YosemiteRightDoorBad": {
+      "name": "Pravé dveře %s (poškozené)"
+    },
+    "YosemiteRightDoorGood": {
+      "name": "Pravé dveře %s (neporušené)"
+    },
+    "YosemiteTailgateBad": {
+      "name": "Zadní čelo %s (poškozené)"
+    },
+    "YosemiteTailgateGood": {
+      "name": "Zadní čelo %s (neporušené)"
+    },
+    "ZebraBar": {
+      "name": "Tyčinka Zebra"
+    },
+    "ZorroMask": {
+      "name": "Zorrova maska",
+      "tip": "Nasaď si to, zmáčkni [F] a můžeš být Zorro"
+    }
+  },
+  "items": {
+    "ammo": {
+      "unloaded": "Vybitá"
+    },
+    "bbq": {
+      "alreadyLit": "Už hoří",
+      "busy": "Už se něco vaří",
+      "cooking": "Stále se vaří",
+      "foodAdded": "Jídlo položeno",
+      "foodAddedFire": "Jídlo položeno\nDoba vaření: 1 minuta",
+      "foodCooked": "Jídlo je už uvařené",
+      "grillFull": "Gril je plný",
+      "lit": "Gril zapálen\nDoba vaření: 30 sekund",
+      "needsFuel": "Je potřeba palivo z Kanystru na benzín",
+      "petrolAdded": "1 l benzínu přidán\n10 použití grilu",
+      "petrolEmpty": "Kanystr na benzín je prázdný"
+    },
+    "body": {
+      "alreadyHarvested": "Tělo už bylo zbaveno jedlých (chutných) částí",
+      "armLeft": "Paž L",
+      "armRight": "Paž P",
+      "decomposed": "Tělo je příliš rozložené na rozřezání",
+      "groin": "Třísla",
+      "head": "Hlava",
+      "legLeft": "Noha L",
+      "legRight": "Noha P",
+      "torso": "Trup"
+    },
+    "box": {
+      "dragHint": "Přetažením přesuneš. Dvojklik provede první akci. Pravé tlačítko ukáže všechny.",
+      "empty": "Nic tu není",
+      "freeOfRoom": "Volno: {free} z {room}",
+      "full": "{title}: není místo",
+      "ground": "Země",
+      "needsSpace": "Potřeba míst: {size}, volno jen {free}",
+      "noDrop": "Sem nelze nic vložit"
+    },
+    "combo": {
+      "dialHelp": "Vlevo/Vpravo: kolečko   Nahoru/Dolů nebo 0-9: otočit   S: zamíchat",
+      "openHelp": "Mezerník: zatlačit třmen dolů   R: uložit tyto číslice jako kód   Esc: hotovo",
+      "savedCode": "Uložená kombinace: %s",
+      "shutHelp": "Mezerník: zatlačit třmen (na správném kódu se otevře)   Esc: hotovo"
+    },
+    "container": {
+      "bagSealed": "Polož pytel na zem, abys ho mohl roztrhnout",
+      "lockerFront": "Otevři skříňku zepředu, čelem k jejím dvířkám",
+      "notEmpty": "Kontejner není prázdný"
+    },
+    "craft": {
+      "crafted": "Vyrobeno",
+      "deconstructed": "Rozebráno",
+      "needTool": "Chybí potřebný nástroj",
+      "noRecipe": "Z těchto předmětů nelze nic vyrobit"
+    },
+    "defence": {
+      "adjustOwnerOnly": "Polohu může upravit jen ten, kdo to postavil",
+      "advancedKeypadInstalled": "Pokročilá kódová klávesnice nainstalována do zábrany",
+      "built": "Zábrana postavena",
+      "changed": "Zábrana se změnila, zatímco jsi na ní pracoval. Zkus to znovu.",
+      "codeZeroHint": "Ponecháš-li kód na 0, půjde nastavit znovu.",
+      "flatFromBelow": "Ležící zábranu nelze odstranit zespodu",
+      "keypadInstalled": "Klávesnice nainstalována do zábrany",
+      "motorFirst": "Před instalací klávesnice musíš nainstalovat motor!",
+      "motorInstalled": "Motor nainstalován do zábrany",
+      "motorNotAllowed": "Na tento typ zábrany nelze nainstalovat motor",
+      "moving": "Zábrana se pohybuje, odstup prosím.",
+      "noDropSpace": "Poblíž není volné místo. Než tuto obranu odstraníš, udělej místo.",
+      "onlyFromInside": "Zábranu lze odstranit jen zevnitř",
+      "removed": "Zábrana odstraněna",
+      "roofFromBelow": "Střechu otevírej nebo zavírej zespodu",
+      "roofOwnerOnly": "Střechu tohoto rámu může otevřít nebo zavřít jen ten, kdo ho postavil",
+      "standBehind": "Pro odstranění se postav přímo za zábranu"
+    },
+    "door": {
+      "closed": "Zavřeno",
+      "lockupOpen": "Odemčeno: dveře skladu tě teď pustí dovnitř",
+      "opened": "Otevřeno"
+    },
+    "drug": {
+      "lsd": "LSD"
+    },
+    "fish": {
+      "casting": "Rybaření...\nZmáčkni [F] pro zrušení",
+      "lineTugging": "Vlasec cuká...",
+      "needCloser": "Musíš být blíž k vodě",
+      "unlucky": "Smůla!"
+    },
+    "floodlight": {
+      "noPower": "Žádné napájení: vlož Akumulátor k nářadí, nebo nastartuj natankovaný Generátor do 8 metrů",
+      "off": "Reflektor vypnut",
+      "onBattery": "Reflektor zapnut: akumulátor %d%%",
+      "onGenerator": "Reflektor zapnut: běží z Generátoru"
+    },
+    "furniture": {
+      "extraSlots": "Je potřeba navíc %d slotů"
+    },
+    "gear": {
+      "batteryChanged": "Akumulátor vyměněn: starý máš v ruce",
+      "filterFitted": "Nový filtr nasazen",
+      "filterNeedsMask": "Pro nasazení filtru si nasaď respirátor nebo plynovou masku",
+      "filterSpent": "Filtr tvé masky je vyčerpaný",
+      "fuelNotPetrol": "Kanystr neobsahuje benzín",
+      "fuelPoured": "Palivo nalito do láhve",
+      "gogglesFlat": "Akumulátor v brýlích je vybitý: vyměň ho za Akumulátor k nářadí z ruky",
+      "gogglesNoGain": "Akumulátor v brýlích je nabitý stejně jako tento",
+      "maskUsedUp": "Tvoje maska je opotřebovaná a rozpadá se",
+      "outOfCharge": "Vybitý",
+      "stunGunCharged": "Paralyzér nabit"
+    },
+    "generator": {
+      "fuel": "Palivo generátoru: %.2f / %.1f l",
+      "noFuel": "Generátor nemá palivo",
+      "none": "Žádný generátor do 15 metrů od zásuvky",
+      "pluggedDistance": "Prodlužovačka zapojena do sítě: generátor %d metrů daleko",
+      "started": "Generátor nastartován: %.2f l v nádrži",
+      "stopToRefuel": "Před tankováním generátor vypni",
+      "stopped": "Generátor vypnut",
+      "unplugged": "Prodlužovačka odpojena"
+    },
+    "inventory": {
+      "bleed": "Krvácení: %.2f",
+      "cannotPickUp": "Tohle nejde zvednout",
+      "carBattery": "Autobaterie: %d%%",
+      "combine": "Kombinovat",
+      "distance": "Vzdálenost: %.3f",
+      "empty": "Prázdné",
+      "emptySlot": "<Prázdné>",
+      "equip": "Vybavit",
+      "foodInfect": "Infekce z jídla",
+      "grindingPasses": "Broušení: proříznuto %s z %s průchodů",
+      "handNotEmpty": "K tomu musíš mít prázdnou ruku",
+      "healthStatus": "Zdravotní stav",
+      "hunger": "Hlad: %d%%",
+      "moveTo": "Přesunout do: %s",
+      "moveToPockets": "Přesunout do kapes",
+      "myPockets": "Moje kapsy",
+      "noDropSpace": "Pro položení tohoto předmětu tu není volné místo.",
+      "notWornThere": "Tohle se tam nenosí",
+      "pickUpContainer": "Zvednout kontejner",
+      "pickedUp": "Sebráno",
+      "pocketsCount": "Kapsy (%d/%d)",
+      "poison": "Jed: %d%%",
+      "radioSettings": "Nastavení vysílačky",
+      "rename": "Přejmenovat",
+      "storeIn": "Uložit do: %s",
+      "storeInPockets": "Uložit do kapes",
+      "thirst": "Žízeň: %d%%",
+      "transferredRounds": "Přeneseno %d nábojů",
+      "turnOff": "Vypnout",
+      "turnOn": "Zapnout",
+      "unconscious": "%.1f%% bezvědomí",
+      "wallBlocked": "Blokuje to zeď. Obejdi ji, abys na předmět dosáhl.",
+      "woundInfect": "Infekce rány"
+    },
+    "key": {
+      "bike": "Klíč od motorky",
+      "boat": "Klíč od lodi",
+      "car": "Klíč od auta",
+      "helicopter": "Klíč od vrtulníku",
+      "padlock": "Klíč od visacího zámku",
+      "plane": "Klíč od letadla",
+      "trailer": "Klíč od přívěsu",
+      "truck": "Klíč od náklaďáku"
+    },
+    "keypad": {
+      "accessGranted": "Přístup povolen",
+      "alreadyInstalled": "Klávesnice je už nainstalována",
+      "hacked": "Klávesnice nabourána",
+      "installed": "Klávesnice nainstalována",
+      "wrongPasscode": "Nesprávný kód"
+    },
+    "label": {
+      "batteryFlat": "baterie vybitá",
+      "blank": "prázdný",
+      "charged": "nabitý",
+      "cooked": "uvařené",
+      "filter": "filtr",
+      "filterSpent": "filtr vyčerpaný",
+      "keyed": "s klíčem",
+      "uncharged": "vybitý",
+      "uncooked": "neuvařené",
+      "unlocked": "Odemčeno"
+    },
+    "light": {
+      "noBattery": "%s (bez akumulátoru)",
+      "switchOff": "Vypnout",
+      "switchOn": "Zapnout",
+      "takeBattery": "Vyndat akumulátor",
+      "withBattery": "%s (akumulátor %d%%)"
+    },
+    "lock": {
+      "alreadyHasLock": "Toto vozidlo už zámek má",
+      "broken": "Zámek rozbit",
+      "cannotReach": "Odsud na zámek nedosáhneš",
+      "chainLocked": "Zamčeno zámkem s řetězem.",
+      "chainMade": "Zámek s řetězem hotový. Jeho kombinace je %s: zapiš si ji.",
+      "chainNeedsNoDoors": "Zámek s řetězem pasuje jen na vozidlo bez dveří, použij Zámečnickou sadu",
+      "chainNoKey": "Tento zámek s řetězem nemá klíč.",
+      "chainNoRekey": "Visací zámek je zamčený na řetězu a nový klíč už k němu vyrobit nejde.",
+      "codeSet": "Kód nastaven.",
+      "combinationLocked": "Zamčeno. Tvoje kombinace je %s. Zapamatuj si ji: nic jiného ho neotevře.",
+      "containerLocked": "Je to zamčené. Otevře to sada paklíčů, nebo Páčidlo vylomí petlici",
+      "containerLockedHard": "Je to zamčené, a to moc dobře na Páčidlo. Chce to sadu paklíčů",
+      "containerUnlocked": "Zámek je pryč. Otevři to",
+      "customLock": "Vozidlo má vlastní zámek, k otevření potřebuješ klíč",
+      "doorArmoured": "Dveře jsou pancéřované: k zámku se nedá dostat",
+      "doorLocked": "Dveře jsou zamčené",
+      "forcedDone": "Zámek vylomen. Už se nikdy nezamkne",
+      "forcedNoLock": "Tento zámek byl vylomen. Už se nezamyká",
+      "gloveboxSmall": "Do přihrádky se vejdou jen malé předměty",
+      "hotwired": "Dráty propojeny. Odteď ho nastartuješ stočením drátů",
+      "ignitionCutting": "Výroba klíče k vložce zapalování...",
+      "ignitionForcedDone": "Zapalování vypáčeno. Teď ho nastartuje jakýkoli Šroubovák a žádný klíč už nikdy",
+      "ignitionForcedNeedScrew": "Zapalování bylo vypáčeno: teď s ním otočí jen Šroubovák",
+      "ignitionFused": "V tomto svazku vodičů praskla pojistka. Dej tomu pár minut",
+      "ignitionNeedCover": "K vypáčení krytu sloupku řízení potřebuješ v ruce Šroubovák",
+      "ignitionNoKey": "Žádný klíč. Se sadou paklíčů nebo Šroubovákem v ruce podrž klávesu motoru a pracuj na zapalování",
+      "ignitionRestored": "Zapojení drátů je zpátky jako dřív. Klíč zase funguje",
+      "ignitionSpark": "Dráty jiskří. Stoč je znovu",
+      "keyCrafted": "Klíč vyroben",
+      "keyCutHotwired": "Klíč vyroben. Motor s ním nenastartuje, dokud nevrátíš zapojení drátů",
+      "keyNoFit": "Tento klíč do tohoto zámku nepasuje",
+      "keyNotCut": "Tento klíč nepasuje do žádného zámku",
+      "keypadNeedsKit": "Klávesnice povolí jen Elektronické sadě paklíčů",
+      "lockpickOrForce": "Vozidlo je zamčené. Otevři zámek paklíčem, nebo ho vylom Šroubovákem",
+      "nameKeyPrompt": "Pojmenuj tento klíč (nech prázdné pro smazání názvu):",
+      "noDoors": "Toto vozidlo nemá dveře, které by šly zamknout",
+      "noGlovebox": "Toto vozidlo nemá přihrádku",
+      "noLock": "Toto vozidlo nemá zámek",
+      "noTrunk": "Toto vozidlo nemá kufr",
+      "openPadlockFirst": "Nejdřív zámek otevři: jeho třmen jde skrz řetěz.",
+      "padlockNoKey": "Ten visací zámek nemá klíč. Nejdřív na něj použij Zámečnickou sadu.",
+      "pickBusy": "Na tomto zámku už někdo pracuje",
+      "pickCharged": "Elektronická sada paklíčů nabita",
+      "pickFlat": "Elektronická sada paklíčů je vybitá: s ní v ruce stiskni [F] u Akumulátoru k nářadí",
+      "pickFull": "Elektronická sada paklíčů je už plně nabitá",
+      "renameKey": "Přejmenovat klíč",
+      "screwdriverNothing": "Tady není nic, čím by Šroubovák mohl otočit",
+      "screwdriverSpent": "Hrot Šroubováku se zkroutil a ulomil",
+      "trunkForcedDone": "Zámek kufru vylomen. Kufr se už nikdy nezamkne",
+      "trunkLocked": "Kufr je zamčený",
+      "trunkShut": "Nejdřív otevři kufr",
+      "vehicleLocked": "Vozidlo zamčeno",
+      "vehicleUnlocked": "Vozidlo odemčeno"
+    },
+    "machine": {
+      "cookTime": "Doba vaření: %s",
+      "noItems": "Uvnitř nejsou žádné předměty.",
+      "notEnoughFuel": "Není dost paliva. Stroj potřebuje %.1f na předmět.",
+      "onlyAccepts": "Tento stroj přijímá jen %s",
+      "processing": "Stroj právě pracuje\nZbývá %s",
+      "refineHelpStart": "Zmáčkni 'Spustit' pro aktivaci stroje, který rafinuje kovový šrot.\nKaždý kus kovového šrotu se promění v rafinovaný kov.\n\nMnožství paliva: %.1f",
+      "refineTitle": "Rafinační stroj",
+      "scrapHelpStart": "Zmáčkni 'Spustit' pro aktivaci stroje, který přemění některé předměty na šrot.\nPředměty, které nelze přeměnit na kovový šrot, budou zničeny.\n\nMnožství paliva: %.1f",
+      "scrapMetal": "Kovový šrot",
+      "scrapTitle": "Šrotovací stroj",
+      "seaWaterBottle": "Láhev vody (mořská voda)",
+      "start": "Spustit",
+      "timeFormat": "%d minut %d sekund",
+      "title": "Stroj",
+      "waterHelpStart": "Zmáčkni 'Spustit' pro aktivaci stroje, který čistí mořskou vodu.\nKaždá láhev mořské vody se promění v láhev vody.\n\nMnožství paliva: %.1f",
+      "waterTitle": "Čistička vody"
+    },
+    "menu": {
+      "putAway": "Uložit",
+      "takeOff": "Sundat"
+    },
+    "note": {
+      "tear": "Roztrhnout",
+      "title": "Vzkaz",
+      "writePrompt": "Napiš zprávu na vzkaz:"
+    },
+    "outfit": {
+      "aztecas": "Aztecas",
+      "ballas": "Ballas",
+      "biker": "Motorkář",
+      "business": "Byznysmen",
+      "civilian": "Civil",
+      "cop": "Policajt",
+      "country": "Venkovan",
+      "criminal": "Zločinec",
+      "daNang": "Da Nang",
+      "femaleLabel": "Dámské: %s",
+      "firefighter": "Hasič",
+      "groveStreet": "Grove Street",
+      "indian": "Indián",
+      "mafia": "Mafie",
+      "maleLabel": "Pánské: %s",
+      "mechanic": "Mechanik",
+      "medic": "Zdravotník",
+      "military": "Voják",
+      "morganFreeman": "Morgan Freeman",
+      "rifa": "Rifa",
+      "southclaws": "Southclaws",
+      "swat": "S.W.A.T.",
+      "triad": "Triáda",
+      "vagos": "Vagos"
+    },
+    "phone": {
+      "locatorSynced": "Lokátor synchronizován, nyní můžeš telefon lokalizovat.",
+      "traceFailed": "Mobilní telefon nelze vystopovat"
+    },
+    "plant": {
+      "bottleEmpty": "Láhev je prázdná",
+      "bottleNoWater": "Láhev neobsahuje vodu",
+      "harvested": "Rostlina sklizena",
+      "invalidSeed": "Neplatný typ semen.",
+      "no": "ne",
+      "noActivePlant": "V květináči neroste žádná rostlina.",
+      "notGrown": "Rostlina ještě není plně vzrostlá.",
+      "potTitle": "Květináč",
+      "seedsAdded": "Semena přidána do květináče",
+      "status": "Aktivní: %s\nTyp semen: %s\nVoda: %d\nRůst: %d/%d",
+      "waterAdded": "1 voda přidána do květináče",
+      "yes": "ano"
+    },
+    "plot": {
+      "entering": "Vstupuješ na obsazené území",
+      "leaving": "Opouštíš obsazené území"
+    },
+    "power": {
+      "offLabel": "%s (vypnutý, %.2f l)",
+      "plugCord": "Zapojit prodlužovačku do zásuvky rozvaděče",
+      "runningLabel": "%s (běží, %.2f l)",
+      "unplugCord": "Odpojit prodlužovačku"
+    },
+    "progress": {
+      "beingTreated": "Jsi ošetřován",
+      "changingClothes": "Převlékání",
+      "forcingHasp": "Vylamování petlice",
+      "handcuffing": "Poutání",
+      "harvesting": "Rozřezávání",
+      "pickingLock": "Otevírání zámku",
+      "refuelling": "Tankuji...",
+      "removingHandcuffs": "Sundávání pout",
+      "treating": "Ošetřování"
+    },
+    "recipe": {
+      "chainsaw": "Drž [F] u stromu s natankovanou Motorovou pilou, dokud nespadne; Polena dopadnou kolem kmene. Motorovou pilu natankuješ u Kanystru na benzín na zemi. Pokácený strom doroste za tři týdny.",
+      "cooker": "Polož syrové jídlo na zapálený vařič. Uvařené jídlo bude hotové za %s sekund.",
+      "fishing": "Nahoď do vody. Počkej %s–%s sekund (před úpravou podle dovedností), pak naviň. Úlovek není zaručen.",
+      "grill": "Dvě místa na grilu. Doplň %s L Benzínu na %s vaření.",
+      "knifeMeat": "Použij Nůž na Trup po dobu 3 sekund a získáš syrové maso. Každý trup lze rozřezat jednou za den.",
+      "machinePetrol": "Naplň stroj, natankuj Benzín a pak vyber Spustit. Spotřebuje %s paliva na každý vložený předmět; trvá %s sekund na vložený předmět plus až %s sekund.",
+      "molotov": "Použij Kanystr na benzín na Prázdný Molotovův koktejl; spotřebuje %s L Benzínu.",
+      "plant": "Zasaď semena této plodiny do Květináče, zalij je a vzrostlou rostlinu sklidíš Nožem. Růst: %s kroků po %s sekundách.",
+      "scrapMetal": "Každý Kovový šrot vyrobí jeden Rafinovaný kov.",
+      "scrapValue": "Hodnota šrotu: %s. Výstup jedné dávky je omezen na %s předmětů.",
+      "seaWater": "Vyžaduje láhev mořské vody; vyrobí stejné množství čištěné vody."
+    },
+    "sign": {
+      "body": "Zadej text k zobrazení níže\nZadáním '\\' začneš nový řádek.",
+      "title": "Cedule"
+    },
+    "slot": {
+      "back": "ZÁDA",
+      "eyes": "OČI",
+      "face": "OBLIČEJ",
+      "hand": "RUKA",
+      "head": "HLAVA",
+      "holster": "POUZDRO",
+      "torso": "TRUP"
+    },
+    "toast": {
+      "ammoMixTin": "Dva typy munice nelze míchat v jedné pixle",
+      "ammoTypeMismatch": "Typ munice neodpovídá munici nabité ve zbrani",
+      "ate": "Snědl jsi to",
+      "bagParachuteWorn": "Nemůžeš nosit tašku, když máš na sobě padák",
+      "bagSlotUsed": "Už nosíš tašku",
+      "bagWorn": "Nasadil sis tašku",
+      "calibreMismatch": "Ráže neodpovídá zbrani",
+      "carryNoVehicle": "Nejdřív to odlož, než nastoupíš",
+      "clothesOnDuty": "Před převlečením ukonči službu",
+      "clothesWrongGender": "Špatné pohlaví pro toto oblečení",
+      "containerFull": "Je potřeba víc slotů",
+      "cuffedPlayer": "Hráč spoután",
+      "dbError": "Chyba serveru",
+      "disarmedPlayer": "Hráč odzbrojen",
+      "equipped": "Vybaveno",
+      "explosiveLive": "Ostrá výbušnina! Vybuchne do %d s. Uteč.",
+      "fuseBurning": "Zápalná šňůra pořád hoří! Zahoď to a uteč. Vybuchne do %d s.",
+      "gaveItem": "Předal jsi to",
+      "glassIntact": "Překáží sklo, nejdřív ho rozbij",
+      "gotItem": "Někdo ti předal předmět",
+      "handsFull": "Už něco držíš",
+      "inventoryFull": "Kapsy jsou plné",
+      "liquidEmpty": "Je to prázdné",
+      "nobodyNear": "Nikdo není dost blízko",
+      "notHeld": "V ruce nic nemáš",
+      "notHungry": "Nemáš hlad",
+      "notInContainer": "Už to tam není",
+      "notInWorld": "Už to tu není",
+      "notOwner": "Není tvoje",
+      "notThirsty": "Nemáš žízeň",
+      "notWearable": "Tento předmět nelze obléct",
+      "notWorn": "V tom slotu nic není",
+      "parachuteBagWorn": "Nemůžeš nosit padák, když máš na sobě tašku",
+      "parachuteWorn": "Už máš na sobě padák",
+      "removed": "Sundáno",
+      "selfContainment": "Nevejde se to samo do sebe",
+      "takeOnly": "Do automatu se nic nevrací",
+      "targetBusy": "Teď to nemůže vzít",
+      "targetHandsFull": "Má plné ruce",
+      "tooBig": "Je to moc velké na uložení, patří to do vozidla nebo bedny",
+      "uncuffed": "Pouta sundána",
+      "weaponNoAmmo": "V této zbrani nejsou žádné náboje",
+      "weaponUnloaded": "Zbraň je už vybitá"
+    },
+    "tweak": {
+      "blockingBuild": "Blokuješ stavbu předmětu, odstup prosím",
+      "finished": "Úpravy dokončeny",
+      "playersNearby": "Předmět nelze přesunout, když jsou poblíž hráči",
+      "tooFar": "Příliš daleko od původního místa stavby"
+    },
+    "vehicle": {
+      "alreadyRepaired": "Vozidlo je už plně opravené",
+      "batteryAlready": "Pod kapotou už baterie je",
+      "batteryFitted": "Baterie osazena",
+      "batteryFlat": "Baterie je vybitá",
+      "batteryPlaced": "Baterie je volně vložená: utáhni ji ráčnou",
+      "batteryTightened": "Baterie utažena",
+      "batteryUnbolted": "Baterie povolena: auto nenastartuje, dokud ji neutáhneš",
+      "bonnetLocked": "Kapota je zamčená: nejdřív odemkni vozidlo",
+      "bonnetShut": "Nejdřív otevři kapotu",
+      "canFull": "Kanystr na benzín je plný",
+      "cowlLocked": "Kryt motoru je zamčený: nejdřív odemkni vozidlo",
+      "cowlShut": "Nejdřív otevři kryt motoru",
+      "engineBroken": "Motor je rozbitý",
+      "engineOn": "Nejdřív vypni motor",
+      "engineStalled": "Motor chcípl",
+      "gasBottleMounted": "Namontoval jsi plynovou láhev",
+      "gasBottleNone": "Na tomto držáku žádná láhev není",
+      "gasBottleRemoved": "Sundal jsi plynovou láhev",
+      "gasBottleSlotFull": "Na tomto držáku už láhev je",
+      "layWheel": "Polož kolo vedle vozidla a přimontuj ho kolovým klíčem v ruce.",
+      "needAnotherTool": "K další opravě tohoto vozidla potřebuješ jiný nástroj",
+      "needRatchet": "Potřebuješ ráčnu",
+      "needTool": "K další opravě tohoto vozidla potřebuješ: %s",
+      "noBattery": "Motor nenaskočí: chybí baterie",
+      "noBatteryIn": "Pod kapotou není baterie",
+      "noFuel": "Došlo palivo",
+      "partFailed": "Díl karoserie se nepodařilo vyměnit, tvoje předměty zůstaly",
+      "partInstalled": "Díl je nasazen volně: utáhni ho ráčnou, jinak odpadne",
+      "partMissing": "Tam už není žádný díl ke sundání",
+      "partNotHere": "Stůj u příslušné části odemčeného zaparkovaného vozidla",
+      "partRemoved": "Díl karoserie sundán",
+      "partSecured": "Díl utažen",
+      "partSlotTaken": "Je tam už díl. Nejdřív ho sundej ráčnou",
+      "partWrench": "Pro sundání dílu karoserie drž ráčnu",
+      "pushHandbrake": "Ruční brzda je zatažená. Nastup si a nejdřív ji povol.",
+      "pushTooHeavy": "Příliš těžké na tlačení. S vyšší dovedností Síla pohneš těžšími vozidly.",
+      "refuelled": "Natankováno",
+      "repaired": "Vozidlo opraveno",
+      "starterBad": "Motor nenaskočí: startér je mrtvý",
+      "starterFitted": "Startér vyměněn",
+      "starterIn": "Startér je pořád uvnitř",
+      "starterOk": "Startér funguje, není co měnit",
+      "starterPlaced": "Startér je volně vložený: utáhni ho ráčnou",
+      "starterRemoved": "Startér vyndán",
+      "starterTightened": "Startér utažen",
+      "starterUnbolted": "Startér povolen: auto nenastartuje, dokud ho neutáhneš",
+      "tankFull": "Nádrž je plná",
+      "tightenBattery": "Utáhni baterii: auto nenastartuje",
+      "tightenStarter": "Utáhni startér: auto nenastartuje",
+      "trailerAttached": "Přívěs připojen",
+      "trailerDetached": "Přívěs odpojen"
+    },
+    "weld": {
+      "attachFar": "Přibliž se k místu, kam to patří",
+      "attachNotDefence": "Pro připevnění drž zábranu v ruce",
+      "attachNotDoor": "Na dveře přívěsu patří jen dveře",
+      "attachUnsupported": "Tam by to z přívěsu čouhalo",
+      "attached": "Zábrana připevněna: přivař ji pro zpevnění",
+      "grindCut": "Svary panelu jsou proříznuté a panel odpadl",
+      "grindNoBattery": "Úhlová bruska potřebuje nabitý Akumulátor k nářadí v kapsách nebo tašce",
+      "grindNoDisc": "Úhlová bruska potřebuje Brusný kotouč v kapsách nebo tašce",
+      "grindNoPanel": "V dosahu není žádný přivařený panel k odbroušení",
+      "hoseNoWelder": "Nejdřív polož Svářečku do 2.5 metru od toho",
+      "hoseOff": "Odpojeno od Svářečky",
+      "hoseOn": "Připojeno ke Svářečce",
+      "noCylinder": "Připoj ke Svářečce Plynovou bombu nebo Plynovou láhev",
+      "noGas": "Plynu připojeného ke Svářečce zbývá na tuto zábranu příliš málo",
+      "noPanel": "Nejdřív připevni zábranu, pak ji přivař hořákem",
+      "noPower": "Svářečka potřebuje natankovaný Generátor do 8 metrů",
+      "noSlots": "Toto vozidlo zábrany nepřijímá",
+      "priWelded": "Přivařený panel páčidlem nesundáš, odbrus ho Úhlovou bruskou",
+      "pried": "Panel vypáčen",
+      "takeTorch": "Polož Svářečku a vezmi si její hořák",
+      "torchStowed": "Hořák se vrátil na Svářečku",
+      "welded": "Panel přivařen"
+    },
+    "world": {
+      "adjust": "Upravit polohu",
+      "buildFlat": "Postavit naležato",
+      "buildStanding": "Postavit nastojato",
+      "pitchedTent": "Postavený stan"
+    }
+  },
+  "lib": {
+    "webview": {
+      "needBrowser": "Hra potřebuje prohlížeč MTA. Zapni ho v Nastavení."
+    }
+  },
+  "liquid": {
+    "Apple": "Jablečný džus",
+    "BakingSoda": "Jedlá soda",
+    "CarbonatedWater": "Sodovka",
+    "Champagne": "Šampaňské",
+    "CopperOxide": "Oxid měďnatý",
+    "Diesel": "Nafta",
+    "Ethanol": "Etanol",
+    "Fun": "Zábava",
+    "HydroAcid": "Kyselina chlorovodíková",
+    "IronOxide": "Oxid železitý",
+    "IronPowder": "Železný prášek",
+    "Lemon": "Citronová šťáva",
+    "Lemonade": "Limonáda",
+    "Magnesium": "Hořčík",
+    "Milk": "Mléko",
+    "Oil": "Olej",
+    "Orange": "Pomerančový džus",
+    "Orangeade": "Oranžáda",
+    "Petrol": "Benzín",
+    "ProteinPowder": "Proteinový prášek",
+    "SeaWater": "Mořská voda",
+    "StrongThermite": "Termitová směs II",
+    "StrongWhiskey": "Kyselá whiskey",
+    "Sugar": "Cukr",
+    "Thermite": "Termitová směs I",
+    "Turpentine": "Terpentýn",
+    "Water": "Voda",
+    "Whiskey": "Whisky",
+    "WineRed": "Červené víno",
+    "WineWhite": "Bílé víno"
+  },
+  "lockpick": {
+    "force": {
+      "driveHelp": "Zaraz čepel: udeř, když značka přechází středem",
+      "tip": "Hrot",
+      "twistHelp": "Kruť: drž pro větší sílu, povol, abys zůstal v pásmu"
+    },
+    "grip": {
+      "holding": "Drží",
+      "tooLoose": "Příliš volně",
+      "tooTight": "Příliš pevně"
+    },
+    "hud": {
+      "kitHelp": "Sada drží napětí a rozsvítí stavítko, které drhne. Drž tlačítko myši, pusť při cvaknutí.",
+      "pickHelp": "Kolečko myši: napětí. Najeď na stavítko a drž tlačítko myši, abys ho zvedl; pusť při cvaknutí, aby se usadilo.",
+      "picks": "Paklíče",
+      "pinsSet": "%d / %d stavítek usazeno",
+      "tension": "Napětí"
+    },
+    "msg": {
+      "lastPickGone": "Poslední paklíč ze sady je zničený",
+      "pickSnapped": "Paklíč se v zámku zlomil"
+    },
+    "pin": {
+      "alreadyUp": "Toto stavítko už je nahoře",
+      "binds": "Toto stavítko drhne: zvedej dál",
+      "click": "Cvak! Teď pusť",
+      "falseClickHint": "Falešné cvaknutí: povol napětí úplně dolů a pak zvedej dál",
+      "fellBack": "Spadlo zpátky",
+      "freed": "Zaseknutá stavítka jsou volná",
+      "overset": "Zvednuto moc vysoko: stavítko se zaseklo. Povol napětí a uvolni ho",
+      "set": "Usazeno",
+      "setFell": "Usazené stavítko spadlo: přidej napětí",
+      "springy": "Pruží: tohle stavítko to není"
+    },
+    "wire": {
+      "alarm": "To byl imobilizér",
+      "dash": "Palubní deska se rozsvítí",
+      "ignition": "zapalování",
+      "out": "Drát se uvolnil",
+      "relay": "relé",
+      "relayClacks": "Relé cvakne",
+      "spark": "Zkrat! Létají jiskry",
+      "starter": "startér",
+      "whirr": "Startér vrčí, ale nic nenaskočí"
+    }
+  },
+  "loot": {
+    "category": {
+      "foodMedical": "Jídlo a zdravotnický materiál",
+      "industrial": "Průmyslové zásoby",
+      "lowGradeWeapons": "Zbraně nízké kvality",
+      "militaryWeapons": "Vojenské zbraně",
+      "ordnance": "Muniční zásoby"
+    },
+    "msg": {
+      "cacheSignal": "[NOUZOVÉ VYSÍLÁNÍ]: SIGNÁL SKLADU ZBRANÍ: AZIMUT: %.1fDEG VZDÁLENOST: %.1fM OD: %s",
+      "supplyDrop": "[NOUZOVÉ VYSÍLÁNÍ]: ZÁSOBOVACÍ SHOZ: #33CCFF\"%s\"#FFFF00 DORAZÍ NA: #FFAA00\"%s\"",
+      "unknownLocation": "neznámé místo",
+      "unknownType": "Neznámé"
+    },
+    "title": {
+      "lockupStash": "Skrýš ve skladu",
+      "supplyCrate": "Zásobovací bedna",
+      "weaponCache": "Sklad zbraní"
+    }
+  },
+  "power": {
+    "menu": {
+      "mainsOff": "Vypnout hlavní vypínač",
+      "mainsOn": "Zapnout hlavní vypínač"
+    }
+  },
+  "radio": {
+    "command": {
+      "usage": "Použití: /freq <%.1f-%.1f> (nyní %.2f)"
+    },
+    "control": {
+      "power": "Napájení",
+      "volume": "Hlasitost"
+    },
+    "device": {
+      "boombox": "Radiomagnetofon",
+      "carRadio": "Autorádio",
+      "cb": "CB vysílačka",
+      "comms": "Palubní vysílačka",
+      "dispatch": "Dispečerská vysílačka",
+      "field": "Polní vysílačka",
+      "marine": "Námořní vysílačka",
+      "satellitePhone": "Satelitní telefon",
+      "set": "Rádiová stanice"
+    },
+    "error": {
+      "busy": "Na %.2f už někdo vysílá",
+      "changed": "Někdo mezitím vysílačku změnil: zkus to znovu",
+      "noBattery": "Žádné napájení: vlož Akumulátor k nářadí",
+      "noPower": "Vysílačka nemá napájení",
+      "noRadio": "K tomu potřebuješ zapnutou vysílačku",
+      "noRoom": "Pro Akumulátor k nářadí není místo: uvolni ruce nebo udělej místo v kapsách",
+      "noSky": "Satelitní telefon potřebuje volné nebe",
+      "noSupply": "Žádné napájení: nastartuj natankovaný Generátor do 8 metrů, nebo použij budovu se zapnutým hlavním vypínačem",
+      "noToolBattery": "Potřebuješ Akumulátor k nářadí v rukou, v kapsách nebo v tašce",
+      "notHeld": "Pro ladění drž vysílačku v ruce",
+      "receiveOnly": "Tato vysílačka jen přijímá",
+      "reserved": "%.2f patří rozhlasové stanici"
+    },
+    "hint": {
+      "listenOnly": "Jen poslech: mluvíš do vysílačky, kterou jsi zapnul jako první",
+      "memory": "Podrž tlačítko paměti a frekvence se uloží",
+      "tabs": "Vlevo a vpravo přepíná vysílačky"
+    },
+    "menu": {
+      "useRadio": "Použít vysílačku"
+    },
+    "mode": {
+      "broadcast": "Vysílání",
+      "earpiece": "Sluchátko",
+      "speaker": "Reproduktor",
+      "twoWay": "Obousměrně"
+    },
+    "power": {
+      "eject": "Vyndat akumulátor",
+      "install": "Vložit akumulátor",
+      "mainsOrGenerator": "Síť nebo generátor",
+      "noBattery": "Bez akumulátoru",
+      "vehicle": "Napájení z vozidla"
+    },
+    "station": {
+      "blueParlor": "Blue Parlor Radio",
+      "capitolWire": "Capitol Wire",
+      "emergencyBroadcast": "Nouzové vysílání",
+      "jazzAgeBallroom": "Jazz Age Ballroom",
+      "midnightReadings": "Midnight Readings",
+      "staticOrbit": "Static Orbit"
+    },
+    "status": {
+      "broadcasting": "Vysíláš na %.2f",
+      "memorySet": "Paměť %d nastavena na %.2f",
+      "off": "VYP",
+      "radioOff": "Vysílačka vypnuta",
+      "radioOn": "Vysílačka zapnuta: %.2f",
+      "static": "ŠUM",
+      "tuned": "Naladěno na %.2f",
+      "twoWay": "OBOUSMĚRNÁ"
+    },
+    "tune": {
+      "askFrequency": "Zadej frekvenci mezi %.1f a %.1f",
+      "frequency": "Frekvence"
+    }
+  },
+  "ranking": {
+    "column": {
+      "best": "Nejlepší",
+      "current": "Aktuální",
+      "ping": "Ping",
+      "timeAlive": "Doba přežití"
+    },
+    "status": {
+      "dead": "Mrtvý"
+    },
+    "time": {
+      "days": "%dd",
+      "hours": "%dh",
+      "minutes": "%dm"
+    },
+    "window": {
+      "onlineNow": "Právě online",
+      "title": "Žebříček přežití",
+      "topTen": "10 nejlepších osobních výkonů"
+    }
+  },
+  "replay": {
+    "camera": {
+      "follow": "Sledovat",
+      "free": "Volná",
+      "orbit": "Orbita",
+      "side": "Z boku",
+      "top": "Shora"
+    },
+    "carried": {
+      "hands": "Ruce",
+      "holster": "Pouzdro",
+      "title": "Nesené věci",
+      "worn": "Na sobě"
+    },
+    "control": {
+      "accelerate": "Plyn",
+      "aim": "Mířit",
+      "backward": "Dozadu",
+      "brake": "Brzda",
+      "crouch": "Přikrčit se",
+      "engineBay": "Motorový prostor",
+      "enterExit": "Nastoupit/vystoupit",
+      "fire": "Střelba",
+      "forward": "Dopředu",
+      "glovebox": "Přihrádka",
+      "handbrake": "Ruční brzda",
+      "horn": "Klakson",
+      "inventory": "Inventář",
+      "jump": "Skok",
+      "left": "Doleva",
+      "lock": "Zamknout",
+      "lookBehind": "Pohled dozadu",
+      "nextWeapon": "Další zbraň",
+      "previousWeapon": "Předchozí zbraň",
+      "right": "Doprava",
+      "sprint": "Sprint",
+      "walk": "Chůze"
+    },
+    "event": {
+      "broadcastStarted": "Začal vysílat na {freq}",
+      "broadcastStopped": "Přestal vysílat",
+      "buildingMoved": "Přesunul {uname} ({pose})",
+      "buildingPlaced": "Položil {uname}",
+      "buildingRemoved": "Rozebral {uname}",
+      "buildingRoofed": "Zastřešil {uname}",
+      "buttonPressed": "Stiskl tlačítko",
+      "clothesChanged": "Převlékl se",
+      "cookerFoodPlaced": "Dal jídlo na vařič",
+      "crafted": "Vyrobil {uname}",
+      "crateOpened": "Otevřel bednu",
+      "died": "Zemřel ({cause})",
+      "doorDropped": "Upustil dveře",
+      "doorHauled": "Nesl dveře",
+      "dumpsterOpened": "Otevřel kontejner na odpadky",
+      "dutyChanged": "Služba změněna",
+      "explosiveArmed": "Aktivoval {uname}",
+      "explosiveDetonated": "{uname} vybuchlo",
+      "floodlightSwitched": "Zapnul/vypnul reflektor",
+      "foodCooked": "Jídlo uvařeno",
+      "generatorStarted": "Nastartoval generátor",
+      "generatorStopped": "Zastavil generátor",
+      "hitByWeapon": "Zasažen zbraní {weapon}, ztráta {loss}",
+      "itemCreated": "{uname} vytvořeno ({source})",
+      "itemDestroyed": "{uname} zničeno ({reason})",
+      "itemDropped": "Upustil {uname}",
+      "itemGiven": "Dal {uname} hráči {to}",
+      "itemLoaded": "Naložil {uname} z {world_uname}",
+      "itemMoved": "Přesunul {uname} ({direction})",
+      "itemPickedUp": "Sebral {uname}",
+      "itemPutAway": "Uložil {uname}",
+      "itemTaken": "Vzal {uname} z kontejneru",
+      "itemUnworn": "Sundal předmět ze slotu {slot}",
+      "itemWorn": "Oblékl {uname} ({slot})",
+      "joined": "Připojil se na server",
+      "keypadBypassed": "Obešel klávesnici {uname}",
+      "keypadFitted": "Namontoval klávesnici na {uname}",
+      "keypadOpened": "Otevřel klávesnici {uname}",
+      "keypadWrongCode": "Špatný kód na klávesnici {uname} (#{attempts})",
+      "left": "Odešel ze serveru ({quit_reason})",
+      "leverPulled": "Zatáhl za páku proudu",
+      "lockupUnlocked": "Odemkl sklad",
+      "loggedIn": "Přihlásil se",
+      "machineFinished": "Stroj dokončil {uname}",
+      "radioBattery": "Baterie vysílačky: {action}",
+      "radioRefused": "Vysílačka odmítla: {code}",
+      "radioSetting": "Nastavil {key} vysílačky",
+      "radioSwitched": "Zapnul/vypnul vysílačku {device}",
+      "radioTuned": "Naladil vysílačku na {freq}",
+      "rescuedFromMap": "Zachráněn zpod mapy",
+      "roofRefused": "Střecha na {uname} odmítnuta",
+      "spawned": "Objevil se na mapě",
+      "staffAction": "Tým: {action}, provedl {actor}",
+      "vehicleEngine": "Zapalování vozidla {vehicle_id}",
+      "vehicleEntered": "Nastoupil do vozidla {vehicle_id} (model {model}, sedadlo {seat})",
+      "vehicleExited": "Vystoupil z vozidla {vehicle_id}",
+      "vehicleExploded": "Vozidlo {vehicle_id} explodovalo",
+      "vehicleGloveboxOpened": "Otevřel přihrádku vozidla {vehicle_id}",
+      "vehicleGunOverheated": "Zbraň vozidla {vehicle_id} se přehřála",
+      "vehicleLocked": "Zamkl/odemkl vozidlo {vehicle_id}",
+      "vehiclePartFitted": "Namontoval díl na vozidlo {vehicle_id}",
+      "vehiclePartRemoved": "Sundal díl z vozidla {vehicle_id}",
+      "vehiclePushed": "Tlačil vozidlo {vehicle_id}",
+      "vehicleRefuelled": "Natankoval vozidlo {vehicle_id}",
+      "vehicleRemoved": "Vozidlo {vehicle_id} odstraněno ({reason})",
+      "vehicleRescued": "Vozidlo {vehicle_id} zachráněno",
+      "vehicleRopeTied": "Uvázal lano k vozidlu {vehicle_id}",
+      "vehicleRopeUntied": "Odvázal lano od vozidla {vehicle_id}",
+      "vehicleSank": "Vozidlo {vehicle_id} se potopilo",
+      "vehicleStalled": "Motor vozidla {vehicle_id} chcípl ({code})",
+      "vehicleTowbarFitted": "Namontoval tažné zařízení na vozidlo {vehicle_id}",
+      "vehicleTowbarRemoved": "Sundal tažné zařízení z vozidla {vehicle_id}",
+      "vehicleTrailerAttached": "Připojil přívěs k vozidlu {vehicle_id}",
+      "vehicleTrailerDetached": "Odpojil přívěs od vozidla {vehicle_id}",
+      "vehicleWheelFitted": "Nasadil kolo na vozidlo {vehicle_id}",
+      "vehicleWheelRemoved": "Sundal kolo z vozidla {vehicle_id}",
+      "vendingBroken": "Rozbil prodejní automat",
+      "wokeUp": "Probral se"
+    },
+    "protect": {
+      "ended": " >  Tvoje ochrana po záznamu skončila.",
+      "endedAttacked": " >  Tvoje ochrana po záznamu skončila: zaútočil jsi.",
+      "endedVehicle": " >  Tvoje ochrana po záznamu skončila: nastoupil jsi do vozidla.",
+      "protectedSeconds": " >  Jsi chráněn %d sekund: nikdo nemůže zranit ani se dotknout tebe ani tvého vozidla. Útok na kohokoli nebo nástup do vozidla ji ukončí.",
+      "timeLeft": "Ochrana po záznamu: %d s"
+    },
+    "session": {
+      "ended": " >  Záznam skončil.",
+      "higherStaff": " >  Záznam: tento účet patří týmu vyšší úrovně.",
+      "loading": " >  Záznam: načítání...",
+      "loadingCharacter": " >  Záznam: načítání %s (postava %d)...",
+      "noSuchTarget": " >  Záznam: takový hráč ani postava neexistuje: %s",
+      "nothingRecorded": " >  Záznam: pro %s nebylo v tomto rozmezí nic nahráno.",
+      "ready": " >  Záznam připraven: %d událostí. Backspace nebo tlačítko Zastavit ho ukončí.",
+      "showingOwn": " >  %s ti ukazuje záznam tvé vlastní postavy. Backspace nebo tlačítko Zastavit ho ukončí.",
+      "summary": " >  Záznam hráče %s: %d vzorků, %d událostí, %d verzí předmětů, %d dalších hráčů, %d vozidel (%d částí).",
+      "targetNothing": " >  Záznam: %s nemá v tomto rozmezí nic nahráno."
+    },
+    "ui": {
+      "banner": "ZÁZNAM",
+      "event": "Událost",
+      "go": "Jít",
+      "goTo": "Přejít na",
+      "helpLine": "Tab: myš   Mezerník: přehrát   [ ]: rychlost   Šipky: krok   PgUp/PgDn: událost   C: kamera   Backspace: zastavit",
+      "pause": "Pozastavit",
+      "paused": "(pozastaveno)",
+      "play": "Přehrát",
+      "player": "Hráč",
+      "skipIdle": "Přeskakovat nečinnost",
+      "stop": "Zastavit",
+      "title": "Záznam",
+      "view": "Pohled"
+    }
+  },
+  "seed": {
+    "apple": "Jablko",
+    "banana": "Banán",
+    "lemon": "Citron",
+    "orange": "Pomeranč",
+    "tomato": "Rajče",
+    "unknown": "Neznámé"
+  },
+  "staff": {
+    "bugs": {
+      "alreadyListed": "Už je to tady v seznamu? Nehlas to znovu: jdi tam, kde se ti to děje, a stiskni tlačítko.",
+      "attachShot": "Přiložit snímek pořízený při zadání /bug",
+      "closedNote": "Toto hlášení je uzavřené. Tvoje odpověď ho znovu otevře.",
+      "colIssue": "Problém",
+      "colKind": "Druh",
+      "colPlayers": "Hráči",
+      "colReport": "Hlášení",
+      "expectLabel": "Co jsi čekal, že se stane? (nepovinné)",
+      "happensToMe": "Mně se to děje taky",
+      "howToTitle": "Jak napsat hlášení, podle kterého chybu opravíme",
+      "kindLabel": "O jaký druh chyby jde?",
+      "noReports": "Zatím jsi nic nenahlásil.",
+      "notedThanks": "Zaznamenáno, díky. Tento problém najdeš v záložce Moje hlášení.",
+      "reply": "Odpovědět",
+      "sendAnyway": "Přesto odeslat",
+      "sendReport": "Odeslat hlášení",
+      "sending": "Odesílání...",
+      "sentWithNote": "S hlášením se odešle: kde jsi, tvoje vozidlo, předmět v rukou, ping, FPS a nedávné chyby skriptů.",
+      "stepsFirstNudge": "Hlášení s postupem se opravují jako první. Přidej ho, pokud můžeš, nebo to odešli tak, jak to je.",
+      "stepsLabel": "Jak to můžeme zopakovat? Krok za krokem.",
+      "tabKnown": "Známé problémy",
+      "tabMine": "Moje hlášení",
+      "tabReport": "Nahlásit chybu",
+      "thanksNumber": "Děkujeme! Tvoje hlášení má číslo %d. Odpovědi se zobrazí tady.",
+      "tipLanguage": "Piš ve svém jazyce. Přeložíme si to.",
+      "tipOne": "Jedno hlášení, jedna chyba.",
+      "tipOtherPlaces": "Podvodníky hlas přes /report. Odvolání proti banu a nápady patří na náš Discord, ne sem.",
+      "tipScreenshot": "Když napíšeš /bug, pořídí se snímek tvé obrazovky. Sám rozhodneš, jestli ho přiložíš.",
+      "tipSteps": "Popiš krok za krokem, co jsi dělal, abychom to dokázali zopakovat.",
+      "tipWhere": "Nahlas to tam, kde se to děje. Odešle se s tím tvoje poloha, tvoje vozidlo a předmět, který držíš.",
+      "updateToast": "Hlášení chyby %d má novinku. Napiš /bug a přečti si ji.",
+      "updatesLogin": "Tvoje hlášení chyb mají nové zprávy: %d. Napiš /bug a přečti si je.",
+      "whatHappened": "Co se stalo?",
+      "windowTitle": "Hlášení chyb",
+      "writeReport": "Napsat hlášení"
+    },
+    "command": {
+      "insufficientAuthority": " >  Nemáš práva používat tento příkaz."
+    },
+    "duty": {
+      "teleportedToYou": " >  %s#FFFF00 se k tobě portnul",
+      "teleportedYou": " >  %s#FFFF00 tě portoval"
+    },
+    "error": {
+      "alreadyOn": "K tomuto problému už jsi připojený.",
+      "dailyLimit": "Dosáhl jsi dnešního limitu hlášení chyb. Děkujeme za všechna!",
+      "emptyMessage": "Nejdřív napiš zprávu.",
+      "issueClosed": "Tento problém je uzavřený.",
+      "notFound": "Toto hlášení už neexistuje.",
+      "notYours": "Toto hlášení není tvoje.",
+      "saveFailed": "Nepodařilo se to uložit; zkus to za chvíli znovu.",
+      "slowDown": "Před další zprávou pár sekund počkej.",
+      "tooShort": "Popiš trochu podrobněji, co se stalo (aspoň 20 znaků).",
+      "tooSoon": "Před chvílí jsi poslal hlášení. Než pošleš další, počkej minutu."
+    },
+    "hint": {
+      "building": "Stoupni si vedle stavby: tvoje poloha se zaznamená s hlášením.",
+      "combat": "Napiš, kdo u toho byl a o jakou zbraň šlo. Pokud můžeš, nahlas to tam, kde se to stalo.",
+      "crash": "Napiš, co jsi dělal pár sekund předtím. Tvoje FPS a nedávné chyby se zaznamenají.",
+      "interface": "Napiš, o jaké okno nebo menu jde a co jsi stiskl. Ne každé okno je na snímku vidět.",
+      "item": "Drž předmět v ruce nebo si stoupni nad něj: předmět v rukou se zaznamená s hlášením.",
+      "other": "Nahlas to tam, kde se to děje: tvoje poloha se zaznamená s hlášením.",
+      "vehicle": "Sedni si do vozidla nebo si stoupni vedle něj: zaznamená se s hlášením.",
+      "world": "Stoupni si přesně na to místo: tvoje poloha se zaznamená s hlášením."
+    },
+    "kind": {
+      "building": "Stavění",
+      "combat": "Boj",
+      "crash": "Pád hry nebo lagy",
+      "interface": "Rozhraní",
+      "item": "Předmět",
+      "other": "Něco jiného",
+      "world": "Svět nebo mapa"
+    },
+    "moderation": {
+      "banned": " >  #E85454Dostal jsi zákaz! #FFFF00Důvod: #33CCFF%s",
+      "frozen": " >  Zmražen adminem",
+      "frozenTimed": " >  Byl jsi zmražen adminem na %d sekund",
+      "kicked": " >  Vyhozen, důvod: #33CCFF%s",
+      "mutedFor": " >  Nemůžeš mluvit v globálním chatu #FFAA00%d #FFFF00sekund, Důvod: #33CCFF%s",
+      "mutedForever": " >  Máš trvale zakázáno psát do chatu.",
+      "mutedReason": " >  Nemůžeš mluvit v globálním chatu, Důvod: #33CCFF%s",
+      "mutedRemaining": " >  Máš zakázáno psát do chatu. Zbývající čas: %s",
+      "unfrozen": " >  Už se můžeš hýbat.",
+      "unmuted": " >  Teď už můžeš mluvit.",
+      "warned": " >  Dostal jsi varování (%d/5) za: %s. 5 varování = zákaz hraní na 1 den."
+    },
+    "reports": {
+      "noPlayerFound": " >  Žádný hráč není nalezen.",
+      "noPlayerWithin100m": " >  Žádný hráč není nalezen v okolí 100m"
+    },
+    "status": {
+      "confirmed": "Potvrzeno",
+      "duplicate": "Duplicita",
+      "fixed": "Opraveno",
+      "inProgress": "Opravuje se",
+      "invalid": "Není chyba",
+      "needInfo": "Potřebujeme víc informací",
+      "new": "Nové",
+      "retest": "Opraveno, vyzkoušej to prosím znovu",
+      "wontfix": "Nebude se opravovat"
+    }
+  },
+  "tutorial": {
+    "hint": {
+      "accessBag": "K batohu se dostaneš zmáčknutím [H] a výběrem batohu na konci seznamu.",
+      "addedBag": "Přidal jsi předmět do batohu. K batohu se dostaneš zmáčknutím [H] a výběrem batohu na konci seznamu.",
+      "addedContainer": "Přidal jsi předmět do kontejneru. Kontejnery jsou místa pro ukládání předmětů, například kufry, bedny a tašky.",
+      "addedPockets": "Dal jsi předmět do kapes. Pokud jsou kapsy plné, předmět skončí v batohu.",
+      "bagOnGround": "Klepnutím na [F] otevřeš tašku ležící na zemi; podržením [F] ji sebereš.",
+      "bars": "Zdraví, vesta, hlad a žízeň jsou papírové lístky s deseti políčky. Čím méně políček je zastíněno, tím hůř: oranžově, když je málo, červeně, když je to kritické, a na červené začneš ztrácet zdraví. V toxickém mraku ukazují další lístky ochranu tvé masky a jed.",
+      "beforeYouGo": "Než půjdeš: [F] vzadu u vozidla otevře kufr, [G] na sedadle řidiče přihrádku. Venku ráčna utáhne uvolněné dveře a upevní baterii.",
+      "bonnetEmpty": "Odlož, co držíš, klávesou [N]. Pak se postav před vozidlo a stiskni [E] pro otevření kapoty.",
+      "bonnetOpen": "Postav se před vozidlo s prázdnýma rukama a stiskni [E] pro otevření kapoty.",
+      "bonnetShut": "Nejdřív uvolni ruce klávesou [N]. Pak stiskni [E] před vozidlem pro otevření kapoty.",
+      "chat": "Stiskni [T] a mluv. Začínáš v globálním chatu, který čtou všichni hráči. /l <zpráva> dojde jen hráčům do 40 m, /r <zpráva> jde ven vysílačkou, kterou neseš. Samotné /g, /l nebo /r změní, kam [T] mluví.",
+      "dashboard": "Palubní deska: BAT svítí při slabé baterii, CHK při poškozeném motoru. Ručička vpravo ukazuje nabití baterie.",
+      "driveForward": "Drž [W] pro jízdu vpřed.",
+      "dropItem": "Když předmět zahodíš, mohou ho sebrat ostatní hráči. Většina typů předmětů lze znovu sebrat pomocí [F].",
+      "engineFix": "S tímto v ruce: %s. Stůj u otevřené kapoty a stiskni [E]. Počkej, až se oprava dokončí.",
+      "engineOff": "Motor běží. Nastup do vozidla a stiskni [Y] pro jeho vypnutí.",
+      "fitWheel": "Stiskni [F] u prázdného náboje. Klikni na matici a drž tlačítko myši, dokud nebude utažená. Utáhni všech 6.",
+      "fuelPour": "Postav se vlevo těsně za dveře řidiče a před zadní kolo. Otoč se k víčku nádrže a dívej se na něj. Drž [F] a nehýbej se.",
+      "getIn": "Nastup do vozidla: stoupni si k dveřím řidiče a stiskni [F].",
+      "getInEmpty": "Odlož, co držíš, klávesou [N]. Pak nastup do vozidla: stoupni si k dveřím řidiče a stiskni [F].",
+      "getOutForSeat": "Vystup pomocí [F] a pak nastup ze strany řidiče.",
+      "getOutForTool": "Vystup pomocí [F] a vezmi si nástroj: %s.",
+      "handAmmo": "Tohle ukazuje ~>~ předmět v ruce a jeho munici",
+      "help": "Nevíš si rady? Kdykoli napiš /help: vysvětlí základy, klávesy a příkazy. /recipes ukáže, co můžeš vyrobit.",
+      "holstered": "Uložil jsi předmět do pouzdra. K uloženým předmětům se rychle dostaneš dalším zmáčknutím [Y].",
+      "introBag": "Tohle je tvůj batoh. Batohy jsou navíc úložiště. Existuje mnoho různých typů batohů s různou velikostí.",
+      "introPockets": "Tohle jsou kapsy tvé postavy. Není to tvůj batoh.",
+      "itemOptions": "Tohle jsou možnosti pro vybraný předmět. Vybavit ho vezme do ruky. Zkombinovat se ho pokusí spojit s předmětem, který držíš v ruce.",
+      "keyPrompts": "Tohle ti říká ~>~ jaké klávesy zmáčknout",
+      "noFuel": "Nádrž je prázdná. Nejdřív ji naplň kanystrem na benzín.",
+      "noKey": "Klíč chybí. Drž [Y] a vyber propojení drátů nebo vypáčení vložky zapalování.",
+      "nuts": "Klikni na matici a drž tlačítko myši, aby se matice otáčela. Otoč všech %d matic.",
+      "pickUpTool": "Seber ze země: %s. Stoupni si na to a stiskni [F].",
+      "placeWheel": "Stoupni si k prázdnému náboji a stiskni [N] pro položení kola na zem.",
+      "putDownPickUp": "Odlož, co držíš, klávesou [N]. Pak seber: %s.",
+      "radio": "Rádiový chat potřebuje vysílačku: najdi ji, vlož do ní Akumulátor k nářadí a zapni ji. /radio nebo [R] ji otevře k naladění (87.5-108). Hráči na stejné frekvenci a v jejím dosahu dostanou tvé /r. Většina vozidel má vlastní rádio.",
+      "startForced": "S nástrojem %s v ruce podrž [Y] a nastartuj motor.",
+      "toolDone": "Tento nástroj už splnil svou úlohu. Seznam úkolů ukazuje, který potřebuješ teď.",
+      "twistMenu": "Podrž [Y] a vyber „%s“. Pokud dráty jen zajiskří, zkus to znovu.",
+      "twistWires": "Podrž [Y] a stoč dráty k sobě. Pokud jen zajiskří, zkus to znovu.",
+      "tyresRemove": "Stoupni si vedle píchlého kola a stiskni [F]. Klikni na matici a drž tlačítko myši, dokud se nesundá. Odšroubuj všech 6.",
+      "welcome": "Vítej v tutoriálu! Rozhlédni se a zkoušej věci. Nápovědy se budou objevovat tady! Tutoriál opustíš příkazem /exit.",
+      "wheelLay": "Stiskni [N] pro položení kola na zem vedle vozidla. Pak vezmi do ruky kolový klíč a stiskni [F].",
+      "wheelOff": "Kolo je sundané. Seber náhradní kolo a polož ho k náboji klávesou [N]. Pak vezmi do ruky a stiskni [F]: %s."
+    },
+    "msg": {
+      "complete": "Tutoriál dokončen! Napiš /tutorial pro odchod.",
+      "done": "Tutoriál jsi už dokončil.",
+      "goal": "Pro opuštění tutoriálu oprav Bobcat, vyměň píchlé pneumatiky, naplň nádrž a jeď.",
+      "roomLoading": "Místnost výuky se stále načítá. Pokud to trvá příliš dlouho, znovu se připoj a zkus to ještě jednou."
+    },
+    "step": {
+      "changeTyres": "Vyměň píchlé pneumatiky",
+      "checklist": "Úkoly",
+      "drive": "Jeď",
+      "fillTank": "Naplň nádrž",
+      "good": "Dobře!",
+      "openBonnet": "Otevři kapotu",
+      "repairEngine": "Oprav motor",
+      "startEngine": "Nastartuj motor"
+    }
+  },
+  "ui": {
+    "list": {
+      "back": "Zpět",
+      "options": "Možnosti"
+    }
+  },
+  "vehicles": {
+    "armour": {
+      "attachHere": "připevnit sem",
+      "cancel": "zrušit",
+      "grinding": "Broušení",
+      "hangsOffTrailer": "Tady by to viselo z přívěsu",
+      "onlyDoor": "Na dveře patří jen dveře",
+      "prying": "Páčení",
+      "welding": "Svařování"
+    },
+    "bay": {
+      "repairEngine": "Opravit motor",
+      "repairing": "Opravování",
+      "tightenBattery": "Utáhnout baterii",
+      "tightenStarter": "Utáhnout startér",
+      "tighteningBattery": "Utahování baterie",
+      "tighteningStarter": "Utahování startéru",
+      "unboltBattery": "Povolit baterii",
+      "unboltStarter": "Povolit startér",
+      "unboltingBattery": "Povolování baterie",
+      "unboltingStarter": "Povolování startéru"
+    },
+    "bodypart": {
+      "fitting": "Montáž dílu",
+      "removing": "Sundávání dílu",
+      "tightening": "Utahování dílu"
+    },
+    "bottle": {
+      "mounting": "Montáž plynové láhve",
+      "taking": "Sundávání láhve"
+    },
+    "fuel": {
+      "fillCan": "Plnění kanystru",
+      "hangUpNozzle": "Zavěsit pistoli leteckého paliva",
+      "hoseLimit": "Hadice dál nedosáhne: pistole se vrátila na stojan",
+      "jetOnly": "Tento letoun jezdí na letecké palivo, ne na benzín.",
+      "petrolOnly": "Toto vozidlo jezdí na benzín, ne na letecké palivo.",
+      "pumpNoPower": "Stojan nemá proud",
+      "refuelling": "Tankování",
+      "standAtCap": "Tankuj u víčka nádrže: stoupni si k němu, otoč se k němu a dívej se na něj",
+      "takeNozzle": "Vzít pistoli leteckého paliva"
+    },
+    "general": {
+      "finishFirst": "Nejdřív dokonči současnou práci na vozidle",
+      "getOutFirst": "Nejdřív vystup z vozidla",
+      "needOtherTool": "Použij jiný nástroj"
+    },
+    "ghost": {
+      "chainAgo": "Zničeno při řetězovém výbuchu před %s",
+      "chainBy": "Zničeno při řetězovém výbuchu, který způsobil %s, před %s",
+      "days": "%d d",
+      "explodedAgo": "Zničeno při výbuchu před %s",
+      "explodedBy": "Zničeno při výbuchu, který způsobil %s, před %s",
+      "hours": "%d h",
+      "minutes": "%d min",
+      "sunkAgo": "Potopeno před %s"
+    },
+    "handbrake": {
+      "off": "Ruční brzda povolena",
+      "on": "Ruční brzda zatažena"
+    },
+    "ignition": {
+      "batteryFlat": "Baterie je vybitá: povol ji ráčnou v motorovém prostoru ([%s]) a vlož nabitou",
+      "batteryLoose": "Baterie je volná: utáhni ji ráčnou v motorovém prostoru ([%s])",
+      "bonnetOpen": "Kapota je otevřená a zakrývá výhled na cestu: zavři ji zepředu vozidla ([%s])",
+      "engineWrecked": "Motor je na troskách: oprav ho nástrojem %s v motorovém prostoru ([%s])",
+      "forceOption": "Vypáčit vložku zapalování (klíč už nikdy nepůjde použít)",
+      "forceProgress": "Vypáčení zapalování",
+      "forcedNeedsScrewdriver": "Zapalování bylo vypáčeno: podrž [%s] se Šroubovákem v ruce a nastartuj",
+      "hotwireOption": "Vypáčit kryt a najít dráty (propojení drátů)",
+      "hotwireProgress": "Propojování drátů zapalování",
+      "noBattery": "Žádná baterie: vlož Autobaterii do motorového prostoru ([%s]) a utáhni ji ráčnou",
+      "noKeyBox": "Žádný klíč: podívej se do přihrádky ([%s]), nebo podrž [%s] se sadou paklíčů nebo Šroubovákem v ruce",
+      "noKeyHold": "Žádný klíč: podrž [%s] se sadou paklíčů nebo Šroubovákem v ruce",
+      "pickProgress": "Otevírání zapalování paklíčem",
+      "restoreOption": "Vrátit zapojení drátů (klíč zase půjde použít)",
+      "restoreProgress": "Vracení zapojení drátů",
+      "starterDead": "Startér je mrtvý: povol ho ráčnou v motorovém prostoru ([%s]) a vlož nový",
+      "starterLoose": "Startér je volný: utáhni ho ráčnou v motorovém prostoru ([%s])",
+      "starterMissing": "Žádný startér: vlož Startér do motorového prostoru ([%s]) a utáhni ho ráčnou",
+      "tankEmpty": "Nádrž je prázdná: dolij ji z Kanystru na benzín",
+      "wiresSparked": "Dráty jen zajiskřily: podrž [%s] a stoč je znovu"
+    },
+    "lock": {
+      "craftingKey": "Výroba klíče",
+      "fittingChain": "Nasazování zámku s řetězem",
+      "forceDoor": "Vylamování zámku dveří",
+      "forceTrunk": "Vylamování zámku kufru",
+      "installingKeypad": "Instalace klávesnice",
+      "nothingLeft": "Na tomto vozidle už není co zamknout",
+      "pickDoor": "Otevírání zámku dveří",
+      "pickTrunk": "Otevírání zámku kufru"
+    },
+    "push": {
+      "handbrakeOn": "ruční brzda zatažena",
+      "push": "Tlačit",
+      "stop": "Přestat tlačit",
+      "tooHeavy": "příliš těžké"
+    },
+    "repair": {
+      "bitBroken": "Toto vozidlo je trochu rozbité! K opravě vybav kladivo a klepni na [E] u přední části vozidla. Pokud má kapotu, nejdřív ji otevři.",
+      "broken": "Toto vozidlo je rozbité! K opravě vybav šroubovák a klepni na [E] u přední části vozidla. Pokud má kapotu, nejdřív ji otevři.",
+      "slightlyBroken": "Toto vozidlo je lehce poškozené! K opravě vybav ráčnu a klepni na [E] u přední části vozidla. Pokud má kapotu, nejdřív ji otevři.",
+      "veryBroken": "Toto vozidlo je hodně rozbité! K opravě vybav plochý klíč a klepni na [E] u přední části vozidla. Pokud má kapotu, nejdřív ji otevři."
+    },
+    "towing": {
+      "alreadyHasBar": "Toto vozidlo už má tažné zařízení",
+      "alreadyHitched": "Něco už je tam zapřažené",
+      "barFitted": "Tažné zařízení namontováno",
+      "barOnRear": "Tažné zařízení patří dozadu",
+      "barRemoved": "Tažné zařízení sundáno",
+      "doesNotFit": "Tažné zařízení na toto vozidlo nepasuje",
+      "fitBarFirst": "Namontuj tažné zařízení, abys sem mohl uvázat lano",
+      "fittingBar": "Montáž tažného zařízení",
+      "removeBar": "Sundat tažné zařízení",
+      "removingBar": "Demontáž tažného zařízení",
+      "ropeOffFirst": "Nejdřív sundej z tažného zařízení lano nebo přívěs",
+      "ropeTied": "Lano uvázáno: rozjeď se opatrně",
+      "ropeTooFar": "Lano tak daleko nedosáhne",
+      "ropeUntied": "Lano odvázáno",
+      "tieFirst": "Nejdřív uvaž lano k tažnému zařízení",
+      "tieToOther": "Teď uvaž lano k přední části jiného vozidla"
+    },
+    "trunk": {
+      "gloveboxTitle": "Přihrádka: %s",
+      "occupied": "Někdo se dívá do tohoto kufru",
+      "open": "Otevřít kufr",
+      "title": "Kufr: %s"
+    },
+    "wheel": {
+      "escapeStop": "Escape: přestat",
+      "installingProgress": "Montáž kola: %d matic",
+      "ratchet": "Ráčna",
+      "removingProgress": "Sundávání kola: %d matic",
+      "standBeside": "Stůj u kola s Kolovým klíčem",
+      "takes": "Toto vozidlo bere: %s",
+      "threadHint": "Klikni na matici, nebo ji vyber klávesami [A] a [D]. Drž tlačítko myši nebo [Mezerník] a utáhni ji.",
+      "unavailable": "Práce na kolech teď není dostupná; zkus to za chvíli znovu",
+      "undoHint": "Klikni na matici, nebo ji vyber klávesami [A] a [D]. Drž tlačítko myši nebo [Mezerník] a povol ji."
+    }
+  },
+  "weapons": {
+    "damage": {
+      "bleeding": "(krvácení)",
+      "wounded": "Zranění: %s  -%d hp"
+    },
+    "part": {
+      "body": "tělo",
+      "groin": "třísla",
+      "head": "hlava",
+      "leftArm": "levá paže",
+      "leftLeg": "levá noha",
+      "rightArm": "pravá paže",
+      "rightLeg": "pravá noha",
+      "torso": "trup"
+    }
+  },
+  "world": {
+    "door": {
+      "pullChain": "(Podržet) Tahat za řetěz"
+    },
+    "facility": {
+      "airstripGate": "Brána přistávací dráhy",
+      "blastDoor": "Pancéřové dveře",
+      "catwalk": "Lávka",
+      "codeListHeader": "Kódy bezpečnostního systému. %s:",
+      "controlTower": "Řídicí věž",
+      "generator": "Generátor",
+      "headquarters": "Velitelství",
+      "innerDoor1": "Vnitřní dveře 1",
+      "innerDoor2": "Vnitřní dveře 2",
+      "mainControl": "Hlavní ovládání",
+      "mainGate": "Hlavní brána",
+      "passage1": "Průchod 1",
+      "passage2": "Průchod 2",
+      "shaft": "Šachta"
+    },
+    "note": {
+      "chilliad": "na chilliad, byl mrtvý, když jsem tam dorazil",
+      "friendsHouse": "kdokoli to najdeš, rozhodl jsem se jít k příteli",
+      "hiddenKey": "schoval jsem tam klíč, nenajdou ho",
+      "howLong": "nevím, jak dlouho potrvá, než mě najdou",
+      "ranchLeft": "opustil jsem ranč, jdou po mně"
+    },
+    "puzzle": {
+      "computer": "Počítač",
+      "door": "Dveře",
+      "doorLocked": "Zatáhneš za dveře, ale ani se nehnou, zámek vypadá pevně.\nBez klíče se tudy nedostaneš.\nMožná by ses měl porozhlédnout v kůlně?",
+      "doorUnlocked": "Odemkl jsi tajemné dveře!",
+      "hddInstalled": "Pevný disk se ti podařilo nainstalovat, aniž by tě zasáhl proud, dobrá práce!",
+      "hddInstalling": "Začneš připojovat pevný disk zpět k počítači.",
+      "keypadBroken": "Klávesnice vypadá rozbitá",
+      "keypadNearby": "Dveře jsou elektronicky zamčeny a řízené klávesnicí poblíž.",
+      "noHardDisk": "Zkusíš zapnout počítač, ale chybí v něm pevný disk.\nPřemýšlíš, kde by mohl být, a přijde ti to velmi podezřelé.\nV okolí není nic užitečného."
+    },
+    "tree": {
+      "noFuel": "V motorovce není benzín"
+    }
+  }
+}

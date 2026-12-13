@@ -4,7 +4,7 @@
 -- data.cooked = 1 (upstream food_cooked). Pure; items/server/cooking.lua does the I/O.
 local M = {}
 
--- M.tr(text): a label word in the reader's language; the client sets it to lib lang.text, identity elsewhere
+-- M.tr(key): a label word in the reader's language; the client sets it to lib lang.text, the server to English
 M.tr = function(s)
     return s
 end
@@ -100,7 +100,7 @@ function M.label(t, name, data)
     if not M.canCook(t) then
         return name
     end
-    return string.format("%s (%s)", name, M.isCooked(data) and tr("Cooked") or tr("Uncooked"))
+    return string.format("%s (%s)", name, M.isCooked(data) and tr("items.label.cooked") or tr("items.label.uncooked"))
 end
 
 -- A cooker's data, normalised: numbers or nil, grill always two ids (0 = free).
@@ -184,21 +184,21 @@ function M.campfireAdd(d, foodId, now)
     end
     local n = copy(d)
     n.food, n.doneAt = foodId, now + M.CAMPFIRE_COOK_S
-    return true, "FIRELITSTAR", n
+    return true, "items.bbq.foodAddedFire", n
 end
 
 -- Barbecue + food in hand (_UseBbqHandler). onGrill: id -> true for the grill ids still on the grill.
 -- Returns ok, code, next data, spot.
 function M.bbqAdd(d, foodId, cooked, onGrill)
     if cooked then
-        return false, "BBQALREADYC"
+        return false, "items.bbq.foodCooked"
     end
     for slot = 1, 2 do
         local id = d.grill[slot]
         if id == 0 or not onGrill[id] then
             local n = copy(d)
             n.grill[slot] = foodId
-            return true, "BBQFOODADDE", n, slot
+            return true, "items.bbq.foodAdded", n, slot
         end
     end
     return false, "BBQ_FULL"
@@ -208,11 +208,11 @@ end
 function M.bbqFuel(d, canAmount)
     canAmount = tonumber(canAmount) or 0
     if canAmount <= 0 then
-        return false, "PETROLEMPTY"
+        return false, "items.bbq.petrolEmpty"
     end
     local n = copy(d)
     n.fuel = (d.fuel or 0) + M.FUEL_PER_FILL
-    return true, "BBQADDPETRO", n, math.max(0, canAmount - math.min(canAmount, M.PETROL_PER_FILL))
+    return true, "items.bbq.petrolAdded", n, math.max(0, canAmount - math.min(canAmount, M.PETROL_PER_FILL))
 end
 
 -- Barbecue + Fire Lighter: starts the 30 s cook. Returns ok, code, next data.
@@ -221,11 +221,11 @@ function M.bbqLight(d, now)
         return false, "BBQ_LIT"
     end
     if (d.fuel or 0) <= 0 then
-        return false, "BBQFUELEMPT"
+        return false, "items.bbq.needsFuel"
     end
     local n = copy(d)
     n.doneAt = now + M.BBQ_COOK_S
-    return true, "BBQLITSTART", n
+    return true, "items.bbq.lit", n
 end
 
 -- What the sweep does to a cooker row now:

@@ -257,7 +257,7 @@ MTA's launcher passes a second `mtasa://` to the already running client instead 
     other half of the houses stay empty every time (deterministic selection by position).
 26. **Languages** (#51). `/lang` alone lists the ten codes and the current one; `/lang pt` then `/mute` yourself from a second
     account or trigger any translated line (e.g. get kicked with a reason): the line arrives in Portuguese; `/lang xx` is
-    refused with the usage line; a key missing from the language (one of the 149 English-only keys) arrives in English;
+    refused with the usage line; a key missing from the language (`docs/languages-qa.md` lists them) arrives in English;
     `/lang en` restores. `docs/languages-qa.md` matches `python -m tools.lang_qa --check`.
 27. **Ladders and ziplines** (#50). Needs a client; the rope and the climb are client-side.
     - a. **Ladders.** `/gotopos -1056 -628 33` (level 2+ on duty), or walk to the Flint County radio mast ladders listed in

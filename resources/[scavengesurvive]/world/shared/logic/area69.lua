@@ -47,29 +47,29 @@ M.KEYPADS = {
 
 -- { id, x, y, z, world, label, keypad }
 local BUTTONS = {
-    { id = "a69ControlTower", 211.6015, 1812.2878, 21.8594, 0, "Interact", keypad = "controlTower" },
-    { id = "a69StorageWatch", 246.4888, 1861.1544, 14.0840, 0, "Interact", keypad = "storageWatch" },
-    { id = "a69MainGate", 117.8747, 1932.3739, 19.5773, 0, "Activate gate", keypad = "mainGate" },
-    { id = "a69AirstripGate", 280.7763, 1828.0514, 2.3915, 0, "Activate gate", keypad = "airstripGate" },
-    { id = "a69Blast1", 210.3842, 1876.6578, 13.1406, 0, "Activate door", keypad = "blastDoor" },
-    { id = "a69Blast2", 209.5598, 1874.3828, 13.1469, 0, "Activate door", keypad = "blastDoor" },
-    { id = "a69Storage1", 237.4928, 1871.3110, 11.4609, 0, "Activate door", keypad = "storage" },
-    { id = "a69Storage2", 239.3345, 1870.4381, 11.4609, 0, "Activate door", keypad = "storage" },
-    { id = "a69Generator1", 247.3196, 1842.8588, 8.7614, 0, "Activate door", keypad = "generator" },
-    { id = "a69Generator2", 247.3196, 1840.5961, 8.7578, 0, "Activate door", keypad = "generator" },
-    { id = "a69PassageTop1", 255.3204, 1842.7847, 8.7578, 0, "Activate door", keypad = "passageTop" },
-    { id = "a69PassageTop2", 257.0612, 1843.4278, 8.7578, 0, "Activate door", keypad = "passageTop" },
-    { id = "a69PassageBottom1", 255.5610, 1832.4649, 4.7109, 0, "Activate door", keypad = "passageBottom" },
-    { id = "a69PassageBottom2", 257.0517, 1833.1218, 4.7109, 0, "Activate door", keypad = "passageBottom" },
-    { id = "a69Catwalk1", 249.3303, 1805.2384, 7.4796, 0, "Activate door", keypad = "catwalk" },
-    { id = "a69Catwalk2", 249.0138, 1806.8889, 7.5546, 0, "Activate door", keypad = "catwalk" },
-    { id = "a69Hq1", 234.1869, 1821.3165, 7.4141, 0, "Activate door", keypad = "headquarters" },
-    { id = "a69Hq2", 228.3555, 1820.2427, 7.4141, 0, "Activate door", keypad = "headquarters" },
-    { id = "a69Shaft1", 269.4969, 1873.1721, 8.6094, 0, "Activate door", keypad = "shaft" },
-    { id = "a69Shaft2", 270.6281, 1875.8774, 8.4375, 0, "Activate door", keypad = "shaft" },
+    { id = "a69ControlTower", 211.6015, 1812.2878, 21.8594, 0, "common.action.interact", keypad = "controlTower" },
+    { id = "a69StorageWatch", 246.4888, 1861.1544, 14.0840, 0, "common.action.interact", keypad = "storageWatch" },
+    { id = "a69MainGate", 117.8747, 1932.3739, 19.5773, 0, "hud.action.activateGate", keypad = "mainGate" },
+    { id = "a69AirstripGate", 280.7763, 1828.0514, 2.3915, 0, "hud.action.activateGate", keypad = "airstripGate" },
+    { id = "a69Blast1", 210.3842, 1876.6578, 13.1406, 0, "hud.action.activateDoor", keypad = "blastDoor" },
+    { id = "a69Blast2", 209.5598, 1874.3828, 13.1469, 0, "hud.action.activateDoor", keypad = "blastDoor" },
+    { id = "a69Storage1", 237.4928, 1871.3110, 11.4609, 0, "hud.action.activateDoor", keypad = "storage" },
+    { id = "a69Storage2", 239.3345, 1870.4381, 11.4609, 0, "hud.action.activateDoor", keypad = "storage" },
+    { id = "a69Generator1", 247.3196, 1842.8588, 8.7614, 0, "hud.action.activateDoor", keypad = "generator" },
+    { id = "a69Generator2", 247.3196, 1840.5961, 8.7578, 0, "hud.action.activateDoor", keypad = "generator" },
+    { id = "a69PassageTop1", 255.3204, 1842.7847, 8.7578, 0, "hud.action.activateDoor", keypad = "passageTop" },
+    { id = "a69PassageTop2", 257.0612, 1843.4278, 8.7578, 0, "hud.action.activateDoor", keypad = "passageTop" },
+    { id = "a69PassageBottom1", 255.5610, 1832.4649, 4.7109, 0, "hud.action.activateDoor", keypad = "passageBottom" },
+    { id = "a69PassageBottom2", 257.0517, 1833.1218, 4.7109, 0, "hud.action.activateDoor", keypad = "passageBottom" },
+    { id = "a69Catwalk1", 249.3303, 1805.2384, 7.4796, 0, "hud.action.activateDoor", keypad = "catwalk" },
+    { id = "a69Catwalk2", 249.0138, 1806.8889, 7.5546, 0, "hud.action.activateDoor", keypad = "catwalk" },
+    { id = "a69Hq1", 234.1869, 1821.3165, 7.4141, 0, "hud.action.activateDoor", keypad = "headquarters" },
+    { id = "a69Hq2", 228.3555, 1820.2427, 7.4141, 0, "hud.action.activateDoor", keypad = "headquarters" },
+    { id = "a69Shaft1", 269.4969, 1873.1721, 8.6094, 0, "hud.action.activateDoor", keypad = "shaft" },
+    { id = "a69Shaft2", 270.6281, 1875.8774, 8.4375, 0, "hud.action.activateDoor", keypad = "shaft" },
     -- the airstrip shaft's two ends: created upstream but never linked (the buttonid pair is not passed to LinkTP)
-    { id = "a69ShaftTop", 279.1897, 1833.1392, 18.0874, 0, "Enter", to = "a69ShaftBottom" },
-    { id = "a69ShaftBottom", 279.2243, 1832.3821, 2.7813, 0, "Enter", to = "a69ShaftTop" },
+    { id = "a69ShaftTop", 279.1897, 1833.1392, 18.0874, 0, "hud.action.enter", to = "a69ShaftBottom" },
+    { id = "a69ShaftBottom", 279.2243, 1832.3821, 2.7813, 0, "hud.action.enter", to = "a69ShaftTop" },
 }
 
 -- CreateDoor(model, buttons, closed pose, open pose, moveSpeed (1.0 unless given), .closeDelay = -1):
@@ -173,58 +173,43 @@ function M.newState(rand)
     return { codes = codes, unlocked = {} }
 end
 
--- ShowCodeList1 / ShowCodeList2: { title, body } (colours as upstream's C_ORANGE, C_WHITE, C_YELLOW)
+-- ShowCodeList1 / ShowCodeList2: { title, body } (colours as upstream's C_ORANGE, C_WHITE, C_YELLOW); the door names
+-- are keys, translated where the list is shown
 local LISTS = {
     {
         "SECTOR 01",
-        { "Control Tower", "controlTower" },
-        { "Main gate", "mainGate" },
-        { "Airstrip Gate", "airstripGate" },
-        { "Blast Door", "blastDoor" },
-        { "Inner Door 1", "inner" },
-        { "Inner Door 2", "storage" },
+        { "world.facility.controlTower", "controlTower" },
+        { "world.facility.mainGate", "mainGate" },
+        { "world.facility.airstripGate", "airstripGate" },
+        { "world.facility.blastDoor", "blastDoor" },
+        { "world.facility.innerDoor1", "inner" },
+        { "world.facility.innerDoor2", "storage" },
     },
     {
         "SECTOR 02",
-        { "Generator", "generator" },
-        { "Passage 1", "passageTop" },
-        { "Passage 2", "passageBottom" },
-        { "Catwalk", "catwalk" },
-        { "Headquarters", "headquarters" },
-        { "Shaft", "shaft" },
+        { "world.facility.generator", "generator" },
+        { "world.facility.passage1", "passageTop" },
+        { "world.facility.passage2", "passageBottom" },
+        { "world.facility.catwalk", "catwalk" },
+        { "world.facility.headquarters", "headquarters" },
+        { "world.facility.shaft", "shaft" },
     },
 }
 
--- the list's texts; the door names are LISTS' (listed here so tools/lang_qa collects them)
--- lang:begin
-M.CODE_LIST_TITLE = "Main Control"
-M.CODE_LIST_HEADER = "Keycodes for security system. %s:"
-M.CODE_LIST_DOORS = {
-    "Control Tower",
-    "Main gate",
-    "Airstrip Gate",
-    "Blast Door",
-    "Inner Door 1",
-    "Inner Door 2",
-    "Generator",
-    "Passage 1",
-    "Passage 2",
-    "Catwalk",
-    "Headquarters",
-    "Shaft",
-}
--- lang:end
+-- the list's own texts
+M.CODE_LIST_TITLE = "world.facility.mainControl"
+M.CODE_LIST_HEADER = "world.facility.codeListHeader"
 
 -- title, body of a code list; tr(text) puts the texts in the reader's language (the server passes lang.textFor for
--- the player the list is shown to), identity by default
+-- the player the list is shown to), English by default
 function M.codeList(state, n, tr)
-    tr = tr or function(s)
-        return s
+    tr = tr or function(key)
+        return exports.data:t("en", key)
     end
     local list = LISTS[n]
     local header = tr(M.CODE_LIST_HEADER)
     local ok, line = pcall(string.format, header, list[1])
-    local lines = { "#FFAA00" .. (ok and line or string.format(M.CODE_LIST_HEADER, list[1])), "" }
+    local lines = { "#FFAA00" .. (ok and line or header), "" }
     for i = 2, #list do
         lines[#lines + 1] = string.format("    #FFFFFF%s:  #FFFF00%d", tr(list[i][1]), state.codes[list[i][2]])
     end

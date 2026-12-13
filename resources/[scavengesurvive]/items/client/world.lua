@@ -90,13 +90,13 @@ return function(ctx)
     -- again: a Large Frame puts its covering on or takes it off, anything else does nothing (nil)
     local function defenceVerb(uname)
         if uname == "LargeFrame" then
-            return lang.text("Use")
+            return lang.text("common.action.use")
         end
         return nil
     end
     -- what the engine-bay key (E) does to it: a motor moves it like a door (behind its keypad's code when it has one)
     local function defenceDoorVerb(def)
-        return def.motor and lang.text("Activate") or nil
+        return def.motor and lang.text("common.action.activate") or nil
     end
 
     local function formatName(t, r)
@@ -120,7 +120,7 @@ return function(ctx)
             return label
         end
         if isPitchedTent(r) then
-            return lang.text("Pitched Tent")
+            return lang.text("items.world.pitchedTent")
         end
         if clothes and r.uname == "Clothes" then
             return clothes.label(clothes.skinFor(r.id, r.data))
@@ -1527,7 +1527,7 @@ return function(ctx)
             return {
                 {
                     id = "adjust:" .. id,
-                    label = lang.text("Adjust") .. " · " .. t.name,
+                    label = lang.text("items.world.adjust") .. " · " .. t.name,
                     event = "defenceAdjustRequested",
                     target = id,
                     element = isElement(e.obj) and e.obj or nil,
@@ -1539,7 +1539,7 @@ return function(ctx)
         return {
             {
                 id = "build:" .. id .. ":1",
-                label = lang.text("Build standing up") .. " · " .. name,
+                label = lang.text("items.world.buildStanding") .. " · " .. name,
                 event = "defenceBuildRequested",
                 target = id,
                 action = "vertical",
@@ -1547,7 +1547,7 @@ return function(ctx)
             },
             {
                 id = "build:" .. id .. ":2",
-                label = lang.text("Build lying flat") .. " · " .. name,
+                label = lang.text("items.world.buildFlat") .. " · " .. name,
                 event = "defenceBuildRequested",
                 target = id,
                 action = "horizontal",
@@ -1584,7 +1584,7 @@ return function(ctx)
                 and dx * dx + dy * dy + dz * dz <= 4
                 and inReach(id, e)
             then
-                local verb = lang.text("Pick up")
+                local verb = lang.text("common.action.pickUp")
                 local event = "itemPickupRequested"
                 local obj = isElement(e.obj) and e.obj or nil
                 if doorVerb then
@@ -1600,28 +1600,28 @@ return function(ctx)
                 if def then
                     verb = defVerb
                 elseif t.category == "bag" or t.category == "safebox" then
-                    verb = lang.text("Open")
+                    verb = lang.text("hud.action.open")
                     if t.category == "bag" then
                         event = "itemBagOpenRequested"
                     end
                 elseif e.uname == "Sign" then
-                    verb, event = lang.text("Edit sign"), "signEditRequested"
+                    verb, event = lang.text("common.action.editSign"), "signEditRequested"
                 elseif e.uname == "PlantPot" then
-                    verb, event = lang.text("Inspect plant pot"), "potInspectRequested"
+                    verb, event = lang.text("common.action.inspectPlantPot"), "potInspectRequested"
                 elseif e.uname == "Torso" then
-                    verb, event = lang.text("Investigate"), "bodyInspectRequested"
+                    verb, event = lang.text("common.action.investigate"), "bodyInspectRequested"
                 elseif e.uname == power.CORD_UNAME and power.isPlugged(id) then
                     -- a plugged cord comes out only at its ends: here at the box, or at its Generator
-                    verb, event = lang.text("Unplug the cord"), "cordUnplugRequested"
+                    verb, event = lang.text("items.power.unplugCord"), "cordUnplugRequested"
                 elseif e.uname == machines.GENERATOR_UNAME then
                     for _, a in ipairs(power.generatorActions(id, obj)) do
                         actions[#actions + 1] = a
                     end
                     -- the lift is the carry entry below
-                    verb = machines.state(r.data).running and lang.text("Stop generator")
-                        or lang.text("Start generator")
+                    verb = machines.state(r.data).running and lang.text("common.action.stopGenerator")
+                        or lang.text("common.action.startGenerator")
                 elseif machines.isMachine(e.uname) then
-                    verb = lang.text("Access machine")
+                    verb = lang.text("common.action.accessMachine")
                 end
                 if e.uname == "FloodLight" then
                     for _, a in ipairs(floodlight.actions(id, e, t.name, obj)) do
@@ -1631,7 +1631,7 @@ return function(ctx)
                 if e.uname == "Welder" then
                     actions[#actions + 1] = {
                         id = "torch:" .. id,
-                        label = lang.text("Take torch") .. " · " .. t.name,
+                        label = lang.text("common.action.takeTorch") .. " · " .. t.name,
                         event = "weldTorchGrabRequested",
                         target = id,
                         element = obj,
@@ -1639,7 +1639,7 @@ return function(ctx)
                     }
                 end
                 -- a plain pickup of an item that does not fit through the way is not offered
-                local lifts = event == "itemPickupRequested" and verb == lang.text("Pick up")
+                local lifts = event == "itemPickupRequested" and verb == lang.text("common.action.pickUp")
                 if verb and not (lifts and stuck(id, e)) then
                     actions[#actions + 1] = {
                         id = "item:" .. id,
@@ -1660,7 +1660,7 @@ return function(ctx)
                 if carried and passes(id, e) then
                     actions[#actions + 1] = {
                         id = "carry:" .. id,
-                        label = lang.text("Pick up") .. " · " .. t.name,
+                        label = lang.text("common.action.pickUp") .. " · " .. t.name,
                         event = "itemLongPickupRequested",
                         target = id,
                         element = obj,

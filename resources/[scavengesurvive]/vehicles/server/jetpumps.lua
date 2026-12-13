@@ -65,7 +65,7 @@ local function hangUp(player, why)
     if isElement(player) then
         removeElementData(player, NOZZLE_KEY)
         if why == "too_far" then
-            local text = lang.textFor(player, "The hose does not reach any further: the nozzle went back on the pump")
+            local text = lang.textFor(player, "vehicles.fuel.hoseLimit")
             triggerClientEvent(player, "toastShown", player, text)
         end
     end

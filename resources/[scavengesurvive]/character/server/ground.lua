@@ -222,8 +222,8 @@ return function(ctx)
         local v, r, vx, vy, vz, vfloor = carriedVehicle(player, x, y, z)
         local text = v
                 and carryVehicle(player, v, r, vx, vy, vz, vfloor, tx, ty)
-                and lang.textFor(player, "You were stuck, so you and your vehicle were moved to open ground nearby.")
-            or lang.textFor(player, "You were stuck, so you were moved to open ground nearby.")
+                and lang.textFor(player, "character.ground.movedWithVehicle")
+            or lang.textFor(player, "character.ground.movedOnFoot")
         outputChatBox(text, player, 255, 220, 0)
         local vehicleNote = ""
         if v then

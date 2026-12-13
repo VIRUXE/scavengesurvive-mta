@@ -141,7 +141,7 @@ return function(ctx)
             return
         end
         local sw, sh = guiGetScreenSize()
-        local text = lang.format("Replay protection: %d s", left)
+        local text = lang.format("replay.protect.timeLeft", left)
         dxDrawText(text, 1, sh * 0.22 + 1, sw + 1, sh * 0.22 + 31, tocolor(0, 0, 0, 220), 1.6, "default-bold", "center")
         dxDrawText(text, 0, sh * 0.22, sw, sh * 0.22 + 30, tocolor(120, 220, 255, 255), 1.6, "default-bold", "center")
     end)

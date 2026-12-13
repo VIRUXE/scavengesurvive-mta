@@ -1,0 +1,4870 @@
+{
+  "auth": {
+    "access": {
+      "banned": "Banat: %s",
+      "never": "Niciodată",
+      "notInWhitelist": "Nu e pe lista albă",
+      "notWhitelisted": "Nu este pe lista albă",
+      "timeRemaining": "Timp rămas: %02d:%02d"
+    },
+    "ban": {
+      "header": "Ești banat (din %s, de către %s).",
+      "reason": "Motiv: %s",
+      "unban": "Debanat: %s"
+    },
+    "email": {
+      "askBody": "Vrei să primești noutăți despre Scavenge & Survive? Introdu adresa ta de email și îți trimitem un cod de confirmare de 6 cifre.\nPoți alege și Sari peste ca să joci fără adresă de email.",
+      "badFormat": "Aceasta nu este o adresă de email validă (nume@exemplu.com).",
+      "codeBody": "Am trimis un cod de 6 cifre la %s.\nScrie-l mai jos și apasă Acceptă.\n\nVerifică inboxul și folderul de spam; poate dura un minut.\nAdresă greșită? Scrie-o pe cea corectă în căsuță.\nN-a sosit nimic? Lasă căsuța goală și apasă Acceptă pentru un cod nou (o dată pe minut).",
+      "codeTitle": "Introdu codul de confirmare",
+      "cooldown": "Așteaptă %d secunde înainte să ceri alt cod.",
+      "dbError": "Ceva n-a mers bine, încearcă din nou.",
+      "empty": "Scrie adresa ta de email.",
+      "expired": "Codul a expirat. Unul nou este pe drum.",
+      "leftReason": "A plecat fără să confirme emailul",
+      "limitReason": "Prea multe emailuri de confirmare, revino mai târziu",
+      "locked": "Prea multe coduri greșite. Unul nou este pe drum.",
+      "notCode": "Scrie codul de 6 cifre din email.",
+      "registerNote": "După ce îți creezi contul, poți adăuga o adresă de email ca să primești noutăți despre server.",
+      "sent": "Un cod nou este pe drum.",
+      "skip": "Sari peste",
+      "spaces": "O adresă de email nu poate conține spații.",
+      "taken": "Adresa de email este deja folosită de 3 conturi. Folosește alta.",
+      "title": "Noutăți despre server pe email",
+      "tooLong": "Adresa de email este prea lungă.",
+      "wrongCode": "Cod greșit, încercări rămase: %d."
+    },
+    "language": {
+      "setTo": "Limba a fost setată la %s."
+    },
+    "login": {
+      "alreadyOnline": "Contul este deja conectat",
+      "inactive": "Cont inactiv",
+      "leftWithoutLogin": "A plecat fără să se autentifice",
+      "leftWithoutRegistering": "A plecat fără să se înregistreze",
+      "loadFailed": "Încărcarea contului a eșuat",
+      "logInFirst": "Autentifică-te mai întâi.",
+      "needLogin": " >  Trebuie să fii autentificat ca să folosești această comandă"
+    },
+    "mail": {
+      "body": "Salut %s,\n\nCodul tău de confirmare Scavenge & Survive este:\n\n    %s\n\nScrie-l în fereastra din joc. Este valabil 15 minute.\n\nDacă nu l-ai cerut tu, ignoră acest email.\n\nScavenge & Survive",
+      "subject": "Codul tău de confirmare Scavenge & Survive: %s"
+    },
+    "password": {
+      "changeFailed": " >  A apărut o eroare! Te rog contactează un administrator",
+      "changed": " >  Parola a fost schimbată cu succes în #33CCFF%s#FFFF00!",
+      "lengthRule": " >  Parola trebuie să aibă între 4 și 32 de caractere.",
+      "noMatch": " >  Parola introdusă nu se potrivește cu parola ta actuală.",
+      "usage": "Folosire: /changepass [parola veche] [parola nouă]"
+    },
+    "prompt": {
+      "loginBody": "#FFFFFFBine ai revenit %s#FFFFFF, te rog să te autentifici mai jos!\n\n#FFFF00Distracție plăcută :)",
+      "loginTitle": "Autentifică-te în cont",
+      "registerBody": "#FFFFFFSalut %s#FFFFFF, se pare că ești nou aici!\nTe rog să creezi un cont introducând mai jos o #33CCFFparolă#FFFFFF:",
+      "registerTitle": "Înregistrează un cont nou",
+      "rulesLine": "#008080Citește #33CCFF/rules #008080și #33CCFF/help #008080înainte să intri în joc.",
+      "tipFight": "Trebuie să lupți ca să supraviețuiești într-un pustiu apocaliptic.",
+      "tipGroup": "Vei avea șanse mai bune într-un grup, dar ai grijă în cine ai încredere.",
+      "tipSupplies": "Proviziile se găsesc împrăștiate pe aici, dar armele sunt rare.",
+      "tipUnarmed": "Evită să ataci jucători neînarmați, se sperie ușor, dar se vor întoarce, și mai mulți...",
+      "welcomeTitle": "Bun venit pe server",
+      "wrongPassword": "Parolă greșită! %d din 5 încercări"
+    },
+    "tooltip": {
+      "disabled": " >  Sfaturi dezactivate",
+      "enabled": " >  Sfaturi activate"
+    },
+    "whitelist": {
+      "active": " >  Whitelist activ.",
+      "autoDeactivated": "Lista albă automată: lista albă a fost dezactivată.",
+      "notListed": " >  Nu ești în whitelist."
+    }
+  },
+  "building": {
+    "progress": {
+      "building": "Construiești %s",
+      "modifying": "Modifici %s",
+      "removing": "Elimini %s"
+    },
+    "tweak": {
+      "down": "Jos",
+      "editLabel": "Editează: [LALT]",
+      "moveLabel": "Mută",
+      "tipDefence": "Săgeata indică partea din față și laturile vulnerabile\nÎndepărtează-te de obiect ca să-l muți\nApasă [LALT] ca să afișezi mouse-ul\nApasă Gata ca să termini",
+      "tipItem": "Îndepărtează-te de obiect ca să-l muți\nApasă [LALT] ca să afișezi mouse-ul\nApasă Gata ca să termini",
+      "up": "Sus"
+    }
+  },
+  "calibre": {
+    "12g": "Calibru 12",
+    "film": "Film",
+    "fuel": "Combustibil",
+    "rpg": "RPG"
+  },
+  "character": {
+    "activity": {
+      "crouching": "Ghemuit",
+      "driving": "Condus",
+      "falling": "Cădere",
+      "running": "Alergare",
+      "sprinting": "Sprint",
+      "swimming": "Înot",
+      "walking": "Mers"
+    },
+    "body": {
+      "beaten": "A fost bătut până la moarte.",
+      "bleeding": "A sângerat până la moarte.",
+      "burned": "Tot corpul este carbonizat și ars.",
+      "camera": "Cumva, a fost ucis de o cameră foto.",
+      "chainsaw": "Sunt bucăți peste tot, probabil o drujbă în torace.",
+      "drowned": "S-a înecat.",
+      "explosion": "A suferit o comoție masivă din cauza unei explozii.",
+      "fall": "Majoritatea oaselor sunt rupte, pare să fi căzut de la mare înălțime.",
+      "goggles": "Cumva, a fost ucis de o pereche de ochelari.",
+      "injectedAir": "Spumă la gură și urma unui ac: și-a injectat aer.",
+      "knife": "Are mici tăieturi pe torace, posibil de la un cuțit.",
+      "shot": "A murit din cauza pierderii de sânge, probabil de la gloanțe.",
+      "sprayed": "A fost stropit și sufocat cu o substanță sub presiune.",
+      "starved": "A murit de foame.",
+      "sword": "Tăieturi mari acoperă toracele și capul, pare o sabie foarte bine ascuțită.",
+      "toxic": "Buzele sunt vinete și plămânii arși: a respirat gaz otrăvitor.",
+      "unknown": "A murit dintr-un motiv necunoscut."
+    },
+    "combat": {
+      "combatLogged": "%s a ieșit din joc în timpul luptei!"
+    },
+    "death": {
+      "playAgain": "Joacă din nou",
+      "youAreDead": "AI MURIT!"
+    },
+    "drugs": {
+      "adrenaline": "Adrenalină",
+      "morphine": "Morfină"
+    },
+    "ground": {
+      "movedOnFoot": "Erai blocat, așa că ai fost mutat pe un teren liber din apropiere.",
+      "movedWithVehicle": "Erai blocat, așa că tu și vehiculul tău ați fost mutați pe un teren liber din apropiere."
+    },
+    "hunger": {
+      "stomachGrowls": "Îți chiorăie stomacul",
+      "weak": "Te simți slăbit de foame"
+    },
+    "medical": {
+      "bleedReduced": "Sângerare redusă de la %f la %f",
+      "infected": "Rana ți s-a infectat!",
+      "taken": "Ai luat %s",
+      "wornOff": "Efectul %s a dispărut",
+      "woundsHealed": "Ai vindecat %d răni"
+    },
+    "pills": {
+      "antibiotics": "Antibiotice",
+      "lsd": "LSD",
+      "painkiller": "Calmant"
+    },
+    "poses": {
+      "aimShoutHelp": " >  Folosire: /aimshout [text] - Setează un mesaj pe care îl poți trimite apăsând în același timp tastele de ochire și de privire în spate.",
+      "aimShoutSet": " >  AimShout setat la '%s'",
+      "handsUp": "Ai mâinile sus. Ghemuiește-te ca să le cobori."
+    },
+    "skill": {
+      "adequate": "Capabil",
+      "experienced": "Experimentat",
+      "intermediate": "Intermediar",
+      "master": "Maestru",
+      "novice": "Începător"
+    },
+    "thirst": {
+      "mouthDry": "Ai gura uscată",
+      "needWater": "Ai nevoie urgentă de apă"
+    },
+    "travel": {
+      "activity": "Activitate",
+      "climbs": "Cățărări",
+      "distance": "Distanță",
+      "jumps": "Sărituri",
+      "ladders": "Scări",
+      "sessionHeader": "Mișcare în această sesiune (se resetează la autentificare)",
+      "title": "Statistici de deplasare"
+    }
+  },
+  "chat": {
+    "args": {
+      "action": "acțiune",
+      "actionAbout": "ce faci, de exemplu salută din mână",
+      "frequency": "frecvență",
+      "frequencyAbout": "de la 87.5 la 108.0; jucătorii de pe aceeași frecvență te aud",
+      "globalAbout": "ce să spui; lasă gol pentru a trece la chatul global",
+      "localAbout": "ce să spui; lasă gol pentru a trece la chatul din apropiere",
+      "message": "mesaj",
+      "newPassword": "parola nouă",
+      "newPasswordAbout": "parola pe care o vrei de acum încolo, fără spații",
+      "oldPassword": "parola veche",
+      "oldPasswordAbout": "parola pe care o folosești acum",
+      "radioAbout": "ce să spui; lasă gol pentru a trece la chatul radio",
+      "shout": "strigăt",
+      "shoutAbout": "până la 128 de caractere, spus în chatul local",
+      "state": "stare",
+      "stateAbout": "pornește sau oprește; lasă gol pentru a deschide panoul"
+    },
+    "commands": {
+      "admins": "arată staff-ul și cine este online",
+      "aimshout": "setează ce strigi când ochești și te uiți în spate",
+      "changepass": "schimbă-ți parola",
+      "chatGlobal": "vorbește cu toți",
+      "chatLocal": "vorbește cu jucătorii din apropiere",
+      "chatRadio": "vorbește la radio",
+      "chatinfo": "explică cum funcționează chatul",
+      "craft": "fabrică din ce ții în mână și din ce e în apropiere",
+      "credits": "arată cine a făcut jocul",
+      "dropall": "lasă jos tot ce ai la tine și renunță",
+      "flipkick": "dă o lovitură cu salt",
+      "freq": "reglează radioul",
+      "help": "deschide fereastra de ajutor",
+      "lang": "schimbă limba",
+      "lay": "întinde-te unde ești",
+      "lock": "încuie sau descuie mașina în care stai",
+      "me": "arată jucătorilor din apropiere ce faci",
+      "motd": "arată mesajul zilei",
+      "mstats": "arată cât de departe te-ai mișcat",
+      "pos": "arată unde te afli",
+      "quiet": "ascunde sau arată chatul global",
+      "radio": "deschide radioul",
+      "recipes": "toate rețetele de fabricare",
+      "rules": "arată regulile",
+      "tooltips": "activează sau dezactivează sfaturile",
+      "tutorial": "părăsește tutorialul",
+      "welcome": "arată din nou fereastra de bun venit"
+    },
+    "credits": {
+      "bosnianTranslation": "Traducere în bosniacă/croată/sârbă",
+      "contribution": "Contribuție",
+      "contributor": "Contribuitor",
+      "czechTranslation": "Traducere în cehă",
+      "frenchTranslation": "Traducere în franceză",
+      "indonesianTranslation": "Traducere în indoneziană",
+      "intro": "Scavenge and Survive a fost creat de Southclaws (www.southcla.ws) și portat pe MTA:SA de VIRUXE, cu acești contribuitori:",
+      "romanianTranslation": "Traducere în română",
+      "russianTranslation": "Traducere în rusă",
+      "spanishTranslation": "Traducere în spaniolă",
+      "thanksCode": "Foarte mult cod util, biblioteci și discuții",
+      "thanksFishing": "Pescuit, copaci și multe corecturi de erori",
+      "thanksPort": "Portarea pe MTA:SA, lucru la anti-cheat",
+      "thanksWater": "Cod mai bun pentru detectarea apei"
+    },
+    "help": {
+      "actionHeader": "Ce face",
+      "aliveBandage": "Ca să oprești sângerarea: ține un bandaj în mână și ține apăsat {interact} 4 secunde.",
+      "aliveBleed": "Te-a lovit un glonț sau un cuțit? Sângerezi și pierzi viață în fiecare secundă.",
+      "aliveDrink": "Când bara albastră scade, bea. Ține băutura în mână și ține apăsat {interact} ca să bei câte o gură.",
+      "aliveEat": "Când bara verde scade, mănâncă. Ține mâncarea în mână și apasă {interact}.",
+      "aliveInventory": "Apasă {inventory} ca să deschizi inventarul. În stânga vezi rănile, sângerarea și boala.",
+      "aliveLowBars": "Dacă foamea sau setea scade sub 20, începi să pierzi viață.",
+      "aliveRaw": "Carnea crudă și peștele crud te îmbolnăvesc. Gătește-le mai întâi pe un foc de tabără.",
+      "aliveTitle": "Rămâi în viață",
+      "aliveWarn": "Bandajează-te imediat. O sângerare mică se oprește ușor. Una mare te omoară.",
+      "back": "< Înapoi",
+      "carsBonnet": "Baterie sau motor: stai în fața mașinii cu mâinile goale și apasă {enginebay} ca să deschizi capota.",
+      "carsCondition": "Cele mai multe mașini pe care le găsești sunt stricate, au puțină benzină sau sunt încuiate.",
+      "carsEngine": "Motorul are nevoie de benzină și de o baterie.",
+      "carsEnter": "Urcă cu {interact}. Apoi ține apăsat {putaway} ca să pornești motorul.",
+      "carsFuel": "N-ai benzină? Umple o canistră de benzină la pompa unei benzinării, apoi toarn-o în rezervor, din lateralul mașinii.",
+      "carsLock": "Încuie ușile din interior cu /lock înainte să cobori din mașină.",
+      "carsRepair": "Ca să repari: deschide capota, ține o unealtă în mână în fața mașinii și apasă {enginebay}. Mașinile foarte stricate au nevoie mai întâi de o cheie fixă.",
+      "carsTitle": "Mașini",
+      "carsTrunk": "În spatele mașinii, apasă {interact} ca să deschizi portbagajul. Poți ține obiecte în el.",
+      "carsWarn": "O mașină pe care n-o folosește nimeni 3 zile dispare, cu tot ce are în portbagaj.",
+      "cmdBug": "raportează un bug, urmărește-ți rapoartele",
+      "cmdChatModes": "vorbește cu cei din jur, cu toată lumea sau prin radio",
+      "cmdReport": "raportează un jucător la staff",
+      "commandsTitle": "Comenzi",
+      "craftCombine": "Combină: ține un obiect în mână, deschide inventarul, alege celălalt obiect și apasă „Combină”.",
+      "craftGround": "Construiește pe jos: aruncă piesele, ține unealta în mână și ține apăsat {interact} lângă ele.",
+      "craftMake": "Poți face obiecte noi din obiectele pe care le ai.",
+      "craftRecipes": "Scrie /recipes ca să vezi toate rețetele.",
+      "craftTip": "Fiecare rețetă din /recipes spune ce unealtă îți trebuie.",
+      "craftTitle": "Fabricare",
+      "craftWorkbench": "Bancă de lucru: pune piesele în banca de lucru, ține unealta în mână și ține apăsat {interact} lângă ea.",
+      "deathFinal": "La 0 viață, personajul tău moare definitiv.",
+      "deathLoot": "Tot ce aveai la tine cade lângă corpul tău. Oricine le poate lua, chiar și cel care te-a omorât.",
+      "deathQuit": "Și dacă ieși din joc în mijlocul unei lupte, mori.",
+      "deathRespawn": "O iei de la capăt pe o plajă, aproape fără nimic.",
+      "deathTip": "Ascunde-ți cele mai bune lucruri într-un cort sau într-o mașină încuiată înainte să-ți asumi riscuri.",
+      "deathTitle": "Moartea",
+      "footer": "Scavenge and Survive de Southclaws, portat pe MTA:SA de VIRUXE.",
+      "hint": "Scrie /help oricând ca să deschizi din nou fereastra asta.",
+      "hold": "Ține apăsat %s",
+      "itemsBag": "Găsește o geantă! Ține-o în mână și apasă {putaway} ca s-o pui în spate. Într-o geantă încap mult mai multe.",
+      "itemsBig": "Obiectele mari ocupă mai multe locuri. Pe cele foarte mari le poți duce doar în mâini.",
+      "itemsChoose": "În inventar, alege un obiect ca să vezi ce poți face cu el.",
+      "itemsGround": "Cutii și genți pe jos: apasă scurt {interact} ca să te uiți înăuntru, ține apăsat {interact} ca să le iei.",
+      "itemsHands": "Poți ține în mâini un singur obiect odată.",
+      "itemsPockets": "Apasă {putaway} ca să-l pui în buzunare. Buzunarele au 6 locuri.",
+      "itemsSee": "Apasă {inventory} ca să vezi tot ce ai la tine și tot ce porți.",
+      "itemsTip": "Prima geantă e cel mai bun lucru pe care îl poți găsi. Caută una înainte de toate.",
+      "itemsTitle": "Obiecte și genți",
+      "keyCarEngine": "În mașină: ține apăsat ca să pornești motorul",
+      "keyCarLights": "În mașină: aprinde și stinge farurile",
+      "keyCarRadio": "În mașină: radio",
+      "keyChat": "Scrie în chat",
+      "keyDropitem": "Aruncă ce ții în mână sau dă-l jucătorului de lângă tine",
+      "keyEngine": "La motorul unui vehicul: deschide capota, montează piese, repară",
+      "keyHeader": "Tastă",
+      "keyInteract": "Ia, folosește, mănâncă, deschide",
+      "keyInteractHold": "Ia o geantă sau o cutie (o apăsare scurtă o deschide)",
+      "keyInventory": "Deschide și închide inventarul",
+      "keyPutaway": "Pune deoparte ce ții în mână, pune-ți o geantă în spate",
+      "keyReload": "Reîncarcă arma",
+      "keysTip": "Nu știi ce face o tastă? Uită-te la tastele galbene din dreapta sus a ecranului. Ele arată ce face fiecare tastă chiar acum.",
+      "keysTitle": "Taste",
+      "next": "Înainte >",
+      "startBars": "Sus în dreapta ecranului: bara roșie e viața ta, bara albastră e setea, bara verde e foamea.",
+      "startDie": "Dacă mori, pierzi tot ce ai la tine și o iei de la capăt fără nimic.",
+      "startFind": "Găsește ce îți trebuie ca să rămâi în viață: mâncare, băutură, o geantă, unelte și arme.",
+      "startIntro": "Acesta este un joc de supraviețuire. Ai o singură viață.",
+      "startPickup": "Mergi lângă un obiect și apasă {interact} ca să-l iei.",
+      "startPlayers": "Ceilalți jucători te pot ajuta sau te pot omorî. Ai grijă în cine ai încredere.",
+      "startSearch": "Caută prin case, curți, magazine și mașini. Obiectele de pe jos au numele scris cu galben.",
+      "startTip": "Apasă butoanele din stânga sau „Înainte” ca să citești restul. Durează doar un minut.",
+      "startTitle": "Începe aici",
+      "talkAdmins": "Ai nevoie de cineva care să te ajute? /admins îți arată staff-ul.",
+      "talkBug": "Ai găsit un bug? Stai acolo unde apare și scrie /bug.",
+      "talkChannels": "/l vorbește cu jucătorii de lângă tine, /g cu toată lumea, /r prin radio.",
+      "talkPress": "Apasă {chat} ca să vorbești.",
+      "talkReport": "Cineva trișează sau încalcă regulile? /report <nume> anunță staff-ul.",
+      "talkRules": "/rules arată regulile. Citește-le: dacă le încalci, ești banat.",
+      "talkTip": "Fii drăguț cu jucătorii noi. Toți am fost noi cândva.",
+      "talkTitle": "Chat și ajutor",
+      "tipLabel": "SFAT",
+      "title": "Ajutor",
+      "warnLabel": "ATENȚIE",
+      "weaponsAmmo": "Fiecare armă folosește un singur tip de muniție.",
+      "weaponsHolster": "Apasă {putaway} ca să pui arma în toc. Apasă din nou cu mâinile goale ca s-o scoți.",
+      "weaponsLoad": "Ca să încarci o armă: ține-o în mână, stai deasupra muniției ei de pe jos și apasă {interact}.",
+      "weaponsMelee": "Cuțitele, bâtele și alte arme de mână nu au nevoie de muniție.",
+      "weaponsReload": "Apasă {reloadweapon} ca să reîncarci. Ține apăsat {dropitem} ca să scoți muniția.",
+      "weaponsTitle": "Arme",
+      "weaponsWarn": "Împușcăturile se aud de departe. Ceilalți jucători le aud și vin să vadă."
+    },
+    "info": {
+      "chatText": "#FFFF00Informații despre comunicare:\n\n\n#FFFFFFChatul este împărțit în 3 tipuri: Global, Local și Radio.\n\n\t#33AA33Chatul global (/G) este vizibil pentru toată lumea, îl poți ignora cu #FFFFFF/quiet\n\n\t#33CCFFChatul local (/L) este vizibil doar pe o rază de 40 m în jurul expeditorului.\n\n\t#FFAA00Chatul radio (/R) este trimis pe frecvențe specifice, util pentru conversații private sau de clan.\n\n\n#FFFFFFPoți scrie comanda singură ca să treci în acel mod\nSau scrie comanda urmată de un text ca să trimiți un mesaj pe acel chat.\n\nDacă vorbești cu cineva de lângă tine, #FFFF00FOLOSEȘTE LOCAL SAU RADIO!\n#FFFFFFDacă trimiți mesaje inutile pe global, vei primi mute.",
+      "chatTitle": "Chat",
+      "commandsText": "\t#E85454/rules - lista regulilor serverului\n\n\t#33AA33/admins - staff-ul serverului\n\n\t#FFFF00/motd - vezi mesajul zilei\n\n\t#FFFF00/credits - oameni geniali\n\n\t#33CCFF/chatinfo - informații despre chat\n\n\t#FFAA00/restartinfo - informații despre restartările serverului și salvarea obiectelor\n\n\t#FFFF00/tooltips - activează și dezactivează sfaturile utile\n\n\t#A52A2A/dropall - aruncă toate obiectele și predă-te\n\n\t#00FD4D/changepass - schimbă-ți parola\n\n\n#FFFFFFScriptul serverului a fost scris și este deținut de #33AA33Southclaws #FFFFFF(south@cla.ws), toate drepturile rezervate.",
+      "creditsTitle": "Credite",
+      "generalTitle": "Informații generale",
+      "motdTitle": "Mesajul zilei",
+      "rulesTitle": "Reguli"
+    },
+    "language": {
+      "arabic": "arabă",
+      "bosnian": "bosniacă",
+      "brazilianPortuguese": "portugheză braziliană",
+      "chinese": "chineză",
+      "czech": "cehă",
+      "dutch": "olandeză",
+      "english": "engleză",
+      "french": "franceză",
+      "german": "germană",
+      "indonesian": "indoneziană",
+      "italian": "italiană",
+      "latvian": "letonă",
+      "moroccanArabic": "arabă marocană",
+      "polish": "poloneză",
+      "portuguese": "portugheză",
+      "romanian": "română",
+      "russian": "rusă",
+      "serbian": "sârbă",
+      "spanish": "spaniolă",
+      "turkish": "turcă",
+      "ukrainian": "ucraineană"
+    },
+    "list": {
+      "command": "Comandă",
+      "description": "Descriere",
+      "empty": "Nu e nimic listat încă.",
+      "rank": "Grad"
+    },
+    "mode": {
+      "everyone": "Toți",
+      "everyoneHint": "Spune tuturor",
+      "metres": "%d m",
+      "near": "Aproape",
+      "nearHint": "Spune jucătorilor din apropiere",
+      "radioHint": "Spune la radio",
+      "staffHint": "Spune staff-ului"
+    },
+    "page": {
+      "optional": "opțional",
+      "tab": "Tab"
+    },
+    "radio": {
+      "adminOn": " >  Chatul de admini a fost activat.",
+      "frequencyOn": " >  Ți-ai pornit radioul pe frecvența %.2f.",
+      "globalOn": " >  Ți-ai pornit radioul pe frecvența globală.",
+      "off": " >  Ți-ai oprit radioul, chatul nu mai este transmis.",
+      "receiverOff": " >  Ți-ai oprit receptorul global al radioului, nu vei mai vedea chatul global.",
+      "receiverOn": " >  Ți-ai pornit receptorul global al radioului, acum vei vedea tot chatul global."
+    },
+    "say": {
+      "historyHeader": " >  #AAAAAAMesaje recente din chatul global:",
+      "joined": " >  #B8B8B8%s#FFFFFF s-a alăturat (%s)",
+      "mutedFlood": " >  Ai primit mute pe chatul global pentru #FFAA0030 #E85454secunde pentru flood",
+      "noMotd": "Nu există un mesaj al zilei.",
+      "noOneNearby": "Nimeni din apropiere nu ți-a văzut mesajul. /g <mesaj> vorbește cu toată lumea.",
+      "position": "Poziție: #33CCFF%.2f, %.2f, %.2f",
+      "unknownCommand": "Nu există comanda /%s. /help explică noțiunile de bază.",
+      "voiceMuted": "Ai mute: nimeni nu îți aude vocea până se termină."
+    },
+    "staff": {
+      "empty": "Încă nu există staff.",
+      "online": "online"
+    },
+    "tips": {
+      "antibiotics": "Antibioticele vindecă o infecție de la mâncare. Un bandaj antiseptic sau o geantă de doctor vindecă o rană infectată.",
+      "bleeding": "Cât timp sângerezi, sănătatea nu-ți revine. Inventarul arată cât de repede sângerezi.",
+      "bothHands": "Lăzile, roțile și panourile cer ambele mâini. Nu încap niciodată într-o geantă.",
+      "bug": "Ai găsit un bug? Stai acolo unde apare și scrie /bug: poziția ta se trimite odată cu raportul.",
+      "campfire": "Fă un foc de tabără din 3 bușteni și aprinde-l cu o brichetă. Arde 10 minute, 2 pe ploaie.",
+      "carEngine": "În mașină, ține apăsat {putaway} ca să pornești motorul. O apăsare scurtă doar răsucește cheia.",
+      "carLights": "Stinge farurile ({dropitem}) când parchezi: cu motorul oprit, ele scad bateria cu 12% atunci când rămân aprinse o oră.",
+      "carLock": "/lock nu împiedică dispariția unei mașini parcate. Un lacăt special da: o trusă de lăcătuș sau un lacăt cu lanț.",
+      "carMoved": "O mașină mutată de unde a fost găsită și nefolosită 3 zile dispare, cu portbagaj cu tot. Folosește-o ca s-o păstrezi.",
+      "carStart": "O mașină pornește doar cu combustibil, baterie de 10% ori mai mult și peste 300 de viață.",
+      "channels": "/l vorbește cu jucătorii din apropiere, /g cu toți, /r la stația ta radio. /quiet ascunde chatul global.",
+      "defences": "Construiește apărări cu un ciocan. Doar o rangă le dărâmă, și doar dinăuntru.",
+      "dirtyBandage": "Bandajele murdare pot infecta o rană. Bandajele antiseptice, niciodată.",
+      "drawGun": "Cu mâinile goale, apasă {putaway} ca să scoți arma din toc.",
+      "giveItem": "Lângă un jucător, apasă {dropitem} ca să-i dai ce ții în mână.",
+      "holdBag": "Ține apăsat {interact} pe o geantă sau o ladă ca s-o iei cu tot ce e în ea. O apăsare scurtă o deschide.",
+      "keypad": "Montează un motor pe o apărare, apoi o tastatură cu cod. Nu păstra codul 0000!",
+      "language": "Schimbă limba oricând cu /lang. Chatul celorlalți jucători e tradus și pentru tine.",
+      "loot": "Prada nu apare niciodată la mai puțin de 150 m de un jucător. Un loc căutat se umple din nou după 3 până la 9 ore.",
+      "newHere": "Ești nou? Scrie /help: îți explică bazele în câteva minute.",
+      "oneLife": "Ai o singură viață. Când mori, ce cărai rămâne lângă corpul tău și o iei de la zero.",
+      "petrol": "Umple o canistră de benzină (20 L) la o pompă. Fiecare turnare pune până la 10 L în mașină.",
+      "quitHurt": "Dacă ieși din joc în 30 de secunde după ce un jucător te-a rănit, personajul tău moare.",
+      "radio": "Reglează radioul cu /freq (87.5 până la 108.0). Jucătorii pe aceeași frecvență te aud pe /r.",
+      "raiseHands": "Sprint + ghemuit îți ridică mâinile. /dropall lasă tot ce porți și renunți.",
+      "rawFood": "Carnea crudă și peștele crud te îmbolnăvesc. Gătește-le pe un foc de tabără (60 s) sau pe un grătar (30 s).",
+      "recipes": "Scrie /recipes ca să vezi toate rețetele și unealta de care are nevoie fiecare.",
+      "report": "Cineva încalcă regulile? /report <name> anunță staff-ul.",
+      "salty": "Gustările sărate îți dau sete, iar apa de mare și mai multă. Nu o bea niciodată.",
+      "slots": "Buzunarele au 6 locuri. O geantă adaugă 7 (geantă mică) până la 19 (rucsac de călătorie). Găsește una mai întâi!",
+      "supplyDrop": "Aruncările de provizii sunt anunțate în chat, cu locul unde aterizează. Ajungi primul!",
+      "tooltips": "Nu vrei aceste sfaturi? /tooltips le oprește și le pornește la loc.",
+      "wounds": "Rănile nu se vindecă niciodată singure. O trusă medicală sau o geantă de doctor le tratează."
+    }
+  },
+  "cinema": {
+    "list": {
+      "filmDuration": "%s, %d min",
+      "title": "Proiector de film"
+    },
+    "menu": {
+      "stop": "Oprește proiectorul",
+      "useProjector": "Folosește proiectorul"
+    },
+    "msg": {
+      "noPower": "Proiectorul nu are curent"
+    }
+  },
+  "common": {
+    "action": {
+      "accessMachine": "Accesează mașina",
+      "activate": "Activează",
+      "cancel": "Anulează",
+      "editSign": "Editează panoul",
+      "inspectPlantPot": "Inspectează ghiveciul",
+      "interact": "Interacționează",
+      "investigate": "Investighează",
+      "openStash": "Deschide ascunzătoarea",
+      "openSupplyCrate": "Deschide lada cu provizii",
+      "openWeaponCache": "Deschide depozitul de arme",
+      "pickUp": "Ridică",
+      "startGenerator": "Pornește generatorul",
+      "stopGenerator": "Oprește generatorul",
+      "takeTorch": "Ia arzătorul",
+      "use": "Folosește",
+      "wear": "Poartă"
+    },
+    "battery": {
+      "alreadyIn": "Are deja un acumulator în el",
+      "flat": "Acumulatorul de scule e descărcat",
+      "installed": "Acumulator de scule montat: %d%%",
+      "none": "Nu are niciun acumulator în el",
+      "takenOut": "Acumulator de scule scos: %d%%"
+    },
+    "bay": {
+      "takeOutBattery": "Scoate bateria",
+      "takeOutStarter": "Scoate electromotorul"
+    },
+    "bomb": {
+      "proximityPrimed": " >  Mină de proximitate armată"
+    },
+    "box": {
+      "pockets": "Buzunare"
+    },
+    "category": {
+      "construction": "Construcție"
+    },
+    "drugs": {
+      "air": "Aer",
+      "antibiotic": "Antibiotic",
+      "heroin": "Heroină",
+      "painkill": "Calmant"
+    },
+    "dumpster": {
+      "open": "Deschide containerul de gunoi"
+    },
+    "help": {
+      "close": "Închide"
+    },
+    "inventory": {
+      "bag": "Geantă",
+      "batteryLevel": "Baterie %d%%",
+      "drop": "Aruncă"
+    },
+    "kind": {
+      "vehicle": "Vehicul"
+    },
+    "label": {
+      "battery": "baterie"
+    },
+    "list": {
+      "name": "Nume",
+      "status": "Stare"
+    },
+    "lock": {
+      "locked": "Încuiat",
+      "noKey": "Fără cheie"
+    },
+    "mode": {
+      "radio": "Radio",
+      "staff": "Staff"
+    },
+    "part": {
+      "trunk": "Portbagaj"
+    },
+    "prompt": {
+      "accept": "Acceptă",
+      "leave": "Pleacă"
+    },
+    "state": {
+      "knockedOut": "Inconștient"
+    },
+    "step": {
+      "twistWires": "Răsucește firele ca să pornești"
+    },
+    "tips": {
+      "tooltipsFooter": "Scrie /tooltips ca să activezi sau să dezactivezi aceste mesaje"
+    },
+    "travel": {
+      "time": "Timp"
+    },
+    "tweak": {
+      "done": "Gata"
+    },
+    "vehicle": {
+      "untieRope": "Dezleagă frânghia"
+    },
+    "weapon": {
+      "putAway": "Pune deoparte",
+      "reload": "Reîncarcă"
+    },
+    "weld": {
+      "attachBlocksDoor": "Ar bloca ușa",
+      "attachClash": "Ar lovi altă apărare",
+      "attachDoorOnly": "O ușă se pune doar în locul ușii remorcii",
+      "attachMiss": "Țintește remorca",
+      "attachNotMetal": "Se pot suda doar apărări metalice"
+    }
+  },
+  "crafting": {
+    "category": {
+      "all": "Toate",
+      "combine": "Combinare",
+      "cooking": "Gătit",
+      "gathering": "Colectare",
+      "machines": "Mașini",
+      "workbench": "Bancă de lucru"
+    },
+    "craft": {
+      "needWorkbench": "Ai nevoie de o bancă de lucru ca să le combini"
+    },
+    "note": {
+      "takeDownAgain": "Poate fi demontat din nou cu %s."
+    },
+    "progress": {
+      "constructing": "Construiești %s",
+      "crafting": "Creezi %s",
+      "deconstructing": "Demontezi %s"
+    },
+    "step": {
+      "antennaMast": "Pune-l la cel mult 6 metri de o Stație radio și stația ajunge cu jumătate mai departe.",
+      "benchCombine": "Sau pune într-o Bancă de lucru doar obiectele de mai sus și, cu %s în mână, ține apăsat [F] lângă ea cam %d secunde; rezultatul rămâne pe bancă.",
+      "benchF": "Stai lângă Banca de lucru și ține apăsat [F] cam %d secunde.",
+      "combine": "Echipează %s, apoi alege „Combină” pe %s din inventar.",
+      "drop": "Lasă pe jos obiectele de mai sus, unele lângă altele.",
+      "fillBench": "Pune în Banca de lucru doar obiectele de mai sus.",
+      "findBench": "Găsește o Bancă de lucru sau construiește una (vezi Construcție).",
+      "hold": "Ține în mână: %s.",
+      "holdF": "Stai lângă ele și ține apăsat [F] cam %d secunde.",
+      "lockCodeFirst": "Lacătul trebuie să fie deschis. Pune-i întâi un cod pe care să-l ții minte: lacătul cu lanț încuie o motocicletă sau alt vehicul fără uși, și doar acel cod îl deschide.",
+      "lockKeyFirst": "Lacătul are nevoie întâi de cheia lui. Lacătul cu lanț încuie o motocicletă sau alt vehicul fără uși, iar cheia lacătului îl deschide.",
+      "padlockKey": "Îi dă lacătului o încuietoare nouă și ție cheia ei, în inventar sau pe o Bancă de lucru. Trusa rămâne; o cheie mai veche nu se mai potrivește.",
+      "radioSet": "Merge de la un generator alimentat la maximum 8 metri sau într-o clădire cu curentul pornit. Cu emisie-recepție, ajunge mai departe decât orice radio purtat; în modul Emisie, vocea și mesajele tale radio ajung la toți cei acordați pe ea."
+    },
+    "window": {
+      "hint": "Apasă pe un obiect cu rețetă proprie ca să vezi cum se face.",
+      "kept": "păstrat",
+      "missingCount": "Îți lipsesc %d din %d.",
+      "need": "Ai nevoie de:",
+      "none": "Nicio rețetă nu se potrivește.",
+      "place": "loc",
+      "ready": "Ai tot ce trebuie.",
+      "search": "Caută:",
+      "steps": "Cum se face:",
+      "title": "Rețete",
+      "tool": "unealtă"
+    }
+  },
+  "dumpsters": {
+    "dumpster": {
+      "title": "Container de gunoi"
+    }
+  },
+  "explosives": {
+    "bomb": {
+      "armed": "Armat",
+      "arming": "Se armează...",
+      "disarmed": "Exploziv dezarmat"
+    },
+    "radio": {
+      "phonesSynced": " >  Telefoane sincronizate, folosește telefonul ca să detonezi.",
+      "triggered": "Ai declanșat explozivul de la distanță"
+    }
+  },
+  "hud": {
+    "action": {
+      "activateDoor": "Activează ușa",
+      "activateGate": "Activează poarta",
+      "attachHere": "Atașează aici",
+      "attachTrailer": "Atașează de remorcă",
+      "castLine": "Aruncă lanseta",
+      "changeGogglesBattery": "Schimbă bateria ochelarilor",
+      "chooseAction": "Alege acțiunea",
+      "climbDownLadder": "Coboară pe scară",
+      "climbLadder": "Urcă pe scară",
+      "climbUpLadder": "Urcă pe scară",
+      "closeDoor": "Închide ușa",
+      "closeTrunk": "Închide portbagajul",
+      "cook": "Gătește",
+      "deconstruct": "Demontează",
+      "doorLocked": "Ușă încuiată",
+      "drink": "Bea",
+      "dropItem": "Aruncă obiectul",
+      "eat": "Mănâncă",
+      "enter": "Intră",
+      "fitFilter": "Montează filtrul",
+      "flashlightOff": "Stinge lanterna",
+      "flashlightOn": "Aprinde lanterna",
+      "giveItem": "Dă obiectul",
+      "goInside": "Intră înăuntru",
+      "gogglesOff": "Ochelari opriți",
+      "gogglesOn": "Ochelari porniți",
+      "grabZipline": "Apucă tiroliana",
+      "grindPanelOff": "Șlefuiește panoul",
+      "herpDerp": "Herp-a-derp",
+      "hitchTrailer": "Cuplează remorca",
+      "holdGogglesOff": "(Ține apăsat) Oprește ochelarii",
+      "holdGogglesOn": "(Ține apăsat) Pornește ochelarii",
+      "holdLabel": "(Ține apăsat) %s",
+      "holdMachineMenu": "(Ține apăsat) Meniul mașinii",
+      "holdOpenRadio": "(Ține apăsat) Deschide radioul",
+      "holdPickUp": "(Ține apăsat) Ridică",
+      "holdPickUpWelder": "(Ține apăsat) Ridică aparatul de sudură",
+      "holdRefuel": "(Ține apăsat) Alimentează",
+      "hookUpWelder": "Conectează la aparatul de sudură",
+      "installBodyPart": "Montează o piesă de caroserie",
+      "letGo": "Dă drumul",
+      "locatePhone": "Localizează telefonul",
+      "open": "Deschide",
+      "openDoor": "Deschide ușa",
+      "openGlovebox": "Deschide torpedoul",
+      "openInventory": "Deschide inventarul",
+      "openRadio": "Deschide radioul",
+      "openSatchel": "Deschide geanta",
+      "openTrunk": "Deschide portbagajul",
+      "placeShield": "Pune scutul",
+      "putTorchBack": "Pune arzătorul la loc",
+      "readNote": "Citește nota",
+      "removeBag": "Scoate geanta",
+      "removeHandcuffs": "Scoate cătușele",
+      "takePills": "Ia pastile",
+      "tapHandbrake": "(Atingere) Frâna de mână",
+      "toggleEngine": "Pornește/oprește motorul",
+      "toggleLights": "Aprinde/stinge farurile",
+      "toggleLocks": "Încuie/descuie",
+      "unhitchTrailer": "Desprinde remorca",
+      "unhookWelder": "Deconectează de la aparatul de sudură",
+      "useLift": "Folosește liftul",
+      "wearArmour": "Poartă armura",
+      "wearClothes": "Îmbracă hainele",
+      "wearGoggles": "Poartă ochelarii",
+      "weldPanel": "Sudează panoul"
+    },
+    "bay": {
+      "closeBonnet": "Închide capota",
+      "closeEngineCover": "Închide capacul motorului",
+      "engineActions": "Acțiuni la motor",
+      "fitBattery": "Montează bateria",
+      "fitStarter": "Montează electromotorul",
+      "footerHelp": "Rotița: alegere    Clic: confirmă    Escape: închide",
+      "holdEngineMenu": "(Ține apăsat) Meniul motorului",
+      "openBonnet": "Deschide capota",
+      "openEngineCover": "Deschide capacul motorului"
+    },
+    "lock": {
+      "enterCombination": "Introdu combinația",
+      "forceLock": "Forțează încuietoarea",
+      "forceTrunkLock": "Forțează încuietoarea portbagajului",
+      "holdCutKey": "(Ține apăsat) Taie o cheie",
+      "holdFitCombination": "(Ține apăsat) Montează lacătul cu cifru",
+      "holdTurnBarrel": "(Ține apăsat) Rotește butucul",
+      "pickLock": "Deschide încuietoarea cu șperaclul",
+      "pickTrunkLock": "Deschide încuietoarea portbagajului cu șperaclul"
+    },
+    "part": {
+      "frontBumper": "Bară față",
+      "holdRemove": "(Ține apăsat) Scoate %s",
+      "holdTighten": "(Ține apăsat) Strânge %s",
+      "hood": "Capotă",
+      "leftDoor": "Ușă stânga",
+      "rearBumper": "Bară spate",
+      "rearLeftDoor": "Ușă spate stânga",
+      "rearRightDoor": "Ușă spate dreapta",
+      "rightDoor": "Ușă dreapta",
+      "tailgate": "Oblon"
+    },
+    "progress": {
+      "casting": "Aruncare"
+    },
+    "skill": {
+      "endurance": "Rezistență",
+      "fishing": "Pescuit",
+      "forestry": "Silvicultură",
+      "hotwiring": "Pornire prin fire",
+      "lockpicking": "Spargerea încuietorilor",
+      "medical": "Medicină",
+      "poisonResistance": "Rezistență la otravă",
+      "repair": "Reparații",
+      "strength": "Forță"
+    },
+    "status": {
+      "bleeding": "Sângerare",
+      "breath": "Respirație",
+      "breathingGas": "Respiri gaz",
+      "food": "Mâncare",
+      "health": "Viață",
+      "poison": "Otravă",
+      "protection": "Protecție",
+      "vest": "Vestă",
+      "water": "Apă"
+    },
+    "vehicle": {
+      "holdFitTowBar": "(Ține apăsat) Montează cârligul de remorcare",
+      "holdHotwireOrForce": "(Ține apăsat) Pornește prin fire sau forțează",
+      "holdPickIgnition": "(Ține apăsat) Deschide contactul cu șperaclul",
+      "holdTwistOrRewire": "(Ține apăsat) Răsucește sau refă cablajul",
+      "holdTwistWires": "(Ține apăsat) Răsucește firele",
+      "hotwiredTip": "Pornit prin fire: ține apăsat Y ca să răsucești firele",
+      "needsScrewdriver": "Necesită o Șurubelniță",
+      "tieRopeHere": "Leagă frânghia aici",
+      "tieRopeToTowBar": "Leagă frânghia de cârlig"
+    },
+    "voice": {
+      "channelGlobal": "Global",
+      "channelLocal": "Local",
+      "nameYou": "%s (tu)",
+      "nobodyHears": "Nimeni nu te aude [%s]",
+      "talking": "Vorbești [%s]",
+      "talkingListeners": "Vorbești [%s] - te aud %d persoane",
+      "talkingOneListener": "Vorbești [%s] - te aude 1 persoană"
+    },
+    "weapon": {
+      "drawWeapon": "Scoate arma",
+      "holdUnload": "(Ține apăsat) Descarcă",
+      "holsterWeapon": "Pune arma în toc"
+    }
+  },
+  "item": {
+    "AK47Rifle": {
+      "name": "AK-47",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "Accelerometer": {
+      "name": "Accelerometru",
+      "tip": "Folosit la crafting"
+    },
+    "AdvancedKeypad": {
+      "name": "Tastatură cu cod avansată",
+      "tip": "Apasă [F] cu asta în spatele unei apărări construite care are un motor instalat ca s-o transformi într-o ușă protejată cu cod"
+    },
+    "AmbulanceFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "AmbulanceFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "AmbulanceHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "AmbulanceHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "AmbulanceLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "AmbulanceLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "AmbulanceRearLeftDoorBad": {
+      "name": "Ușă spate stânga %s (deteriorată)"
+    },
+    "AmbulanceRearLeftDoorGood": {
+      "name": "Ușă spate stânga %s (intactă)"
+    },
+    "AmbulanceRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "AmbulanceRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "AmbulanceRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "AmbulanceRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "Ammo308": {
+      "kind": "FMJ",
+      "name": "Cartușe .308",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "Ammo357": {
+      "kind": "FMJ",
+      "name": "Cartușe .357",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "Ammo357Tracer": {
+      "kind": "Trasor",
+      "name": "Cartușe .357",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "Ammo50": {
+      "kind": "Action Express",
+      "name": "Cartușe .50",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "Ammo50BMG": {
+      "kind": "BMG",
+      "name": "Cartușe .50",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "Ammo556": {
+      "kind": "FMJ",
+      "name": "Cartușe 5.56",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "Ammo556HP": {
+      "kind": "Vârf gol",
+      "name": "Cartușe 5.56",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "Ammo556Tracer": {
+      "kind": "Trasor",
+      "name": "Cartușe 5.56",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "Ammo762": {
+      "kind": "FMJ",
+      "name": "Cartușe 7.62",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "Ammo9mm": {
+      "kind": "Vârf gol",
+      "name": "Cartușe 9mm",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "Ammo9mmFMJ": {
+      "kind": "FMJ",
+      "name": "Cartușe 9mm",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "AmmoBuck": {
+      "kind": "Nr. 1",
+      "name": "Cartușe de pușcă",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "AmmoFlechette": {
+      "kind": "Săgețele",
+      "name": "Cartușe de pușcă",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "AmmoHomeBuck": {
+      "kind": "Improvizat",
+      "name": "Cartușe de pușcă",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "AmmoRocket": {
+      "kind": "RPG",
+      "name": "Rachete",
+      "tip": "Apasă [F] la acest obiect ținând în mână o armă sau altă cutie de muniție ca să transferi muniția"
+    },
+    "AntennaMast": {
+      "name": "Pilon de antenă",
+      "tip": "Pune-l la cel mult 6 m de o Stație radio și stația ajunge cu jumătate mai departe"
+    },
+    "AntiSepBandage": {
+      "name": "Bandaj antiseptic",
+      "tip": "Folosește-l dacă sângerezi, nu va infecta rana"
+    },
+    "AppleJuice": {
+      "name": "Suc de mere",
+      "tip": "Ține apăsat [F] ca să bei din asta"
+    },
+    "Armour": {
+      "name": "Armură",
+      "tip": "Apasă [F] ca s-o porți pentru protecție"
+    },
+    "AutoInjec": {
+      "name": "Injector",
+      "tip": "Fiecare tip de injector are alte efecte, unele bune, altele rele, ai grijă!"
+    },
+    "Backpack": {
+      "name": "Rucsac",
+      "tip": "Apasă [Y] ca să porți o geantă, apasă [N] cu mâinile goale ca s-o dai jos"
+    },
+    "Banana": {
+      "name": "Banană",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "Bandage": {
+      "name": "Bandaj murdar",
+      "tip": "Cu asta poți bandaja răni și opri sângerarea, la tine sau la alți jucători"
+    },
+    "BandanaBl": {
+      "name": "Bandană",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "BandanaGr": {
+      "name": "Bandană",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "BandanaPat": {
+      "name": "Bandană",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "BandanaWh": {
+      "name": "Bandană",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "Barbecue": {
+      "name": "Grătar",
+      "tip": "Folosit pentru gătit: stai lângă el cu mâncarea și apasă [F] ca s-o pui, folosește benzină și o brichetă ca să gătești"
+    },
+    "BarracksFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "BarracksFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "BarracksHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "BarracksHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "BarracksLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "BarracksLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "BarracksRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "BarracksRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "BarracksRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "BarracksRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "Barstool": {
+      "name": "Scaun de bar",
+      "tip": "Mobilier: apasă [F] cu un obiect în mână ca să-l pui deasupra și cu mâinile goale ca să-l iei înapoi"
+    },
+    "Bat": {
+      "name": "Bâtă de baseball",
+      "tip": "Este o armă contondentă de corp la corp, utilă ca să lași jucătorii inconștienți"
+    },
+    "Baton": {
+      "name": "Baston de poliție",
+      "tip": "Este o armă contondentă de corp la corp, utilă ca să lași jucătorii inconștienți"
+    },
+    "Battery": {
+      "name": "Baterie auto",
+      "tip": "O baterie auto: apasă scurt [E] la capota deschisă a unui vehicul ca s-o montezi, apoi strâng-o cu un clichet. Folosită și la crafting și la unele puzzle-uri"
+    },
+    "Beanie": {
+      "name": "Căciulă tricotată",
+      "tip": "Poartă asta apăsând [F]"
+    },
+    "BeefJerky": {
+      "name": "Carne de vită uscată"
+    },
+    "BfInjectionFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "BfInjectionFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "BfInjectionRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "BfInjectionRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "BigCrate": {
+      "name": "Ladă mare",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "BigSword": {
+      "name": "Sabie al naibii de mare",
+      "tip": "Nu e făcută ca să tai fructe"
+    },
+    "BinBag": {
+      "name": "Sac de gunoi",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "BlistaFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "BlistaFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "BlistaHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "BlistaHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "BlistaLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "BlistaLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "BlistaRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "BlistaRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "BlistaRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "BlistaRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "BlistaTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "BlistaTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "BloodringFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "BloodringFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "BloodringHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "BloodringHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "BloodringRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "BloodringRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "BloodringTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "BloodringTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "BoaterHat": {
+      "name": "Pălărie canotier",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "BobcatFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "BobcatFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "BobcatHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "BobcatHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "BobcatLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "BobcatLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "BobcatRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "BobcatRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "BobcatRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "BobcatRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "BobcatTailgateBad": {
+      "name": "Oblon %s (deteriorat)"
+    },
+    "BobcatTailgateGood": {
+      "name": "Oblon %s (intact)"
+    },
+    "Boombox": {
+      "name": "Radiocasetofon",
+      "tip": "Redă posturile de radio cu voce tare pentru toți cei din jur. Doar recepționează. Are nevoie de un Acumulator de scule: apasă R sau scrie /radio"
+    },
+    "Boot": {
+      "name": "Cizmă",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "Bottle": {
+      "name": "Sticlă",
+      "tip": "Se poate bea pentru valoarea nutritivă"
+    },
+    "BowlerHat": {
+      "name": "Melon",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "BoxingGloves": {
+      "name": "Mănuși de box",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "BoxvilleFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "BoxvilleFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "BoxvilleHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "BoxvilleHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "BoxvilleLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "BoxvilleLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "BoxvilleRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "BoxvilleRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "BoxvilleRearLeftDoorBad": {
+      "name": "Ușă spate stânga %s (deteriorată)"
+    },
+    "BoxvilleRearLeftDoorGood": {
+      "name": "Ușă spate stânga %s (intactă)"
+    },
+    "BoxvilleRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "BoxvilleRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "BoxvilleRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "BoxvilleRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "Bread": {
+      "name": "Pâine",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "BreadLoaf": {
+      "name": "Franzelă",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "Briquettes": {
+      "name": "Brichete de cărbune",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "Broom": {
+      "name": "Mătură",
+      "tip": "Este o armă de corp la corp"
+    },
+    "Bucket": {
+      "name": "Găleată",
+      "tip": "Folosită la crafting"
+    },
+    "BucketHat": {
+      "name": "Pălărie de pescar",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "Burger": {
+      "name": "Burger",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "BurgerBag": {
+      "name": "Burger",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "BurgerBox": {
+      "name": "Burger",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "BurgerHat": {
+      "name": "Pălărie burger",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "BurntLog": {
+      "name": "Buștean ars",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "CakeSlice": {
+      "name": "Felie de tort",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "Camera": {
+      "name": "Aparat foto",
+      "tip": "Utilă ca să mărești imaginea de departe, pentru recunoaștere"
+    },
+    "Campfire": {
+      "name": "Foc de tabără",
+      "tip": "Ține mâncarea în mână și apasă [F] la el ca s-o pui la gătit, apasă [F] cu mâinile goale ca s-o iei. Se construiește aprins din 3 bușteni cu o brichetă"
+    },
+    "CanDrink": {
+      "name": "Conservă",
+      "tip": "Se poate bea pentru valoarea nutritivă"
+    },
+    "Cane": {
+      "name": "Baston",
+      "tip": "Este o armă de corp la corp"
+    },
+    "Canister": {
+      "name": "Butelie de gaz",
+      "tip": "Gaz pentru sudură: pune-l la maximum 2,5 m de un aparat de sudură și apasă scurt [F] ca să-l conectezi. Se folosește și la crafting pentru o mașină sau un stâlp de teren"
+    },
+    "Capsule": {
+      "name": "Capsulă",
+      "tip": "Depozitează obiecte în ea, se salvează după restartări"
+    },
+    "CaptainsCap": {
+      "name": "Șapcă de căpitan",
+      "tip": "Poartă asta apăsând [F]"
+    },
+    "CardboardBox": {
+      "name": "Cutie de carton",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "Carton": {
+      "name": "Bax",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "Cereal1": {
+      "name": "Cereale",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "Cereal2": {
+      "name": "Cereale",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "Chain": {
+      "name": "Lanț",
+      "tip": "Combină-l cu un lacăt care are cheie ca să faci un lacăt cu lanț. O mașină de reciclare îl descompune în fier vechi"
+    },
+    "Chainsaw": {
+      "name": "Drujbă",
+      "tip": "Apasă [F] la o canistră de benzină de pe jos ca să o alimentezi, ține apăsat [F] lângă un copac ca să-l tai pentru bușteni"
+    },
+    "Champagne": {
+      "name": "Șampanie",
+      "tip": "Ține apăsat [F] ca să bei din asta"
+    },
+    "CheesyPuffs": {
+      "name": "Pufuleți cu brânză"
+    },
+    "Clothes": {
+      "name": "Haine",
+      "tip": "Poartă-le apăsând [F]"
+    },
+    "CloverFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "CloverFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "CloverHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "CloverHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "CloverLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "CloverLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "CloverRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "CloverRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "CloverRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "CloverRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "CloverTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "CloverTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "CodePart": {
+      "name": "Cod",
+      "tip": "Obiect de puzzle: numărul afișat lângă numele obiectului face parte dintr-un cod de 4 cifre care deschide o ușă undeva"
+    },
+    "ComboLockChain": {
+      "name": "Lacăt cu cifru și lanț",
+      "tip": "Apasă scurt [F] în partea șoferului la o bicicletă sau alt vehicul fără uși ca să-l încui. Codul lacătului îl deschide, și se încuie la loc când coboară cel care îl conduce"
+    },
+    "ComboPadlock": {
+      "name": "Lacăt cu cifru",
+      "tip": "Folosește-l ca să rotești rotițele: apasă toarta în jos ca să-l încui și rotește rotițele ca să ascunzi codul. La codul lui se deschide din nou. Cu un lanț face un lacăt cu cifru și lanț"
+    },
+    "CometFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "CometFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "CometHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "CometHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "CometLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "CometLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "CometRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "CometRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "CometRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "CometRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "CometTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "CometTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "Computer": {
+      "name": "Calculator",
+      "tip": "Acest obiect nu are încă nicio utilizare, dar o mașină de reciclare îl descompune în fier vechi"
+    },
+    "ControlBox": {
+      "name": "Cutie de comandă",
+      "tip": "Acest obiect nu are încă nicio utilizare, dar o mașină de reciclare îl descompune în fier vechi"
+    },
+    "Cookies": {
+      "name": "Biscuiți cu bucăți de ciocolată"
+    },
+    "CorPanel": {
+      "name": "Tablă ondulată",
+      "tip": "Pune-l jos, apoi apasă [F] la el cu un ciocan și alege să-l construiești în picioare (un perete) sau culcat (o podea)"
+    },
+    "CowboyHat": {
+      "name": "Pălărie de cowboy",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "CrateDoor": {
+      "name": "Ușă de ladă",
+      "tip": "Pune-l jos, apoi apasă [F] la el cu un ciocan și alege să-l construiești în picioare (un perete) sau culcat (o podea)"
+    },
+    "Cross": {
+      "name": "Cruce",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "Crowbar": {
+      "name": "Rangă",
+      "tip": "Folosește-o ca să dai jos apărări din spate, să demontezi construcții create prin crafting, să spargi încuietorile standard ale vehiculelor și să desprinzi panourile nesudate de pe o remorcă"
+    },
+    "Cupboard": {
+      "name": "Dulap",
+      "tip": "Mobilier: apasă [F] cu un obiect în mână ca să-l expui înăuntru și cu mâinile goale ca să-l iei înapoi"
+    },
+    "DataInterface": {
+      "name": "Interfață de date",
+      "tip": "Folosit la crafting"
+    },
+    "Daypack": {
+      "name": "Rucsac de zi",
+      "tip": "Apasă [Y] ca să porți o geantă, apasă [N] cu mâinile goale ca s-o dai jos"
+    },
+    "DeadLeg": {
+      "name": "Picior",
+      "tip": "Picior de om gustos..."
+    },
+    "DesertEagle": {
+      "name": "Desert Eagle",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "Desk": {
+      "name": "Birou",
+      "tip": "Mobilier: apasă [F] cu un obiect în mână ca să-l pui deasupra și cu mâinile goale ca să-l iei înapoi"
+    },
+    "Detergent": {
+      "name": "Detergent",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "Detonator": {
+      "name": "Detonator",
+      "tip": "Acest obiect este invalid, ignoră-l"
+    },
+    "DevilMask": {
+      "name": "Mască de diavol",
+      "tip": "Poartă asta apăsând [F]"
+    },
+    "Dft30FrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "Dft30FrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "Dft30LeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "Dft30LeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "Dft30RightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "Dft30RightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "Dice": {
+      "name": "Zaruri",
+      "tip": "Aruncă zarul pe jos ca să-l dai!"
+    },
+    "Dildo1": {
+      "name": "Vibrator",
+      "tip": "Util atât pentru plăcere, cât și pentru tortură"
+    },
+    "Dildo2": {
+      "name": "Vibrator",
+      "tip": "Util atât pentru plăcere, cât și pentru tortură"
+    },
+    "Dildo3": {
+      "name": "Vibrator",
+      "tip": "Util atât pentru plăcere, cât și pentru tortură"
+    },
+    "Dildo4": {
+      "name": "Vibrator",
+      "tip": "Util atât pentru plăcere, cât și pentru tortură"
+    },
+    "DoctorBag": {
+      "name": "Geantă de doctor",
+      "tip": "Cu asta poți încetini sângerarea, reface sângele și vindeca rănile, la tine sau la alții"
+    },
+    "DogsBreath": {
+      "name": "Suflu de câine",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "Door": {
+      "name": "Ușă metalică",
+      "tip": "Pune-l jos, apoi apasă [F] la el cu un ciocan și alege să-l construiești în picioare (un perete) sau culcat (o podea)"
+    },
+    "Doormat": {
+      "name": "Preș",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "DuneFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "DuneFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "DuneLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "DuneLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "DuneRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "DuneRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "DuneRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "DuneRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "DustMask": {
+      "name": "Mască de praf"
+    },
+    "Dynamite": {
+      "name": "Dinamită",
+      "tip": "Apasă [F] ca să aprinzi fitilul și s-o lași jos, explodează după 5 secunde; trei batoane și o șurubelniță la o bancă de lucru fac un TNT"
+    },
+    "EasterEgg": {
+      "name": "Ou de Paște",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "EgoChaser": {
+      "name": "Baton EgoChaser"
+    },
+    "EmpPhoneBomb": {
+      "name": "EMP cu declanșare telefonică",
+      "tip": "Combină-l cu un telefon mobil din inventar ca să le sincronizezi, apasă [F] ca să-l plasezi, apoi apasă [F] cu telefonul în mână ca să-l detonezi"
+    },
+    "EmpProxMine": {
+      "name": "EMP de proximitate",
+      "tip": "Apasă [F] ca să-l armezi pe jos; după 5 secunde explodează când se apropie cineva la mai puțin de 6 m"
+    },
+    "EmpTimebomb": {
+      "name": "EMP cu temporizator",
+      "tip": "Un EMP care lasă inconștienți jucătorii din apropiere și oprește vehiculele, cu detonare temporizată la 5 secunde, apasă [F] ca să-l armezi"
+    },
+    "EmpTripMine": {
+      "name": "EMP cu fir declanșator",
+      "tip": "Apasă [F] ca să-l armezi pe jos; explodează când cineva încearcă să-l ridice"
+    },
+    "EnforcerFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "EnforcerFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "EnforcerHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "EnforcerHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "EnforcerLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "EnforcerLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "EnforcerRearLeftDoorBad": {
+      "name": "Ușă spate stânga %s (deteriorată)"
+    },
+    "EnforcerRearLeftDoorGood": {
+      "name": "Ușă spate stânga %s (intactă)"
+    },
+    "EnforcerRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "EnforcerRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "EnforcerRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "EnforcerRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "Explosive": {
+      "name": "TNT",
+      "tip": "Combină-l cu diverse obiecte mecanice ca să faci diferite tipuri de bombe"
+    },
+    "ExtensionCord": {
+      "name": "Prelungitor"
+    },
+    "Extinguisher": {
+      "name": "Extinctor",
+      "tip": "Folosește-l ca să orbești și să imobilizezi temporar jucătorii"
+    },
+    "FbiTruckFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "FbiTruckFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "FbiTruckHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "FbiTruckHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "FbiTruckLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "FbiTruckLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "FbiTruckRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "FbiTruckRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "FbiTruckRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "FbiTruckRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "FieldRadio": {
+      "name": "Stație radio de câmp",
+      "tip": "Stație de emisie-recepție cu bătaie mare, cam 3 km. Are nevoie de un Acumulator de scule: apasă R sau scrie /radio ca să montezi unul și s-o pornești"
+    },
+    "Filter": {
+      "name": "Filtru"
+    },
+    "FireHelmet": {
+      "name": "Cască de pompier",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "FireLighter": {
+      "name": "Brichetă",
+      "tip": "Aprinde cu asta grătare, focuri de tabără și artificii"
+    },
+    "FiretruckFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "FiretruckFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "FiretruckLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "FiretruckLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "FiretruckRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "FiretruckRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "FireworkBox": {
+      "name": "Artificii",
+      "tip": "Folosește o brichetă cu asta ca să vezi artificii! Sau fă explozibili cu ea"
+    },
+    "FishRod": {
+      "name": "Undiță",
+      "tip": "Ține apăsat [F] ca să arunci; cu cât ții mai mult, cu atât merge mai departe. Așteaptă să muște, apoi apasă din nou [F] ca să tragi"
+    },
+    "FishyFingers": {
+      "name": "Degețele de pește",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "Flag": {
+      "name": "Steag",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "FlameHelm": {
+      "name": "Cască cu flăcări",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "Flamer": {
+      "name": "Aruncător de flăcări",
+      "tip": "Apasă [F] la o canistră de benzină de pe jos ca să-l alimentezi, arde benzină pe măsură ce tragi"
+    },
+    "Flare": {
+      "name": "Rachetă de semnalizare",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "FlareGun": {
+      "name": "Pistol de semnalizare",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "Flashlight": {
+      "name": "Lanternă",
+      "tip": "Acest obiect nu are încă nicio utilizare, dar o mașină de reciclare îl descompune în fier vechi"
+    },
+    "FlatbedFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "FlatbedFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "FlatbedHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "FlatbedHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "FlatbedLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "FlatbedLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "FlatbedRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "FlatbedRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "FlatbedRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "FlatbedRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "FloodLight": {
+      "name": "Proiector de șantier"
+    },
+    "Flowers": {
+      "name": "Flori",
+      "tip": "Acest obiect este complet inutil ca armă"
+    },
+    "Fluctuator": {
+      "name": "Unitate fluctuatoare",
+      "tip": "Folosit la crafting"
+    },
+    "FluxCap": {
+      "name": "Condensator de flux",
+      "tip": "Folosit la crafting"
+    },
+    "Fork": {
+      "name": "Furculiță",
+      "tip": "Este o armă de corp la corp, iar o mașină de reciclare o descompune în fier vechi"
+    },
+    "FruitCandy": {
+      "name": "Bomboane cu fructe"
+    },
+    "FruitCrate": {
+      "name": "Ladă de fructe",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "FryingPan": {
+      "name": "Tigaie",
+      "tip": "Arma clasică a unei gospodine din anii 1940"
+    },
+    "Fusebox": {
+      "name": "Cutie de siguranțe",
+      "tip": "Folosită la crafting și la unele puzzle-uri"
+    },
+    "GarageDoor": {
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "GardenerHat": {
+      "name": "Pălărie de grădinar",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "GasBottle": {
+      "name": "Tub de gaz",
+      "tip": "Un tub de propan cu puțin gaz în el: apasă scurt [F] la cuplajul unei remorci ca să-l montezi (cu mâinile goale îl iei înapoi) sau pune-l jos la mai puțin de 2,5 m de un aparat de sudură și apasă scurt [F] ca să-l conectezi pentru sudură"
+    },
+    "GasCan": {
+      "name": "Canistră de benzină",
+      "tip": "Folosește-o ca să alimentezi vehicule: stai în față sau într-o parte și apasă scurt [F], maximum 10 L o dată; o reumpli la o pompă de benzină cu [F]"
+    },
+    "GasMask": {
+      "name": "Mască de gaze",
+      "tip": "Poartă-o apăsând [F]"
+    },
+    "GearBox": {
+      "name": "Cutie de viteze",
+      "tip": "Apasă [F] ca să deschizi asta și să depozitezi obiecte în ea"
+    },
+    "Generator": {
+      "name": "Generator",
+      "tip": "Ține apăsat [F] cu o canistră de benzină ca să-l alimentezi, un aparat de sudură aflat în rază de 8 m funcționează cu el"
+    },
+    "GolfCap": {
+      "name": "Șapcă de golf",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "GolfClub": {
+      "name": "Crosă de golf",
+      "tip": "Este o armă contondentă de corp la corp, utilă ca să lași jucătorii inconștienți"
+    },
+    "GreenGloop": {
+      "name": "Necunoscut",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "Grenade": {
+      "name": "Grenadă",
+      "tip": "Armă de aruncat care explodează, provocând comoții puternice și lăsând jucătorii inconștienți"
+    },
+    "GrindDisc": {
+      "name": "Disc de polizor",
+      "tip": "Un disc de rezervă pentru flex, care se uzează puțin la fiecare trecere"
+    },
+    "Grinder": {
+      "name": "Flex",
+      "tip": "Apasă scurt [F] la o apărare sudată ca s-o tai de pe un vehicul și stai pe loc; fiecare trecere consumă o încărcare a acumulatorului de scule și uzează un disc de polizor, ambele purtate în buzunare sau în geantă"
+    },
+    "GrnApple": {
+      "name": "Măr verde",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "GunCase": {
+      "name": "Cutie pentru arme",
+      "tip": "Mobilier: apasă [F] cu un obiect în mână ca să-l expui înăuntru și cu mâinile goale ca să-l iei înapoi"
+    },
+    "Gyroscope": {
+      "name": "Unitate giroscopică",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "HackDevice": {
+      "name": "Interfață de hacking",
+      "tip": "Folosit ca să spargi tastaturi cu cod și să deschizi uși (nu cele construite de jucători)"
+    },
+    "HalfRespirator": {
+      "name": "Semimască respiratorie"
+    },
+    "Ham": {
+      "name": "Șuncă",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "Hammer": {
+      "name": "Ciocan",
+      "tip": "Repară motorul unui vehicul puțin stricat: stai în față și apasă scurt [E]. Dacă are capotă, deschide-o mai întâi."
+    },
+    "HandCuffs": {
+      "name": "Cătușe",
+      "tip": "Ține apăsat [F] la un jucător ca să-i pui cătușe"
+    },
+    "HardDrive": {
+      "name": "Hard disk",
+      "tip": "Folosit la crafting și la unele puzzle-uri"
+    },
+    "Headlight": {
+      "name": "Far",
+      "tip": "Folosește-l ca să repari farurile unui vehicul: stai în față și apasă [F]"
+    },
+    "HeartShapedBox": {
+      "name": "Cutie în formă de inimă",
+      "tip": "Dăruiește-l cuiva special!"
+    },
+    "Heatseeker": {
+      "name": "Lansator cu autoghidare",
+      "tip": "Apasă [F] la o cutie de muniție de pe jos ca să-l încarci, apasă [Y] ca să-l pui la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "HelmArmy": {
+      "name": "Cască militară",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "HerpDerp": {
+      "name": "Unitate de derpificare",
+      "tip": "Apasă [F] ca să faci derp"
+    },
+    "HockeyMask": {
+      "name": "Mască de hochei",
+      "tip": "Poartă-o apăsând [F]"
+    },
+    "Holdall": {
+      "name": "Geantă de voiaj",
+      "tip": "Apasă [F] ca să deschizi asta și să depozitezi obiecte în ea"
+    },
+    "HotDog": {
+      "name": "Hot dog",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "HuntleyFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "HuntleyFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "HuntleyHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "HuntleyHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "HuntleyLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "HuntleyLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "HuntleyRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "HuntleyRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "HuntleyRearLeftDoorBad": {
+      "name": "Ușă spate stânga %s (deteriorată)"
+    },
+    "HuntleyRearLeftDoorGood": {
+      "name": "Ușă spate stânga %s (intactă)"
+    },
+    "HuntleyRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "HuntleyRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "HuntleyRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "HuntleyRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "HuntleyTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "HuntleyTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "IceCream": {
+      "name": "Înghețată",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "IceCreamBars": {
+      "name": "Batoane de înghețată",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "IedBomb": {
+      "name": "DEI",
+      "tip": "Combină-l cu diverse obiecte mecanice ca să faci diferite tipuri de bombe"
+    },
+    "IedPhoneBomb": {
+      "name": "DEI cu declanșare telefonică",
+      "tip": "Combină-l cu un telefon mobil din inventar ca să le sincronizezi, apasă [F] ca să-l plasezi, apoi apasă [F] cu telefonul în mână ca să-l detonezi"
+    },
+    "IedProxMine": {
+      "name": "DEI de proximitate",
+      "tip": "Apasă [F] ca să-l armezi pe jos; după 5 secunde explodează când se apropie cineva la mai puțin de 6 m"
+    },
+    "IedTimebomb": {
+      "name": "DEI cu temporizator",
+      "tip": "Un exploziv cu detonare temporizată la 5 secunde, apasă [F] ca să-l armezi"
+    },
+    "IedTripMine": {
+      "name": "DEI cu fir declanșator",
+      "tip": "Apasă [F] ca să-l armezi pe jos; explodează când cineva încearcă să-l ridice"
+    },
+    "InsulDoor": {
+      "name": "Cadru de ușă izolat",
+      "tip": "Pune-l jos, apoi apasă [F] la el cu un ciocan și alege să-l construiești în picioare (un perete) sau culcat (o podea)"
+    },
+    "InsulPanel": {
+      "name": "Panou izolat",
+      "tip": "Pune-l jos, apoi apasă [F] la el cu un ciocan și alege să-l construiești în picioare (un perete) sau culcat (o podea)"
+    },
+    "IoUnit": {
+      "name": "Unitate I/O",
+      "tip": "Folosit la crafting"
+    },
+    "JourneyFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "JourneyFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "JourneyHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "JourneyHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "JourneyLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "JourneyLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "JourneyRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "JourneyRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "JourneyRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "JourneyRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "JourneyRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "JourneyRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "Ketchup": {
+      "name": "Ketchup",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "Key": {
+      "name": "Cheie",
+      "tip": "Apasă scurt [F] în partea șoferului la vehiculul pentru care a fost tăiată, sau la bicicleta pe care o încuie lacătul ei, ca să-l încui sau să-l descui. Cu un motor face o trusă de lăcătuș la o bancă de lucru"
+    },
+    "Keycard": {
+      "name": "Card de acces",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "Keypad": {
+      "name": "Tastatură cu cod",
+      "tip": "Apasă [F] cu asta în spatele unei apărări construite care are un motor instalat ca s-o transformi într-o ușă protejată cu cod"
+    },
+    "Knife": {
+      "name": "Cuțit de luptă",
+      "tip": "Este o armă ascuțită de corp la corp, eficientă ca să provoace sângerări grave"
+    },
+    "Knife2": {
+      "name": "Cuțit de bucătărie",
+      "tip": "Înjunghie pe cineva cu asta azi!"
+    },
+    "Knife3": {
+      "name": "Cuțit",
+      "tip": "Acest obiect nu are încă nicio utilizare, dar o mașină de reciclare îl descompune în fier vechi"
+    },
+    "Knuckles": {
+      "name": "Box metalic",
+      "tip": "Este o armă contondentă de corp la corp, utilă ca să lași jucătorii inconștienți"
+    },
+    "LargeBackpack": {
+      "name": "Rucsac mare",
+      "tip": "Apasă [Y] ca să porți o geantă, apasă [N] cu mâinile goale ca s-o dai jos"
+    },
+    "LargeBox": {
+      "name": "Cutie mare",
+      "tip": "Depozitează obiecte în ea ca să le salvezi peste restartări"
+    },
+    "LargeCarton": {
+      "name": "Bax mare",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "LargeFrame": {
+      "tip": "Pune-l jos, apoi apasă [F] la el cu un ciocan și alege să-l construiești în picioare (un perete) sau culcat (o podea)"
+    },
+    "LaserPoint": {
+      "name": "Pointer laser",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "Lemon": {
+      "name": "Lămâie",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "LenKnocksRifle": {
+      "name": "The Len-Knocks",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "LinerunnerFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "LinerunnerFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "LinerunnerHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "LinerunnerHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "LinerunnerLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "LinerunnerLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "LinerunnerRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "LinerunnerRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "Locator": {
+      "name": "Localizator",
+      "tip": "Apasă [F] la un telefon mobil ca să-l sincronizezi, apoi apasă [F] ca să afli distanța până la el"
+    },
+    "LockBreaker": {
+      "name": "Trusă electronică de șperacle",
+      "tip": "Apasă scurt [F] cu el la ușa șoferului sau la portbagajul unui vehicul încuiat ca să spargi încuietoarea, inclusiv încuietorile create prin crafting"
+    },
+    "Locker": {
+      "name": "Dulap metalic",
+      "tip": "Apasă [F] ca să deschizi asta și să depozitezi obiecte în ea"
+    },
+    "LockpickKit": {
+      "name": "Trusă manuală de șperacle",
+      "tip": "Apasă scurt [F] cu ea la ușa șoferului sau la portbagajul unui vehicul încuiat ca să deschizi încuietoarea: fixează fiecare pin după simț și sunet. Șperaclele se uzează și se rup"
+    },
+    "LocksmithKit": {
+      "name": "Trusă de lăcătuș",
+      "tip": "Folosește-o cu [F] în partea șoferului unui vehicul ca să montezi o încuietoare nouă și să faci o cheie care să asigure vehiculul. Combinată cu un lacăt îi taie o cheie nouă, iar trusa rămâne"
+    },
+    "LongCrate": {
+      "name": "Ladă",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "LongPlank": {
+      "name": "Scândură",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "M16Rifle": {
+      "name": "M16",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "M77RMRifle": {
+      "name": "M77-RM",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "M9Pistol": {
+      "name": "M9",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "M9PistolSD": {
+      "name": "M9 SD",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "MP5": {
+      "name": "MP5",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "Mac10": {
+      "name": "Mac 10",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "Mailbox": {
+      "name": "Cutie poștală",
+      "tip": "Este o armă de corp la corp"
+    },
+    "Meat": {
+      "name": "Carne",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "Meat2": {
+      "name": "Carne",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "MediumBag": {
+      "name": "Geantă medie",
+      "tip": "Apasă [Y] ca să porți o geantă, apasă [N] cu mâinile goale ca s-o dai jos"
+    },
+    "MediumBox": {
+      "name": "Cutie medie",
+      "tip": "Depozitează obiecte în ea ca să le salvezi peste restartări"
+    },
+    "Medkit": {
+      "name": "Trusă medicală",
+      "tip": "Cu asta poți opri sângerarea și preveni leșinul, la tine sau la alți jucători"
+    },
+    "MesaFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "MesaFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "MesaHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "MesaHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "MesaLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "MesaLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "MesaRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "MesaRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "MesaRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "MesaRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "MesaTailgateBad": {
+      "name": "Oblon %s (deteriorat)"
+    },
+    "MesaTailgateGood": {
+      "name": "Oblon %s (intact)"
+    },
+    "MetPanel": {
+      "name": "Panou metalic",
+      "tip": "Pune-l jos, apoi apasă [F] la el cu un ciocan și alege să-l construiești în picioare (un perete) sau culcat (o podea)"
+    },
+    "MetalFrame": {
+      "name": "Panou metalic",
+      "tip": "Folosit la crafting"
+    },
+    "MetalGate": {
+      "name": "Poartă metalică",
+      "tip": "Pune-l jos, apoi apasă [F] la el cu un ciocan și alege să-l construiești în picioare (un perete) sau culcat (o podea)"
+    },
+    "MeteoriteBar": {
+      "name": "Baton Meteorite"
+    },
+    "Microphone": {
+      "name": "Microfon",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "MilkBottle": {
+      "name": "Sticlă de lapte",
+      "tip": "Ține apăsat [F] ca să bei din asta"
+    },
+    "MilkCarton": {
+      "name": "Cutie de lapte",
+      "tip": "Ține apăsat [F] ca să bei din asta"
+    },
+    "Minigun": {
+      "name": "Mitralieră rotativă",
+      "tip": "Apasă [R] ca să reîncarci și ține apăsat [N] ca să scoți muniția"
+    },
+    "MobilePhone": {
+      "name": "Telefon mobil",
+      "tip": "Folosit la crafting; apasă [F] cu el în mână ca să detonezi o bombă cu telefon sincronizată cu el"
+    },
+    "Model70Rifle": {
+      "name": "Model 70",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "Molotov": {
+      "name": "Cocteil Molotov",
+      "tip": "Armă de aruncat care provoacă arsuri"
+    },
+    "MolotovEmpty": {
+      "name": "Cocteil Molotov gol",
+      "tip": "Toarnă benzină în ea ca să faci o bombă incendiară de aruncat"
+    },
+    "Money": {
+      "name": "Bani antebelici",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "MoonbeamFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "MoonbeamFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "MoonbeamHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "MoonbeamHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "MoonbeamLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "MoonbeamLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "MoonbeamRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "MoonbeamRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "MoonbeamRearLeftDoorBad": {
+      "name": "Ușă spate stânga %s (deteriorată)"
+    },
+    "MoonbeamRearLeftDoorGood": {
+      "name": "Ușă spate stânga %s (intactă)"
+    },
+    "MoonbeamRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "MoonbeamRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "MoonbeamRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "MoonbeamRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "MoonbeamTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "MoonbeamTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "MotionSense": {
+      "name": "Senzor de mișcare",
+      "tip": "Folosit la crafting"
+    },
+    "MotoHelmet": {
+      "name": "Cască de motocicletă",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "MotocrossHelm": {
+      "name": "Cască de motocross",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "Motor": {
+      "name": "Motor",
+      "tip": "Apasă [F] cu asta în spatele unei apărări construite ca să-l instalezi (necesar înainte de tastatura cu cod), folosit și la crafting"
+    },
+    "Mustard": {
+      "name": "Muștar",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "NULL": {
+      "tip": "Acest obiect este invalid, ignoră-l"
+    },
+    "NULL2": {
+      "tip": "Acest obiect este invalid, ignoră-l"
+    },
+    "NULL3": {
+      "tip": "Acest obiect este invalid, ignoră-l"
+    },
+    "NULL4": {
+      "tip": "Acest obiect este invalid, ignoră-l"
+    },
+    "Nailbat": {
+      "name": "Bâtă cu cuie",
+      "tip": "Este o armă contondentă de corp la corp, utilă ca să lași jucătorii inconștienți"
+    },
+    "NightVision": {
+      "name": "Vedere nocturnă",
+      "tip": "Poartă-i cu [F], pornește-i și oprește-i cu [J]: văd în întuneric, merg cu un Acumulator de scule"
+    },
+    "Note": {
+      "name": "Notiță",
+      "tip": "Folosește acest obiect ca să scrii notițe"
+    },
+    "OilCan": {
+      "name": "Bidon de ulei",
+      "tip": "Acest obiect nu are încă nicio utilizare, dar o mașină de reciclare îl descompune în fier vechi"
+    },
+    "OilDrum": {
+      "name": "Butoi de ulei",
+      "tip": "Acest obiect nu are încă nicio utilizare, dar o mașină de reciclare îl descompune în fier vechi"
+    },
+    "OpenCardboardBox": {
+      "name": "Cutie de carton deschisă",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "OpenCarton": {
+      "name": "Bax deschis",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "Orange": {
+      "name": "Portocală",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "OrangeJuice": {
+      "name": "Suc de portocale",
+      "tip": "Ține apăsat [F] ca să bei din asta"
+    },
+    "PackingBox": {
+      "name": "Cutie de ambalare",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "Padlock": {
+      "name": "Lacăt",
+      "tip": "Combină-l cu o trusă de lăcătuș ca să-i tai o cheie (din nou pentru o încuietoare și o cheie noi), apoi cu un lanț ca să faci un lacăt cu lanț"
+    },
+    "Pager": {
+      "name": "Pager",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "Pan": {
+      "name": "Cratiță",
+      "tip": "Pocnește pe cineva cu asta azi!"
+    },
+    "ParaBag": {
+      "name": "Sac de parașută",
+      "tip": "Apasă [Y] ca să porți o geantă, apasă [N] cu mâinile goale ca s-o dai jos"
+    },
+    "Parachute": {
+      "name": "Parașută",
+      "tip": "Apasă [Y] ca s-o echipezi, nu o poți purta cât porți o geantă"
+    },
+    "Parrot": {
+      "name": "Sebastian",
+      "tip": "Acesta e un papagal pe nume Sebastian"
+    },
+    "PatriotFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "PatriotFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "PatriotHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "PatriotHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "PatriotLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "PatriotLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "PatriotRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "PatriotRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "PatriotRearLeftDoorBad": {
+      "name": "Ușă spate stânga %s (deteriorată)"
+    },
+    "PatriotRearLeftDoorGood": {
+      "name": "Ușă spate stânga %s (intactă)"
+    },
+    "PatriotRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "PatriotRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "PatriotRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "PatriotRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "PatriotTailgateBad": {
+      "name": "Oblon %s (deteriorat)"
+    },
+    "PatriotTailgateGood": {
+      "name": "Oblon %s (intact)"
+    },
+    "PetrolBomb": {
+      "name": "Bombă cu benzină",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "PhatChips": {
+      "name": "Chipsuri Phat"
+    },
+    "Pills": {
+      "name": "Pastile",
+      "tip": "Fiecare tip de pastile are alte efecte, unele bune, altele rele, ai grijă!"
+    },
+    "PilotCap": {
+      "name": "Șapcă de pilot",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "PisschBox": {
+      "name": "Cutie Pissh",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "Pizza": {
+      "name": "Pizza",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "PizzaBox": {
+      "name": "Cutie de pizza",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "PizzaHat": {
+      "name": "Pălărie pizza",
+      "tip": "Poartă asta apăsând [F]"
+    },
+    "PizzaOnly": {
+      "name": "Pizza",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "PlantPot": {
+      "name": "Ghiveci",
+      "tip": "Pune-l jos, apoi apasă [F] la el cu semințe ca să plantezi, cu o sticlă de apă ca să uzi și cu un cuțit ca să recoltezi; apasă [F] cu mâinile goale ca să vezi cum stă planta"
+    },
+    "PlotPole": {
+      "name": "Stâlp de teren",
+      "tip": "Pune-l jos ca să marchezi în jurul lui o zonă de teren de 20 m; o rangă îl dă jos din nou"
+    },
+    "PoliceCap": {
+      "name": "Șapcă de poliție",
+      "tip": "Poartă-o apăsând [F]"
+    },
+    "PoliceFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "PoliceFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "PoliceHelm": {
+      "name": "Cască de poliție",
+      "tip": "Poartă asta apăsând [F]"
+    },
+    "PoliceHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "PoliceHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "PoliceLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "PoliceLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "PoliceLvFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "PoliceLvFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "PoliceLvHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "PoliceLvHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "PoliceLvLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "PoliceLvLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "PoliceLvRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "PoliceLvRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "PoliceLvRearLeftDoorBad": {
+      "name": "Ușă spate stânga %s (deteriorată)"
+    },
+    "PoliceLvRearLeftDoorGood": {
+      "name": "Ușă spate stânga %s (intactă)"
+    },
+    "PoliceLvRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "PoliceLvRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "PoliceLvRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "PoliceLvRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "PoliceLvTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "PoliceLvTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "PoliceRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "PoliceRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "PoliceRearLeftDoorBad": {
+      "name": "Ușă spate stânga %s (deteriorată)"
+    },
+    "PoliceRearLeftDoorGood": {
+      "name": "Ușă spate stânga %s (intactă)"
+    },
+    "PoliceRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "PoliceRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "PoliceRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "PoliceRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "PoliceTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "PoliceTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "PoolCue": {
+      "name": "Tac de biliard",
+      "tip": "Este o armă contondentă de corp la corp, utilă ca să lași jucătorii inconștienți"
+    },
+    "PowerSupply": {
+      "name": "Sursă de alimentare",
+      "tip": "Folosită la crafting"
+    },
+    "Pretzels": {
+      "name": "Covrigei"
+    },
+    "PumpShotgun": {
+      "name": "Pușcă cu alice",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "Pumpkin": {
+      "name": "Dovleac",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "PurpleMotoHelm": {
+      "name": "Cască de motocicletă mov",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "PussyMask": {
+      "name": "Mască de pisicuță",
+      "tip": "Poartă asta apăsând [F]"
+    },
+    "Radio": {
+      "name": "Radio",
+      "tip": "Acest obiect nu are încă nicio utilizare, dar o mașină de reciclare îl descompune în fier vechi"
+    },
+    "RadioBox": {
+      "name": "Amplificator mic",
+      "tip": "Acest obiect nu are încă nicio utilizare"
+    },
+    "RadioPole": {
+      "name": "Receptor",
+      "tip": "Folosit la crafting"
+    },
+    "RadioSet": {
+      "name": "Stație radio",
+      "tip": "Pune-o lângă un generator pornit sau într-o clădire cu curentul pornit. Bătaie mare și poate emite pentru toți"
+    },
+    "Rake": {
+      "name": "Greblă",
+      "tip": "Este o armă de corp la corp"
+    },
+    "RanchHat": {
+      "name": "Pălărie de fermier",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "RancherFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "RancherFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "RancherHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "RancherHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "RancherLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "RancherLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "RancherRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "RancherRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "RancherRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "RancherRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "RancherTailgateBad": {
+      "name": "Oblon %s (deteriorat)"
+    },
+    "RancherTailgateGood": {
+      "name": "Oblon %s (intact)"
+    },
+    "Ratchet": {
+      "name": "Clichet",
+      "tip": "Termină reparația motorului unui vehicul ușor stricat: stai în față și apasă [E]. Ține apăsat [E] la capota deschisă pentru un meniu: repară motorul, sau strânge și desface bateria și electromotorul. Strânge și scoate și piesele de caroserie. Dacă are capotă, deschide-o mai întâi."
+    },
+    "RawFish": {
+      "name": "Pește",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "RedApple": {
+      "name": "Măr roșu",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "RedMotoHelm": {
+      "name": "Cască de motocicletă roșie",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "RedPanel": {
+      "name": "Panou roșu",
+      "tip": "Acest obiect nu are încă nicio utilizare, dar o mașină de reciclare îl descompune în fier vechi"
+    },
+    "RefineMachine": {
+      "name": "Mașină de rafinare",
+      "tip": "Pune fier vechi înăuntru și alimentează-o cu o canistră de benzină, rafinează metalul în metal rafinat"
+    },
+    "RefinedMetal": {
+      "name": "Metal rafinat",
+      "tip": "Folosit la crafting și la construcții, cum ar fi banca de lucru, dulapul metalic și mobilierul"
+    },
+    "ReginaFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "ReginaFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "ReginaHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "ReginaHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "ReginaLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "ReginaLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "ReginaRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "ReginaRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "ReginaRearLeftDoorBad": {
+      "name": "Ușă spate stânga %s (deteriorată)"
+    },
+    "ReginaRearLeftDoorGood": {
+      "name": "Ușă spate stânga %s (intactă)"
+    },
+    "ReginaRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "ReginaRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "ReginaRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "ReginaRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "ReginaTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "ReginaTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "RemoteBomb": {
+      "name": "Bombă cu telecomandă",
+      "tip": "Acest obiect este invalid, ignoră-l"
+    },
+    "RemoteControl": {
+      "name": "Controler IR",
+      "tip": "Acest obiect nu are încă nicio utilizare, dar o mașină de reciclare îl descompune în fier vechi"
+    },
+    "RoadtrainFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "RoadtrainFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "RoadtrainHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "RoadtrainHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "RoadtrainLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "RoadtrainLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "RoadtrainRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "RoadtrainRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "RocketLauncher": {
+      "name": "RPG",
+      "tip": "Apasă [F] la o cutie de muniție de pe jos ca să-l încarci, apasă [Y] ca să-l pui la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "Rope": {
+      "name": "Frânghie"
+    },
+    "RubbishBag": {
+      "name": "Sac cu gunoaie",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "Rucksack": {
+      "name": "Rucsac de călătorie",
+      "tip": "Apasă [Y] ca să porți o geantă, apasă [N] cu mâinile goale ca s-o dai jos"
+    },
+    "RumpoFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "RumpoFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "RumpoHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "RumpoHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "RumpoLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "RumpoLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "RumpoRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "RumpoRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "RumpoRearLeftDoorBad": {
+      "name": "Ușă spate stânga %s (deteriorată)"
+    },
+    "RumpoRearLeftDoorGood": {
+      "name": "Ușă spate stânga %s (intactă)"
+    },
+    "RumpoRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "RumpoRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "RumpoRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "RumpoRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "RustyMetal": {
+      "name": "Tablă ondulată ruginită",
+      "tip": "Pune-l jos, apoi apasă [F] la el cu un ciocan și alege să-l construiești în picioare (un perete) sau culcat (o podea)"
+    },
+    "SabreFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "SabreFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "SabreHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "SabreHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "SabreLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "SabreLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "SabreRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "SabreRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "SabreRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "SabreRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "SabreTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "SabreTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "SadlerFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "SadlerFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "SadlerHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "SadlerHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "SadlerLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "SadlerLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "SadlerRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "SadlerRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "SadlerRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "SadlerRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "SadlerTailgateBad": {
+      "name": "Oblon %s (deteriorat)"
+    },
+    "SadlerTailgateGood": {
+      "name": "Oblon %s (intact)"
+    },
+    "SaltedPeanuts": {
+      "name": "Alune sărate"
+    },
+    "SandkingFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "SandkingFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "SandkingHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "SandkingHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "SandkingLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "SandkingLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "SandkingRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "SandkingRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "SandkingRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "SandkingRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "SandkingTailgateBad": {
+      "name": "Oblon %s (deteriorat)"
+    },
+    "SandkingTailgateGood": {
+      "name": "Oblon %s (intact)"
+    },
+    "Satchel": {
+      "name": "Geantă mică",
+      "tip": "Apasă [Y] ca să porți o geantă, apasă [N] cu mâinile goale ca s-o dai jos"
+    },
+    "SatellitePhone": {
+      "name": "Telefon prin satelit",
+      "tip": "Ajunge la orice radio de pe frecvența lui, de oriunde sub cerul liber. Are nevoie de un Acumulator de scule și îl descarcă repede"
+    },
+    "Sawnoff": {
+      "name": "Pușcă retezată",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "ScrapMachine": {
+      "name": "Mașină de reciclare",
+      "tip": "Pune obiecte înăuntru și alimentează-o cu o canistră de benzină, le descompune în fier vechi"
+    },
+    "ScrapMetal": {
+      "name": "Fier vechi",
+      "tip": "Rafinează-l în metal rafinat într-o mașină de rafinare"
+    },
+    "Screwdriver": {
+      "name": "Șurubelniță",
+      "tip": "Repară motorul unui vehicul stricat: stai în față și apasă scurt [E]. Dacă are capotă, deschide-o mai întâi."
+    },
+    "SeedBag": {
+      "name": "Semințe",
+      "tip": "Folosește-l cu un ghiveci ca să plantezi semințe, folosește apă ca să hrănești planta, poți obține mâncare și altele!"
+    },
+    "SemiAutoRifle": {
+      "name": "Pușcă",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "SentinelFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "SentinelFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "SentinelHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "SentinelHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "SentinelLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "SentinelLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "SentinelRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "SentinelRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "SentinelRearLeftDoorBad": {
+      "name": "Ușă spate stânga %s (deteriorată)"
+    },
+    "SentinelRearLeftDoorGood": {
+      "name": "Ușă spate stânga %s (intactă)"
+    },
+    "SentinelRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "SentinelRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "SentinelRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "SentinelRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "SentinelTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "SentinelTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "SheriffHat": {
+      "name": "Pălărie de șerif",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "Shield": {
+      "name": "Scut",
+      "tip": "Te protejează de gloanțe când e îndreptat spre trăgător"
+    },
+    "ShipDoor": {
+      "name": "Ușă de navă",
+      "tip": "Pune-l jos, apoi apasă [F] la el cu un ciocan și alege să-l construiești în picioare (un perete) sau culcat (o podea)"
+    },
+    "ShippingBox": {
+      "name": "Cutie de expediere",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "Sign": {
+      "name": "Panou",
+      "tip": "Aruncă-l pe jos, apoi apasă [F] la el ca să scrii pe el"
+    },
+    "SignShot": {
+      "name": "Panou",
+      "tip": "Folosește-l ca să sperii oamenii (nu se salvează peste restartări)"
+    },
+    "Sledgehammer": {
+      "name": "Baros",
+      "tip": "Merge bine când e aruncat spre fața cuiva"
+    },
+    "SmallBox": {
+      "name": "Cutie mică",
+      "tip": "Depozitează obiecte în ea ca să le salvezi peste restartări"
+    },
+    "SmallCrate": {
+      "name": "Ladă mică",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "SmallPanel": {
+      "name": "Panou metalic mic",
+      "tip": "Pune-l jos, apoi apasă [F] la el cu un ciocan și alege să-l construiești în picioare (un perete) sau culcat (o podea)"
+    },
+    "SmallTable": {
+      "name": "Masă mică",
+      "tip": "Mobilier: apasă [F] cu un obiect în mână ca să-l pui deasupra și cu mâinile goale ca să-l iei înapoi"
+    },
+    "SnackMachine": {
+      "name": "Automat de gustări"
+    },
+    "SniperRifle": {
+      "name": "Pușcă cu lunetă",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "Spade": {
+      "name": "Cazma",
+      "tip": "Este o armă contondentă de corp la corp, utilă ca să lași jucătorii inconștienți"
+    },
+    "Spanner": {
+      "name": "Cheie fixă",
+      "tip": "Repară motorul unui vehicul foarte stricat: stai în față și apasă [E]. Dacă are capotă, deschide-o mai întâi."
+    },
+    "Spas12": {
+      "name": "Spas 12",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "Spatula": {
+      "name": "Spatulă",
+      "tip": "Pocnește pe cineva cu asta azi!"
+    },
+    "SpecialArmour": {
+      "name": "Armură specială"
+    },
+    "SprayPaint": {
+      "name": "Vopsea spray",
+      "tip": "Folosește-o ca să orbești temporar jucătorii"
+    },
+    "StarterMotor": {
+      "name": "Electromotor",
+      "tip": "Un electromotor: apasă scurt [E] la capota deschisă a unui vehicul ca să-l montezi, apoi strânge-l cu un clichet cu motorul oprit"
+    },
+    "Steak": {
+      "name": "Friptură",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "StorageUnit": {
+      "name": "Unitate de stocare",
+      "tip": "Folosit la crafting"
+    },
+    "StrawHat": {
+      "name": "Pălărie de paie",
+      "tip": "Poartă asta apăsând [F]"
+    },
+    "StunGun": {
+      "name": "Pistol cu electroșocuri",
+      "tip": "Încarcă-l apăsând [F] la un acumulator de scule de pe jos, apoi atacă jucătorii cu el ca să-i imobilizezi pentru 1 minut"
+    },
+    "Suitcase": {
+      "name": "Valiză",
+      "tip": "Depozitează obiecte în ea, se salvează după restartări"
+    },
+    "SultanFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "SultanFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "SultanHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "SultanHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "SultanLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "SultanLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "SultanRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "SultanRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "SultanRearLeftDoorBad": {
+      "name": "Ușă spate stânga %s (deteriorată)"
+    },
+    "SultanRearLeftDoorGood": {
+      "name": "Ușă spate stânga %s (intactă)"
+    },
+    "SultanRearRightDoorBad": {
+      "name": "Ușă spate dreapta %s (deteriorată)"
+    },
+    "SultanRearRightDoorGood": {
+      "name": "Ușă spate dreapta %s (intactă)"
+    },
+    "SultanRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "SultanRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "SultanTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "SultanTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "SwatHelmet": {
+      "name": "Cască SWAT",
+      "tip": "Poartă asta apăsând [F]"
+    },
+    "Sword": {
+      "name": "Sabie",
+      "tip": "Este o armă ascuțită de corp la corp, eficientă ca să provoace sângerări grave"
+    },
+    "Table": {
+      "name": "Masă",
+      "tip": "Mobilier: apasă [F] cu un obiect în mână ca să-l pui deasupra și cu mâinile goale ca să-l iei înapoi"
+    },
+    "Taco": {
+      "name": "Taco",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "TallFrame": {
+      "name": "Cadru metalic",
+      "tip": "Acest obiect nu are încă nicio utilizare, dar o mașină de reciclare îl descompune în fier vechi"
+    },
+    "TampaFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "TampaFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "TampaHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "TampaHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "TampaLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "TampaLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "TampaRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "TampaRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "TampaRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "TampaRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "TampaTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "TampaTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "Teargas": {
+      "name": "Gaz lacrimogen",
+      "tip": "Inutil ca armă, dar util ca diversiune sau semnal"
+    },
+    "Tec9": {
+      "name": "Tec 9",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "TentPack": {
+      "name": "Cort împachetat",
+      "tip": "Folosește un ciocan cu asta ca să construiești un cort"
+    },
+    "ThermalVision": {
+      "name": "Vedere termică",
+      "tip": "Poartă-i cu [F], pornește-i și oprește-i cu [J]: arată căldura corpului zi și noapte, merg cu un Acumulator de scule"
+    },
+    "Timer": {
+      "name": "Temporizator",
+      "tip": "Folosit la crafting"
+    },
+    "TntPhoneBomb": {
+      "name": "TNT cu declanșare telefonică",
+      "tip": "Combină-l cu un telefon mobil din inventar ca să le sincronizezi, apasă [F] ca să-l plasezi, apoi apasă [F] cu telefonul în mână ca să-l detonezi"
+    },
+    "TntProxMine": {
+      "name": "TNT de proximitate",
+      "tip": "Apasă [F] ca să-l armezi pe jos; după 5 secunde explodează când se apropie cineva la mai puțin de 6 m"
+    },
+    "TntTimebomb": {
+      "name": "TNT cu temporizator",
+      "tip": "Un exploziv cu detonare temporizată la 5 secunde, apasă [F] ca să-l armezi"
+    },
+    "TntTripMine": {
+      "name": "TNT cu fir declanșator",
+      "tip": "Apasă [F] ca să-l armezi pe jos; explodează când cineva încearcă să-l ridice"
+    },
+    "Tomato": {
+      "name": "Roșie",
+      "tip": "Roșie zemoasă!"
+    },
+    "ToolBattery": {
+      "name": "Acumulator de scule",
+      "tip": "Alimentează flexul din buzunare sau din geantă și încarcă un pistol cu electroșocuri: apasă [F] la el pe jos cu pistolul cu electroșocuri în mână"
+    },
+    "ToolBox": {
+      "name": "Cutie de scule",
+      "tip": "Apasă [F] ca să deschizi asta și să depozitezi obiecte în ea"
+    },
+    "TopHat": {
+      "name": "Joben",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "Torso": {
+      "name": "Tors",
+      "tip": "Tors uman gustos... proprietarul inițial s-ar putea să nu fie încântat"
+    },
+    "TowBar": {
+      "name": "Cârlig de remorcare"
+    },
+    "TrashBag": {
+      "name": "Sac menajer",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "TruckCap": {
+      "name": "Șapcă de camionagiu",
+      "tip": "Poartă-o apăsând [F]"
+    },
+    "VehicleWeapon": {
+      "tip": "Acest obiect este invalid, ignoră-l"
+    },
+    "WASR3Rifle": {
+      "name": "WASR-3",
+      "tip": "Apasă [R] ca să reîncarci, apasă [Y] ca să pui arma la centură și ține apăsat [N] ca să scoți muniția"
+    },
+    "WalkingCane": {
+      "name": "Baston",
+      "tip": "Este o armă contondentă de corp la corp, utilă ca să lași jucătorii inconștienți"
+    },
+    "WaltonFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "WaltonFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "WaltonHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "WaltonHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "WaltonLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "WaltonLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "WaltonRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "WaltonRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "WaltonRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "WaltonRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "WaltonTailgateBad": {
+      "name": "Oblon %s (deteriorat)"
+    },
+    "WaltonTailgateGood": {
+      "name": "Oblon %s (intact)"
+    },
+    "WaterMachine": {
+      "name": "Purificator de apă",
+      "tip": "Pune înăuntru sticle de apă cu apă de mare și alimentează-o cu o canistră de benzină, purifică apa"
+    },
+    "WeaponCrate": {
+      "name": "Ladă de arme",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "WeddingCake": {
+      "name": "Tort de nuntă",
+      "tip": "Mănâncă asta pentru valoarea nutritivă"
+    },
+    "Welder": {
+      "name": "Aparat de sudură",
+      "tip": "Pune-l jos și apasă scurt [F] ca să-i iei arzătorul, cu o butelie de gaz sau un tub de gaz conectat la el și un generator alimentat în rază de 8 m; [F] cu arzătorul sudează o apărare atașată pe Airstream-ul remorcabil"
+    },
+    "Wheel": {
+      "name": "Roată",
+      "tip": "Pune-o jos lângă butucul gol al unui vehicul, apoi apasă scurt [F] acolo cu o cheie de roți ca s-o montezi"
+    },
+    "WheelAlloy": {
+      "name": "Roată cu jantă de aliaj"
+    },
+    "WheelAlloyFlat": {
+      "name": "Roată cu jantă de aliaj (dezumflată)"
+    },
+    "WheelClassic": {
+      "name": "Roată clasică"
+    },
+    "WheelClassicFlat": {
+      "name": "Roată clasică (dezumflată)"
+    },
+    "WheelHeavy": {
+      "name": "Roată de utilaj greu"
+    },
+    "WheelHeavyFlat": {
+      "name": "Roată de utilaj greu (dezumflată)"
+    },
+    "WheelKart": {
+      "name": "Roată de kart"
+    },
+    "WheelKartFlat": {
+      "name": "Roată de kart (dezumflată)"
+    },
+    "WheelLighttruck": {
+      "name": "Roată de camionetă"
+    },
+    "WheelLighttruckFlat": {
+      "name": "Roată de camionetă (dezumflată)"
+    },
+    "WheelLightvan": {
+      "name": "Roată de dubă ușoară"
+    },
+    "WheelLightvanFlat": {
+      "name": "Roată de dubă ușoară (dezumflată)"
+    },
+    "WheelLock": {
+      "name": "Lacăt cu lanț",
+      "tip": "Apasă scurt [F] în partea șoferului la o bicicletă sau alt vehicul fără uși ca să-l încui; cheia lacătului îl deschide"
+    },
+    "WheelMonster": {
+      "name": "Roată de monster truck"
+    },
+    "WheelMonsterFlat": {
+      "name": "Roată de monster truck (dezumflată)"
+    },
+    "WheelOffroad": {
+      "name": "Roată de off-road"
+    },
+    "WheelOffroadFlat": {
+      "name": "Roată de off-road (dezumflată)"
+    },
+    "WheelRacing": {
+      "name": "Roată de curse"
+    },
+    "WheelRacingFlat": {
+      "name": "Roată de curse (dezumflată)"
+    },
+    "WheelRim": {
+      "name": "Roată cu jantă de oțel"
+    },
+    "WheelRimFlat": {
+      "name": "Roată cu jantă de oțel (dezumflată)"
+    },
+    "WheelSaloon": {
+      "name": "Roată de sedan"
+    },
+    "WheelSaloonFlat": {
+      "name": "Roată de sedan (dezumflată)"
+    },
+    "WheelSmallcar": {
+      "name": "Roată de mașină mică"
+    },
+    "WheelSmallcarFlat": {
+      "name": "Roată de mașină mică (dezumflată)"
+    },
+    "WheelSport": {
+      "name": "Roată sport"
+    },
+    "WheelSportFlat": {
+      "name": "Roată sport (dezumflată)"
+    },
+    "WheelTractor": {
+      "name": "Roată de tractor"
+    },
+    "WheelTractorFlat": {
+      "name": "Roată de tractor (dezumflată)"
+    },
+    "WheelTruck": {
+      "name": "Roată de camion"
+    },
+    "WheelTruckFlat": {
+      "name": "Roată de camion (dezumflată)"
+    },
+    "Whisky": {
+      "name": "Whisky",
+      "tip": "Ține apăsat [F] ca să bei din asta"
+    },
+    "WhiteMotoHelm": {
+      "name": "Cască de motocicletă albă",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "Wine1": {
+      "name": "Vin",
+      "tip": "Ține apăsat [F] ca să bei din asta"
+    },
+    "Wine2": {
+      "name": "Vin",
+      "tip": "Ține apăsat [F] ca să bei din asta"
+    },
+    "Wine3": {
+      "name": "Vin",
+      "tip": "Ține apăsat [F] ca să bei din asta"
+    },
+    "WitchesHat": {
+      "name": "Pălărie de vrăjitoare",
+      "tip": "Poartă asta apăsând [F]"
+    },
+    "WoodLog": {
+      "name": "Buștean",
+      "tip": "Găsește trei de acestea, pune-le într-un morman și folosește o brichetă pe ele ca să faci un foc! Taie copaci cu o drujbă ca să obții mai multe"
+    },
+    "WoodPanel": {
+      "name": "Rampă de lemn",
+      "tip": "Pune-l jos, apoi apasă [F] la el cu un ciocan și alege să-l construiești în picioare (un perete) sau culcat (o podea)"
+    },
+    "WoodenCrate": {
+      "name": "Ladă de lemn",
+      "tip": "Depozitează obiecte în el, se salvează după restartări"
+    },
+    "Workbench": {
+      "name": "Bancă de lucru",
+      "tip": "Pune înăuntru piesele pentru crafting, apoi apasă [F] la ea cu o șurubelniță sau un ciocan ca să le combini; apasă [F] cu mâinile goale ca s-o deschizi"
+    },
+    "WrappedMeat": {
+      "name": "Carne ambalată",
+      "tip": "Gătește și mănâncă asta pentru valoarea nutritivă"
+    },
+    "Wrench": {
+      "name": "Cheie de roți",
+      "tip": "Scoate sau montează o roată: stai lângă roată și apasă scurt [F], apoi ocupă-te de fiecare piuliță. Ca să montezi o roată, pune-o mai întâi jos lângă butucul gol"
+    },
+    "XmasHat": {
+      "name": "Căciulă de Crăciun",
+      "tip": "Poartă-l apăsând [F]"
+    },
+    "YankeeFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "YankeeFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "YankeeHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "YankeeHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "YankeeLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "YankeeLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "YankeeRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "YankeeRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "YankeeRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "YankeeRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "YankeeTrunkBad": {
+      "name": "Capotă portbagaj %s (deteriorată)"
+    },
+    "YankeeTrunkGood": {
+      "name": "Capotă portbagaj %s (intactă)"
+    },
+    "YosemiteFrontBumperBad": {
+      "name": "Bară față %s (deteriorată)"
+    },
+    "YosemiteFrontBumperGood": {
+      "name": "Bară față %s (intactă)"
+    },
+    "YosemiteHoodBad": {
+      "name": "Capotă %s (deteriorată)"
+    },
+    "YosemiteHoodGood": {
+      "name": "Capotă %s (intactă)"
+    },
+    "YosemiteLeftDoorBad": {
+      "name": "Ușă stânga %s (deteriorată)"
+    },
+    "YosemiteLeftDoorGood": {
+      "name": "Ușă stânga %s (intactă)"
+    },
+    "YosemiteRearBumperBad": {
+      "name": "Bară spate %s (deteriorată)"
+    },
+    "YosemiteRearBumperGood": {
+      "name": "Bară spate %s (intactă)"
+    },
+    "YosemiteRightDoorBad": {
+      "name": "Ușă dreapta %s (deteriorată)"
+    },
+    "YosemiteRightDoorGood": {
+      "name": "Ușă dreapta %s (intactă)"
+    },
+    "YosemiteTailgateBad": {
+      "name": "Oblon %s (deteriorat)"
+    },
+    "YosemiteTailgateGood": {
+      "name": "Oblon %s (intact)"
+    },
+    "ZebraBar": {
+      "name": "Baton Zebra"
+    },
+    "ZorroMask": {
+      "name": "Mască Zorro",
+      "tip": "Poartă-o apăsând [F] și prefă-te că ești Zorro"
+    }
+  },
+  "items": {
+    "ammo": {
+      "unloaded": "Descărcat"
+    },
+    "bbq": {
+      "alreadyLit": "Este deja aprins",
+      "busy": "Se gătește deja ceva",
+      "cooking": "Încă se gătește",
+      "foodAdded": "Mâncare adăugată",
+      "foodAddedFire": "Mâncare adăugată\nTimp de gătire: 1 minut",
+      "foodCooked": "Mâncarea e deja gătită",
+      "grillFull": "Grătarul este plin",
+      "lit": "Grătar aprins\nTimp de gătire: 30 de secunde",
+      "needsFuel": "Are nevoie de combustibil dintr-o canistră de benzină",
+      "petrolAdded": "1 L de benzină adăugat\n10 utilizări ale grătarului",
+      "petrolEmpty": "Canistra de benzină e goală"
+    },
+    "body": {
+      "alreadyHarvested": "Din cadavru au fost deja recoltate părțile comestibile (gustoase)",
+      "armLeft": "Braț S",
+      "armRight": "Braț D",
+      "decomposed": "Cadavrul s-a descompus prea mult ca să fie recoltat",
+      "groin": "Vintre",
+      "head": "Cap",
+      "legLeft": "Pic. S",
+      "legRight": "Pic. D",
+      "torso": "Tors"
+    },
+    "box": {
+      "dragHint": "Trage ca să muți. Dublu clic pentru prima acțiune. Clic dreapta pentru toate.",
+      "empty": "Nimic aici",
+      "freeOfRoom": "Liber: {free} din {room}",
+      "full": "{title}: nu mai e loc",
+      "ground": "Pe jos",
+      "needsSpace": "Necesar: {size}, liber doar {free}",
+      "noDrop": "Aici nu se poate pune nimic"
+    },
+    "combo": {
+      "dialHelp": "Stânga/Dreapta: rotiță   Sus/Jos sau 0-9: rotește   S: amestecă",
+      "openHelp": "Spațiu: apasă toarta în jos   R: salvează aceste cifre drept cod   Esc: gata",
+      "savedCode": "Combinație salvată: %s",
+      "shutHelp": "Spațiu: apasă toarta (se deschide la codul corect)   Esc: gata"
+    },
+    "container": {
+      "bagSealed": "Lasă sacul jos ca să-l rupi",
+      "lockerFront": "Deschide dulapul din față, cu ușa spre tine",
+      "notEmpty": "Containerul nu este gol"
+    },
+    "craft": {
+      "crafted": "Creat",
+      "deconstructed": "Demontat",
+      "needTool": "Lipsește unealta necesară",
+      "noRecipe": "Aceste obiecte nu pot fi combinate"
+    },
+    "defence": {
+      "adjustOwnerOnly": "Doar cine a construit-o o poate ajusta",
+      "advancedKeypadInstalled": "Tastatură cu cod avansată instalată pe apărare",
+      "built": "Apărare construită",
+      "changed": "Apărarea s-a schimbat în timp ce lucrai la ea. Încearcă din nou.",
+      "codeZeroHint": "Dacă lași codul la 0, codul poate fi setat din nou.",
+      "flatFromBelow": "Nu poți elimina o apărare întinsă la orizontală de dedesubt",
+      "keypadInstalled": "Tastatură cu cod instalată pe apărare",
+      "motorFirst": "Trebuie să instalezi un motor înainte de tastatura cu cod!",
+      "motorInstalled": "Motor instalat pe apărare",
+      "motorNotAllowed": "Nu poți instala un motor pe acest tip de apărare",
+      "moving": "Apărarea se mută, dă-te înapoi.",
+      "noDropSpace": "Nu e spațiu liber în apropiere. Fă loc înainte să scoți această apărare.",
+      "onlyFromInside": "Poți elimina o apărare doar din interior",
+      "removed": "Apărare eliminată",
+      "roofFromBelow": "Deschide sau închide acoperișul de dedesubt",
+      "roofOwnerOnly": "Doar cine a construit acest cadru îi poate deschide sau închide acoperișul",
+      "standBehind": "Stai chiar în spatele apărării ca s-o elimini"
+    },
+    "door": {
+      "closed": "Închis",
+      "lockupOpen": "Deblocat: ușa boxei te lasă acum să intri",
+      "opened": "Deschis"
+    },
+    "drug": {
+      "lsd": "LSD"
+    },
+    "fish": {
+      "casting": "Pescuit...\nApasă [F] pentru a anula",
+      "lineTugging": "Firul trage...",
+      "needCloser": "Trebuie să fii mai aproape de apă",
+      "unlucky": "Ghinion!"
+    },
+    "floodlight": {
+      "noPower": "Fără curent: montează un Acumulator de scule sau pornește un generator alimentat la maximum 8 metri",
+      "off": "Proiector stins",
+      "onBattery": "Proiector aprins: acumulator %d%%",
+      "onGenerator": "Proiector aprins: merge de la generator"
+    },
+    "furniture": {
+      "extraSlots": "Ai nevoie de %d locuri în plus"
+    },
+    "gear": {
+      "batteryChanged": "Baterie schimbată: cea veche e în mâna ta",
+      "filterFitted": "Filtru nou montat",
+      "filterNeedsMask": "Poartă un respirator sau o mască de gaze ca să montezi un filtru",
+      "filterSpent": "Filtrul măștii tale s-a epuizat",
+      "fuelNotPetrol": "Canistra nu conține benzină",
+      "fuelPoured": "Combustibil turnat în sticlă",
+      "gogglesFlat": "Bateria ochelarilor e descărcată: folosește un Acumulator de scule din mână ca s-o schimbi",
+      "gogglesNoGain": "Bateria din ochelari e la fel de încărcată ca aceasta",
+      "maskUsedUp": "Masca ta s-a uzat și se destramă",
+      "outOfCharge": "Fără încărcare",
+      "stunGunCharged": "Pistol cu electroșocuri încărcat"
+    },
+    "generator": {
+      "fuel": "Combustibil generator: %.2f / %.1f L",
+      "noFuel": "Generatorul nu are combustibil",
+      "none": "Niciun generator la mai puțin de 15 metri de priză",
+      "pluggedDistance": "Prelungitor conectat la rețea: generator la %d metri",
+      "started": "Generator pornit: %.2f L în rezervor",
+      "stopToRefuel": "Oprește generatorul înainte să-l alimentezi",
+      "stopped": "Generator oprit",
+      "unplugged": "Prelungitor deconectat"
+    },
+    "inventory": {
+      "bleed": "Sângerare: %.2f",
+      "cannotPickUp": "Nu se poate ridica",
+      "carBattery": "Baterie auto: %d%%",
+      "combine": "Combină",
+      "distance": "Distanță: %.3f",
+      "empty": "Gol",
+      "emptySlot": "<Gol>",
+      "equip": "Echipează",
+      "foodInfect": "Infecție alim.",
+      "grindingPasses": "Polizare: %s din %s treceri tăiate",
+      "handNotEmpty": "Mâna trebuie să fie liberă pentru asta",
+      "healthStatus": "Stare de sănătate",
+      "hunger": "Foame: %d%%",
+      "moveTo": "Mută în %s",
+      "moveToPockets": "Mută în buzunare",
+      "myPockets": "Buzunarele mele",
+      "noDropSpace": "Nu este loc liber pentru a pune acest obiect.",
+      "notWornThere": "Nu se poartă acolo",
+      "pickUpContainer": "Ridică containerul",
+      "pickedUp": "Ridicat",
+      "pocketsCount": "Buzunare (%d/%d)",
+      "poison": "Otravă: %d%%",
+      "radioSettings": "Setări radio",
+      "rename": "Redenumește",
+      "storeIn": "Pune în %s",
+      "storeInPockets": "Pune în buzunare",
+      "thirst": "Sete: %d%%",
+      "transferredRounds": "Ai transferat %d cartușe",
+      "turnOff": "Oprește",
+      "turnOn": "Pornește",
+      "unconscious": "%.1f%% inconștient",
+      "wallBlocked": "Blocat de un perete. Ocolește ca să ajungi la obiect.",
+      "woundInfect": "Infecție rană"
+    },
+    "key": {
+      "bike": "Cheie de motocicletă",
+      "boat": "Cheie de barcă",
+      "car": "Cheie de mașină",
+      "helicopter": "Cheie de elicopter",
+      "padlock": "Cheie de lacăt",
+      "plane": "Cheie de avion",
+      "trailer": "Cheie de remorcă",
+      "truck": "Cheie de camion"
+    },
+    "keypad": {
+      "accessGranted": "Acces permis",
+      "alreadyInstalled": "Tastatura cu cod este deja instalată",
+      "hacked": "Tastatură cu cod spartă",
+      "installed": "Tastatură cu cod instalată",
+      "wrongPasscode": "Cod greșit"
+    },
+    "label": {
+      "batteryFlat": "baterie descărcată",
+      "blank": "Goală",
+      "charged": "Încărcat",
+      "cooked": "Gătit",
+      "filter": "filtru",
+      "filterSpent": "filtru epuizat",
+      "keyed": "Cu cheie",
+      "uncharged": "Neîncărcat",
+      "uncooked": "Crud",
+      "unlocked": "Descuiat"
+    },
+    "light": {
+      "noBattery": "%s (fără acumulator)",
+      "switchOff": "Stinge",
+      "switchOn": "Aprinde",
+      "takeBattery": "Scoate acumulatorul",
+      "withBattery": "%s (acumulator %d%%)"
+    },
+    "lock": {
+      "alreadyHasLock": "Vehiculul are deja o încuietoare",
+      "broken": "Încuietoare spartă",
+      "cannotReach": "Nu poți ajunge la încuietoare de aici",
+      "chainLocked": "Încuiat cu lacătul cu lanț.",
+      "chainMade": "Lacăt cu lanț făcut. Combinația lui este %s: noteaz-o.",
+      "chainNeedsNoDoors": "Un lacăt cu lanț se potrivește doar unui vehicul fără uși, folosește o trusă de lăcătuș",
+      "chainNoKey": "Lacătul cu lanț nu are cheie.",
+      "chainNoRekey": "Lacătul e încuiat pe lanț și nu i se mai poate tăia o cheie nouă.",
+      "codeSet": "Cod setat.",
+      "combinationLocked": "Încuiat. Combinația ta este %s. Ține-o minte: nimic altceva nu-l deschide.",
+      "containerLocked": "E încuiat. Îl deschide o trusă de șperacle, sau o rangă forțează belciugul",
+      "containerLockedHard": "E încuiat, și prea bine pentru o rangă. E nevoie de o trusă de șperacle",
+      "containerUnlocked": "Încuietoarea a cedat. Deschide-l",
+      "customLock": "Vehiculul are o încuietoare personalizată, ai nevoie de o cheie ca să-l deschizi",
+      "doorArmoured": "Ușa este blindată: nu se poate ajunge la încuietoare",
+      "doorLocked": "Ușa este încuiată",
+      "forcedDone": "Încuietoare forțată. Nu se va mai încuia niciodată",
+      "forcedNoLock": "Această încuietoare a fost forțată. Nu se mai încuie",
+      "gloveboxSmall": "În torpedou încap doar obiecte mici",
+      "hotwired": "Pornit prin fire. De acum, răsucește firele ca să pornești motorul",
+      "ignitionCutting": "Se taie o cheie pentru butucul contactului...",
+      "ignitionForcedDone": "Contact forțat. Acum o pornește orice Șurubelniță, iar o cheie niciodată",
+      "ignitionForcedNeedScrew": "Contactul a fost forțat: acum îl rotește doar o Șurubelniță",
+      "ignitionFused": "S-a ars o siguranță în acest mănunchi de fire. Mai așteaptă câteva minute",
+      "ignitionNeedCover": "Ai nevoie de o Șurubelniță în mână ca să desprinzi capacul coloanei de direcție",
+      "ignitionNoKey": "Nu ai cheie. Cu o trusă de șperacle sau o Șurubelniță în mână, ține apăsată tasta motorului ca să lucrezi la contact",
+      "ignitionRestored": "Cablajul e refăcut ca înainte. Cheia merge din nou",
+      "ignitionSpark": "Firele scânteiază. Răsucește-le din nou",
+      "keyCrafted": "Cheie creată",
+      "keyCutHotwired": "Cheie tăiată. Nu va porni motorul până nu refaci cablajul",
+      "keyNoFit": "Cheia asta nu se potrivește la această încuietoare",
+      "keyNotCut": "Cheia asta nu se potrivește la nicio încuietoare",
+      "keypadNeedsKit": "O tastatură cedează doar în fața unei Truse electronice de șperacle",
+      "lockpickOrForce": "Vehiculul este încuiat. Deschide încuietoarea cu șperaclul sau forțeaz-o cu o Șurubelniță",
+      "nameKeyPrompt": "Dă un nume acestei chei (lasă gol ca să-l ștergi):",
+      "noDoors": "Vehiculul nu are uși de încuiat",
+      "noGlovebox": "Vehiculul acesta nu are torpedou",
+      "noLock": "Vehiculul nu are încuietoare",
+      "noTrunk": "Vehiculul acesta nu are portbagaj",
+      "openPadlockFirst": "Deschide întâi lacătul: toarta lui trece prin lanț.",
+      "padlockNoKey": "Lacătul acesta nu are cheie. Folosește întâi o trusă de lăcătuș pe el.",
+      "pickBusy": "Cineva lucrează deja la această încuietoare",
+      "pickCharged": "Trusa electronică de șperacle e încărcată",
+      "pickFlat": "Trusa electronică de șperacle este descărcată: apasă [F] lângă un acumulator de scule cu ea în mână",
+      "pickFull": "Trusa electronică de șperacle e deja încărcată complet",
+      "renameKey": "Redenumește cheia",
+      "screwdriverNothing": "Aici nu este nimic pe care o Șurubelniță să-l poată roti",
+      "screwdriverSpent": "Vârful Șurubelniței s-a răsucit și s-a rupt",
+      "trunkForcedDone": "Încuietoarea portbagajului a fost forțată. Portbagajul nu se va mai încuia niciodată",
+      "trunkLocked": "Portbagajul este încuiat",
+      "trunkShut": "Deschide mai întâi portbagajul",
+      "vehicleLocked": "Vehicul încuiat",
+      "vehicleUnlocked": "Vehicul descuiat"
+    },
+    "machine": {
+      "cookTime": "Timp de gătire: %s",
+      "noItems": "Nu există obiecte înăuntru.",
+      "notEnoughFuel": "Combustibil insuficient. Mașina cere %.1f pentru fiecare obiect.",
+      "onlyAccepts": "Mașina asta acceptă doar %s",
+      "processing": "Mașina procesează în acest moment\nMai rămân %s",
+      "refineHelpStart": "Apasă „Pornește” ca să activezi mașina și să rafinezi fierul vechi.\nFiecare bucată de fier vechi devine metal rafinat.\n\nCantitate de combustibil: %.1f",
+      "refineTitle": "Mașină de rafinare",
+      "scrapHelpStart": "Apasă „Pornește” ca să activezi mașina și să transformi anumite tipuri de obiecte în fier vechi.\nObiectele care nu pot deveni fier vechi vor fi distruse.\n\nCantitate de combustibil: %.1f",
+      "scrapMetal": "Fier vechi",
+      "scrapTitle": "Mașină de reciclare",
+      "seaWaterBottle": "Sticlă de apă (apă de mare)",
+      "start": "Pornește",
+      "timeFormat": "%d minute %d secunde",
+      "title": "Mașină",
+      "waterHelpStart": "Apasă „Pornește” ca să activezi mașina și să purifici apa de mare.\nFiecare sticlă de apă de mare devine o sticlă de apă.\n\nCantitate de combustibil: %.1f",
+      "waterTitle": "Purificator de apă"
+    },
+    "menu": {
+      "putAway": "Pune la loc",
+      "takeOff": "Scoate"
+    },
+    "note": {
+      "tear": "Rupe",
+      "title": "Notiță",
+      "writePrompt": "Scrie un mesaj pe notiță:"
+    },
+    "outfit": {
+      "aztecas": "Aztecas",
+      "ballas": "Ballas",
+      "biker": "Motociclist",
+      "business": "Om de afaceri",
+      "civilian": "Civil",
+      "cop": "Polițist",
+      "country": "Fermier",
+      "criminal": "Infractor",
+      "daNang": "Da Nang",
+      "femaleLabel": "%s (femeie)",
+      "firefighter": "Pompier",
+      "groveStreet": "Grove Street",
+      "indian": "Indian",
+      "mafia": "Mafia",
+      "maleLabel": "%s (bărbat)",
+      "mechanic": "Mecanic",
+      "medic": "Paramedic",
+      "military": "Militar",
+      "morganFreeman": "Morgan Freeman",
+      "rifa": "Rifa",
+      "southclaws": "Southclaws",
+      "swat": "S.W.A.T.",
+      "triad": "Triadă",
+      "vagos": "Vagos"
+    },
+    "phone": {
+      "locatorSynced": "Localizator sincronizat, acum poți localiza telefonul.",
+      "traceFailed": "Telefonul mobil nu poate fi localizat"
+    },
+    "plant": {
+      "bottleEmpty": "Sticla este goală",
+      "bottleNoWater": "Sticla nu conține apă",
+      "harvested": "Plantă recoltată",
+      "invalidSeed": "Tip de semințe invalid.",
+      "no": "nu",
+      "noActivePlant": "Ghiveciul nu conține o plantă activă.",
+      "notGrown": "Planta nu a crescut încă complet.",
+      "potTitle": "Ghiveci",
+      "seedsAdded": "Semințe adăugate în ghiveci",
+      "status": "Activ: %s\nTip de semințe: %s\nApă: %d\nCreștere: %d/%d",
+      "waterAdded": "1 apă adăugată în ghiveci",
+      "yes": "da"
+    },
+    "plot": {
+      "entering": "Intri pe un teritoriu revendicat",
+      "leaving": "Părăsești teritoriul revendicat"
+    },
+    "power": {
+      "offLabel": "%s (oprit, %.2f L)",
+      "plugCord": "Conectează prelungitorul la priza tabloului",
+      "runningLabel": "%s (pornit, %.2f L)",
+      "unplugCord": "Deconectează prelungitorul"
+    },
+    "progress": {
+      "beingTreated": "Ești tratat",
+      "changingClothes": "Se schimbă hainele",
+      "forcingHasp": "Se forțează belciugul",
+      "handcuffing": "Încătușezi",
+      "harvesting": "Recoltezi",
+      "pickingLock": "Se deschide încuietoarea",
+      "refuelling": "Realimentare...",
+      "removingHandcuffs": "Scoți cătușele",
+      "treating": "Se tratează"
+    },
+    "recipe": {
+      "chainsaw": "Ține apăsat [F] lângă un copac cu o drujbă alimentată până când cade; buștenii rămân în jurul trunchiului. Alimentează drujba la o canistră de benzină de pe jos. Un copac tăiat crește la loc după trei săptămâni.",
+      "cooker": "Pune mâncare negătită pe focul aprins. Se gătește în %s secunde.",
+      "fishing": "Aruncă în apă. Așteaptă %s–%s secunde înainte de modificatorii de abilitate, apoi trage. Captura nu e garantată.",
+      "grill": "Două locuri pe grătar. Alimentează cu %s L de benzină pentru %s gătiri.",
+      "knifeMeat": "Folosește un cuțit pe un tors timp de 3 secunde ca să obții carne crudă. Fiecare tors poate fi tranșat o singură dată pe zi.",
+      "machinePetrol": "Încarcă mașina, alimenteaz-o cu benzină, apoi alege Start. Consumă %s combustibil pe obiect introdus; durează %s secunde pe obiect plus până la %s secunde.",
+      "molotov": "Folosește o canistră de benzină pe cocteilul Molotov gol; consumă %s L de benzină.",
+      "plant": "Pune semințe din această cultură într-un ghiveci, ud-o și recoltează planta matură cu un cuțit. Creștere: %s etape a câte %s secunde.",
+      "scrapMetal": "Fiecare bucată de fier vechi produce un metal rafinat.",
+      "scrapValue": "Valoare la reciclare: %s. Producția pe tură este limitată la %s obiecte.",
+      "seaWater": "Necesită o sticlă cu apă de mare; produce apă purificată în aceeași cantitate."
+    },
+    "sign": {
+      "body": "Introdu textul de afișat mai jos\nDacă tastezi „\\”, începi un rând nou.",
+      "title": "Panou"
+    },
+    "slot": {
+      "back": "SPATE",
+      "eyes": "OCHI",
+      "face": "FAȚĂ",
+      "hand": "MÂNĂ",
+      "head": "CAP",
+      "holster": "TOC",
+      "torso": "TORS"
+    },
+    "toast": {
+      "ammoMixTin": "Nu poți amesteca două tipuri de muniție în aceeași cutie",
+      "ammoTypeMismatch": "Tipul de muniție nu se potrivește cu cel din armă",
+      "ate": "Ai mâncat",
+      "bagParachuteWorn": "Nu poți purta o geantă cât porți o parașută",
+      "bagSlotUsed": "Porți deja o geantă",
+      "bagWorn": "Ți-ai pus geanta",
+      "calibreMismatch": "Calibrul nu se potrivește cu arma",
+      "carryNoVehicle": "Lasă asta jos înainte să urci",
+      "clothesOnDuty": "Ieși din tură înainte să-ți schimbi hainele",
+      "clothesWrongGender": "Haine pentru alt gen",
+      "containerFull": "Ai nevoie de locuri în plus",
+      "cuffedPlayer": "Jucător încătușat",
+      "dbError": "Eroare de server",
+      "disarmedPlayer": "Jucător dezarmat",
+      "equipped": "Echipat",
+      "explosiveLive": "Exploziv activ! Explodează în cel mult %d s. Îndepărtează-te.",
+      "fuseBurning": "Fitilul încă arde! Aruncă-l și îndepărtează-te. Explodează în cel mult %d s.",
+      "gaveItem": "Ai predat obiectul",
+      "glassIntact": "Geamul e în cale, sparge-l mai întâi",
+      "gotItem": "Ai primit un obiect",
+      "handsFull": "Ții deja un obiect în mână",
+      "inventoryFull": "Buzunarele sunt pline",
+      "liquidEmpty": "Este gol",
+      "nobodyNear": "Nu e nimeni destul de aproape",
+      "notHeld": "Nu ai nimic în mână",
+      "notHungry": "Nu îți este foame",
+      "notInContainer": "Nu mai este acolo",
+      "notInWorld": "A dispărut",
+      "notOwner": "Nu e al tău",
+      "notThirsty": "Nu îți este sete",
+      "notWearable": "Acest obiect nu poate fi purtat",
+      "notWorn": "Nu e nimic echipat în acel loc",
+      "parachuteBagWorn": "Nu poți purta o parașută cât porți o geantă",
+      "parachuteWorn": "Porți deja o parașută",
+      "removed": "Scos",
+      "selfContainment": "Nu încape în sine însuși",
+      "takeOnly": "Nimic nu se mai pune înapoi în automat",
+      "targetBusy": "Nu poate lua asta acum",
+      "targetHandsFull": "Are mâinile ocupate",
+      "tooBig": "Prea mare ca să fie pus deoparte, intră într-un vehicul sau într-o cutie",
+      "uncuffed": "Cătușe scoase",
+      "weaponNoAmmo": "Arma asta nu are muniție încărcată",
+      "weaponUnloaded": "Arma este deja descărcată"
+    },
+    "tweak": {
+      "blockingBuild": "Blochezi construirea unui obiect, dă-te înapoi",
+      "finished": "Reglaj terminat",
+      "playersNearby": "Obiectul nu poate fi mutat cu jucători în apropiere",
+      "tooFar": "Prea departe de poziția inițială de construcție"
+    },
+    "vehicle": {
+      "alreadyRepaired": "Vehiculul este deja complet reparat",
+      "batteryAlready": "Există deja o baterie sub capotă",
+      "batteryFitted": "Baterie montată",
+      "batteryFlat": "Bateria este descărcată",
+      "batteryPlaced": "Bateria e pusă slăbit: strânge-o cu un clichet",
+      "batteryTightened": "Bateria strânsă",
+      "batteryUnbolted": "Bateria desfăcută: mașina nu pornește până o strângi",
+      "bonnetLocked": "Capota este încuiată: descuie mai întâi vehiculul",
+      "bonnetShut": "Deschide mai întâi capota",
+      "canFull": "Canistra de benzină este plină",
+      "cowlLocked": "Capacul motorului este încuiat: descuie mai întâi vehiculul",
+      "cowlShut": "Deschide mai întâi capacul motorului",
+      "engineBroken": "Motorul este stricat",
+      "engineOn": "Oprește motorul mai întâi",
+      "engineStalled": "Motorul a calat",
+      "gasBottleMounted": "Ai montat tubul de gaz",
+      "gasBottleNone": "Pe suportul acela nu e niciun tub",
+      "gasBottleRemoved": "Ai scos tubul de gaz",
+      "gasBottleSlotFull": "Pe suportul acela e deja un tub",
+      "layWheel": "Pune roata lângă vehicul, apoi ține o cheie de roți în mână ca s-o montezi.",
+      "needAnotherTool": "Ai nevoie de altă unealtă ca să continui repararea vehiculului",
+      "needRatchet": "Ai nevoie de un clichet",
+      "needTool": "Pentru a continua repararea vehiculului ai nevoie de: %s",
+      "noBattery": "Motorul nu pornește: nu există baterie",
+      "noBatteryIn": "Nu există baterie sub capotă",
+      "noFuel": "Fără combustibil",
+      "partFailed": "Nu s-a putut schimba piesa de caroserie, obiectele tale sunt păstrate",
+      "partInstalled": "Piesa este montată slab: strânge-o cu un clichet, altfel se desprinde",
+      "partMissing": "Acolo nu mai e nicio piesă de scos",
+      "partNotHere": "Stai lângă piesa potrivită a unui vehicul descuiat și parcat",
+      "partRemoved": "Piesă de caroserie scoasă",
+      "partSecured": "Piesă strânsă",
+      "partSlotTaken": "Aici este deja o piesă. Scoate-o mai întâi cu un clichet",
+      "partWrench": "Ține un clichet în mână ca să scoți o piesă de caroserie",
+      "pushHandbrake": "Frâna de mână este trasă. Urcă și elibereaz-o mai întâi.",
+      "pushTooHeavy": "Prea greu de împins. O abilitate de Forță mai mare mută vehicule mai grele.",
+      "refuelled": "Realimentat",
+      "repaired": "Vehicul reparat",
+      "starterBad": "Motorul nu pornește: electromotorul este defect",
+      "starterFitted": "Electromotor înlocuit",
+      "starterIn": "Electromotorul este încă înăuntru",
+      "starterOk": "Electromotorul funcționează, nu e nimic de înlocuit",
+      "starterPlaced": "Electromotorul e pus slăbit: strânge-l cu un clichet",
+      "starterRemoved": "Electromotor scos",
+      "starterTightened": "Electromotor strâns",
+      "starterUnbolted": "Electromotorul desfăcut: mașina nu pornește până îl strângi",
+      "tankFull": "Rezervorul este plin",
+      "tightenBattery": "Strânge bateria: mașina nu pornește",
+      "tightenStarter": "Strânge electromotorul: mașina nu pornește",
+      "trailerAttached": "Remorcă atașată",
+      "trailerDetached": "Remorcă detașată"
+    },
+    "weld": {
+      "attachFar": "Apropie-te de locul unde se montează",
+      "attachNotDefence": "Ține o apărare în mână ca s-o atașezi",
+      "attachNotDoor": "Doar o ușă se pune în locul ușii remorcii",
+      "attachUnsupported": "Ar atârna în afara remorcii acolo",
+      "attached": "Apărare atașată: sudeaz-o ca să o întărești",
+      "grindCut": "Sudurile panoului sunt tăiate și se desprinde",
+      "grindNoBattery": "Flexul are nevoie de un acumulator de scule încărcat în buzunare sau în geantă",
+      "grindNoDisc": "Flexul are nevoie de un disc de polizor în buzunare sau în geantă",
+      "grindNoPanel": "Niciun panou sudat la îndemână de tăiat",
+      "hoseNoWelder": "Pune mai întâi jos un aparat de sudură la maximum 2,5 metri de ea",
+      "hoseOff": "Deconectat de la aparatul de sudură",
+      "hoseOn": "Conectat la aparatul de sudură",
+      "noCylinder": "Conectează o butelie de gaz sau un tub de gaz la aparatul de sudură",
+      "noGas": "Gazul conectat la aparatul de sudură nu mai ajunge pentru această apărare",
+      "noPanel": "Atașează mai întâi o apărare, apoi sudeaz-o cu arzătorul",
+      "noPower": "Aparatul de sudură are nevoie de un generator alimentat la maximum 8 metri",
+      "noSlots": "Vehiculul acesta nu primește apărări",
+      "priWelded": "Un panou sudat nu se desprinde cu o rangă, taie-l cu un flex",
+      "pried": "Panou desprins",
+      "takeTorch": "Pune jos aparatul de sudură și ia-i arzătorul",
+      "torchStowed": "Arzătorul a revenit pe aparatul de sudură",
+      "welded": "Panou sudat"
+    },
+    "world": {
+      "adjust": "Ajustează",
+      "buildFlat": "Construiește culcat",
+      "buildStanding": "Construiește în picioare",
+      "pitchedTent": "Cort montat"
+    }
+  },
+  "lib": {
+    "webview": {
+      "needBrowser": "Jocul are nevoie de browserul MTA. Activează-l din Setări."
+    }
+  },
+  "liquid": {
+    "Apple": "Suc de mere",
+    "BakingSoda": "Bicarbonat de sodiu",
+    "CarbonatedWater": "Apă carbogazoasă",
+    "Champagne": "Șampanie",
+    "CopperOxide": "Oxid de cupru",
+    "Diesel": "Motorină",
+    "Ethanol": "Etanol",
+    "Fun": "Distracție",
+    "HydroAcid": "Acid clorhidric",
+    "IronOxide": "Oxid de fier",
+    "IronPowder": "Pulbere de fier",
+    "Lemon": "Suc de lămâie",
+    "Lemonade": "Limonadă",
+    "Magnesium": "Magneziu",
+    "Milk": "Lapte",
+    "Oil": "Ulei",
+    "Orange": "Suc de portocale",
+    "Orangeade": "Oranjadă",
+    "Petrol": "Benzină",
+    "ProteinPowder": "Pudră proteică",
+    "SeaWater": "Apă de mare",
+    "StrongThermite": "Amestec de termită II",
+    "StrongWhiskey": "Whisky acid",
+    "Sugar": "Zahăr",
+    "Thermite": "Amestec de termită I",
+    "Turpentine": "Terebentină",
+    "Water": "Apă",
+    "Whiskey": "Whisky",
+    "WineRed": "Vin roșu",
+    "WineWhite": "Vin alb"
+  },
+  "lockpick": {
+    "force": {
+      "driveHelp": "Înfige lama: lovește când marcajul trece prin mijloc",
+      "tip": "Vârf",
+      "twistHelp": "Răsucește: ține apăsat ca să strângi, slăbește ca să rămâi în bandă"
+    },
+    "grip": {
+      "holding": "Ține bine",
+      "tooLoose": "Prea slab",
+      "tooTight": "Prea strâns"
+    },
+    "hud": {
+      "kitHelp": "Trusa ține tensiunea și luminează pinul care se blochează. Ține apăsat butonul mouse-ului, eliberează la clic.",
+      "pickHelp": "Rotița mouse-ului: tensiune. Mergi la un pin și ține apăsat butonul mouse-ului ca să-l ridici; eliberează la clic ca să-l fixezi.",
+      "picks": "Șperacle",
+      "pinsSet": "%d / %d pini fixați",
+      "tension": "Tensiune"
+    },
+    "msg": {
+      "lastPickGone": "Ultimul șperaclu din trusă nu mai e bun de nimic",
+      "pickSnapped": "Șperaclul s-a rupt în încuietoare"
+    },
+    "pin": {
+      "alreadyUp": "Pinul acesta e deja sus",
+      "binds": "Pinul acesta se blochează: continuă să ridici",
+      "click": "Clic! Dă drumul acum",
+      "falseClickHint": "Un clic fals: slăbește tensiunea aproape de tot, apoi continuă să ridici",
+      "fellBack": "A căzut la loc",
+      "freed": "Pinii blocați sunt liberi",
+      "overset": "Ridicat prea mult: s-a blocat. Slăbește tensiunea ca să-l eliberezi",
+      "set": "Fixat",
+      "setFell": "Un pin fixat a căzut: mai multă tensiune",
+      "springy": "Elastic: nu acesta este pinul"
+    },
+    "wire": {
+      "alarm": "Acela era imobilizatorul",
+      "dash": "Bordul se aprinde",
+      "ignition": "contact",
+      "out": "Firul se desprinde",
+      "relay": "releu",
+      "relayClacks": "Un releu țăcăne",
+      "spark": "Scurtcircuit! Sar scântei",
+      "starter": "electromotor",
+      "whirr": "Electromotorul se învârte, dar motorul nu pornește"
+    }
+  },
+  "loot": {
+    "category": {
+      "foodMedical": "Mâncare și medicamente",
+      "industrial": "Materiale industriale",
+      "lowGradeWeapons": "Arme de calitate slabă",
+      "militaryWeapons": "Arme militare",
+      "ordnance": "Materiale de muniție"
+    },
+    "msg": {
+      "cacheSignal": "[RADIO DE URGENȚĂ]: SEMNAL DEPOZIT DE ARME: AZIMUT: %.1fDEG DISTANȚĂ: %.1fM DE LA: %s",
+      "supplyDrop": "[RADIO DE URGENȚĂ]: LANSARE DE PROVIZII: #33CCFF\"%s\"#FFFF00 SOSEȘTE LA: #FFAA00\"%s\"",
+      "unknownLocation": "o locație necunoscută",
+      "unknownType": "Necunoscut"
+    },
+    "title": {
+      "lockupStash": "Ascunzătoarea din boxă",
+      "supplyCrate": "Ladă de provizii",
+      "weaponCache": "Depozit de arme"
+    }
+  },
+  "power": {
+    "menu": {
+      "mainsOff": "Oprește curentul",
+      "mainsOn": "Pornește curentul"
+    }
+  },
+  "radio": {
+    "command": {
+      "usage": "Utilizare: /freq <%.1f-%.1f> (acum %.2f)"
+    },
+    "control": {
+      "power": "Pornire",
+      "volume": "Volum"
+    },
+    "device": {
+      "boombox": "Radiocasetofon",
+      "carRadio": "Radio auto",
+      "cb": "Stație CB",
+      "comms": "Comunicații",
+      "dispatch": "Stație de dispecerat",
+      "field": "Stație radio de câmp",
+      "marine": "Stație radio marină",
+      "satellitePhone": "Telefon prin satelit",
+      "set": "Stație radio"
+    },
+    "error": {
+      "busy": "Cineva emite deja pe %.2f",
+      "changed": "Între timp cineva a schimbat radioul: încearcă din nou",
+      "noBattery": "Fără curent: montează un Acumulator de scule",
+      "noPower": "Radioul nu are curent",
+      "noRadio": "Ai nevoie de un radio pornit pentru asta",
+      "noRoom": "Nu e loc pentru Acumulatorul de scule: eliberează-ți mâinile sau fă loc în buzunare",
+      "noSky": "Telefonul prin satelit are nevoie de cer liber",
+      "noSupply": "Fără curent: pornește un generator alimentat la maximum 8 metri sau folosește o clădire cu curentul pornit",
+      "noToolBattery": "Ai nevoie de un Acumulator de scule în mâini, în buzunare sau în geantă",
+      "notHeld": "Ține radioul în mână ca să-l reglezi",
+      "receiveOnly": "Radioul acesta doar recepționează",
+      "reserved": "%.2f aparține unui post de radio"
+    },
+    "hint": {
+      "listenOnly": "Doar ascultare: vorbești pe stația pe care ai pornit-o prima",
+      "memory": "Ține apăsat un buton de memorie ca să salvezi frecvența",
+      "tabs": "Stânga și dreapta schimbă stația"
+    },
+    "menu": {
+      "useRadio": "Folosește radioul"
+    },
+    "mode": {
+      "broadcast": "Emisie",
+      "earpiece": "Cască",
+      "speaker": "Difuzor",
+      "twoWay": "Emisie-recepție"
+    },
+    "power": {
+      "eject": "Scoate bateria",
+      "install": "Pune bateria",
+      "mainsOrGenerator": "Rețea sau generator",
+      "noBattery": "Fără baterie",
+      "vehicle": "Curent de la vehicul"
+    },
+    "station": {
+      "blueParlor": "Blue Parlor Radio",
+      "capitolWire": "Capitol Wire",
+      "emergencyBroadcast": "Transmisie de urgență",
+      "jazzAgeBallroom": "Jazz Age Ballroom",
+      "midnightReadings": "Midnight Readings",
+      "staticOrbit": "Static Orbit"
+    },
+    "status": {
+      "broadcasting": "Emiți pe %.2f",
+      "memorySet": "Memoria %d setată pe %.2f",
+      "off": "OPRIT",
+      "radioOff": "Radio oprit",
+      "radioOn": "Radio pornit: %.2f",
+      "static": "PARAZIȚI",
+      "tuned": "Acordat pe %.2f",
+      "twoWay": "EMISIE-RECEPȚIE"
+    },
+    "tune": {
+      "askFrequency": "Introdu o frecvență între %.1f și %.1f",
+      "frequency": "Frecvență"
+    }
+  },
+  "ranking": {
+    "column": {
+      "best": "Record",
+      "current": "Actual",
+      "ping": "Ping",
+      "timeAlive": "Timp în viață"
+    },
+    "status": {
+      "dead": "Mort"
+    },
+    "time": {
+      "days": "%dz",
+      "hours": "%dh",
+      "minutes": "%dm"
+    },
+    "window": {
+      "onlineNow": "Online acum",
+      "title": "Clasament de supraviețuire",
+      "topTen": "Top 10 recorduri personale"
+    }
+  },
+  "replay": {
+    "camera": {
+      "follow": "Urmărește",
+      "free": "Liber",
+      "orbit": "Orbitare",
+      "side": "Lateral",
+      "top": "Sus"
+    },
+    "carried": {
+      "hands": "Mâini",
+      "holster": "Toc",
+      "title": "Obiecte purtate",
+      "worn": "Echipat"
+    },
+    "control": {
+      "accelerate": "Accelerează",
+      "aim": "Țintește",
+      "backward": "Înapoi",
+      "brake": "Frânează",
+      "crouch": "Ghemuiește-te",
+      "engineBay": "Compartimentul motorului",
+      "enterExit": "Urcă/coboară",
+      "fire": "Trage",
+      "forward": "Înainte",
+      "glovebox": "Torpedou",
+      "handbrake": "Frâna de mână",
+      "horn": "Claxon",
+      "inventory": "Inventar",
+      "jump": "Sari",
+      "left": "Stânga",
+      "lock": "Încuie",
+      "lookBehind": "Privește în spate",
+      "nextWeapon": "Arma următoare",
+      "previousWeapon": "Arma anterioară",
+      "right": "Dreapta",
+      "sprint": "Sprint",
+      "walk": "Mergi"
+    },
+    "event": {
+      "broadcastStarted": "A început să emită pe {freq}",
+      "broadcastStopped": "A oprit emisia",
+      "buildingMoved": "A mutat {uname} ({pose})",
+      "buildingPlaced": "A așezat {uname}",
+      "buildingRemoved": "A demontat {uname}",
+      "buildingRoofed": "A pus acoperiș la {uname}",
+      "buttonPressed": "A apăsat un buton",
+      "clothesChanged": "Și-a schimbat hainele",
+      "cookerFoodPlaced": "A pus mâncare pe un aragaz",
+      "crafted": "A fabricat {uname}",
+      "crateOpened": "A deschis o ladă",
+      "died": "A murit ({cause})",
+      "doorDropped": "A lăsat o ușă",
+      "doorHauled": "A cărat o ușă",
+      "dumpsterOpened": "A deschis un container de gunoi",
+      "dutyChanged": "Serviciu staff schimbat",
+      "explosiveArmed": "A armat {uname}",
+      "explosiveDetonated": "{uname} a detonat",
+      "floodlightSwitched": "A pornit/oprit un proiector",
+      "foodCooked": "Mâncare gătită",
+      "generatorStarted": "A pornit un generator",
+      "generatorStopped": "A oprit un generator",
+      "hitByWeapon": "Lovit de arma {weapon}, a pierdut {loss}",
+      "itemCreated": "{uname} creat ({source})",
+      "itemDestroyed": "{uname} distrus ({reason})",
+      "itemDropped": "A aruncat {uname}",
+      "itemGiven": "I-a dat {uname} lui {to}",
+      "itemLoaded": "A încărcat {uname} din {world_uname}",
+      "itemMoved": "A mutat {uname} ({direction})",
+      "itemPickedUp": "A ridicat {uname}",
+      "itemPutAway": "A pus deoparte {uname}",
+      "itemTaken": "A luat {uname} dintr-un container",
+      "itemUnworn": "A scos obiectul de la {slot}",
+      "itemWorn": "A purtat {uname} ({slot})",
+      "joined": "A intrat pe server",
+      "keypadBypassed": "A ocolit tastatura de la {uname}",
+      "keypadFitted": "A montat o tastatură la {uname}",
+      "keypadOpened": "A deschis tastatura de la {uname}",
+      "keypadWrongCode": "Cod greșit la tastatura de la {uname} (#{attempts})",
+      "left": "A ieșit de pe server ({quit_reason})",
+      "leverPulled": "A tras o manetă de curent",
+      "lockupUnlocked": "A descuiat o boxă",
+      "loggedIn": "S-a autentificat",
+      "machineFinished": "Mașina a terminat {uname}",
+      "radioBattery": "Bateria stației: {action}",
+      "radioRefused": "Stație refuzată: {code}",
+      "radioSetting": "A setat {key} unei stații",
+      "radioSwitched": "A pornit/oprit o stație radio {device}",
+      "radioTuned": "A acordat o stație pe {freq}",
+      "rescuedFromMap": "Salvat de sub hartă",
+      "roofRefused": "Acoperiș refuzat la {uname}",
+      "spawned": "A apărut pe hartă",
+      "staffAction": "Staff: {action} de {actor}",
+      "vehicleEngine": "Contactul vehiculului {vehicle_id}",
+      "vehicleEntered": "A urcat în vehiculul {vehicle_id} (model {model}, loc {seat})",
+      "vehicleExited": "A coborât din vehiculul {vehicle_id}",
+      "vehicleExploded": "Vehiculul {vehicle_id} a explodat",
+      "vehicleGloveboxOpened": "A deschis torpedoul vehiculului {vehicle_id}",
+      "vehicleGunOverheated": "Arma vehiculului {vehicle_id} s-a supraîncălzit",
+      "vehicleLocked": "A încuiat/descuiat vehiculul {vehicle_id}",
+      "vehiclePartFitted": "A montat o piesă la vehiculul {vehicle_id}",
+      "vehiclePartRemoved": "A scos o piesă de la vehiculul {vehicle_id}",
+      "vehiclePushed": "A împins vehiculul {vehicle_id}",
+      "vehicleRefuelled": "A alimentat vehiculul {vehicle_id}",
+      "vehicleRemoved": "Vehiculul {vehicle_id} eliminat ({reason})",
+      "vehicleRescued": "Vehiculul {vehicle_id} salvat",
+      "vehicleRopeTied": "A legat o frânghie de vehiculul {vehicle_id}",
+      "vehicleRopeUntied": "A dezlegat frânghia vehiculului {vehicle_id}",
+      "vehicleSank": "Vehiculul {vehicle_id} s-a scufundat",
+      "vehicleStalled": "Motorul vehiculului {vehicle_id} s-a oprit ({code})",
+      "vehicleTowbarFitted": "A montat un cârlig de remorcare la vehiculul {vehicle_id}",
+      "vehicleTowbarRemoved": "A scos cârligul de remorcare de la vehiculul {vehicle_id}",
+      "vehicleTrailerAttached": "A atașat o remorcă la vehiculul {vehicle_id}",
+      "vehicleTrailerDetached": "A detașat remorca vehiculului {vehicle_id}",
+      "vehicleWheelFitted": "A montat o roată la vehiculul {vehicle_id}",
+      "vehicleWheelRemoved": "A scos o roată de la vehiculul {vehicle_id}",
+      "vendingBroken": "A spart un automat",
+      "wokeUp": "S-a trezit"
+    },
+    "protect": {
+      "ended": " >  Protecția ta după reluare s-a încheiat.",
+      "endedAttacked": " >  Protecția ta după reluare s-a încheiat: ai atacat.",
+      "endedVehicle": " >  Protecția ta după reluare s-a încheiat: ai urcat într-un vehicul.",
+      "protectedSeconds": " >  Ești protejat %d secunde: nimeni nu te poate răni sau atinge pe tine ori vehiculul tău. Dacă ataci pe cineva sau urci într-un vehicul, protecția se încheie.",
+      "timeLeft": "Protecție după reluare: %d s"
+    },
+    "session": {
+      "ended": " >  Reluarea s-a încheiat.",
+      "higherStaff": " >  Reluare: acel cont aparține staff-ului de nivel mai mare.",
+      "loading": " >  Reluare: se încarcă...",
+      "loadingCharacter": " >  Reluare: se încarcă %s (personajul %d)...",
+      "noSuchTarget": " >  Reluare: nu există acest jucător sau personaj: %s",
+      "nothingRecorded": " >  Reluare: nu s-a înregistrat nimic pentru %s în acel interval.",
+      "ready": " >  Reluare gata: %d evenimente. Backspace sau butonul Oprește o încheie.",
+      "showingOwn": " >  %s îți arată o reluare a propriului tău personaj. Backspace sau butonul Oprește o încheie.",
+      "summary": " >  Reluarea lui %s: %d eșantioane, %d evenimente, %d versiuni de obiecte, %d alți jucători, %d vehicule (%d părți).",
+      "targetNothing": " >  Reluare: %s nu are nimic înregistrat în acel interval."
+    },
+    "ui": {
+      "banner": "RELUARE",
+      "event": "Eveniment",
+      "go": "Mergi",
+      "goTo": "Mergi la",
+      "helpLine": "Tab: mouse   Spațiu: redă   [ ]: viteză   Săgeți: pas   PgUp/PgDn: eveniment   C: cameră   Backspace: oprește",
+      "pause": "Pauză",
+      "paused": "(pauză)",
+      "play": "Redă",
+      "player": "Jucător",
+      "skipIdle": "Sari peste inactivitate",
+      "stop": "Oprește",
+      "title": "Reluare",
+      "view": "Vedere"
+    }
+  },
+  "seed": {
+    "apple": "Măr",
+    "banana": "Banană",
+    "lemon": "Lămâie",
+    "orange": "Portocală",
+    "tomato": "Roșie",
+    "unknown": "Necunoscut"
+  },
+  "staff": {
+    "bugs": {
+      "alreadyListed": "E deja în listă? Nu o raporta din nou: mergi unde ți se întâmplă și apasă butonul.",
+      "attachShot": "Atașează captura făcută când ai scris /bug",
+      "closedNote": "Raportul acesta e închis. Un răspuns de la tine îl redeschide.",
+      "colIssue": "Problemă",
+      "colKind": "Tip",
+      "colPlayers": "Jucători",
+      "colReport": "Raport",
+      "expectLabel": "Ce te așteptai să se întâmple? (opțional)",
+      "happensToMe": "Mi se întâmplă și mie",
+      "howToTitle": "Cum scrii un raport pe care îl putem rezolva",
+      "kindLabel": "Ce fel de bug este?",
+      "noReports": "Încă nu ai raportat nimic.",
+      "notedThanks": "Am notat, mulțumim. Găsești problema la Rapoartele mele.",
+      "reply": "Răspunde",
+      "sendAnyway": "Trimite oricum",
+      "sendReport": "Trimite raportul",
+      "sending": "Se trimite...",
+      "sentWithNote": "Se trimit odată cu raportul: unde ești, vehiculul tău, obiectul din mâini, ping, FPS și erorile recente de script.",
+      "stepsFirstNudge": "Rapoartele cu pași sunt rezolvate primele. Adaugă-i dacă poți sau trimite-l așa cum e.",
+      "stepsLabel": "Cum îl putem reproduce? Pas cu pas.",
+      "tabKnown": "Probleme cunoscute",
+      "tabMine": "Rapoartele mele",
+      "tabReport": "Raportează un bug",
+      "thanksNumber": "Mulțumim! Raportul tău are numărul %d. Răspunsurile apar aici.",
+      "tipLanguage": "Scrie în limba ta. Traducem noi.",
+      "tipOne": "Un singur bug per raport.",
+      "tipOtherPlaces": "Trișorii se raportează cu /report. Contestațiile de ban și ideile merg pe Discord-ul nostru, nu aici.",
+      "tipScreenshot": "Când scrii /bug se face o captură a ecranului tău. Tu alegi dacă o atașezi.",
+      "tipSteps": "Spune ce ai făcut, pas cu pas, ca să îl putem reproduce.",
+      "tipWhere": "Raportează acolo unde se întâmplă. Poziția ta, vehiculul tău și obiectul din mâini se trimit odată cu raportul.",
+      "updateToast": "Raportul de bug %d are o noutate. Scrie /bug ca să o citești.",
+      "updatesLogin": "Noutăți în rapoartele tale de bug-uri: %d. Scrie /bug ca să le citești.",
+      "whatHappened": "Ce s-a întâmplat?",
+      "windowTitle": "Rapoarte de bug-uri",
+      "writeReport": "Scrie un raport"
+    },
+    "command": {
+      "insufficientAuthority": " >  Nu ai suficientă autoritate ca să folosești această comandă."
+    },
+    "duty": {
+      "teleportedToYou": " >  %s#FFFF00 s-a teleportat la tine",
+      "teleportedYou": " >  %s#FFFF00 te-a teleportat"
+    },
+    "error": {
+      "alreadyOn": "Ești deja trecut la problema aceea.",
+      "dailyLimit": "Ai atins limita de azi pentru rapoarte de bug-uri. Mulțumim pentru toate!",
+      "emptyMessage": "Scrie mai întâi un mesaj.",
+      "issueClosed": "Problema aceea e închisă.",
+      "notFound": "Raportul acela nu mai există.",
+      "notYours": "Raportul acela nu e al tău.",
+      "saveFailed": "Nu s-a putut salva; încearcă din nou peste puțin.",
+      "slowDown": "Așteaptă câteva secunde până la următorul mesaj.",
+      "tooShort": "Descrie ce s-a întâmplat ceva mai detaliat (cel puțin 20 de caractere).",
+      "tooSoon": "Ai trimis un raport acum o clipă. Așteaptă un minut până la următorul."
+    },
+    "hint": {
+      "building": "Stai lângă construcție: poziția ta se înregistrează în raport.",
+      "combat": "Spune cine a fost implicat și ce armă. Dacă poți, raportează acolo unde s-a întâmplat.",
+      "crash": "Spune ce făceai în secundele dinainte. FPS-ul tău și erorile recente se înregistrează.",
+      "interface": "Spune ce fereastră sau meniu este și ce ai apăsat. Nu toate ferestrele apar în captură.",
+      "item": "Ține obiectul în mână sau stai deasupra lui: obiectul din mâini se înregistrează în raport.",
+      "other": "Raportează acolo unde se întâmplă: poziția ta se înregistrează în raport.",
+      "vehicle": "Urcă în vehicul sau stai lângă el: se înregistrează în raport.",
+      "world": "Stai exact în acel loc: poziția ta se înregistrează în raport."
+    },
+    "kind": {
+      "building": "Construcții",
+      "combat": "Luptă",
+      "crash": "Crash sau lag",
+      "interface": "Interfață",
+      "item": "Obiect",
+      "other": "Altceva",
+      "world": "Lume sau hartă"
+    },
+    "moderation": {
+      "banned": " >  #E85454Ai primit ban! #FFFF00Motiv: #33CCFF%s",
+      "frozen": " >  Înghețat de un admin",
+      "frozenTimed": " >  Înghețat de un admin pentru %d secunde",
+      "kicked": " >  Ai primit kick, motiv: #33CCFF%s",
+      "mutedFor": " >  Ai primit mute pe chatul global pentru #FFAA00%d #FFFF00secunde, motiv: #33CCFF%s",
+      "mutedForever": " >  Ai mute permanent.",
+      "mutedReason": " >  Ai primit mute pe chatul global, motiv: #33CCFF%s",
+      "mutedRemaining": " >  Ai mute. Timp rămas: %s",
+      "unfrozen": " >  Acum ești dezghețat.",
+      "unmuted": " >  Nu mai ai mute.",
+      "warned": " >  Ai fost avertizat (%d/5) pentru: %s. 5 avertismente = ban de 1 zi."
+    },
+    "reports": {
+      "noPlayerFound": " >  Nu s-a găsit niciun jucător.",
+      "noPlayerWithin100m": " >  Nu s-a găsit niciun jucător pe o rază de 100 m"
+    },
+    "status": {
+      "confirmed": "Confirmat",
+      "duplicate": "Duplicat",
+      "fixed": "Rezolvat",
+      "inProgress": "În curs de rezolvare",
+      "invalid": "Nu e bug",
+      "needInfo": "E nevoie de mai multe informații",
+      "new": "Nou",
+      "retest": "Rezolvat, te rugăm să verifici din nou",
+      "wontfix": "Nu va fi rezolvat"
+    }
+  },
+  "tutorial": {
+    "hint": {
+      "accessBag": "Poți accesa geanta apăsând [H] și selectând-o în partea de jos a listei.",
+      "addedBag": "Ai adăugat un obiect în geantă. Poți accesa geanta apăsând [H] și selectând-o în partea de jos a listei.",
+      "addedContainer": "Ai adăugat un obiect într-un container. Containerele sunt locuri în care poți depozita obiecte, precum portbagaje, lăzi și genți.",
+      "addedPockets": "Ai pus un obiect în buzunare. Dacă buzunarele sunt pline, obiectul va fi pus în geantă.",
+      "bagOnGround": "O apăsare scurtă pe [F] deschide o geantă de pe jos; ține apăsat [F] ca s-o ridici.",
+      "bars": "Viața, armura, foamea și setea sunt fișe de hârtie cu zece căsuțe. Cu cât sunt mai puține căsuțe umbrite, cu atât e mai rău: chihlimbar când e puțin, roșu când e critic, iar la roșu începi să pierzi viață. În norul toxic, mai multe fișe arată protecția măștii și otrava.",
+      "beforeYouGo": "Înainte să pleci: [F] în spatele unui vehicul deschide portbagajul, [G] pe scaunul șoferului torpedoul. Acolo afară, un clichet strânge ușile slăbite și fixează bateria.",
+      "bonnetEmpty": "Lasă jos ce ții în mână cu [N]. Apoi stai în fața vehiculului și apasă [E] ca să deschizi capota.",
+      "bonnetOpen": "Stai în fața vehiculului, cu mâinile goale, și apasă [E] ca să deschizi capota.",
+      "bonnetShut": "Mai întâi eliberează mâinile cu [N]. Apoi apasă [E] în fața vehiculului ca să deschizi capota.",
+      "chat": "Apasă [T] ca să vorbești. Începi în chatul global, pe care îl citesc toți jucătorii. /l <mesaj> ajunge doar la jucătorii aflați la cel mult 40 m, /r <mesaj> pleacă printr-un radio pe care îl porți. Scrise singure, /g, /l sau /r schimbă unde vorbește [T].",
+      "dashboard": "Bordul: BAT se aprinde când bateria e slabă, CHK când motorul e avariat. Acul din dreapta arată încărcarea bateriei.",
+      "driveForward": "Ține apăsat [W] ca să mergi înainte.",
+      "dropItem": "Când arunci un obiect, alți jucători îl pot ridica. Majoritatea tipurilor de obiecte pot fi ridicate din nou cu [F].",
+      "engineFix": "Cu asta în mână: %s. Stai lângă capota deschisă și apasă [E]. Așteaptă până se repară.",
+      "engineOff": "Motorul este pornit. Urcă în vehicul și apasă [Y] ca să-l oprești.",
+      "fitWheel": "Apasă [F] lângă butucul gol. Dă clic pe o piuliță și ține apăsat butonul mouse-ului până se înșurubează. Fă-le pe toate 6.",
+      "fuelPour": "Stai pe partea stângă, imediat în spatele ușii șoferului și în fața roții din spate. Întoarce-te spre capacul rezervorului și privește-l. Ține apăsat [F] și nu te mișca.",
+      "getIn": "Urcă în vehicul: stai lângă portiera șoferului și apasă [F].",
+      "getInEmpty": "Lasă jos ce ții în mână cu [N]. Apoi urcă în vehicul: stai lângă portiera șoferului și apasă [F].",
+      "getOutForSeat": "Coboară cu [F], apoi urcă pe partea șoferului.",
+      "getOutForTool": "Coboară cu [F] și ia unealta: %s.",
+      "handAmmo": "Aici vezi ~>~ obiectul din mână și muniția lui",
+      "help": "Te-ai pierdut? Scrie /help oricând: explică elementele de bază, tastele și comenzile. /recipes arată ce poți fabrica.",
+      "holstered": "Ai pus un obiect la centură. Obiectele de la centură pot fi accesate rapid apăsând din nou [Y].",
+      "introBag": "Aceasta este geanta ta. Gențile oferă spațiu de depozitare suplimentar. Există multe tipuri de genți, de mărimi diferite.",
+      "introPockets": "Acestea sunt buzunarele personajului tău. Nu sunt geanta ta.",
+      "itemOptions": "Acestea sunt opțiunile pentru obiectul selectat. Echipează îl pune în mână. Combină încearcă să-l combine cu obiectul din mână.",
+      "keyPrompts": "Aici vezi ~>~ ce taste să apeși",
+      "noFuel": "Rezervorul e gol. Mai întâi umple-l cu canistra de benzină.",
+      "noKey": "Nu ai cheie. Ține apăsat [Y] și alege să pornești prin fire sau să forțezi butucul contactului.",
+      "nuts": "Dă clic pe o piuliță și ține apăsat butonul mouse-ului ca s-o rotești. Fă-le pe toate cele %d.",
+      "pickUpTool": "Ridică de pe jos: %s. Stai chiar pe el și apasă [F].",
+      "placeWheel": "Stai lângă butucul gol și apasă [N] ca să pui roata pe jos.",
+      "putDownPickUp": "Lasă jos ce ții în mână cu [N]. Apoi ridică: %s.",
+      "radio": "Chatul radio are nevoie de un radio: găsește unul, montează un Acumulator de scule și pornește-l. /radio sau [R] îl deschide ca să-l reglezi (87.5-108). Jucătorii de pe aceeași frecvență și aflați în raza lui îți primesc /r. Majoritatea vehiculelor au propriul radio.",
+      "startForced": "Ține unealta %s în mână și ține apăsat [Y] ca să pornești motorul.",
+      "toolDone": "Unealta aceea și-a făcut treaba. Lista de sarcini arată de care ai nevoie acum.",
+      "twistMenu": "Ține apăsat [Y] și alege «%s». Încearcă din nou dacă firele doar scânteiază.",
+      "twistWires": "Ține apăsat [Y] ca să răsucești firele. Încearcă din nou dacă ies doar scântei.",
+      "tyresRemove": "Stai lângă o roată dezumflată și apasă [F]. Dă clic pe o piuliță și ține apăsat butonul mouse-ului până iese. Fă-le pe toate 6.",
+      "welcome": "Bun venit în tutorial! Uită-te în jur și încearcă lucruri. Mesajele de ajutor vor apărea aici! Scrie /exit ca să părăsești tutorialul.",
+      "wheelLay": "Apasă [N] ca să pui roata pe jos lângă vehicul. Apoi ține cheia de roți și apasă [F].",
+      "wheelOff": "Roata a fost scoasă. Ridică o roată de rezervă și pune-o lângă butuc cu [N]. Apoi ține în mână și apasă [F]: %s."
+    },
+    "msg": {
+      "complete": "Tutorial finalizat! Scrie /tutorial pentru a ieși.",
+      "done": "Ai terminat deja tutorialul.",
+      "goal": "Ca să ieși din tutorial, repară Bobcat-ul, schimbă-i roțile dezumflate, umple-i rezervorul și condu-l.",
+      "roomLoading": "Camera tutorialului încă se încarcă. Dacă încărcarea continuă, reconectează-te și încearcă din nou."
+    },
+    "step": {
+      "changeTyres": "Schimbă roțile dezumflate",
+      "checklist": "Listă de sarcini",
+      "drive": "Condu",
+      "fillTank": "Alimentează rezervorul",
+      "good": "Bravo!",
+      "openBonnet": "Deschide capota",
+      "repairEngine": "Repară motorul",
+      "startEngine": "Pornește motorul"
+    }
+  },
+  "ui": {
+    "list": {
+      "back": "Înapoi",
+      "options": "Opțiuni"
+    }
+  },
+  "vehicles": {
+    "armour": {
+      "attachHere": "atașează aici",
+      "cancel": "anulează",
+      "grinding": "Șlefuire",
+      "hangsOffTrailer": "Aici ar atârna din remorcă",
+      "onlyDoor": "Doar o ușă se pune pe ușă",
+      "prying": "Desprindere",
+      "welding": "Sudare"
+    },
+    "bay": {
+      "repairEngine": "Repară motorul",
+      "repairing": "Reparare",
+      "tightenBattery": "Strânge bateria",
+      "tightenStarter": "Strânge electromotorul",
+      "tighteningBattery": "Se strânge bateria",
+      "tighteningStarter": "Se strânge electromotorul",
+      "unboltBattery": "Desface bateria",
+      "unboltStarter": "Desface electromotorul",
+      "unboltingBattery": "Se desface bateria",
+      "unboltingStarter": "Se desface electromotorul"
+    },
+    "bodypart": {
+      "fitting": "Se montează piesa",
+      "removing": "Se scoate piesa",
+      "tightening": "Se strânge piesa"
+    },
+    "bottle": {
+      "mounting": "Se montează tubul de gaz",
+      "taking": "Se scoate sticla"
+    },
+    "fuel": {
+      "fillCan": "Se umple canistra",
+      "hangUpNozzle": "Pune la loc pistolul de combustibil de avion",
+      "hoseLimit": "Furtunul nu ajunge mai departe: pistolul s-a întors pe pompă",
+      "jetOnly": "Această aeronavă merge cu combustibil de avion, nu cu benzină.",
+      "petrolOnly": "Acest vehicul merge cu benzină, nu cu combustibil de avion.",
+      "pumpNoPower": "Pompa nu are curent",
+      "refuelling": "Alimentare",
+      "standAtCap": "Alimentează la bușonul rezervorului: stai lângă el, cu fața spre el și uită-te la el",
+      "takeNozzle": "Ia pistolul de combustibil de avion"
+    },
+    "general": {
+      "finishFirst": "Termină mai întâi lucrul la vehiculul curent",
+      "getOutFirst": "Ieși mai întâi din vehicul",
+      "needOtherTool": "Ai nevoie de altă unealtă"
+    },
+    "ghost": {
+      "chainAgo": "Distrus într-o explozie în lanț acum %s",
+      "chainBy": "Distrus într-o explozie în lanț provocată de %s acum %s",
+      "days": "%d z",
+      "explodedAgo": "Distrus într-o explozie acum %s",
+      "explodedBy": "Distrus într-o explozie provocată de %s acum %s",
+      "hours": "%d h",
+      "minutes": "%d min",
+      "sunkAgo": "Scufundat acum %s"
+    },
+    "handbrake": {
+      "off": "Frâna de mână eliberată",
+      "on": "Frâna de mână trasă"
+    },
+    "ignition": {
+      "batteryFlat": "Bateria este descărcată: desfă-o cu un clichet în compartimentul motorului ([%s]) și montează una încărcată",
+      "batteryLoose": "Bateria e slăbită: strânge-o cu un clichet în compartimentul motorului ([%s])",
+      "bonnetOpen": "Capota este deschisă și acoperă drumul: închide-o din fața vehiculului ([%s])",
+      "engineWrecked": "Motorul este distrus: repară-l cu unealta %s în compartimentul motorului ([%s])",
+      "forceOption": "Forțează butucul contactului (nu va mai primi niciodată o cheie)",
+      "forceProgress": "Se forțează contactul",
+      "forcedNeedsScrewdriver": "Contactul a fost forțat: ține apăsat [%s] cu o Șurubelniță în mână ca să pornești motorul",
+      "hotwireOption": "Desprinde capacul și urmărește firele (pornire prin fire)",
+      "hotwireProgress": "Se pornește contactul prin fire",
+      "noBattery": "Nu există baterie: montează o Baterie auto în compartimentul motorului ([%s]) și strânge-o cu un clichet",
+      "noKeyBox": "Nu ai cheie: caută în torpedou ([%s]) sau ține apăsat [%s] cu o trusă de șperacle sau o Șurubelniță în mână",
+      "noKeyHold": "Nu ai cheie: ține apăsat [%s] cu o trusă de șperacle sau o Șurubelniță în mână",
+      "pickProgress": "Se deschide contactul cu șperaclul",
+      "restoreOption": "Refă cablajul (cheia merge din nou)",
+      "restoreProgress": "Se reface cablajul",
+      "starterDead": "Electromotorul este defect: desfă-l cu un clichet în compartimentul motorului ([%s]) și montează unul nou",
+      "starterLoose": "Electromotorul e slăbit: strânge-l cu un clichet în compartimentul motorului ([%s])",
+      "starterMissing": "Nu există electromotor: montează un Electromotor în compartimentul motorului ([%s]) și strânge-l cu un clichet",
+      "tankEmpty": "Rezervorul este gol: alimentează-l dintr-o Canistră de benzină",
+      "wiresSparked": "Firele doar au scânteiat: ține apăsat [%s] ca să le răsucești din nou"
+    },
+    "lock": {
+      "craftingKey": "Se fabrică cheia",
+      "fittingChain": "Se montează lacătul cu lanț",
+      "forceDoor": "Se forțează încuietoarea ușii",
+      "forceTrunk": "Se forțează încuietoarea portbagajului",
+      "installingKeypad": "Se instalează tastatura",
+      "nothingLeft": "La acest vehicul nu a mai rămas nimic de încuiat",
+      "pickDoor": "Se deschide încuietoarea ușii",
+      "pickTrunk": "Se deschide încuietoarea portbagajului"
+    },
+    "push": {
+      "handbrakeOn": "frâna de mână trasă",
+      "push": "Împinge",
+      "stop": "Nu mai împinge",
+      "tooHeavy": "prea greu"
+    },
+    "repair": {
+      "bitBroken": "Acest vehicul este puțin stricat! Ca să-l repari, echipează un ciocan și apasă scurt [E] în fața vehiculului. Dacă are capotă, deschide-o mai întâi.",
+      "broken": "Acest vehicul este stricat! Ca să-l repari, echipează o șurubelniță și apasă scurt [E] în fața vehiculului. Dacă are capotă, deschide-o mai întâi.",
+      "slightlyBroken": "Acest vehicul este ușor stricat! Ca să-l repari, echipează un clichet și apasă scurt [E] în fața vehiculului. Dacă are capotă, deschide-o mai întâi.",
+      "veryBroken": "Acest vehicul este foarte stricat! Ca să-l repari, echipează o cheie fixă și apasă scurt [E] în fața vehiculului. Dacă are capotă, deschide-o mai întâi."
+    },
+    "towing": {
+      "alreadyHasBar": "Acest vehicul are deja cârlig de remorcare",
+      "alreadyHitched": "Ceva este deja agățat acolo",
+      "barFitted": "Cârlig de remorcare montat",
+      "barOnRear": "Cârligul de remorcare se pune în spate",
+      "barRemoved": "Cârlig de remorcare scos",
+      "doesNotFit": "Un cârlig de remorcare nu se potrivește la acest vehicul",
+      "fitBarFirst": "Montează un cârlig de remorcare ca să legi o frânghie aici",
+      "fittingBar": "Se montează cârligul de remorcare",
+      "removeBar": "Scoate cârligul de remorcare",
+      "removingBar": "Se scoate cârligul de remorcare",
+      "ropeOffFirst": "Scoate mai întâi frânghia sau remorca de pe cârlig",
+      "ropeTied": "Frânghie legată: pornește ușor",
+      "ropeTooFar": "Frânghia nu ajunge atât de departe",
+      "ropeUntied": "Frânghie dezlegată",
+      "tieFirst": "Leagă mai întâi frânghia de un cârlig de remorcare",
+      "tieToOther": "Acum leagă frânghia de partea din față a altui vehicul"
+    },
+    "trunk": {
+      "gloveboxTitle": "Torpedou %s",
+      "occupied": "Cineva se uită în acest portbagaj",
+      "open": "Deschide portbagajul",
+      "title": "Portbagaj %s"
+    },
+    "wheel": {
+      "escapeStop": "Escape: oprește",
+      "installingProgress": "Se montează roata: %d piulițe",
+      "ratchet": "Clichet",
+      "removingProgress": "Se scoate roata: %d piulițe",
+      "standBeside": "Stai lângă roată cu cheia de roți",
+      "takes": "Acest vehicul folosește: %s",
+      "threadHint": "Dă clic pe o piuliță sau alege una cu [A] și [D]. Ține apăsat butonul mouse-ului sau [Spațiu] ca s-o înșurubezi.",
+      "unavailable": "Lucrul la roți nu este disponibil; încearcă din nou curând",
+      "undoHint": "Dă clic pe o piuliță sau alege una cu [A] și [D]. Ține apăsat butonul mouse-ului sau [Spațiu] ca s-o deșurubezi."
+    }
+  },
+  "weapons": {
+    "damage": {
+      "bleeding": "(sângerare)",
+      "wounded": "Rănire: %s  -%d hp"
+    },
+    "part": {
+      "body": "corp",
+      "groin": "vintre",
+      "head": "cap",
+      "leftArm": "brațul stâng",
+      "leftLeg": "piciorul stâng",
+      "rightArm": "brațul drept",
+      "rightLeg": "piciorul drept",
+      "torso": "torace"
+    }
+  },
+  "world": {
+    "door": {
+      "pullChain": "(Ține apăsat) Trage de lanț"
+    },
+    "facility": {
+      "airstripGate": "Poarta pistei",
+      "blastDoor": "Ușă blindată",
+      "catwalk": "Pasarelă",
+      "codeListHeader": "Coduri pentru sistemul de securitate. %s:",
+      "controlTower": "Turn de control",
+      "generator": "Generator",
+      "headquarters": "Sediu central",
+      "innerDoor1": "Ușa interioară 1",
+      "innerDoor2": "Ușa interioară 2",
+      "mainControl": "Control principal",
+      "mainGate": "Poarta principală",
+      "passage1": "Pasaj 1",
+      "passage2": "Pasaj 2",
+      "shaft": "Puț"
+    },
+    "note": {
+      "chilliad": "acasă pe chilliad, era mort când am ajuns",
+      "friendsHouse": "oricine găsește asta, am hotărât să merg la un prieten",
+      "hiddenKey": "am ascuns cheia acolo, n-o vor găsi",
+      "howLong": "nu știu cât mai durează până mă găsesc",
+      "ranchLeft": "am plecat de la fermă, sunt după mine"
+    },
+    "puzzle": {
+      "computer": "Calculator",
+      "door": "Ușă",
+      "doorLocked": "Tragi de ușă, dar nu se mișcă, lacătul pare solid.\nNu ai cum să treci de aici fără o cheie.\nPoate ar trebui să cauți prin magazie?",
+      "doorUnlocked": "Ai descuiat ușa misterioasă!",
+      "hddInstalled": "Instalezi hard diskul fără să te electrocutezi, bravo!",
+      "hddInstalling": "Începi să reconectezi hard diskul la calculator.",
+      "keypadBroken": "Tastatura pare defectă",
+      "keypadNearby": "Această ușă este încuiată electronic, controlată de o tastatură cu cod din apropiere.",
+      "noHardDisk": "Încerci să pornești calculatorul, dar lipsește hard diskul.\nTe întrebi unde o fi și ți se pare foarte suspect.\nNu e nimic util în apropiere."
+    },
+    "tree": {
+      "noFuel": "Drujba nu are benzină"
+    }
+  }
+}

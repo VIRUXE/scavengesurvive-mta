@@ -2,7 +2,7 @@
 -- Mirrors ../ScavengeSurvive/gamemodes/sss/core/weapon/{weapon,ammunition,loot,interact}.pwn.
 local Ammo = {}
 
--- Ammo.tr(text): a label word in the reader's language; the client sets it to lib lang.text, identity elsewhere
+-- Ammo.tr(key): a label word in the reader's language; the client sets it to lib lang.text, the server to English
 Ammo.tr = function(s)
     return s
 end
@@ -221,7 +221,7 @@ function Ammo.unload(def, data, defaultAmmo)
     local state = Ammo.weaponState(def, data, defaultAmmo)
     local total = state.mag + state.reserve
     if total <= 0 or not state.ammoItem then
-        return false, "WEAPAUNLOAD"
+        return false, "items.toast.weaponUnloaded"
     end
     return true, { mag = 0, reserve = 0, ammoItem = nil }, { uname = state.ammoItem, data = { rounds = total } }
 end
@@ -238,7 +238,7 @@ function Ammo.transfer(srcDef, srcData, dstDef, dstData, defaultAmmo)
         return false, "NOTRANSFER"
     end
     if srcDef.categoryData.calibre ~= dstDef.categoryData.calibre then
-        return false, "AMWRONGCALI"
+        return false, "items.toast.calibreMismatch"
     end
 
     if srcIsAmmo and dstIsWep then
@@ -246,7 +246,7 @@ function Ammo.transfer(srcDef, srcData, dstDef, dstData, defaultAmmo)
         local dstState = Ammo.weaponState(dstDef, dstData, defaultAmmo)
         local dstTotal = dstState.mag + dstState.reserve
         if dstTotal > 0 and dstState.ammoItem and dstState.ammoItem ~= srcDef.uname then
-            return false, "AMDIFFATYPE"
+            return false, "items.toast.ammoTypeMismatch"
         end
         local magSize = math.max(0, math.floor(tonumber(dstDef.categoryData.magSize) or 0))
         local maxReserve = magSize * math.max(0, math.floor(tonumber(dstDef.categoryData.maxReserveMags) or 0))
@@ -264,7 +264,7 @@ function Ammo.transfer(srcDef, srcData, dstDef, dstData, defaultAmmo)
 
     if srcIsAmmo and dstIsAmmo then
         if srcDef.uname ~= dstDef.uname then
-            return false, "AMMIXINTINS"
+            return false, "items.toast.ammoMixTin"
         end
         local srcRounds = Ammo.ammoRounds(srcDef, srcData)
         local dstRounds = Ammo.ammoRounds(dstDef, dstData)
@@ -276,7 +276,7 @@ function Ammo.transfer(srcDef, srcData, dstDef, dstData, defaultAmmo)
         local srcState = Ammo.weaponState(srcDef, srcData, defaultAmmo)
         local srcTotal = srcState.mag + srcState.reserve
         if srcTotal > 0 and srcState.ammoItem and srcState.ammoItem ~= dstDef.uname then
-            return false, "AMDIFFATYPE"
+            return false, "items.toast.ammoTypeMismatch"
         end
         local dstRounds = Ammo.ammoRounds(dstDef, dstData)
         local moved = srcTotal
@@ -294,7 +294,7 @@ function Ammo.transfer(srcDef, srcData, dstDef, dstData, defaultAmmo)
             return true, "AMTRANS", srcState, dstState, 0
         end
         if dstTotal > 0 and dstState.ammoItem and dstState.ammoItem ~= srcState.ammoItem then
-            return false, "AMDIFFATYPE"
+            return false, "items.toast.ammoTypeMismatch"
         end
         local dstMagSize = math.max(0, math.floor(tonumber(dstDef.categoryData.magSize) or 0))
         local dstMaxRes = dstMagSize * math.max(0, math.floor(tonumber(dstDef.categoryData.maxReserveMags) or 0))
@@ -343,7 +343,7 @@ function Ammo.displayName(def, data, resolveItemType, resolveCalibreName, defaul
         local cal = def.categoryData.calibre
         local calName = (resolveCalibreName and resolveCalibreName(cal)) or cal
         local state = Ammo.weaponState(def, data, defaultAmmo)
-        local ammoLabel = tr("Unloaded")
+        local ammoLabel = tr("items.ammo.unloaded")
         if state.ammoItem and resolveItemType then
             local ammoDef = resolveItemType(state.ammoItem)
             if ammoDef then
@@ -355,14 +355,14 @@ function Ammo.displayName(def, data, resolveItemType, resolveCalibreName, defaul
     if Ammo.isLiquidWeapon(def) then -- like the Petrol Can's own label: "Chainsaw (Petrol 1.5/2.00)"
         local units = Ammo.fuelUnits(data)
         if units <= 0 then
-            return string.format("%s (%s)", def.name, tr("Empty"))
+            return string.format("%s (%s)", def.name, tr("items.inventory.empty"))
         end
         local per = Ammo.FUEL_UNITS_PER_LITRE
-        local liquid = tr(def.categoryData.liquid)
+        local liquid = tr("liquid." .. def.categoryData.liquid)
         return string.format("%s (%s %.1f/%.2f)", def.name, liquid, units / per, Ammo.fuelCapacity(def) / per)
     end
     if Ammo.isSprayWeapon(def) and Ammo.sprayUnits(def, data) <= 0 then
-        return string.format("%s (%s)", def.name, tr("Empty"))
+        return string.format("%s (%s)", def.name, tr("items.inventory.empty"))
     end
     if Ammo.isAmmoItem(def) then
         local cal = def.categoryData.calibre

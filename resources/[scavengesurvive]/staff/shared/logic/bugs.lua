@@ -1,6 +1,6 @@
 -- The bug tracker's rules and texts (pure): categories, statuses, the report form's limits and checks, and how a
 -- report, its snapshot and its conversation read as text. Server and client both load it (server/bugs.lua,
--- client/bugs.lua). Texts a player sees are English here and translated by the caller (tr, identity by default).
+-- client/bugs.lua). Texts a player sees are keys here and translated by the caller (tr, English by default).
 local CATEGORIES = { "item", "vehicle", "world", "combat", "building", "interface", "crash", "other" }
 local STATUSES =
     { "new", "confirmed", "need_info", "in_progress", "retest", "fixed", "wontfix", "duplicate", "invalid" }
@@ -14,50 +14,62 @@ local TAG_STATUS = { open = "confirmed", retest = "retest", fixed = "fixed" }
 
 -- lang:begin
 local CATEGORY_LABEL = {
-    item = "Item",
-    vehicle = "Vehicle",
-    world = "World or map",
-    combat = "Combat",
-    building = "Building",
-    interface = "Interface",
-    crash = "Crash or lag",
-    other = "Something else",
+    item = "staff.kind.item",
+    vehicle = "common.kind.vehicle",
+    world = "staff.kind.world",
+    combat = "staff.kind.combat",
+    building = "staff.kind.building",
+    interface = "staff.kind.interface",
+    crash = "staff.kind.crash",
+    other = "staff.kind.other",
 }
 -- shown under the category buttons: what makes the automatic snapshot useful for that kind of bug
 local CATEGORY_HINT = {
-    item = "Hold the item or stand over it: the item in your hands is recorded with the report.",
-    vehicle = "Sit in the vehicle or stand next to it: it is recorded with the report.",
-    world = "Stand on the exact spot: your position is recorded with the report.",
-    combat = "Say who was involved and which weapon. Report it where it happened if you can.",
-    building = "Stand next to the structure: your position is recorded with the report.",
-    interface = "Say which window or menu it is and what you pressed. Not every window shows in the screenshot.",
-    crash = "Say what you were doing in the seconds before. Your FPS and recent errors are recorded.",
-    other = "Report it where it happens: your position is recorded with the report.",
+    item = "staff.hint.item",
+    vehicle = "staff.hint.vehicle",
+    world = "staff.hint.world",
+    combat = "staff.hint.combat",
+    building = "staff.hint.building",
+    interface = "staff.hint.interface",
+    crash = "staff.hint.crash",
+    other = "staff.hint.other",
 }
 local STATUS_LABEL = {
-    new = "New",
-    confirmed = "Confirmed",
-    need_info = "More information needed",
-    in_progress = "Being fixed",
-    retest = "Fixed, please retest",
-    fixed = "Fixed",
-    wontfix = "Will not be fixed",
-    duplicate = "Duplicate",
-    invalid = "Not a bug",
+    new = "staff.status.new",
+    confirmed = "staff.status.confirmed",
+    need_info = "staff.status.needInfo",
+    in_progress = "staff.status.inProgress",
+    retest = "staff.status.retest",
+    fixed = "staff.status.fixed",
+    wontfix = "staff.status.wontfix",
+    duplicate = "staff.status.duplicate",
+    invalid = "staff.status.invalid",
 }
 local REFUSAL = {
-    TOO_SHORT = "Describe what happened in a little more detail (20 characters at least).",
-    TOO_SOON = "You sent a report a moment ago. Wait a minute before the next one.",
-    DAILY_LIMIT = "You have reached today's limit of bug reports. Thank you for all of them!",
-    NOT_FOUND = "That report no longer exists.",
-    NOT_YOURS = "That report is not yours.",
-    NOT_KNOWN = "That issue is closed.",
-    ALREADY = "You are already on that issue.",
-    EMPTY = "Write a message first.",
-    SLOW_DOWN = "Wait a few seconds before the next message.",
-    FAILED = "That could not be saved; try again in a moment.",
+    TOO_SHORT = "staff.error.tooShort",
+    TOO_SOON = "staff.error.tooSoon",
+    DAILY_LIMIT = "staff.error.dailyLimit",
+    NOT_FOUND = "staff.error.notFound",
+    NOT_YOURS = "staff.error.notYours",
+    NOT_KNOWN = "staff.error.issueClosed",
+    ALREADY = "staff.error.alreadyOn",
+    EMPTY = "staff.error.emptyMessage",
+    SLOW_DOWN = "staff.error.slowDown",
+    FAILED = "staff.error.saveFailed",
 }
 -- lang:end
+
+-- The English of a category or status for the places that are English whatever the reader (staff's triage tab,
+-- the Discord mirror and the issues forum): the label tables hold keys.
+local function categoryEn(category)
+    local key = CATEGORY_LABEL[category]
+    return key and exports.data:t("en", key) or category
+end
+
+local function statusEn(status)
+    local key = STATUS_LABEL[status]
+    return key and exports.data:t("en", key) or status
+end
 
 -- what staff can ask with one click when a report lacks something (English; sent in the reporter's language)
 local ASKS = {
@@ -245,8 +257,8 @@ local function staffText(b, original)
         string.format(
             "#%d  %s  %s  by %s (%s)%s",
             b.id,
-            CATEGORY_LABEL[b.category] or b.category,
-            STATUS_LABEL[b.status] or b.status,
+            categoryEn(b.category),
+            statusEn(b.status),
             tostring(b.name),
             tostring(b.source_lang or b.lang or "?"),
             (not original and b.translated ~= 1) and "  (not translated)" or ""
@@ -299,7 +311,7 @@ end
 -- messages in their own language when the translation has arrived.
 local function conversation(messages, forStaff, original, tr)
     tr = tr or function(s)
-        return s
+        return exports.data:t("en", s)
     end
     local lines = {}
     for _, m in ipairs(messages or {}) do
@@ -319,7 +331,8 @@ local function conversation(messages, forStaff, original, tr)
             elseif m.kind == "staff" and m.body_reporter and m.body_reporter ~= "" then
                 body = m.body_reporter
             end
-            local who = m.kind == "staff" and (forStaff and tostring(m.name) or tr("Staff")) or tostring(m.name)
+            local who = m.kind == "staff" and (forStaff and tostring(m.name) or tr("common.mode.staff"))
+                or tostring(m.name)
             lines[#lines + 1] = string.format("%s  %s: %s", at, who, tostring(body))
         end
     end
@@ -332,10 +345,10 @@ local function playerText(b, tr)
         string.format(
             "#%d  %s  %s",
             b.id,
-            tr(CATEGORY_LABEL[b.category] or "Something else"),
+            tr(CATEGORY_LABEL[b.category] or CATEGORY_LABEL.other),
             tostring(b.created or "")
         ),
-        tr("Status") .. ": " .. tr(STATUS_LABEL[b.status] or "New"),
+        tr("common.list.status") .. ": " .. tr(STATUS_LABEL[b.status] or STATUS_LABEL.new),
         "",
     }
     if b.mine then
@@ -388,7 +401,7 @@ local function forumBody(b)
     local lines = {
         string.format(
             "**Kind:** %s · **Reported by:** %s · in-game report %d",
-            CATEGORY_LABEL[b.category] or b.category,
+            categoryEn(b.category),
             forumSafe(b.name, 24),
             b.id
         ),
@@ -410,7 +423,7 @@ local function forumBody(b)
 end
 
 local function forumStatusLine(status, other)
-    return string.format("Status: **%s**%s", STATUS_LABEL[status] or status, other and (" of report " .. other) or "")
+    return string.format("Status: **%s**%s", statusEn(status), other and (" of report " .. other) or "")
 end
 
 local function forumMessageLine(name, fromStaff, text)
@@ -428,7 +441,7 @@ local function discordNew(b, timestamp)
     local text = string.format(
         ":beetle: **Bug #%d** (%s) from **%s** · <t:%d:F>%s\n%s",
         b.id,
-        CATEGORY_LABEL[b.category] or b.category,
+        categoryEn(b.category),
         discordSafe(b.name, 24),
         timestamp,
         c.zone and (" · " .. discordSafe(c.zone, 40)) or "",
@@ -447,7 +460,7 @@ local function discordStatus(id, actor, status, other)
     return string.format(
         ":beetle: **Bug #%d** is now **%s**%s (%s)",
         id,
-        STATUS_LABEL[status] or status,
+        statusEn(status),
         other and (" of #" .. other) or "",
         discordSafe(actor, 24)
     )
@@ -475,6 +488,8 @@ return {
     forumStatusLine = forumStatusLine,
     forumMessageLine = forumMessageLine,
     CATEGORY_LABEL = CATEGORY_LABEL,
+    categoryEn = categoryEn,
+    statusEn = statusEn,
     CATEGORY_HINT = CATEGORY_HINT,
     STATUS_LABEL = STATUS_LABEL,
     REFUSAL = REFUSAL,

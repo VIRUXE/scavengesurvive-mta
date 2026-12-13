@@ -320,7 +320,7 @@ function towingActions(heldUname)
             local angle = vlogic.angleToVehicle(px, py, vx, vy, rz)
             local rear, front = vlogic.isRear(angle), vlogic.isFront(angle)
             local vehicleType = exports.data:vehicleType(getElementData(vehicle, "vehicles.type"))
-            local name = vehicleType and lang.text(vehicleType.name) or getVehicleName(vehicle)
+            local name = vehicleType and vehicleType.name or getVehicleName(vehicle)
             local id = "vehicle:" .. tostring(getElementData(vehicle, "vehicles.id")) .. ":"
             local added = false
             local function add(key, label, event, action)
@@ -335,19 +335,24 @@ function towingActions(heldUname)
             end
             local roped = ropes[vehicle] ~= nil
             if rear and roped then
-                add("untie_rope", lang.text("Untie rope"), "vehicleTowActionRequested", "untie_rope")
+                add("untie_rope", lang.text("common.vehicle.untieRope"), "vehicleTowActionRequested", "untie_rope")
             elseif
                 rear
                 and getElementData(vehicle, "vehicles.towbar") == true
                 and not getVehicleTowedByVehicle(vehicle)
             then
-                add("remove_towbar", lang.text("Remove tow bar"), "vehicleTowActionRequested", "remove_towbar")
+                add(
+                    "remove_towbar",
+                    lang.text("vehicles.towing.removeBar"),
+                    "vehicleTowActionRequested",
+                    "remove_towbar"
+                )
             end
             if front and towerOf(vehicle) then
-                add("untie_rope", lang.text("Untie rope"), "vehicleTowActionRequested", "untie_rope")
+                add("untie_rope", lang.text("common.vehicle.untieRope"), "vehicleTowActionRequested", "untie_rope")
             end
             if added and rear and getElementData(vehicle, "vehicles.containerId") then
-                add("trunk", lang.text("Open trunk"), "vehicleInteractRequested", "trunk_open")
+                add("trunk", lang.text("vehicles.trunk.open"), "vehicleInteractRequested", "trunk_open")
             end
         end
     end

@@ -1550,7 +1550,7 @@ local function jetRefuelTick(player)
     end
     if ok and not jetPumpPowered(act.pump) then
         ok = false
-        toast(player, lang.textFor(player, "The pump has no power"))
+        toast(player, lang.textFor(player, "vehicles.fuel.pumpNoPower"))
     end
     if ok then
         local step = jetLogic.pourStep(act.maxFuel - vinf.fuel - act.poured, jetPumpStock(act.pump) - act.poured)
@@ -1592,7 +1592,7 @@ net.handler("fuelPumpInteractRequested", function(player)
     local transfer = math.min(CAN_CAPACITY - amount, pump.stock)
     local ms = math.max(500, math.ceil(transfer / PUMP_LITRES_PER_TICK) * PUMP_TICK_MS)
     setPedAnimation(player, "PED", "DRIVE_BOAT", -1, true, false, false, false)
-    triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "Filling petrol can"), ms)
+    triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "vehicles.fuel.fillCan"), ms)
     -- the pump comes in as an upvalue: a table passed as a setTimer argument arrives as a copy, and the stock
     -- taken from a copy never leaves the pump
     local canId, outlet = held.id, pump
@@ -1859,7 +1859,7 @@ net.handler("lockToggleRequested", function(player)
         return
     end
     if inf.locked == vlogic.LOCK_OPEN and not hasLockable(v, inf) then
-        return toast(player, lang.textFor(player, "There is nothing left to lock on this vehicle"))
+        return toast(player, lang.textFor(player, "vehicles.lock.nothingLeft"))
     end
     if inf.locked == vlogic.LOCK_OPEN and inf.lockGrade == vlogic.GRADE_BUSTED then
         return toast(player, "LOCKBUSTED")
@@ -1895,7 +1895,11 @@ net.handler("handbrakeToggleRequested", function(player)
     inf.handbrake = inf.handbrake == 1 and 0 or 1
     setElementData(v, "vehicles.handbrake", inf.handbrake, "broadcast", "deny")
     db.exec("UPDATE vehicles SET handbrake = ? WHERE id = ?", { inf.handbrake, inf.id })
-    toast(player, inf.handbrake == 1 and lang.textFor(player, "Handbrake on") or lang.textFor(player, "Handbrake off"))
+    toast(
+        player,
+        inf.handbrake == 1 and lang.textFor(player, "vehicles.handbrake.on")
+            or lang.textFor(player, "vehicles.handbrake.off")
+    )
     log.event("vehicle.handbrakeToggled", vehicleLine(v, { player = player, handbrake = inf.handbrake }))
 end, { rate = 3 })
 
@@ -2918,7 +2922,7 @@ local function startEngineRepair(player, vehicle, held)
     -- upstream repair.pwn ran the Repair skill through the per-tick health step, so skill made repairs slower;
     -- the port shortens the hold instead
     local ms = exports.character:skillTimeModifier(player, 3000, "Repair")
-    triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "Repairing"), ms)
+    triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "vehicles.bay.repairing"), ms)
     local timer = setTimer(function(p, veh)
         activeActions[p] = nil
         if not isElement(p) or not isElement(veh) then
@@ -2980,13 +2984,13 @@ local function runBayAction(player, vehicle, actionId, held)
     local ms = engineOff and STARTER_HOLD_MS or BATTERY_HOLD_MS
     local label
     if actionId == bay.UNBOLT_BATTERY then
-        label = lang.textFor(player, "Unbolting battery")
+        label = lang.textFor(player, "vehicles.bay.unboltingBattery")
     elseif actionId == bay.TIGHTEN_BATTERY then
-        label = lang.textFor(player, "Tightening battery")
+        label = lang.textFor(player, "vehicles.bay.tighteningBattery")
     elseif actionId == bay.UNBOLT_STARTER then
-        label = lang.textFor(player, "Unbolting starter motor")
+        label = lang.textFor(player, "vehicles.bay.unboltingStarter")
     else
-        label = lang.textFor(player, "Tightening starter motor")
+        label = lang.textFor(player, "vehicles.bay.tighteningStarter")
     end
     beginBayHold(
         player,
@@ -3325,14 +3329,14 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
             return toast(player, text)
         end
         if vlogic.fuelKind(vt and vt.model or getElementModel(vehicle)) ~= "jet" then
-            return refused("PETROL_ONLY", lang.textFor(player, "This vehicle runs on petrol, not jet fuel."))
+            return refused("PETROL_ONLY", lang.textFor(player, "vehicles.fuel.petrolOnly"))
         end
         local maxFuel = vt and vt.maxFuel or 60.0
         if inf.fuel >= maxFuel then
             return toast(player, "TANKFULL")
         end
         if not jetPumpPowered(jetPump) then
-            return refused("PUMP_UNPOWERED", lang.textFor(player, "The pump has no power"))
+            return refused("PUMP_UNPOWERED", lang.textFor(player, "vehicles.fuel.pumpNoPower"))
         end
         if jetPumpStock(jetPump) <= 0 then
             return refused("PUMP_EMPTY", "EMPTY")
@@ -3341,7 +3345,7 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
         setPedAnimation(player, "PED", "DRIVE_BOAT", -1, true, false, false, false)
         local total = math.min(jetPumpStock(jetPump), maxFuel - inf.fuel)
         local ms = math.max(500, math.ceil(total / jetLogic.LITRES_PER_TICK) * jetLogic.TICK_MS)
-        triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "Refuelling"), ms)
+        triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "vehicles.fuel.refuelling"), ms)
         activeActions[player] = {
             actionType = "jetrefuel",
             vehicle = vehicle,
@@ -3366,7 +3370,7 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
                 "vehicle.refuelRefused",
                 vehicleLine(vehicle, { player = player, ok = false, code = "JET_FUEL_ONLY" })
             )
-            return toast(player, lang.textFor(player, "This aircraft runs on jet fuel, not petrol."))
+            return toast(player, lang.textFor(player, "vehicles.fuel.jetOnly"))
         end
         local maxFuel = vt and vt.maxFuel or 60.0
         if inf.fuel >= maxFuel then
@@ -3380,7 +3384,7 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
         setPedAnimation(player, "PED", "DRIVE_BOAT", -1, true, false, false, false)
         local total = math.min(canFuel, maxFuel - inf.fuel)
         local ms = math.max(500, math.ceil(total / REFUEL_LITRES_PER_TICK) * REFUEL_TICK_MS)
-        triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "Refuelling"), ms)
+        triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "vehicles.fuel.refuelling"), ms)
         -- the petrol moves a tick at a time while the key is held; letting go keeps what has poured so far
         local timer = setTimer(refuelTick, REFUEL_TICK_MS, 0, player)
         activeActions[player] = {
@@ -3448,10 +3452,7 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
                 "vehicle.wheelRefused",
                 vehicleLine(vehicle, { player = player, ok = false, code = "WRONG_STYLE", uname = uname })
             )
-            return toast(
-                player,
-                lang.formatFor(player, "This vehicle takes a %s", lang.itemName("Wheel" .. stem, player))
-            )
+            return toast(player, lang.formatFor(player, "vehicles.wheel.takes", lang.itemName("Wheel" .. stem, player)))
         end
         return toast(player, "WHEEL_LAY")
     end
@@ -3461,25 +3462,25 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
             toast(player, message)
         end
         if activeActions[player] or bodySrv.busy(vehicle) then
-            return refuse("BUSY", lang.textFor(player, "Finish the current vehicle work first"))
+            return refuse("BUSY", lang.textFor(player, "vehicles.general.finishFirst"))
         end
         if getPedOccupiedVehicle(player) then
-            return refuse("IN_VEHICLE", lang.textFor(player, "Get out of the vehicle first"))
+            return refuse("IN_VEHICLE", lang.textFor(player, "vehicles.general.getOutFirst"))
         end
         if vlogic.isFront(angle) or vlogic.isRear(angle) then
-            return refuse("WHEEL_REACH", lang.textFor(player, "Stand beside the wheel with the Tyre Wrench"))
+            return refuse("WHEEL_REACH", lang.textFor(player, "vehicles.wheel.standBeside"))
         end
         local lx, ly = toLocal(getElementMatrix(vehicle), px, py, pz)
         local wheel = vlogic.nearestDamagedWheel(lx, ly, { 2, 2, 2, 2 })
         local positions = { { -1, 1 }, { -1, -1 }, { 1, 1 }, { 1, -1 } }
         local pos = positions[wheel]
         if (lx - pos[1]) ^ 2 + (ly - pos[2]) ^ 2 > 2.25 then
-            return refuse("WHEEL_REACH", lang.textFor(player, "Stand beside the wheel with the Tyre Wrench"))
+            return refuse("WHEEL_REACH", lang.textFor(player, "vehicles.wheel.standBeside"))
         end
         local tires = { getVehicleWheelStates(vehicle) }
         local removing = tires[wheel] ~= 2
         if not lugSrv then
-            return refuse("UNAVAILABLE", lang.textFor(player, "Wheel work is unavailable; try again shortly"))
+            return refuse("UNAVAILABLE", lang.textFor(player, "vehicles.wheel.unavailable"))
         end
         lugSrv.begin(player, vehicle, wheel, removing, held, px, py, pz, tires)
         log.event(
@@ -3571,7 +3572,7 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
     if atLock then
         if uname == "Key" then
             if inf.locked == vlogic.LOCK_OPEN and not hasLockable(vehicle, inf) then
-                return toast(player, lang.textFor(player, "There is nothing left to lock on this vehicle"))
+                return toast(player, lang.textFor(player, "vehicles.lock.nothingLeft"))
             end
             local ok, err = vlogic.canUseKey(held.data, inf.keyCode)
             if not ok then
@@ -3600,7 +3601,7 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
 
         if uname == "LocksmithKit" or uname == "WheelLock" or uname == "ComboLockChain" then
             if not hasLockable(vehicle, inf) then
-                return toast(player, lang.textFor(player, "There is nothing left to lock on this vehicle"))
+                return toast(player, lang.textFor(player, "vehicles.lock.nothingLeft"))
             end
             local doorless = vlogic.isDoorless(getElementModel(vehicle), vt and vt.notLockable)
             -- every vehicle has a key code now (its ignition's): a lock is fitted when a kit or a chain put it there.
@@ -3625,8 +3626,8 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
             cancelHoldAction(player)
             setPedAnimation(player, "COP_AMBIENT", "COPBROWSE_LOOP", -1, true, false, false, false)
             local chained = uname == "WheelLock" or uname == "ComboLockChain"
-            local label = chained and lang.textFor(player, "Fitting the lock and chain")
-                or lang.textFor(player, "Crafting key")
+            local label = chained and lang.textFor(player, "vehicles.lock.fittingChain")
+                or lang.textFor(player, "vehicles.lock.craftingKey")
             triggerClientEvent(player, "vehicleHoldStarted", player, label, 3000)
             local timer = setTimer(function(p, veh, kitId)
                 activeActions[p] = nil
@@ -3789,7 +3790,13 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
             cancelHoldAction(player)
             setPedAnimation(player, "COP_AMBIENT", "COPBROWSE_LOOP", -1, true, false, false, false)
             local ms = exports.character:skillTimeModifier(player, KEYPAD_HOLD_MS, "Construction")
-            triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "Installing keypad"), ms)
+            triggerClientEvent(
+                player,
+                "vehicleHoldStarted",
+                player,
+                lang.textFor(player, "vehicles.lock.installingKeypad"),
+                ms
+            )
             local timer = setTimer(function(p, veh, kitId)
                 activeActions[p] = nil
                 if not isElement(p) or not isElement(veh) then
@@ -3817,13 +3824,13 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
             if carmourSrv.armoured(vehicle) then
                 return toast(player, "DOORARMOURED")
             end
-            return lockwork.pick(player, vehicle, held, lang.textFor(player, "Picking the door lock"))
+            return lockwork.pick(player, vehicle, held, lang.textFor(player, "vehicles.lock.pickDoor"))
         end
         if uname == "Screwdriver" and inf.locked > 0 then
             if carmourSrv.armoured(vehicle) then
                 return toast(player, "DOORARMOURED")
             end
-            return lockwork.bust(player, vehicle, held, lang.textFor(player, "Forcing the door lock"), "door")
+            return lockwork.bust(player, vehicle, held, lang.textFor(player, "vehicles.lock.forceDoor"), "door")
         end
     end
 
@@ -3841,10 +3848,10 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
         local lidGone = bootLidGone(vehicle)
         local trunkShut = inf.locked > 0 and inf.trunkGrade ~= vlogic.GRADE_BUSTED and not lidGone
         if vlogic.PICK_TOOLS[uname] and trunkShut then
-            return lockwork.pick(player, vehicle, held, lang.textFor(player, "Picking the trunk lock"))
+            return lockwork.pick(player, vehicle, held, lang.textFor(player, "vehicles.lock.pickTrunk"))
         end
         if uname == "Screwdriver" and trunkShut then
-            return lockwork.bust(player, vehicle, held, lang.textFor(player, "Forcing the trunk lock"), "trunk")
+            return lockwork.bust(player, vehicle, held, lang.textFor(player, "vehicles.lock.forceTrunk"), "trunk")
         end
 
         if trunkShut then
@@ -3874,7 +3881,7 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
                     "vehicle.trunkClosed",
                     vehicleLine(vehicle, { player = player, ok = false, code = "TRUNK_IN_USE", viewers = viewers })
                 )
-                return toast(player, lang.textFor(player, "Someone is looking in this trunk"))
+                return toast(player, lang.textFor(player, "vehicles.trunk.occupied"))
             end
             setVehicleDoorOpenRatio(vehicle, 1, 0, 500)
             markUsed(vehicle)
@@ -3883,7 +3890,11 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
         end
         setVehicleDoorOpenRatio(vehicle, 1, 1, 500)
         markUsed(vehicle)
-        local tname = lang.formatFor(player, "%s Trunk", vt and vt.name or lang.textFor(player, "Vehicle"))
+        local tname = lang.formatFor(
+            player,
+            "vehicles.trunk.title",
+            vt and vt.name or lang.textFor(player, "common.kind.vehicle")
+        )
         exports.items:openTrunkContainer(player, vehicle, inf.containerId, tname, vt and vt.trunkSize or 40)
         return
     end
@@ -3897,7 +3908,7 @@ net.handler("vehicleInteractRequested", function(player, vehicle, capX, capY, ca
             end
         end
         log.event("vehicle.refuelRefused", vehicleLine(vehicle, { player = player, ok = false, code = "FUEL_CAP" }))
-        return toast(player, lang.textFor(player, "Refuel at the fuel cap: stand at it, face it and look at it"))
+        return toast(player, lang.textFor(player, "vehicles.fuel.standAtCap"))
     end
 end, { rate = 3 })
 
@@ -3917,7 +3928,11 @@ net.handler("gloveboxOpenRequested", function(player)
     end
     local vt = exports.data:vehicleType(inf.uname)
     markUsed(vehicle)
-    local title = lang.formatFor(player, "%s Glovebox", vt and vt.name or lang.textFor(player, "Vehicle"))
+    local title = lang.formatFor(
+        player,
+        "vehicles.trunk.gloveboxTitle",
+        vt and vt.name or lang.textFor(player, "common.kind.vehicle")
+    )
     exports.items:openGlovebox(player, vehicle, inf.gloveboxId, title, vt and vt.glovebox or 4)
     log.event("vehicle.gloveboxOpened", vehicleLine(vehicle, { player = player, container_id = inf.gloveboxId }))
 end, { rate = 3 })
@@ -3939,7 +3954,7 @@ addEventHandler("onVehicleEnter", resourceRoot, function(player, seat)
         and getElementData(player, "tutorial.active") ~= true
         and vlogic.repairTipKey(getElementHealth(source))
     if key then
-        exports.ui:showTip(player, exports.data:t(exports.auth:getLanguage(player), key), false, 20000)
+        exports.ui:showTip(player, lang.textFor(player, key), false, 20000)
     end
 end)
 

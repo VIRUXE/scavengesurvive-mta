@@ -27,7 +27,7 @@ return function(ctx)
             st.crashMs = 0 -- a fresh dose ends the come-down
         end
         st.dirty = true
-        notice(player, lang.formatFor(player, "Taken %s", lang.textFor(player, name)))
+        notice(player, lang.formatFor(player, "character.medical.taken", lang.textFor(player, medical.drugText(name))))
         ctx.sendStats(player, true)
         return true
     end
@@ -53,7 +53,10 @@ return function(ctx)
         local sync = #off > 0
         local crashStarted = false
         for _, name in ipairs(off) do
-            notice(player, lang.formatFor(player, "%s has worn off", lang.textFor(player, name)))
+            notice(
+                player,
+                lang.formatFor(player, "character.medical.wornOff", lang.textFor(player, medical.drugText(name)))
+            )
             if name == "Adrenaline" then
                 st.crashMs = medical.CRASH_MS
                 crashStarted = true
@@ -107,7 +110,8 @@ return function(ctx)
             infection = st.infection,
             knockedOut = ctx.isKnockedOut(patient),
             hp = st.hp,
-        }, st
+        },
+            st
     end
 
     function M.canStart(healer, patient, uname, data)

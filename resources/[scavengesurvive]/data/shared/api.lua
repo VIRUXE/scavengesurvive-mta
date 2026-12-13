@@ -1,6 +1,6 @@
--- Static gamemode data: item types, loot tables, vehicle types and translations from data/generated.
--- Everything lives in this local table; the exports at the bottom are the only globals, and the file
--- returns the table.
+-- Static gamemode data: item types, loot tables and vehicle types from data/generated, and the translations from
+-- data/lang/<code>.json. Everything lives in this local table; the exports at the bottom are the only globals, and the
+-- file returns the table.
 local Data = {}
 
 local function readSource(path)
@@ -27,12 +27,47 @@ local modelMap = loadModelMap()
 local items = assert(loadGenerated("item_types"), "data: generated/item_types.lua missing")
 local loot = assert(loadGenerated("loot_tables"), "data: generated/loot_tables.lua missing")
 local vehicles = assert(loadGenerated("vehicle_types"), "data: generated/vehicle_types.lua missing")
-local langs = {}
-local strings = {} -- code -> English text -> translation (generated/strings_<code>.lua)
+
+-- Translations: every text has one dotted key ("items.inventory.drop", "item.M9Pistol.name"); lang/<code>.json holds
+-- them nested by the key's parts and is flattened here into key -> text. A language is read the first time it is
+-- asked for (a client mostly needs English and its own); an unknown code gets an empty table, so English answers.
+local KNOWN_LANGUAGE = {}
 for _, code in ipairs(LANGUAGES) do
-    langs[code] = loadGenerated("lang_" .. code) or {}
-    strings[code] = code ~= "en" and loadGenerated("strings_" .. code) or {}
+    KNOWN_LANGUAGE[code] = true
 end
+
+local function flatten(node, prefix, out)
+    for k, v in pairs(node) do
+        local key = prefix .. tostring(k)
+        if type(v) == "table" then
+            flatten(v, key .. ".", out)
+        elseif type(v) == "string" then
+            out[key] = v
+        end
+    end
+    return out
+end
+
+local texts = {} -- code -> key -> text
+local function textsOf(code)
+    local t = texts[code]
+    if t then
+        return t
+    end
+    t = {}
+    local path = "lang/" .. tostring(code) .. ".json"
+    if KNOWN_LANGUAGE[code] and fileExists(path) then
+        local tree = fromJSON(readSource(path))
+        if type(tree) == "table" then
+            flatten(tree, "", t)
+        else
+            outputDebugString("data: " .. path .. " is not valid JSON", 1)
+        end
+    end
+    texts[code] = t
+    return t
+end
+textsOf("en")
 
 for _, def in pairs(items.byUname) do
     def.mtaModel, def.sampOnly = modelMap.resolve(def.model)
@@ -121,17 +156,24 @@ function Data.languageName(code)
     return LANGUAGE_NAMES[code] or tostring(code)
 end
 
--- Upstream's language files carry "(REQUIRES TRANSLATION:'…')" where a line was never translated; the player
--- gets the English line instead of the marker (docs/languages-qa.md counts them as untranslated).
-local UNTRANSLATED = "(REQUIRES TRANSLATION"
-
-function Data.t(lang, key, ...)
-    local s = (langs[lang] or {})[key]
-    if type(s) ~= "string" or s:sub(1, #UNTRANSLATED) == UNTRANSLATED then
-        s = langs.en[key] or key
+-- A text in a language by its key: the language's own, else English, else the key itself (so a wrong key shows on
+-- screen). With arguments it is string.format'ed; when the translation does not take them, the English template is
+-- used, and when that fails too the text comes back unformatted.
+function Data.t(code, key, ...)
+    if type(key) ~= "string" then
+        return key
     end
-    if select("#", ...) > 0 then
-        local ok, out = pcall(string.format, s, ...)
+    local en = textsOf("en")
+    local s = textsOf(code)[key] or en[key] or key
+    if select("#", ...) == 0 then
+        return s
+    end
+    local ok, out = pcall(string.format, s, ...)
+    if ok then
+        return out
+    end
+    if en[key] and en[key] ~= s then
+        ok, out = pcall(string.format, en[key], ...)
         if ok then
             return out
         end
@@ -139,21 +181,26 @@ function Data.t(lang, key, ...)
     return s
 end
 
--- A text in a language, looked up by its English text (item names, the items UI's labels and messages, format
--- templates with their placeholders); the English text comes back unchanged when a language has no entry for it.
-function Data.translate(lang, english)
-    local s = (strings[lang] or {})[english]
-    return type(s) == "string" and s or english
+-- true when English (lang/en.json) has the key
+function Data.has(key)
+    return textsOf("en")[key] ~= nil
 end
 
--- An item type's name in a language; the uname itself for an unknown type.
-function Data.itemName(lang, uname)
+-- An item type's name in a language (item.<uname>.name; a vehicle salvage part's is a template filled with the
+-- vehicle's name); the type's English data name when the key is missing, the uname itself for an unknown type.
+function Data.itemName(code, uname)
     local def = items.byUname[uname]
-    if def and def.partName then -- a vehicle salvage part: its template in the language, with the vehicle's name
-        local ok, name = pcall(string.format, Data.translate(lang, def.partName), def.partVehicle)
-        return ok and name or def.name
+    if not def then
+        return tostring(uname)
     end
-    return def and Data.translate(lang, def.name) or tostring(uname)
+    local key = "item." .. uname .. ".name"
+    if not Data.has(key) then
+        return def.name or tostring(uname)
+    end
+    if def.partVehicle then
+        return Data.t(code, key, def.partVehicle)
+    end
+    return Data.t(code, key)
 end
 
 -- Export wrappers: other resources call exports.data:itemType(uname) etc. (exports must be global functions).
@@ -208,16 +255,16 @@ function vehicleTypeByModel(model)
     return Data.vehicleTypeByModel(model)
 end
 
-function t(lang, key, ...)
-    return Data.t(lang, key, ...)
+function t(code, key, ...)
+    return Data.t(code, key, ...)
 end
 
-function translate(lang, english)
-    return Data.translate(lang, english)
+function has(key)
+    return Data.has(key)
 end
 
-function itemName(lang, uname)
-    return Data.itemName(lang, uname)
+function itemName(code, uname)
+    return Data.itemName(code, uname)
 end
 
 function languages()

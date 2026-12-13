@@ -135,7 +135,7 @@ return function(ctx)
             dxSetShaderValue(shader, "Time", (now % 100000) / 1000)
         end
         dxDrawImage(0, 0, sw, sh, shader)
-        hint(lang.format("Battery %d%%", left), left <= goggles.LOW and "bad" or nil)
+        hint(lang.format("common.inventory.batteryLevel", left), left <= goggles.LOW and "bad" or nil)
     end
 
     addCommandHandler("goggles", function()

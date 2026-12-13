@@ -184,7 +184,7 @@ return function(ctx)
             elseif kind == "message" then
                 message(player, e[2], e[3])
             elseif kind == "toast" then
-                triggerClientEvent(player, "toastShown", player, e[2])
+                triggerClientEvent(player, "toastShown", player, lang.textFor(player, e[2]))
             elseif kind == "keypad" then
                 keypadAt[player] = { id = e[2], button = b }
                 triggerClientEvent(player, "keypadOpened", player, e[2], false)

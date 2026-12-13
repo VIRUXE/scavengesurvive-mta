@@ -78,32 +78,32 @@ end)
 
 local function ago(seconds)
     if seconds < 3600 then
-        return lang.format("%d min", math.max(1, math.floor(seconds / 60)))
+        return lang.format("vehicles.ghost.minutes", math.max(1, math.floor(seconds / 60)))
     elseif seconds < 86400 then
-        return lang.format("%d h", math.floor(seconds / 3600))
+        return lang.format("vehicles.ghost.hours", math.floor(seconds / 3600))
     end
-    return lang.format("%d d", math.floor(seconds / 86400))
+    return lang.format("vehicles.ghost.days", math.floor(seconds / 86400))
 end
 
 local function vehicleName(g)
     local vt = g.uname and exports.data:vehicleType(g.uname)
     if vt and vt.name then
-        return lang.text(vt.name)
+        return vt.name
     end
     return getVehicleNameFromModel(g.model or 0) or "?"
 end
 
 local function howLost(g, age)
     if g.reason == "sunk" then
-        return lang.format("Sunk %s ago", age)
+        return lang.format("vehicles.ghost.sunkAgo", age)
     elseif g.chain and g.by then
-        return lang.format("Destroyed in a chain explosion caused by %s %s ago", g.by, age)
+        return lang.format("vehicles.ghost.chainBy", g.by, age)
     elseif g.chain then
-        return lang.format("Destroyed in a chain explosion %s ago", age)
+        return lang.format("vehicles.ghost.chainAgo", age)
     elseif g.by then
-        return lang.format("Destroyed in an explosion caused by %s %s ago", g.by, age)
+        return lang.format("vehicles.ghost.explodedBy", g.by, age)
     end
-    return lang.format("Destroyed in an explosion %s ago", age)
+    return lang.format("vehicles.ghost.explodedAgo", age)
 end
 
 local FONT = "default-bold"

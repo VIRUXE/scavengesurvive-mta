@@ -525,7 +525,13 @@ return function(ctx)
                 cancelHoldAction(player)
                 setPedAnimation(player, "BOMBER", "BOM_Plant_Loop", -1, true, false, false, false)
                 local ms = exports.character:skillTimeModifier(player, carmour.WELD_MS, "Repair")
-                triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "Welding"), ms)
+                triggerClientEvent(
+                    player,
+                    "vehicleHoldStarted",
+                    player,
+                    lang.textFor(player, "vehicles.armour.welding"),
+                    ms
+                )
                 triggerClientEvent(root, "weldStarted", player, ms)
                 local timer = setTimer(finish, ms, 1, player, vehicle, rec.id, tank.id, gen.id, kg)
                 activeActions[player] = { actionType = "weld", vehicle = vehicle, timer = timer }
@@ -643,7 +649,13 @@ return function(ctx)
         end
         cancelHoldAction(player)
         setPedAnimation(player, "POLICE", "DOOR_KICK", -1, true, false, false, false)
-        triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "Prying off"), carmour.PRY_MS)
+        triggerClientEvent(
+            player,
+            "vehicleHoldStarted",
+            player,
+            lang.textFor(player, "vehicles.armour.prying"),
+            carmour.PRY_MS
+        )
         local timer = setTimer(function()
             activeActions[player] = nil
             if not isElement(player) or not isElement(vehicle) or not info[vehicle] then
@@ -758,7 +770,13 @@ return function(ctx)
                 cancelHoldAction(player)
                 setPedAnimation(player, "BOMBER", "BOM_Plant_Loop", -1, true, false, false, false)
                 local ms = carmour.GRIND_PASS_MS
-                triggerClientEvent(player, "vehicleHoldStarted", player, lang.textFor(player, "Grinding"), ms)
+                triggerClientEvent(
+                    player,
+                    "vehicleHoldStarted",
+                    player,
+                    lang.textFor(player, "vehicles.armour.grinding"),
+                    ms
+                )
                 triggerClientEvent(root, "grindStarted", player, ms)
                 local timer = setTimer(grindPass, ms, 1, player, vehicle, rec.id, battery.id, disc.id)
                 activeActions[player] = { actionType = "grind", vehicle = vehicle, timer = timer }

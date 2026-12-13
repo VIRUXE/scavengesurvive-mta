@@ -147,7 +147,7 @@ return function(ctx)
     local function notifyOwner(accountId, bugId)
         local p = playerOfAccount(accountId)
         if p then
-            local text = lang.formatFor(p, "Bug report %d has an update. Type /bug to read it.", bugId)
+            local text = lang.formatFor(p, "staff.bugs.updateToast", bugId)
             try(function()
                 return exports.ui:showTip(p, text, false, 10000, true)
             end)
@@ -539,7 +539,7 @@ return function(ctx)
             " >  %s#FFFF00 reported bug %d (%s): %s",
             b.name,
             b.id,
-            logic.CATEGORY_LABEL[b.category] or b.category,
+            logic.categoryEn(b.category),
             logic.cut(logic.oneLine(english), 100)
         )
         b.context = type(b.context) == "table" and b.context or fromJson(b.context)
@@ -619,7 +619,7 @@ return function(ctx)
                     else
                         shots[pl] = nil
                     end
-                    local text = lang.formatFor(pl, "Thank you! Your report is number %d. Replies show up here.", bugId)
+                    local text = lang.formatFor(pl, "staff.bugs.thanksNumber", bugId)
                     triggerClientEvent(pl, "bugReportAnswered", pl, true, text, bugId)
                 end
                 translateReport(bugId, function(_, b)
@@ -720,7 +720,7 @@ return function(ctx)
             if not ok then
                 return refuse(pl, r and r.code or "FAILED")
             end
-            answer(pl, lang.textFor(pl, "Noted, thank you. You will find this issue under My reports."))
+            answer(pl, lang.textFor(pl, "staff.bugs.notedThanks"))
             sendList(pl, "known")
             local affected = tonumber(r.payload.affected) or 0
             if affected == 3 or affected == 5 or affected == 10 or affected == 25 then
@@ -973,7 +973,7 @@ return function(ctx)
             db.one(sql, { account }, function(r, pl)
                 local n = r and tonumber(r.n) or 0
                 if n > 0 and isElement(pl) then
-                    local text = lang.formatFor(pl, "Your bug reports have %d update(s). Type /bug to read them.", n)
+                    local text = lang.formatFor(pl, "staff.bugs.updatesLogin", n)
                     try(function()
                         return exports.ui:showTip(pl, text, false, 10000, true)
                     end)
@@ -1008,7 +1008,7 @@ return function(ctx)
                     end
                     local details = string.format("bug %d: %s -> %s", bugId, tostring(r.payload.old), action)
                     ctx.log(p, "bug_status", r.payload.owner_name, tonumber(r.payload.owner), details)
-                    ctx.say(p, " >  Bug %d is now %s.", bugId, logic.STATUS_LABEL[action])
+                    ctx.say(p, " >  Bug %d is now %s.", bugId, logic.statusEn(action))
                 end)
             end
             if getElementType(p) ~= "player" then

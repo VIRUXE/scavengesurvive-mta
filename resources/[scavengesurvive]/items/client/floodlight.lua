@@ -57,9 +57,9 @@ return function(ctx)
     local function label(name, data)
         local b = flood.battery(data)
         if not b then
-            return lang.format("%s (no battery)", name)
+            return lang.format("items.light.noBattery", name)
         end
-        return lang.format("%s (battery %d%%)", name, flood.percent(b))
+        return lang.format("items.light.withBattery", name, flood.percent(b))
     end
 
     -- the chooser's entries for a Flood Light within reach (client/world.lua interactionActions)
@@ -67,9 +67,9 @@ return function(ctx)
         local out = {
             {
                 id = "flood:" .. id .. ":toggle",
-                label = (flood.isLit(e.row.data) and lang.text("Switch off") or lang.text("Switch on"))
-                    .. " · "
-                    .. name,
+                label = (flood.isLit(e.row.data) and lang.text("items.light.switchOff") or lang.text(
+                    "items.light.switchOn"
+                )) .. " · " .. name,
                 event = "floodLightActionRequested",
                 target = id,
                 action = "toggle",
@@ -80,7 +80,7 @@ return function(ctx)
         if flood.battery(e.row.data) then
             out[#out + 1] = {
                 id = "flood:" .. id .. ":battery",
-                label = lang.text("Take the battery out") .. " · " .. name,
+                label = lang.text("items.light.takeBattery") .. " · " .. name,
                 event = "floodLightActionRequested",
                 target = id,
                 action = "battery",

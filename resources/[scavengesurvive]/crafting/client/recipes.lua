@@ -58,25 +58,25 @@ local COLOURS = {
 local KINDS = { "combine", "ground", "workbench", "machines", "cooking", "gathering" }
 -- lang:begin
 local KIND_NAMES = {
-    combine = "Combination",
-    ground = "Construction",
-    workbench = "Workbench",
-    machines = "Machines",
-    cooking = "Cooking",
-    gathering = "Gathering",
+    combine = "crafting.category.combine",
+    ground = "common.category.construction",
+    workbench = "crafting.category.workbench",
+    machines = "crafting.category.machines",
+    cooking = "crafting.category.cooking",
+    gathering = "crafting.category.gathering",
 }
 local TEXTS = {
-    all = "All",
-    search = "Search:",
-    need = "You need:",
-    kept = "kept",
-    tool = "tool",
-    place = "place",
-    ready = "You carry everything it takes.",
-    short = "You are missing %d of %d.",
-    hint = "Click an item with a recipe of its own to see how it is made.",
-    steps = "How to make it:",
-    none = "No recipe matches.",
+    all = "crafting.category.all",
+    search = "crafting.window.search",
+    need = "crafting.window.need",
+    kept = "crafting.window.kept",
+    tool = "crafting.window.tool",
+    place = "crafting.window.place",
+    ready = "crafting.window.ready",
+    short = "crafting.window.missingCount",
+    hint = "crafting.window.hint",
+    steps = "crafting.window.steps",
+    none = "crafting.window.none",
 }
 -- lang:end
 
@@ -337,7 +337,7 @@ local function showRecipe(r)
     end
     if r.removalTool then
         gap()
-        addLine(lang.format("Can be taken down again with a %s.", itemName(r.removalTool)), GREY)
+        addLine(lang.format("crafting.note.takeDownAgain", itemName(r.removalTool)), GREY)
     end
     guiScrollPaneSetVerticalScrollPosition(win.pane, 0)
 end
@@ -485,7 +485,7 @@ end
 local function open()
     close()
     local sw, sh = guiGetScreenSize()
-    local window = guiCreateWindow((sw - W) / 2, (sh - H) / 2, W, H, L("Recipes"), false)
+    local window = guiCreateWindow((sw - W) / 2, (sh - H) / 2, W, H, L("crafting.window.title"), false)
     guiWindowSetSizable(window, false)
     win = { window = window, body = {}, y = 0, rows = {}, shown = {}, filters = {}, inputMode = guiGetInputMode() }
     win.recipes = allRecipes()
@@ -553,7 +553,7 @@ local function open()
         return win.y
     end, LIST_H - HEAD_H)
 
-    local closeButton = guiCreateButton((W - 120) / 2, H - 44, 120, 30, L("Close"), false, window)
+    local closeButton = guiCreateButton((W - 120) / 2, H - 44, 120, 30, L("common.help.close"), false, window)
     addEventHandler("onClientGUIClick", closeButton, close, false)
     addEventHandler("onClientGUIChanged", win.edit, function()
         if win.quiet then

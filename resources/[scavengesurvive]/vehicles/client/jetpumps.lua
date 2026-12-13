@@ -291,7 +291,7 @@ function jetPumpActions(heldUname)
         return {
             {
                 id = "jetpump:hangup:" .. s.id,
-                label = lang.text("Hang up the jet fuel nozzle"),
+                label = lang.text("vehicles.fuel.hangUpNozzle"),
                 event = "jetNozzleHangUpRequested",
                 target = s.id,
                 element = o and o.pump or nil,
@@ -304,7 +304,7 @@ function jetPumpActions(heldUname)
     return {
         {
             id = "jetpump:take:" .. s.id,
-            label = lang.text("Take the jet fuel nozzle"),
+            label = lang.text("vehicles.fuel.takeNozzle"),
             event = "jetNozzleTakeRequested",
             target = s.id,
             element = o.pump,

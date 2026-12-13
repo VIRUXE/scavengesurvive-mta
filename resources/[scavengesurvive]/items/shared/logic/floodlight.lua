@@ -17,15 +17,15 @@ local AIM = { 0.0, 0.966, -0.259 }
 -- the messages the server shows (formatted in the player's language)
 -- lang:begin
 local TEXT = {
-    NOPOWER = "No power: install a Tool Battery, or run a fuelled Generator within 8 metres",
-    HASBATTERY = "There is a battery in it already",
-    FLAT = "That Tool Battery is flat",
-    INSTALLED = "Tool Battery installed: %d%%",
-    REMOVED = "Tool Battery taken out: %d%%",
-    NOBATTERY = "There is no battery in it",
-    ON_BATTERY = "Flood Light on: battery %d%%",
-    ON_GENERATOR = "Flood Light on: running off the Generator",
-    OFF = "Flood Light off",
+    NOPOWER = "items.floodlight.noPower",
+    HASBATTERY = "common.battery.alreadyIn",
+    FLAT = "common.battery.flat",
+    INSTALLED = "common.battery.installed",
+    REMOVED = "common.battery.takenOut",
+    NOBATTERY = "common.battery.none",
+    ON_BATTERY = "items.floodlight.onBattery",
+    ON_GENERATOR = "items.floodlight.onGenerator",
+    OFF = "items.floodlight.off",
 }
 -- lang:end
 

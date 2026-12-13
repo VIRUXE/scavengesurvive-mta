@@ -338,7 +338,7 @@ function pushActions(heldUname)
         return {
             {
                 id = "vehicle:push:stop",
-                label = lang.text("Stop pushing"),
+                label = lang.text("vehicles.push.stop"),
                 event = "vehiclePushEnded",
                 target = push.vehicle,
             },
@@ -371,17 +371,21 @@ function pushActions(heldUname)
             local angle = vlogic.angleToVehicle(px, py, vx, vy, rz)
             if plogic.side(angle) then
                 local vehicleType = exports.data:vehicleType(getElementData(v, "vehicles.type"))
-                local name = vehicleType and lang.text(vehicleType.name) or getVehicleName(v)
+                local name = vehicleType and vehicleType.name or getVehicleName(v)
                 local id = "vehicle:" .. tostring(getElementData(v, "vehicles.id")) .. ":"
                 -- one too heavy for this character's Strength is still listed: choosing it says why (the server's
                 -- PUSH_TOO_HEAVY toast) where a missing entry read as a bug
                 actions[#actions + 1] = {
                     id = id .. "push",
-                    label = lang.text("Push")
+                    label = lang.text("vehicles.push.push")
                         .. " · "
                         .. name
-                        .. (canPush and "" or " · " .. lang.text("too heavy"))
-                        .. (getElementData(v, "vehicles.handbrake") == 1 and " · " .. lang.text("handbrake on") or ""),
+                        .. (canPush and "" or " · " .. lang.text("vehicles.push.tooHeavy"))
+                        .. (
+                            getElementData(v, "vehicles.handbrake") == 1
+                                and " · " .. lang.text("vehicles.push.handbrakeOn")
+                            or ""
+                        ),
                     event = "vehiclePushRequested",
                     target = v,
                 }
@@ -389,7 +393,7 @@ function pushActions(heldUname)
                 if vlogic.isRear(angle) and getElementData(v, "vehicles.containerId") then
                     actions[#actions + 1] = {
                         id = id .. "trunk",
-                        label = lang.text("Open trunk") .. " · " .. name,
+                        label = lang.text("vehicles.trunk.open") .. " · " .. name,
                         event = "vehicleInteractRequested",
                         target = v,
                         action = "trunk_open",

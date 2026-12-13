@@ -4,7 +4,7 @@
 -- Server and client read the same file.
 local M = {}
 
--- M.tr(text): a label word in the reader's language; the client sets it to lib lang.text, identity elsewhere
+-- M.tr(key): a label word in the reader's language; the client sets it to lib lang.text, the server to English
 M.tr = function(s)
     return s
 end
@@ -49,7 +49,7 @@ end
 function M.noteLabel(name, data)
     local text = M.text(data)
     if text == "" then
-        return name .. " (" .. tr("Blank") .. ")"
+        return name .. " (" .. tr("items.label.blank") .. ")"
     end
     if #text > 8 then
         return name .. " (" .. text:sub(1, 8) .. "(...))"
@@ -67,7 +67,7 @@ end
 -- key to its padlock (data.code), else "(No key)"
 function M.lockLabel(name, data)
     local code = tonumber(unwrap(data).code)
-    return name .. " (" .. ((code and code ~= 0) and tr("Keyed") or tr("No key")) .. ")"
+    return name .. " (" .. ((code and code ~= 0) and tr("items.label.keyed") or tr("common.lock.noKey")) .. ")"
 end
 
 -- A Combination Padlock (data { combo = "0427", shut = 1, dials = "5831" }): its code, four digits as a string, or
@@ -153,23 +153,23 @@ end
 
 -- "Combination Padlock (Unlocked)" / "(Locked)"
 function M.comboLabel(name, data)
-    return name .. " (" .. (M.comboShut(data) and tr("Locked") or tr("Unlocked")) .. ")"
+    return name .. " (" .. (M.comboShut(data) and tr("common.lock.locked") or tr("items.label.unlocked")) .. ")"
 end
 
 -- A vehicle key: "Car Key", "Truck Key", "Trailer Key"... from the model it was cut for (data.model);
 -- a key without one (a world puzzle's) keeps its name. typeByModel(model) returns the vehicle type or nil.
 -- lang:begin
 M.KEY_KINDS = {
-    car = "Car Key",
-    truck = "Truck Key",
-    motorbike = "Bike Key",
-    pushbike = "Bike Key",
-    boat = "Boat Key",
-    helicopter = "Helicopter Key",
-    plane = "Plane Key",
+    car = "items.key.car",
+    truck = "items.key.truck",
+    motorbike = "items.key.bike",
+    pushbike = "items.key.bike",
+    boat = "items.key.boat",
+    helicopter = "items.key.helicopter",
+    plane = "items.key.plane",
 }
-M.TRAILER_KEY = "Trailer Key"
-M.PADLOCK_KEY = "Padlock Key"
+M.TRAILER_KEY = "items.key.trailer"
+M.PADLOCK_KEY = "items.key.padlock"
 -- lang:end
 
 -- ...and a key cut to a padlock has a code but no vehicle model: "Padlock Key"
@@ -286,7 +286,7 @@ function M.isCharged(data)
 end
 
 function M.stunLabel(name, data)
-    return name .. " (" .. (M.isCharged(data) and tr("Charged") or tr("Uncharged")) .. ")"
+    return name .. " (" .. (M.isCharged(data) and tr("items.label.charged") or tr("items.label.uncharged")) .. ")"
 end
 
 -- Electronic Lock Pick Kit: item data { charges = n }, none is a new kit (lockpick server CHARGES, one per lock
@@ -332,10 +332,10 @@ end
 function M.pourMolotov(liquids, canType, canData)
     local amount, liquid = liquids.decode(canType, canData)
     if liquid and liquid ~= "Petrol" then
-        return false, "FUELNOTPETR"
+        return false, "items.gear.fuelNotPetrol"
     end
     if not liquid or amount <= 0 then
-        return false, "PETROLEMPTY"
+        return false, "items.bbq.petrolEmpty"
     end
     local moved = math.min(M.MOLOTOV_LITRES, amount)
     return true, { amount = amount - moved, liquid = liquid }, moved
@@ -446,14 +446,14 @@ function M.bodyText(data)
     return tostring(d.name or ""), tostring(d.reason or "")
 end
 
--- true, or false and the toast code (BODYHARVEST: already taken; BODYDECOMPD: too old)
+-- true, or false and the toast key (already harvested, or decomposed too far)
 function M.bodyCanHarvest(data, now)
     local d = unwrap(data)
     if tonumber(d.harvest) ~= 1 then
-        return false, "BODYHARVEST"
+        return false, "items.body.alreadyHarvested"
     end
     if (now or 0) - (tonumber(d.at) or 0) >= M.BODY_DECOMPOSE_S then
-        return false, "BODYDECOMPD"
+        return false, "items.body.decomposed"
     end
     return true
 end

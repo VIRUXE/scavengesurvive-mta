@@ -8,25 +8,25 @@ local M = {}
 -- inspects it reads it in their own language (items/client/text.lua).
 -- lang:begin
 M.REASONS = {
-    beaten = "They were beaten to death.",
-    knife = "They suffered small lacerations on the torso, possibly from a knife.",
-    sword = "Large lacerations cover the torso and head, looks like a finely sharpened sword.",
-    chainsaw = "There's bits everywhere, probably suffered a chainsaw to the torso.",
-    explosion = "They suffered massive concussion due to an explosion.",
-    burned = "The entire body is charred and burnt.",
-    shot = "They died of blood loss caused by what looks like bullets.",
-    sprayed = "They were sprayed and suffocated by a high pressure substance.",
-    goggles = "Somehow, they were killed by goggles.",
-    camera = "Somehow, they were killed by a camera.",
-    drowned = "They drowned.",
-    fall = "Most bones are broken, looks like they fell from a great height.",
-    bleeding = "They bled to death.",
-    starvation = "They starved to death.", -- not upstream, which had no line for it
-    toxic = "The lips are blue and the lungs burnt: they breathed poison gas.", -- the port's toxic cloud
-    drugs = "Foam at the mouth and a needle mark: they injected air.", -- survival.deathCause's "drugs", the Air drug
+    beaten = "character.body.beaten",
+    knife = "character.body.knife",
+    sword = "character.body.sword",
+    chainsaw = "character.body.chainsaw",
+    explosion = "character.body.explosion",
+    burned = "character.body.burned",
+    shot = "character.body.shot",
+    sprayed = "character.body.sprayed",
+    goggles = "character.body.goggles",
+    camera = "character.body.camera",
+    drowned = "character.body.drowned",
+    fall = "character.body.fall",
+    bleeding = "character.body.bleeding",
+    starvation = "character.body.starved", -- not upstream, which had no line for it
+    toxic = "character.body.toxic", -- the port's toxic cloud
+    drugs = "character.body.injectedAir", -- survival.deathCause's "drugs", the Air drug
 }
-M.KILLED = "They bled to death." -- upstream's default for a death at another player's hands
-M.UNKNOWN = "They died for an unknown reason."
+M.KILLED = "character.body.bleeding" -- upstream's default for a death at another player's hands
+M.UNKNOWN = "character.body.unknown"
 -- lang:end
 
 function M.reason(cause, byPlayer)

@@ -93,10 +93,10 @@ return function(ctx)
         spec.x, spec.y, spec.z = getElementPosition(vehicle)
         local started, code
         if what == "pick" then
-            spec.tier, spec.title = class.tier, lang.textFor(player, "Picking the ignition")
+            spec.tier, spec.title = class.tier, lang.textFor(player, "vehicles.ignition.pickProgress")
             started, code = exports.lockpick:startSession(player, spec)
         elseif what == "bust" then
-            spec.level, spec.title = class.bust, lang.textFor(player, "Forcing the ignition")
+            spec.level, spec.title = class.bust, lang.textFor(player, "vehicles.ignition.forceProgress")
             spec.keepBlade = inf.transient -- the tutorial kit has only one Screwdriver
             started, code = exports.lockpick:startForce(player, spec)
         elseif what == "wires" or what == "restore" then
@@ -104,8 +104,8 @@ return function(ctx)
             spec.mode = what == "restore" and "restore" or "hotwire"
             -- a bike's loom hangs behind the headlamp; anything else has a column cover to pry off first
             spec.needTool = className ~= "bike" and "Screwdriver" or nil
-            spec.title = what == "restore" and lang.textFor(player, "Putting the wiring back")
-                or lang.textFor(player, "Hotwiring the ignition")
+            spec.title = what == "restore" and lang.textFor(player, "vehicles.ignition.restoreProgress")
+                or lang.textFor(player, "vehicles.ignition.hotwireProgress")
             started, code = exports.lockpick:startWires(player, spec)
         end
         if not started then

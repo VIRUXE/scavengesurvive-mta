@@ -1,0 +1,4870 @@
+{
+  "auth": {
+    "access": {
+      "banned": "Banovan: %s",
+      "never": "Nikad",
+      "notInWhitelist": "Nije na whitelisti",
+      "notWhitelisted": "Nije na whitelisti",
+      "timeRemaining": "Preostalo vreme: %02d:%02d"
+    },
+    "ban": {
+      "header": "Banovan si (od %s, izdao: %s).",
+      "reason": "Razlog: %s",
+      "unban": "Ban ističe: %s"
+    },
+    "email": {
+      "askBody": "Želiš da primaš vesti o Scavenge & Survive? Upiši svoju email adresu i poslaćemo ti šestocifreni kod za potvrdu.\nMožeš i da izabereš Preskoči i igraš bez email adrese.",
+      "badFormat": "To nije važeća email adresa (ime@primer.com).",
+      "codeBody": "Poslali smo šestocifreni kod na %s.\nUpiši ga ispod i pritisni Prihvati.\n\nProveri prijemno sanduče i spam folder; može da potraje minut.\nPogrešna adresa? Upiši ispravnu u polje.\nNišta nije stiglo? Ostavi polje prazno i pritisni Prihvati za novi kod (jednom u minutu).",
+      "codeTitle": "Unesi kod za potvrdu",
+      "cooldown": "Sačekaj %d sekundi pre nego što zatražiš novi kod.",
+      "dbError": "Nešto je pošlo naopako, pokušaj ponovo.",
+      "empty": "Upiši svoju email adresu.",
+      "expired": "Taj kod je istekao. Novi je na putu.",
+      "leftReason": "Izašao bez potvrde emaila",
+      "limitReason": "Previše emailova za potvrdu, vrati se kasnije",
+      "locked": "Previše pogrešnih kodova. Novi je na putu.",
+      "notCode": "Upiši šestocifreni kod iz emaila.",
+      "registerNote": "Kada napraviš nalog, možeš da dodaš email adresu da primaš vesti sa servera.",
+      "sent": "Novi kod je na putu.",
+      "skip": "Preskoči",
+      "spaces": "Email adresa ne sme da sadrži razmake.",
+      "taken": "Tu email adresu već koriste 3 naloga. Upiši drugu.",
+      "title": "Vesti servera na email",
+      "tooLong": "Ta email adresa je predugačka.",
+      "wrongCode": "Pogrešan kod, preostalo pokušaja: %d."
+    },
+    "language": {
+      "setTo": "Jezik postavljen na %s."
+    },
+    "login": {
+      "alreadyOnline": "Nalog je već na mreži",
+      "inactive": "Nalog je neaktivan",
+      "leftWithoutLogin": "Izašao bez prijave",
+      "leftWithoutRegistering": "Izašao bez registracije",
+      "loadFailed": "Učitavanje naloga nije uspelo",
+      "logInFirst": "Prvo se prijavi.",
+      "needLogin": " >  Moraš biti prijavljen da bi koristio tu komandu"
+    },
+    "mail": {
+      "body": "Zdravo %s,\n\nTvoj Scavenge & Survive kod za potvrdu je:\n\n    %s\n\nUpiši ga u prozor u igri. Važi 15 minuta.\n\nAko ga nisi ti tražio, zanemari ovaj email.\n\nScavenge & Survive",
+      "subject": "Tvoj Scavenge & Survive kod za potvrdu: %s"
+    },
+    "password": {
+      "changeFailed": " >  Došlo je do greške! Kontaktiraj administratora",
+      "changed": " >  Šifra je uspešno promenjena u #33CCFF%s#FFFF00!",
+      "lengthRule": " >  Šifra mora imati između 4 i 32 znaka.",
+      "noMatch": " >  Šifra koju si uneo ne odgovara trenutnoj šifri.",
+      "usage": "Upotreba: /changepass [stara šifra] [nova šifra]"
+    },
+    "prompt": {
+      "loginBody": "#FFFFFFDobro došao nazad %s#FFFFFF, prijavi se na svoj nalog ispod!\n\n#FFFF00Uživaj u igri :)",
+      "loginTitle": "Prijava na nalog",
+      "registerBody": "#FFFFFFZdravo %s#FFFFFF, izgleda da si nov ovde!\nNapravi nalog tako što ćeš upisati #33CCFFšifru#FFFFFF ispod:",
+      "registerTitle": "Registracija novog naloga",
+      "rulesLine": "#008080Odvoji malo vremena da pogledaš #33CCFF/rules #008080i #33CCFF/help #008080pre nego što uskočiš u igru.",
+      "tipFight": "Moraš da se boriš da preživiš u apokaliptičnoj pustoši.",
+      "tipGroup": "U grupi imaš više šanse, ali pazi kome veruješ.",
+      "tipSupplies": "Zalihe se mogu naći razbacane svuda, ali oružje je retko.",
+      "tipUnarmed": "Izbegavaj da napadaš nenaoružane igrače, lako se uplaše, ali će se vratiti, i to u većem broju...",
+      "welcomeTitle": "Dobrodošao na server",
+      "wrongPassword": "Pogrešna šifra! %d od 5 pokušaja"
+    },
+    "tooltip": {
+      "disabled": " >  Saveti isključeni",
+      "enabled": " >  Saveti uključeni"
+    },
+    "whitelist": {
+      "active": " >  Whitelist je aktivna.",
+      "autoDeactivated": "Auto-whitelist: whitelist je isključen.",
+      "notListed": " >  Nisi na whitelisti."
+    }
+  },
+  "building": {
+    "progress": {
+      "building": "Gradim %s",
+      "modifying": "Prepravljam %s",
+      "removing": "Uklanjam %s"
+    },
+    "tweak": {
+      "down": "Dole",
+      "editLabel": "Uredi: [LALT]",
+      "moveLabel": "Pomeri",
+      "tipDefence": "Strelica pokazuje prednju i ranjivu stranu\nOdmakni se od predmeta da ga pomeriš\nPritisni [LALT] da prikažeš miš\nKlikni Done da završiš",
+      "tipItem": "Odmakni se od predmeta da ga pomeriš\nPritisni [LALT] da prikažeš miš\nKlikni Done da završiš",
+      "up": "Gore"
+    }
+  },
+  "calibre": {
+    "12g": "Kalibar 12",
+    "film": "Film",
+    "fuel": "Gorivo",
+    "rpg": "RPG"
+  },
+  "character": {
+    "activity": {
+      "crouching": "Čučanje",
+      "driving": "Vožnja",
+      "falling": "Pad",
+      "running": "Trčanje",
+      "sprinting": "Sprint",
+      "swimming": "Plivanje",
+      "walking": "Hodanje"
+    },
+    "body": {
+      "beaten": "Pretučen je na smrt.",
+      "bleeding": "Iskrvario je.",
+      "burned": "Celo telo je pougljenisano i izgorelo.",
+      "camera": "Nekako ga je ubio fotoaparat.",
+      "chainsaw": "Delovi tela su svuda, verovatno motorna testera u torzo.",
+      "drowned": "Udavio se.",
+      "explosion": "Težak potres mozga usled eksplozije.",
+      "fall": "Većina kostiju je slomljena, izgleda kao pad sa velike visine.",
+      "goggles": "Nekako su ga ubile naočare.",
+      "injectedAir": "Pena na ustima i trag igle: ubrizgan je vazduh.",
+      "knife": "Na torzu ima manjih posekotina, verovatno od noža.",
+      "shot": "Umro je od gubitka krvi, izgleda od metaka.",
+      "sprayed": "Poprskan je i ugušen supstancom pod visokim pritiskom.",
+      "starved": "Umro je od gladi.",
+      "sword": "Velike posekotine po torzu i glavi, izgleda kao dobro naoštren mač.",
+      "toxic": "Usne su plave, a pluća spržena: udisao je otrovni gas.",
+      "unknown": "Umro je iz nepoznatog razloga."
+    },
+    "combat": {
+      "combatLogged": "%s je izašao usred borbe!"
+    },
+    "death": {
+      "playAgain": "Igraj ponovo",
+      "youAreDead": "MRTAV SI!"
+    },
+    "drugs": {
+      "adrenaline": "Adrenalin",
+      "morphine": "Morfijum"
+    },
+    "ground": {
+      "movedOnFoot": "Bio si zaglavljen, pa si premešten na otvoren teren u blizini.",
+      "movedWithVehicle": "Bio si zaglavljen, pa ste ti i tvoje vozilo premešteni na otvoren teren u blizini."
+    },
+    "hunger": {
+      "stomachGrowls": "Kruli ti stomak",
+      "weak": "Osećaš se slabo od gladi"
+    },
+    "medical": {
+      "bleedReduced": "Krvarenje smanjeno sa %f na %f",
+      "infected": "Rana ti se inficirala!",
+      "taken": "Uzeto: %s",
+      "wornOff": "%s je prestao da deluje",
+      "woundsHealed": "Izlečeno rana: %d"
+    },
+    "pills": {
+      "antibiotics": "Antibiotici",
+      "lsd": "LSD",
+      "painkiller": "Lek protiv bolova"
+    },
+    "poses": {
+      "aimShoutHelp": " >  Upotreba: /aimshout [tekst] - Postavlja sopstveni tekst koji šalješ istovremenim pritiskom tastera za NIŠANJENJE i POGLED UNAZAD.",
+      "aimShoutSet": " >  AimShout postavljen: '%s'",
+      "handsUp": "Ruke su ti podignute. Čučni da ih spustiš."
+    },
+    "skill": {
+      "adequate": "Prosečan",
+      "experienced": "Iskusan",
+      "intermediate": "Srednji",
+      "master": "Majstor",
+      "novice": "Početnik"
+    },
+    "thirst": {
+      "mouthDry": "Usta su ti suva",
+      "needWater": "Hitno ti treba voda"
+    },
+    "travel": {
+      "activity": "Aktivnost",
+      "climbs": "Penjanja",
+      "distance": "Udaljenost",
+      "jumps": "Skokovi",
+      "ladders": "Merdevine",
+      "sessionHeader": "Kretanje u ovoj sesiji (resetuje se pri prijavi)",
+      "title": "Statistika kretanja"
+    }
+  },
+  "chat": {
+    "args": {
+      "action": "akcija",
+      "actionAbout": "šta radiš, na primer maše u znak pozdrava",
+      "frequency": "frekvencija",
+      "frequencyAbout": "87.5 do 108.0; čuju te igrači na istoj frekvenciji",
+      "globalAbout": "tekst poruke. Ostavi prazno da pređeš na globalni čet",
+      "localAbout": "tekst poruke. Ostavi prazno da pređeš na lokalni čet",
+      "message": "poruka",
+      "newPassword": "nova lozinka",
+      "newPasswordAbout": "lozinka koju želiš da koristiš ubuduće, bez razmaka",
+      "oldPassword": "trenutna lozinka",
+      "oldPasswordAbout": "lozinka koju sada koristiš",
+      "radioAbout": "tekst poruke. Ostavi prazno da pređeš na radio-čet",
+      "shout": "uzvik",
+      "shoutAbout": "do 128 znakova u lokalnom četu",
+      "state": "stanje",
+      "stateAbout": "uključi ili isključi radio. Ostavi prazno da otvoriš njegov panel"
+    },
+    "commands": {
+      "admins": "prikaži osoblje i ko je na mreži",
+      "aimshout": "podesi šta uzvikuješ kada nišaniš i pogledaš iza sebe",
+      "changepass": "promeni lozinku",
+      "chatGlobal": "pričaj sa svima",
+      "chatLocal": "pričaj sa igračima u blizini",
+      "chatRadio": "pričaj preko radija",
+      "chatinfo": "objasni kako radi čet",
+      "craft": "pravi predmete od onoga što držiš i što je blizu tebe",
+      "credits": "prikaži ko je napravio igru",
+      "dropall": "ispusti sve što nosiš i predaj se",
+      "flipkick": "izvedi udarac u saltu",
+      "freq": "podesi frekvenciju radija",
+      "help": "otvori prozor za pomoć",
+      "lang": "promeni jezik",
+      "lay": "lezi gde stojiš",
+      "lock": "zaključaj ili otključaj auto u kojem sediš",
+      "me": "pokaži igračima u blizini šta radiš",
+      "motd": "prikaži poruku dana",
+      "mstats": "prikaži koliko si se kretao",
+      "pos": "prikaži gde se nalaziš",
+      "quiet": "sakrij ili prikaži globalni čet",
+      "radio": "otvori radio",
+      "recipes": "svi recepti za izradu",
+      "rules": "prikaži pravila",
+      "tooltips": "uključi ili isključi savete",
+      "tutorial": "izađi iz tutorijala",
+      "welcome": "ponovo prikaži prozor dobrodošlice"
+    },
+    "credits": {
+      "bosnianTranslation": "Bosanski/hrvatski/srpski prevod",
+      "contribution": "Doprinos",
+      "contributor": "Saradnik",
+      "czechTranslation": "Češki prevod",
+      "frenchTranslation": "Francuski prevod",
+      "indonesianTranslation": "Indonežanski prevod",
+      "intro": "Scavenge and Survive je napravio Southclaws (www.southcla.ws), a na MTA:SA ga je preneo VIRUXE, uz ove saradnike:",
+      "romanianTranslation": "Rumunski prevod",
+      "russianTranslation": "Ruski prevod",
+      "spanishTranslation": "Španski prevod",
+      "thanksCode": "Mnogo korisnog koda, biblioteka i razgovora",
+      "thanksFishing": "Pecanje, drveće i mnogo ispravki grešaka",
+      "thanksPort": "MTA:SA port, rad na anti-cheatu",
+      "thanksWater": "Bolji kod za otkrivanje vode"
+    },
+    "help": {
+      "actionHeader": "Šta radi",
+      "aliveBandage": "Da zaustaviš krvarenje: drži zavoj i drži {interact} 4 sekunde.",
+      "aliveBleed": "Pogođen metkom ili nožem? Krvariš i gubiš zdravlje svake sekunde.",
+      "aliveDrink": "Kad plava traka padne nisko, pij. Drži piće i drži {interact} da piješ gutljaj po gutljaj.",
+      "aliveEat": "Kad zelena traka padne nisko, jedi. Drži hranu i pritisni {interact}.",
+      "aliveInventory": "Pritisni {inventory} da otvoriš inventar. Levo pokazuje tvoje rane, krvarenje i bolest.",
+      "aliveLowBars": "Ako glad ili žeđ padne ispod 20, počinješ da gubiš zdravlje.",
+      "aliveRaw": "Od sirovog mesa i sirove ribe se razboliš. Prvo ih ispeci na logorskoj vatri.",
+      "aliveTitle": "Ostani živ",
+      "aliveWarn": "Odmah stavi zavoj. Malo krvarenje je lako zaustaviti. Veliko te ubije.",
+      "back": "< Nazad",
+      "carsBonnet": "Akumulator ili motor: stani ispred auta praznih ruku i pritisni {enginebay} da otvoriš haubu.",
+      "carsCondition": "Većina auta koje nađeš je pokvarena, ima malo goriva ili je zaključana.",
+      "carsEngine": "Motoru trebaju gorivo i akumulator.",
+      "carsEnter": "Uđi sa {interact}. Zatim drži {putaway} da upališ motor.",
+      "carsFuel": "Nema goriva? Napuni Kanister benzina na pumpi benzinske stanice, pa ga sipaj sa strane auta.",
+      "carsLock": "Zaključaj vrata iznutra sa /lock pre nego što izađeš iz auta.",
+      "carsRepair": "Popravka: otvori haubu, drži alat ispred auta i pritisni {enginebay}. Jako pokvarenim autima prvo treba Viljuškasti ključ.",
+      "carsTitle": "Automobili",
+      "carsTrunk": "Sa zadnje strane auta pritisni {interact} da otvoriš gepek. U njega možeš da ostaviš predmete.",
+      "carsWarn": "Auto koji niko ne koristi 3 dana nestaje, zajedno sa svim što je u gepeku.",
+      "cmdBug": "prijavi grešku, prati svoje prijave",
+      "cmdChatModes": "pričaj u blizini, sa svima ili preko radija",
+      "cmdReport": "prijavi igrača osoblju",
+      "commandsTitle": "Komande",
+      "craftCombine": "Kombinovanje: drži jedan predmet, otvori inventar, izaberi drugi predmet i klikni Kombinuj.",
+      "craftGround": "Gradnja na zemlji: spusti delove, uzmi alat u ruke i drži {interact} pored njih.",
+      "craftMake": "Od predmeta koje imaš možeš da napraviš nove predmete.",
+      "craftRecipes": "Upiši /recipes da vidiš sve recepte.",
+      "craftTip": "Svaki recept u /recipes kaže koji alat ti treba.",
+      "craftTitle": "Izrada",
+      "craftWorkbench": "Radni sto: stavi delove u radni sto, uzmi alat u ruke i drži {interact} kod njega.",
+      "deathFinal": "Na 0 zdravlja tvoj lik je mrtav zauvek.",
+      "deathLoot": "Sve što si nosio padne pored tvog tela. Svako može da ga uzme, čak i tvoj ubica.",
+      "deathQuit": "Ako izađeš iz igre usred borbe, i to te ubija.",
+      "deathRespawn": "Počinješ ispočetka na plaži, skoro bez ičega.",
+      "deathTip": "Sakrij svoje najbolje stvari u šator ili zaključan auto pre nego što rizikuješ.",
+      "deathTitle": "Smrt",
+      "footer": "Scavenge and Survive: Southclaws, na MTA:SA preneo VIRUXE.",
+      "hint": "Upiši /help bilo kada da ponovo otvoriš ovaj prozor.",
+      "hold": "Drži %s",
+      "itemsBag": "Nađi torbu! Drži je i pritisni {putaway} da je staviš na sebe. U torbu stane mnogo više.",
+      "itemsBig": "Veliki predmeti zauzimaju više mesta. Veoma velike predmete možeš da nosiš samo u rukama.",
+      "itemsChoose": "U inventaru izaberi predmet da vidiš šta možeš sa njim.",
+      "itemsGround": "Kutije i torbe na zemlji: kratko pritisni {interact} da pogledaš unutra, drži {interact} da ih podigneš.",
+      "itemsHands": "U rukama držiš samo jedan predmet odjednom.",
+      "itemsPockets": "Pritisni {putaway} da ga staviš u džepove. Džepovi imaju 6 mesta.",
+      "itemsSee": "Pritisni {inventory} da vidiš sve što nosiš i imaš na sebi.",
+      "itemsTip": "Prva torba je najbolja stvar koju možeš da nađeš. Prvo traži nju.",
+      "itemsTitle": "Predmeti i torbe",
+      "keyCarEngine": "U autu: drži da upališ motor",
+      "keyCarLights": "U autu: upali i ugasi svetla",
+      "keyCarRadio": "U autu: radio",
+      "keyChat": "Piši u čet",
+      "keyDropitem": "Baci ono što držiš ili to daj igraču pored sebe",
+      "keyEngine": "Kod motora vozila: otvori haubu, ugradi delove, popravi",
+      "keyHeader": "Taster",
+      "keyInteract": "Podigni, koristi, jedi, otvori",
+      "keyInteractHold": "Podigni torbu ili kutiju (kratak pritisak je otvara)",
+      "keyInventory": "Otvori i zatvori inventar",
+      "keyPutaway": "Skloni ono što držiš, stavi torbu na sebe",
+      "keyReload": "Napuni oružje",
+      "keysTip": "Nisi siguran šta neki taster radi? Pogledaj žute tastere gore desno na ekranu. Oni pokazuju šta svaki taster radi baš sada.",
+      "keysTitle": "Tasteri",
+      "next": "Dalje >",
+      "startBars": "Gore desno na ekranu: crvena traka je tvoje zdravlje, plava traka je tvoja žeđ, zelena traka je tvoja glad.",
+      "startDie": "Ako umreš, gubiš sve što nosiš i počinješ ispočetka bez ičega.",
+      "startFind": "Nađi ono što ti treba da preživiš: hranu, piće, torbu, alat i oružje.",
+      "startIntro": "Ovo je igra preživljavanja. Imaš samo jedan život.",
+      "startPickup": "Priđi predmetu i pritisni {interact} da ga podigneš.",
+      "startPlayers": "Drugi igrači mogu da ti pomognu ili da te ubiju. Pazi kome veruješ.",
+      "startSearch": "Pretražuj kuće, dvorišta, prodavnice i automobile. Predmeti na zemlji imaju žuto ime.",
+      "startTip": "Klikni na dugmad levo ili pritisni Dalje da pročitaš ostalo. Traje samo minut.",
+      "startTitle": "Počni ovde",
+      "talkAdmins": "Treba ti neko da ti pomogne? /admins prikazuje osoblje.",
+      "talkBug": "Našao si grešku? Stani tamo gde se dešava i upiši /bug.",
+      "talkChannels": "/l je za igrače blizu tebe, /g za sve, /r za tvoj radio.",
+      "talkPress": "Pritisni {chat} da pišeš u čet.",
+      "talkReport": "Neko vara ili krši pravila? /report <ime> javlja osoblju.",
+      "talkRules": "/rules prikazuje pravila. Pročitaj ih: ko ih krši, dobije ban.",
+      "talkTip": "Budi fin prema novim igračima. Svi su nekad bili novi.",
+      "talkTitle": "Čet i pomoć",
+      "tipLabel": "SAVET",
+      "title": "Pomoć",
+      "warnLabel": "OPREZ",
+      "weaponsAmmo": "Svako vatreno oružje koristi samo jednu vrstu municije.",
+      "weaponsHolster": "Pritisni {putaway} da staviš oružje u futrolu. Pritisni opet praznih ruku da ga izvadiš.",
+      "weaponsLoad": "Da napuniš oružje: drži ga, stani iznad njegove municije na zemlji i pritisni {interact}.",
+      "weaponsMelee": "Noževima, palicama i drugom hladnom oružju ne treba municija.",
+      "weaponsReload": "Pritisni {reloadweapon} da napuniš oružje. Drži {dropitem} da izvadiš municiju.",
+      "weaponsTitle": "Oružje",
+      "weaponsWarn": "Pucanje je glasno. Drugi igrači ga čuju i dođu da vide."
+    },
+    "info": {
+      "chatText": "#FFFF00Informacije o komunikaciji:\n\n\n#FFFFFFChat je podeljen na 3 vrste: Globalni, Lokalni i Radio.\n\n\t#33AA33Globalni chat (/G) svi mogu da vide, možeš ga ignorisati sa #FFFFFF/quiet\n\n\t#33CCFFLokalni chat (/L) vidljiv je samo u radijusu od 40m od pošiljaoca.\n\n\t#FFAA00Radio chat (/R) šalje se na određenim frekvencijama, koristan za privatni ili klanski chat.\n\n\n#FFFFFFMožeš ukucati samo komandu da pređeš na taj chat\nIli ukucati komandu i tekst da pošalješ poruku u taj chat.\n\nAko razgovaraš sa nekim pored sebe, #FFFF00KORISTI LOKALNI ILI RADIO!\n#FFFFFFAko šalješ nepotrebne poruke u globalni chat, bićeš utišan.",
+      "chatTitle": "Čet",
+      "commandsText": "\t#E85454/rules - spisak pravila servera\n\n\t#33AA33/admins - osoblje servera\n\n\t#FFFF00/motd - pogledaj poruku dana\n\n\t#FFFF00/credits - sjajni ljudi\n\n\t#33CCFF/chatinfo - informacije o chatu\n\n\t#FFAA00/restartinfo - informacije o restartima servera i čuvanju predmeta\n\n\t#FFFF00/tooltips - uključi ili isključi korisne savete\n\n\t#A52A2A/dropall - baci sve svoje predmete i predaj se\n\n\t#00FD4D/changepass - promeni šifru\n\n\n#FFFFFFSkriptu servera napisao je i poseduje #33AA33Southclaws #FFFFFF(south@cla.ws), sva prava zadržana.",
+      "creditsTitle": "Zasluge",
+      "generalTitle": "Opšte informacije",
+      "motdTitle": "Poruka dana",
+      "rulesTitle": "Pravila"
+    },
+    "language": {
+      "arabic": "Arapski",
+      "bosnian": "Bosanski",
+      "brazilianPortuguese": "Brazilski portugalski",
+      "chinese": "Kineski",
+      "czech": "Češki",
+      "dutch": "Holandski",
+      "english": "Engleski",
+      "french": "Francuski",
+      "german": "Nemački",
+      "indonesian": "Indonežanski",
+      "italian": "Italijanski",
+      "latvian": "Letonski",
+      "moroccanArabic": "Marokanski arapski",
+      "polish": "Poljski",
+      "portuguese": "Portugalski",
+      "romanian": "Rumunski",
+      "russian": "Ruski",
+      "serbian": "Srpski",
+      "spanish": "Španski",
+      "turkish": "Turski",
+      "ukrainian": "Ukrajinski"
+    },
+    "list": {
+      "command": "Komanda",
+      "description": "Opis",
+      "empty": "Još ništa nije navedeno.",
+      "rank": "Rang"
+    },
+    "mode": {
+      "everyone": "Svi",
+      "everyoneHint": "Reci to svima",
+      "metres": "%d m",
+      "near": "Blizu",
+      "nearHint": "Reci to igračima blizu tebe",
+      "radioHint": "Reci to preko radija",
+      "staffHint": "Reci to osoblju"
+    },
+    "page": {
+      "optional": "opciono",
+      "tab": "Tab"
+    },
+    "radio": {
+      "adminOn": " >  Admin chat aktiviran.",
+      "frequencyOn": " >  Podesio si radio na frekvenciju %.2f.",
+      "globalOn": " >  Podesio si radio na globalnu frekvenciju",
+      "off": " >  Isključio si radio, chat se ne emituje.",
+      "receiverOff": " >  Isključio si globalni prijemnik svog radija, nećeš videti globalni chat.",
+      "receiverOn": " >  Uključio si globalni prijemnik, sada ćeš videti globalni chat."
+    },
+    "say": {
+      "historyHeader": " >  #AAAAAANedavni globalni čet:",
+      "joined": " >  #B8B8B8%s#FFFFFF se pridružio/la (%s)",
+      "mutedFlood": " >  Utišan si u globalnom chatu na #FFAA0030 #E85454sekundi zbog spamovanja",
+      "noMotd": "Nema poruke dana.",
+      "noOneNearby": "Niko u blizini nije video tvoju poruku. /g <poruka> priča sa svima.",
+      "position": "Pozicija: #33CCFF%.2f, %.2f, %.2f",
+      "unknownCommand": "Ne postoji komanda /%s. /help objašnjava osnove.",
+      "voiceMuted": "Utišan si: niko ne čuje tvoj glas dok utišavanje ne istekne."
+    },
+    "staff": {
+      "empty": "Još nema osoblja.",
+      "online": "na mreži"
+    },
+    "tips": {
+      "antibiotics": "Antibiotici leče infekciju od hrane. Antiseptički zavoj ili Lekarska torba leče inficiranu ranu.",
+      "bleeding": "Dok krvariš, zdravlje se ne vraća. Inventar pokazuje koliko brzo krvariš.",
+      "bothHands": "Sanduci, točkovi i paneli traže obe ruke. Nikad ne staju u torbu.",
+      "bug": "Našao si grešku? Stani tamo gde se dešava i upiši /bug: tvoja pozicija se šalje uz prijavu.",
+      "campfire": "Napravi Logorsku vatru od 3 Cepanice i zapali je Upaljačem. Gori 10 minuta, po kiši 2.",
+      "carEngine": "U autu drži {putaway} da upališ motor. Kratak pritisak samo okrene ključ.",
+      "carLights": "Ugasi svetla ({dropitem}) kad parkiraš: sa ugašenim motorom troše 12% akumulatora na sat.",
+      "carLock": "/lock ne čuva parkirani auto od nestanka. Čuva ga posebna brava: Bravarski pribor ili Lanac sa katancem.",
+      "carMoved": "Auto pomeren sa mesta gde je nađen i nekorišćen 3 dana nestaje, zajedno sa gepekom. Koristi ga da bi ga zadržao.",
+      "carStart": "Auto se pali samo sa gorivom, preko 300 zdravlja i akumulatorom napunjenim bar 10% od kapaciteta.",
+      "channels": "/l je za igrače blizu tebe, /g za sve, /r za tvoj radio. /quiet sakriva globalni čet.",
+      "defences": "Odbranu gradiš Čekićem. Samo je Pajser ruši, i to samo iznutra.",
+      "dirtyBandage": "Prljavi zavoji mogu da inficiraju ranu. Antiseptički zavoji nikad.",
+      "drawGun": "Praznih ruku pritisni {putaway} da izvadiš oružje iz futrole.",
+      "giveItem": "Pored igrača pritisni {dropitem} da mu daš ono što držiš.",
+      "holdBag": "Drži {interact} na torbi ili kutiji da je uzmeš sa svim što je unutra. Kratak pritisak je otvara.",
+      "keypad": "Ugradi Motor u odbranu, pa Tastaturu sa šifrom. Ne ostavljaj šifru 0000!",
+      "language": "Jezik možeš da promeniš bilo kada sa /lang. Čet drugih igrača ti se takođe prevodi.",
+      "loot": "Plen se nikad ne pojavljuje na manje od 150 m od igrača. Pretraženo mesto se ponovo puni posle 3 do 9 sati.",
+      "newHere": "Nov si ovde? Upiši /help: osnove objašnjava za par minuta.",
+      "oneLife": "Imaš samo jedan život. Kad umreš, ono što nosiš ostaje pored tela, a ti kreneš ispočetka bez ičega.",
+      "petrol": "Napuni Kanister benzina (20 L) na pumpi. Svako sipanje stavlja do 10 L u auto.",
+      "quitHurt": "Izlazak iz igre u roku od 30 sekundi nakon što te igrač povredi ubija tvog lika.",
+      "radio": "Podesi radio sa /freq (od 87.5 do 108.0). Igrači na istoj frekvenciji te čuju na /r.",
+      "raiseHands": "Sprint + čučanj podiže ruke. /dropall baca sve što nosiš i predaje se.",
+      "rawFood": "Od sirovog mesa i ribe se razboliš. Ispeci ih na Logorskoj vatri (60 s) ili Roštilju (30 s).",
+      "recipes": "Upiši /recipes da vidiš sve recepte i alat koji treba za svaki.",
+      "report": "Neko krši pravila? /report <name> javlja osoblju.",
+      "salty": "Slane grickalice izazivaju žeđ, a morska voda još veću. Nikad je ne pij.",
+      "slots": "Džepovi imaju 6 mesta. Torba dodaje od 7 (Mala torba) do 19 (Putni ranac). Prvo nađi jednu!",
+      "supplyDrop": "Isporuke zaliha se najavljuju u četu, sa mestom sletanja. Stigni tamo prvi!",
+      "tooltips": "Ne želiš ove savete? /tooltips ih isključuje i ponovo uključuje.",
+      "wounds": "Rane nikad ne zarastaju same. Uklanja ih Prva pomoć ili Lekarska torba."
+    }
+  },
+  "cinema": {
+    "list": {
+      "filmDuration": "%s, %d min",
+      "title": "Projektor"
+    },
+    "menu": {
+      "stop": "Zaustavi projektor",
+      "useProjector": "Koristi projektor"
+    },
+    "msg": {
+      "noPower": "Projektor nema struje"
+    }
+  },
+  "common": {
+    "action": {
+      "accessMachine": "Pristupi mašini",
+      "activate": "Aktiviraj",
+      "cancel": "Otkaži",
+      "editSign": "Uredi znak",
+      "inspectPlantPot": "Pregledaj saksiju",
+      "interact": "Interaguj",
+      "investigate": "Istraži",
+      "openStash": "Otvori skrovište",
+      "openSupplyCrate": "Otvori sanduk sa zalihama",
+      "openWeaponCache": "Otvori skrovište oružja",
+      "pickUp": "Podigni",
+      "startGenerator": "Upali agregat",
+      "stopGenerator": "Ugasi agregat",
+      "takeTorch": "Uzmi plamenik",
+      "use": "Koristi",
+      "wear": "Obuci"
+    },
+    "battery": {
+      "alreadyIn": "U njemu već ima baterija",
+      "flat": "Ta Baterija za alat je prazna",
+      "installed": "Baterija za alat stavljena: %d%%",
+      "none": "U njemu nema baterije",
+      "takenOut": "Baterija za alat izvađena: %d%%"
+    },
+    "bay": {
+      "takeOutBattery": "Izvadi akumulator",
+      "takeOutStarter": "Izvadi anlaser"
+    },
+    "bomb": {
+      "proximityPrimed": " >  Mina sa senzorom blizine aktivirana"
+    },
+    "box": {
+      "pockets": "Džepovi"
+    },
+    "category": {
+      "construction": "Gradnja"
+    },
+    "drugs": {
+      "air": "Vazduh",
+      "antibiotic": "Antibiotik",
+      "heroin": "Heroin",
+      "painkill": "Analgetik"
+    },
+    "dumpster": {
+      "open": "Otvori kontejner za smeće"
+    },
+    "help": {
+      "close": "Zatvori"
+    },
+    "inventory": {
+      "bag": "Torba",
+      "batteryLevel": "Baterija %d%%",
+      "drop": "Baci"
+    },
+    "kind": {
+      "vehicle": "Vozilo"
+    },
+    "label": {
+      "battery": "baterija"
+    },
+    "list": {
+      "name": "Ime",
+      "status": "Status"
+    },
+    "lock": {
+      "locked": "Zaključano",
+      "noKey": "Bez ključa"
+    },
+    "mode": {
+      "radio": "Radio",
+      "staff": "Osoblje"
+    },
+    "part": {
+      "trunk": "Gepek"
+    },
+    "prompt": {
+      "accept": "Prihvati",
+      "leave": "Izađi"
+    },
+    "state": {
+      "knockedOut": "Onesvešćen"
+    },
+    "step": {
+      "twistWires": "Spoji žice da upališ"
+    },
+    "tips": {
+      "tooltipsFooter": "Upiši /tooltips da uključiš ili isključiš ove poruke"
+    },
+    "travel": {
+      "time": "Vreme"
+    },
+    "tweak": {
+      "done": "Gotovo"
+    },
+    "vehicle": {
+      "untieRope": "Odveži uže"
+    },
+    "weapon": {
+      "putAway": "Skloni",
+      "reload": "Napuni"
+    },
+    "weld": {
+      "attachBlocksDoor": "Blokiralo bi vrata",
+      "attachClash": "Udarilo bi u drugu odbranu",
+      "attachDoorOnly": "Vrata idu samo na vrata prikolice",
+      "attachMiss": "Nišani prikolicu",
+      "attachNotMetal": "Mogu da se zavare samo metalne odbrane"
+    }
+  },
+  "crafting": {
+    "category": {
+      "all": "Sve",
+      "combine": "Kombinovanje",
+      "cooking": "Pečenje",
+      "gathering": "Sakupljanje",
+      "machines": "Mašine",
+      "workbench": "Radni sto"
+    },
+    "craft": {
+      "needWorkbench": "Potreban ti je radni sto da kombinuješ ove predmete"
+    },
+    "note": {
+      "takeDownAgain": "Može ponovo da se skine pomoću: %s."
+    },
+    "progress": {
+      "constructing": "Gradim %s",
+      "crafting": "Izrađujem %s",
+      "deconstructing": "Rastavljam %s"
+    },
+    "step": {
+      "antennaMast": "Postavi ga u krugu od 6 metara od radio-stanice i stanica dobija pola dometa više.",
+      "benchCombine": "Ili stavi u Radni sto samo predmete odozgo i, sa %s u ruci, drži [F] kod njega oko %d sekundi; rezultat ostaje na stolu.",
+      "benchF": "Stani kod Radnog stola i drži [F] oko %d sekundi.",
+      "combine": "Opremi %s, pa izaberi 'Kombinuj' na %s u inventaru.",
+      "drop": "Spusti gore navedene predmete na zemlju, jedan blizu drugog.",
+      "fillBench": "Stavi u Radni sto samo gore navedene predmete.",
+      "findBench": "Nađi Radni sto ili ga napravi (vidi Gradnja).",
+      "hold": "Drži u ruci: %s.",
+      "holdF": "Stani pored njih i drži [F] oko %d sekundi.",
+      "lockCodeFirst": "Katanac mora biti otvoren. Prvo mu postavi šifru koju ćeš zapamtiti: lanac sa katancem zaključava motor ili drugo vozilo bez vrata, i otvara ga samo ta šifra.",
+      "lockKeyFirst": "Katancu prvo treba njegov ključ. Lanac sa katancem zaključava motor ili drugo vozilo bez vrata, a otvara ga ključ katanca.",
+      "padlockKey": "Katancu daje novu bravu, a tebi njen ključ, u inventaru ili na Radnom stolu. Pribor ostaje; stariji ključ više ne odgovara.",
+      "radioSet": "Radi na agregat sa gorivom u krugu od 8 metara ili u zgradi sa uključenom strujom. Dvosmerna je i doseže dalje od bilo kog prenosivog radija; u režimu Emitovanje tvoj glas i poruke na radiju idu svima koji su podešeni na nju."
+    },
+    "window": {
+      "hint": "Klikni na predmet sa sopstvenim receptom da vidiš kako se pravi.",
+      "kept": "ostaje",
+      "missingCount": "Nedostaje ti %d od %d.",
+      "need": "Treba ti:",
+      "none": "Nijedan recept ne odgovara.",
+      "place": "mesto",
+      "ready": "Imaš sve što treba.",
+      "search": "Traži:",
+      "steps": "Kako se pravi:",
+      "title": "Recepti",
+      "tool": "alat"
+    }
+  },
+  "dumpsters": {
+    "dumpster": {
+      "title": "Kontejner za smeće"
+    }
+  },
+  "explosives": {
+    "bomb": {
+      "armed": "Aktivirano",
+      "arming": "Aktiviranje...",
+      "disarmed": "Eksploziv deaktiviran"
+    },
+    "radio": {
+      "phonesSynced": " >  Mobilni telefoni sinhronizovani, koristi telefon za detonaciju.",
+      "triggered": "Daljinski eksploziv aktiviran"
+    }
+  },
+  "hud": {
+    "action": {
+      "activateDoor": "Aktiviraj vrata",
+      "activateGate": "Aktiviraj kapiju",
+      "attachHere": "Pričvrsti ovde",
+      "attachTrailer": "Pričvrsti na prikolicu",
+      "castLine": "Zabaci udicu",
+      "changeGogglesBattery": "Zameni bateriju naočara",
+      "chooseAction": "Izaberi radnju",
+      "climbDownLadder": "Siđi niz merdevine",
+      "climbLadder": "Penji se uz merdevine",
+      "climbUpLadder": "Popni se uz merdevine",
+      "closeDoor": "Zatvori vrata",
+      "closeTrunk": "Zatvori gepek",
+      "cook": "Kuvaj",
+      "deconstruct": "Rastavi",
+      "doorLocked": "Vrata zaključana",
+      "drink": "Pij",
+      "dropItem": "Baci predmet",
+      "eat": "Jedi",
+      "enter": "Uđi",
+      "fitFilter": "Postavi filter",
+      "flashlightOff": "Ugasi lampu",
+      "flashlightOn": "Upali lampu",
+      "giveItem": "Daj predmet",
+      "goInside": "Uđi unutra",
+      "gogglesOff": "Isključi naočare",
+      "gogglesOn": "Uključi naočare",
+      "grabZipline": "Uhvati se za sajlu",
+      "grindPanelOff": "Iseci ploču",
+      "herpDerp": "Blesavi",
+      "hitchTrailer": "Zakači prikolicu",
+      "holdGogglesOff": "(Drži) Isključi naočare",
+      "holdGogglesOn": "(Drži) Uključi naočare",
+      "holdLabel": "(Drži) %s",
+      "holdMachineMenu": "(Drži) Meni mašine",
+      "holdOpenRadio": "(Drži) Otvori radio",
+      "holdPickUp": "(Drži) Podigni",
+      "holdPickUpWelder": "(Drži) Uzmi aparat za varenje",
+      "holdRefuel": "(Drži) Sipaj gorivo",
+      "hookUpWelder": "Priključi na aparat za varenje",
+      "installBodyPart": "Ugradi deo karoserije",
+      "letGo": "Pusti",
+      "locatePhone": "Pronađi telefon",
+      "open": "Otvori",
+      "openDoor": "Otvori vrata",
+      "openGlovebox": "Otvori pregradu",
+      "openInventory": "Otvori inventar",
+      "openRadio": "Otvori radio",
+      "openSatchel": "Otvori torbu",
+      "openTrunk": "Otvori gepek",
+      "placeShield": "Postavi štit",
+      "putTorchBack": "Vrati plamenik",
+      "readNote": "Pročitaj belešku",
+      "removeBag": "Skini torbu",
+      "removeHandcuffs": "Skini lisice",
+      "takePills": "Uzmi tablete",
+      "tapHandbrake": "(Dodir) Ručna kočnica",
+      "toggleEngine": "Upali/ugasi motor",
+      "toggleLights": "Upali/ugasi svetla",
+      "toggleLocks": "Zaključaj/otključaj",
+      "unhitchTrailer": "Otkači prikolicu",
+      "unhookWelder": "Isključi sa aparata za varenje",
+      "useLift": "Koristi lift",
+      "wearArmour": "Obuci pancir",
+      "wearClothes": "Obuci odeću",
+      "wearGoggles": "Stavi naočare",
+      "weldPanel": "Zavari ploču"
+    },
+    "bay": {
+      "closeBonnet": "Zatvori haubu",
+      "closeEngineCover": "Zatvori poklopac motora",
+      "engineActions": "Radnje na motoru",
+      "fitBattery": "Postavi akumulator",
+      "fitStarter": "Postavi anlaser",
+      "footerHelp": "Točkić: izbor    Klik: potvrdi    Escape: zatvori",
+      "holdEngineMenu": "(Drži) Meni motora",
+      "openBonnet": "Otvori haubu",
+      "openEngineCover": "Otvori poklopac motora"
+    },
+    "lock": {
+      "enterCombination": "Unesi šifru",
+      "forceLock": "Razvali bravu",
+      "forceTrunkLock": "Razvali bravu gepeka",
+      "holdCutKey": "(Drži) Izreži ključ",
+      "holdFitCombination": "(Drži) Postavi katanac na šifru",
+      "holdTurnBarrel": "(Drži) Okreni bravu paljenja",
+      "pickLock": "Otvori bravu kalauzom",
+      "pickTrunkLock": "Otvori bravu gepeka kalauzom"
+    },
+    "part": {
+      "frontBumper": "Prednji branik",
+      "holdRemove": "(Drži) Skini %s",
+      "holdTighten": "(Drži) Zategni %s",
+      "hood": "Hauba",
+      "leftDoor": "Leva vrata",
+      "rearBumper": "Zadnji branik",
+      "rearLeftDoor": "Zadnja leva vrata",
+      "rearRightDoor": "Zadnja desna vrata",
+      "rightDoor": "Desna vrata",
+      "tailgate": "Zadnja stranica"
+    },
+    "progress": {
+      "casting": "Zabacivanje"
+    },
+    "skill": {
+      "endurance": "Izdržljivost",
+      "fishing": "Pecanje",
+      "forestry": "Šumarstvo",
+      "hotwiring": "Spajanje žica",
+      "lockpicking": "Obijanje brava",
+      "medical": "Medicina",
+      "poisonResistance": "Otpornost na otrov",
+      "repair": "Popravka",
+      "strength": "Snaga"
+    },
+    "status": {
+      "bleeding": "Krvarenje",
+      "breath": "Dah",
+      "breathingGas": "Udišeš gas",
+      "food": "Hrana",
+      "health": "Zdravlje",
+      "poison": "Otrov",
+      "protection": "Zaštita",
+      "vest": "Prsluk",
+      "water": "Voda"
+    },
+    "vehicle": {
+      "holdFitTowBar": "(Drži) Postavi kuku za vuču",
+      "holdHotwireOrForce": "(Drži) Spoji žice ili razvali",
+      "holdPickIgnition": "(Drži) Otvori paljenje kalauzom",
+      "holdTwistOrRewire": "(Drži) Spoji žice ili vrati ožičenje",
+      "holdTwistWires": "(Drži) Spoji žice",
+      "hotwiredTip": "Paljenje preko žica: drži Y da spojiš žice",
+      "needsScrewdriver": "Treba šrafciger",
+      "tieRopeHere": "Veži uže ovde",
+      "tieRopeToTowBar": "Veži uže za kuku za vuču"
+    },
+    "voice": {
+      "channelGlobal": "Globalni",
+      "channelLocal": "Lokalni",
+      "nameYou": "%s (ti)",
+      "nobodyHears": "Niko te ne čuje [%s]",
+      "talking": "Govoriš [%s]",
+      "talkingListeners": "Govoriš [%s] - čuje te %d",
+      "talkingOneListener": "Govoriš [%s] - čuje te 1"
+    },
+    "weapon": {
+      "drawWeapon": "Izvadi oružje",
+      "holdUnload": "(Drži) Isprazni",
+      "holsterWeapon": "Skloni oružje"
+    }
+  },
+  "item": {
+    "AK47Rifle": {
+      "name": "AK-47",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "Accelerometer": {
+      "name": "Akcelerometar",
+      "tip": "Koristi se za izradu"
+    },
+    "AdvancedKeypad": {
+      "name": "Napredna tastatura sa šifrom",
+      "tip": "Pritisni [F] sa ovim sa zadnje strane izgrađene odbrane sa ugrađenim motorom da je pretvoriš u vrata zaštićena šifrom"
+    },
+    "AmbulanceFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "AmbulanceFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "AmbulanceHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "AmbulanceHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "AmbulanceLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "AmbulanceLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "AmbulanceRearLeftDoorBad": {
+      "name": "Zadnja leva vrata %s (oštećena)"
+    },
+    "AmbulanceRearLeftDoorGood": {
+      "name": "Zadnja leva vrata %s (ispravna)"
+    },
+    "AmbulanceRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "AmbulanceRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "AmbulanceRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "AmbulanceRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "Ammo308": {
+      "kind": "FMJ",
+      "name": ".308 meci",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "Ammo357": {
+      "kind": "FMJ",
+      "name": ".357 meci",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "Ammo357Tracer": {
+      "kind": "Obeležavajući",
+      "name": ".357 meci",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "Ammo50": {
+      "kind": "Action Express",
+      "name": ".50 meci",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "Ammo50BMG": {
+      "kind": "BMG",
+      "name": ".50 meci",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "Ammo556": {
+      "kind": "FMJ",
+      "name": "5.56 meci",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "Ammo556HP": {
+      "kind": "Šuplji vrh",
+      "name": "5.56 meci",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "Ammo556Tracer": {
+      "kind": "Obeležavajući",
+      "name": "5.56 meci",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "Ammo762": {
+      "kind": "FMJ",
+      "name": "7.62 meci",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "Ammo9mm": {
+      "kind": "Šuplji vrh",
+      "name": "9mm meci",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "Ammo9mmFMJ": {
+      "kind": "FMJ",
+      "name": "9mm meci",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "AmmoBuck": {
+      "kind": "Br. 1",
+      "name": "Patrone za sačmaricu",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "AmmoFlechette": {
+      "kind": "Flešeta",
+      "name": "Patrone za sačmaricu",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "AmmoHomeBuck": {
+      "kind": "Improvizovano",
+      "name": "Patrone za sačmaricu",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "AmmoRocket": {
+      "kind": "RPG",
+      "name": "Rakete",
+      "tip": "Stisni [F] dok držiš oružje da prebaciš municiju iz kutije u oružje ili iz kutije u kutiju"
+    },
+    "AntennaMast": {
+      "name": "Antenski stub",
+      "tip": "Postavi ga u krugu od 6 m od radio-stanice i stanica dobija pola dometa više"
+    },
+    "AntiSepBandage": {
+      "name": "Antiseptički zavoj",
+      "tip": "Koristi ovo ako krvariš, rana se neće inficirati"
+    },
+    "AppleJuice": {
+      "name": "Sok od jabuke",
+      "tip": "Drži [F] da piješ iz ovoga"
+    },
+    "Armour": {
+      "name": "Pancir",
+      "tip": "Stisni [F] da ga obučeš radi zaštite"
+    },
+    "AutoInjec": {
+      "name": "Injektor",
+      "tip": "Različite vrste injektora imaju različite efekte, neki su dobri, neki loši, budi oprezan!"
+    },
+    "Backpack": {
+      "name": "Ranac",
+      "tip": "Stisni [Y] da nosiš ruksak, stisni [N] dok ne držiš ništa da skineš ruksak"
+    },
+    "Banana": {
+      "name": "Banana",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "Bandage": {
+      "name": "Prljavi zavoj",
+      "tip": "Ovim možeš previti rane i zaustaviti krvarenje kod sebe ili drugih igrača"
+    },
+    "BandanaBl": {
+      "name": "Bandana",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "BandanaGr": {
+      "name": "Bandana",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "BandanaPat": {
+      "name": "Bandana",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "BandanaWh": {
+      "name": "Bandana",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "Barbecue": {
+      "name": "Roštilj",
+      "tip": "Koristi se za kuvanje hrane, stani blizu njega dok držiš hranu i stisni [F], onda upotrebi gorivo i upaljač da kuvaš"
+    },
+    "BarracksFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "BarracksFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "BarracksHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "BarracksHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "BarracksLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "BarracksLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "BarracksRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "BarracksRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "BarracksRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "BarracksRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "Barstool": {
+      "name": "Barska stolica",
+      "tip": "Nameštaj: stisni [F] sa predmetom u ruci da ga staviš na vrh, a praznih ruku da ga uzmeš nazad"
+    },
+    "Bat": {
+      "name": "Bejzbol palica",
+      "tip": "Ovo je tupo oružje, korisno za nokautiranje igrača"
+    },
+    "Baton": {
+      "name": "Pendrek",
+      "tip": "Ovo je tupo oružje, korisno za nokautiranje igrača"
+    },
+    "Battery": {
+      "name": "Akumulator",
+      "tip": "Akumulator: kratko pritisni [E] kod otvorene haube vozila da ga postaviš, pa ga pritegni račnom. Koristi se i za izradu i neke zagonetke"
+    },
+    "Beanie": {
+      "name": "Kapa",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "BeefJerky": {
+      "name": "Sušena govedina"
+    },
+    "BfInjectionFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "BfInjectionFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "BfInjectionRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "BfInjectionRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "BigCrate": {
+      "name": "Veliki sanduk",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "BigSword": {
+      "name": "Jebeno veliki mač",
+      "tip": "Ovo nije za sečenje voća"
+    },
+    "BinBag": {
+      "name": "Kesa za smeće",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "BlistaFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "BlistaFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "BlistaHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "BlistaHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "BlistaLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "BlistaLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "BlistaRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "BlistaRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "BlistaRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "BlistaRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "BlistaTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "BlistaTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "BloodringFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "BloodringFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "BloodringHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "BloodringHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "BloodringRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "BloodringRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "BloodringTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "BloodringTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "BoaterHat": {
+      "name": "Slamnati šešir boater",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "BobcatFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "BobcatFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "BobcatHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "BobcatHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "BobcatLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "BobcatLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "BobcatRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "BobcatRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "BobcatRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "BobcatRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "BobcatTailgateBad": {
+      "name": "Zadnja stranica %s (oštećena)"
+    },
+    "BobcatTailgateGood": {
+      "name": "Zadnja stranica %s (ispravna)"
+    },
+    "Boombox": {
+      "name": "Radio-kasetofon",
+      "tip": "Pušta radio stanice naglas za sve u blizini. Samo prima. Treba mu Baterija za alat: pritisni R ili upiši /radio"
+    },
+    "Boot": {
+      "name": "Čizma",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "Bottle": {
+      "name": "Flaša",
+      "tip": "Može se piti"
+    },
+    "BowlerHat": {
+      "name": "Polucilindar",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "BoxingGloves": {
+      "name": "Bokserske rukavice",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "BoxvilleFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "BoxvilleFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "BoxvilleHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "BoxvilleHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "BoxvilleLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "BoxvilleLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "BoxvilleRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "BoxvilleRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "BoxvilleRearLeftDoorBad": {
+      "name": "Zadnja leva vrata %s (oštećena)"
+    },
+    "BoxvilleRearLeftDoorGood": {
+      "name": "Zadnja leva vrata %s (ispravna)"
+    },
+    "BoxvilleRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "BoxvilleRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "BoxvilleRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "BoxvilleRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "Bread": {
+      "name": "Hleb",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "BreadLoaf": {
+      "name": "Vekna hleba",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "Briquettes": {
+      "name": "Briketi",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "Broom": {
+      "name": "Metla",
+      "tip": "Ovo je hladno oružje"
+    },
+    "Bucket": {
+      "name": "Kofa",
+      "tip": "Koristi se za izradu"
+    },
+    "BucketHat": {
+      "name": "Ribarski šešir",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "Burger": {
+      "name": "Pljeskavica",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "BurgerBag": {
+      "name": "Pljeskavica",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "BurgerBox": {
+      "name": "Pljeskavica",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "BurgerHat": {
+      "name": "Kapa sa pljeskavicom",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "BurntLog": {
+      "name": "Izgorela cepanica",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "CakeSlice": {
+      "name": "Parče torte",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "Camera": {
+      "name": "Fotoaparat",
+      "tip": "Korisno za zumiranje i izviđanje"
+    },
+    "Campfire": {
+      "name": "Logorska vatra",
+      "tip": "Drži hranu i pritisni [F] kod vatre da je staviš da se peče, pritisni [F] praznih ruku da je skineš. Pravi se već upaljena od 3 cepanice pomoću upaljača"
+    },
+    "CanDrink": {
+      "name": "Konzerva",
+      "tip": "Popij ovo da napuniš \"food bar\""
+    },
+    "Cane": {
+      "name": "Štap",
+      "tip": "Ovo je hladno oružje"
+    },
+    "Canister": {
+      "name": "Gasni cilindar",
+      "tip": "Gas za varenje: položi ga u krugu od 2.5 m od aparata za varenje i kratko pritisni [F] da ga povežeš. Koristi se i za izradu mašine ili stuba parcele"
+    },
+    "Capsule": {
+      "name": "Kapsula",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "CaptainsCap": {
+      "name": "Kapetanska kapa",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "CardboardBox": {
+      "name": "Kutija od kartona",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "Carton": {
+      "name": "Kartonska kutija",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "Cereal1": {
+      "name": "Žitarice",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "Cereal2": {
+      "name": "Žitarice",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "Chain": {
+      "name": "Lanac",
+      "tip": "Kombinuj ga sa katancem koji ima ključ da napraviš lanac sa katancem. Mašina za otpad ga razlaže u staro gvožđe"
+    },
+    "Chainsaw": {
+      "name": "Motorna testera",
+      "tip": "Pritisni [F] kod kanistera benzina na zemlji da je napuniš gorivom, drži [F] pored drveta da ga oboriš i dobiješ cepanice"
+    },
+    "Champagne": {
+      "name": "Šampanjac",
+      "tip": "Drži [F] da piješ iz ovoga"
+    },
+    "CheesyPuffs": {
+      "name": "Smoki od sira"
+    },
+    "Clothes": {
+      "name": "Odeća",
+      "tip": "Obuci ovo pritiskom na [F]"
+    },
+    "CloverFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "CloverFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "CloverHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "CloverHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "CloverLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "CloverLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "CloverRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "CloverRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "CloverRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "CloverRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "CloverTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "CloverTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "CodePart": {
+      "name": "Šifra",
+      "tip": "Zagonetka: broj prikazan pored imena predmeta deo je četvorocifrenog koda za otvaranje nekih vrata"
+    },
+    "ComboLockChain": {
+      "name": "Lanac sa katancem na šifru",
+      "tip": "Kratko pritisni [F] kod vozačeve strane bicikla, motocikla ili drugog vozila bez vrata da ga zaključaš. Otvara ga šifra katanca, i ponovo se zaključa kad vozač siđe"
+    },
+    "ComboPadlock": {
+      "name": "Katanac na šifru",
+      "tip": "Upotrebi ga da okrećeš točkiće: gurni luk nadole da ga zaključaš i okreni točkiće da sakriješ šifru. Na svojoj šifri se ponovo otvori. Sa lancem pravi lanac sa katancem na šifru"
+    },
+    "CometFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "CometFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "CometHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "CometHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "CometLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "CometLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "CometRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "CometRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "CometRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "CometRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "CometTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "CometTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "Computer": {
+      "name": "Računar",
+      "tip": "Ovaj predmet još nema upotrebu, ali ga mašina za otpad razlaže u staro gvožđe"
+    },
+    "ControlBox": {
+      "name": "Kontrolna kutija",
+      "tip": "Ovaj predmet još nema upotrebu, ali ga mašina za otpad razlaže u staro gvožđe"
+    },
+    "Cookies": {
+      "name": "Keks sa komadićima čokolade"
+    },
+    "CorPanel": {
+      "name": "Talasasti lim",
+      "tip": "Spusti ovo na zemlju, pa pritisni [F] kod njega sa čekićem i izaberi da li ćeš ga izgraditi uspravno (zid) ili položeno (pod)"
+    },
+    "CowboyHat": {
+      "name": "Kaubojski šešir",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "CrateDoor": {
+      "name": "Vrata od sanduka",
+      "tip": "Spusti ovo na zemlju, pa pritisni [F] kod njega sa čekićem i izaberi da li ćeš ga izgraditi uspravno (zid) ili položeno (pod)"
+    },
+    "Cross": {
+      "name": "Krst",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "Crowbar": {
+      "name": "Pajser",
+      "tip": "Koristi ovo da skineš odbrane sa zadnje strane, rastaviš izrađene konstrukcije, razbiješ obične brave na vozilima i odvojiš nezavarene ploče sa prikolice"
+    },
+    "Cupboard": {
+      "name": "Ormar",
+      "tip": "Nameštaj: stisni [F] sa predmetom u ruci da ga izložiš unutra, a praznih ruku da ga uzmeš nazad"
+    },
+    "DataInterface": {
+      "name": "Interfejs za podatke",
+      "tip": "Koristi se za izradu"
+    },
+    "Daypack": {
+      "name": "Mali ranac",
+      "tip": "Stisni [Y] da nosiš ruksak, stisni [N] dok ne držiš ništa da skineš ruksak"
+    },
+    "DeadLeg": {
+      "name": "Noga",
+      "tip": "Ukusna ljudska noga..."
+    },
+    "DesertEagle": {
+      "name": "Desert Eagle",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "Desk": {
+      "name": "Pisaći sto",
+      "tip": "Nameštaj: stisni [F] sa predmetom u ruci da ga staviš na vrh, a praznih ruku da ga uzmeš nazad"
+    },
+    "Detergent": {
+      "name": "Deterdžent",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "Detonator": {
+      "name": "Detonator",
+      "tip": "Ovaj predmet je nevažeći, ignoriši ga"
+    },
+    "DevilMask": {
+      "name": "Đavolja maska",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "Dft30FrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "Dft30FrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "Dft30LeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "Dft30LeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "Dft30RightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "Dft30RightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "Dice": {
+      "name": "Kockice",
+      "tip": "Baci kockicu na zemlju da je zavrtiš!"
+    },
+    "Dildo1": {
+      "name": "Dildo",
+      "tip": "Korisno i za uživanje i za mučenje"
+    },
+    "Dildo2": {
+      "name": "Dildo",
+      "tip": "Korisno i za uživanje i za mučenje"
+    },
+    "Dildo3": {
+      "name": "Dildo",
+      "tip": "Korisno i za uživanje i za mučenje"
+    },
+    "Dildo4": {
+      "name": "Dildo",
+      "tip": "Korisno i za uživanje i za mučenje"
+    },
+    "DoctorBag": {
+      "name": "Lekarska torba",
+      "tip": "Ovim možeš usporiti krvarenje, nadoknaditi krv i izlečiti rane kod sebe ili drugih igrača"
+    },
+    "DogsBreath": {
+      "name": "Pseći dah",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "Door": {
+      "name": "Metalna vrata",
+      "tip": "Spusti ovo na zemlju, pa pritisni [F] kod njega sa čekićem i izaberi da li ćeš ga izgraditi uspravno (zid) ili položeno (pod)"
+    },
+    "Doormat": {
+      "name": "Otirač",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "DuneFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "DuneFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "DuneLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "DuneLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "DuneRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "DuneRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "DuneRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "DuneRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "DustMask": {
+      "name": "Maska za prašinu"
+    },
+    "Dynamite": {
+      "name": "Dinamit",
+      "tip": "Pritisni [F] da zapališ fitilj i spustiš ga, eksplodira 5 sekundi kasnije; tri štapina i odvijač na radnom stolu daju jedan TNT"
+    },
+    "EasterEgg": {
+      "name": "Uskršnje jaje",
+      "tip": "Ovo još nema upotrebu"
+    },
+    "EgoChaser": {
+      "name": "Energetska pločica EgoChaser"
+    },
+    "EmpPhoneBomb": {
+      "name": "EMP na telefon",
+      "tip": "Kombinuj ga sa mobilnim telefonom iz inventara da ih sinhronizuješ, pritisni [F] da ga postaviš, pa pritisni [F] sa telefonom u ruci da ga detoniraš"
+    },
+    "EmpProxMine": {
+      "name": "EMP na blizinu",
+      "tip": "Pritisni [F] da ga aktiviraš na podu; 5 sekundi kasnije eksplodira kad mu se bilo ko približi na 6 m"
+    },
+    "EmpTimebomb": {
+      "name": "EMP sa tajmerom",
+      "tip": "EMP koji onesposobljava obližnje igrače i zaustavlja vozila, sa tajmerom od 5 sekundi, pritisni [F] da ga aktiviraš"
+    },
+    "EmpTripMine": {
+      "name": "EMP sa žicom",
+      "tip": "Pritisni [F] da ga aktiviraš na podu; eksplodira kad neko pokuša da ga podigne"
+    },
+    "EnforcerFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "EnforcerFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "EnforcerHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "EnforcerHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "EnforcerLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "EnforcerLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "EnforcerRearLeftDoorBad": {
+      "name": "Zadnja leva vrata %s (oštećena)"
+    },
+    "EnforcerRearLeftDoorGood": {
+      "name": "Zadnja leva vrata %s (ispravna)"
+    },
+    "EnforcerRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "EnforcerRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "EnforcerRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "EnforcerRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "Explosive": {
+      "name": "TNT",
+      "tip": "Kombinuj sa raznim mehaničkim predmetima za različite vrste bombi"
+    },
+    "ExtensionCord": {
+      "name": "Produžni kabl"
+    },
+    "Extinguisher": {
+      "name": "Aparat za gašenje",
+      "tip": "Koristi ovo da privremeno oslepiš i imobilišeš igrače"
+    },
+    "FbiTruckFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "FbiTruckFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "FbiTruckHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "FbiTruckHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "FbiTruckLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "FbiTruckLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "FbiTruckRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "FbiTruckRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "FbiTruckRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "FbiTruckRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "FieldRadio": {
+      "name": "Terenski radio",
+      "tip": "Dvosmerni radio velikog dometa, oko 3 km. Treba mu Baterija za alat: pritisni R ili upiši /radio da je staviš i upališ ga"
+    },
+    "Filter": {
+      "name": "Filter"
+    },
+    "FireHelmet": {
+      "name": "Vatrogasni šlem",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "FireLighter": {
+      "name": "Upaljač",
+      "tip": "Ovim pališ roštilj, logorske vatre i vatromet"
+    },
+    "FiretruckFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "FiretruckFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "FiretruckLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "FiretruckLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "FiretruckRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "FiretruckRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "FireworkBox": {
+      "name": "Vatromet",
+      "tip": "Upotrebi upaljač na ovome da vidiš vatromet! Ili od njega napravi eksploziv"
+    },
+    "FishRod": {
+      "name": "Štap za pecanje",
+      "tip": "Drži [F] da zabaciš, što duže držiš, to dalje ide, pa čekaj da riba zagrize i ponovo pritisni [F] da je izvučeš"
+    },
+    "FishyFingers": {
+      "name": "Riblji štapići",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "Flag": {
+      "name": "Zastava",
+      "tip": "Ovo još nema upotrebu"
+    },
+    "FlameHelm": {
+      "name": "Kaciga sa plamenom",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "Flamer": {
+      "name": "Bacač plamena",
+      "tip": "Pritisni [F] kod kanistera benzina na zemlji da ga napuniš gorivom, troši benzin dok pucaš"
+    },
+    "Flare": {
+      "name": "Baklja",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "FlareGun": {
+      "name": "Pištolj za baklje",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "Flashlight": {
+      "name": "Baterijska lampa",
+      "tip": "Ovaj predmet još nema upotrebu, ali ga mašina za otpad razlaže u staro gvožđe"
+    },
+    "FlatbedFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "FlatbedFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "FlatbedHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "FlatbedHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "FlatbedLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "FlatbedLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "FlatbedRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "FlatbedRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "FlatbedRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "FlatbedRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "FloodLight": {
+      "name": "Reflektor"
+    },
+    "Flowers": {
+      "name": "Cveće",
+      "tip": "Beskorisno u borbi"
+    },
+    "Fluctuator": {
+      "name": "Fluktuatorska jedinica",
+      "tip": "Koristi se za izradu"
+    },
+    "FluxCap": {
+      "name": "Fluks kondenzator",
+      "tip": "Koristi se za izradu"
+    },
+    "Fork": {
+      "name": "Viljuška",
+      "tip": "Ovo je hladno oružje, a mašina za otpad ga razlaže u staro gvožđe"
+    },
+    "FruitCandy": {
+      "name": "Voćne bombone"
+    },
+    "FruitCrate": {
+      "name": "Gajba za voće",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "FryingPan": {
+      "name": "Tiganj",
+      "tip": "Klasično oružje domaćica iz 1940-ih"
+    },
+    "Fusebox": {
+      "name": "Kutija sa osiguračima",
+      "tip": "Koristi se za izradu i neke zagonetke"
+    },
+    "GarageDoor": {
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "GardenerHat": {
+      "name": "Baštovanski šešir",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "GasBottle": {
+      "name": "Boca sa gasom",
+      "tip": "Propanska boca sa malo preostalog gasa: kratko pritisni [F] kod A-rude prikolice da je montiraš (praznih ruku je skidaš), ili je položi u krugu od 2.5 m od aparata za varenje i kratko pritisni [F] da je povežeš za varenje"
+    },
+    "GasCan": {
+      "name": "Kanister benzina",
+      "tip": "Koristi ovo da sipaš gorivo u vozilo: stani ispred ili sa strane i kratko pritisni [F], do 10 L odjednom; napuni ga na benzinskoj pumpi pomoću [F]"
+    },
+    "GasMask": {
+      "name": "Gas maska",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "GearBox": {
+      "name": "Menjač",
+      "tip": "Stisni [F] da ovo otvoriš i u njega odložiš predmete"
+    },
+    "Generator": {
+      "name": "Agregat",
+      "tip": "Drži [F] sa kanisterom benzina da ga napuniš gorivom, aparat za varenje u krugu od 8 m radi na njemu"
+    },
+    "GolfCap": {
+      "name": "Golf kapa",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "GolfClub": {
+      "name": "Palica za golf",
+      "tip": "Ovo je tupo oružje, korisno za nokautiranje igrača"
+    },
+    "GreenGloop": {
+      "name": "Nepoznato",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "Grenade": {
+      "name": "Granata",
+      "tip": "Oružje za bacanje koje eksplodira i izaziva težak potres mozga i nesvesticu"
+    },
+    "GrindDisc": {
+      "name": "Brusna ploča",
+      "tip": "Rezervni brusni disk za brusilicu, malo se istroši pri svakom prolazu brušenja"
+    },
+    "Grinder": {
+      "name": "Brusilica",
+      "tip": "Kratko pritisni [F] kod zavarene odbrane da je odbrusiš sa vozila i stoj mirno; svaki prolaz troši jedno punjenje baterije za alat i haba brusni disk, koje nosiš u džepovima ili torbi"
+    },
+    "GrnApple": {
+      "name": "Zelena jabuka",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "GunCase": {
+      "name": "Futrola za oružje",
+      "tip": "Nameštaj: stisni [F] sa predmetom u ruci da ga izložiš unutra, a praznih ruku da ga uzmeš nazad"
+    },
+    "Gyroscope": {
+      "name": "Žiroskopska jedinica",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "HackDevice": {
+      "name": "Interfejs za hakovanje",
+      "tip": "Koristi se za hakovanje tastatura sa šifrom i otvaranje vrata (ne vrata koja su napravili igrači)"
+    },
+    "HalfRespirator": {
+      "name": "Polumaska respirator"
+    },
+    "Ham": {
+      "name": "Šunka",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "Hammer": {
+      "name": "Čekić",
+      "tip": "Popravlja motor malo oštećenog vozila: stani ispred i kratko pritisni [E]. Ako ima haubu, prvo je otvori."
+    },
+    "HandCuffs": {
+      "name": "Lisice",
+      "tip": "Drži [F] kod igrača da mu staviš lisice"
+    },
+    "HardDrive": {
+      "name": "Hard disk",
+      "tip": "Koristi se za izradu i neke zagonetke"
+    },
+    "Headlight": {
+      "name": "Far",
+      "tip": "Koristi ovo da popraviš farove vozila: stani ispred i pritisni [F]"
+    },
+    "HeartShapedBox": {
+      "name": "Kutija u obliku srca",
+      "tip": "Daj ovo nekom posebnom!"
+    },
+    "Heatseeker": {
+      "name": "Toplotno navođena raketa",
+      "tip": "Pritisni [F] kod kutije municije na zemlji da ga napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "HelmArmy": {
+      "name": "Vojnički šlem",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "HerpDerp": {
+      "name": "Jedinica za derpifikaciju",
+      "tip": "Pritisni [F] da derpaš"
+    },
+    "HockeyMask": {
+      "name": "Hokejaška maska",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "Holdall": {
+      "name": "Putna torba",
+      "tip": "Stisni [F] da ovo otvoriš i u njega odložiš predmete"
+    },
+    "HotDog": {
+      "name": "Hot dog",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "HuntleyFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "HuntleyFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "HuntleyHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "HuntleyHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "HuntleyLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "HuntleyLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "HuntleyRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "HuntleyRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "HuntleyRearLeftDoorBad": {
+      "name": "Zadnja leva vrata %s (oštećena)"
+    },
+    "HuntleyRearLeftDoorGood": {
+      "name": "Zadnja leva vrata %s (ispravna)"
+    },
+    "HuntleyRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "HuntleyRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "HuntleyRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "HuntleyRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "HuntleyTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "HuntleyTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "IceCream": {
+      "name": "Sladoled",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "IceCreamBars": {
+      "name": "Sladoled na štapiću",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "IedBomb": {
+      "name": "IED",
+      "tip": "Kombinuj sa raznim mehaničkim predmetima za različite vrste bombi"
+    },
+    "IedPhoneBomb": {
+      "name": "IED na telefon",
+      "tip": "Kombinuj ga sa mobilnim telefonom iz inventara da ih sinhronizuješ, pritisni [F] da ga postaviš, pa pritisni [F] sa telefonom u ruci da ga detoniraš"
+    },
+    "IedProxMine": {
+      "name": "IED na blizinu",
+      "tip": "Pritisni [F] da ga aktiviraš na podu; 5 sekundi kasnije eksplodira kad mu se bilo ko približi na 6 m"
+    },
+    "IedTimebomb": {
+      "name": "IED sa tajmerom",
+      "tip": "Eksploziv sa tajmerom od 5 sekundi, pritisni [F] da ga aktiviraš"
+    },
+    "IedTripMine": {
+      "name": "IED sa žicom",
+      "tip": "Pritisni [F] da ga aktiviraš na podu; eksplodira kad neko pokuša da ga podigne"
+    },
+    "InsulDoor": {
+      "name": "Izolovani prolaz",
+      "tip": "Spusti ovo na zemlju, pa pritisni [F] kod njega sa čekićem i izaberi da li ćeš ga izgraditi uspravno (zid) ili položeno (pod)"
+    },
+    "InsulPanel": {
+      "name": "Izolovana ploča",
+      "tip": "Spusti ovo na zemlju, pa pritisni [F] kod njega sa čekićem i izaberi da li ćeš ga izgraditi uspravno (zid) ili položeno (pod)"
+    },
+    "IoUnit": {
+      "name": "U/I jedinica",
+      "tip": "Koristi se za izradu"
+    },
+    "JourneyFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "JourneyFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "JourneyHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "JourneyHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "JourneyLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "JourneyLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "JourneyRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "JourneyRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "JourneyRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "JourneyRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "JourneyRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "JourneyRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "Ketchup": {
+      "name": "Kečap",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "Key": {
+      "name": "Ključ",
+      "tip": "Kratko pritisni [F] kod vozačeve strane vozila za koje je izrađen, ili bicikla koji zaključava njegov katanac, da ga zaključaš ili otključaš. Sa motorom na radnom stolu daje bravarski pribor"
+    },
+    "Keycard": {
+      "name": "Kartica-ključ",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "Keypad": {
+      "name": "Tastatura sa šifrom",
+      "tip": "Pritisni [F] sa ovim sa zadnje strane izgrađene odbrane sa ugrađenim motorom da je pretvoriš u vrata zaštićena šifrom"
+    },
+    "Knife": {
+      "name": "Borbeni nož",
+      "tip": "Ovo je oštro oružje, izaziva jako krvarenje"
+    },
+    "Knife2": {
+      "name": "Kuhinjski nož",
+      "tip": "Ubodi nekog ovim još danas!"
+    },
+    "Knife3": {
+      "name": "Nož",
+      "tip": "Ovaj predmet još nema upotrebu, ali ga mašina za otpad razlaže u staro gvožđe"
+    },
+    "Knuckles": {
+      "name": "Bokser",
+      "tip": "Ovo je tupo oružje, korisno za nokautiranje igrača"
+    },
+    "LargeBackpack": {
+      "name": "Veliki ranac",
+      "tip": "Stisni [Y] da nosiš ruksak, stisni [N] dok ne držiš ništa da skineš ruksak"
+    },
+    "LargeBox": {
+      "name": "Velika kutija",
+      "tip": "Stavi predmete u ovo da ih sačuvaš za slučaj restarta, pročitaj više: /restartinfo"
+    },
+    "LargeCarton": {
+      "name": "Velika kartonska kutija",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "LargeFrame": {
+      "tip": "Spusti ovo na zemlju, pa pritisni [F] kod njega sa čekićem i izaberi da li ćeš ga izgraditi uspravno (zid) ili položeno (pod)"
+    },
+    "LaserPoint": {
+      "name": "Laserski pokazivač",
+      "tip": "Ovo još nema upotrebu"
+    },
+    "Lemon": {
+      "name": "Limun",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "LenKnocksRifle": {
+      "name": "The Len-Knocks",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "LinerunnerFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "LinerunnerFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "LinerunnerHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "LinerunnerHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "LinerunnerLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "LinerunnerLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "LinerunnerRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "LinerunnerRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "Locator": {
+      "name": "Lokator",
+      "tip": "Stisni [F] kod mobilnog telefona da ga sinhronizuješ, pa stisni [F] da prikažeš udaljenost do njega"
+    },
+    "LockBreaker": {
+      "name": "Elektronski komplet kalauza",
+      "tip": "Kratko pritisni [F] sa ovim kod vozačevih vrata ili gepeka zaključanog vozila da razbiješ bravu, uključujući i izrađene brave"
+    },
+    "Locker": {
+      "name": "Ormarić",
+      "tip": "Stisni [F] da ovo otvoriš i u njega odložiš predmete"
+    },
+    "LockpickKit": {
+      "name": "Ručni komplet kalauza",
+      "tip": "Kratko pritisni [F] sa njim kod vozačevih vrata ili gepeka zaključanog vozila da otvoriš bravu: postavi svaku čiviju po osećaju i zvuku. Kalauzi se troše i pucaju"
+    },
+    "LocksmithKit": {
+      "name": "Bravarski pribor",
+      "tip": "Pritisni [F] sa ovim kod vozačeve strane vozila da ugradiš novu bravu i napraviš ključ kojim ga zaključavaš. Kombinovan sa katancem izreže mu novi ključ, a pribor ostaje"
+    },
+    "LongCrate": {
+      "name": "Sanduk",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "LongPlank": {
+      "name": "Daska",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "M16Rifle": {
+      "name": "M16",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "M77RMRifle": {
+      "name": "M77-RM",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "M9Pistol": {
+      "name": "M9",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "M9PistolSD": {
+      "name": "M9 SD",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "MP5": {
+      "name": "MP5",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "Mac10": {
+      "name": "Mac 10",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "Mailbox": {
+      "name": "Poštansko sanduče",
+      "tip": "Ovo je hladno oružje"
+    },
+    "Meat": {
+      "name": "Meso",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "Meat2": {
+      "name": "Meso",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "MediumBag": {
+      "name": "Srednja torba",
+      "tip": "Stisni [Y] da nosiš ruksak, stisni [N] dok ne držiš ništa da skineš ruksak"
+    },
+    "MediumBox": {
+      "name": "Srednja kutija",
+      "tip": "Stavi predmete u ovo da ih sačuvaš za slučaj restarta, pročitaj više: /restartinfo"
+    },
+    "Medkit": {
+      "name": "Prva pomoć",
+      "tip": "Ovim možeš zaustaviti krvarenje i sprečiti nesvesticu kod sebe ili drugih igrača"
+    },
+    "MesaFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "MesaFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "MesaHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "MesaHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "MesaLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "MesaLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "MesaRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "MesaRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "MesaRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "MesaRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "MesaTailgateBad": {
+      "name": "Zadnja stranica %s (oštećena)"
+    },
+    "MesaTailgateGood": {
+      "name": "Zadnja stranica %s (ispravna)"
+    },
+    "MetPanel": {
+      "name": "Metalna ploča",
+      "tip": "Spusti ovo na zemlju, pa pritisni [F] kod njega sa čekićem i izaberi da li ćeš ga izgraditi uspravno (zid) ili položeno (pod)"
+    },
+    "MetalFrame": {
+      "name": "Metalna ploča",
+      "tip": "Koristi se za izradu"
+    },
+    "MetalGate": {
+      "name": "Metalna kapija",
+      "tip": "Spusti ovo na zemlju, pa pritisni [F] kod njega sa čekićem i izaberi da li ćeš ga izgraditi uspravno (zid) ili položeno (pod)"
+    },
+    "MeteoriteBar": {
+      "name": "Čokoladica Meteorite"
+    },
+    "Microphone": {
+      "name": "Mikrofon",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "MilkBottle": {
+      "name": "Flaša mleka",
+      "tip": "Drži [F] da piješ iz ovoga"
+    },
+    "MilkCarton": {
+      "name": "Tetrapak mleka",
+      "tip": "Drži [F] da piješ iz ovoga"
+    },
+    "Minigun": {
+      "name": "Minigun",
+      "tip": "Stisni [R] da ponovo napuniš i drži [N] da izbaciš municiju"
+    },
+    "MobilePhone": {
+      "name": "Mobilni telefon",
+      "tip": "Koristi se za izradu, a pritiskom na [F] sa njim u ruci detoniraš bombu na telefon sinhronizovanu sa njim"
+    },
+    "Model70Rifle": {
+      "name": "Model 70",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "Molotov": {
+      "name": "Molotovljev koktel",
+      "tip": "Oružje koje se baca na cilj i nanosi opekotine"
+    },
+    "MolotovEmpty": {
+      "name": "Prazan molotovljev koktel",
+      "tip": "Sipaj gorivo unutra i napravi molotovljev koktel"
+    },
+    "Money": {
+      "name": "Predratni novac",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "MoonbeamFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "MoonbeamFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "MoonbeamHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "MoonbeamHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "MoonbeamLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "MoonbeamLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "MoonbeamRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "MoonbeamRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "MoonbeamRearLeftDoorBad": {
+      "name": "Zadnja leva vrata %s (oštećena)"
+    },
+    "MoonbeamRearLeftDoorGood": {
+      "name": "Zadnja leva vrata %s (ispravna)"
+    },
+    "MoonbeamRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "MoonbeamRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "MoonbeamRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "MoonbeamRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "MoonbeamTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "MoonbeamTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "MotionSense": {
+      "name": "Senzor pokreta",
+      "tip": "Koristi se za izradu"
+    },
+    "MotoHelmet": {
+      "name": "Motociklistička kaciga",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "MotocrossHelm": {
+      "name": "Motokros kaciga",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "Motor": {
+      "name": "Motor",
+      "tip": "Pritisni [F] sa ovim sa zadnje strane izgrađene odbrane da ga ugradiš (potrebno pre tastature sa šifrom), koristi se i za izradu"
+    },
+    "Mustard": {
+      "name": "Senf",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "NULL": {
+      "tip": "Ovaj predmet je nevažeći, ignoriši ga"
+    },
+    "NULL2": {
+      "tip": "Ovaj predmet je nevažeći, ignoriši ga"
+    },
+    "NULL3": {
+      "tip": "Ovaj predmet je nevažeći, ignoriši ga"
+    },
+    "NULL4": {
+      "tip": "Ovaj predmet je nevažeći, ignoriši ga"
+    },
+    "Nailbat": {
+      "name": "Palica sa ekserima",
+      "tip": "Ovo je tupo oružje, korisno za nokautiranje igrača"
+    },
+    "NightVision": {
+      "name": "Noćni vid",
+      "tip": "Stavi ih sa [F], uključuj i isključuj sa [J]: vide u mraku, rade na bateriju za alat"
+    },
+    "Note": {
+      "name": "Poruka",
+      "tip": "Koristi ovaj predmet da pišeš beleške"
+    },
+    "OilCan": {
+      "name": "Kanta za ulje",
+      "tip": "Ovaj predmet još nema upotrebu, ali ga mašina za otpad razlaže u staro gvožđe"
+    },
+    "OilDrum": {
+      "name": "Bure za ulje",
+      "tip": "Ovaj predmet još nema upotrebu, ali ga mašina za otpad razlaže u staro gvožđe"
+    },
+    "OpenCardboardBox": {
+      "name": "Otvorena kutija od kartona",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "OpenCarton": {
+      "name": "Otvorena kartonska kutija",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "Orange": {
+      "name": "Narandža",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "OrangeJuice": {
+      "name": "Sok od narandže",
+      "tip": "Drži [F] da piješ iz ovoga"
+    },
+    "PackingBox": {
+      "name": "Kutija za pakovanje",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "Padlock": {
+      "name": "Katanac",
+      "tip": "Kombinuj ga sa bravarskim priborom da mu izrežeš ključ (ponovo za novu bravu i ključ), pa sa lancem da napraviš lanac sa katancem"
+    },
+    "Pager": {
+      "name": "Pejdžer",
+      "tip": "Ovo još nema upotrebu"
+    },
+    "Pan": {
+      "name": "Tiganj",
+      "tip": "Opali nekog ovim još danas!"
+    },
+    "ParaBag": {
+      "name": "Torba sa padobranom",
+      "tip": "Stisni [Y] da nosiš ruksak, stisni [N] dok ne držiš ništa da skineš ruksak"
+    },
+    "Parachute": {
+      "name": "Padobran",
+      "tip": "Stisni [Y] da ga opremiš, ne možeš ga nositi dok nosiš torbu"
+    },
+    "Parrot": {
+      "name": "Sebastian",
+      "tip": "Ovo je papagaj po imenu Sebastian"
+    },
+    "PatriotFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "PatriotFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "PatriotHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "PatriotHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "PatriotLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "PatriotLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "PatriotRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "PatriotRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "PatriotRearLeftDoorBad": {
+      "name": "Zadnja leva vrata %s (oštećena)"
+    },
+    "PatriotRearLeftDoorGood": {
+      "name": "Zadnja leva vrata %s (ispravna)"
+    },
+    "PatriotRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "PatriotRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "PatriotRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "PatriotRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "PatriotTailgateBad": {
+      "name": "Zadnja stranica %s (oštećena)"
+    },
+    "PatriotTailgateGood": {
+      "name": "Zadnja stranica %s (ispravna)"
+    },
+    "PetrolBomb": {
+      "name": "Benzinska bomba",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "PhatChips": {
+      "name": "Phat čips"
+    },
+    "Pills": {
+      "name": "Tablete",
+      "tip": "Različite vrste tableta imaju različite efekte, neke su dobre, neke loše, budi oprezan!"
+    },
+    "PilotCap": {
+      "name": "Pilotska kapa",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "PisschBox": {
+      "name": "Pissh kutija",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "Pizza": {
+      "name": "Pica",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "PizzaBox": {
+      "name": "Kutija za picu",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "PizzaHat": {
+      "name": "Kapa sa picom",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "PizzaOnly": {
+      "name": "Pica",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "PlantPot": {
+      "name": "Saksija",
+      "tip": "Spusti je na zemlju, pa pritisni [F] kod nje sa semenkama da posadiš, sa bocom vode da zaliješ i sa nožem da obereš; pritisni [F] praznih ruku da proveriš biljku"
+    },
+    "PlotPole": {
+      "name": "Stub parcele",
+      "tip": "Spusti ga na zemlju da označiš zonu parcele od 20 m oko njega; pajserom se ponovo skida"
+    },
+    "PoliceCap": {
+      "name": "Policijska kapa",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "PoliceFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "PoliceFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "PoliceHelm": {
+      "name": "Policijski šlem",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "PoliceHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "PoliceHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "PoliceLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "PoliceLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "PoliceLvFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "PoliceLvFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "PoliceLvHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "PoliceLvHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "PoliceLvLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "PoliceLvLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "PoliceLvRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "PoliceLvRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "PoliceLvRearLeftDoorBad": {
+      "name": "Zadnja leva vrata %s (oštećena)"
+    },
+    "PoliceLvRearLeftDoorGood": {
+      "name": "Zadnja leva vrata %s (ispravna)"
+    },
+    "PoliceLvRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "PoliceLvRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "PoliceLvRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "PoliceLvRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "PoliceLvTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "PoliceLvTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "PoliceRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "PoliceRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "PoliceRearLeftDoorBad": {
+      "name": "Zadnja leva vrata %s (oštećena)"
+    },
+    "PoliceRearLeftDoorGood": {
+      "name": "Zadnja leva vrata %s (ispravna)"
+    },
+    "PoliceRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "PoliceRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "PoliceRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "PoliceRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "PoliceTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "PoliceTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "PoolCue": {
+      "name": "Bilijarski štap",
+      "tip": "Ovo je tupo oružje, korisno za nokautiranje igrača"
+    },
+    "PowerSupply": {
+      "name": "Napajanje",
+      "tip": "Koristi se za izradu"
+    },
+    "Pretzels": {
+      "name": "Perece"
+    },
+    "PumpShotgun": {
+      "name": "Sačmarica",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "Pumpkin": {
+      "name": "Bundeva",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "PurpleMotoHelm": {
+      "name": "Ljubičasta motociklistička kaciga",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "PussyMask": {
+      "name": "Maska pičke",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "Radio": {
+      "name": "Radio",
+      "tip": "Ovaj predmet još nema upotrebu, ali ga mašina za otpad razlaže u staro gvožđe"
+    },
+    "RadioBox": {
+      "name": "Malo pojačalo",
+      "tip": "Ovaj predmet još nema upotrebu"
+    },
+    "RadioPole": {
+      "name": "Prijemnik",
+      "tip": "Koristi se za izradu"
+    },
+    "RadioSet": {
+      "name": "Radio-stanica",
+      "tip": "Postavi je blizu upaljenog agregata ili u zgradu sa uključenom strujom. Veliki domet, i može da emituje"
+    },
+    "Rake": {
+      "name": "Grabulje",
+      "tip": "Ovo je hladno oružje"
+    },
+    "RanchHat": {
+      "name": "Rančerski šešir",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "RancherFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "RancherFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "RancherHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "RancherHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "RancherLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "RancherLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "RancherRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "RancherRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "RancherRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "RancherRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "RancherTailgateBad": {
+      "name": "Zadnja stranica %s (oštećena)"
+    },
+    "RancherTailgateGood": {
+      "name": "Zadnja stranica %s (ispravna)"
+    },
+    "Ratchet": {
+      "name": "Račna",
+      "tip": "Završava popravku motora malo oštećenog vozila: stani ispred i kratko pritisni [E]. Drži [E] kod otvorene haube za meni: popravka motora, ili pritezanje i odvrtanje akumulatora i anlasera. Takođe priteže i skida delove karoserije. Ako ima haubu, prvo je otvori."
+    },
+    "RawFish": {
+      "name": "Riba",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "RedApple": {
+      "name": "Crvena jabuka",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "RedMotoHelm": {
+      "name": "Crvena motociklistička kaciga",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "RedPanel": {
+      "name": "Crvena ploča",
+      "tip": "Ovaj predmet još nema upotrebu, ali ga mašina za otpad razlaže u staro gvožđe"
+    },
+    "RefineMachine": {
+      "name": "Mašina za rafinisanje",
+      "tip": "Stavi staro gvožđe unutra i napuni je gorivom iz kanistera benzina, prerađuje ga u rafinisani metal"
+    },
+    "RefinedMetal": {
+      "name": "Rafinisani metal",
+      "tip": "Koristi se za izradu i gradnju, npr. radnog stola, ormarića i nameštaja"
+    },
+    "ReginaFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "ReginaFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "ReginaHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "ReginaHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "ReginaLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "ReginaLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "ReginaRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "ReginaRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "ReginaRearLeftDoorBad": {
+      "name": "Zadnja leva vrata %s (oštećena)"
+    },
+    "ReginaRearLeftDoorGood": {
+      "name": "Zadnja leva vrata %s (ispravna)"
+    },
+    "ReginaRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "ReginaRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "ReginaRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "ReginaRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "ReginaTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "ReginaTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "RemoteBomb": {
+      "name": "Bomba na daljinski",
+      "tip": "Ovaj predmet je nevažeći, ignoriši ga"
+    },
+    "RemoteControl": {
+      "name": "IR kontroler",
+      "tip": "Ovaj predmet još nema upotrebu, ali ga mašina za otpad razlaže u staro gvožđe"
+    },
+    "RoadtrainFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "RoadtrainFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "RoadtrainHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "RoadtrainHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "RoadtrainLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "RoadtrainLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "RoadtrainRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "RoadtrainRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "RocketLauncher": {
+      "name": "RPG",
+      "tip": "Pritisni [F] kod kutije municije na zemlji da ga napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "Rope": {
+      "name": "Uže"
+    },
+    "RubbishBag": {
+      "name": "Džak za otpatke",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "Rucksack": {
+      "name": "Putni ranac",
+      "tip": "Stisni [Y] da nosiš ruksak, stisni [N] dok ne držiš ništa da skineš ruksak"
+    },
+    "RumpoFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "RumpoFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "RumpoHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "RumpoHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "RumpoLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "RumpoLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "RumpoRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "RumpoRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "RumpoRearLeftDoorBad": {
+      "name": "Zadnja leva vrata %s (oštećena)"
+    },
+    "RumpoRearLeftDoorGood": {
+      "name": "Zadnja leva vrata %s (ispravna)"
+    },
+    "RumpoRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "RumpoRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "RumpoRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "RumpoRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "RustyMetal": {
+      "name": "Zarđali talasasti lim",
+      "tip": "Spusti ovo na zemlju, pa pritisni [F] kod njega sa čekićem i izaberi da li ćeš ga izgraditi uspravno (zid) ili položeno (pod)"
+    },
+    "SabreFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "SabreFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "SabreHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "SabreHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "SabreLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "SabreLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "SabreRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "SabreRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "SabreRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "SabreRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "SabreTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "SabreTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "SadlerFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "SadlerFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "SadlerHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "SadlerHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "SadlerLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "SadlerLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "SadlerRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "SadlerRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "SadlerRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "SadlerRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "SadlerTailgateBad": {
+      "name": "Zadnja stranica %s (oštećena)"
+    },
+    "SadlerTailgateGood": {
+      "name": "Zadnja stranica %s (ispravna)"
+    },
+    "SaltedPeanuts": {
+      "name": "Slani kikiriki"
+    },
+    "SandkingFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "SandkingFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "SandkingHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "SandkingHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "SandkingLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "SandkingLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "SandkingRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "SandkingRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "SandkingRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "SandkingRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "SandkingTailgateBad": {
+      "name": "Zadnja stranica %s (oštećena)"
+    },
+    "SandkingTailgateGood": {
+      "name": "Zadnja stranica %s (ispravna)"
+    },
+    "Satchel": {
+      "name": "Mala torba",
+      "tip": "Stisni [Y] da nosiš ruksak, stisni [N] dok ne držiš ništa da skineš ruksak"
+    },
+    "SatellitePhone": {
+      "name": "Satelitski telefon",
+      "tip": "Doseže svaki radio na svojoj frekvenciji sa bilo kog mesta pod otvorenim nebom. Treba mu Baterija za alat i brzo je prazni"
+    },
+    "Sawnoff": {
+      "name": "Skraćena sačmarica",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "ScrapMachine": {
+      "name": "Mašina za otpad",
+      "tip": "Stavi predmete unutra i napuni je gorivom iz kanistera benzina, razlaže ih u staro gvožđe"
+    },
+    "ScrapMetal": {
+      "name": "Staro gvožđe",
+      "tip": "Preradi ga u rafinisani metal u mašini za rafinisanje"
+    },
+    "Screwdriver": {
+      "name": "Šrafciger",
+      "tip": "Popravlja motor oštećenog vozila: stani ispred i kratko pritisni [E]. Ako ima haubu, prvo je otvori."
+    },
+    "SeedBag": {
+      "name": "Seme",
+      "tip": "Koristi ovo sa saksijom da posadiš semenke, zalivaj biljku vodom, možeš da napraviš hranu i još mnogo toga!"
+    },
+    "SemiAutoRifle": {
+      "name": "Puška",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "SentinelFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "SentinelFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "SentinelHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "SentinelHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "SentinelLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "SentinelLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "SentinelRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "SentinelRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "SentinelRearLeftDoorBad": {
+      "name": "Zadnja leva vrata %s (oštećena)"
+    },
+    "SentinelRearLeftDoorGood": {
+      "name": "Zadnja leva vrata %s (ispravna)"
+    },
+    "SentinelRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "SentinelRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "SentinelRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "SentinelRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "SentinelTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "SentinelTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "SheriffHat": {
+      "name": "Šerifov šešir",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "Shield": {
+      "name": "Štit",
+      "tip": "Ovo te štiti od metaka kada je okrenuto prema onome ko puca"
+    },
+    "ShipDoor": {
+      "name": "Brodska vrata",
+      "tip": "Spusti ovo na zemlju, pa pritisni [F] kod njega sa čekićem i izaberi da li ćeš ga izgraditi uspravno (zid) ili položeno (pod)"
+    },
+    "ShippingBox": {
+      "name": "Transportna kutija",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "Sign": {
+      "name": "Znak",
+      "tip": "Baci ga, pa pritisni [F] kod njega da pišeš po njemu"
+    },
+    "SignShot": {
+      "name": "Znak",
+      "tip": "Ovim možeš plašiti igrače (ne čuva se posle restarta)"
+    },
+    "Sledgehammer": {
+      "name": "Malj",
+      "tip": "Odlično radi kad poleti nekome u lice"
+    },
+    "SmallBox": {
+      "name": "Mala kutija",
+      "tip": "Stavi predmete u ovo da ih sačuvaš za slučaj restarta, pročitaj više: /restartinfo"
+    },
+    "SmallCrate": {
+      "name": "Mali sanduk",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "SmallPanel": {
+      "name": "Mala metalna ploča",
+      "tip": "Spusti ovo na zemlju, pa pritisni [F] kod njega sa čekićem i izaberi da li ćeš ga izgraditi uspravno (zid) ili položeno (pod)"
+    },
+    "SmallTable": {
+      "name": "Mali sto",
+      "tip": "Nameštaj: stisni [F] sa predmetom u ruci da ga staviš na vrh, a praznih ruku da ga uzmeš nazad"
+    },
+    "SnackMachine": {
+      "name": "Automat za grickalice"
+    },
+    "SniperRifle": {
+      "name": "Snajper",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "Spade": {
+      "name": "Ašov",
+      "tip": "Ovo je tupo oružje, korisno za nokautiranje igrača"
+    },
+    "Spanner": {
+      "name": "Viljuškasti ključ",
+      "tip": "Popravlja motor jako oštećenog vozila: stani ispred i kratko pritisni [E]. Ako ima haubu, prvo je otvori."
+    },
+    "Spas12": {
+      "name": "Spas 12",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "Spatula": {
+      "name": "Lopatica",
+      "tip": "Opali nekog ovim još danas!"
+    },
+    "SpecialArmour": {
+      "name": "Specijalni pancir"
+    },
+    "SprayPaint": {
+      "name": "Sprej boja",
+      "tip": "Koristi ovo da privremeno oslepiš igrače"
+    },
+    "StarterMotor": {
+      "name": "Anlaser",
+      "tip": "Anlaser: kratko pritisni [E] kod otvorene haube vozila da ga postaviš, pa ga pritegni račnom dok je motor ugašen"
+    },
+    "Steak": {
+      "name": "Stek",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "StorageUnit": {
+      "name": "Jedinica za skladištenje",
+      "tip": "Koristi se za izradu"
+    },
+    "StrawHat": {
+      "name": "Slamnati šešir",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "StunGun": {
+      "name": "Elektrošoker",
+      "tip": "Napuni ga pritiskom na [F] kod baterije za alat na zemlji, pa napadni igrače njime da ih onesposobiš na 1 minut"
+    },
+    "Suitcase": {
+      "name": "Kofer",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "SultanFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "SultanFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "SultanHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "SultanHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "SultanLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "SultanLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "SultanRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "SultanRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "SultanRearLeftDoorBad": {
+      "name": "Zadnja leva vrata %s (oštećena)"
+    },
+    "SultanRearLeftDoorGood": {
+      "name": "Zadnja leva vrata %s (ispravna)"
+    },
+    "SultanRearRightDoorBad": {
+      "name": "Zadnja desna vrata %s (oštećena)"
+    },
+    "SultanRearRightDoorGood": {
+      "name": "Zadnja desna vrata %s (ispravna)"
+    },
+    "SultanRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "SultanRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "SultanTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "SultanTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "SwatHelmet": {
+      "name": "SWAT šlem",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "Sword": {
+      "name": "Mač",
+      "tip": "Ovo je oštro oružje, izaziva jako krvarenje"
+    },
+    "Table": {
+      "name": "Sto",
+      "tip": "Nameštaj: stisni [F] sa predmetom u ruci da ga staviš na vrh, a praznih ruku da ga uzmeš nazad"
+    },
+    "Taco": {
+      "name": "Tako",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "TallFrame": {
+      "name": "Metalni okvir",
+      "tip": "Ovaj predmet još nema upotrebu, ali ga mašina za otpad razlaže u staro gvožđe"
+    },
+    "TampaFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "TampaFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "TampaHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "TampaHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "TampaLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "TampaLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "TampaRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "TampaRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "TampaRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "TampaRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "TampaTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "TampaTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "Teargas": {
+      "name": "Suzavac",
+      "tip": "Beskorisno kao oružje, ali dobro za signal ili odvlačenje pažnje"
+    },
+    "Tec9": {
+      "name": "Tec 9",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "TentPack": {
+      "name": "Šator u torbi",
+      "tip": "Upotrebi čekić na ovome da postaviš šator"
+    },
+    "ThermalVision": {
+      "name": "Termalni vid",
+      "tip": "Stavi ih sa [F], uključuj i isključuj sa [J]: pokazuju toplotu tela danju i noću, rade na bateriju za alat"
+    },
+    "Timer": {
+      "name": "Tajmer",
+      "tip": "Koristi se za izradu"
+    },
+    "TntPhoneBomb": {
+      "name": "TNT na telefon",
+      "tip": "Kombinuj ga sa mobilnim telefonom iz inventara da ih sinhronizuješ, pritisni [F] da ga postaviš, pa pritisni [F] sa telefonom u ruci da ga detoniraš"
+    },
+    "TntProxMine": {
+      "name": "TNT na blizinu",
+      "tip": "Pritisni [F] da ga aktiviraš na podu; 5 sekundi kasnije eksplodira kad mu se bilo ko približi na 6 m"
+    },
+    "TntTimebomb": {
+      "name": "TNT sa tajmerom",
+      "tip": "Eksploziv sa tajmerom od 5 sekundi, pritisni [F] da ga aktiviraš"
+    },
+    "TntTripMine": {
+      "name": "TNT sa žicom",
+      "tip": "Pritisni [F] da ga aktiviraš na podu; eksplodira kad neko pokuša da ga podigne"
+    },
+    "Tomato": {
+      "name": "Paradajz",
+      "tip": "Sočan paradajz!"
+    },
+    "ToolBattery": {
+      "name": "Baterija za alat",
+      "tip": "Napaja brusilicu iz tvojih džepova ili torbe i puni elektrošoker: pritisni [F] kod nje na zemlji sa elektrošokerom u ruci"
+    },
+    "ToolBox": {
+      "name": "Kutija za alat",
+      "tip": "Stisni [F] da ovo otvoriš i u njega odložiš predmete"
+    },
+    "TopHat": {
+      "name": "Cilindar",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "Torso": {
+      "name": "Trup",
+      "tip": "Ukusan ljudski trup... prvobitni vlasnik možda neće biti srećan"
+    },
+    "TowBar": {
+      "name": "Kuka za vuču"
+    },
+    "TrashBag": {
+      "name": "Kesa za smeće",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "TruckCap": {
+      "name": "Kamiondžijska kapa",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "VehicleWeapon": {
+      "tip": "Ovaj predmet je nevažeći, ignoriši ga"
+    },
+    "WASR3Rifle": {
+      "name": "WASR-3",
+      "tip": "Stisni [R] da ponovo napuniš, stisni [Y] da ga staviš u futrolu i drži [N] da izbaciš municiju"
+    },
+    "WalkingCane": {
+      "name": "Štap",
+      "tip": "Ovo je tupo oružje, korisno za nokautiranje igrača"
+    },
+    "WaltonFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "WaltonFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "WaltonHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "WaltonHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "WaltonLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "WaltonLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "WaltonRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "WaltonRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "WaltonRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "WaltonRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "WaltonTailgateBad": {
+      "name": "Zadnja stranica %s (oštećena)"
+    },
+    "WaltonTailgateGood": {
+      "name": "Zadnja stranica %s (ispravna)"
+    },
+    "WaterMachine": {
+      "name": "Prečistač vode",
+      "tip": "Stavi boce morske vode unutra i napuni je gorivom iz kanistera benzina, pročišćava vodu"
+    },
+    "WeaponCrate": {
+      "name": "Sanduk sa oružjem",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "WeddingCake": {
+      "name": "Svadbena torta",
+      "tip": "Pojedi ovo da napuniš \"food bar\""
+    },
+    "Welder": {
+      "name": "Aparat za varenje",
+      "tip": "Spusti ga i kratko pritisni [F] da uzmeš gorionik, uz gasni cilindar ili gasnu bocu povezanu na njega i agregat sa gorivom u krugu od 8 m; [F] sa gorionikom vari odbranu pričvršćenu na vučnu prikolicu Airstream"
+    },
+    "Wheel": {
+      "name": "Točak",
+      "tip": "Položi ga pored prazne glavčine vozila, pa tu kratko pritisni [F] sa ključem za točkove da ga postaviš"
+    },
+    "WheelAlloy": {
+      "name": "Točak sa aluminijumskom felnom"
+    },
+    "WheelAlloyFlat": {
+      "name": "Točak sa aluminijumskom felnom (probušen)"
+    },
+    "WheelClassic": {
+      "name": "Klasični točak"
+    },
+    "WheelClassicFlat": {
+      "name": "Klasični točak (probušen)"
+    },
+    "WheelHeavy": {
+      "name": "Točak teške mehanizacije"
+    },
+    "WheelHeavyFlat": {
+      "name": "Točak teške mehanizacije (probušen)"
+    },
+    "WheelKart": {
+      "name": "Točak kartinga"
+    },
+    "WheelKartFlat": {
+      "name": "Točak kartinga (probušen)"
+    },
+    "WheelLighttruck": {
+      "name": "Točak lakog kamiona"
+    },
+    "WheelLighttruckFlat": {
+      "name": "Točak lakog kamiona (probušen)"
+    },
+    "WheelLightvan": {
+      "name": "Točak lakog kombija"
+    },
+    "WheelLightvanFlat": {
+      "name": "Točak lakog kombija (probušen)"
+    },
+    "WheelLock": {
+      "name": "Lanac sa katancem",
+      "tip": "Kratko pritisni [F] kod vozačeve strane bicikla, motocikla ili drugog vozila bez vrata da ga zaključaš; otvara ga ključ njegovog katanca"
+    },
+    "WheelMonster": {
+      "name": "Točak monster kamiona"
+    },
+    "WheelMonsterFlat": {
+      "name": "Točak monster kamiona (probušen)"
+    },
+    "WheelOffroad": {
+      "name": "Terenski točak"
+    },
+    "WheelOffroadFlat": {
+      "name": "Terenski točak (probušen)"
+    },
+    "WheelRacing": {
+      "name": "Trkački točak"
+    },
+    "WheelRacingFlat": {
+      "name": "Trkački točak (probušen)"
+    },
+    "WheelRim": {
+      "name": "Točak sa čeličnom felnom"
+    },
+    "WheelRimFlat": {
+      "name": "Točak sa čeličnom felnom (probušen)"
+    },
+    "WheelSaloon": {
+      "name": "Točak limuzine"
+    },
+    "WheelSaloonFlat": {
+      "name": "Točak limuzine (probušen)"
+    },
+    "WheelSmallcar": {
+      "name": "Točak malog automobila"
+    },
+    "WheelSmallcarFlat": {
+      "name": "Točak malog automobila (probušen)"
+    },
+    "WheelSport": {
+      "name": "Sportski točak"
+    },
+    "WheelSportFlat": {
+      "name": "Sportski točak (probušen)"
+    },
+    "WheelTractor": {
+      "name": "Točak traktora"
+    },
+    "WheelTractorFlat": {
+      "name": "Točak traktora (probušen)"
+    },
+    "WheelTruck": {
+      "name": "Točak kamiona"
+    },
+    "WheelTruckFlat": {
+      "name": "Točak kamiona (probušen)"
+    },
+    "Whisky": {
+      "name": "Viski",
+      "tip": "Drži [F] da piješ iz ovoga"
+    },
+    "WhiteMotoHelm": {
+      "name": "Bela motociklistička kaciga",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "Wine1": {
+      "name": "Vino",
+      "tip": "Drži [F] da piješ iz ovoga"
+    },
+    "Wine2": {
+      "name": "Vino",
+      "tip": "Drži [F] da piješ iz ovoga"
+    },
+    "Wine3": {
+      "name": "Vino",
+      "tip": "Drži [F] da piješ iz ovoga"
+    },
+    "WitchesHat": {
+      "name": "Veštičiji šešir",
+      "tip": "Stavi ovo na sebe pritiskom na [F]"
+    },
+    "WoodLog": {
+      "name": "Cepanica",
+      "tip": "Nađi tri ovakve, složi ih na gomilu i upotrebi upaljač na njima da napraviš vatru! Obaraj drveće motornom testerom da dobiješ više"
+    },
+    "WoodPanel": {
+      "name": "Drvena rampa",
+      "tip": "Spusti ovo na zemlju, pa pritisni [F] kod njega sa čekićem i izaberi da li ćeš ga izgraditi uspravno (zid) ili položeno (pod)"
+    },
+    "WoodenCrate": {
+      "name": "Drveni sanduk",
+      "tip": "Odlaži predmete unutra, ostaju sačuvani posle restarta"
+    },
+    "Workbench": {
+      "name": "Radni sto",
+      "tip": "Stavi delove za izradu unutra, pa pritisni [F] kod njega sa odvijačem ili čekićem da ih izradiš; pritisni [F] praznih ruku da ga otvoriš"
+    },
+    "WrappedMeat": {
+      "name": "Umotano meso",
+      "tip": "Ispeci ovo pa pojedi da napuniš \"food bar\""
+    },
+    "Wrench": {
+      "name": "Ključ za točkove",
+      "tip": "Skida ili postavlja točak: stani pored točka i kratko pritisni [F], pa zavrni svaku navrtku. Da postaviš točak, prvo ga položi pored prazne glavčine"
+    },
+    "XmasHat": {
+      "name": "Božićna kapa",
+      "tip": "Stisni [F] da nosiš ovo"
+    },
+    "YankeeFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "YankeeFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "YankeeHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "YankeeHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "YankeeLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "YankeeLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "YankeeRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "YankeeRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "YankeeRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "YankeeRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "YankeeTrunkBad": {
+      "name": "Poklopac gepeka %s (oštećen)"
+    },
+    "YankeeTrunkGood": {
+      "name": "Poklopac gepeka %s (ispravan)"
+    },
+    "YosemiteFrontBumperBad": {
+      "name": "Prednji branik %s (oštećen)"
+    },
+    "YosemiteFrontBumperGood": {
+      "name": "Prednji branik %s (ispravan)"
+    },
+    "YosemiteHoodBad": {
+      "name": "Hauba %s (oštećena)"
+    },
+    "YosemiteHoodGood": {
+      "name": "Hauba %s (ispravna)"
+    },
+    "YosemiteLeftDoorBad": {
+      "name": "Leva vrata %s (oštećena)"
+    },
+    "YosemiteLeftDoorGood": {
+      "name": "Leva vrata %s (ispravna)"
+    },
+    "YosemiteRearBumperBad": {
+      "name": "Zadnji branik %s (oštećen)"
+    },
+    "YosemiteRearBumperGood": {
+      "name": "Zadnji branik %s (ispravan)"
+    },
+    "YosemiteRightDoorBad": {
+      "name": "Desna vrata %s (oštećena)"
+    },
+    "YosemiteRightDoorGood": {
+      "name": "Desna vrata %s (ispravna)"
+    },
+    "YosemiteTailgateBad": {
+      "name": "Zadnja stranica %s (oštećena)"
+    },
+    "YosemiteTailgateGood": {
+      "name": "Zadnja stranica %s (ispravna)"
+    },
+    "ZebraBar": {
+      "name": "Čokoladica Zebra"
+    },
+    "ZorroMask": {
+      "name": "Zorro maska",
+      "tip": "Stisni [F] da nosiš ovo i budi Zorro"
+    }
+  },
+  "items": {
+    "ammo": {
+      "unloaded": "Nenapunjeno"
+    },
+    "bbq": {
+      "alreadyLit": "Već je upaljen",
+      "busy": "Nešto se već peče",
+      "cooking": "Još se peče",
+      "foodAdded": "Hrana dodata",
+      "foodAddedFire": "Hrana dodata\nVreme pečenja: 1 minut",
+      "foodCooked": "Hrana je već pečena",
+      "grillFull": "Roštilj je pun",
+      "lit": "Roštilj upaljen\nVreme pečenja: 30 sekundi",
+      "needsFuel": "Treba mu gorivo iz kanistera benzina",
+      "petrolAdded": "Dodat 1L benzina\n10 upotreba roštilja",
+      "petrolEmpty": "Kanister benzina je prazan"
+    },
+    "body": {
+      "alreadyHarvested": "Sa tela su već uzeti jestivi (ukusni) delovi",
+      "armLeft": "Ruka L",
+      "armRight": "Ruka D",
+      "decomposed": "Telo je previše istrulilo da bi se uzelo meso",
+      "groin": "Prepone",
+      "head": "Glava",
+      "legLeft": "Noga L",
+      "legRight": "Noga D",
+      "torso": "Trup"
+    },
+    "box": {
+      "dragHint": "Prevuci za pomeranje. Dupli klik za prvu radnju. Desni klik za sve radnje.",
+      "empty": "Ovde nema ničega",
+      "freeOfRoom": "Slobodno {free} od {room}",
+      "full": "{title}: nema više mesta",
+      "ground": "Zemlja",
+      "needsSpace": "Treba {size}, slobodno samo {free}",
+      "noDrop": "Ovde ništa ne može da se stavi"
+    },
+    "combo": {
+      "dialHelp": "Levo/Desno: točkić   Gore/Dole ili 0-9: okreni   S: izmešaj",
+      "openHelp": "Razmak: gurni luk nadole   R: sačuvaj ove cifre kao šifru   Esc: gotovo",
+      "savedCode": "Sačuvana šifra: %s",
+      "shutHelp": "Razmak: gurni luk (otvara se na pravoj šifri)   Esc: gotovo"
+    },
+    "container": {
+      "bagSealed": "Spusti vreću da je pocepaš",
+      "lockerFront": "Otvori ormarić spreda, okrenut prema njegovim vratima",
+      "notEmpty": "Posuda nije prazna"
+    },
+    "craft": {
+      "crafted": "Izrađeno",
+      "deconstructed": "Rastavljeno",
+      "needTool": "Nedostaje potreban alat",
+      "noRecipe": "Ovi predmeti ne mogu da se izrade"
+    },
+    "defence": {
+      "adjustOwnerOnly": "Ovo može da namesti samo onaj ko ga je izgradio",
+      "advancedKeypadInstalled": "Napredna tastatura sa šifrom ugrađena u odbranu",
+      "built": "Odbrana izgrađena",
+      "changed": "Odbrana se promenila dok si radio na njoj. Pokušaj ponovo.",
+      "codeZeroHint": "Ako šifru ostaviš na 0, moći će ponovo da se postavi.",
+      "flatFromBelow": "Ne možeš da ukloniš odbranu koja leži ravno odozdo",
+      "keypadInstalled": "Tastatura sa šifrom ugrađena u odbranu",
+      "motorFirst": "Prvo moraš da ugradiš motor, pa tek onda tastaturu sa šifrom!",
+      "motorInstalled": "Motor ugrađen u odbranu",
+      "motorNotAllowed": "Na tu vrstu odbrane ne možeš da ugradiš motor",
+      "moving": "Pomeram odbranu, molim te odmakni se.",
+      "noDropSpace": "Nema slobodnog prostora u blizini. Napravi mesta pre uklanjanja ove odbrane.",
+      "onlyFromInside": "Odbranu možeš da ukloniš samo iznutra",
+      "removed": "Odbrana uklonjena",
+      "roofFromBelow": "Krov otvaraj ili zatvaraj odozdo",
+      "roofOwnerOnly": "Samo onaj ko je izgradio ovaj okvir može da otvori ili zatvori njegov krov",
+      "standBehind": "Stani tačno iza odbrane da je ukloniš"
+    },
+    "door": {
+      "closed": "Zatvoreno",
+      "lockupOpen": "Otključano: vrata boksa te sada puštaju unutra",
+      "opened": "Otvoreno"
+    },
+    "drug": {
+      "lsd": "LSD"
+    },
+    "fish": {
+      "casting": "Pecanje...\nPritisni [F] za prekid",
+      "lineTugging": "Nešto vuče strunu...",
+      "needCloser": "Moraš biti bliže vodi",
+      "unlucky": "Nemaš sreće!"
+    },
+    "floodlight": {
+      "noPower": "Nema struje: stavi Bateriju za alat ili upali agregat sa gorivom u krugu od 8 metara",
+      "off": "Reflektor ugašen",
+      "onBattery": "Reflektor upaljen: baterija %d%%",
+      "onGenerator": "Reflektor upaljen: radi na agregat"
+    },
+    "furniture": {
+      "extraSlots": "Potrebno još mesta: %d"
+    },
+    "gear": {
+      "batteryChanged": "Baterija zamenjena: stara ti je u ruci",
+      "filterFitted": "Postavljen nov filter",
+      "filterNeedsMask": "Stavi respirator ili gas masku da bi postavio filter",
+      "filterSpent": "Filter tvoje maske je istrošen",
+      "fuelNotPetrol": "U kanisteru nema benzina",
+      "fuelPoured": "Gorivo presuto u flašu",
+      "gogglesFlat": "Baterija naočara je prazna: zameni je Baterijom za alat iz ruke",
+      "gogglesNoGain": "Baterija u naočarima ima isto punjenja kao ova",
+      "maskUsedUp": "Maska ti je istrošena i raspada se",
+      "outOfCharge": "Nema punjenja",
+      "stunGunCharged": "Elektrošoker napunjen"
+    },
+    "generator": {
+      "fuel": "Gorivo agregata: %.2f / %.1f L",
+      "noFuel": "Agregat nema goriva",
+      "none": "Nema agregata u krugu od 15 metara od utičnice",
+      "pluggedDistance": "Produžni kabl uključen u mrežu: agregat udaljen %d metara",
+      "started": "Agregat upaljen: %.2f L u rezervoaru",
+      "stopToRefuel": "Ugasi agregat pre sipanja goriva",
+      "stopped": "Agregat ugašen",
+      "unplugged": "Produžni kabl isključen"
+    },
+    "inventory": {
+      "bleed": "Krvarenje: %.2f",
+      "cannotPickUp": "To ne može da se podigne",
+      "carBattery": "Akumulator: %d%%",
+      "combine": "Kombinuj",
+      "distance": "Udaljenost: %.3f",
+      "empty": "Prazno",
+      "emptySlot": "<Prazno>",
+      "equip": "Opremi",
+      "foodInfect": "Infekcija od hrane",
+      "grindingPasses": "Brušenje: isečeno %s od %s prolaza",
+      "handNotEmpty": "Za to ti treba prazna ruka",
+      "healthStatus": "Zdravstveno stanje",
+      "hunger": "Glad: %d%%",
+      "moveTo": "Premesti u: %s",
+      "moveToPockets": "Premesti u džepove",
+      "myPockets": "Moji džepovi",
+      "noDropSpace": "Nema slobodnog mesta za ovaj predmet.",
+      "notWornThere": "To se ne nosi ovde",
+      "pickUpContainer": "Podigni posudu",
+      "pickedUp": "Podignuto",
+      "pocketsCount": "Džepovi (%d/%d)",
+      "poison": "Otrov: %d%%",
+      "radioSettings": "Podešavanja radija",
+      "rename": "Preimenuj",
+      "storeIn": "Stavi u: %s",
+      "storeInPockets": "Stavi u džepove",
+      "thirst": "Žeđ: %d%%",
+      "transferredRounds": "Prebačeno metaka: %d",
+      "turnOff": "Ugasi",
+      "turnOn": "Upali",
+      "unconscious": "%.1f%% u nesvesti",
+      "wallBlocked": "Zid smeta. Obiđi da dohvatiš predmet.",
+      "woundInfect": "Infekcija rane"
+    },
+    "key": {
+      "bike": "Ključ motora",
+      "boat": "Ključ broda",
+      "car": "Ključ automobila",
+      "helicopter": "Ključ helikoptera",
+      "padlock": "Ključ katanca",
+      "plane": "Ključ aviona",
+      "trailer": "Ključ prikolice",
+      "truck": "Ključ kamiona"
+    },
+    "keypad": {
+      "accessGranted": "Pristup odobren",
+      "alreadyInstalled": "Tastatura sa šifrom je već ugrađena",
+      "hacked": "Tastatura sa šifrom hakovana",
+      "installed": "Tastatura sa šifrom ugrađena",
+      "wrongPasscode": "Pogrešna šifra"
+    },
+    "label": {
+      "batteryFlat": "baterija prazna",
+      "blank": "Prazna",
+      "charged": "Napunjen",
+      "cooked": "Pečeno",
+      "filter": "filter",
+      "filterSpent": "filter istrošen",
+      "keyed": "Sa ključem",
+      "uncharged": "Nenapunjen",
+      "uncooked": "Sirovo",
+      "unlocked": "Otključano"
+    },
+    "light": {
+      "noBattery": "%s (bez baterije)",
+      "switchOff": "Ugasi",
+      "switchOn": "Upali",
+      "takeBattery": "Izvadi bateriju",
+      "withBattery": "%s (baterija %d%%)"
+    },
+    "lock": {
+      "alreadyHasLock": "Ovo vozilo već ima bravu",
+      "broken": "Brava obijena",
+      "cannotReach": "Odavde ne možeš da dohvatiš bravu",
+      "chainLocked": "Zaključano lancem sa katancem.",
+      "chainMade": "Lanac sa katancem napravljen. Šifra je %s: zapiši je.",
+      "chainNeedsNoDoors": "Lanac sa katancem ide samo na vozilo bez vrata, koristi bravarski pribor",
+      "chainNoKey": "Taj lanac sa katancem nema ključ.",
+      "chainNoRekey": "Katanac je zaključan na lancu i više ne može da mu se izradi novi ključ.",
+      "codeSet": "Šifra postavljena.",
+      "combinationLocked": "Zaključano. Tvoja šifra je %s. Zapamti je: ništa drugo ga ne otvara.",
+      "containerLocked": "Zaključano je. Komplet kalauza ga otvara, ili pajser razvaljuje kopču",
+      "containerLockedHard": "Zaključano je, i to previše dobro za pajser. Treba ti komplet kalauza",
+      "containerUnlocked": "Brava je skinuta. Otvori ga",
+      "customLock": "Vozilo ima posebnu bravu, treba ti ključ da ga otvoriš",
+      "doorArmoured": "Vrata su oklopljena: do brave se ne može doći",
+      "doorLocked": "Vrata su zaključana",
+      "forcedDone": "Brava razvaljena. Nikad se više neće zaključati",
+      "forcedNoLock": "Ova brava je razvaljena. Više se ne zaključava",
+      "gloveboxSmall": "U pregradu staju samo mali predmeti",
+      "hotwired": "Žice su spojene. Od sada ga pališ spajanjem žica",
+      "ignitionCutting": "Izrezivanje ključa za bravu paljenja...",
+      "ignitionForcedDone": "Brava paljenja razvaljena. Sada ga pali bilo koji šrafciger, a nijedan ključ više nikad",
+      "ignitionForcedNeedScrew": "Brava paljenja je razvaljena: sada je okreće samo šrafciger",
+      "ignitionFused": "U ovom snopu žica je pregoreo osigurač. Sačekaj nekoliko minuta",
+      "ignitionNeedCover": "Treba ti šrafciger u ruci da skineš poklopac stuba volana",
+      "ignitionNoKey": "Nema ključa. Sa kompletom kalauza ili šrafcigerom u ruci drži taster za motor da radiš na paljenju",
+      "ignitionRestored": "Ožičenje je vraćeno kako je bilo. Ključ ponovo radi",
+      "ignitionSpark": "Žice varniče. Spoji ih ponovo",
+      "keyCrafted": "Ključ izrađen",
+      "keyCutHotwired": "Ključ izrezan. Neće upaliti motor dok se ožičenje ne vrati",
+      "keyNoFit": "Ovaj ključ ne odgovara ovoj bravi",
+      "keyNotCut": "Ovaj ključ nije izrađen ni za jednu bravu",
+      "keypadNeedsKit": "Tastatura popušta samo pred Elektronskim kompletom kalauza",
+      "lockpickOrForce": "Vozilo je zaključano. Otvori bravu kalauzom ili je razvali Odvijačem",
+      "nameKeyPrompt": "Daj ime ovom ključu (ostavi prazno da ga obrišeš):",
+      "noDoors": "Ovo vozilo nema vrata za zaključavanje",
+      "noGlovebox": "Ovo vozilo nema pregradu",
+      "noLock": "Ovo vozilo nema bravu",
+      "noTrunk": "Ovo vozilo nema gepek",
+      "openPadlockFirst": "Prvo otvori katanac: njegov luk ide kroz lanac.",
+      "padlockNoKey": "Taj katanac nema ključ. Prvo na njemu upotrebi bravarski pribor.",
+      "pickBusy": "Neko već radi na ovoj bravi",
+      "pickCharged": "Elektronski komplet kalauza napunjen",
+      "pickFlat": "Elektronski komplet kalauza je prazan: sa njim u ruci pritisni [F] kod baterije za alat",
+      "pickFull": "Elektronski komplet kalauza je već potpuno napunjen",
+      "renameKey": "Preimenuj ključ",
+      "screwdriverNothing": "Ovde Odvijač nema šta da okrene",
+      "screwdriverSpent": "Vrh Odvijača se uvrnuo i pukao",
+      "trunkForcedDone": "Brava gepeka razvaljena. Gepek se nikad više neće zaključati",
+      "trunkLocked": "Gepek je zaključan",
+      "trunkShut": "Prvo otvori gepek",
+      "vehicleLocked": "Vozilo zaključano",
+      "vehicleUnlocked": "Vozilo otključano"
+    },
+    "machine": {
+      "cookTime": "Vreme pečenja: %s",
+      "noItems": "Unutra nema predmeta.",
+      "notEnoughFuel": "Nema dovoljno goriva. Mašini treba %.1f po predmetu.",
+      "onlyAccepts": "Ova mašina prima samo: %s",
+      "processing": "Mašina trenutno radi\nPreostalo: %s",
+      "refineHelpStart": "Pritisni 'Pokreni' da aktiviraš mašinu i preradiš staro gvožđe.\nSvaki komad starog gvožđa postaje prerađeni metal.\n\nKoličina goriva: %.1f",
+      "refineTitle": "Mašina za rafinisanje",
+      "scrapHelpStart": "Pritisni 'Pokreni' da aktiviraš mašinu i pretvoriš određene predmete u otpad.\nPredmeti koji ne mogu da se pretvore u staro gvožđe biće uništeni.\n\nKoličina goriva: %.1f",
+      "scrapMetal": "Staro gvožđe",
+      "scrapTitle": "Mašina za otpad",
+      "seaWaterBottle": "Flaša vode (morska voda)",
+      "start": "Pokreni",
+      "timeFormat": "%d minuta %d sekundi",
+      "title": "Mašina",
+      "waterHelpStart": "Pritisni 'Pokreni' da aktiviraš mašinu i prečistiš morsku vodu.\nSvaka flaša morske vode postaje flaša vode.\n\nKoličina goriva: %.1f",
+      "waterTitle": "Prečistač vode"
+    },
+    "menu": {
+      "putAway": "Skloni",
+      "takeOff": "Skini"
+    },
+    "note": {
+      "tear": "Pocepaj",
+      "title": "Poruka",
+      "writePrompt": "Napiši poruku na belešku:"
+    },
+    "outfit": {
+      "aztecas": "Aztecas",
+      "ballas": "Ballas",
+      "biker": "Motorista",
+      "business": "Poslovni",
+      "civilian": "Civil",
+      "cop": "Policajac",
+      "country": "Seoski",
+      "criminal": "Kriminalac",
+      "daNang": "Da Nang",
+      "femaleLabel": "Žensko: %s",
+      "firefighter": "Vatrogasac",
+      "groveStreet": "Grove Street",
+      "indian": "Indijanac",
+      "mafia": "Mafija",
+      "maleLabel": "Muško: %s",
+      "mechanic": "Mehaničar",
+      "medic": "Bolničar",
+      "military": "Vojnik",
+      "morganFreeman": "Morgan Freeman",
+      "rifa": "Rifa",
+      "southclaws": "Southclaws",
+      "swat": "S.W.A.T.",
+      "triad": "Trijada",
+      "vagos": "Vagos"
+    },
+    "phone": {
+      "locatorSynced": "Lokator sinhronizovan, sada možeš da lociraš telefon.",
+      "traceFailed": "Nije moguće pratiti mobilni telefon"
+    },
+    "plant": {
+      "bottleEmpty": "Flaša je prazna",
+      "bottleNoWater": "U flaši nema vode",
+      "harvested": "Biljka ubrana",
+      "invalidSeed": "Neispravna vrsta semena.",
+      "no": "ne",
+      "noActivePlant": "U saksiji nema aktivne biljke.",
+      "notGrown": "Biljka još nije izrasla do kraja.",
+      "potTitle": "Saksija",
+      "seedsAdded": "Seme dodato u saksiju",
+      "status": "Aktivno: %s\nVrsta semena: %s\nVoda: %d\nRast: %d/%d",
+      "waterAdded": "Dodata 1 voda u saksiju",
+      "yes": "da"
+    },
+    "plot": {
+      "entering": "Ulaziš na zauzetu teritoriju",
+      "leaving": "Napuštaš zauzetu teritoriju"
+    },
+    "power": {
+      "offLabel": "%s (ugašen, %.2f L)",
+      "plugCord": "Uključi produžni kabl u utičnicu ormarića",
+      "runningLabel": "%s (radi, %.2f L)",
+      "unplugCord": "Izvuci produžni kabl"
+    },
+    "progress": {
+      "beingTreated": "Leče te",
+      "changingClothes": "Presvlačenje",
+      "forcingHasp": "Razvaljivanje kopče",
+      "handcuffing": "Vezivanje lisicama",
+      "harvesting": "Uzimanje mesa",
+      "pickingLock": "Otvaranje brave",
+      "refuelling": "Sipanje goriva...",
+      "removingHandcuffs": "Skidanje lisica",
+      "treating": "Lečenje"
+    },
+    "recipe": {
+      "chainsaw": "Drži [F] pored drveta sa napunjenom motornom testerom dok ne padne; cepanice padnu oko stabla. Motornu testeru napuni kod kanistera benzina na zemlji. Oboreno drvo ponovo izraste posle tri nedelje.",
+      "cooker": "Stavi sirovu hranu na upaljeno ognjište. Hrana je pečena za %s sekundi.",
+      "fishing": "Zabaci u vodu. Čekaj %s–%s sekundi (pre uticaja veštine), pa izvuci. Ulov nije zagarantovan.",
+      "grill": "Dva mesta na roštilju. %s L benzina dovoljno je za %s pečenja.",
+      "knifeMeat": "Koristi nož na trupu 3 sekunde da dobiješ sirovo meso. Svaki trup može da se iskoristi jednom u toku dana.",
+      "machinePetrol": "Napuni mašinu, sipaj benzin, pa izaberi Pokreni. Troši %s goriva po ulaznom predmetu; traje %s sekundi po predmetu plus do %s sekundi.",
+      "molotov": "Upotrebi kanister benzina na praznom molotovljevom koktelu; troši %s L benzina.",
+      "plant": "Posadi seme ove kulture u saksiju, zalij je i uberi zrelu biljku nožem. Rast: %s koraka po %s sekundi.",
+      "scrapMetal": "Svaki komad starog gvožđa daje jedan rafinisani metal.",
+      "scrapValue": "Vrednost u otpadu: %s. Jedna tura daje najviše %s predmeta.",
+      "seaWater": "Potrebna je flaša morske vode; daje istu količinu prečišćene vode."
+    },
+    "sign": {
+      "body": "Upiši tekst za prikaz ispod\nZnak '\\' počinje novi red.",
+      "title": "Znak"
+    },
+    "slot": {
+      "back": "LEĐA",
+      "eyes": "OČI",
+      "face": "LICE",
+      "hand": "RUKA",
+      "head": "GLAVA",
+      "holster": "FUTROLA",
+      "torso": "TRUP"
+    },
+    "toast": {
+      "ammoMixTin": "Ne možeš da mešaš dve vrste municije u jednoj konzervi",
+      "ammoTypeMismatch": "Vrsta municije ne odgovara municiji u oružju",
+      "ate": "Pojeo si ga",
+      "bagParachuteWorn": "Ne možeš da nosiš torbu dok nosiš padobran",
+      "bagSlotUsed": "Već nosiš torbu",
+      "bagWorn": "Stavio si torbu",
+      "calibreMismatch": "Kalibar ne odgovara oružju",
+      "carryNoVehicle": "Spusti to pre nego što uđeš",
+      "clothesOnDuty": "Završi dužnost pre presvlačenja",
+      "clothesWrongGender": "Pogrešan pol za ovu odeću",
+      "containerFull": "Potrebno je još mesta",
+      "cuffedPlayer": "Igrač vezan lisicama",
+      "dbError": "Greška servera",
+      "disarmedPlayer": "Igrač razoružan",
+      "equipped": "Opremljeno",
+      "explosiveLive": "Aktivan eksploziv! Eksplodira za najviše %d s. Udalji se.",
+      "fuseBurning": "Fitilj još gori! Ispusti ga i udalji se. Eksplodira za najviše %d s.",
+      "gaveItem": "Predao si ga",
+      "glassIntact": "Staklo smeta, prvo ga razbij",
+      "gotItem": "Dobio si predmet",
+      "handsFull": "Već držiš predmet",
+      "inventoryFull": "Džepovi su puni",
+      "liquidEmpty": "Prazno je",
+      "nobodyNear": "Niko nije dovoljno blizu",
+      "notHeld": "Ništa nije u ruci",
+      "notHungry": "Nisi gladan",
+      "notInContainer": "Više nije tamo",
+      "notInWorld": "Nestalo je",
+      "notOwner": "Nije tvoje",
+      "notThirsty": "Nisi žedan",
+      "notWearable": "Ovaj predmet ne može da se nosi",
+      "notWorn": "Na tom mestu ništa nije opremljeno",
+      "parachuteBagWorn": "Ne možeš da nosiš padobran dok nosiš torbu",
+      "parachuteWorn": "Već nosiš padobran",
+      "removed": "Uklonjeno",
+      "selfContainment": "Ne može da stane sam u sebe",
+      "takeOnly": "Ništa se ne vraća u automat",
+      "targetBusy": "Ne može to da uzme upravo sada",
+      "targetHandsFull": "Ruke su mu pune",
+      "tooBig": "Preveliko da se skloni, ide u vozilo ili kutiju",
+      "uncuffed": "Lisice skinute",
+      "weaponNoAmmo": "U ovom oružju nema municije",
+      "weaponUnloaded": "Oružje je već prazno"
+    },
+    "tweak": {
+      "blockingBuild": "Blokiraš gradnju predmeta, molim te odmakni se",
+      "finished": "Podešavanje završeno",
+      "playersNearby": "Predmet ne može da se pomeri dok su igrači u blizini",
+      "tooFar": "Predaleko od prvobitnog mesta gradnje"
+    },
+    "vehicle": {
+      "alreadyRepaired": "Vozilo je već potpuno popravljeno",
+      "batteryAlready": "Pod haubom već ima akumulator",
+      "batteryFitted": "Akumulator ugrađen",
+      "batteryFlat": "Akumulator je prazan",
+      "batteryPlaced": "Akumulator je labavo stavljen: zategni ga račnom",
+      "batteryTightened": "Akumulator zategnut",
+      "batteryUnbolted": "Akumulator odvrnut: auto neće da upali dok ga ne zategneš",
+      "bonnetLocked": "Hauba je zaključana: prvo otključaj vozilo",
+      "bonnetShut": "Prvo otvori haubu",
+      "canFull": "Kanister benzina je pun",
+      "cowlLocked": "Poklopac motora je zaključan: prvo otključaj vozilo",
+      "cowlShut": "Prvo otvori poklopac motora",
+      "engineBroken": "Motor je pokvaren",
+      "engineOn": "Prvo ugasi motor",
+      "engineStalled": "Motor se ugasio",
+      "gasBottleMounted": "Postavio si bocu sa gasom",
+      "gasBottleNone": "Na tom nosaču nema boce",
+      "gasBottleRemoved": "Skinuo si bocu sa gasom",
+      "gasBottleSlotFull": "Na tom nosaču već je boca",
+      "layWheel": "Spusti točak pored vozila, pa drži ključ za točkove da ga postaviš.",
+      "needAnotherTool": "Treba ti drugi alat da nastaviš popravku vozila",
+      "needRatchet": "Treba ti račna",
+      "needTool": "Za nastavak popravke vozila treba ti: %s",
+      "noBattery": "Motor neće da upali: nema akumulatora",
+      "noBatteryIn": "Pod haubom nema akumulatora",
+      "noFuel": "Nestalo je goriva",
+      "partFailed": "Deo karoserije nije promenjen, tvoji predmeti su sačuvani",
+      "partInstalled": "Deo karoserije je labavo pričvršćen, zategni ga račnom ili će otpasti",
+      "partMissing": "Tamo nema dela za skidanje",
+      "partNotHere": "Stani kod odgovarajućeg dela otključanog, parkiranog vozila",
+      "partRemoved": "Deo karoserije skinut",
+      "partSecured": "Deo karoserije zategnut",
+      "partSlotTaken": "Tamo već ima deo. Prvo ga skini račnom",
+      "partWrench": "Drži račnu da skineš deo karoserije",
+      "pushHandbrake": "Ručna kočnica je povučena. Uđi i prvo je otpusti.",
+      "pushTooHeavy": "Preteško je za guranje. Veća veština Snaga pomera teža vozila.",
+      "refuelled": "Gorivo dosuto",
+      "repaired": "Vozilo popravljeno",
+      "starterBad": "Motor neće da upali: anlaser je crkao",
+      "starterFitted": "Anlaser zamenjen",
+      "starterIn": "Anlaser je još unutra",
+      "starterOk": "Anlaser radi, nema šta da se menja",
+      "starterPlaced": "Anlaser je labavo stavljen: zategni ga račnom",
+      "starterRemoved": "Anlaser izvađen",
+      "starterTightened": "Anlaser zategnut",
+      "starterUnbolted": "Anlaser odvrnut: auto neće da upali dok ga ne zategneš",
+      "tankFull": "Rezervoar je pun",
+      "tightenBattery": "Zategni akumulator: auto neće da upali",
+      "tightenStarter": "Zategni anlaser: auto neće da upali",
+      "trailerAttached": "Prikolica zakačena",
+      "trailerDetached": "Prikolica otkačena"
+    },
+    "weld": {
+      "attachFar": "Priđi bliže mestu gde ide",
+      "attachNotDefence": "Drži odbranu da je pričvrstiš",
+      "attachNotDoor": "Na vrata prikolice idu samo vrata",
+      "attachUnsupported": "Tamo bi visilo sa prikolice",
+      "attached": "Odbrana pričvršćena: zavari je da je ojačaš",
+      "grindCut": "Varovi ploče su presečeni i ona otpada",
+      "grindNoBattery": "Brusilici treba napunjena baterija za alat u džepovima ili torbi",
+      "grindNoDisc": "Brusilici treba brusna ploča u džepovima ili torbi",
+      "grindNoPanel": "Nema zavarene ploče nadohvat za sečenje",
+      "hoseNoWelder": "Prvo spusti aparat za varenje na manje od 2.5 metra od toga",
+      "hoseOff": "Isključeno sa aparata za varenje",
+      "hoseOn": "Priključeno na aparat za varenje",
+      "noCylinder": "Priključi gasni cilindar ili bocu sa gasom na aparat za varenje",
+      "noGas": "U gasu priključenom na aparat za varenje ostalo je premalo za ovu odbranu",
+      "noPanel": "Prvo pričvrsti odbranu, pa je zavari plamenikom",
+      "noPower": "Aparatu za varenje treba agregat sa gorivom u krugu od 8 metara",
+      "noSlots": "Ovo vozilo ne prima odbrane",
+      "priWelded": "Zavarena ploča ne može da se skine pajserom, iseci je brusilicom",
+      "pried": "Ploča odvaljena",
+      "takeTorch": "Spusti aparat za varenje i uzmi njegov plamenik",
+      "torchStowed": "Plamenik je vraćen na aparat za varenje",
+      "welded": "Ploča zavarena"
+    },
+    "world": {
+      "adjust": "Namesti",
+      "buildFlat": "Izgradi položeno",
+      "buildStanding": "Izgradi uspravno",
+      "pitchedTent": "Razapet šator"
+    }
+  },
+  "lib": {
+    "webview": {
+      "needBrowser": "Igra treba MTA pregledač. Uključi ga u podešavanjima."
+    }
+  },
+  "liquid": {
+    "Apple": "Sok od jabuke",
+    "BakingSoda": "Soda bikarbona",
+    "CarbonatedWater": "Gazirana voda",
+    "Champagne": "Šampanjac",
+    "CopperOxide": "Bakar-oksid",
+    "Diesel": "Dizel",
+    "Ethanol": "Etanol",
+    "Fun": "Zabava",
+    "HydroAcid": "Hlorovodonična kiselina",
+    "IronOxide": "Gvožđe-oksid",
+    "IronPowder": "Gvozdeni prah",
+    "Lemon": "Sok od limuna",
+    "Lemonade": "Limunada",
+    "Magnesium": "Magnezijum",
+    "Milk": "Mleko",
+    "Oil": "Ulje",
+    "Orange": "Sok od narandže",
+    "Orangeade": "Oranžada",
+    "Petrol": "Benzin",
+    "ProteinPowder": "Proteinski prah",
+    "SeaWater": "Morska voda",
+    "StrongThermite": "Termitna smeša II",
+    "StrongWhiskey": "Kiselinski viski",
+    "Sugar": "Šećer",
+    "Thermite": "Termitna smeša I",
+    "Turpentine": "Terpentin",
+    "Water": "Voda",
+    "Whiskey": "Viski",
+    "WineRed": "Crno vino",
+    "WineWhite": "Belo vino"
+  },
+  "lockpick": {
+    "force": {
+      "driveHelp": "Zabij oštricu: udari kad oznaka pređe sredinu",
+      "tip": "Vrh",
+      "twistHelp": "Uvrći: drži da pojačaš, popusti da ostaneš unutar pojasa"
+    },
+    "grip": {
+      "holding": "Drži",
+      "tooLoose": "Previše labavo",
+      "tooTight": "Previše zategnuto"
+    },
+    "hud": {
+      "kitHelp": "Komplet drži zatezanje i osvetljava čiviju koja zapinje. Drži taster miša, pusti na klik.",
+      "pickHelp": "Točkić miša: zatezanje. Dođi do čivije i drži taster miša da je podigneš; pusti na klik da je postaviš.",
+      "picks": "Kalauzi",
+      "pinsSet": "%d / %d čivija postavljeno",
+      "tension": "Zatezanje"
+    },
+    "msg": {
+      "lastPickGone": "Poslednji kalauz iz kompleta je uništen",
+      "pickSnapped": "Kalauz je pukao u bravi"
+    },
+    "pin": {
+      "alreadyUp": "Ova čivija je već gore",
+      "binds": "Ova čivija zapinje: nastavi da podižeš",
+      "click": "Klik! Sad pusti",
+      "falseClickHint": "Lažni klik: skroz popusti zatezanje, pa nastavi da podižeš",
+      "fellBack": "Pala je nazad",
+      "freed": "Zaglavljene čivije su oslobođene",
+      "overset": "Podignuta previsoko: zaglavila se. Popusti zatezanje da je oslobodiš",
+      "set": "Postavljena",
+      "setFell": "Postavljena čivija je pala: jače zatezanje",
+      "springy": "Elastična je: nije ova čivija"
+    },
+    "wire": {
+      "alarm": "To je bio imobilajzer",
+      "dash": "Instrument tabla se upali",
+      "ignition": "paljenje",
+      "out": "Žica se oslobodi",
+      "relay": "relej",
+      "relayClacks": "Relej škljocne",
+      "spark": "Kratak spoj! Lete varnice",
+      "starter": "anlaser",
+      "whirr": "Anlaser zuji, ali ništa ne pali"
+    }
+  },
+  "loot": {
+    "category": {
+      "foodMedical": "Hrana i lekovi",
+      "industrial": "Industrijske zalihe",
+      "lowGradeWeapons": "Slabo oružje",
+      "militaryWeapons": "Vojno oružje",
+      "ordnance": "Zalihe municije"
+    },
+    "msg": {
+      "cacheSignal": "[HITNO EMITOVANJE]: SIGNAL SKROVIŠTA ORUŽJA: PRAVAC: %.1fDEG UDALJENOST: %.1fM OD: %s",
+      "supplyDrop": "[HITNO EMITOVANJE]: ISPORUKA ZALIHA: #33CCFF\"%s\"#FFFF00 STIŽE NA: #FFAA00\"%s\"",
+      "unknownLocation": "nepoznata lokacija",
+      "unknownType": "Nepoznato"
+    },
+    "title": {
+      "lockupStash": "Skrovište u boksu",
+      "supplyCrate": "Sanduk sa zalihama",
+      "weaponCache": "Skrovište oružja"
+    }
+  },
+  "power": {
+    "menu": {
+      "mainsOff": "Isključi glavni prekidač",
+      "mainsOn": "Uključi glavni prekidač"
+    }
+  },
+  "radio": {
+    "command": {
+      "usage": "Upotreba: /freq <%.1f-%.1f> (trenutno %.2f)"
+    },
+    "control": {
+      "power": "Napajanje",
+      "volume": "Jačina"
+    },
+    "device": {
+      "boombox": "Radio-kasetofon",
+      "carRadio": "Auto-radio",
+      "cb": "CB radio",
+      "comms": "Radio-veza",
+      "dispatch": "Dispečerski radio",
+      "field": "Terenski radio",
+      "marine": "Brodski radio",
+      "satellitePhone": "Satelitski telefon",
+      "set": "Radio-stanica"
+    },
+    "error": {
+      "busy": "Neko već emituje na %.2f",
+      "changed": "Neko je u međuvremenu promenio radio: pokušaj ponovo",
+      "noBattery": "Nema struje: stavi Bateriju za alat",
+      "noPower": "Radio nema struje",
+      "noRadio": "Za to ti treba upaljen radio",
+      "noRoom": "Nema mesta za Bateriju za alat: oslobodi ruke ili napravi mesta u džepovima",
+      "noSky": "Satelitskom telefonu treba otvoreno nebo",
+      "noSupply": "Nema struje: upali agregat sa gorivom u krugu od 8 metara ili koristi zgradu sa uključenom strujom",
+      "noToolBattery": "Treba ti Baterija za alat u rukama, džepovima ili torbi",
+      "notHeld": "Drži radio u ruci da ga podesiš",
+      "receiveOnly": "Ovaj radio samo prima",
+      "reserved": "%.2f pripada stanici"
+    },
+    "hint": {
+      "listenOnly": "Samo slušaš: pričaš preko radija koji si prvi upalio",
+      "memory": "Drži dugme memorije da sačuvaš frekvenciju",
+      "tabs": "Levo i desno menjaju radio"
+    },
+    "menu": {
+      "useRadio": "Koristi radio"
+    },
+    "mode": {
+      "broadcast": "Emitovanje",
+      "earpiece": "Slušalica",
+      "speaker": "Zvučnik",
+      "twoWay": "Dvosmerno"
+    },
+    "power": {
+      "eject": "Izvadi bateriju",
+      "install": "Stavi bateriju",
+      "mainsOrGenerator": "Mreža ili agregat",
+      "noBattery": "Bez baterije",
+      "vehicle": "Struja vozila"
+    },
+    "station": {
+      "blueParlor": "Blue Parlor Radio",
+      "capitolWire": "Capitol Wire",
+      "emergencyBroadcast": "Hitno emitovanje",
+      "jazzAgeBallroom": "Jazz Age Ballroom",
+      "midnightReadings": "Midnight Readings",
+      "staticOrbit": "Static Orbit"
+    },
+    "status": {
+      "broadcasting": "Emituješ na %.2f",
+      "memorySet": "Memorija %d podešena na %.2f",
+      "off": "ISKLJ",
+      "radioOff": "Radio ugašen",
+      "radioOn": "Radio upaljen: %.2f",
+      "static": "ŠUM",
+      "tuned": "Podešeno na %.2f",
+      "twoWay": "DVOSMERNO"
+    },
+    "tune": {
+      "askFrequency": "Unesi frekvenciju između %.1f i %.1f",
+      "frequency": "Frekvencija"
+    }
+  },
+  "ranking": {
+    "column": {
+      "best": "Najbolje",
+      "current": "Trenutno",
+      "ping": "Ping",
+      "timeAlive": "Vreme preživljavanja"
+    },
+    "status": {
+      "dead": "Mrtav"
+    },
+    "time": {
+      "days": "%dd",
+      "hours": "%dh",
+      "minutes": "%dm"
+    },
+    "window": {
+      "onlineNow": "Trenutno na mreži",
+      "title": "Rang lista preživljavanja",
+      "topTen": "Top 10 ličnih rekorda"
+    }
+  },
+  "replay": {
+    "camera": {
+      "follow": "Prati",
+      "free": "Slobodno",
+      "orbit": "Orbita",
+      "side": "Sa strane",
+      "top": "Odozgo"
+    },
+    "carried": {
+      "hands": "Ruke",
+      "holster": "Futrola",
+      "title": "Nošeni predmeti",
+      "worn": "Na sebi"
+    },
+    "control": {
+      "accelerate": "Gas",
+      "aim": "Nišani",
+      "backward": "Nazad",
+      "brake": "Kočnica",
+      "crouch": "Čučni",
+      "engineBay": "Motorni prostor",
+      "enterExit": "Uđi/izađi",
+      "fire": "Pucaj",
+      "forward": "Napred",
+      "glovebox": "Pregrada",
+      "handbrake": "Ručna kočnica",
+      "horn": "Sirena",
+      "inventory": "Inventar",
+      "jump": "Skoči",
+      "left": "Levo",
+      "lock": "Zaključaj",
+      "lookBehind": "Pogledaj iza",
+      "nextWeapon": "Sledeće oružje",
+      "previousWeapon": "Prethodno oružje",
+      "right": "Desno",
+      "sprint": "Sprint",
+      "walk": "Hodaj"
+    },
+    "event": {
+      "broadcastStarted": "Počeo emitovanje na {freq}",
+      "broadcastStopped": "Prekinuo emitovanje",
+      "buildingMoved": "Pomerio {uname} ({pose})",
+      "buildingPlaced": "Postavio {uname}",
+      "buildingRemoved": "Srušio {uname}",
+      "buildingRoofed": "Pokrio krovom {uname}",
+      "buttonPressed": "Pritisnuo dugme",
+      "clothesChanged": "Presvukao se",
+      "cookerFoodPlaced": "Stavio hranu na rešo",
+      "crafted": "Napravio {uname}",
+      "crateOpened": "Otvorio sanduk",
+      "died": "Umro ({cause})",
+      "doorDropped": "Spustio vrata",
+      "doorHauled": "Nosio vrata",
+      "dumpsterOpened": "Otvorio kontejner za smeće",
+      "dutyChanged": "Dužnost promenjena",
+      "explosiveArmed": "Aktivirao {uname}",
+      "explosiveDetonated": "{uname} detoniran",
+      "floodlightSwitched": "Upalio/ugasio reflektor",
+      "foodCooked": "Hrana skuvana",
+      "generatorStarted": "Upalio agregat",
+      "generatorStopped": "Ugasio agregat",
+      "hitByWeapon": "Pogođen oružjem {weapon}, izgubio {loss}",
+      "itemCreated": "{uname} napravljen ({source})",
+      "itemDestroyed": "{uname} uništen ({reason})",
+      "itemDropped": "Bacio {uname}",
+      "itemGiven": "Dao {uname} igraču {to}",
+      "itemLoaded": "Utovario {uname} iz {world_uname}",
+      "itemMoved": "Pomerio {uname} ({direction})",
+      "itemPickedUp": "Podigao {uname}",
+      "itemPutAway": "Spremio {uname}",
+      "itemTaken": "Uzeo {uname} iz posude",
+      "itemUnworn": "Skinuo predmet sa mesta {slot}",
+      "itemWorn": "Obukao {uname} ({slot})",
+      "joined": "Ušao na server",
+      "keypadBypassed": "Zaobišao tastaturu na {uname}",
+      "keypadFitted": "Ugradio tastaturu na {uname}",
+      "keypadOpened": "Otvorio tastaturu na {uname}",
+      "keypadWrongCode": "Pogrešan kod na tastaturi {uname} (#{attempts})",
+      "left": "Napustio server ({quit_reason})",
+      "leverPulled": "Povukao polugu struje",
+      "lockupUnlocked": "Otključao boks",
+      "loggedIn": "Prijavio se",
+      "machineFinished": "Mašina završila {uname}",
+      "radioBattery": "Baterija radija: {action}",
+      "radioRefused": "Radio odbio: {code}",
+      "radioSetting": "Podesio {key} radija",
+      "radioSwitched": "Upalio/ugasio radio {device}",
+      "radioTuned": "Podesio radio na {freq}",
+      "rescuedFromMap": "Spasen ispod mape",
+      "roofRefused": "Krov odbijen na {uname}",
+      "spawned": "Pojavio se na mapi",
+      "staffAction": "Osoblje: {action}, izvršio {actor}",
+      "vehicleEngine": "Kontakt vozila {vehicle_id}",
+      "vehicleEntered": "Ušao u vozilo {vehicle_id} (model {model}, sedište {seat})",
+      "vehicleExited": "Izašao iz vozila {vehicle_id}",
+      "vehicleExploded": "Vozilo {vehicle_id} je eksplodiralo",
+      "vehicleGloveboxOpened": "Otvorio pregradu vozila {vehicle_id}",
+      "vehicleGunOverheated": "Oružje vozila {vehicle_id} se pregrejalo",
+      "vehicleLocked": "Zaključao/otključao vozilo {vehicle_id}",
+      "vehiclePartFitted": "Ugradio deo na vozilo {vehicle_id}",
+      "vehiclePartRemoved": "Skinuo deo sa vozila {vehicle_id}",
+      "vehiclePushed": "Gurao vozilo {vehicle_id}",
+      "vehicleRefuelled": "Napunio gorivo u vozilo {vehicle_id}",
+      "vehicleRemoved": "Vozilo {vehicle_id} uklonjeno ({reason})",
+      "vehicleRescued": "Vozilo {vehicle_id} spaseno",
+      "vehicleRopeTied": "Vezao uže za vozilo {vehicle_id}",
+      "vehicleRopeUntied": "Odvezao uže sa vozila {vehicle_id}",
+      "vehicleSank": "Vozilo {vehicle_id} je potonulo",
+      "vehicleStalled": "Motor vozila {vehicle_id} se ugasio ({code})",
+      "vehicleTowbarFitted": "Postavio kuku za vuču na vozilo {vehicle_id}",
+      "vehicleTowbarRemoved": "Skinuo kuku za vuču sa vozila {vehicle_id}",
+      "vehicleTrailerAttached": "Zakačio prikolicu za vozilo {vehicle_id}",
+      "vehicleTrailerDetached": "Otkačio prikolicu sa vozila {vehicle_id}",
+      "vehicleWheelFitted": "Stavio točak na vozilo {vehicle_id}",
+      "vehicleWheelRemoved": "Skinuo točak sa vozila {vehicle_id}",
+      "vendingBroken": "Razbio automat",
+      "wokeUp": "Probudio se"
+    },
+    "protect": {
+      "ended": " >  Tvoja zaštita posle snimka je istekla.",
+      "endedAttacked": " >  Tvoja zaštita posle snimka je prekinuta: napao si.",
+      "endedVehicle": " >  Tvoja zaštita posle snimka je prekinuta: ušao si u vozilo.",
+      "protectedSeconds": " >  Zaštićen si %d sekundi: niko ne može da povredi ni da dirne tebe ili tvoje vozilo. Napad na bilo koga ili ulazak u vozilo je prekida.",
+      "timeLeft": "Zaštita posle snimka: %d s"
+    },
+    "session": {
+      "ended": " >  Snimak je završen.",
+      "higherStaff": " >  Snimak: taj nalog pripada osoblju višeg nivoa.",
+      "loading": " >  Snimak: učitavanje...",
+      "loadingCharacter": " >  Snimak: učitavanje %s (lik %d)...",
+      "noSuchTarget": " >  Snimak: nema takvog igrača ili lika: %s",
+      "nothingRecorded": " >  Snimak: za %s ništa nije snimljeno u tom periodu.",
+      "ready": " >  Snimak spreman: %d događaja. Backspace ili dugme Zaustavi ga prekida.",
+      "showingOwn": " >  %s ti prikazuje snimak tvog sopstvenog lika. Backspace ili dugme Zaustavi ga prekida.",
+      "summary": " >  Snimak igrača %s: %d uzoraka, %d događaja, %d verzija predmeta, %d drugih igrača, %d vozila (%d delova).",
+      "targetNothing": " >  Snimak: %s nema ništa snimljeno u tom periodu."
+    },
+    "ui": {
+      "banner": "SNIMAK",
+      "event": "Događaj",
+      "go": "Idi",
+      "goTo": "Idi na",
+      "helpLine": "Tab: miš   Razmak: pusti   [ ]: brzina   Strelice: korak   PgUp/PgDn: događaj   C: kamera   Backspace: zaustavi",
+      "pause": "Pauza",
+      "paused": "(pauzirano)",
+      "play": "Pusti",
+      "player": "Igrač",
+      "skipIdle": "Preskoči mirovanje",
+      "stop": "Zaustavi",
+      "title": "Snimak",
+      "view": "Pogled"
+    }
+  },
+  "seed": {
+    "apple": "Jabuka",
+    "banana": "Banana",
+    "lemon": "Limun",
+    "orange": "Narandža",
+    "tomato": "Paradajz",
+    "unknown": "Nepoznato"
+  },
+  "staff": {
+    "bugs": {
+      "alreadyListed": "Već je na spisku? Nemoj ponovo da prijavljuješ: idi tamo gde ti se dešava i pritisni dugme.",
+      "attachShot": "Priloži snimak ekrana napravljen kada si upisao /bug",
+      "closedNote": "Ova prijava je zatvorena. Tvoj odgovor je ponovo otvara.",
+      "colIssue": "Problem",
+      "colKind": "Vrsta",
+      "colPlayers": "Igrači",
+      "colReport": "Prijava",
+      "expectLabel": "Šta si očekivao da se desi? (opciono)",
+      "happensToMe": "I meni se ovo dešava",
+      "howToTitle": "Kako napisati prijavu koju možemo da rešimo",
+      "kindLabel": "Koja je vrsta greške?",
+      "noReports": "Još ništa nisi prijavio.",
+      "notedThanks": "Zabeleženo, hvala. Ovaj problem ćeš naći pod Moje prijave.",
+      "reply": "Odgovori",
+      "sendAnyway": "Ipak pošalji",
+      "sendReport": "Pošalji prijavu",
+      "sending": "Slanje...",
+      "sentWithNote": "Šalje se uz prijavu: gde se nalaziš, tvoje vozilo, predmet u tvojim rukama, ping, FPS i nedavne greške skripti.",
+      "stepsFirstNudge": "Prijave sa koracima se ispravljaju prve. Dodaj ih ako možeš, ili pošalji ovako kako jeste.",
+      "stepsLabel": "Kako možemo da je ponovimo? Korak po korak.",
+      "tabKnown": "Poznati problemi",
+      "tabMine": "Moje prijave",
+      "tabReport": "Prijavi grešku",
+      "thanksNumber": "Hvala! Tvoja prijava ima broj %d. Odgovori se prikazuju ovde.",
+      "tipLanguage": "Piši na svom jeziku. Mi ćemo prevesti.",
+      "tipOne": "Jedna greška po prijavi.",
+      "tipOtherPlaces": "Varalice idu na /report. Žalbe na ban i ideje idu na naš Discord, ne ovde.",
+      "tipScreenshot": "Kada upišeš /bug, pravi se snimak tvog ekrana. Ti biraš da li ćeš ga priložiti.",
+      "tipSteps": "Reci šta si uradio, korak po korak, da bismo mogli da je ponovimo.",
+      "tipWhere": "Prijavi tamo gde se dešava. Uz prijavu se šalju tvoja pozicija, tvoje vozilo i predmet u tvojim rukama.",
+      "updateToast": "Prijava greške %d ima novosti. Upiši /bug da ih pročitaš.",
+      "updatesLogin": "Tvoje prijave grešaka imaju novosti: %d. Upiši /bug da ih pročitaš.",
+      "whatHappened": "Šta se desilo?",
+      "windowTitle": "Prijave grešaka",
+      "writeReport": "Napiši prijavu"
+    },
+    "command": {
+      "insufficientAuthority": " >  Nemaš dovoljno ovlašćenja za korišćenje te komande."
+    },
+    "duty": {
+      "teleportedToYou": " >  %s#FFFF00 se teleportovao do tebe",
+      "teleportedYou": " >  %s#FFFF00 te je teleportovao"
+    },
+    "error": {
+      "alreadyOn": "Već si na tom problemu.",
+      "dailyLimit": "Dostigao si današnje ograničenje prijava grešaka. Hvala ti na svima!",
+      "emptyMessage": "Prvo napiši poruku.",
+      "issueClosed": "Taj problem je zatvoren.",
+      "notFound": "Ta prijava više ne postoji.",
+      "notYours": "Ta prijava nije tvoja.",
+      "saveFailed": "To nije moglo da se sačuva; pokušaj ponovo za koji trenutak.",
+      "slowDown": "Sačekaj nekoliko sekundi pre sledeće poruke.",
+      "tooShort": "Opiši malo detaljnije šta se desilo (najmanje 20 znakova).",
+      "tooSoon": "Upravo si poslao prijavu. Sačekaj minut pre sledeće."
+    },
+    "hint": {
+      "building": "Stani pored građevine: tvoja pozicija se beleži uz prijavu.",
+      "combat": "Reci ko je učestvovao i koje oružje. Ako možeš, prijavi tamo gde se desilo.",
+      "crash": "Reci šta si radio nekoliko sekundi pre toga. Tvoj FPS i nedavne greške se beleže.",
+      "interface": "Reci koji je prozor ili meni i šta si pritisnuo. Ne vidi se svaki prozor na snimku ekrana.",
+      "item": "Drži predmet ili stani iznad njega: predmet u tvojim rukama se beleži uz prijavu.",
+      "other": "Prijavi tamo gde se dešava: tvoja pozicija se beleži uz prijavu.",
+      "vehicle": "Sedi u vozilo ili stani pored njega: beleži se uz prijavu.",
+      "world": "Stani tačno na to mesto: tvoja pozicija se beleži uz prijavu."
+    },
+    "kind": {
+      "building": "Gradnja",
+      "combat": "Borba",
+      "crash": "Pad igre ili lag",
+      "interface": "Interfejs",
+      "item": "Predmet",
+      "other": "Nešto drugo",
+      "world": "Svet ili mapa"
+    },
+    "moderation": {
+      "banned": " >  #E85454Banovan si! #FFFF00Razlog: #33CCFF%s",
+      "frozen": " >  Admin te je zamrznuo",
+      "frozenTimed": " >  Admin te je zamrznuo na %d sekundi",
+      "kicked": " >  Izbačen si, razlog: #33CCFF%s",
+      "mutedFor": " >  Utišan si u globalnom chatu na #FFAA00%d #FFFF00sekundi, razlog: #33CCFF%s",
+      "mutedForever": " >  Trajno si utišan.",
+      "mutedReason": " >  Utišan si u globalnom chatu, razlog: #33CCFF%s",
+      "mutedRemaining": " >  Utišan si. Preostalo vreme: %s",
+      "unfrozen": " >  Sada možeš da se krećeš.",
+      "unmuted": " >  Sada možeš da pišeš.",
+      "warned": " >  Upozoren si (%d/5) zbog: %s. 5 upozorenja = ban na 1 dan."
+    },
+    "reports": {
+      "noPlayerFound": " >  Nijedan igrač nije pronađen.",
+      "noPlayerWithin100m": " >  Nijedan igrač nije pronađen u krugu od 100m"
+    },
+    "status": {
+      "confirmed": "Potvrđeno",
+      "duplicate": "Duplikat",
+      "fixed": "Ispravljeno",
+      "inProgress": "Ispravlja se",
+      "invalid": "Nije greška",
+      "needInfo": "Potrebno je više informacija",
+      "new": "Novo",
+      "retest": "Ispravljeno, molimo te proveri ponovo",
+      "wontfix": "Neće biti ispravljeno"
+    }
+  },
+  "tutorial": {
+    "hint": {
+      "accessBag": "Do torbe dolaziš pritiskom na [H] i izborom svoje torbe na dnu spiska.",
+      "addedBag": "Dodao si predmet u torbu. Do torbe dolaziš pritiskom na [H] i izborom svoje torbe na dnu spiska.",
+      "addedContainer": "Dodao si predmet u kontejner. Kontejneri su mesta za odlaganje predmeta, poput gepeka, sanduka i torbi.",
+      "addedPockets": "Stavio si predmet u džepove. Ako su džepovi puni, predmet će biti stavljen u torbu.",
+      "bagOnGround": "Kratak pritisak na [F] otvara torbu koja leži na zemlji; drži [F] da je podigneš.",
+      "bars": "Zdravlje, pancir, glad i žeđ su papirne cedulje sa deset kućica. Što je manje osenčenih kućica, to je gore: žuto kad je nisko, crveno kad je kritično, a na crvenom počinješ da gubiš zdravlje. U otrovnom oblaku više cedulja prikazuje zaštitu tvoje maske i otrov.",
+      "beforeYouGo": "Pre polaska: [F] sa zadnje strane vozila otvara gepek, [G] na vozačevom sedištu pregradu. Napolju, račna zateže labava vrata i pričvršćuje akumulator.",
+      "bonnetEmpty": "Spusti ono što držiš tasterom [N]. Zatim stani ispred vozila i pritisni [E] da otvoriš haubu.",
+      "bonnetOpen": "Stani ispred vozila praznih ruku i pritisni [E] da otvoriš haubu.",
+      "bonnetShut": "Prvo isprazni ruke tasterom [N]. Zatim pritisni [E] ispred vozila da otvoriš haubu.",
+      "chat": "Pritisni [T] da pričaš. Počinješ u globalnom četu, koji čitaju svi igrači. /l <poruka> stiže samo do igrača unutar 40 m, /r <poruka> ide preko radija koji nosiš. Ukucane same, /g, /l ili /r menjaju gde [T] priča.",
+      "dashboard": "Instrument tabla: BAT svetli kad je akumulator slab, CHK kad je motor oštećen. Kazaljka desno pokazuje napunjenost akumulatora.",
+      "driveForward": "Drži [W] da voziš napred.",
+      "dropItem": "Kad baciš predmet, drugi igrači mogu da ga podignu. Većina vrsta predmeta može ponovo da se podigne tasterom [F].",
+      "engineFix": "Sa ovim u ruci: %s. Stani kod otvorene haube i pritisni [E]. Sačekaj da se popravka završi.",
+      "engineOff": "Motor radi. Sedi u vozilo i pritisni [Y] da ga ugasiš.",
+      "fitWheel": "Pritisni [F] pored prazne glavčine. Klikni na navrtku i drži taster miša dok se ne zategne. Zategni svih 6.",
+      "fuelPour": "Stani s leve strane, odmah iza vozačevih vrata i ispred zadnjeg točka. Okreni se prema čepu rezervoara i gledaj u njega. Drži [F] i ne pomeraj se.",
+      "getIn": "Uđi u vozilo: stani kod vozačevih vrata i pritisni [F].",
+      "getInEmpty": "Spusti ono što držiš tasterom [N]. Zatim uđi u vozilo: stani kod vozačevih vrata i pritisni [F].",
+      "getOutForSeat": "Izađi tasterom [F], pa uđi s vozačeve strane.",
+      "getOutForTool": "Izađi tasterom [F] pa uzmi alat: %s.",
+      "handAmmo": "Ovo prikazuje ~>~ predmet u tvojoj ruci i njegovu municiju",
+      "help": "Izgubio si se? Ukucaj /help bilo kada: objašnjava osnove, tastere i komande. /recipes pokazuje šta možeš da napraviš.",
+      "holstered": "Stavio si predmet u futrolu. Predmetu u futroli brzo pristupaš ponovnim pritiskom na [Y].",
+      "introBag": "Ovo je tvoja torba. Torbe su dodatni prostor za odlaganje. Postoje mnoge vrste torbi različitih veličina.",
+      "introPockets": "Ovo su džepovi tvog lika. Ovo nije tvoja torba.",
+      "itemOptions": "Ovo su opcije za izabrani predmet. Opremi ga stavlja u ruku. Kombinuj pokušava da ga spoji sa predmetom koji držiš u ruci.",
+      "keyPrompts": "Ovo ti pokazuje ~>~ koje tastere treba da pritisneš",
+      "noFuel": "Rezervoar je prazan. Prvo ga napuni kanisterom benzina.",
+      "noKey": "Nema ključa. Drži [Y] i izaberi paljenje spajanjem žica ili obijanje brave paljenja.",
+      "nuts": "Klikni na navrtku i drži taster miša da je okreneš. Okreni svih %d navrtki.",
+      "pickUpTool": "Podigni sa zemlje: %s. Stani iznad i pritisni [F].",
+      "placeWheel": "Stani pored prazne glavčine i pritisni [N] da spustiš točak na zemlju.",
+      "putDownPickUp": "Spusti ono što držiš tasterom [N]. Zatim podigni: %s.",
+      "radio": "Za radio čet treba ti radio: nađi ga, stavi Bateriju za alat i upali ga. /radio ili [R] ga otvara da ga podesiš (87.5-108). Igrači na istoj frekvenciji i u njegovom dometu dobijaju tvoj /r. Većina vozila ima svoj radio.",
+      "startForced": "Drži alat %s u ruci i drži [Y] da upališ motor.",
+      "toolDone": "Taj alat je odradio svoje. Spisak zadataka pokazuje koji ti sada treba.",
+      "twistMenu": "Drži [Y] i izaberi „%s”. Pokušaj ponovo ako žice samo zaiskre.",
+      "twistWires": "Drži [Y] da spojiš žice. Pokušaj ponovo ako samo zaiskre.",
+      "tyresRemove": "Stani pored probušenog točka i pritisni [F]. Klikni na navrtku i drži taster miša dok ne spadne. Skini svih 6.",
+      "welcome": "Dobro došao u tutorijal! Razgledaj i isprobaj stvari. Poruke pomoći pojavljivaće se ovde! Ukucaj /exit da napustiš tutorijal.",
+      "wheelLay": "Pritisni [N] da spustiš točak na zemlju pored vozila. Zatim uzmi ključ za točkove i pritisni [F].",
+      "wheelOff": "Točak je skinut. Podigni rezervni točak i spusti ga pored glavčine tasterom [N]. Zatim uzmi u ruku i pritisni [F]: %s."
+    },
+    "msg": {
+      "complete": "Tutorijal završen! Upiši /tutorial da izađeš.",
+      "done": "Već si završio tutorijal.",
+      "goal": "Da izađeš iz tutorijala, popravi Bobcat, zameni mu probušene gume, napuni rezervoar i provozaj ga.",
+      "roomLoading": "Prostorija za obuku još se učitava. Ako učitavanje potraje, ponovo se poveži i pokušaj još jednom."
+    },
+    "step": {
+      "changeTyres": "Zameni probušene gume",
+      "checklist": "Spisak zadataka",
+      "drive": "Vozi",
+      "fillTank": "Napuni rezervoar",
+      "good": "Bravo!",
+      "openBonnet": "Otvori haubu",
+      "repairEngine": "Popravi motor",
+      "startEngine": "Upali motor"
+    }
+  },
+  "ui": {
+    "list": {
+      "back": "Nazad",
+      "options": "Opcije"
+    }
+  },
+  "vehicles": {
+    "armour": {
+      "attachHere": "zakači ovde",
+      "cancel": "otkaži",
+      "grinding": "Brušenje",
+      "hangsOffTrailer": "Ovde bi visilo sa prikolice",
+      "onlyDoor": "Na okvir vrata idu samo vrata",
+      "prying": "Odvaljivanje",
+      "welding": "Varenje"
+    },
+    "bay": {
+      "repairEngine": "Popravi motor",
+      "repairing": "Popravljanje",
+      "tightenBattery": "Zategni akumulator",
+      "tightenStarter": "Zategni anlaser",
+      "tighteningBattery": "Zatezanje akumulatora",
+      "tighteningStarter": "Zatezanje anlasera",
+      "unboltBattery": "Odvrni akumulator",
+      "unboltStarter": "Odvrni anlaser",
+      "unboltingBattery": "Odvrtanje akumulatora",
+      "unboltingStarter": "Odvrtanje anlasera"
+    },
+    "bodypart": {
+      "fitting": "Ugradnja dela karoserije",
+      "removing": "Skidanje dela karoserije",
+      "tightening": "Zatezanje dela karoserije"
+    },
+    "bottle": {
+      "mounting": "Postavljanje boce sa gasom",
+      "taking": "Skidanje boce"
+    },
+    "fuel": {
+      "fillCan": "Punjenje kanistera",
+      "hangUpNozzle": "Vrati pištolj za mlazno gorivo",
+      "hoseLimit": "Crevo ne doseže dalje: pištolj se vratio na pumpu",
+      "jetOnly": "Ova letelica koristi mlazno gorivo, ne benzin.",
+      "petrolOnly": "Ovo vozilo koristi benzin, ne mlazno gorivo.",
+      "pumpNoPower": "Pumpa nema struje",
+      "refuelling": "Sipanje goriva",
+      "standAtCap": "Sipaj gorivo kod čepa rezervoara: stani uz njega, okreni se prema njemu i gledaj u njega",
+      "takeNozzle": "Uzmi pištolj za mlazno gorivo"
+    },
+    "general": {
+      "finishFirst": "Prvo završi trenutni rad na vozilu",
+      "getOutFirst": "Prvo izađi iz vozila",
+      "needOtherTool": "Treba ti još jedan alat"
+    },
+    "ghost": {
+      "chainAgo": "Uništeno u lančanoj eksploziji pre %s",
+      "chainBy": "Uništeno u lančanoj eksploziji koju je izazvao %s pre %s",
+      "days": "%d d",
+      "explodedAgo": "Uništeno u eksploziji pre %s",
+      "explodedBy": "Uništeno u eksploziji koju je izazvao %s pre %s",
+      "hours": "%d h",
+      "minutes": "%d min",
+      "sunkAgo": "Potopljeno pre %s"
+    },
+    "handbrake": {
+      "off": "Ručna kočnica otpuštena",
+      "on": "Ručna kočnica povučena"
+    },
+    "ignition": {
+      "batteryFlat": "Akumulator je prazan: odvrni ga račnom u motornom prostoru ([%s]) i stavi napunjen",
+      "batteryLoose": "Akumulator je labav: zategni ga račnom u motornom prostoru ([%s])",
+      "bonnetOpen": "Hauba je otvorena i zaklanja put: zatvori je sa prednje strane vozila ([%s])",
+      "engineWrecked": "Motor je uništen: popravi ga alatom %s u motornom prostoru ([%s])",
+      "forceOption": "Razvali bravu paljenja (više nikad neće primiti ključ)",
+      "forceProgress": "Razvaljivanje brave paljenja",
+      "forcedNeedsScrewdriver": "Brava paljenja je razvaljena: drži [%s] sa šrafcigerom u ruci da upališ motor",
+      "hotwireOption": "Skini poklopac i pronađi žice (spajanje žica)",
+      "hotwireProgress": "Spajanje žica paljenja",
+      "noBattery": "Nema akumulatora: stavi Akumulator u motorni prostor ([%s]) i zategni ga račnom",
+      "noKeyBox": "Nema ključa: pogledaj u pregradu ([%s]) ili drži [%s] sa kompletom kalauza ili šrafcigerom u ruci",
+      "noKeyHold": "Nema ključa: drži [%s] sa kompletom kalauza ili šrafcigerom u ruci",
+      "pickProgress": "Otvaranje brave paljenja",
+      "restoreOption": "Vrati ožičenje (ključ ponovo radi)",
+      "restoreProgress": "Vraćanje ožičenja",
+      "starterDead": "Anlaser je crkao: odvrni ga račnom u motornom prostoru ([%s]) i stavi novi",
+      "starterLoose": "Anlaser je labav: zategni ga račnom u motornom prostoru ([%s])",
+      "starterMissing": "Nema anlasera: stavi Anlaser u motorni prostor ([%s]) i zategni ga račnom",
+      "tankEmpty": "Rezervoar je prazan: sipaj gorivo iz Kanistera benzina",
+      "wiresSparked": "Žice su samo varničile: drži [%s] da ih ponovo spojiš"
+    },
+    "lock": {
+      "craftingKey": "Izrada ključa",
+      "fittingChain": "Postavljanje lanca sa katancem",
+      "forceDoor": "Razvaljivanje brave na vratima",
+      "forceTrunk": "Razvaljivanje brave gepeka",
+      "installingKeypad": "Ugradnja tastature",
+      "nothingLeft": "Na ovom vozilu nema više ništa da se zaključa",
+      "pickDoor": "Otvaranje brave na vratima",
+      "pickTrunk": "Otvaranje brave gepeka"
+    },
+    "push": {
+      "handbrakeOn": "ručna kočnica povučena",
+      "push": "Gurni",
+      "stop": "Prestani da guraš",
+      "tooHeavy": "preteško"
+    },
+    "repair": {
+      "bitBroken": "Ovo vozilo je malo oštećeno! Da ga popraviš, opremi čekić i kratko pritisni [E] ispred vozila. Ako ima haubu, prvo je otvori.",
+      "broken": "Ovo vozilo je oštećeno! Da ga popraviš, opremi odvijač i kratko pritisni [E] ispred vozila. Ako ima haubu, prvo je otvori.",
+      "slightlyBroken": "Ovo vozilo je lako oštećeno! Da ga popraviš, opremi račnu i kratko pritisni [E] ispred vozila. Ako ima haubu, prvo je otvori.",
+      "veryBroken": "Ovo vozilo je jako oštećeno! Da ga popraviš, opremi viljuškasti ključ i kratko pritisni [E] ispred vozila. Ako ima haubu, prvo je otvori."
+    },
+    "towing": {
+      "alreadyHasBar": "Ovo vozilo već ima kuku za vuču",
+      "alreadyHitched": "Tu je već nešto zakačeno",
+      "barFitted": "Kuka za vuču postavljena",
+      "barOnRear": "Kuka za vuču ide pozadi",
+      "barRemoved": "Kuka za vuču skinuta",
+      "doesNotFit": "Kuka za vuču ne odgovara ovom vozilu",
+      "fitBarFirst": "Postavi kuku za vuču da ovde vežeš uže",
+      "fittingBar": "Postavljanje kuke za vuču",
+      "removeBar": "Skini kuku za vuču",
+      "removingBar": "Skidanje kuke za vuču",
+      "ropeOffFirst": "Prvo skini uže ili prikolicu sa kuke",
+      "ropeTied": "Uže vezano: kreni polako",
+      "ropeTooFar": "Uže ne dopire tako daleko",
+      "ropeUntied": "Uže odvezano",
+      "tieFirst": "Prvo veži uže za kuku za vuču",
+      "tieToOther": "Sada veži uže za prednji deo drugog vozila"
+    },
+    "trunk": {
+      "gloveboxTitle": "Pregrada: %s",
+      "occupied": "Neko gleda u ovaj gepek",
+      "open": "Otvori gepek",
+      "title": "Gepek: %s"
+    },
+    "wheel": {
+      "escapeStop": "Escape: prekini",
+      "installingProgress": "Postavljanje točka: %d navrtki",
+      "ratchet": "Račna",
+      "removingProgress": "Skidanje točka: %d navrtki",
+      "standBeside": "Stani pored točka sa ključem za točkove",
+      "takes": "Ovo vozilo prima: %s",
+      "threadHint": "Klikni na navrtku ili je izaberi tasterima [A] i [D]. Drži taster miša ili [Space] da je zavrneš.",
+      "unavailable": "Rad na točkovima trenutno nije moguć; pokušaj ponovo uskoro",
+      "undoHint": "Klikni na navrtku ili je izaberi tasterima [A] i [D]. Drži taster miša ili [Space] da je odvrneš."
+    }
+  },
+  "weapons": {
+    "damage": {
+      "bleeding": "(krvarenje)",
+      "wounded": "Ranjen: %s  -%d hp"
+    },
+    "part": {
+      "body": "telo",
+      "groin": "prepone",
+      "head": "glava",
+      "leftArm": "leva ruka",
+      "leftLeg": "leva noga",
+      "rightArm": "desna ruka",
+      "rightLeg": "desna noga",
+      "torso": "torzo"
+    }
+  },
+  "world": {
+    "door": {
+      "pullChain": "(Drži) Povuci lanac"
+    },
+    "facility": {
+      "airstripGate": "Kapija piste",
+      "blastDoor": "Zaštitna vrata",
+      "catwalk": "Pešački most",
+      "codeListHeader": "Šifre za sigurnosni sistem. %s:",
+      "controlTower": "Kontrolni toranj",
+      "generator": "Agregat",
+      "headquarters": "Štab",
+      "innerDoor1": "Unutrašnja vrata 1",
+      "innerDoor2": "Unutrašnja vrata 2",
+      "mainControl": "Glavno upravljanje",
+      "mainGate": "Glavna kapija",
+      "passage1": "Prolaz 1",
+      "passage2": "Prolaz 2",
+      "shaft": "Okno"
+    },
+    "note": {
+      "chilliad": "na chilliad, bio je mrtav kad sam stigao",
+      "friendsHouse": "ko god ovo nađe, odlučio sam da odem kod prijatelja",
+      "hiddenKey": "tamo sam sakrio ključ, neće ga naći",
+      "howLong": "ne znam koliko će proći dok me ne nađu",
+      "ranchLeft": "napustio sam ranč, jure me"
+    },
+    "puzzle": {
+      "computer": "Računar",
+      "door": "Vrata",
+      "doorLocked": "Vučeš vrata, ali ne pomeraju se, brava izgleda čvrsto.\nBez ključa ne možeš da prođeš ovuda.\nMožda bi trebalo da pretražiš šupu?",
+      "doorUnlocked": "Otključao si tajanstvena vrata!",
+      "hddInstalled": "Uspešno si ugradio hard disk a da te nije udarila struja, bravo!",
+      "hddInstalling": "Počinješ ponovo da priključuješ hard disk na računar.",
+      "keypadBroken": "Izgleda da je tastatura pokvarena",
+      "keypadNearby": "Ova vrata su elektronski zaključana i kontroliše ih obližnja tastatura sa šifrom.",
+      "noHardDisk": "Pokušavaš da uključiš računar, ali nedostaje hard disk.\nPitaš se gde bi mogao biti i misliš da je to baš sumnjivo.\nU blizini nema ništa korisno."
+    },
+    "tree": {
+      "noFuel": "Nema goriva u motornoj testeri"
+    }
+  }
+}

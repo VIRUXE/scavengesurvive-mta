@@ -17,10 +17,10 @@ return function(ctx)
     }
     local tr = ctx.tr
     local function defaultButtons()
-        return { tr("Options"), tr("Close") }
+        return { tr("ui.list.options"), tr("common.help.close") }
     end
     local function optionButtons()
-        return { tr("Accept"), tr("Back") }
+        return { tr("common.prompt.accept"), tr("ui.list.back") }
     end
     local state = nil -- { base = dialog state, options = dialog state | nil }
     local M = {}

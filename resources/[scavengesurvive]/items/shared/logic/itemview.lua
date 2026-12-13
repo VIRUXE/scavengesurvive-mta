@@ -47,16 +47,16 @@ local SUCCESS = {
     REFUELLED = true,
     FILTER_FITTED = true,
     GOGGLES_BATTERY = true,
-    MOLOPOURBOT = true,
-    FIRELITSTAR = true,
-    BBQFOODADDE = true,
-    BBQADDPETRO = true,
-    BBQLITSTART = true,
-    POTADDSEEDS = true,
-    POTADDWATER = true,
-    POTHARVESTE = true,
-    STUNGUNCHAR = true,
-    LOCATORSYNC = true,
+    ["items.gear.fuelPoured"] = true,
+    ["items.bbq.foodAddedFire"] = true,
+    ["items.bbq.foodAdded"] = true,
+    ["items.bbq.petrolAdded"] = true,
+    ["items.bbq.lit"] = true,
+    ["items.plant.seedsAdded"] = true,
+    ["items.plant.waterAdded"] = true,
+    ["items.plant.harvested"] = true,
+    ["items.gear.stunGunCharged"] = true,
+    ["items.phone.locatorSynced"] = true,
     HOSE_ON = true,
     HOSE_OFF = true,
     LOCKPICKCHARGED = true,
@@ -68,10 +68,10 @@ local SUCCESS = {
     ACCESS_GRANTED = true,
     GASB_MOUNTED = true,
     GASB_REMOVED = true,
-    PLOTPOLEENT = true,
+    ["items.plot.entering"] = true,
     PLOTPOLEEXT = true,
-    FISHFISHING = true,
-    FISHLINETUG = true,
+    ["items.fish.casting"] = true,
+    ["items.fish.lineTugging"] = true,
 }
 local SUCCESS_PREFIXES = {
     "^AMTRANS:",
@@ -147,7 +147,7 @@ local REFUSALS = {
         "PARAWORN",
         "NOT_WORN",
     }, WEAR)),
-    itemWearRequested = set(with({ "CLOTHES_ON_DUTY", "CLOTHESWRGE" }, WEAR)),
+    itemWearRequested = set(with({ "CLOTHES_ON_DUTY", "items.toast.clothesWrongGender" }, WEAR)),
     itemUnwearRequested = set({ "INVENTORY_FULL", "NOT_WORN", "DB_ERROR" }),
     itemDropRequested = set(DROP),
     itemBagOpenRequested = set({
@@ -169,19 +169,19 @@ local AMBIENT = set({
     "MASK_SPENT",
     "FILTER_SPENT",
     "GOGGLES_FLAT",
-    "PLOTPOLEENT",
+    "items.plot.entering",
     "PLOTPOLEEXT",
     "ENGINE_STALL",
     "NO_FUEL",
-    "FISHLINETUG",
-    "FISHUNLUCKY",
-    "PROXMIARMED",
+    "items.fish.lineTugging",
+    "items.fish.unlucky",
+    "common.bomb.proximityPrimed",
     "IGN_FUSED",
     "GOT_ITEM",
     "CUFFED",
     "UNCUFFED",
     "DISARMED",
-    "DEFMOVINGIT",
+    "items.defence.moving",
     "LOCKED",
     "UNLOCKED",
     "TIMED_FUSE_ARMED",
@@ -195,7 +195,9 @@ local function refuses(event, code)
     end
     local codes = REFUSALS[event]
     if codes then
-        return codes[code] == true or (TEXT_REFUSES[event] == true and not code:match("^[%u%d_]+[%w_:%.]*$"))
+        -- a code is a port one ("HANDS_FULL", "BATTERY_LEVEL:40") or a translation key ("items.defence.moving")
+        local isCode = code:match("^[%u%d_]+[%w_:%.]*$") or code:match("^%l%w*%.[%w_%.:]+$")
+        return codes[code] == true or (TEXT_REFUSES[event] == true and not isCode)
     end
     return not AMBIENT[code:match("^[^:]+") or code]
 end

@@ -14,56 +14,58 @@ local logic = loadFile("shared/logic/tutorial.lua")
 
 -- luacheck: push ignore 631
 -- lang:begin
-local COMPLETE = "Tutorial complete! Type /tutorial to leave it."
-local BAG_ON_GROUND = "A tap on [F] opens a bag lying on the ground; hold [F] to pick it up."
-local CHECKLIST = "Checklist"
-local GOOD = "Good!"
+local COMPLETE = "tutorial.msg.complete"
+local BAG_ON_GROUND = "tutorial.hint.bagOnGround"
+local CHECKLIST = "tutorial.step.checklist"
+local GOOD = "tutorial.step.good"
 -- the checklist: one line per step of logic.STEPS
 local STEP_LABELS = {
-    "Open the bonnet",
-    "Repair the engine",
-    "Change the flat tyres",
-    "Fill the tank",
-    "Start the engine",
-    "Drive",
+    "tutorial.step.openBonnet",
+    "tutorial.step.repairEngine",
+    "tutorial.step.changeTyres",
+    "tutorial.step.fillTank",
+    "tutorial.step.startEngine",
+    "tutorial.step.drive",
 }
 -- what to do now, by the hint key the server sends (%s is the item's name)
 local HINTS = {
-    BONNET_OPEN = "Stand in front of the truck, hands empty, and press [E] to open the bonnet.",
-    BONNET_EMPTY = "Put down what you hold with [N]. Then stand in front of the truck and press [E] to open the bonnet.",
-    PICK_UP = "Pick up the %s from the ground: stand over it and press [F].",
-    PUT_DOWN = "Put down what you hold with [N]. Then pick up the %s.",
-    ENGINE_FIX = "With the %s in hand, stand at the open bonnet and press [E]. Wait until it is repaired.",
-    TYRES_ENGINE_OFF = "The engine is on. Sit in the truck and press [Y] to turn it off.",
-    TYRES_REMOVE = "Stand beside a flat wheel and press [F]. Click a nut and hold the mouse button until it is off. Do all 6.",
-    TYRES_HUB = "The wheel is off. Pick up a spare Wheel and put it down beside the hub with [N]. Then hold the %s and press [F].",
-    TYRES_PLACE = "Stand beside the empty hub and press [N] to put the wheel on the ground.",
-    TYRES_FIT = "Press [F] beside the empty hub. Click a nut and hold the mouse button until it is on. Do all 6.",
-    FUEL_POUR = "Stand on the left, just behind the driver's door and ahead of the rear wheel. Face and look at the fuel cap. Hold [F] and stay still.",
-    START_ENTER = "Get in the truck: stand by the driver's door and press [F].",
-    START_EMPTY = "Put down what you hold with [N]. Then get in the truck: stand by the driver's door and press [F].",
-    START_EXIT_TOOL = "Get out with [F] and get the %s.",
-    START_EXIT_SEAT = "Get out with [F], then get in from the driver's side.",
-    START_INTACT = "There is no key. Hold [Y] and choose to hotwire or force the ignition barrel.",
-    START_FORCED = "Hold [Y] with the %s in hand to start the engine.",
-    START_TWIST = "Hold [Y] to twist the wires. Try again if they only spark.",
-    START_TWIST_MENU = "Hold [Y] and choose '%s'. Try again if the wires only spark.",
-    DRIVE = "Hold [W] to drive forward.",
+    BONNET_OPEN = "tutorial.hint.bonnetOpen",
+    BONNET_EMPTY = "tutorial.hint.bonnetEmpty",
+    PICK_UP = "tutorial.hint.pickUpTool",
+    PUT_DOWN = "tutorial.hint.putDownPickUp",
+    ENGINE_FIX = "tutorial.hint.engineFix",
+    TYRES_ENGINE_OFF = "tutorial.hint.engineOff",
+    TYRES_REMOVE = "tutorial.hint.tyresRemove",
+    TYRES_HUB = "tutorial.hint.wheelOff",
+    TYRES_PLACE = "tutorial.hint.placeWheel",
+    TYRES_FIT = "tutorial.hint.fitWheel",
+    FUEL_POUR = "tutorial.hint.fuelPour",
+    START_ENTER = "tutorial.hint.getIn",
+    START_EMPTY = "tutorial.hint.getInEmpty",
+    START_EXIT_TOOL = "tutorial.hint.getOutForTool",
+    START_EXIT_SEAT = "tutorial.hint.getOutForSeat",
+    START_INTACT = "tutorial.hint.noKey",
+    START_FORCED = "tutorial.hint.startForced",
+    START_TWIST = "tutorial.hint.twistWires",
+    START_TWIST_MENU = "tutorial.hint.twistMenu",
+    DRIVE = "tutorial.hint.driveForward",
 }
 -- a tip for the toast the game just showed, when a newcomer is likely to need more than the toast says
 local TOAST_TIPS = {
-    BONNET_SHUT = "Empty your hands first with [N]. Then press [E] in front of the truck to open the bonnet.",
-    NEEDANOTOOL = "That tool has done its part. The checklist shows which one you need now.",
-    WHEEL_LAY = "Press [N] to put the wheel on the ground beside the truck. Then hold the Tyre Wrench and press [F].",
-    NO_FUEL = "The tank is empty. Fill it with the Petrol Can first.",
+    BONNET_SHUT = "tutorial.hint.bonnetShut",
+    NEEDANOTOOL = "tutorial.hint.toolDone",
+    -- the same toast once vehicles sends upstream's code under its new key
+    ["vehicles.general.needOtherTool"] = "tutorial.hint.toolDone",
+    WHEEL_LAY = "tutorial.hint.wheelLay",
+    NO_FUEL = "tutorial.hint.noFuel",
 }
-local NUTS = "Click a nut and hold the mouse button to turn it. Do all %d nuts."
+local NUTS = "tutorial.hint.nuts"
 -- the intro's own callouts (the others are upstream's TUTOR* texts), by step id
 local CALLOUTS = {
-    BARS = "Health, armour, hunger and thirst are paper slips with ten boxes. The fewer boxes are shaded, the worse: amber when low, red when critical, and at red you start losing health. In the toxic cloud, more slips show your mask's protection and the poison.",
-    CHAT = "Press [T] to talk. You start in global chat, which every player reads. /l <message> reaches only players within 40 m, /r <message> goes out over a radio you carry. Typed alone, /g, /l or /r changes where [T] talks.",
-    RADIO = "Radio chat needs a radio: find one, fit a Tool Battery and switch it on. /radio or [R] opens it to tune (87.5-108). Players on the same frequency and within its reach get your /r. Most vehicles have a radio of their own.",
-    HELP = "Lost? Type /help any time: it explains the basics, the keys and the commands. /recipes lists what you can craft.",
+    BARS = "tutorial.hint.bars",
+    CHAT = "tutorial.hint.chat",
+    RADIO = "tutorial.hint.radio",
+    HELP = "tutorial.hint.help",
 }
 -- lang:end
 -- luacheck: pop
@@ -80,9 +82,9 @@ local canvas = loadUi(":ui/shared/logic/canvas.lua", "=ui/canvas.lua")
 -- explains outlined and pulsing and an arrow to it, then only the goal box stays. Upstream's three steps, then the
 -- port's (CALLOUTS): the needs bars after health, the chat, the radio and /help after the key list.
 local STEPS = {
-    { id = "TUTORHPAPEN", ms = 6000 },
+    { id = "tutorial.hint.handAmmo", ms = 6000 },
     { id = "BARS", ms = 10000 },
-    { id = "TUTORKEYSPR", ms = 6000 },
+    { id = "tutorial.hint.keyPrompts", ms = 6000 },
     { id = "CHAT", ms = 10000 },
     { id = "RADIO", ms = 10000 },
     { id = "HELP", ms = 6000 },
@@ -182,14 +184,14 @@ local function chatRect(sw, sh)
 end
 
 local function targetOf(step, sw, sh)
-    if step == "TUTORHPAPEN" then
+    if step == "tutorial.hint.handAmmo" then
         return hudPartRect("held")
     elseif step == "BARS" then
         return hudPartRect("meters")
     elseif step == "CHAT" or step == "RADIO" or step == "HELP" then
         return chatRect(sw, sh)
     end
-    return hudPartRect("keys") -- TUTORKEYSPR
+    return hudPartRect("keys") -- tutorial.hint.keyPrompts
 end
 
 -- Wrapped on spaces only: dxDrawText's own word break also breaks after "/", splitting "/tutorial".
@@ -310,7 +312,7 @@ local function hintText()
         return ""
     end
     if key == "START_TWIST_MENU" then
-        return lang.format(fmt, lang.text("Twist the wires to start"))
+        return lang.format(fmt, lang.text("common.step.twistWires"))
     end
     return tool and lang.format(fmt, lang.itemName(tool)) or lang.text(fmt)
 end
@@ -633,7 +635,7 @@ addEventHandler("inventoryOpened", localPlayer, function(p)
     end
     invOpen = true
     if not p.trunk then
-        say("TUTORINTINV")
+        say("tutorial.hint.introPockets")
     elseif p.carryable then
         exports.ui:tipShow(lang.text(BAG_ON_GROUND), false, logic.TIP_MS)
     end
@@ -662,7 +664,7 @@ addEventHandler("webInventoryOpened", localPlayer, function(hasBag)
     bagTipTimer = setTimer(function()
         bagTipTimer = nil
         if active and invOpen then
-            say("TUTORINTBAG")
+            say("tutorial.hint.introBag")
         end
     end, BAG_TIP_AFTER_MS, 1)
 end)
@@ -677,19 +679,19 @@ end)
 
 addEventHandler("webInventoryItemActed", localPlayer, function()
     if active then
-        say("TUTORITMOPT")
+        say("tutorial.hint.itemOptions")
     end
 end)
 
 addEventHandler("uiListActionSelected", root, function(listId, rowId, actionId)
     if active and listId == "inventory" and actionId == "select" and rowId == "nav:bag" then
-        say("TUTORINTBAG")
+        say("tutorial.hint.introBag")
     end
 end)
 
 addEventHandler("uiListActionsOpened", root, function(listId)
     if active and listId == "inventory" then
-        say("TUTORITMOPT")
+        say("tutorial.hint.itemOptions")
     end
 end)
 

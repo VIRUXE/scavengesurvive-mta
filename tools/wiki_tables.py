@@ -5,7 +5,7 @@ in Portuguese.
 
 In every wiki page the text between `<!-- table:<name> -->` and `<!-- /table:<name> -->` is replaced by the table of
 that name, so the pages can be rewritten by hand around them and the numbers follow the data (data/generated/
-item_types.lua, vehicle_types.lua, loot_tables.lua, lang_en.lua, the sql/seed spawn files, craft.lua, machines.lua,
+item_types.lua, vehicle_types.lua, loot_tables.lua, data/lang/en.json, the sql/seed spawn files, craft.lua, machines.lua,
 apparel.lua, liquids.lua, explosives.lua, world/data/boxes.lua and features.lua). A Portuguese page (<Page>.pt.md)
 gets the Portuguese tables.
 
@@ -16,8 +16,9 @@ are ever overwritten, and `--clean` deletes marked pages whose item is gone. An 
 hand-written page (Workbench, Radio) gets no page of its own; the tables link to that page instead. Nothing else in the
 wiki is written.
 
-The Portuguese takes item, calibre, liquid and supply drop names from data/generated/strings_pt.lua and the tooltips
-from lang_pt.lua, as the game shows them; the texts of this tool are in tools/wiki_lang.py, written by hand.
+The Portuguese takes item, calibre, liquid, ammo kind and supply drop names and the tooltips from data/lang/pt.json,
+as the game shows them (English where pt.json lacks a key); the texts of this tool are in tools/wiki_lang.py, written
+by hand.
 """
 from __future__ import annotations
 
@@ -28,7 +29,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from types import SimpleNamespace
 
-from tools import wiki_lang
+from tools import lang_qa, wiki_lang
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "resources" / "[scavengesurvive]"
@@ -66,7 +67,7 @@ TRIGGERS = {"TIMED": "Timed", "PROXIMITY": "Proximity", "MOTION": "Motion", "RAD
 SLOTS = {"hat": "Hat", "mask": "Mask", "eyes": "Goggles, over the eyes", "armour": "Armour", "bag": "Bag, worn on the back"}
 KINDS = ("world", "vehicle", "airdrop")
 NOT_SEE_ALSO = {"Item-Catalogue", "Item-Sizes", "Scrap"}
-# tooltips of lang_en.lua that describe upstream rather than the port (their Portuguese: wiki_lang.TOOLTIPS_PT)
+# tooltips of en.json (item.<uname>.tip) that describe upstream rather than the port (their Portuguese: wiki_lang.TOOLTIPS_PT)
 PROX_MINE = "Press [F] to plant and arm it: it primes after 5 seconds, then any player who comes within 6 m sets it off"
 TOOLTIPS = {
     "Campfire": "Built from 3 Wood Logs with a Lighter (no petrol needed); hold food and press [F] at the fire to cook it",
@@ -243,21 +244,35 @@ def picture_index(folder: Path) -> dict:
     return json.loads(idx.read_text(encoding="utf8")) if idx.exists() else {}
 
 
-def tooltips(lang: str) -> dict:
-    """lang_<code>.lua's item tooltips, keyed as the game keys them: the first nine characters of the uname."""
-    src = (GEN / f"lang_{lang}.lua").read_text(encoding="utf8")
-    return {m.group(1): m.group(2).replace('\\"', '"') for m in re.finditer(r'^    (\w{1,9})_T = "((?:[^"\\]|\\.)*)"', src, re.M)}
+def game_texts(lang: str) -> dict:
+    """key -> text as the game shows it in a language: data/lang/<code>.json over en.json (the game's fallback)."""
+    texts = lang_qa.load("en")
+    if lang != "en":
+        texts.update(lang_qa.load(lang))
+    return texts
 
 
-STRING_ROW = re.compile(r'^\s+(?:\["((?:[^"\\]|\\.)*)"\]|(\w+))\s*=\s*"((?:[^"\\]|\\.)*)",?\s*$', re.M)
+def tooltips(texts: dict) -> dict:
+    """uname -> the item's tooltip (item.<uname>.tip) in the language of `texts`."""
+    return {k.split(".")[1]: v for k, v in texts.items() if k.startswith("item.") and k.endswith(".tip")}
 
 
-def game_strings(lang: str) -> dict:
-    """English -> translation, the strings_<code>.lua the game translates its texts (item names among them) with."""
+def game_strings(lang: str, texts: dict) -> dict:
+    """English -> translation for the names the game translates by key and this tool holds in English (calibre,
+    liquid, ammo kind, supply drop): every en.json text with its translation, the data names first when one English
+    text has several keys."""
     if lang == "en":
         return {}
-    src = (GEN / f"strings_{lang}.lua").read_text(encoding="utf8")
-    return {(m.group(1) or m.group(2)).replace('\\"', '"'): m.group(3).replace('\\"', '"') for m in STRING_ROW.finditer(src)}
+    en = lang_qa.load("en")
+
+    def rank(key: str) -> int:
+        ns = key.split(".", 1)[0]
+        return 0 if ns in ("calibre", "liquid", "loot") or key.endswith(".kind") else 1 if ns in ("item", "seed") else 2
+
+    out: dict = {}
+    for key in sorted(en, key=lambda k: (rank(k), k)):
+        out.setdefault(en[key], texts.get(key, en[key]))
+    return out
 
 
 SPAWN_ROW = re.compile(r"^\([-\d.]+,[-\d.]+,[-\d.]+,'(\w+)',[\d.]+,-?\d+,\d+,\d+,'(\w+)',POINT", re.M)
@@ -410,7 +425,7 @@ def load(wiki: Path, img: str) -> SimpleNamespace:
     for v in d.vehicles.values():
         if v.get("lootTable"):
             d.trunks[v["lootTable"]].add(v["name"])
-    d.tooltips = tooltips("en")
+    d.tooltips = tooltips(game_texts("en"))
     d.loot = lua_rows(LOOT_TABLES, "M.")
     d.houses = spawn_points(HOUSE_LOOT)
     d.spawns = spawn_points(LOOT_SPAWNS) + d.houses
@@ -438,20 +453,25 @@ def for_lang(en: SimpleNamespace, lang: str) -> SimpleNamespace:
     d = SimpleNamespace(**vars(en))
     d.lang = lang
     d.base = en
-    d.names = game_strings(lang)
-    d.items = {u: {**it, "name": local_name(d.names, it)} for u, it in en.items.items()}
-    d.tooltips = tooltips(lang)
+    texts = game_texts(lang)
+    d.names = game_strings(lang, texts)
+    d.items = {u: {**it, "name": local_name(texts, u, it)} for u, it in en.items.items()}
+    d.tooltips = tooltips(texts)
     return d
 
 
-def local_name(names: dict, it: dict) -> str:
-    """An item's name as the game shows it in a language: a salvage part's from its template (lib lang.lua)."""
-    if it.get("partName"):
+def local_name(texts: dict, u: str, it: dict) -> str:
+    """An item's name as the game shows it in a language (item.<uname>.name): a salvage part's is a template filled
+    with its vehicle's name (data's itemName); the data's English name when the key is missing."""
+    name = texts.get(f"item.{u}.name")
+    if name is None:
+        return it["name"]
+    if it.get("partVehicle"):
         try:
-            return names.get(it["partName"], it["partName"]) % it["partVehicle"]
+            return name % it["partVehicle"]
         except TypeError:
             return it["name"]
-    return names.get(it["name"], it["name"])
+    return name
 
 
 def nm(d, english: str) -> str:
@@ -695,7 +715,7 @@ def item_page(d, u: str) -> str:
     out = ["# " + name, GENERATED, ""]
     if u in d.pictures:
         out += ["![" + name + "](" + d.img + "/" + d.pictures[u] + ")", ""]
-    tip = (TOOLTIPS_FOR[d.lang].get(u) if u in TOOLTIPS else None) or d.tooltips.get(u[:9])
+    tip = (TOOLTIPS_FOR[d.lang].get(u) if u in TOOLTIPS else None) or d.tooltips.get(u)
     if tip:
         tip = tip.replace("[", "\\[").replace("]", "\\]")
         out += ["*" + tip + ("" if tip[-1] in ".!?" else ".") + "*", ""]
@@ -949,13 +969,9 @@ def main() -> None:
     unlooted = sorted(u for u in d.items if u not in looted)
     topics = sorted(u for u in d.items if not d.pages[u]["file"])
     dups = sorted(d.pages[u]["file"] + ".md" for u in d.items if d.pages[u]["dup"] and d.pages[u]["file"])
-    prefixes = Counter(u[:9] for u in d.items)
-    shared = sorted(u for u in d.items if prefixes[u[:9]] > 1)
     print("%d item types, %d names link to topic pages: %s" % (len(d.items), len(topics), ", ".join(topics)))
     print("%d items in no loot table: %s" % (len(unlooted), ", ".join(unlooted)))
     print("%d pages of items sharing a name: %s" % (len(dups), ", ".join(dups)))
-    if shared:
-        print("unames sharing a tooltip key (first nine characters):", ", ".join(shared))
     untranslated = sorted(s for s in wiki_lang.used_texts() if s not in wiki_lang.TEXTS["pt"])
     if untranslated:
         print("tools/wiki_lang.py lacks the Portuguese of:", " | ".join(untranslated))

@@ -264,7 +264,7 @@ return function(ctx)
                     teleportToPlayer(p, target, withVehicle)
                 end
                 ctx.say(p, " >  You have teleported to %s", getPlayerName(target))
-                ctx.sayLang(target, "TELEPORTEDT", getPlayerName(p))
+                ctx.sayLang(target, "staff.duty.teleportedToYou", getPlayerName(p))
                 ctx.log(p, "goto", getPlayerName(target), ctx.accountId(target))
             end)
         end,
@@ -300,7 +300,7 @@ return function(ctx)
                     teleportToPlayer(target, p, withVehicle, true)
                 end
                 ctx.say(p, " >  You have teleported %s", getPlayerName(target))
-                ctx.sayLang(target, "TELEPORTEDY", getPlayerName(p))
+                ctx.sayLang(target, "staff.duty.teleportedYou", getPlayerName(p))
                 ctx.log(p, "get", getPlayerName(target), ctx.accountId(target))
             end)
         end,

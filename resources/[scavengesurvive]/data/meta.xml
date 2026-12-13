@@ -9,31 +9,19 @@
     <file src="generated/item_types.lua"/>
     <file src="generated/loot_tables.lua"/>
     <file src="generated/vehicle_types.lua"/>
-    <file src="generated/lang_en.lua"/>
-    <file src="generated/lang_es.lua"/>
-    <file src="generated/lang_fr.lua"/>
-    <file src="generated/lang_pt.lua"/>
-    <file src="generated/lang_ptbr.lua"/>
-    <file src="generated/lang_ru.lua"/>
-    <file src="generated/lang_ro.lua"/>
-    <file src="generated/lang_id.lua"/>
-    <file src="generated/lang_bhs.lua"/>
-    <file src="generated/lang_cs.lua"/>
-    <file src="generated/lang_lv.lua"/>
-    <file src="generated/lang_ary.lua"/>
-    <file src="generated/lang_sr.lua"/>
-    <file src="generated/strings_es.lua"/>
-    <file src="generated/strings_fr.lua"/>
-    <file src="generated/strings_pt.lua"/>
-    <file src="generated/strings_ptbr.lua"/>
-    <file src="generated/strings_ru.lua"/>
-    <file src="generated/strings_cs.lua"/>
-    <file src="generated/strings_lv.lua"/>
-    <file src="generated/strings_ary.lua"/>
-    <file src="generated/strings_sr.lua"/>
-    <file src="generated/strings_ro.lua"/>
-    <file src="generated/strings_id.lua"/>
-    <file src="generated/strings_bhs.lua"/>
+    <file src="lang/en.json"/>
+    <file src="lang/es.json"/>
+    <file src="lang/fr.json"/>
+    <file src="lang/pt.json"/>
+    <file src="lang/ptbr.json"/>
+    <file src="lang/ru.json"/>
+    <file src="lang/ro.json"/>
+    <file src="lang/id.json"/>
+    <file src="lang/bhs.json"/>
+    <file src="lang/cs.json"/>
+    <file src="lang/lv.json"/>
+    <file src="lang/ary.json"/>
+    <file src="lang/sr.json"/>
     <export function="itemType" type="shared"/>
     <export function="itemTypes" type="shared"/>
     <export function="lootTable" type="shared"/>
@@ -45,7 +33,7 @@
     <export function="vehicleTypes" type="shared"/>
     <export function="vehicleTypeByModel" type="shared"/>
     <export function="t" type="shared"/>
-    <export function="translate" type="shared"/>
+    <export function="has" type="shared"/>
     <export function="itemName" type="shared"/>
     <export function="languages" type="shared"/>
     <export function="languageName" type="shared"/>

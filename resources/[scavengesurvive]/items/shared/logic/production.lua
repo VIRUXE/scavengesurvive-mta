@@ -2,19 +2,18 @@
 -- The production catalog of the recipe browser: what machines, cooking and gathering make, derived from the
 -- gameplay rules. Read on the client (the /recipes window, exports.items:getProductionRecipes) and on the server
 -- (the Discord copy of the window, crafting's recipe export), so it takes everything as arguments:
--- build({ tr = English text -> text in the reader's language, unames = exports.data:itemTypes() (the unames in
---         order), itemType = uname -> exports.data:itemType(uname),
+-- build({ tr = key -> text in the reader's language, format = (key, ...) -> that text string.format'ed (lang.format),
+--         unames = exports.data:itemTypes() (the unames in order), itemType = uname -> exports.data:itemType(uname),
 --         machines, cooking, gardening, small, fishing = the logic modules })
 
 local function build(ctx)
-    local tr = ctx.tr
-    -- tr's template formatted, the English one when the translation does not take the arguments (as lang.format)
-    local function L(template, ...)
+    local tr, format = ctx.tr, ctx.format
+    -- a key's text, formatted with the arguments when there are any
+    local function L(key, ...)
         if select("#", ...) == 0 then
-            return tr(template)
+            return tr(key)
         end
-        local ok, out = pcall(string.format, tr(template), ...)
-        return ok and out or string.format(template, ...)
+        return format(key, ...)
     end
     local machines, cooking, gardening, small, fishing =
         ctx.machines, ctx.cooking, ctx.gardening, ctx.small, ctx.fishing
@@ -39,7 +38,7 @@ local function build(ctx)
             machines.RESULTS.scrap,
             { ingredient(uname) },
             "ScrapMachine",
-            L("Scrap value: %s. Batch output capped at %s items.", value, machines.MAX_ITEMS - 1)
+            L("items.recipe.scrapValue", value, machines.MAX_ITEMS - 1)
         )
     end
     add(
@@ -48,22 +47,11 @@ local function build(ctx)
         "RefinedMetal",
         { ingredient("ScrapMetal") },
         "RefineMachine",
-        L("Each Scrap Metal produces one Refined Metal.")
+        L("items.recipe.scrapMetal")
     )
-    add(
-        "purify",
-        "machines",
-        "Bottle",
-        { ingredient("Bottle") },
-        "WaterMachine",
-        L("Requires a bottle of sea water; produces purified water with the same volume.")
-    )
-    local machineHelp = L(
-        "Load the machine, refuel with Petrol, then select Start. Uses %s fuel per input item; takes %s seconds per input plus up to %s seconds.",
-        machines.FUEL_PER_ITEM,
-        machines.COOK_S_PER_ITEM,
-        machines.COOK_JITTER_S
-    )
+    add("purify", "machines", "Bottle", { ingredient("Bottle") }, "WaterMachine", L("items.recipe.seaWater"))
+    local machineHelp =
+        L("items.recipe.machinePetrol", machines.FUEL_PER_ITEM, machines.COOK_S_PER_ITEM, machines.COOK_JITTER_S)
     for _, r in ipairs(out) do
         r.instructions = r.instructions .. "\n\n" .. machineHelp
     end
@@ -71,17 +59,11 @@ local function build(ctx)
         if cooking.canCook(ctx.itemType(uname)) then
             for _, cooker in ipairs({ "Campfire", "Barbecue" }) do
                 local text = L(
-                    "Place uncooked food on the lit cooker. Produces cooked food in %s seconds.",
+                    "items.recipe.cooker",
                     tostring(cooker == "Campfire" and cooking.CAMPFIRE_COOK_S or cooking.BBQ_COOK_S)
                 )
                 if cooker == "Barbecue" then
-                    text = text
-                        .. "\n"
-                        .. L(
-                            "Two grill spots. Refuel with %s L Petrol for %s cooks.",
-                            cooking.PETROL_PER_FILL,
-                            cooking.FUEL_PER_FILL
-                        )
+                    text = text .. "\n" .. L("items.recipe.grill", cooking.PETROL_PER_FILL, cooking.FUEL_PER_FILL)
                 end
                 add("cook:" .. cooker .. ":" .. uname, "cooking", uname, { ingredient(uname) }, cooker, text)
             end
@@ -95,11 +77,7 @@ local function build(ctx)
                 seed.crop,
                 { ingredient(gardening.BAG), ingredient(gardening.POT, 1, true) },
                 "Knife",
-                L(
-                    "Use seeds of this crop in a Plant Pot, water it, and harvest the mature plant with a Knife. Growth: %s steps of %s seconds.",
-                    seed.grows,
-                    gardening.GROW_MS / 1000
-                )
+                L("items.recipe.plant", seed.grows, gardening.GROW_MS / 1000)
             )
         end
     end
@@ -109,7 +87,7 @@ local function build(ctx)
         small.MOLOTOV_TO,
         { ingredient(small.MOLOTOV_FROM) },
         "GasCan",
-        L("Use a Petrol Can on the empty Molotov; consumes %s L Petrol.", small.MOLOTOV_LITRES)
+        L("items.recipe.molotov", small.MOLOTOV_LITRES)
     )
     add(
         "fishing",
@@ -117,31 +95,11 @@ local function build(ctx)
         fishing.CATCH,
         {},
         fishing.ROD,
-        L(
-            "Cast into water. Wait %s–%s seconds before skill modifiers, then reel in. A catch is not guaranteed.",
-            fishing.MIN_WAIT_MS / 1000,
-            fishing.MAX_WAIT_MS / 1000
-        )
+        L("items.recipe.fishing", fishing.MIN_WAIT_MS / 1000, fishing.MAX_WAIT_MS / 1000)
     )
     -- world/shared/logic/trees.lua: a held Chainsaw fells GTA's trees, a felled one grows back after RESPAWN_S
-    add(
-        "fell:tree",
-        "gathering",
-        "WoodLog",
-        {},
-        "Chainsaw",
-        L(
-            "Hold [F] next to a tree with a fuelled Chainsaw until it falls; the Wood Logs land around the trunk. Fuel the Chainsaw at a Petrol Can on the ground. A felled tree grows back after three weeks."
-        )
-    )
-    add(
-        "harvest:meat",
-        "gathering",
-        "Meat",
-        {},
-        "Knife",
-        L("Use a Knife on a Torso for 3 seconds to harvest raw meat. Each torso can be harvested once within a day.")
-    )
+    add("fell:tree", "gathering", "WoodLog", {}, "Chainsaw", L("items.recipe.chainsaw"))
+    add("harvest:meat", "gathering", "Meat", {}, "Knife", L("items.recipe.knifeMeat"))
     table.sort(out, function(a, b)
         return a.name < b.name
     end)

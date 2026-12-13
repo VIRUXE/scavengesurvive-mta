@@ -23,15 +23,16 @@ return function(ctx)
     local QUIET_MS = 1500 -- an inventory answering a take or a use asked just before the page closed does not open it
     local QUEUE_MAX = 8
     local GROUND_PROBE = 2.0 -- metres below the player's centre the ground under their feet is looked for
+    -- the page's own texts, by the keys it asks for them with (web/src/bridge/protocol.ts UI_TEXTS, the same list)
     -- lang:begin
-    local UI_TEXTS = {
-        "{free} free of {room}",
-        "Needs {size}, only {free} free",
-        "{title} is full",
-        "Nothing can be put in here",
-        "Nothing here",
-        "Drag to move. Double click for the first action. Right click for all of them.",
-        "Close",
+    local UI_KEYS = {
+        "items.box.freeOfRoom",
+        "items.box.needsSpace",
+        "items.box.full",
+        "items.box.noDrop",
+        "items.box.empty",
+        "items.box.dragHint",
+        "common.help.close",
     }
     -- lang:end
     local GEAR_SLOTS = { "hat", "mask", "eyes", "armour", "holster", "bag" }
@@ -147,7 +148,7 @@ return function(ctx)
     -- View model ----------------------------------------------------------------------------------------------------
 
     local function sideTitle(p)
-        return p.capacity and p.capacity.trunk and p.capacity.trunk.uname or lang.text("Trunk")
+        return p.capacity and p.capacity.trunk and p.capacity.trunk.uname or lang.text("common.part.trunk")
     end
 
     -- every item its own action tables: toJSON writes a table met a second time in one message as "^T^n"
@@ -188,13 +189,13 @@ return function(ctx)
     local function moveActionsFor(p, which)
         local acts = {}
         if which ~= "inventory" then
-            acts[#acts + 1] = { id = "move:inventory", label = lang.text("Move to Pockets") }
+            acts[#acts + 1] = { id = "move:inventory", label = lang.text("items.inventory.moveToPockets") }
         end
         if which ~= "bag" and p.bag then
-            acts[#acts + 1] = { id = "move:bag", label = lang.format("Move to %s", api.bagName(p)) }
+            acts[#acts + 1] = { id = "move:bag", label = lang.format("items.inventory.moveTo", api.bagName(p)) }
         end
         if which ~= "trunk" and p.trunk and not p.takeOnly then
-            acts[#acts + 1] = { id = "move:trunk", label = lang.format("Move to %s", sideTitle(p)) }
+            acts[#acts + 1] = { id = "move:trunk", label = lang.format("items.inventory.moveTo", sideTitle(p)) }
         end
         return acts
     end
@@ -222,18 +223,20 @@ return function(ctx)
         local box = { id = "hand", kind = "hand", title = lang.text(api.slotNames.held), items = {} }
         local held = p.held
         if held then
-            local acts = { { id = "put_away", label = lang.text("Put it away") } }
-            acts[#acts + 1] = { id = "put_held:inventory", label = lang.text("Store in Pockets") }
+            local acts = { { id = "put_away", label = lang.text("items.menu.putAway") } }
+            acts[#acts + 1] = { id = "put_held:inventory", label = lang.text("items.inventory.storeInPockets") }
             if p.bag then
-                acts[#acts + 1] = { id = "put_held:bag", label = lang.format("Store in %s", api.bagName(p)) }
+                acts[#acts + 1] =
+                    { id = "put_held:bag", label = lang.format("items.inventory.storeIn", api.bagName(p)) }
             end
             if p.trunk and not p.takeOnly then
-                acts[#acts + 1] = { id = "put_held:trunk", label = lang.format("Store in %s", sideTitle(p)) }
+                acts[#acts + 1] =
+                    { id = "put_held:trunk", label = lang.format("items.inventory.storeIn", sideTitle(p)) }
             end
             if wearable(held.uname) then
-                acts[#acts + 1] = { id = "wear", label = lang.text("Wear") }
+                acts[#acts + 1] = { id = "wear", label = lang.text("common.action.wear") }
             end
-            acts[#acts + 1] = { id = "drop", label = lang.text("Drop") }
+            acts[#acts + 1] = { id = "drop", label = lang.text("common.inventory.drop") }
             local entry = { box = "hand", boxId = "hand", id = tonumber(held.id), uname = held.uname, it = held }
             box.items[1] = remember(entry, itemView("hand", held, acts))
         end
@@ -262,7 +265,7 @@ return function(ctx)
                 if slot == "armour" and type(it.data) == "table" and it.data.ap then
                     detail = tostring(it.data.ap)
                 end
-                local acts = { { id = "take_off", label = lang.text("Take off") } }
+                local acts = { { id = "take_off", label = lang.text("items.menu.takeOff") } }
                 local entry = {
                     box = "gear",
                     boxId = boxId,
@@ -288,18 +291,18 @@ return function(ctx)
 
     -- what lies within reach: a container or a machine opens first (a tap of the interact key), then the lift
     local function groundBox(rows)
-        local box = { id = "ground", kind = "ground", title = lang.text("Ground"), items = {} }
+        local box = { id = "ground", kind = "ground", title = lang.text("items.box.ground"), items = {} }
         box.surface = groundSurface
         for _, g in ipairs(rows) do
             local it = { id = g.id, uname = g.uname, hp = g.hp, data = g.data }
             local acts = {}
             if g.kind == "machine" then
-                acts[1] = { id = "open", label = lang.text("Access machine") }
+                acts[1] = { id = "open", label = lang.text("common.action.accessMachine") }
             elseif g.kind ~= "item" then
-                acts[1] = { id = "open", label = lang.text("Open") }
+                acts[1] = { id = "open", label = lang.text("hud.action.open") }
             end
             if g.carry or g.kind == "item" then
-                acts[#acts + 1] = { id = "pickup", label = lang.text("Pick up") }
+                acts[#acts + 1] = { id = "pickup", label = lang.text("common.action.pickUp") }
             end
             local entry = {
                 box = "ground",
@@ -329,17 +332,22 @@ return function(ctx)
             parts[i] = { id = PART_IDS[i], label = lang.text(pt.name), wounds = pt.count }
         end
         local bleed = stats.bleed or 0
-        local bleedLabel, bleedText = split(lang.format("Bleed: %.2f", bleed))
+        local bleedLabel, bleedText = split(lang.format("items.inventory.bleed", bleed))
         local meters = {}
         local function meter(id, text, value, tone)
             local label, shown = split(text)
             meters[#meters + 1] = { id = id, label = label, text = shown, value = value, tone = tone }
         end
         local food, thirst = stats.food or 100, stats.thirst or 100
-        meter("food", lang.format("Hunger: %d%%", math.floor(food)), food, api.needTone(food))
-        meter("water", lang.format("Thirst: %d%%", math.floor(thirst)), thirst, api.needTone(thirst))
+        meter("food", lang.format("items.inventory.hunger", math.floor(food)), food, api.needTone(food))
+        meter("water", lang.format("items.inventory.thirst", math.floor(thirst)), thirst, api.needTone(thirst))
         local ko = api.koChance(stats)
-        meter("ko", lang.format("%.1f%% Unconscious", ko), ko, ko >= 50 and "bad" or (ko > 10 and "warn" or "ok"))
+        meter(
+            "ko",
+            lang.format("items.inventory.unconscious", ko),
+            ko,
+            ko >= 50 and "bad" or (ko > 10 and "warn" or "ok")
+        )
         local tags = {}
         for _, row in ipairs(api.statusRows(stats)) do
             tags[#tags + 1] = { label = row[1], tone = row[3] }
@@ -354,8 +362,8 @@ return function(ctx)
 
     local function texts()
         local out = {}
-        for _, english in ipairs(UI_TEXTS) do
-            out[english] = lang.text(english)
+        for _, key in ipairs(UI_KEYS) do
+            out[key] = lang.text(key)
         end
         return out
     end
@@ -365,7 +373,7 @@ return function(ctx)
         index = {}
         local cap = p.capacity or {}
         local boxes = { handBox(p) }
-        boxes[#boxes + 1] = storeBox(p, "pockets", lang.text("Pockets"), p.inventory, cap.inv, "inventory")
+        boxes[#boxes + 1] = storeBox(p, "pockets", lang.text("common.box.pockets"), p.inventory, cap.inv, "inventory")
         if p.bag then
             local bag = storeBox(p, "bag", api.bagName(p), p.bag, cap.bag, "bag")
             bag.surface = surfaces.bagLining(cap.bag and cap.bag.uname)
@@ -491,11 +499,11 @@ return function(ctx)
         if reason == "HANDS_FULL" or reason == "TAKE_ONLY" or reason == "NOT_IN_CONTAINER" then
             return (api.toastText(reason))
         elseif reason == "HAND_EMPTY" then
-            return lang.text("Your hand must be empty for that")
+            return lang.text("items.inventory.handNotEmpty")
         elseif reason == "NOT_WORN_THERE" then
-            return lang.text("It is not worn there")
+            return lang.text("items.inventory.notWornThere")
         elseif reason == "CANNOT_LIFT" then
-            return lang.text("That cannot be picked up")
+            return lang.text("items.inventory.cannotPickUp")
         end
         return nil -- "SAME": nothing to do, the page is shown what is
     end
@@ -634,7 +642,7 @@ return function(ctx)
             -- a box, a fixed box or a machine opens through the interaction, which with something in hand would
             -- use that on it instead (a bag opens by its own request, whatever the hand holds)
             if heldNow then
-                return refuse(key, lang.text("Your hand must be empty for that"))
+                return refuse(key, lang.text("items.inventory.handNotEmpty"))
             end
             local selection = { candidates = { e.id }, blocked = false, deconstruct = false, door = false }
             return enqueue(key, once(ev("itemPickupRequested", selection, e.id)))

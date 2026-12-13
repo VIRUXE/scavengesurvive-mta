@@ -10,7 +10,7 @@ return function(ctx)
     local bayMenu = nil -- { vehicle, entries = { { id, label } }, index }
     local bayKey = nil
     -- lang:begin
-    local BAY_FOOTER = "Wheel: select    Click: confirm    Escape: close"
+    local BAY_FOOTER = "hud.bay.footerHelp"
     -- lang:end
 
     local function closeBayMenu()
@@ -787,7 +787,7 @@ return function(ctx)
             end
             local key = string.lower(getKeyBoundToCommand("interact") or "f")
             local startTick = getTickCount()
-            exports.ui:progressStart(lang.text("Casting"), MAX_CAST_MS)
+            exports.ui:progressStart(lang.text("hud.progress.casting"), MAX_CAST_MS)
             interactHoldTimer = setTimer(function()
                 local heldMs = getTickCount() - startTick
                 if not isKeyHeld(key, "interact") or heldMs >= MAX_CAST_MS then

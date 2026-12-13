@@ -28,6 +28,12 @@ local fishing = loadFile("shared/logic/fishing.lua")
 local gardening = loadFile("shared/logic/gardening.lua")
 local machines = loadFile("shared/logic/machines.lua")
 local furniture = loadFile("shared/logic/furniture.lua")
+-- the logic modules' label words take a key; on the server, without a reader, they read in English
+for _, m in ipairs({ ammo, clothes, cooking, liquids, small, gardening, machines }) do
+    m.tr = function(key)
+        return exports.data:t("en", key)
+    end
+end
 
 -- export: whether a ped model is a woman (staff picks the duty skin from it)
 function isFemaleSkin(skin)
@@ -593,10 +599,10 @@ addEventHandler("characterItemsDropped", root, function()
     exports.ui:hideTip(source)
 end)
 
--- Help tips (upstream ui/tool-tip.pwn): an item picked up shows its "<first 9 letters of the uname>_T" text for
--- 20 s with upstream's English footer; dropping one hides it. Types without a text show nothing.
+-- Help tips (upstream ui/tool-tip.pwn): an item picked up shows its tooltip (item.<uname>.tip, lang.itemTip) for
+-- 20 s with upstream's footer; dropping one hides it. Types without a text show nothing.
 -- lang:begin
-local TIP_FOOTER = "Type /tooltips to toggle these messages"
+local TIP_FOOTER = "common.tips.tooltipsFooter"
 -- lang:end
 
 addEventHandler("itemMoved", root, function(_, from, to)
@@ -610,9 +616,8 @@ addEventHandler("itemMoved", root, function(_, from, to)
             end
             triggerClientEvent(source, "toastShown", source, string.format("BATTERY_LEVEL:%d", level))
         end
-        local key = item.uname:sub(1, 9) .. "_T"
-        local text = exports.data:t(exports.auth:getLanguage(source), key)
-        if text ~= key then
+        local text = lang.itemTip(item.uname, source)
+        if text then
             exports.ui:showTip(source, text, lang.textFor(source, TIP_FOOTER), 20000)
         end
     elseif from == "held" and (to == "world" or to == "parachute") then
@@ -1108,8 +1113,11 @@ end
 local production = loadFile("shared/logic/production.lua")
 function getProductionRecipesIn(code)
     return production.build({
-        tr = function(english)
-            return exports.data:translate(code, english)
+        tr = function(key)
+            return exports.data:t(code, key)
+        end,
+        format = function(key, ...)
+            return exports.data:t(code, key, ...)
         end,
         unames = exports.data:itemTypes(),
         itemType = itemType,

@@ -135,11 +135,11 @@ return function(ctx)
         -- a report without steps: say once why they matter, then send it anyway
         if logic.wantsSteps(form.category, form.steps) and not win.nudged then
             win.nudged = true
-            guiSetText(win.submit, L("Send anyway"))
-            return nudge(L("Reports with steps get fixed first. Add them if you can, or send it as it is."))
+            guiSetText(win.submit, L("staff.bugs.sendAnyway"))
+            return nudge(L("staff.bugs.stepsFirstNudge"))
         end
         guiSetEnabled(win.submit, false)
-        nudge(L("Sending..."))
+        nudge(L("staff.bugs.sending"))
         triggerServerEvent("bugReportSubmitted", localPlayer, form, clientStats())
     end
 
@@ -156,24 +156,24 @@ return function(ctx)
         end
 
         -- the guide: shown before the first report, and behind the "?" button afterwards
-        local title = g(label(L("How to write a report we can fix"), 20, 24, pw - 40, 24, tab, 255, 225, 120))
+        local title = g(label(L("staff.bugs.howToTitle"), 20, 24, pw - 40, 24, tab, 255, 225, 120))
         guiSetFont(title, "default-bold-small")
         local lines = {
-            L("Report it where it happens. Your position, your vehicle and the item in your hands are sent with it."),
-            L("One bug per report."),
-            L("Say what you did, step by step, so we can make it happen again."),
-            L("Write in your own language. We translate it."),
-            L("A screenshot of your screen is taken when you type /bug. You choose whether to attach it."),
-            L("Cheaters go to /report. Ban appeals and ideas go to our Discord, not here."),
+            L("staff.bugs.tipWhere"),
+            L("staff.bugs.tipOne"),
+            L("staff.bugs.tipSteps"),
+            L("staff.bugs.tipLanguage"),
+            L("staff.bugs.tipScreenshot"),
+            L("staff.bugs.tipOtherPlaces"),
         }
         for i, text in ipairs(lines) do
             g(label(i .. ".  " .. text, 30, 28 + i * 44, pw - 60, 40, tab, nil, nil, nil, true))
         end
-        g(button(L("Write a report"), pw / 2 - 90, 28 + (#lines + 1) * 44, 180, tab, function()
+        g(button(L("staff.bugs.writeReport"), pw / 2 - 90, 28 + (#lines + 1) * 44, 180, tab, function()
             showGuide(false)
         end))
 
-        f(label(L("What kind of bug is it?"), 10, 8, 300, 18, tab))
+        f(label(L("staff.bugs.kindLabel"), 10, 8, 300, 18, tab))
         local rw = math.floor((pw - 20) / 4)
         for i, name in ipairs(logic.CATEGORIES) do
             local col, row = (i - 1) % 4, math.floor((i - 1) / 4)
@@ -196,32 +196,29 @@ return function(ctx)
         guiRadioButtonSetSelected(win.radios.other, true)
         win.hint = f(label(L(logic.CATEGORY_HINT.other), 10, 76, pw - 20, 34, tab, 255, 225, 120, true))
 
-        f(label(L("What happened?"), 10, 114, 300, 18, tab))
+        f(label(L("staff.bugs.whatHappened"), 10, 114, 300, 18, tab))
         win.counter = f(label("", pw - 110, 114, 100, 18, tab, 160, 160, 160))
         guiLabelSetHorizontalAlign(win.counter, "right")
         win.text = f(memo(10, 132, pw - 20, 110, tab))
         addEventHandler("onClientGUIChanged", win.text, count, false)
 
-        f(label(L("What did you expect to happen? (optional)"), 10, 248, pw - 20, 18, tab))
+        f(label(L("staff.bugs.expectLabel"), 10, 248, pw - 20, 18, tab))
         win.expected = f(guiCreateEdit(10, 266, pw - 20, 24, "", false, tab))
         guiEditSetMaxLength(win.expected, LIMITS.EXPECTED_MAX)
 
-        f(label(L("How can we make it happen again? Step by step."), 10, 296, pw - 20, 18, tab))
+        f(label(L("staff.bugs.stepsLabel"), 10, 296, pw - 20, 18, tab))
         win.steps = f(memo(10, 314, pw - 20, 80, tab))
 
-        local attachText = L("Attach the screenshot taken when you typed /bug")
+        local attachText = L("staff.bugs.attachShot")
         win.attach = f(guiCreateCheckBox(10, 400, pw - 20, 20, attachText, true, false, tab))
-        local sent = L(
-            "Sent with your report: where you are, your vehicle, the item in your hands, ping, FPS and recent"
-                .. " script errors."
-        )
+        local sent = L("staff.bugs.sentWithNote")
         f(label(sent, 10, 422, pw - 20, 32, tab, 160, 160, 160, true))
 
         win.nudge = f(label("", 10, 458, pw - 230, 34, tab, 255, 170, 90, true))
         f(button("?", pw - 210, 460, 28, tab, function()
             showGuide(true)
         end))
-        win.submit = f(button(L("Send report"), pw - 170, 460, 160, tab, submit))
+        win.submit = f(button(L("staff.bugs.sendReport"), pw - 170, 460, 160, tab, submit))
         count()
     end
 
@@ -240,7 +237,14 @@ return function(ctx)
             local unread = r.unread == 1
             guiGridListSetItemText(grid, row, 1, (unread and "* " or "") .. r.id, false, false)
             guiGridListSetItemData(grid, row, 1, r.id)
-            guiGridListSetItemText(grid, row, 2, L(logic.STATUS_LABEL[r.status] or "New"), false, false)
+            guiGridListSetItemText(
+                grid,
+                row,
+                2,
+                L(logic.STATUS_LABEL[r.status] or logic.STATUS_LABEL.new),
+                false,
+                false
+            )
             guiGridListSetItemText(grid, row, 3, tostring(r.summary or ""), false, false)
             if unread then
                 for col = 1, 3 do
@@ -252,7 +256,7 @@ return function(ctx)
             end
         end
         if #rows == 0 then
-            guiSetText(win.mineText, L("You have not reported anything yet."))
+            guiSetText(win.mineText, L("staff.bugs.noReports"))
         end
     end
 
@@ -264,7 +268,7 @@ return function(ctx)
             text = text .. "\n\n" .. talk
         end
         if d.mine and d.closed then
-            text = text .. "\n\n" .. L("This report is closed. A reply from you opens it again.")
+            text = text .. "\n\n" .. L("staff.bugs.closedNote")
         end
         guiSetText(win.mineText, text)
         guiSetEnabled(win.mineReply, d.mine == true)
@@ -283,8 +287,8 @@ return function(ctx)
         win.mineGrid = guiCreateGridList(10, 10, 330, th - 20, false, tab)
         guiGridListSetSortingEnabled(win.mineGrid, false)
         guiGridListAddColumn(win.mineGrid, "#", 0.14)
-        guiGridListAddColumn(win.mineGrid, L("Status"), 0.3)
-        guiGridListAddColumn(win.mineGrid, L("Report"), 0.5)
+        guiGridListAddColumn(win.mineGrid, L("common.list.status"), 0.3)
+        guiGridListAddColumn(win.mineGrid, L("staff.bugs.colReport"), 0.5)
         addEventHandler("onClientGUIClick", win.mineGrid, function()
             local id = win and selectedId(win.mineGrid)
             if id then
@@ -295,7 +299,7 @@ return function(ctx)
         win.mineReply = guiCreateEdit(350, th - 38, pw - 480, 26, "", false, tab)
         guiEditSetMaxLength(win.mineReply, LIMITS.MESSAGE_MAX)
         addEventHandler("onClientGUIAccepted", win.mineReply, sendMine, false)
-        win.mineSend = button(L("Reply"), pw - 120, th - 38, 110, tab, sendMine)
+        win.mineSend = button(L("staff.bugs.reply"), pw - 120, th - 38, 110, tab, sendMine)
         guiSetEnabled(win.mineReply, false)
         guiSetEnabled(win.mineSend, false)
     end
@@ -311,8 +315,22 @@ return function(ctx)
             win.known[r.id] = r
             guiGridListSetItemText(grid, row, 1, tostring(r.title or ""), false, false)
             guiGridListSetItemData(grid, row, 1, r.id)
-            guiGridListSetItemText(grid, row, 2, L(logic.CATEGORY_LABEL[r.category] or "Something else"), false, false)
-            guiGridListSetItemText(grid, row, 3, L(logic.STATUS_LABEL[r.status] or "New"), false, false)
+            guiGridListSetItemText(
+                grid,
+                row,
+                2,
+                L(logic.CATEGORY_LABEL[r.category] or logic.CATEGORY_LABEL.other),
+                false,
+                false
+            )
+            guiGridListSetItemText(
+                grid,
+                row,
+                3,
+                L(logic.STATUS_LABEL[r.status] or logic.STATUS_LABEL.new),
+                false,
+                false
+            )
             guiGridListSetItemText(grid, row, 4, tostring(r.affected or 1), false, true)
             if logic.CLOSED[r.status] then
                 for col = 1, 4 do
@@ -326,15 +344,15 @@ return function(ctx)
     local function buildKnown(tab, pw, th)
         win.knownGrid = guiCreateGridList(10, 10, pw - 20, th - 62, false, tab)
         guiGridListSetSortingEnabled(win.knownGrid, false)
-        guiGridListAddColumn(win.knownGrid, L("Issue"), 0.58)
-        guiGridListAddColumn(win.knownGrid, L("Kind"), 0.14)
-        guiGridListAddColumn(win.knownGrid, L("Status"), 0.16)
-        guiGridListAddColumn(win.knownGrid, L("Players"), 0.08)
+        guiGridListAddColumn(win.knownGrid, L("staff.bugs.colIssue"), 0.58)
+        guiGridListAddColumn(win.knownGrid, L("staff.bugs.colKind"), 0.14)
+        guiGridListAddColumn(win.knownGrid, L("common.list.status"), 0.16)
+        guiGridListAddColumn(win.knownGrid, L("staff.bugs.colPlayers"), 0.08)
         addEventHandler("onClientGUIClick", win.knownGrid, function()
             local r = win and win.known and win.known[selectedId(win.knownGrid) or 0]
             guiSetEnabled(win.knownJoin, r ~= nil and r.joined ~= 1 and not logic.CLOSED[r.status])
         end, false)
-        win.knownJoin = button(L("This happens to me too"), 10, th - 42, 220, tab, function()
+        win.knownJoin = button(L("staff.bugs.happensToMe"), 10, th - 42, 220, tab, function()
             local id = selectedId(win.knownGrid)
             if id then
                 guiSetEnabled(win.knownJoin, false)
@@ -342,7 +360,7 @@ return function(ctx)
             end
         end)
         guiSetEnabled(win.knownJoin, false)
-        local hint = L("Already listed here? Do not report it again: go where it happens to you and press the button.")
+        local hint = L("staff.bugs.alreadyListed")
         label(hint, 240, th - 44, pw - 250, 32, tab, 160, 160, 160, true)
     end
 
@@ -373,8 +391,8 @@ return function(ctx)
                     .. (r.assignee_name and "A" or "")
                 guiGridListSetItemText(grid, row, 1, tostring(r.id), false, true)
                 guiGridListSetItemData(grid, row, 1, r.id)
-                guiGridListSetItemText(grid, row, 2, logic.STATUS_LABEL[r.status] or r.status, false, false)
-                guiGridListSetItemText(grid, row, 3, logic.CATEGORY_LABEL[r.category] or r.category, false, false)
+                guiGridListSetItemText(grid, row, 2, logic.statusEn(r.status), false, false)
+                guiGridListSetItemText(grid, row, 3, logic.categoryEn(r.category), false, false)
                 guiGridListSetItemText(grid, row, 4, tostring(r.name), false, false)
                 guiGridListSetItemText(grid, row, 5, logic.age(r.age), false, false)
                 guiGridListSetItemText(grid, row, 6, tostring(r.affected or 1), false, true)
@@ -437,7 +455,7 @@ return function(ctx)
         addEventHandler("onClientGUIComboBoxAccepted", win.triStatusFilter, requestTriage, false)
         local kinds = { "All kinds" }
         for _, name in ipairs(logic.CATEGORIES) do
-            kinds[#kinds + 1] = logic.CATEGORY_LABEL[name]
+            kinds[#kinds + 1] = logic.categoryEn(name)
         end
         win.triCategoryFilter = combo(116, 8, 140, kinds, tab)
         addEventHandler("onClientGUIComboBoxAccepted", win.triCategoryFilter, fillTriage, false)
@@ -496,7 +514,7 @@ return function(ctx)
 
         local labels = {}
         for i, name in ipairs(logic.STATUSES) do
-            labels[i] = logic.STATUS_LABEL[name]
+            labels[i] = logic.statusEn(name)
         end
         win.triStatus = combo(x, y + 60, 170, labels, tab)
         label("of #", x + 176, y + 64, 30, 18, tab)
@@ -591,12 +609,12 @@ return function(ctx)
         local w, h = math.min(staff and 1100 or 800, sw - 20), math.min(staff and 660 or 590, sh - 20)
         local pw, th = w - 40, h - 96
         win = {}
-        win.window = guiCreateWindow((sw - w) / 2, (sh - h) / 2, w, h, L("Bug reports"), false)
+        win.window = guiCreateWindow((sw - w) / 2, (sh - h) / 2, w, h, L("staff.bugs.windowTitle"), false)
         guiWindowSetSizable(win.window, false)
         win.tabs = guiCreateTabPanel(10, 25, w - 20, h - 65, false, win.window)
-        win.tabReport = guiCreateTab(L("Report a bug"), win.tabs)
-        win.tabMine = guiCreateTab(L("My reports"), win.tabs)
-        win.tabKnown = guiCreateTab(L("Known issues"), win.tabs)
+        win.tabReport = guiCreateTab(L("staff.bugs.tabReport"), win.tabs)
+        win.tabMine = guiCreateTab(L("staff.bugs.tabMine"), win.tabs)
+        win.tabKnown = guiCreateTab(L("staff.bugs.tabKnown"), win.tabs)
         buildReport(win.tabReport, pw)
         buildMine(win.tabMine, pw, th)
         buildKnown(win.tabKnown, pw, th)
@@ -605,7 +623,7 @@ return function(ctx)
             buildTriage(win.tabTriage, pw, th)
         end
         win.status = label("", 14, h - 32, w - 140, 20, win.window, 200, 255, 200)
-        local closeButton = guiCreateButton(w - 110, h - 36, 100, 26, L("Close"), false, win.window)
+        local closeButton = guiCreateButton(w - 110, h - 36, 100, 26, L("common.help.close"), false, win.window)
         addEventHandler("onClientGUIClick", closeButton, function(mouse)
             if mouse == "left" then
                 close()
@@ -642,7 +660,7 @@ return function(ctx)
         end
         win.nudged = nil
         nudge("")
-        guiSetText(win.submit, L("Send report"))
+        guiSetText(win.submit, L("staff.bugs.sendReport"))
         guiSetText(win.text, "")
         guiSetText(win.expected, "")
         guiSetText(win.steps, "")

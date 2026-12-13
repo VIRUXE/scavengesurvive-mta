@@ -49,7 +49,7 @@ return function(ctx)
         end
         ctx.updateHeldData(player, { seeds = nextSeeds })
         writePot(row, nextPot)
-        toast(player, "POTADDSEEDS")
+        toast(player, "items.plant.seedsAdded")
         return true
     end
 
@@ -62,7 +62,7 @@ return function(ctx)
         end
         ctx.updateHeldData(player, nextData)
         writePot(row, nextPot)
-        toast(player, "POTADDWATER")
+        toast(player, "items.plant.waterAdded")
         return true
     end
 
@@ -95,7 +95,7 @@ return function(ctx)
                 end
             end, { player = player })
         end
-        toast(player, "POTHARVESTE")
+        toast(player, "items.plant.harvested")
         return true
     end
 

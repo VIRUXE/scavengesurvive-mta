@@ -284,7 +284,7 @@ end, { rate = 5 })
 local function dispatch(p, def, argsText)
     local lvl = ctx.level(p)
     if not logic.canUse(lvl, def.level) then
-        ctx.sayLang(p, "CMDERROR4")
+        ctx.sayLang(p, "staff.command.insufficientAuthority")
         return false
     end
     if def.playerOnly and isConsole(p) then
@@ -363,7 +363,7 @@ function ctx.setMuted(p, muted, seconds, persist)
         m.timer = setTimer(function(pl)
             if isElement(pl) then
                 ctx.setMuted(pl, false)
-                ctx.sayLang(pl, "MUTEDUNMUTE")
+                ctx.sayLang(pl, "staff.moderation.unmuted")
             end
         end, seconds * 1000, 1, p)
     end
@@ -380,9 +380,9 @@ addEventHandler("onPlayerChat", root, function()
     end
     cancelEvent()
     if remaining == 0 then
-        ctx.sayLang(source, "MUTEDPERMAN")
+        ctx.sayLang(source, "staff.moderation.mutedForever")
     else
-        ctx.sayLang(source, "MUTEDTIMERM", logic.formatDuration(remaining))
+        ctx.sayLang(source, "staff.moderation.mutedRemaining", logic.formatDuration(remaining))
     end
 end)
 

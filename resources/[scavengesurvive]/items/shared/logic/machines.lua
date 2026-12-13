@@ -7,7 +7,7 @@
 -- MTA calls at file scope.
 local M = {}
 
--- M.tr(text): a label word in the reader's language; the client sets it to lib lang.text, identity elsewhere
+-- M.tr(key): a label word in the reader's language; the client sets it to lib lang.text, the server to English
 M.tr = function(s)
     return s
 end
@@ -37,7 +37,7 @@ M.REFUEL_TICK_MS = 100
 M.REFUEL_REACH = 4.0 -- the hold ends when the player walks off (the side container's own limit)
 M.RESULTS = { scrap = "ScrapMetal", refine = "RefinedMetal", water = "Bottle" }
 -- lang:begin
-M.ACCEPTS = { refine = "Scrap Metal", water = "Water Bottle (Sea Water)" } -- MACHITEMTYP
+M.ACCEPTS = { refine = "items.machine.scrapMetal", water = "items.machine.seaWaterBottle" } -- MACHITEMTYP
 -- lang:end
 M.PETROL = "Petrol"
 M.SMOKE_EFFECT = "smoke30lit" -- the port's stand-in for SA-MP's smoke object 18726 (to pick on screen)
@@ -303,7 +303,7 @@ function M.timeText(ms, trFor)
     local s = math.floor(math.max(0, ms) / 1000)
     local fmt = (trFor or tr)(M.TIME)
     local ok, out = pcall(string.format, fmt, math.floor(s / 60), s % 60)
-    return ok and out or string.format(M.TIME, math.floor(s / 60), s % 60)
+    return ok and out or fmt
 end
 
 -- the cook done (OnMachineFinish): the next state and the rows that replace the container's items, each
@@ -335,37 +335,34 @@ end
 
 -- the messages the port shows (upstream language lines, formatted server-side in the player's language)
 -- lang:begin
-M.TIME = "%d minutes %d seconds"
+M.TIME = "items.machine.timeFormat"
 M.TEXT = {
-    MACHPROCESS = "The machine is currently processing\n%s left",
-    MACHNOITEMS = "There are no items inside.",
-    MACHNOTFUEL = "There is not enough fuel. Machine requires %.1f per item.",
-    MACHCOOKTIM = "Cook time: %s",
-    MACHITEMTYP = "This machine only accepts %s",
-    REFUELLING = "Refuelling...",
-    GENFUEL = "Generator fuel: %.2f / %.1f L",
-    GENSTARTED = "Generator started: %.2f L in the tank",
-    GENSTOPPED = "Generator stopped",
-    GENEMPTY = "The Generator has no fuel",
-    GENRUNNING = "Stop the Generator before refuelling it",
+    MACHPROCESS = "items.machine.processing",
+    MACHNOITEMS = "items.machine.noItems",
+    MACHNOTFUEL = "items.machine.notEnoughFuel",
+    MACHCOOKTIM = "items.machine.cookTime",
+    MACHITEMTYP = "items.machine.onlyAccepts",
+    REFUELLING = "items.progress.refuelling",
+    GENFUEL = "items.generator.fuel",
+    GENSTARTED = "items.generator.started",
+    GENSTOPPED = "items.generator.stopped",
+    GENEMPTY = "items.generator.noFuel",
+    GENRUNNING = "items.generator.stopToRefuel",
 }
 -- lang:end
 
 -- the Start dialog's body (machine.pwn _mach_HoldInteract)
 -- lang:begin
 M.MENU = {
-    scrap = "Press 'Start' to activate the machine and convert certain types of items into scrap.\nItems that "
-        .. "cannot be turned into scrap metal will be destroyed.\n\nFuel amount: %.1f",
-    refine = "Press 'Start' to activate the machine and refine scrap metal.\nEach piece of scrap metal becomes "
-        .. "refined metal.\n\nFuel amount: %.1f",
-    water = "Press 'Start' to activate the machine and purify sea water.\nEach bottle of sea water becomes a "
-        .. "bottle of water.\n\nFuel amount: %.1f",
+    scrap = "items.machine.scrapHelpStart",
+    refine = "items.machine.refineHelpStart",
+    water = "items.machine.waterHelpStart",
 }
 -- lang:end
 function M.menuBody(kind, fuel)
     local fmt = M.MENU[kind] or M.MENU.water
     local ok, out = pcall(string.format, tr(fmt), fuel)
-    return ok and out or string.format(fmt, fuel)
+    return ok and out or tr(fmt)
 end
 
 return M

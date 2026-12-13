@@ -424,10 +424,16 @@ local function drawHud()
         end
     end
     lang = strings()
-    local help = session.sign < 0
-            and lang.text("Click a nut, or pick one with [A] and [D]. Hold the mouse button or [Space] to undo it.")
-        or lang.text("Click a nut, or pick one with [A] and [D]. Hold the mouse button or [Space] to thread it on.")
-    hint(("%s\n%d / %d\n%s\n%s"):format(session.title, done, #session.states, help, lang.text("Escape: stop")))
+    local help = session.sign < 0 and lang.text("vehicles.wheel.undoHint") or lang.text("vehicles.wheel.threadHint")
+    hint(
+        ("%s\n%d / %d\n%s\n%s"):format(
+            session.title,
+            done,
+            #session.states,
+            help,
+            lang.text("vehicles.wheel.escapeStop")
+        )
+    )
 end
 
 addEventHandler("onClientPreRender", root, function(elapsed)

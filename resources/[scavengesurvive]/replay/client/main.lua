@@ -474,7 +474,7 @@ addEventHandler("onClientRender", root, function()
     inputs.draw(session.actors[session.focus], c.t)
     actors.drawTags(session.focus)
     local name = session.subjectName or "?"
-    ui.drawBanner(name .. "  " .. wallText(c.t) .. (c.playing and "" or ("  " .. lang.text("(paused)"))))
+    ui.drawBanner(name .. "  " .. wallText(c.t) .. (c.playing and "" or ("  " .. lang.text("replay.ui.paused"))))
     ui.drawTimeline(c, session.events, c.idle)
 end)
 

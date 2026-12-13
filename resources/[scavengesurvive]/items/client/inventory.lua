@@ -19,271 +19,224 @@ return function(ctx)
     local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")() -- names in the player's language
     -- lang:begin
     local MESSAGES = {
-        HANDS_FULL = "You are already holding an item",
-        LIQUID_EMPTY = "It is empty",
-        CARRY_NO_VEHICLE = "Put that down before getting in",
-        WHEEL_LAY = "Lay the wheel beside the vehicle, then hold a Tyre Wrench to fit it.",
-        NOT_IN_WORLD = "It is gone",
-        CONTAINER_FULL = "Extra slots required",
-        PUT_AWAY = "Put away",
-        BAG_WORN = "You put on the bag",
-        BAG_SLOT_USED = "You already wear a bag",
-        NOT_HELD = "Nothing in hand",
-        NOBODY_NEAR = "Nobody is close enough",
-        TARGET_BUSY = "They cannot take it right now",
-        TARGET_HANDS_FULL = "Their hands are full",
-        GAVE_ITEM = "You handed it over",
-        GOT_ITEM = "You were handed an item",
-        ATE = "You ate it",
-        NOT_HUNGRY = "You are not hungry",
-        NOT_THIRSTY = "You are not thirsty",
-        DB_ERROR = "Server error",
-        NOT_OWNER = "Not yours",
-        NOT_OWNED = "Not yours",
-        NOT_IN_CONTAINER = "It is not there any more",
-        SELF_CONTAINMENT = "It does not fit inside itself",
-        WEAPNOAMMOL = "There is no ammo loaded in this weapon",
-        WEAPAUNLOAD = "Weapon is already unloaded",
-        AMWRONGCALI = "Calibre does not match weapon",
-        AMDIFFATYPE = "Ammo type does not match weapon's loaded ammo",
-        AMMIXINTINS = "You cannot mix two ammo types in one tin",
-        CUFFED = "Handcuffed player",
-        UNCUFFED = "Removed handcuffs",
-        DISARMED = "Disarmed player",
-        EQUIPPED = "Equipped",
-        REMOVED = "Removed",
-        NOT_WEARABLE = "This item cannot be worn",
-        PARABAGWORN = "You can't wear a parachute while you are wearing a bag",
-        PARAWORN = "You are already wearing a parachute",
-        BAGPARAWORN = "You can't wear a bag while you are wearing a parachute",
-        NOT_WORN = "Nothing equipped in that slot",
-        INVENTORY_FULL = "Pockets are full",
-        TOO_BIG = "Too big to put away, it goes in a vehicle or a box",
+        HANDS_FULL = "items.toast.handsFull",
+        LIQUID_EMPTY = "items.toast.liquidEmpty",
+        CARRY_NO_VEHICLE = "items.toast.carryNoVehicle",
+        WHEEL_LAY = "items.vehicle.layWheel",
+        NOT_IN_WORLD = "items.toast.notInWorld",
+        CONTAINER_FULL = "items.toast.containerFull",
+        PUT_AWAY = "common.weapon.putAway",
+        BAG_WORN = "items.toast.bagWorn",
+        BAG_SLOT_USED = "items.toast.bagSlotUsed",
+        NOT_HELD = "items.toast.notHeld",
+        NOBODY_NEAR = "items.toast.nobodyNear",
+        TARGET_BUSY = "items.toast.targetBusy",
+        TARGET_HANDS_FULL = "items.toast.targetHandsFull",
+        GAVE_ITEM = "items.toast.gaveItem",
+        GOT_ITEM = "items.toast.gotItem",
+        ATE = "items.toast.ate",
+        NOT_HUNGRY = "items.toast.notHungry",
+        NOT_THIRSTY = "items.toast.notThirsty",
+        DB_ERROR = "items.toast.dbError",
+        NOT_OWNER = "items.toast.notOwner",
+        NOT_OWNED = "items.toast.notOwner",
+        NOT_IN_CONTAINER = "items.toast.notInContainer",
+        SELF_CONTAINMENT = "items.toast.selfContainment",
+        CUFFED = "items.toast.cuffedPlayer",
+        UNCUFFED = "items.toast.uncuffed",
+        DISARMED = "items.toast.disarmedPlayer",
+        EQUIPPED = "items.toast.equipped",
+        REMOVED = "items.toast.removed",
+        NOT_WEARABLE = "items.toast.notWearable",
+        PARABAGWORN = "items.toast.parachuteBagWorn",
+        PARAWORN = "items.toast.parachuteWorn",
+        BAGPARAWORN = "items.toast.bagParachuteWorn",
+        NOT_WORN = "items.toast.notWorn",
+        INVENTORY_FULL = "items.toast.inventoryFull",
+        TOO_BIG = "items.toast.tooBig",
         -- the snack machine (server/vending.lua)
-        TAKE_ONLY = "Nothing goes back into the machine",
-        GLASS_INTACT = "The glass is in the way, break it first",
-        CLOTHESWRGE = "Wrong gender for clothes",
-        CLOTHES_ON_DUTY = "Go off duty before changing clothes",
-        -- Cooking (#95): upstream's texts where it had one
-        FIRELITSTAR = "Food added\n1 minute cook time",
-        BBQFOODADDE = "Food added",
-        BBQALREADYC = "Food already cooked",
-        BBQADDPETRO = "1L of petrol added\n10 BBQ uses",
-        BBQFUELEMPT = "Needs fuel from a Petrol Can",
-        BBQLITSTART = "BBQ Lit\nCook time: 30 seconds",
-        PETROLEMPTY = "Petrol can empty",
-        BBQ_FULL = "The grill is full",
-        BBQ_LIT = "It is already lit",
-        BUSY = "Something is already cooking",
-        COOKING = "Still cooking",
-        -- Vehicles
-        TRUNKLOCKED = "Trunk is locked",
-        NO_TRUNK = "This vehicle has no trunk",
-        NO_GLOVEBOX = "This vehicle has no glovebox",
-        GLOVEBOX_SMALL = "Only small items fit in the glovebox",
-        TRUNK_SHUT = "Open the trunk first",
-        DOORLOCKED = "Door is locked",
-        LOCKUSECROW = "This vehicle is locked. Pick the lock, or force it with a Screwdriver",
-        LOCKCUSTOML = "This vehicle has a custom lock, you need a key to open it",
-        LOCKNODOORS = "This vehicle does not have doors to lock",
-        LOCKALREADY = "This vehicle already has a lock",
-        LOCKCHNDOOR = "A lock and chain only fits a vehicle without doors, use a Locksmith Kit",
-        LOCKCHNOKEY = "That lock and chain has no key.",
-        LOCKCHNREKEY = "The padlock is locked onto the chain and can't be re-keyed.",
-        LOCKCHN_LOCKED = "Locked with the lock and chain.",
-        LOCKPADNOKEY = "That padlock has no key. Use a Locksmith Kit on it first.",
-        COMBOSHUT = "Open the padlock first: its shackle goes through the chain.",
-        PADLOCK_CODE_SET = "Code set.",
-        LOCKVNOLOCK = "This vehicle does not have a lock",
-        LOCKKEYNCUT = "This key is not cut for any lock",
-        LOCKKEYNFIT = "This key does not fit this lock",
-        NEEDANOTOOL = "You need another tool to continue repairing this vehicle",
-        LOCKED = "Vehicle locked",
-        UNLOCKED = "Vehicle unlocked",
-        LOCKBROKEN = "Lock broken",
-        DOORARMOURED = "The door is armoured: its lock cannot be reached",
-        LOCKBUSTED = "This lock has been forced. It does not lock any more",
-        LOCKBUSTDONE = "Lock forced. It will never lock again",
-        TRUNKBUSTDONE = "Trunk lock forced. The trunk will never lock again",
-        LOCKBUSTNO = "There is nothing here for a Screwdriver to turn",
-        LOCKPICKKEYPAD = "A keypad only yields to an Electronic Lock Pick Kit",
-        LOCKPICKBUSY = "Someone is already working on this lock",
-        LOCKPICKFLAT = "The Electronic Lock Pick Kit is flat: press [F] at a Tool Battery with it in hand",
-        LOCKPICKFULL = "The Electronic Lock Pick Kit is already fully charged",
-        LOCKPICKCHARGED = "Electronic Lock Pick Kit charged",
-        LOCKPICKREACH = "You cannot reach the lock from here",
-        SCREWDRIVERSPENT = "The Screwdriver's tip is twisted off",
-        CONTAINERLOCKED = "It is locked. A Lock Pick Kit opens it, or a Crowbar forces the hasp",
-        CONTAINERLOCKEDHARD = "It is locked, and too well for a Crowbar. It takes a Lock Pick Kit",
-        CONTAINERUNLOCKED = "The lock is off. Open it",
-        NO_KEY = "No key. With a Lock Pick Kit or a Screwdriver in hand, hold the engine key to work on the ignition",
-        IGN_NEED_SCREWDRIVER = "The ignition has been forced: only a Screwdriver turns it now",
-        IGN_SPARK = "The wires spark. Twist them again",
-        IGN_BUSTDONE = "Ignition forced. Any Screwdriver starts it now, and no key ever will",
-        IGN_HOTWIRED = "Hotwired. Twist the wires to start it from now on",
-        IGN_CUTTING = "Cutting a key to the ignition barrel...",
-        KEY_CRAFTED_HOTWIRED = "Key cut. It will not start the engine until the wiring is put back",
-        IGN_RESTORED = "The wiring is back as it was. A key works again",
-        IGN_FUSED = "A fuse blew in this loom. Give it a few minutes",
-        IGN_NEED_COVER = "You need a Screwdriver in hand to pry the column cover off",
-        GASB_MOUNTED = "You mounted the gas bottle",
-        GASB_REMOVED = "You took the gas bottle off",
-        GASB_SLOTFULL = "There is a bottle on that mount already",
-        GASB_NONE = "There is no bottle on that mount",
-        WELD_NOPANEL = "Attach a defence first, then weld it on with the torch",
-        WELD_NOGAS = "The gas hooked up to the Welder has too little left for this defence",
-        WELD_NOCYLINDER = "Hook a Gas Cylinder or Gas Bottle up to the Welder",
-        HOSE_ON = "Hooked up to the Welder",
-        HOSE_OFF = "Unhooked from the Welder",
-        HOSE_NOWELDER = "Lay a Welder down within 2.5 metres of it first",
-        WELD_NOPOWER = "The Welder needs a fuelled Generator within 8 metres",
-        WELDED = "Panel welded on",
-        WELD_NOSLOTS = "This vehicle takes no defences",
-        WELD_TORCH = "Lay the Welder down and take its torch",
-        TORCH_STOWED = "The torch went back on the Welder",
-        ATTACHED = "Defence attached: weld it on to fortify",
-        ATTACH_MISS = "Aim at the trailer",
-        ATTACH_DOOR_ONLY = "A door only goes on the trailer's door",
-        ATTACH_NOT_DOOR = "Only a door goes on the trailer's door",
-        ATTACH_UNSUPPORTED = "It would hang off the trailer there",
-        ATTACH_BLOCKS_DOOR = "It would block the door",
-        ATTACH_CLASH = "It would hit another defence",
-        ATTACH_NOT_METAL = "Only metal defences can be welded on",
-        ATTACH_NOT_DEFENCE = "Hold a defence to attach it",
-        ATTACH_FAR = "Get closer to where it goes",
-        PRIED = "Panel pried off",
-        PRY_WELDED = "A welded panel will not come off with a crowbar, grind it off with an Angle Grinder",
-        GRIND_NOPANEL = "No welded panel within reach to grind",
-        NO_BATTERY = "The engine won't turn over: there is no battery",
-        BATTERY_FLAT = "The battery is flat",
-        BONNET_LOCKED = "The bonnet is locked: unlock the vehicle first",
-        NO_BATTERY_IN = "There is no battery under the bonnet",
-        BATTERY_ALREADY = "There is already a battery under the bonnet",
-        BONNET_SHUT = "Open the bonnet first",
-        COWL_LOCKED = "The engine cover is locked: unlock the vehicle first",
-        COWL_SHUT = "Open the engine cover first",
-        BATTERY_FITTED = "Battery fitted",
-        BATTERY_PLACED = "Battery placed loose: tighten it with a Ratchet",
-        BATTERY_UNBOLTED = "Battery unbolted: the car will not start until you tighten it",
-        BATTERY_TIGHTENED = "Battery tightened",
-        STARTER_BAD = "The engine won't turn over: the starter motor is dead",
-        STARTER_OK = "The starter motor works, there is nothing to replace",
-        STARTER_ENGINE_ON = "Switch the engine off first",
-        STARTER_FITTED = "Starter motor replaced",
-        STARTER_PLACED = "Starter motor placed loose: tighten it with a Ratchet",
-        STARTER_REMOVED = "Starter motor taken out",
-        STARTER_IN = "The starter motor is still in",
-        STARTER_UNBOLTED = "Starter motor unbolted: the car will not start until you tighten it",
-        STARTER_TIGHTENED = "Starter motor tightened",
-        TIGHTEN_BATTERY = "Tighten the battery: the car will not start",
-        TIGHTEN_STARTER = "Tighten the starter motor: the car will not start",
-        ENGINE_RATCHET = "You need a Ratchet",
-        GRIND_NOBATTERY = "The Angle Grinder needs a charged Tool Battery in your pockets or bag",
-        GRIND_NODISC = "The Angle Grinder needs a Grinding Disc in your pockets or bag",
-        GRIND_CUT = "The panel's welds are cut through and it comes off",
-        KEY_CRAFTED = "Key crafted",
-        REFUELLED = "Refuelled",
-        REPAIRED = "Vehicle repaired",
-        PART_NOT_HERE = "Stand by the matching part of an unlocked, parked vehicle",
-        PART_SLOT_TAKEN = "There is a part there already. Take it off with a Ratchet first",
-        PART_MISSING = "There is no part left there to take off",
-        PART_WRENCH = "Hold a Ratchet to take a body part off",
-        PUSH_TOO_HEAVY = "Too heavy to push. A higher Strength skill moves heavier vehicles.",
-        PUSH_HANDBRAKE = "The handbrake is on. Get in and release it first.",
-        PART_REMOVED = "Body part taken off",
-        PART_INSTALLED = "Body part fitted loosely, tighten it with a Ratchet or it will shake off",
-        PART_SECURED = "Body part tightened",
-        PART_FAILED = "Could not change the body part, your items are kept",
-        TANKFULL = "Tank is full",
-        CANFULL = "Petrol can is full",
-        EMPTY = "Empty",
-        NO_FUEL = "Out of fuel",
-        ENGINE_BROKEN = "Engine is broken",
-        ENGINE_STALL = "Engine stalled",
-        TRAILER_ATTACHED = "Trailer attached",
-        TRAILER_DETACHED = "Trailer detached",
-        VEH_FULL_REPAIR = "Vehicle is already fully repaired",
-        CONTAINER_NOT_EMPTY = "Container is not empty",
-        PICKED_UP = "Picked up",
-        CRAFTED = "Crafted",
-        DECONSTRUCTED = "Deconstructed",
-        NO_RECIPE = "Cannot craft these items",
-        NEED_TOOL = "Missing required tool",
-        KEYPAD_ALREADY = "Keypad already installed",
-        KEYPAD_HACKED = "Keypad hacked",
-        KEYPAD_INSTALLED = "Keypad installed",
-        ACCESS_GRANTED = "Access granted",
-        WRONG_PASSCODE = "Incorrect passcode",
-        LOCKUP_OPEN = "Unlocked: the lockup's door lets you in now",
-        DOOR_OPENED = "Opened",
-        DOOR_CLOSED = "Closed",
-        DEFENCE_BUILT = "Defence built",
-        DEFENCE_REMOVED = "Defence removed",
-        DEFENCE_NO_DROP_SPACE = "No clear space nearby. Make room before removing this defence.",
-        DEFENCE_CHANGED = "The defence changed while you worked on it. Try again.",
-        ITEM_NO_DROP_SPACE = "No clear space to place this item.",
-        ITEM_WALL_BLOCKED = "Blocked by a wall. Move around to reach the item.",
-        DEFENCE_FRONT = "You can only remove a defence from the inside",
-        DEFENCE_BELOW = "You can't remove a flat defence from below",
-        DEFENCE_REACH = "Stand right behind the defence to remove it",
-        DEFENCE_NOT_OWNER = "Only whoever built this frame can open or close its roof",
-        DEFENCE_ROOF_BELOW = "Open or close the roof from below it",
-        DEFENCE_ADJUST_OWNER = "Only its builder can adjust this",
-        DEFNOTMOVAB = "You cannot install a motor on that type of defence",
-        DEFINSTMOTO = "Motor installed to defence",
-        DEFNEEDMOTO = "You must install a motor before installing a keypad!",
-        DEFINSTKEYP = "Keypad installed to defence",
-        DEFINSTADKP = "Advanced Keypad installed to defence",
-        DEFMOVINGIT = "Moving defence, please stand back.",
-        DEFCODEZERO = "Leaving the code at 0 will allow the code to be set again.",
-        PLOTPOLEENT = "Entering claimed territory",
-        LOCATORDIS = "Unable to trace the mobile phone",
-        LOCATORSYNC = "Locator synced, you can now locate the phone.",
-        STUNGUNCHAR = "Stun Gun Charged",
-        MASK_SPENT = "Your mask is used up and falls apart",
-        FILTER_SPENT = "Your mask's filter is spent",
-        FILTER_FITTED = "Fresh filter fitted",
-        FILTER_NO_MASK = "Wear a respirator or a gas mask to fit a filter",
-        GOGGLES_FLAT = "The goggles' battery is flat: use a Tool Battery from your hand to change it",
-        GOGGLES_BATTERY = "Battery changed: the old one is in your hand",
-        GOGGLES_NO_GAIN = "The battery in the goggles holds as much as this one",
-        GOGGLES_TOOL_FLAT = "That Tool Battery is flat",
-        STUNGUNOUTC = "Out of charge",
-        MOLOPOURBOT = "Fuel poured in bottle",
-        FUELNOTPETR = "Fuel can does not contain petrol",
-        BODYDECOMPD = "The body has decomposed too much to harvest",
-        FISHFISHING = "Fishing...\nPress [F] to cancel",
-        FISHLINETUG = "The line is tugging...",
-        FISHNCLOSER = "You need to be closer to the water",
-        FISHUNLUCKY = "Unlucky!",
-        POTADDSEEDS = "Added seeds to plant pot",
-        POTADDWATER = "Added 1 water to plant pot",
-        POTBOTEMPTY = "Bottle is empty",
-        POTBOTNOWAT = "Bottle does not contain water",
-        POTHARVESTE = "Plant harvested",
-        POTINVASEED = "Invalid seed type.",
-        POTNOACPLNT = "Pot doesn't contain an active plant.",
-        POTNOTGROWN = "The plant has not fully grown yet.",
-        LOCKERFRONT = "Open the locker from the front, facing its door",
-        BAGSEALED = "Put the bag down to tear it open",
-        BODYHARVEST = "The body has already been harvested of the edible (tasty) parts",
-        ITEMTWKFINI = "Tweaking finished",
-        ITEMTWKMOVE = "Cannot move item with players nearby",
-        ITEMTWKTFAR = "Too far from original build position",
-        ITEMTWKBLOC = "You are blocking an item from being built, please stand back",
-        PLOTPOLEEXT = "Leaving claimed territory",
+        TAKE_ONLY = "items.toast.takeOnly",
+        GLASS_INTACT = "items.toast.glassIntact",
+        CLOTHES_ON_DUTY = "items.toast.clothesOnDuty",
+        -- Cooking (#95); upstream's lines (items.bbq.*) come as their keys
+        BBQ_FULL = "items.bbq.grillFull",
+        BBQ_LIT = "items.bbq.alreadyLit",
+        BUSY = "items.bbq.busy",
+        COOKING = "items.bbq.cooking",
+        -- Vehicles (vehicles sends these codes, upstream's names among them; the texts are the port's own)
+        TRUNKLOCKED = "items.lock.trunkLocked",
+        NO_TRUNK = "items.lock.noTrunk",
+        NO_GLOVEBOX = "items.lock.noGlovebox",
+        GLOVEBOX_SMALL = "items.lock.gloveboxSmall",
+        TRUNK_SHUT = "items.lock.trunkShut",
+        DOORLOCKED = "items.lock.doorLocked",
+        LOCKUSECROW = "items.lock.lockpickOrForce",
+        LOCKCUSTOML = "items.lock.customLock",
+        LOCKNODOORS = "items.lock.noDoors",
+        LOCKALREADY = "items.lock.alreadyHasLock",
+        LOCKCHNOKEY = "items.lock.chainNoKey",
+        LOCKCHN_LOCKED = "items.lock.chainLocked",
+        LOCKCHNDOOR = "items.lock.chainNeedsNoDoors",
+        COMBOSHUT = "items.lock.openPadlockFirst",
+        PADLOCK_CODE_SET = "items.lock.codeSet",
+        LOCKVNOLOCK = "items.lock.noLock",
+        LOCKKEYNCUT = "items.lock.keyNotCut",
+        LOCKKEYNFIT = "items.lock.keyNoFit",
+        NEEDANOTOOL = "items.vehicle.needAnotherTool",
+        LOCKED = "items.lock.vehicleLocked",
+        UNLOCKED = "items.lock.vehicleUnlocked",
+        LOCKBROKEN = "items.lock.broken",
+        DOORARMOURED = "items.lock.doorArmoured",
+        LOCKBUSTED = "items.lock.forcedNoLock",
+        LOCKBUSTDONE = "items.lock.forcedDone",
+        TRUNKBUSTDONE = "items.lock.trunkForcedDone",
+        LOCKBUSTNO = "items.lock.screwdriverNothing",
+        LOCKPICKKEYPAD = "items.lock.keypadNeedsKit",
+        LOCKPICKBUSY = "items.lock.pickBusy",
+        LOCKPICKFLAT = "items.lock.pickFlat",
+        LOCKPICKFULL = "items.lock.pickFull",
+        LOCKPICKCHARGED = "items.lock.pickCharged",
+        LOCKPICKREACH = "items.lock.cannotReach",
+        SCREWDRIVERSPENT = "items.lock.screwdriverSpent",
+        CONTAINERLOCKED = "items.lock.containerLocked",
+        CONTAINERLOCKEDHARD = "items.lock.containerLockedHard",
+        CONTAINERUNLOCKED = "items.lock.containerUnlocked",
+        NO_KEY = "items.lock.ignitionNoKey",
+        IGN_NEED_SCREWDRIVER = "items.lock.ignitionForcedNeedScrew",
+        IGN_SPARK = "items.lock.ignitionSpark",
+        IGN_BUSTDONE = "items.lock.ignitionForcedDone",
+        IGN_HOTWIRED = "items.lock.hotwired",
+        IGN_CUTTING = "items.lock.ignitionCutting",
+        KEY_CRAFTED_HOTWIRED = "items.lock.keyCutHotwired",
+        IGN_RESTORED = "items.lock.ignitionRestored",
+        IGN_FUSED = "items.lock.ignitionFused",
+        IGN_NEED_COVER = "items.lock.ignitionNeedCover",
+        GASB_MOUNTED = "items.vehicle.gasBottleMounted",
+        GASB_REMOVED = "items.vehicle.gasBottleRemoved",
+        GASB_SLOTFULL = "items.vehicle.gasBottleSlotFull",
+        GASB_NONE = "items.vehicle.gasBottleNone",
+        WELD_NOPANEL = "items.weld.noPanel",
+        WELD_NOGAS = "items.weld.noGas",
+        WELD_NOCYLINDER = "items.weld.noCylinder",
+        HOSE_ON = "items.weld.hoseOn",
+        HOSE_OFF = "items.weld.hoseOff",
+        HOSE_NOWELDER = "items.weld.hoseNoWelder",
+        WELD_NOPOWER = "items.weld.noPower",
+        WELDED = "items.weld.welded",
+        WELD_NOSLOTS = "items.weld.noSlots",
+        WELD_TORCH = "items.weld.takeTorch",
+        TORCH_STOWED = "items.weld.torchStowed",
+        ATTACHED = "items.weld.attached",
+        ATTACH_MISS = "common.weld.attachMiss",
+        ATTACH_DOOR_ONLY = "common.weld.attachDoorOnly",
+        ATTACH_NOT_DOOR = "items.weld.attachNotDoor",
+        ATTACH_UNSUPPORTED = "items.weld.attachUnsupported",
+        ATTACH_BLOCKS_DOOR = "common.weld.attachBlocksDoor",
+        ATTACH_CLASH = "common.weld.attachClash",
+        ATTACH_NOT_METAL = "common.weld.attachNotMetal",
+        ATTACH_NOT_DEFENCE = "items.weld.attachNotDefence",
+        ATTACH_FAR = "items.weld.attachFar",
+        PRIED = "items.weld.pried",
+        PRY_WELDED = "items.weld.priWelded",
+        GRIND_NOPANEL = "items.weld.grindNoPanel",
+        NO_BATTERY = "items.vehicle.noBattery",
+        BATTERY_FLAT = "items.vehicle.batteryFlat",
+        BONNET_LOCKED = "items.vehicle.bonnetLocked",
+        NO_BATTERY_IN = "items.vehicle.noBatteryIn",
+        BATTERY_ALREADY = "items.vehicle.batteryAlready",
+        BONNET_SHUT = "items.vehicle.bonnetShut",
+        COWL_LOCKED = "items.vehicle.cowlLocked",
+        COWL_SHUT = "items.vehicle.cowlShut",
+        BATTERY_FITTED = "items.vehicle.batteryFitted",
+        BATTERY_PLACED = "items.vehicle.batteryPlaced",
+        BATTERY_UNBOLTED = "items.vehicle.batteryUnbolted",
+        BATTERY_TIGHTENED = "items.vehicle.batteryTightened",
+        STARTER_BAD = "items.vehicle.starterBad",
+        STARTER_OK = "items.vehicle.starterOk",
+        STARTER_ENGINE_ON = "items.vehicle.engineOn",
+        STARTER_FITTED = "items.vehicle.starterFitted",
+        STARTER_PLACED = "items.vehicle.starterPlaced",
+        STARTER_REMOVED = "items.vehicle.starterRemoved",
+        STARTER_IN = "items.vehicle.starterIn",
+        STARTER_UNBOLTED = "items.vehicle.starterUnbolted",
+        STARTER_TIGHTENED = "items.vehicle.starterTightened",
+        TIGHTEN_BATTERY = "items.vehicle.tightenBattery",
+        TIGHTEN_STARTER = "items.vehicle.tightenStarter",
+        ENGINE_RATCHET = "items.vehicle.needRatchet",
+        GRIND_NOBATTERY = "items.weld.grindNoBattery",
+        GRIND_NODISC = "items.weld.grindNoDisc",
+        GRIND_CUT = "items.weld.grindCut",
+        KEY_CRAFTED = "items.lock.keyCrafted",
+        REFUELLED = "items.vehicle.refuelled",
+        REPAIRED = "items.vehicle.repaired",
+        PART_NOT_HERE = "items.vehicle.partNotHere",
+        PART_SLOT_TAKEN = "items.vehicle.partSlotTaken",
+        PART_MISSING = "items.vehicle.partMissing",
+        PART_WRENCH = "items.vehicle.partWrench",
+        PUSH_TOO_HEAVY = "items.vehicle.pushTooHeavy",
+        PUSH_HANDBRAKE = "items.vehicle.pushHandbrake",
+        PART_REMOVED = "items.vehicle.partRemoved",
+        PART_INSTALLED = "items.vehicle.partInstalled",
+        PART_SECURED = "items.vehicle.partSecured",
+        PART_FAILED = "items.vehicle.partFailed",
+        TANKFULL = "items.vehicle.tankFull",
+        CANFULL = "items.vehicle.canFull",
+        EMPTY = "items.inventory.empty",
+        NO_FUEL = "items.vehicle.noFuel",
+        ENGINE_BROKEN = "items.vehicle.engineBroken",
+        ENGINE_STALL = "items.vehicle.engineStalled",
+        TRAILER_ATTACHED = "items.vehicle.trailerAttached",
+        TRAILER_DETACHED = "items.vehicle.trailerDetached",
+        VEH_FULL_REPAIR = "items.vehicle.alreadyRepaired",
+        CONTAINER_NOT_EMPTY = "items.container.notEmpty",
+        PICKED_UP = "items.inventory.pickedUp",
+        CRAFTED = "items.craft.crafted",
+        DECONSTRUCTED = "items.craft.deconstructed",
+        NO_RECIPE = "items.craft.noRecipe",
+        NEED_TOOL = "items.craft.needTool",
+        KEYPAD_ALREADY = "items.keypad.alreadyInstalled",
+        KEYPAD_HACKED = "items.keypad.hacked",
+        KEYPAD_INSTALLED = "items.keypad.installed",
+        ACCESS_GRANTED = "items.keypad.accessGranted",
+        WRONG_PASSCODE = "items.keypad.wrongPasscode",
+        LOCKUP_OPEN = "items.door.lockupOpen",
+        DOOR_OPENED = "items.door.opened",
+        DOOR_CLOSED = "items.door.closed",
+        DEFENCE_BUILT = "items.defence.built",
+        DEFENCE_REMOVED = "items.defence.removed",
+        DEFENCE_NO_DROP_SPACE = "items.defence.noDropSpace",
+        DEFENCE_CHANGED = "items.defence.changed",
+        ITEM_NO_DROP_SPACE = "items.inventory.noDropSpace",
+        ITEM_WALL_BLOCKED = "items.inventory.wallBlocked",
+        DEFENCE_FRONT = "items.defence.onlyFromInside",
+        DEFENCE_BELOW = "items.defence.flatFromBelow",
+        DEFENCE_REACH = "items.defence.standBehind",
+        DEFENCE_NOT_OWNER = "items.defence.roofOwnerOnly",
+        DEFENCE_ROOF_BELOW = "items.defence.roofFromBelow",
+        DEFENCE_ADJUST_OWNER = "items.defence.adjustOwnerOnly",
+        MASK_SPENT = "items.gear.maskUsedUp",
+        FILTER_SPENT = "items.gear.filterSpent",
+        FILTER_FITTED = "items.gear.filterFitted",
+        FILTER_NO_MASK = "items.gear.filterNeedsMask",
+        GOGGLES_FLAT = "items.gear.gogglesFlat",
+        GOGGLES_BATTERY = "items.gear.batteryChanged",
+        GOGGLES_NO_GAIN = "items.gear.gogglesNoGain",
+        GOGGLES_TOOL_FLAT = "common.battery.flat",
+        LOCKERFRONT = "items.container.lockerFront",
+        BAGSEALED = "items.container.bagSealed",
+        PLOTPOLEEXT = "items.plot.leaving",
     }
     -- lang:end
     -- the gear tiles' titles (upstream's captions)
     -- lang:begin
     local SLOT_NAMES = {
-        hat = "HEAD",
-        mask = "FACE",
-        eyes = "EYES",
-        held = "HAND",
-        holster = "HOLSTER",
-        armour = "TORSO",
-        bag = "BACK",
+        hat = "items.slot.head",
+        mask = "items.slot.face",
+        eyes = "items.slot.eyes",
+        held = "items.slot.hand",
+        holster = "items.slot.holster",
+        armour = "items.slot.torso",
+        bag = "items.slot.back",
     }
     -- lang:end
     local view = "inventory" -- which dialog is up: "inventory", "bag" or "trunk"
@@ -308,13 +261,13 @@ return function(ctx)
         end
     end)
 
-    -- an upstream language key (explosives' ARMEDBOMB, world's NEARBYKEYP...): data's line in the player's language
-    local function upstreamLine(code)
-        if type(code) ~= "string" or not code:match("^[A-Z][A-Z0-9_]+$") then
+    -- a translation key sent as the code (explosives' "explosives.bomb.armed", world's "world.puzzle.keypadNearby"...):
+    -- its text in the player's language, without upstream's " >  " lead
+    local function keyLine(code)
+        if type(code) ~= "string" or not code:match("^%l%w*%.[%w_%.]+$") or not lang.has(code) then
             return nil
         end
-        local line = exports.data:t(lang.code(), code)
-        return type(line) == "string" and line ~= "" and line ~= code and line:gsub("^ >  ", "") or nil
+        return (lang.text(code):gsub("^ >  ", ""))
     end
 
     -- the text a toast code shows, and true when it stays up long (a combination to write down)
@@ -332,23 +285,17 @@ return function(ctx)
         local fuseHeld = type(code) == "string" and code:match("^TIMED_FUSE_HELD:(%d+)$")
         local needTool = type(code) == "string" and code:match("^NEEDANOTOOL:(%w+)$")
         local toolType = needTool and lang.itemType(needTool)
-        local msg = combo and lang.format("Locked. Your combination is %s. Remember it: nothing else opens it.", combo)
-            or made and lang.format("Lock and chain made. Its combination is %s: write it down.", made)
-            or charge and lang.format("Car Battery: %d%%", tonumber(charge) or 0)
-            or fuseArmed and lang.format("Live explosive! Detonates within %d s. Move away.", tonumber(fuseArmed))
-            or fuseHeld and lang.format(
-                "Fuse still burning! Drop it and move away. Detonates within %d s.",
-                tonumber(fuseHeld)
-            )
-            or needTool and lang.format(
-                "You need a %s to continue repairing this vehicle",
-                toolType and toolType.name or needTool
-            )
-            or n and lang.format("Transferred %d rounds", tonumber(n) or 0)
-            or dist and lang.format("Distance: %.3f", tonumber(dist) or 0) -- upstream DISTANCEVAL
-            or ground and lang.format("Grinding: %s of %s passes cut", ground, passes)
+        local msg = combo and lang.format("items.lock.combinationLocked", combo)
+            or made and lang.format("items.lock.chainMade", made)
+            or charge and lang.format("items.inventory.carBattery", tonumber(charge) or 0)
+            or fuseArmed and lang.format("items.toast.explosiveLive", tonumber(fuseArmed))
+            or fuseHeld and lang.format("items.toast.fuseBurning", tonumber(fuseHeld))
+            or needTool and lang.format("items.vehicle.needTool", toolType and toolType.name or needTool)
+            or n and lang.format("items.inventory.transferredRounds", tonumber(n) or 0)
+            or dist and lang.format("items.inventory.distance", tonumber(dist) or 0) -- upstream DISTANCEVAL
+            or ground and lang.format("items.inventory.grindingPasses", ground, passes)
             or MESSAGES[code] and lang.text(MESSAGES[code])
-            or upstreamLine(code)
+            or keyLine(code)
             or tostring(code)
         return msg, (combo or made) and true or false
     end
@@ -452,26 +399,29 @@ return function(ctx)
         end
         local on = radioDevices.data(it.data).on == 1
         radioOn[tostring(it.id)] = on
-        actions[#actions + 1] = { id = "radio:settings", label = lang.text("Radio settings") }
-        actions[#actions + 1] = { id = "radio:power", label = on and lang.text("Turn off") or lang.text("Turn on") }
+        actions[#actions + 1] = { id = "radio:settings", label = lang.text("items.inventory.radioSettings") }
+        actions[#actions + 1] = {
+            id = "radio:power",
+            label = on and lang.text("items.inventory.turnOff") or lang.text("items.inventory.turnOn"),
+        }
     end
 
     -- a row's actions (also the web inventory's, client/webinventory.lua): held is the item in hand (Combine with
     -- it), side and droppable as rowsFor's, inTrunk the row lies in the side container
     local function itemActions(it, t, moveActions, held, side, droppable, inTrunk)
-        local actions = { { id = "take", label = lang.text("Equip") } }
+        local actions = { { id = "take", label = lang.text("items.inventory.equip") } }
         if usableFromInventory(it.uname, t) then
-            actions[#actions + 1] = { id = "use", label = lang.text("Use") }
+            actions[#actions + 1] = { id = "use", label = lang.text("common.action.use") }
         end
         radioActions(it, actions, inTrunk)
         if it.uname == "Key" then
-            actions[#actions + 1] = { id = "key:rename", label = lang.text("Rename") }
+            actions[#actions + 1] = { id = "key:rename", label = lang.text("items.inventory.rename") }
         end
         if droppable then
-            actions[#actions + 1] = { id = "drop", label = lang.text("Drop") }
+            actions[#actions + 1] = { id = "drop", label = lang.text("common.inventory.drop") }
         end
         if (apparel and apparel.isWearable(it.uname)) or it.uname == "Clothes" then
-            actions[#actions + 1] = { id = "wear", label = lang.text("Wear") }
+            actions[#actions + 1] = { id = "wear", label = lang.text("common.action.wear") }
         end
         if moveActions then
             if moveActions.id then
@@ -483,7 +433,7 @@ return function(ctx)
             end
         end
         if held and not side then
-            actions[#actions + 1] = { id = "combine", label = lang.text("Combine") }
+            actions[#actions + 1] = { id = "combine", label = lang.text("items.inventory.combine") }
         end
         return actions
     end
@@ -502,11 +452,11 @@ return function(ctx)
                 actions = itemActions(it, t, moveActions, last and last.held, side, droppable, view == "trunk"),
             }
         end
-        local emptyRow = { label = lang.text("<Empty>"), empty = true }
+        local emptyRow = { label = lang.text("items.inventory.emptySlot"), empty = true }
         if emptyAction then
             emptyRow = {
                 id = emptyAction.id,
-                label = lang.text("<Empty>"),
+                label = lang.text("items.inventory.emptySlot"),
                 actions = { emptyAction },
             }
         end
@@ -519,7 +469,7 @@ return function(ctx)
     local function bagName(p)
         local uname = p.capacity and p.capacity.bag and p.capacity.bag.uname
         local t = uname and itemType(uname)
-        return t and t.name or lang.text("Bag")
+        return t and t.name or lang.text("common.inventory.bag")
     end
 
     -- refresh: update the list already showing in place (someone else changed the container) instead of opening it;
@@ -527,57 +477,61 @@ return function(ctx)
     local function open(p, refresh)
         local title, rows
         local bname = bagName(p)
-        local tname = p.capacity and p.capacity.trunk and p.capacity.trunk.uname or lang.text("Trunk")
+        local tname = p.capacity and p.capacity.trunk and p.capacity.trunk.uname or lang.text("common.part.trunk")
         if view == "trunk" and p.trunk then
             title = string.format("%s (%d/%d)", tname, p.capacity.trunk.used, p.capacity.trunk.size)
-            local moveActions = { { id = "move:inventory", label = lang.text("Move to Pockets") } }
+            local moveActions = { { id = "move:inventory", label = lang.text("items.inventory.moveToPockets") } }
             if p.bag then
-                moveActions[#moveActions + 1] = { id = "move:bag", label = lang.format("Move to %s", bname) }
+                moveActions[#moveActions + 1] =
+                    { id = "move:bag", label = lang.format("items.inventory.moveTo", bname) }
             end
             local emptyAction = last
                     and last.held
                     and not p.takeOnly
-                    and { id = "put_held:trunk", label = lang.format("Store in %s", tname) }
+                    and { id = "put_held:trunk", label = lang.format("items.inventory.storeIn", tname) }
                 or nil
             rows = rowsFor(p.trunk, p.capacity.trunk, moveActions, emptyAction, p.takeOnly or p.machine)
-            rows[#rows + 1] = { id = "nav:inventory", label = lang.text("My Pockets") .. " >" }
+            rows[#rows + 1] = { id = "nav:inventory", label = lang.text("items.inventory.myPockets") .. " >" }
             if p.bag then
                 rows[#rows + 1] = { id = "nav:bag", label = bname .. " >" }
             end
             if p.containerWorldItemId and #p.trunk == 0 then
                 rows[#rows + 1] = {
                     id = "action:pickup_container:" .. tostring(p.containerWorldItemId),
-                    label = "[" .. lang.text("Pick up container") .. "]",
+                    label = "[" .. lang.text("items.inventory.pickUpContainer") .. "]",
                 }
             end
         elseif view == "bag" and p.bag then
             title = string.format("%s (%d/%d)", bname, p.capacity.bag.used, p.capacity.bag.size)
-            local moveActions = { { id = "move:inventory", label = lang.text("Move to Pockets") } }
+            local moveActions = { { id = "move:inventory", label = lang.text("items.inventory.moveToPockets") } }
             if p.trunk and not p.takeOnly then
-                moveActions[#moveActions + 1] = { id = "move:trunk", label = lang.format("Move to %s", tname) }
+                moveActions[#moveActions + 1] =
+                    { id = "move:trunk", label = lang.format("items.inventory.moveTo", tname) }
             end
             local emptyAction = last
                     and last.held
-                    and { id = "put_held:bag", label = lang.format("Store in %s", bname) }
+                    and { id = "put_held:bag", label = lang.format("items.inventory.storeIn", bname) }
                 or nil
             rows = rowsFor(p.bag, p.capacity.bag, moveActions, emptyAction)
-            rows[#rows + 1] = { id = "nav:inventory", label = lang.text("My Pockets") .. " >" }
+            rows[#rows + 1] = { id = "nav:inventory", label = lang.text("items.inventory.myPockets") .. " >" }
             if p.trunk then
                 rows[#rows + 1] = { id = "nav:trunk", label = tname .. " >" }
             end
         else
             view = "inventory"
-            title = lang.format("Pockets (%d/%d)", p.capacity.inv.used, p.capacity.inv.size)
+            title = lang.format("items.inventory.pocketsCount", p.capacity.inv.used, p.capacity.inv.size)
             local moveActions = {}
             if p.bag then
-                moveActions[#moveActions + 1] = { id = "move:bag", label = lang.format("Move to %s", bname) }
+                moveActions[#moveActions + 1] =
+                    { id = "move:bag", label = lang.format("items.inventory.moveTo", bname) }
             end
             if p.trunk and not p.takeOnly then
-                moveActions[#moveActions + 1] = { id = "move:trunk", label = lang.format("Move to %s", tname) }
+                moveActions[#moveActions + 1] =
+                    { id = "move:trunk", label = lang.format("items.inventory.moveTo", tname) }
             end
             local emptyAction = last
                     and last.held
-                    and { id = "put_held:inventory", label = lang.text("Store in Pockets") }
+                    and { id = "put_held:inventory", label = lang.text("items.inventory.storeInPockets") }
                 or nil
             rows = rowsFor(p.inventory, p.capacity.inv, #moveActions > 0 and moveActions or nil, emptyAction, nil, true)
             if p.bag then
@@ -684,10 +638,10 @@ return function(ctx)
             exports.ui:dialogOpen(
                 KEY_NAME_DIALOG,
                 "input",
-                lang.text("Rename key"),
-                lang.text("Name this key (leave blank to clear it):"),
-                lang.text("Accept"),
-                lang.text("Cancel")
+                lang.text("items.lock.renameKey"),
+                lang.text("items.lock.nameKeyPrompt"),
+                lang.text("common.prompt.accept"),
+                lang.text("common.action.cancel")
             )
         elseif actionId == "radio:settings" then
             if not fromWeb then
@@ -782,7 +736,7 @@ return function(ctx)
     -- upstream caption: the item name in capitals, "<EMPTY>", the hand slot as "(size) NAME" with weapon state
     local function tileCaption(sl)
         if not sl.item then
-            return string.upper(lang.text("<Empty>"))
+            return string.upper(lang.text("items.inventory.emptySlot"))
         end
         local t = itemType(sl.item.uname)
         local name = t and t.name or sl.item.uname
@@ -808,23 +762,32 @@ return function(ctx)
         local extra = {}
         local infection = type(stats.infection) == "table" and stats.infection or {}
         if infection.food then
-            extra[#extra + 1] = { lang.text("Food Infect"), tocolor(255, 0, 0, 255), "bad" }
+            extra[#extra + 1] = { lang.text("items.inventory.foodInfect"), tocolor(255, 0, 0, 255), "bad" }
         end
         if infection.wound then
-            extra[#extra + 1] = { lang.text("Wound Infect"), tocolor(255, 0, 0, 255), "bad" }
+            extra[#extra + 1] = { lang.text("items.inventory.woundInfect"), tocolor(255, 0, 0, 255), "bad" }
         end
         -- poison from the toxic cloud: its level, amber while it only shows and red once it costs health
         local toxic = math.floor((tonumber(stats.toxic) or 0) + 0.5)
         if toxic >= 1 then
             local colour = toxic >= 40 and tocolor(255, 0, 0, 255) or tocolor(200, 220, 60, 255)
-            extra[#extra + 1] = { lang.format("Poison: %d%%", toxic), colour, toxic >= 40 and "bad" or "warn" }
+            extra[#extra + 1] =
+                { lang.format("items.inventory.poison", toxic), colour, toxic >= 40 and "bad" or "warn" }
         end
         local drugs = type(stats.drugs) == "table" and stats.drugs or {}
-        -- lang:begin
-        for _, name in ipairs({ "Antibiotic", "Painkill", "Lsd", "Air", "Morphine", "Adrenaline", "Heroin" }) do
-            -- lang:end
-            if drugs[name] then
-                extra[#extra + 1] = { lang.text(name), tocolor(255, 255, 0, 255), "warn" }
+        -- character's drug ids (stats.drugs keys) and the key of each one's name
+        local DRUG_NAMES = {
+            { "Antibiotic", "common.drugs.antibiotic" },
+            { "Painkill", "common.drugs.painkill" },
+            { "Lsd", "items.drug.lsd" },
+            { "Air", "common.drugs.air" },
+            { "Morphine", "character.drugs.morphine" },
+            { "Adrenaline", "character.drugs.adrenaline" },
+            { "Heroin", "common.drugs.heroin" },
+        }
+        for _, d in ipairs(DRUG_NAMES) do
+            if drugs[d[1]] then
+                extra[#extra + 1] = { lang.text(d[2]), tocolor(255, 255, 0, 255), "warn" }
             end
         end
         return extra
@@ -839,13 +802,13 @@ return function(ctx)
         end
         -- lang:begin
         return {
-            { name = "Head", count = on(7) },
-            { name = "Torso", count = on(1) },
-            { name = "Arm R", count = on(4) },
-            { name = "Arm L", count = on(3) },
-            { name = "Groin", count = on(2) },
-            { name = "Leg R", count = on(6) },
-            { name = "Leg L", count = on(5) },
+            { name = "items.body.head", count = on(7) },
+            { name = "items.body.torso", count = on(1) },
+            { name = "items.body.armRight", count = on(4) },
+            { name = "items.body.armLeft", count = on(3) },
+            { name = "items.body.groin", count = on(2) },
+            { name = "items.body.legRight", count = on(6) },
+            { name = "items.body.legLeft", count = on(5) },
         }
         -- lang:end
     end
@@ -874,7 +837,7 @@ return function(ctx)
         drawPanel(px, py, pw, ph)
         dxDrawRectangle(px, py, pw, 18 * s, tocolor(50, 50, 50, 255))
         dxDrawText(
-            lang.text("Health Status"),
+            lang.text("items.inventory.healthStatus"),
             px,
             py,
             px + pw,
@@ -907,7 +870,7 @@ return function(ctx)
 
         local statusY = startY + #parts * lineH + 4 * s
         -- what reads 0.00 is green
-        local bleedText = lang.format("Bleed: %.2f", bleed)
+        local bleedText = lang.format("items.inventory.bleed", bleed)
         local bleedCol = isBleeding(bleed) and tocolor(255, 60, 60, 255) or tocolor(50, 220, 50, 255)
         dxDrawText(bleedText, px + 8 * s, statusY, px + pw, statusY + lineH, bleedCol, 0.85 * s, "default-bold")
         local function needCol(v)
@@ -916,8 +879,8 @@ return function(ctx)
                 or (tone == "warn" and tocolor(255, 200, 50, 255) or tocolor(50, 220, 50, 255))
         end
         local needs = {
-            lang.format("Hunger: %d%%", math.floor(food)),
-            lang.format("Thirst: %d%%", math.floor(thirst)),
+            lang.format("items.inventory.hunger", math.floor(food)),
+            lang.format("items.inventory.thirst", math.floor(thirst)),
         }
         for i, text in ipairs(needs) do
             local y = statusY + lineH * i
@@ -940,7 +903,7 @@ return function(ctx)
         end
         dxDrawRectangle(px, footerY, pw, 18 * s, tocolor(50, 50, 50, 255))
         dxDrawText(
-            lang.format("%.1f%% Unconscious", koChance(charStats)),
+            lang.format("items.inventory.unconscious", koChance(charStats)),
             px,
             footerY,
             px + pw,

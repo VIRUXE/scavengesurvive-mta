@@ -331,7 +331,7 @@ return function(ctx)
     local function traceLocator(player, data)
         local phoneId = small.locatorPhone(data)
         if not phoneId then
-            return toast(player, "LOCATORDIS")
+            return toast(player, "items.phone.traceFailed")
         end
         db.one(WHERE_SQL, { phoneId }, function(row, c)
             if not isElement(c.player) then
@@ -339,7 +339,7 @@ return function(ctx)
             end
             local x, y, z = locate(row)
             if not x then
-                return toast(c.player, "LOCATORDIS")
+                return toast(c.player, "items.phone.traceFailed")
             end
             local px, py, pz = getElementPosition(c.player)
             toast(c.player, string.format("DISTANCE:%.3f", getDistanceBetweenPoints3D(px, py, pz, x, y, z)))
@@ -374,7 +374,7 @@ return function(ctx)
 
     local function syncLocator(player, _, row)
         ctx.updateHeldData(player, { phone = row.id })
-        toast(player, "LOCATORSYNC")
+        toast(player, "items.phone.locatorSynced")
         return true
     end
 
@@ -404,7 +404,7 @@ return function(ctx)
                 return
             end
             ctx.updateHeldData(player, { charged = 1 })
-            toast(player, "STUNGUNCHAR")
+            toast(player, "items.gear.stunGunCharged")
         end)
         return true
     end
@@ -478,7 +478,7 @@ return function(ctx)
                 end
             end, { player = player })
             setPedAnimation(player, "BOMBER", "BOM_Plant_In", 450, false, false, true, false)
-            toast(player, "MOLOPOURBOT")
+            toast(player, "items.gear.fuelPoured")
         end)
         return true
     end
@@ -536,7 +536,7 @@ return function(ctx)
             toast(player, code)
             return true
         end
-        local label = lang.textFor(player, "Harvesting")
+        local label = lang.textFor(player, "items.progress.harvesting")
         triggerClientEvent(player, "vehicleHoldStarted", player, label, small.HARVEST_MS)
         setPedAnimation(player, "BOMBER", "BOM_Plant_Loop", small.HARVEST_MS, true, false, false, false)
         local harvestTimer = setTimer(function(pl, bodyId)
@@ -650,7 +650,7 @@ return function(ctx)
             return false
         end
         if not small.isCharged(held.data) then
-            toast(attacker, "STUNGUNOUTC")
+            toast(attacker, "items.gear.outOfCharge")
             return true
         end
         ctx.updateHeldData(attacker, { charged = 0 })

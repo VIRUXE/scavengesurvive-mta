@@ -12,7 +12,13 @@ return function(ctx)
     local M = {}
 
     -- lang:begin
-    local CAMERA_NAMES = { follow = "Follow", top = "Top", side = "Side", orbit = "Orbit", free = "Free" }
+    local CAMERA_NAMES = {
+        follow = "replay.camera.follow",
+        top = "replay.camera.top",
+        side = "replay.camera.side",
+        orbit = "replay.camera.orbit",
+        free = "replay.camera.free",
+    }
     -- lang:end
 
     local W, H = 340, 620
@@ -102,18 +108,18 @@ return function(ctx)
             M.close()
         end
         local _, sh = guiGetScreenSize()
-        local win = guiCreateWindow(12, math.max(60, sh * 0.5 - H / 2), W, H, lang.text("Replay"), false)
+        local win = guiCreateWindow(12, math.max(60, sh * 0.5 - H / 2), W, H, lang.text("replay.ui.title"), false)
         guiWindowSetSizable(win, false)
         ui = { window = win, session = session, subjects = {}, savedInput = guiGetInputMode(), lastText = "" }
         ui.time = label(win, 12, 26, W - 24, "00:00:00")
         guiSetFont(ui.time, "default-bold-small")
-        ui.play = button(win, 10, 50, 90, lang.text("Play"), act.playPause)
+        ui.play = button(win, 10, 50, 90, lang.text("replay.ui.play"), act.playPause)
         button(win, 106, 50, 30, "-", act.slower)
         ui.speed = guiCreateLabel(140, 55, 50, 20, "1x", false, win)
         button(win, 192, 50, 30, "+", act.faster)
-        button(win, 228, 50, 100, lang.text("Stop"), act.stop)
+        button(win, 228, 50, 100, lang.text("replay.ui.stop"), act.stop)
 
-        label(win, 12, 86, 60, lang.text("View"))
+        label(win, 12, 86, 60, lang.text("replay.ui.view"))
         local modes = session.view == "player" and { "follow", "top", "side", "orbit" }
             or { "follow", "top", "side", "orbit", "free" }
         local bw = math.floor((W - 84) / #modes) - 3
@@ -125,22 +131,22 @@ return function(ctx)
             end)
             x = x + bw + 3
         end
-        ui.skip = guiCreateCheckBox(12, 114, 200, 20, lang.text("Skip idle"), false, false, win)
+        ui.skip = guiCreateCheckBox(12, 114, 200, 20, lang.text("replay.ui.skipIdle"), false, false, win)
         addEventHandler("onClientGUIClick", ui.skip, function(btn)
             if btn == "left" then
                 act.setSkipIdle(guiCheckBoxGetSelected(ui.skip))
             end
         end, false)
 
-        label(win, 12, 142, 60, lang.text("Go to"))
+        label(win, 12, 142, 60, lang.text("replay.ui.goTo"))
         ui.gotoEdit = guiCreateEdit(74, 138, 150, 24, "", false, win)
         local function go()
             act.gotoTime(guiGetText(ui.gotoEdit))
         end
-        button(win, 230, 138, 98, lang.text("Go"), go)
+        button(win, 230, 138, 98, lang.text("replay.ui.go"), go)
         addEventHandler("onClientGUIAccepted", ui.gotoEdit, go, false)
 
-        label(win, 12, 172, 60, lang.text("Player"))
+        label(win, 12, 172, 60, lang.text("replay.ui.player"))
         ui.subject = guiCreateComboBox(74, 168, W - 86, 120, "", false, win)
         addEventHandler("onClientGUIComboBoxAccepted", ui.subject, function()
             local idx = guiComboBoxGetSelected(ui.subject)
@@ -150,8 +156,8 @@ return function(ctx)
         end, false)
 
         ui.grid = guiCreateGridList(10, 200, W - 20, H - 250, false, win)
-        guiGridListAddColumn(ui.grid, lang.text("Time"), 0.3)
-        guiGridListAddColumn(ui.grid, lang.text("Event"), 0.62)
+        guiGridListAddColumn(ui.grid, lang.text("common.travel.time"), 0.3)
+        guiGridListAddColumn(ui.grid, lang.text("replay.ui.event"), 0.62)
         guiGridListSetSortingEnabled(ui.grid, false)
         addEventHandler("onClientGUIClick", ui.grid, function(btn)
             if btn ~= "left" then
@@ -165,17 +171,7 @@ return function(ctx)
                 end
             end
         end, false)
-        ui.hint = guiCreateLabel(
-            12,
-            H - 42,
-            W - 24,
-            36,
-            lang.text(
-                "Tab: mouse   Space: play   [ ]: speed   Arrows: step   PgUp/PgDn: event   C: camera   Backspace: stop"
-            ),
-            false,
-            win
-        )
+        ui.hint = guiCreateLabel(12, H - 42, W - 24, 36, lang.text("replay.ui.helpLine"), false, win)
         guiLabelSetColor(ui.hint, 170, 170, 170)
         guiLabelSetHorizontalAlign(ui.hint, "left", true)
         M.setSubjects({}, nil)
@@ -209,7 +205,7 @@ return function(ctx)
             ui.lastText = text
             guiSetText(ui.time, text)
         end
-        guiSetText(ui.play, playing and lang.text("Pause") or lang.text("Play"))
+        guiSetText(ui.play, playing and lang.text("replay.ui.pause") or lang.text("replay.ui.play"))
         guiSetText(ui.speed, string.format("%gx", speed))
         guiCheckBoxSetSelected(ui.skip, clock.skipIdle)
     end
@@ -228,7 +224,7 @@ return function(ctx)
         local w = 420
         dxDrawRectangle(sw / 2 - w / 2, 8, w, 28, tocolor(150, 20, 20, 210))
         dxDrawText(
-            lang.text("REPLAY") .. "  -  " .. text,
+            lang.text("replay.ui.banner") .. "  -  " .. text,
             sw / 2 - w / 2,
             8,
             sw / 2 + w / 2,

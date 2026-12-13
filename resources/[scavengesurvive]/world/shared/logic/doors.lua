@@ -77,7 +77,7 @@ local DOORS = {
 -- hauling. A hold from shut raises it, from fully open lowers it, from part way reverses the last haul. `t` runs from
 -- 0 (closed) to 1 (open); a full haul takes upMs or downMs, a fall from fully open fallMs.
 -- lang:begin
-local PULL_CHAIN = "(Hold) Pull chain"
+local PULL_CHAIN = "world.door.pullChain"
 -- lang:end
 M.HAULED = {
     {

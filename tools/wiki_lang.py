@@ -2,7 +2,8 @@
 
 TEXTS[<code>] maps each English text of wiki_tables (headings, table headers, sentences with their %s/%d slots in the
 same order) to its translation; a text missing here stays English, and wiki_tables lists the missing ones when it
-runs. Item, calibre, liquid and supply drop names are not here: they come from the game's own strings_<code>.lua.
+runs. Item, calibre, liquid and supply drop names and item tooltips are not here: they come from the game's own
+data/lang/<code>.json.
 The Portuguese is European Portuguese, in the words the game uses (Bancada de trabalho, Sucata, Colete...).
 """
 from __future__ import annotations
@@ -10,7 +11,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-# the item tooltips wiki_tables.TOOLTIPS writes in place of lang_en.lua's, in Portuguese
+# the item tooltips wiki_tables.TOOLTIPS writes in place of en.json's, in Portuguese
 PROX_MINE_PT = "Prime [F] para a plantar e armar: fica pronta 5 segundos depois e qualquer jogador que chegue a 6 m fá-la explodir"
 TOOLTIPS_PT = {
     "Campfire": "Feita com 3 Toros de madeira e um Isqueiro (sem gasolina); segura comida e prime [F] junto à fogueira para a cozinhar",

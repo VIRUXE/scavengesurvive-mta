@@ -8,12 +8,12 @@
 
 -- lang:begin
 local NAMES = {
-    emergency_broadcast = "Emergency Broadcast",
-    capitol_wire = "Capitol Wire",
-    static_orbit = "Static Orbit",
-    jazz_age_ballroom = "Jazz Age Ballroom",
-    blue_parlor = "Blue Parlor Radio",
-    midnight_readings = "Midnight Readings",
+    emergency_broadcast = "radio.station.emergencyBroadcast",
+    capitol_wire = "radio.station.capitolWire",
+    static_orbit = "radio.station.staticOrbit",
+    jazz_age_ballroom = "radio.station.jazzAgeBallroom",
+    blue_parlor = "radio.station.blueParlor",
+    midnight_readings = "radio.station.midnightReadings",
 }
 -- lang:end
 

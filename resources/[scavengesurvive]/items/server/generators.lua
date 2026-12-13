@@ -34,9 +34,9 @@ return function(ctx)
     local TEXT = machines.TEXT
     -- lang:begin
     local CORD_TEXT = {
-        PLUGGED = "Cord plugged into the mains: Generator %d metres away",
-        NOGEN = "No Generator within 15 metres of the inlet",
-        UNPLUGGED = "Cord unplugged",
+        PLUGGED = "items.generator.pluggedDistance",
+        NOGEN = "items.generator.none",
+        UNPLUGGED = "items.generator.unplugged",
     }
     -- lang:end
 

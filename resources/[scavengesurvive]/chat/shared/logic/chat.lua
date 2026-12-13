@@ -20,7 +20,7 @@ end
 -- transmitting mode (global, radio, admin) also by that mode's text audience. The modes whose audiences are joined.
 chat.VOICE_REFRESH_MS = 500
 -- lang:begin
-chat.VOICE_MUTED = "You are muted: nobody hears your voice until the mute ends."
+chat.VOICE_MUTED = "chat.say.voiceMuted"
 -- lang:end
 
 function chat.voiceModes(mode)
@@ -107,39 +107,39 @@ chat.COPYRIGHT = 'Scavenge and Survive #33CCFF(Copyright (C) 2016 Barnaby "South
 -- The broadcast "has joined" line waits for the player's language (auth's playerJoinAnnounced): name, then the
 -- language under its own name. A lang template, translated per reader.
 -- lang:begin
-chat.JOINED = " >  #B8B8B8%s#FFFFFF has joined (%s)"
+chat.JOINED = "chat.say.joined"
 -- lang:end
 
--- A language by its English name, which lang then shows in the reader's own language: a Russian speaker's language
+-- A language by the key of its name, which lang then shows in the reader's own language: a Russian speaker's language
 -- reads "Russian" to an English reader and "Russo" to a Portuguese one, never "Русский". The game's own codes, and
 -- the ISO codes the translator may name as a line's source.
 -- lang:begin
 chat.LANGUAGES = {
-    en = "English",
-    es = "Spanish",
-    fr = "French",
-    pt = "Portuguese",
-    ptbr = "Brazilian Portuguese",
-    ru = "Russian",
-    ro = "Romanian",
-    id = "Indonesian",
-    bhs = "Bosnian",
-    cs = "Czech",
-    lv = "Latvian",
-    ary = "Moroccan Arabic",
-    sr = "Serbian",
-    ar = "Arabic",
-    de = "German",
-    it = "Italian",
-    pl = "Polish",
-    tr = "Turkish",
-    uk = "Ukrainian",
-    nl = "Dutch",
-    zh = "Chinese",
+    en = "chat.language.english",
+    es = "chat.language.spanish",
+    fr = "chat.language.french",
+    pt = "chat.language.portuguese",
+    ptbr = "chat.language.brazilianPortuguese",
+    ru = "chat.language.russian",
+    ro = "chat.language.romanian",
+    id = "chat.language.indonesian",
+    bhs = "chat.language.bosnian",
+    cs = "chat.language.czech",
+    lv = "chat.language.latvian",
+    ary = "chat.language.moroccanArabic",
+    sr = "chat.language.serbian",
+    ar = "chat.language.arabic",
+    de = "chat.language.german",
+    it = "chat.language.italian",
+    pl = "chat.language.polish",
+    tr = "chat.language.turkish",
+    uk = "chat.language.ukrainian",
+    nl = "chat.language.dutch",
+    zh = "chat.language.chinese",
 }
 -- lang:end
 
--- the English name of a language code, or the code itself in capitals when it is not one of the above
+-- the key of a language code's name, or the code itself in capitals (shown as is) when it is not one of the above
 function chat.languageName(code)
     code = tostring(code or ""):lower()
     return chat.LANGUAGES[code] or code:upper()
@@ -148,7 +148,7 @@ end
 -- The last HISTORY_SIZE global lines are replayed to a player who joins, under a header in their language.
 chat.HISTORY_SIZE = 6
 -- lang:begin
-chat.HISTORY_HEADER = " >  #AAAAAARecent global chat:"
+chat.HISTORY_HEADER = "chat.say.historyHeader"
 -- lang:end
 
 -- Appends a line to list and drops the oldest ones beyond HISTORY_SIZE.
@@ -180,12 +180,12 @@ chat.DROPPED_HELP = { restartinfo = true }
 
 -- Upstream's /help ends with "coded and owned by Southclaws ... all rights reserved"; the port credits both instead.
 -- lang:begin
-chat.HELP_FOOTER = "Scavenge and Survive by Southclaws, ported to MTA:SA by VIRUXE."
+chat.HELP_FOOTER = "chat.help.footer"
 -- lang:end
 
 -- tr(text): the window's own labels in the reader's language (the server passes lang.textFor for the player)
 local function identity(s)
-    return s
+    return exports.data:t("en", s)
 end
 
 -- The /help window: each "#RRGGBB/command - description" line becomes a row in its colour; upstream's other text
@@ -199,9 +199,9 @@ function chat.helpWindow(text, tr)
             rows[#rows + 1] = { cmd, desc, colour = colour }
         end
     end
-    local columns = { tr("Command"), tr("Description") }
+    local columns = { tr("chat.list.command"), tr("chat.list.description") }
     local footer = "#AFAFAF" .. tr(chat.HELP_FOOTER)
-    return { title = tr("General Information"), columns = columns, rows = rows, footer = footer }
+    return { title = tr("chat.info.generalTitle"), columns = columns, rows = rows, footer = footer }
 end
 
 -- /chatinfo: the text as coloured paragraphs.
@@ -216,7 +216,7 @@ function chat.listWindow(title, items, tr)
     for i, item in ipairs(items) do
         rows[#rows + 1] = { tostring(i), item }
     end
-    local header = #items == 0 and "#AAAAAA" .. tr("Nothing listed yet.") or nil
+    local header = #items == 0 and "#AAAAAA" .. tr("chat.list.empty") or nil
     return { title = title, header = header, columns = { "#", title }, rows = rows }
 end
 
@@ -226,11 +226,11 @@ function chat.staffWindow(staff, tr)
     tr = tr or identity
     local rows = {}
     for _, s in ipairs(staff) do
-        rows[#rows + 1] = { s.name, s.rank, s.online and tr("online") or "", colour = s.colour }
+        rows[#rows + 1] = { s.name, s.rank, s.online and tr("chat.staff.online") or "", colour = s.colour }
     end
-    local header = #staff == 0 and "#AAAAAA" .. tr("No staff yet.") or nil
-    local columns = { tr("Name"), tr("Rank"), tr("Status") }
-    return { title = tr("Staff"), header = header, columns = columns, rows = rows }
+    local header = #staff == 0 and "#AAAAAA" .. tr("chat.staff.empty") or nil
+    local columns = { tr("common.list.name"), tr("chat.list.rank"), tr("common.list.status") }
+    return { title = tr("common.mode.staff"), header = header, columns = columns, rows = rows }
 end
 
 -- /credits: the opening line, then one row per contributor.
@@ -241,8 +241,8 @@ function chat.creditsWindow(tr)
         rows[#rows + 1] = { c[1], tr(c[2]) }
     end
     local header = "#FFFF00" .. tr(chat.CREDITS_INTRO)
-    local columns = { tr("Contributor"), tr("Contribution") }
-    return { title = tr("Credits"), header = header, columns = columns, rows = rows }
+    local columns = { tr("chat.credits.contributor"), tr("chat.credits.contribution") }
+    return { title = tr("chat.info.creditsTitle"), header = header, columns = columns, rows = rows }
 end
 
 -- server.rules (upstream settings.ini array): entries separated by "|", blanks dropped.
@@ -262,37 +262,20 @@ end
 
 -- the opening line, then { contributor, contribution }; the texts show in the reader's language
 -- lang:begin
-chat.CREDITS_INTRO = "Scavenge and Survive was created by Southclaws (www.southcla.ws) and ported to MTA:SA by VIRUXE,"
-    .. " with these contributors:"
+chat.CREDITS_INTRO = "chat.credits.intro"
 -- lang:end
 chat.CREDITS = {
-    { "Y_Less", "Tons of useful code, libraries and conversations" },
-    { "Viruxe", "MTA:SA port, anti-cheat work" },
-    { "Kadaradam", "Fishing, Trees and lots of bug fixes" },
-    { "Eidorian", "French translation" },
-    { "Hiddos", "Better water detection code" },
-    { "YOLO", "Bosnian/Croatian/Serbian Translation" },
-    { "JJ", "Czech Translation" },
-    { "KingSergio", "Russian Translation" },
-    { "Blacky", "Romanian Translation" },
-    { "Reza", "Indonesian Translation" },
-    { "PrettyDiamond", "Spanish Translation" },
+    { "Y_Less", "chat.credits.thanksCode" },
+    { "Viruxe", "chat.credits.thanksPort" },
+    { "Kadaradam", "chat.credits.thanksFishing" },
+    { "Eidorian", "chat.credits.frenchTranslation" },
+    { "Hiddos", "chat.credits.thanksWater" },
+    { "YOLO", "chat.credits.bosnianTranslation" },
+    { "JJ", "chat.credits.czechTranslation" },
+    { "KingSergio", "chat.credits.russianTranslation" },
+    { "Blacky", "chat.credits.romanianTranslation" },
+    { "Reza", "chat.credits.indonesianTranslation" },
+    { "PrettyDiamond", "chat.credits.spanishTranslation" },
 }
--- the contributions, listed so tools/lang_qa collects them
--- lang:begin
-chat.CREDITS_WORK = {
-    "Tons of useful code, libraries and conversations",
-    "MTA:SA port, anti-cheat work",
-    "Fishing, Trees and lots of bug fixes",
-    "French translation",
-    "Better water detection code",
-    "Bosnian/Croatian/Serbian Translation",
-    "Czech Translation",
-    "Russian Translation",
-    "Romanian Translation",
-    "Indonesian Translation",
-    "Spanish Translation",
-}
--- lang:end
 
 return chat

@@ -1,0 +1,4874 @@
+{
+  "auth": {
+    "access": {
+      "banned": "Baneado: %s",
+      "never": "Nunca",
+      "notInWhitelist": "No está en la lista blanca",
+      "notWhitelisted": "No está en la lista blanca",
+      "timeRemaining": "Tiempo restante: %02d:%02d"
+    },
+    "ban": {
+      "header": "Estás baneado (desde %s por %s).",
+      "reason": "Motivo: %s",
+      "unban": "Desbaneo: %s"
+    },
+    "email": {
+      "askBody": "¿Quieres recibir noticias de Scavenge & Survive? Escribe tu dirección de email y te enviaremos un código de confirmación de 6 dígitos.\nTambién puedes elegir Omitir y jugar sin dirección de email.",
+      "badFormat": "Eso no es una dirección de email válida (nombre@ejemplo.com).",
+      "codeBody": "Hemos enviado un código de 6 dígitos a %s.\nEscríbelo abajo y pulsa Aceptar.\n\nRevisa la bandeja de entrada y la carpeta de spam; puede tardar un minuto.\n¿Dirección equivocada? Escribe la correcta en la casilla.\n¿No ha llegado nada? Deja la casilla vacía y pulsa Aceptar para recibir un código nuevo (una vez por minuto).",
+      "codeTitle": "Introduce tu código de confirmación",
+      "cooldown": "Espera %d segundos antes de pedir otro código.",
+      "dbError": "Algo ha fallado, inténtalo de nuevo.",
+      "empty": "Escribe tu dirección de email.",
+      "expired": "Ese código ha caducado. Uno nuevo está en camino.",
+      "leftReason": "Se fue sin confirmar el email",
+      "limitReason": "Demasiados emails de confirmación, vuelve a entrar más tarde",
+      "locked": "Demasiados códigos incorrectos. Uno nuevo está en camino.",
+      "notCode": "Escribe el código de 6 dígitos del email.",
+      "registerNote": "Después de crear tu cuenta, puedes añadir una dirección de email para recibir las noticias del servidor.",
+      "sent": "Un código nuevo está en camino.",
+      "skip": "Omitir",
+      "spaces": "Las direcciones de email no llevan espacios.",
+      "taken": "Esa dirección de email ya la usan 3 cuentas. Usa otra.",
+      "title": "Noticias del servidor por email",
+      "tooLong": "Esa dirección de email es demasiado larga.",
+      "wrongCode": "Código incorrecto, quedan %d intentos."
+    },
+    "language": {
+      "setTo": "Idioma cambiado a %s."
+    },
+    "login": {
+      "alreadyOnline": "La cuenta ya está en línea",
+      "inactive": "Cuenta inactiva",
+      "leftWithoutLogin": "Se fue sin iniciar sesión",
+      "leftWithoutRegistering": "Se fue sin registrarse",
+      "loadFailed": "Error al cargar la cuenta",
+      "logInFirst": "Inicia sesión primero.",
+      "needLogin": " >  Debes haber iniciado sesión para usar ese comando"
+    },
+    "mail": {
+      "body": "Hola %s,\n\nTu código de confirmación de Scavenge & Survive es:\n\n    %s\n\nEscríbelo en la ventana del juego. Es válido durante 15 minutos.\n\nSi no lo has solicitado, ignora este email.\n\nScavenge & Survive",
+      "subject": "Tu código de confirmación de Scavenge & Survive: %s"
+    },
+    "password": {
+      "changeFailed": " >  ¡Se ha producido un error! Contacta con un administrador",
+      "changed": " >  ¡Contraseña cambiada correctamente a #33CCFF%s#FFFF00!",
+      "lengthRule": " >  La contraseña debe tener entre 4 y 32 caracteres.",
+      "noMatch": " >  La contraseña que has escrito no coincide con tu contraseña actual.",
+      "usage": "Uso: /changepass [contraseña antigua] [contraseña nueva]"
+    },
+    "prompt": {
+      "loginBody": "#FFFFFF¡Bienvenido de nuevo, %s#FFFFFF! Inicia sesión en tu cuenta abajo.\n\n#FFFF00Disfruta de tu estancia :)",
+      "loginTitle": "Iniciar sesión en tu cuenta",
+      "registerBody": "#FFFFFFHola %s#FFFFFF, ¡debes ser nuevo aquí!\nPor favor crea una cuenta introduciendo una #33CCFFcontraseña#FFFFFF abajo:",
+      "registerTitle": "Registrar una cuenta nueva",
+      "rulesLine": "#008080Dedica un momento a leer #33CCFF/rules #008080y #33CCFF/help #008080antes de lanzarte al juego.",
+      "tipFight": "Tienes que luchar para sobrevivir en un páramo apocalíptico.",
+      "tipGroup": "Tendrás más posibilidades en grupo, pero ten cuidado en quién confías.",
+      "tipSupplies": "Hay suministros repartidos por ahí, pero las armas escasean.",
+      "tipUnarmed": "Evita atacar a jugadores desarmados: se asustan con facilidad, pero volverán, y en mayor número...",
+      "welcomeTitle": "Bienvenido al servidor",
+      "wrongPassword": "¡Contraseña incorrecta! %d de 5 intentos"
+    },
+    "tooltip": {
+      "disabled": " >  Consejos desactivados",
+      "enabled": " >  Consejos activados"
+    },
+    "whitelist": {
+      "active": " >  Lista blanca activa.",
+      "autoDeactivated": "Lista blanca automática: lista blanca desactivada.",
+      "notListed": " >  No estás en la lista blanca."
+    }
+  },
+  "building": {
+    "progress": {
+      "building": "Construyendo %s",
+      "modifying": "Modificando %s",
+      "removing": "Quitando %s"
+    },
+    "tweak": {
+      "down": "Bajar",
+      "editLabel": "Editar: [LALT]",
+      "moveLabel": "Mover",
+      "tipDefence": "La flecha indica el frente y los lados vulnerables\nAléjate del objeto para moverlo\nPulsa [LALT] para mostrar el ratón\nHaz clic en Hecho para terminar",
+      "tipItem": "Aléjate del objeto para moverlo\nPulsa [LALT] para mostrar el ratón\nHaz clic en Hecho para terminar",
+      "up": "Subir"
+    }
+  },
+  "calibre": {
+    "12g": "Calibre 12",
+    "film": "Carrete de fotos",
+    "fuel": "Combustible",
+    "rpg": "Lanzacohetes RPG"
+  },
+  "character": {
+    "activity": {
+      "crouching": "Agachado",
+      "driving": "Conduciendo",
+      "falling": "Cayendo",
+      "running": "Corriendo",
+      "sprinting": "Esprintando",
+      "swimming": "Nadando",
+      "walking": "Caminando"
+    },
+    "body": {
+      "beaten": "Murió a golpes.",
+      "bleeding": "Murió desangrado.",
+      "burned": "Todo el cuerpo está carbonizado y quemado.",
+      "camera": "De algún modo, lo mató una cámara.",
+      "chainsaw": "Hay trozos por todas partes, seguramente le pasaron una motosierra por el torso.",
+      "drowned": "Murió ahogado.",
+      "explosion": "Sufrió una conmoción enorme por una explosión.",
+      "fall": "Casi todos los huesos están rotos, parece que cayó desde mucha altura.",
+      "goggles": "De algún modo, lo mataron unas gafas.",
+      "injectedAir": "Espuma en la boca y la marca de una aguja: se inyectó aire.",
+      "knife": "Sufrió pequeñas laceraciones en el torso, posiblemente de un cuchillo.",
+      "shot": "Murió desangrado por lo que parecen balas.",
+      "sprayed": "Lo rociaron y lo asfixiaron con una sustancia a alta presión.",
+      "starved": "Murió de hambre.",
+      "sword": "Grandes laceraciones cubren el torso y la cabeza, parece obra de una espada muy afilada.",
+      "toxic": "Los labios están azules y los pulmones quemados: respiró gas venenoso.",
+      "unknown": "Murió por una causa desconocida."
+    },
+    "combat": {
+      "combatLogged": "¡%s se desconectó en combate!"
+    },
+    "death": {
+      "playAgain": "Jugar de nuevo",
+      "youAreDead": "¡ESTÁS MUERTO!"
+    },
+    "drugs": {
+      "adrenaline": "Adrenalina",
+      "morphine": "Morfina"
+    },
+    "ground": {
+      "movedOnFoot": "Estabas atascado, así que te movimos a un terreno despejado cercano.",
+      "movedWithVehicle": "Estabas atascado, así que te movimos a ti y a tu vehículo a un terreno despejado cercano."
+    },
+    "hunger": {
+      "stomachGrowls": "Te ruge el estómago",
+      "weak": "Te sientes débil por el hambre"
+    },
+    "medical": {
+      "bleedReduced": "Sangrado reducido de %f a %f",
+      "infected": "¡Tu herida se ha infectado!",
+      "taken": "Has tomado %s",
+      "wornOff": "Se te ha pasado el efecto de %s",
+      "woundsHealed": "%d heridas curadas"
+    },
+    "pills": {
+      "antibiotics": "Antibióticos",
+      "lsd": "LSD",
+      "painkiller": "Analgésico"
+    },
+    "poses": {
+      "aimShoutHelp": " >  Uso: /aimshout [texto] - Define un texto personalizado que puedes enviar pulsando a la vez las teclas de APUNTAR y MIRAR ATRÁS.",
+      "aimShoutSet": " >  AimShout establecido como '%s'",
+      "handsUp": "Tienes las manos arriba. Agáchate para bajarlas."
+    },
+    "skill": {
+      "adequate": "Competente",
+      "experienced": "Experimentado",
+      "intermediate": "Intermedio",
+      "master": "Maestro",
+      "novice": "Novato"
+    },
+    "thirst": {
+      "mouthDry": "Tienes la boca seca",
+      "needWater": "Necesitas agua urgentemente"
+    },
+    "travel": {
+      "activity": "Actividad",
+      "climbs": "Escaladas",
+      "distance": "Distancia",
+      "jumps": "Saltos",
+      "ladders": "Escaleras",
+      "sessionHeader": "Movimiento en esta sesión (se reinicia al iniciar sesión)",
+      "title": "Estadísticas de viaje"
+    }
+  },
+  "chat": {
+    "args": {
+      "action": "acción",
+      "actionAbout": "lo que haces, por ejemplo saluda con la mano",
+      "frequency": "frecuencia",
+      "frequencyAbout": "De 87.5 a 108.0. Te oyen los jugadores en la misma frecuencia.",
+      "globalAbout": "qué decir. Déjalo vacío para cambiar al chat global",
+      "localAbout": "qué decir. Déjalo vacío para cambiar al chat local",
+      "message": "mensaje",
+      "newPassword": "contraseña nueva",
+      "newPasswordAbout": "la contraseña que quieres usar a partir de ahora, sin espacios",
+      "oldPassword": "contraseña actual",
+      "oldPasswordAbout": "la contraseña que usas ahora",
+      "radioAbout": "qué decir. Déjalo vacío para cambiar al chat de radio",
+      "shout": "grito",
+      "shoutAbout": "hasta 128 caracteres en el chat local",
+      "state": "estado",
+      "stateAbout": "encender o apagar la radio. Déjalo vacío para abrir el panel"
+    },
+    "commands": {
+      "admins": "mostrar el equipo y quién está en línea",
+      "aimshout": "elegir qué gritas al apuntar y mirar hacia atrás",
+      "changepass": "cambiar tu contraseña",
+      "chatGlobal": "hablar con todos",
+      "chatLocal": "hablar con los jugadores cercanos",
+      "chatRadio": "hablar por radio",
+      "chatinfo": "explicar cómo funciona el chat",
+      "craft": "fabricar con lo que tienes en la mano y lo que hay cerca",
+      "credits": "mostrar quién hizo el juego",
+      "dropall": "soltar todo lo que llevas y rendirte",
+      "flipkick": "dar una patada con voltereta",
+      "freq": "sintonizar la radio",
+      "help": "abrir la ventana de ayuda",
+      "lang": "cambiar tu idioma",
+      "lay": "tumbarte donde estás",
+      "lock": "cerrar o abrir el coche en el que vas",
+      "me": "mostrar lo que haces a los jugadores cercanos",
+      "motd": "mostrar el mensaje del día",
+      "mstats": "mostrar cuánto te has desplazado",
+      "pos": "mostrar dónde estás",
+      "quiet": "ocultar o mostrar el chat global",
+      "radio": "abrir la radio",
+      "recipes": "todas las recetas de fabricación",
+      "rules": "mostrar las reglas",
+      "tooltips": "activar o desactivar los consejos",
+      "tutorial": "salir del tutorial",
+      "welcome": "volver a mostrar la ventana de bienvenida"
+    },
+    "credits": {
+      "bosnianTranslation": "Traducción al bosnio/croata/serbio",
+      "contribution": "Contribución",
+      "contributor": "Colaborador",
+      "czechTranslation": "Traducción al checo",
+      "frenchTranslation": "Traducción al francés",
+      "indonesianTranslation": "Traducción al indonesio",
+      "intro": "Scavenge and Survive fue creado por Southclaws (www.southcla.ws) y portado a MTA:SA por VIRUXE, con estos colaboradores:",
+      "romanianTranslation": "Traducción al rumano",
+      "russianTranslation": "Traducción al ruso",
+      "spanishTranslation": "Traducción al español",
+      "thanksCode": "Montones de código útil, bibliotecas y conversaciones",
+      "thanksFishing": "Pesca, árboles y muchas correcciones de errores",
+      "thanksPort": "Port a MTA:SA, trabajo en el anticheat",
+      "thanksWater": "Mejor código de detección de agua"
+    },
+    "help": {
+      "actionHeader": "Qué hace",
+      "aliveBandage": "Para parar el sangrado: ten una venda en la mano y mantén {interact} durante 4 segundos.",
+      "aliveBleed": "¿Te han dado un tiro o una cuchillada? Estás sangrando y pierdes salud cada segundo.",
+      "aliveDrink": "Cuando la barra azul esté baja, bebe. Ten la bebida en la mano y mantén {interact} para dar sorbos.",
+      "aliveEat": "Cuando la barra verde esté baja, come. Ten la comida en la mano y pulsa {interact}.",
+      "aliveInventory": "Pulsa {inventory} para abrir tu inventario. A la izquierda muestra tus heridas, el sangrado y si estás enfermo.",
+      "aliveLowBars": "Si el hambre o la sed bajan de 20, empiezas a perder salud.",
+      "aliveRaw": "La carne cruda y el pescado crudo te ponen enfermo. Cocínalos antes en una hoguera.",
+      "aliveTitle": "Seguir vivo",
+      "aliveWarn": "Véndate enseguida. Un sangrado pequeño es fácil de parar. Uno grande te mata.",
+      "back": "< Volver",
+      "carsBonnet": "Batería o motor: ponte delante con las manos vacías y pulsa {enginebay} para abrir el capó.",
+      "carsCondition": "La mayoría de coches que encuentras están rotos, con poca gasolina o cerrados con llave.",
+      "carsEngine": "El motor necesita gasolina y una batería.",
+      "carsEnter": "Sube con {interact}. Luego mantén {putaway} para arrancar el motor.",
+      "carsFuel": "¿Sin gasolina? Llena un Bidón de gasolina en el surtidor de una gasolinera y luego échala por el lado del coche.",
+      "carsLock": "Cierra las puertas desde dentro con /lock antes de bajarte del coche.",
+      "carsRepair": "Para reparar: abre el capó, ponte delante con una herramienta en la mano y pulsa {enginebay}. Los coches muy rotos necesitan antes una Llave fija.",
+      "carsTitle": "Coches",
+      "carsTrunk": "En la parte de atrás de un coche, pulsa {interact} para abrir el maletero. Puedes guardar objetos en él.",
+      "carsWarn": "Un coche que nadie usa en 3 días desaparece, con todo lo que hay en su maletero.",
+      "cmdBug": "avisar de un fallo, seguir tus avisos",
+      "cmdChatModes": "hablar cerca, con todos o por la radio",
+      "cmdReport": "avisar al staff de un jugador",
+      "commandsTitle": "Comandos",
+      "craftCombine": "Combinar: ten un objeto en la mano, abre el inventario, elige el otro objeto y pulsa Combinar.",
+      "craftGround": "Construir en el suelo: suelta las piezas, ten la herramienta en la mano y mantén {interact} junto a ellas.",
+      "craftMake": "Puedes hacer objetos nuevos con los objetos que tienes.",
+      "craftRecipes": "Escribe /recipes para ver todas las recetas.",
+      "craftTip": "Cada receta de /recipes dice qué herramienta necesitas.",
+      "craftTitle": "Fabricación",
+      "craftWorkbench": "Banco de trabajo: mete las piezas en el banco de trabajo, ten la herramienta en la mano y mantén {interact} junto a él.",
+      "deathFinal": "Con 0 de salud tu personaje muere para siempre.",
+      "deathLoot": "Todo lo que llevabas cae junto a tu cuerpo. Cualquiera puede cogerlo, incluso quien te mató.",
+      "deathQuit": "Salir del juego en mitad de una pelea también te mata.",
+      "deathRespawn": "Vuelves a empezar en una playa casi sin nada.",
+      "deathTip": "Esconde tus mejores cosas en una tienda o en un coche cerrado con llave antes de arriesgarte.",
+      "deathTitle": "Muerte",
+      "footer": "Scavenge and Survive de Southclaws, portado a MTA:SA por VIRUXE.",
+      "hint": "Escribe /help cuando quieras para abrir esta ventana otra vez.",
+      "hold": "Mantén %s",
+      "itemsBag": "¡Busca una bolsa! Tenla en la mano y pulsa {putaway} para ponértela. En una bolsa cabe mucho más.",
+      "itemsBig": "Los objetos grandes ocupan más huecos. Los muy grandes solo se pueden llevar en las manos.",
+      "itemsChoose": "En el inventario, elige un objeto para ver qué puedes hacer con él.",
+      "itemsGround": "Cajas y bolsas en el suelo: pulsa {interact} una vez para mirar dentro, mantén {interact} para recogerlas.",
+      "itemsHands": "Solo puedes tener un objeto en las manos a la vez.",
+      "itemsPockets": "Pulsa {putaway} para guardarlo en los bolsillos. Tus bolsillos tienen 6 huecos.",
+      "itemsSee": "Pulsa {inventory} para ver todo lo que llevas y lo que tienes puesto.",
+      "itemsTip": "Tu primera bolsa es lo mejor que puedes encontrar. Busca una antes que nada.",
+      "itemsTitle": "Objetos y bolsas",
+      "keyCarEngine": "En un coche: mantenla para arrancar el motor",
+      "keyCarLights": "En un coche: encender y apagar las luces",
+      "keyCarRadio": "En un coche: radio",
+      "keyChat": "Hablar en el chat",
+      "keyDropitem": "Soltar lo que tienes en la mano, o dárselo al jugador que tienes al lado",
+      "keyEngine": "En el motor de un vehículo: abrir el capó, montar piezas, reparar",
+      "keyHeader": "Tecla",
+      "keyInteract": "Recoger, usar, comer, abrir",
+      "keyInteractHold": "Recoger una bolsa o una caja (pulsar una vez la abre)",
+      "keyInventory": "Abrir y cerrar tu inventario",
+      "keyPutaway": "Guardar lo que tienes en la mano, ponerte una bolsa",
+      "keyReload": "Recargar tu arma",
+      "keysTip": "¿No sabes qué hace una tecla? Mira las teclas amarillas arriba a la derecha de la pantalla. Muestran lo que hace cada tecla en este momento.",
+      "keysTitle": "Teclas",
+      "next": "Siguiente >",
+      "startBars": "Arriba a la derecha de la pantalla: la barra roja es tu salud, la azul es tu sed y la verde es tu hambre.",
+      "startDie": "Si mueres, pierdes todo lo que llevas y empiezas de nuevo sin nada.",
+      "startFind": "Busca lo que necesitas para seguir vivo: comida, bebida, una bolsa, herramientas y armas.",
+      "startIntro": "Esto es un juego de supervivencia. Solo tienes una vida.",
+      "startPickup": "Acércate a un objeto y pulsa {interact} para recogerlo.",
+      "startPlayers": "Otros jugadores pueden ayudarte o matarte. Ten cuidado con quién te fías.",
+      "startSearch": "Busca en casas, patios, tiendas y coches. Los objetos en el suelo muestran su nombre en amarillo.",
+      "startTip": "Haz clic en los botones de la izquierda, o pulsa Siguiente, para leer el resto. Solo te llevará un minuto.",
+      "startTitle": "Empieza aquí",
+      "talkAdmins": "¿Necesitas que te ayude una persona? /admins muestra quién es del staff.",
+      "talkBug": "¿Has encontrado un fallo? Ponte donde ocurre y escribe /bug.",
+      "talkChannels": "/l habla con los jugadores cerca de ti, /g con todos, /r por tu radio.",
+      "talkPress": "Pulsa {chat} para hablar.",
+      "talkReport": "¿Alguien hace trampas o rompe las reglas? /report <nombre> avisa al staff.",
+      "talkRules": "/rules muestra las reglas. Léelas: si las rompes, te banean.",
+      "talkTip": "Sé amable con los jugadores nuevos. Todos fuimos nuevos alguna vez.",
+      "talkTitle": "Chat y ayuda",
+      "tipLabel": "CONSEJO",
+      "title": "Ayuda",
+      "warnLabel": "CUIDADO",
+      "weaponsAmmo": "Cada arma de fuego usa un solo tipo de munición.",
+      "weaponsHolster": "Pulsa {putaway} para guardar el arma en la funda. Pulsa la misma tecla con las manos vacías para sacarla.",
+      "weaponsLoad": "Para cargar un arma: tenla en la mano, ponte encima de su munición en el suelo y pulsa {interact}.",
+      "weaponsMelee": "Los cuchillos, bates y otras armas cuerpo a cuerpo no necesitan munición.",
+      "weaponsReload": "Pulsa {reloadweapon} para recargar. Mantén {dropitem} para sacar la munición.",
+      "weaponsTitle": "Armas",
+      "weaponsWarn": "Disparar hace mucho ruido. Otros jugadores lo oyen y vienen a mirar."
+    },
+    "info": {
+      "chatText": "#FFFF00Información de comunicación:\n\n\n#FFFFFFEl chat se divide en 3 tipos: Global, Local y Radio.\n\n\t#33AA33El chat Global (/G) lo ve todo el mundo, puedes ignorarlo con #FFFFFF/quiet\n\n\t#33CCFFEl chat Local (/L) solo es visible en un radio de 40 m del emisor.\n\n\t#FFAA00El chat de Radio (/R) se envía en frecuencias específicas, útil para chat privado o de clan.\n\n\n#FFFFFFPuedes escribir el comando solo para cambiar a ese modo\nO escribir el comando seguido de un texto para enviar un mensaje a ese chat concreto.\n\nSi hablas con alguien a tu lado, #FFFF00¡USA LOCAL O RADIO!\n#FFFFFFSi envías chat innecesario al global, serás silenciado.",
+      "chatTitle": "Chat",
+      "commandsText": "\t#E85454/rules - lista de reglas del servidor\n\n\t#33AA33/admins - personal del servidor\n\n\t#FFFF00/motd - ver el mensaje del día\n\n\t#FFFF00/credits - gente genial\n\n\t#33CCFF/chatinfo - información sobre el chat\n\n\t#FFAA00/restartinfo - información sobre reinicios del servidor/guardado de objetos\n\n\t#FFFF00/tooltips - activar y desactivar consejos útiles\n\n\t#A52A2A/dropall - suelta todos tus objetos y ríndete\n\n\t#00FD4D/changepass - cambiar tu contraseña\n\n\n#FFFFFFScript del servidor programado y propiedad de #33AA33Southclaws #FFFFFF(south@cla.ws) todos los derechos reservados.",
+      "creditsTitle": "Créditos",
+      "generalTitle": "Información general",
+      "motdTitle": "Mensaje del día",
+      "rulesTitle": "Reglas"
+    },
+    "language": {
+      "arabic": "árabe",
+      "bosnian": "bosnio",
+      "brazilianPortuguese": "portugués de Brasil",
+      "chinese": "chino",
+      "czech": "checo",
+      "dutch": "neerlandés",
+      "english": "inglés",
+      "french": "francés",
+      "german": "alemán",
+      "indonesian": "indonesio",
+      "italian": "italiano",
+      "latvian": "letón",
+      "moroccanArabic": "árabe marroquí",
+      "polish": "polaco",
+      "portuguese": "portugués",
+      "romanian": "rumano",
+      "russian": "ruso",
+      "serbian": "serbio",
+      "spanish": "español",
+      "turkish": "turco",
+      "ukrainian": "ucraniano"
+    },
+    "list": {
+      "command": "Comando",
+      "description": "Descripción",
+      "empty": "Aún no hay nada en la lista.",
+      "rank": "Rango"
+    },
+    "mode": {
+      "everyone": "Todos",
+      "everyoneHint": "Habla con todos",
+      "metres": "%d m",
+      "near": "Cerca",
+      "nearHint": "Habla con los jugadores cercanos",
+      "radioHint": "Habla por radio",
+      "staffHint": "Habla con el equipo"
+    },
+    "page": {
+      "optional": "opcional",
+      "tab": "Tab"
+    },
+    "radio": {
+      "adminOn": " >  Chat de administración activado.",
+      "frequencyOn": " >  Has encendido tu radio en la frecuencia %.2f.",
+      "globalOn": " >  Has encendido tu radio en la frecuencia global.",
+      "off": " >  Has apagado tu radio, el chat no se retransmite.",
+      "receiverOff": " >  Has apagado el receptor global de tu radio, no verás nada del chat global.",
+      "receiverOn": " >  Has encendido el receptor global de tu radio, ahora verás todo el chat global."
+    },
+    "say": {
+      "historyHeader": " >  #AAAAAAChat global reciente:",
+      "joined": " >  #B8B8B8%s#FFFFFF se ha unido (%s)",
+      "mutedFlood": " >  Silenciado en el chat global durante #FFAA0030 #E85454segundos por flood en el chat",
+      "noMotd": "No hay mensaje del día.",
+      "noOneNearby": "Nadie cerca vio tu mensaje. /g <mensaje> habla con todos.",
+      "position": "Posición: #33CCFF%.2f, %.2f, %.2f",
+      "unknownCommand": "El comando /%s no existe. /help explica lo básico.",
+      "voiceMuted": "Estás silenciado: nadie oye tu voz hasta que termine el silencio."
+    },
+    "staff": {
+      "empty": "Aún no hay staff.",
+      "online": "en línea"
+    },
+    "tips": {
+      "antibiotics": "Las Pastillas antibióticas curan una infección alimentaria. Una Venda antiséptica o un Maletín médico cura una herida infectada.",
+      "bleeding": "Mientras sangras, tu salud no se recupera. El inventario muestra lo rápido que sangras.",
+      "bothHands": "Los cajones, las ruedas y los paneles necesitan las dos manos. Nunca caben en una bolsa.",
+      "bug": "¿Has encontrado un fallo? Ponte donde ocurre y escribe /bug: tu posición se envía con el aviso.",
+      "campfire": "Haz una Hoguera con 3 Troncos y enciéndela con un Mechero. Arde 10 minutos, 2 bajo la lluvia.",
+      "carEngine": "En un coche, mantén {putaway} para arrancar el motor. Un toque solo gira la llave.",
+      "carLights": "Apaga las luces ({dropitem}) al aparcar: con el motor apagado agotan la batería a un ritmo del 12% a la hora.",
+      "carLock": "/lock no evita que un coche aparcado desaparezca. Una cerradura propia sí: un Kit de cerrajero o un Candado y cadena.",
+      "carMoved": "Un coche movido de donde estaba y sin usar durante 3 días desaparece, con el maletero y todo. Úsalo para conservarlo.",
+      "carStart": "Un coche solo arranca con combustible, batería al 10% o más y más de 300 de salud.",
+      "channels": "/l habla con los jugadores cerca de ti, /g con todos, /r por tu radio. /quiet oculta el chat global.",
+      "defences": "Construye defensas con un Martillo. Solo una Palanca las derriba, y solo desde dentro.",
+      "dirtyBandage": "Las Vendas sucias pueden infectar una herida. Las Vendas antisépticas nunca.",
+      "drawGun": "Con las manos vacías, pulsa {putaway} para sacar el arma de la funda.",
+      "giveItem": "Junto a un jugador, pulsa {dropitem} para darle lo que sostienes.",
+      "holdBag": "Mantén {interact} en una bolsa o caja para recogerla con todo lo que lleva. Un toque la abre.",
+      "keypad": "Pon un Motor a una defensa y luego un Teclado numérico. ¡No dejes el código 0000!",
+      "language": "Cambia de idioma cuando quieras con /lang. El chat de los demás jugadores también se traduce para ti.",
+      "loot": "Nunca aparece botín a menos de 150 m de un jugador. Un sitio ya registrado se rellena tras 3 a 9 horas.",
+      "newHere": "¿Nuevo por aquí? Escribe /help: explica lo básico en pocos minutos.",
+      "oneLife": "Solo tienes una vida. Al morir, lo que llevas queda junto a tu cuerpo y empiezas de nuevo sin nada.",
+      "petrol": "Llena un Bidón de gasolina (20 L) en un surtidor. Cada vertido pone hasta 10 L en el coche.",
+      "quitHurt": "Salir del juego en los 30 segundos tras recibir daño de un jugador mata a tu personaje.",
+      "radio": "Sintoniza tu radio con /freq (87.5 a 108.0). Quien esté en la misma frecuencia te oye en /r.",
+      "raiseHands": "Sprint + agacharse levanta las manos. /dropall suelta todo lo que llevas y te rindes.",
+      "rawFood": "La carne cruda y el pescado crudo te enferman. Cocínalos en una Hoguera (60 s) o una Barbacoa (30 s).",
+      "recipes": "Escribe /recipes para ver todas las recetas y la herramienta que pide cada una.",
+      "report": "¿Alguien rompe las reglas? /report <name> avisa al staff.",
+      "salty": "Los snacks salados dan sed, y el agua de mar da aún más. Nunca la bebas.",
+      "slots": "Tus bolsillos tienen 6 huecos. Una bolsa añade de 7 (Bolsa pequeña) a 19 (Mochila de viaje). ¡Encuentra una primero!",
+      "supplyDrop": "Los suministros caídos se anuncian en el chat, con el lugar donde aterrizan. ¡Llega primero!",
+      "tooltips": "¿No quieres estos consejos? /tooltips los desactiva, y los vuelve a activar.",
+      "wounds": "Las heridas nunca se curan solas. Un Botiquín o un Maletín médico las quita."
+    }
+  },
+  "cinema": {
+    "list": {
+      "filmDuration": "%s, %d min",
+      "title": "Proyector"
+    },
+    "menu": {
+      "stop": "Detener el proyector",
+      "useProjector": "Usar el proyector"
+    },
+    "msg": {
+      "noPower": "El proyector no tiene corriente"
+    }
+  },
+  "common": {
+    "action": {
+      "accessMachine": "Acceder a la máquina",
+      "activate": "Activar",
+      "cancel": "Cancelar",
+      "editSign": "Editar señal",
+      "inspectPlantPot": "Inspeccionar maceta",
+      "interact": "Interactuar",
+      "investigate": "Investigar",
+      "openStash": "Abrir el alijo",
+      "openSupplyCrate": "Abrir cajón de suministros",
+      "openWeaponCache": "Abrir alijo de armas",
+      "pickUp": "Recoger",
+      "startGenerator": "Arrancar generador",
+      "stopGenerator": "Parar generador",
+      "takeTorch": "Coger soplete",
+      "use": "Usar",
+      "wear": "Vestir"
+    },
+    "battery": {
+      "alreadyIn": "Ya tiene una batería dentro",
+      "flat": "Esa Batería de herramienta está agotada",
+      "installed": "Batería de herramienta colocada: %d%%",
+      "none": "No tiene ninguna batería dentro",
+      "takenOut": "Batería de herramienta sacada: %d%%"
+    },
+    "bay": {
+      "takeOutBattery": "Sacar la batería",
+      "takeOutStarter": "Sacar el motor de arranque"
+    },
+    "bomb": {
+      "proximityPrimed": " >  Mina de proximidad activada"
+    },
+    "box": {
+      "pockets": "Bolsillos"
+    },
+    "category": {
+      "construction": "Construcción"
+    },
+    "drugs": {
+      "air": "Aire",
+      "antibiotic": "Antibiótico",
+      "heroin": "Heroína",
+      "painkill": "Analgés."
+    },
+    "dumpster": {
+      "open": "Abrir contenedor de basura"
+    },
+    "help": {
+      "close": "Cerrar"
+    },
+    "inventory": {
+      "bag": "Bolsa",
+      "batteryLevel": "Batería %d%%",
+      "drop": "Tirar"
+    },
+    "kind": {
+      "vehicle": "Vehículo"
+    },
+    "label": {
+      "battery": "batería"
+    },
+    "list": {
+      "name": "Nombre",
+      "status": "Estado"
+    },
+    "lock": {
+      "locked": "Con llave",
+      "noKey": "sin llave"
+    },
+    "mode": {
+      "radio": "Radio",
+      "staff": "Staff"
+    },
+    "part": {
+      "trunk": "Maletero"
+    },
+    "prompt": {
+      "accept": "Aceptar",
+      "leave": "Salir"
+    },
+    "state": {
+      "knockedOut": "Inconsciente"
+    },
+    "step": {
+      "twistWires": "Retorcer los cables para arrancar"
+    },
+    "tips": {
+      "tooltipsFooter": "Escribe /tooltips para activar o desactivar estos mensajes"
+    },
+    "travel": {
+      "time": "Tiempo"
+    },
+    "tweak": {
+      "done": "Hecho"
+    },
+    "vehicle": {
+      "untieRope": "Desatar la cuerda"
+    },
+    "weapon": {
+      "putAway": "Guardar",
+      "reload": "Recargar"
+    },
+    "weld": {
+      "attachBlocksDoor": "Bloquearía la puerta",
+      "attachClash": "Chocaría con otra defensa",
+      "attachDoorOnly": "Una puerta solo va en la puerta del remolque",
+      "attachMiss": "Apunta al remolque",
+      "attachNotMetal": "Solo se pueden soldar defensas de metal"
+    }
+  },
+  "crafting": {
+    "category": {
+      "all": "Todo",
+      "combine": "Combinación",
+      "cooking": "Cocina",
+      "gathering": "Recolección",
+      "machines": "Máquinas",
+      "workbench": "Banco de trabajo"
+    },
+    "craft": {
+      "needWorkbench": "Necesitas un banco de trabajo para combinar eso"
+    },
+    "note": {
+      "takeDownAgain": "Se puede desmontar de nuevo con %s."
+    },
+    "progress": {
+      "constructing": "Construyendo %s",
+      "crafting": "Fabricando %s",
+      "deconstructing": "Desmontando %s"
+    },
+    "step": {
+      "antennaMast": "Colócalo a menos de 6 metros de un Equipo de radio y el equipo llega una vez y media más lejos.",
+      "benchCombine": "O pon en un Banco de trabajo solo los objetos de arriba y, con %s en la mano, mantén [F] junto a él unos %d segundos; el resultado queda sobre el banco.",
+      "benchF": "Ponte junto al Banco de trabajo y mantén [F] unos %d segundos.",
+      "combine": "Equipa el %s y luego elige 'Combinar' sobre el %s en tu inventario.",
+      "drop": "Suelta en el suelo los objetos de arriba, todos juntos.",
+      "fillBench": "Pon en el Banco de trabajo solo los objetos de arriba.",
+      "findBench": "Busca un Banco de trabajo o construye uno (mira Construcción).",
+      "hold": "Sostén en la mano: %s.",
+      "holdF": "Ponte a su lado y mantén [F] unos %d segundos.",
+      "lockCodeFirst": "El candado tiene que estar abierto. Ponle antes un código que vayas a recordar: el candado y cadena cierra una moto u otro vehículo sin puertas, y solo ese código lo abre.",
+      "lockKeyFirst": "El candado necesita antes su llave. El candado y cadena cierra una moto u otro vehículo sin puertas, y la llave del candado lo abre.",
+      "padlockKey": "Le da al candado una cerradura nueva y a ti su llave, en tu inventario o en un Banco de trabajo. El kit se conserva; una llave anterior deja de servir.",
+      "radioSet": "Funciona con un Generador con combustible a menos de 8 metros o en un edificio con la red eléctrica encendida. Bidireccional, llega más lejos que cualquier radio portátil; en modo Emisión, tu voz y tus líneas de radio llegan a todos los que estén sintonizados."
+    },
+    "window": {
+      "hint": "Haz clic en un objeto con receta propia para ver cómo se hace.",
+      "kept": "se conserva",
+      "missingCount": "Te faltan %d de %d.",
+      "need": "Necesitas:",
+      "none": "Ninguna receta coincide.",
+      "place": "lugar",
+      "ready": "Llevas todo lo necesario.",
+      "search": "Buscar:",
+      "steps": "Cómo hacerlo:",
+      "title": "Recetas",
+      "tool": "herramienta"
+    }
+  },
+  "dumpsters": {
+    "dumpster": {
+      "title": "Contenedor de basura"
+    }
+  },
+  "explosives": {
+    "bomb": {
+      "armed": "Armado",
+      "arming": "Armando...",
+      "disarmed": "Explosivo desarmado"
+    },
+    "radio": {
+      "phonesSynced": " >  Teléfonos sincronizados, usa el teléfono para detonar.",
+      "triggered": "Explosivo remoto detonado"
+    }
+  },
+  "hud": {
+    "action": {
+      "activateDoor": "Activar puerta",
+      "activateGate": "Activar portón",
+      "attachHere": "Enganchar aquí",
+      "attachTrailer": "Enganchar al remolque",
+      "castLine": "Lanzar el sedal",
+      "changeGogglesBattery": "Cambiar la batería de las gafas",
+      "chooseAction": "Elegir acción",
+      "climbDownLadder": "Bajar por la escalera",
+      "climbLadder": "Subir escalera",
+      "climbUpLadder": "Subir por la escalera",
+      "closeDoor": "Cerrar puerta",
+      "closeTrunk": "Cerrar maletero",
+      "cook": "Cocinar",
+      "deconstruct": "Desmontar",
+      "doorLocked": "Puerta cerrada con llave",
+      "drink": "Beber",
+      "dropItem": "Tirar objeto",
+      "eat": "Comer",
+      "enter": "Entrar",
+      "fitFilter": "Colocar el filtro",
+      "flashlightOff": "Apagar la linterna",
+      "flashlightOn": "Encender la linterna",
+      "giveItem": "Dar objeto",
+      "goInside": "Pasar dentro",
+      "gogglesOff": "Apagar las gafas",
+      "gogglesOn": "Encender las gafas",
+      "grabZipline": "Agarrar tirolina",
+      "grindPanelOff": "Amolar panel",
+      "herpDerp": "Herp-a-derp",
+      "hitchTrailer": "Enganchar remolque",
+      "holdGogglesOff": "(Mantener) Apagar las gafas",
+      "holdGogglesOn": "(Mantener) Encender las gafas",
+      "holdLabel": "(Mantener) %s",
+      "holdMachineMenu": "(Mantener) Menú de la máquina",
+      "holdOpenRadio": "(Mantener) Abrir radio",
+      "holdPickUp": "(Mantener) Recoger",
+      "holdPickUpWelder": "(Mantener) Recoger soldador",
+      "holdRefuel": "(Mantener) Repostar",
+      "hookUpWelder": "Conectar al soldador",
+      "installBodyPart": "Instalar pieza de carrocería",
+      "letGo": "Soltar",
+      "locatePhone": "Localizar teléfono",
+      "open": "Abrir",
+      "openDoor": "Abrir puerta",
+      "openGlovebox": "Abrir guantera",
+      "openInventory": "Abrir inventario",
+      "openRadio": "Abrir radio",
+      "openSatchel": "Abrir morral",
+      "openTrunk": "Abrir maletero",
+      "placeShield": "Colocar escudo",
+      "putTorchBack": "Devolver soplete",
+      "readNote": "Leer nota",
+      "removeBag": "Quitar bolsa",
+      "removeHandcuffs": "Quitar esposas",
+      "takePills": "Tomar pastillas",
+      "tapHandbrake": "(Toque) Freno de mano",
+      "toggleEngine": "Arrancar/parar motor",
+      "toggleLights": "Encender/apagar luces",
+      "toggleLocks": "Cerrar/abrir puertas",
+      "unhitchTrailer": "Desenganchar remolque",
+      "unhookWelder": "Desconectar del soldador",
+      "useLift": "Usar el ascensor",
+      "wearArmour": "Ponerse chaleco",
+      "wearClothes": "Ponerse ropa",
+      "wearGoggles": "Ponerse las gafas",
+      "weldPanel": "Soldar panel"
+    },
+    "bay": {
+      "closeBonnet": "Cerrar capó",
+      "closeEngineCover": "Cerrar la cubierta del motor",
+      "engineActions": "Acciones del motor",
+      "fitBattery": "Colocar la batería",
+      "fitStarter": "Colocar el motor de arranque",
+      "footerHelp": "Rueda: elegir    Clic: confirmar    Escape: cerrar",
+      "holdEngineMenu": "(Mantener) Menú del motor",
+      "openBonnet": "Abrir capó",
+      "openEngineCover": "Abrir la cubierta del motor"
+    },
+    "lock": {
+      "enterCombination": "Introducir la combinación",
+      "forceLock": "Forzar la cerradura",
+      "forceTrunkLock": "Forzar la cerradura del maletero",
+      "holdCutKey": "(Mantener) Hacer una llave",
+      "holdFitCombination": "(Mantener) Colocar el candado de combinación",
+      "holdTurnBarrel": "(Mantener) Girar el bombín",
+      "pickLock": "Abrir la cerradura con ganzúas",
+      "pickTrunkLock": "Abrir la cerradura del maletero con ganzúas"
+    },
+    "part": {
+      "frontBumper": "Parachoques delantero",
+      "holdRemove": "(Mantener) Quitar %s",
+      "holdTighten": "(Mantener) Apretar %s",
+      "hood": "Capó",
+      "leftDoor": "Puerta izquierda",
+      "rearBumper": "Parachoques trasero",
+      "rearLeftDoor": "Puerta trasera izquierda",
+      "rearRightDoor": "Puerta trasera derecha",
+      "rightDoor": "Puerta derecha",
+      "tailgate": "Portón trasero"
+    },
+    "progress": {
+      "casting": "Lanzando"
+    },
+    "skill": {
+      "endurance": "Resistencia",
+      "fishing": "Pesca",
+      "forestry": "Silvicultura",
+      "hotwiring": "Puente eléctrico",
+      "lockpicking": "Ganzuado",
+      "medical": "Medicina",
+      "poisonResistance": "Resistencia al veneno",
+      "repair": "Reparación",
+      "strength": "Fuerza"
+    },
+    "status": {
+      "bleeding": "Sangrado",
+      "breath": "Aire",
+      "breathingGas": "Respiras gas",
+      "food": "Comida",
+      "health": "Salud",
+      "poison": "Veneno",
+      "protection": "Protección",
+      "vest": "Chaleco",
+      "water": "Agua"
+    },
+    "vehicle": {
+      "holdFitTowBar": "(Mantener) Montar la barra de remolque",
+      "holdHotwireOrForce": "(Mantener) Puente o forzar",
+      "holdPickIgnition": "(Mantener) Abrir el contacto con ganzúas",
+      "holdTwistOrRewire": "(Mantener) Retorcer o rehacer el cableado",
+      "holdTwistWires": "(Mantener) Retorcer los cables",
+      "hotwiredTip": "Puente hecho: mantén Y para retorcer los cables",
+      "needsScrewdriver": "Hace falta un Destornillador",
+      "tieRopeHere": "Atar la cuerda aquí",
+      "tieRopeToTowBar": "Atar la cuerda a la barra de remolque"
+    },
+    "voice": {
+      "channelGlobal": "Global",
+      "channelLocal": "Local",
+      "nameYou": "%s (tú)",
+      "nobodyHears": "Nadie te oye [%s]",
+      "talking": "Hablando [%s]",
+      "talkingListeners": "Hablando [%s] - %d personas te oyen",
+      "talkingOneListener": "Hablando [%s] - 1 persona te oye"
+    },
+    "weapon": {
+      "drawWeapon": "Sacar arma",
+      "holdUnload": "(Mantener) Descargar",
+      "holsterWeapon": "Enfundar arma"
+    }
+  },
+  "item": {
+    "AK47Rifle": {
+      "name": "AK-47",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "Accelerometer": {
+      "name": "Acelerómetro",
+      "tip": "Se usa para fabricar"
+    },
+    "AdvancedKeypad": {
+      "name": "Teclado numérico avanzado",
+      "tip": "Pulsa [F] con esto en la parte trasera de una defensa construida con un Motor instalado para convertirla en una puerta protegida con código"
+    },
+    "AmbulanceFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "AmbulanceFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "AmbulanceHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "AmbulanceHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "AmbulanceLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "AmbulanceLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "AmbulanceRearLeftDoorBad": {
+      "name": "Puerta trasera izquierda de %s (dañada)"
+    },
+    "AmbulanceRearLeftDoorGood": {
+      "name": "Puerta trasera izquierda de %s (intacta)"
+    },
+    "AmbulanceRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "AmbulanceRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "AmbulanceRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "AmbulanceRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "Ammo308": {
+      "kind": "FMJ",
+      "name": "Balas de .308",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "Ammo357": {
+      "kind": "FMJ",
+      "name": "Balas de .357",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "Ammo357Tracer": {
+      "kind": "Trazadora",
+      "name": "Balas de .357",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "Ammo50": {
+      "kind": "Action Express",
+      "name": "Balas de .50",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "Ammo50BMG": {
+      "kind": "BMG",
+      "name": "Balas de .50",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "Ammo556": {
+      "kind": "FMJ",
+      "name": "Balas de 5.56",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "Ammo556HP": {
+      "kind": "Punta hueca",
+      "name": "Balas de 5.56",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "Ammo556Tracer": {
+      "kind": "Trazadora",
+      "name": "Balas de 5.56",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "Ammo762": {
+      "kind": "FMJ",
+      "name": "Balas de 7.62",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "Ammo9mm": {
+      "kind": "Punta hueca",
+      "name": "Balas de 9mm",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "Ammo9mmFMJ": {
+      "kind": "FMJ",
+      "name": "Balas de 9mm",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "AmmoBuck": {
+      "kind": "Postas n.º 1",
+      "name": "Cartuchos de escopeta",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "AmmoFlechette": {
+      "kind": "Dardo",
+      "name": "Cartuchos de escopeta",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "AmmoHomeBuck": {
+      "kind": "Improvisada",
+      "name": "Cartuchos de escopeta",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "AmmoRocket": {
+      "kind": "Lanzacohetes RPG",
+      "name": "Cohetes",
+      "tip": "Pulsa [F] sobre este objeto con un arma u otra caja de munición en la mano para transferir la munición"
+    },
+    "AntennaMast": {
+      "name": "Mástil de antena",
+      "tip": "Colócalo a menos de 6 m de un Equipo de radio y el equipo llega una vez y media más lejos"
+    },
+    "AntiSepBandage": {
+      "name": "Venda antiséptica",
+      "tip": "Úsalo si estás sangrando, no infectará la herida"
+    },
+    "AppleJuice": {
+      "name": "Zumo de manzana",
+      "tip": "Mantén [F] para beber de esto"
+    },
+    "Armour": {
+      "name": "Chaleco antibalas",
+      "tip": "Pulsa [F] para ponértelo como protección"
+    },
+    "AutoInjec": {
+      "name": "Inyector",
+      "tip": "Los distintos tipos de inyectores tienen efectos diferentes, algunos buenos y otros malos, ¡ten cuidado!"
+    },
+    "Backpack": {
+      "name": "Mochila",
+      "tip": "Pulsa [Y] para ponerte una bolsa, pulsa [N] sin nada en la mano para quitártela"
+    },
+    "Banana": {
+      "name": "Plátano",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "Bandage": {
+      "name": "Venda sucia",
+      "tip": "Con esto puedes vendar heridas y detener el sangrado, tuyo o de otros jugadores"
+    },
+    "BandanaBl": {
+      "name": "Pañuelo",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "BandanaGr": {
+      "name": "Pañuelo",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "BandanaPat": {
+      "name": "Pañuelo",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "BandanaWh": {
+      "name": "Pañuelo",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "Barbecue": {
+      "name": "Barbacoa",
+      "tip": "Sirve para cocinar: acércate con comida y pulsa [F] para ponerla, usa combustible y un Mechero para cocinar"
+    },
+    "BarracksFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "BarracksFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "BarracksHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "BarracksHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "BarracksLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "BarracksLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "BarracksRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "BarracksRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "BarracksRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "BarracksRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "Barstool": {
+      "name": "Taburete",
+      "tip": "Mueble: pulsa [F] con un objeto en la mano para ponerlo encima, y con las manos vacías para recogerlo"
+    },
+    "Bat": {
+      "name": "Bate de béisbol",
+      "tip": "Es un arma cuerpo a cuerpo contundente, útil para dejar inconscientes a los jugadores"
+    },
+    "Baton": {
+      "name": "Porra",
+      "tip": "Es un arma cuerpo a cuerpo contundente, útil para dejar inconscientes a los jugadores"
+    },
+    "Battery": {
+      "name": "Batería de coche",
+      "tip": "Una batería de coche: pulsa [E] con el capó de un vehículo abierto para colocarla y luego apriétala con una Carraca. También se usa para fabricar y en algunos puzzles"
+    },
+    "Beanie": {
+      "name": "Gorro de lana",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "BeefJerky": {
+      "name": "Cecina de ternera"
+    },
+    "BfInjectionFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "BfInjectionFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "BfInjectionRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "BfInjectionRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "BigCrate": {
+      "name": "Cajón grande",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "BigSword": {
+      "name": "Espada de los cojones",
+      "tip": "Esto no sirve para cortar fruta"
+    },
+    "BinBag": {
+      "name": "Bolsa de basura",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "BlistaFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "BlistaFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "BlistaHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "BlistaHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "BlistaLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "BlistaLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "BlistaRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "BlistaRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "BlistaRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "BlistaRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "BlistaTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "BlistaTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "BloodringFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "BloodringFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "BloodringHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "BloodringHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "BloodringRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "BloodringRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "BloodringTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "BloodringTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "BoaterHat": {
+      "name": "Canotier",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "BobcatFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "BobcatFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "BobcatHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "BobcatHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "BobcatLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "BobcatLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "BobcatRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "BobcatRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "BobcatRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "BobcatRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "BobcatTailgateBad": {
+      "name": "Portón trasero de %s (dañado)"
+    },
+    "BobcatTailgateGood": {
+      "name": "Portón trasero de %s (intacto)"
+    },
+    "Boombox": {
+      "name": "Radiocasete portátil",
+      "tip": "Reproduce las emisoras de radio en voz alta para todos los que estén cerca. Solo recibe. Necesita una Batería de herramienta: pulsa R o escribe /radio"
+    },
+    "Boot": {
+      "name": "Bota",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "Bottle": {
+      "name": "Botella",
+      "tip": "Se puede beber para recuperar comida"
+    },
+    "BowlerHat": {
+      "name": "Bombín",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "BoxingGloves": {
+      "name": "Guantes de boxeo",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "BoxvilleFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "BoxvilleFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "BoxvilleHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "BoxvilleHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "BoxvilleLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "BoxvilleLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "BoxvilleRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "BoxvilleRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "BoxvilleRearLeftDoorBad": {
+      "name": "Puerta trasera izquierda de %s (dañada)"
+    },
+    "BoxvilleRearLeftDoorGood": {
+      "name": "Puerta trasera izquierda de %s (intacta)"
+    },
+    "BoxvilleRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "BoxvilleRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "BoxvilleRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "BoxvilleRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "Bread": {
+      "name": "Pan",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "BreadLoaf": {
+      "name": "Barra de pan",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "Briquettes": {
+      "name": "Briquetas",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "Broom": {
+      "name": "Escoba",
+      "tip": "Es un arma cuerpo a cuerpo"
+    },
+    "Bucket": {
+      "name": "Cubo",
+      "tip": "Se usa para fabricar"
+    },
+    "BucketHat": {
+      "name": "Sombrero de pescador",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "Burger": {
+      "name": "Hamburguesa",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "BurgerBag": {
+      "name": "Hamburguesa",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "BurgerBox": {
+      "name": "Hamburguesa",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "BurgerHat": {
+      "name": "Gorro de hamburguesa",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "BurntLog": {
+      "name": "Tronco quemado",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "CakeSlice": {
+      "name": "Porción de tarta",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "Camera": {
+      "name": "Cámara",
+      "tip": "Útil para hacer zoom a lo lejos y explorar"
+    },
+    "Campfire": {
+      "name": "Hoguera",
+      "tip": "Con comida en la mano pulsa [F] sobre ella para ponerla a cocinar, pulsa [F] con las manos vacías para retirarla. Se construye ya encendida con 3 Troncos y un Mechero"
+    },
+    "CanDrink": {
+      "name": "Lata",
+      "tip": "Se puede beber para recuperar comida"
+    },
+    "Cane": {
+      "name": "Bastón",
+      "tip": "Es un arma cuerpo a cuerpo"
+    },
+    "Canister": {
+      "name": "Bombona de gas",
+      "tip": "Bombona de gas para soldar: déjala a menos de 2,5 m de un Soldador y pulsa [F] para conectarla. También sirve para fabricar una máquina o un Poste de parcela"
+    },
+    "Capsule": {
+      "name": "Cápsula",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "CaptainsCap": {
+      "name": "Gorra de capitán",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "CardboardBox": {
+      "name": "Caja de cartón",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "Carton": {
+      "name": "Cartón",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "Cereal1": {
+      "name": "Cereales",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "Cereal2": {
+      "name": "Cereales",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "Chain": {
+      "name": "Cadena",
+      "tip": "Combínala con un Candado con llave para hacer un Candado y cadena. Una Máquina de chatarra la convierte en Chatarra"
+    },
+    "Chainsaw": {
+      "name": "Motosierra",
+      "tip": "Pulsa [F] sobre un Bidón de gasolina en el suelo para repostarla, mantén [F] junto a un árbol para talarlo y obtener Troncos"
+    },
+    "Champagne": {
+      "name": "Champán",
+      "tip": "Mantén [F] para beber de esto"
+    },
+    "CheesyPuffs": {
+      "name": "Gusanitos de queso"
+    },
+    "Clothes": {
+      "name": "Ropa",
+      "tip": "Póntela pulsando [F]"
+    },
+    "CloverFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "CloverFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "CloverHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "CloverHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "CloverLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "CloverLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "CloverRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "CloverRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "CloverRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "CloverRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "CloverTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "CloverTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "CodePart": {
+      "name": "Código",
+      "tip": "Un objeto de puzzle: el número que aparece junto al nombre del objeto forma parte de un código de 4 dígitos que abre una puerta en algún lugar"
+    },
+    "ComboLockChain": {
+      "name": "Candado de combinación y cadena",
+      "tip": "Pulsa [F] en el lado del conductor de una moto u otro vehículo sin puertas para cerrarlo. El código de su candado lo abre, y se vuelve a cerrar cuando el conductor se baja"
+    },
+    "ComboPadlock": {
+      "name": "Candado de combinación",
+      "tip": "Úsalo para mover los discos: empuja el arco hacia abajo para cerrarlo y gira los discos para ocultar el código. Con su código se vuelve a abrir. Con una Cadena hace un Candado de combinación y cadena"
+    },
+    "CometFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "CometFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "CometHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "CometHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "CometLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "CometLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "CometRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "CometRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "CometRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "CometRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "CometTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "CometTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "Computer": {
+      "name": "Ordenador",
+      "tip": "Este objeto aún no tiene uso, pero una Máquina de chatarra lo convierte en Chatarra"
+    },
+    "ControlBox": {
+      "name": "Caja de control",
+      "tip": "Este objeto aún no tiene uso, pero una Máquina de chatarra lo convierte en Chatarra"
+    },
+    "Cookies": {
+      "name": "Galletas con chispas de chocolate"
+    },
+    "CorPanel": {
+      "name": "Chapa ondulada",
+      "tip": "Déjalo en el suelo y luego pulsa [F] sobre él con un Martillo y elige construirlo de pie (una pared) o tumbado (un suelo)"
+    },
+    "CowboyHat": {
+      "name": "Sombrero vaquero",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "CrateDoor": {
+      "name": "Puerta de contenedor",
+      "tip": "Déjalo en el suelo y luego pulsa [F] sobre él con un Martillo y elige construirlo de pie (una pared) o tumbado (un suelo)"
+    },
+    "Cross": {
+      "name": "Cruz",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "Crowbar": {
+      "name": "Palanca",
+      "tip": "Úsala para derribar defensas desde la parte trasera, desmontar construcciones fabricadas, romper cerraduras normales de vehículos y arrancar paneles no soldados de un remolque"
+    },
+    "Cupboard": {
+      "name": "Armario",
+      "tip": "Mueble: pulsa [F] con un objeto en la mano para exponerlo dentro, y con las manos vacías para recogerlo"
+    },
+    "DataInterface": {
+      "name": "Interfaz de datos",
+      "tip": "Se usa para fabricar"
+    },
+    "Daypack": {
+      "name": "Mochila de día",
+      "tip": "Pulsa [Y] para ponerte una bolsa, pulsa [N] sin nada en la mano para quitártela"
+    },
+    "DeadLeg": {
+      "name": "Pierna",
+      "tip": "Sabrosa pierna humana..."
+    },
+    "DesertEagle": {
+      "name": "Desert Eagle",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "Desk": {
+      "name": "Escritorio",
+      "tip": "Mueble: pulsa [F] con un objeto en la mano para ponerlo encima, y con las manos vacías para recogerlo"
+    },
+    "Detergent": {
+      "name": "Detergente",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "Detonator": {
+      "name": "Detonador",
+      "tip": "Este objeto no es válido, ignóralo"
+    },
+    "DevilMask": {
+      "name": "Máscara de diablo",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "Dft30FrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "Dft30FrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "Dft30LeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "Dft30LeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "Dft30RightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "Dft30RightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "Dice": {
+      "name": "Dados",
+      "tip": "¡Suelta el dado para lanzarlo!"
+    },
+    "Dildo1": {
+      "name": "Consolador",
+      "tip": "Útil tanto para el placer como para la tortura"
+    },
+    "Dildo2": {
+      "name": "Consolador",
+      "tip": "Útil tanto para el placer como para la tortura"
+    },
+    "Dildo3": {
+      "name": "Consolador",
+      "tip": "Útil tanto para el placer como para la tortura"
+    },
+    "Dildo4": {
+      "name": "Consolador",
+      "tip": "Útil tanto para el placer como para la tortura"
+    },
+    "DoctorBag": {
+      "name": "Maletín médico",
+      "tip": "Con esto puedes frenar el sangrado, regenerar sangre y curar heridas, tuyas o de otros"
+    },
+    "DogsBreath": {
+      "name": "Aliento de perro",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "Door": {
+      "name": "Puerta metálica",
+      "tip": "Déjalo en el suelo y luego pulsa [F] sobre él con un Martillo y elige construirlo de pie (una pared) o tumbado (un suelo)"
+    },
+    "Doormat": {
+      "name": "Felpudo",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "DuneFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "DuneFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "DuneLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "DuneLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "DuneRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "DuneRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "DuneRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "DuneRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "DustMask": {
+      "name": "Mascarilla antipolvo"
+    },
+    "Dynamite": {
+      "name": "Dinamita",
+      "tip": "Pulsa [F] para encender la mecha y soltarla, explota 5 segundos después; tres cartuchos y un Destornillador en un Banco de trabajo hacen un TNT"
+    },
+    "EasterEgg": {
+      "name": "Huevo de Pascua",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "EgoChaser": {
+      "name": "Barrita EgoChaser"
+    },
+    "EmpPhoneBomb": {
+      "name": "EMP con detonador telefónico",
+      "tip": "Combínalo con un Teléfono móvil de tu inventario para sincronizarlos, pulsa [F] para colocarlo y luego pulsa [F] con el teléfono en la mano para detonarlo"
+    },
+    "EmpProxMine": {
+      "name": "EMP de proximidad",
+      "tip": "Pulsa [F] para armarlo en el suelo; 5 segundos después explota cuando alguien se acerca a menos de 6 m"
+    },
+    "EmpTimebomb": {
+      "name": "EMP con temporizador",
+      "tip": "Un EMP que deja fuera de combate a los jugadores cercanos y detiene los vehículos, con detonación temporizada de 5 segundos; pulsa [F] para armarlo"
+    },
+    "EmpTripMine": {
+      "name": "EMP con cable trampa",
+      "tip": "Pulsa [F] para armarlo en el suelo; explota cuando alguien intenta recogerlo"
+    },
+    "EnforcerFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "EnforcerFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "EnforcerHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "EnforcerHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "EnforcerLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "EnforcerLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "EnforcerRearLeftDoorBad": {
+      "name": "Puerta trasera izquierda de %s (dañada)"
+    },
+    "EnforcerRearLeftDoorGood": {
+      "name": "Puerta trasera izquierda de %s (intacta)"
+    },
+    "EnforcerRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "EnforcerRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "EnforcerRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "EnforcerRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "Explosive": {
+      "name": "TNT",
+      "tip": "Combínalo con diversos objetos mecánicos para fabricar distintos tipos de bombas"
+    },
+    "ExtensionCord": {
+      "name": "Alargador"
+    },
+    "Extinguisher": {
+      "name": "Extintor",
+      "tip": "Úsalo para cegar e inmovilizar temporalmente a los jugadores"
+    },
+    "FbiTruckFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "FbiTruckFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "FbiTruckHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "FbiTruckHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "FbiTruckLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "FbiTruckLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "FbiTruckRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "FbiTruckRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "FbiTruckRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "FbiTruckRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "FieldRadio": {
+      "name": "Radio de campaña",
+      "tip": "Radio bidireccional de largo alcance, unos 3 km. Necesita una Batería de herramienta: pulsa R o escribe /radio para ponérsela y encenderla"
+    },
+    "Filter": {
+      "name": "Filtro"
+    },
+    "FireHelmet": {
+      "name": "Casco de bombero",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "FireLighter": {
+      "name": "Mechero",
+      "tip": "Enciende con esto barbacoas, hogueras y fuegos artificiales"
+    },
+    "FiretruckFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "FiretruckFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "FiretruckLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "FiretruckLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "FiretruckRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "FiretruckRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "FireworkBox": {
+      "name": "Fuegos artificiales",
+      "tip": "¡Usa un Mechero con esto para ver unos fuegos artificiales! O fabrica explosivos con ellos"
+    },
+    "FishRod": {
+      "name": "Caña de pescar",
+      "tip": "Mantén [F] para lanzar, cuanto más lo mantengas más lejos llega; espera a que piquen y pulsa [F] otra vez para recoger"
+    },
+    "FishyFingers": {
+      "name": "Palitos de pescado",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "Flag": {
+      "name": "Bandera",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "FlameHelm": {
+      "name": "Casco con llamas",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "Flamer": {
+      "name": "Lanzallamas",
+      "tip": "Pulsa [F] sobre un Bidón de gasolina en el suelo para repostarlo; gasta gasolina al disparar"
+    },
+    "Flare": {
+      "name": "Bengala",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "FlareGun": {
+      "name": "Pistola de bengalas",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "Flashlight": {
+      "name": "Linterna",
+      "tip": "Este objeto aún no tiene uso, pero una Máquina de chatarra lo convierte en Chatarra"
+    },
+    "FlatbedFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "FlatbedFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "FlatbedHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "FlatbedHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "FlatbedLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "FlatbedLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "FlatbedRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "FlatbedRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "FlatbedRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "FlatbedRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "FloodLight": {
+      "name": "Foco de obra"
+    },
+    "Flowers": {
+      "name": "Flores",
+      "tip": "Este objeto es totalmente inútil como arma"
+    },
+    "Fluctuator": {
+      "name": "Unidad fluctuadora",
+      "tip": "Se usa para fabricar"
+    },
+    "FluxCap": {
+      "name": "Condensador de fluzo",
+      "tip": "Se usa para fabricar"
+    },
+    "Fork": {
+      "name": "Tenedor",
+      "tip": "Es un arma cuerpo a cuerpo, y una Máquina de chatarra lo convierte en Chatarra"
+    },
+    "FruitCandy": {
+      "name": "Caramelos de fruta"
+    },
+    "FruitCrate": {
+      "name": "Caja de fruta",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "FryingPan": {
+      "name": "Sartén",
+      "tip": "El arma clásica de un ama de casa de los años 40"
+    },
+    "Fusebox": {
+      "name": "Caja de fusibles",
+      "tip": "Se usa para fabricar y en algunos puzzles"
+    },
+    "GarageDoor": {
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "GardenerHat": {
+      "name": "Sombrero de jardinero",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "GasBottle": {
+      "name": "Bombona de gas pequeña",
+      "tip": "Una bombona de propano con algo de gas: pulsa [F] en el enganche en A de un remolque para montarla (con las manos vacías la recuperas), o déjala a menos de 2,5 m de un Soldador y pulsa [F] para conectarla y soldar"
+    },
+    "GasCan": {
+      "name": "Bidón de gasolina",
+      "tip": "Úsalo para repostar vehículos: ponte delante o a un lado y pulsa [F], hasta 10 L cada vez; rellénalo en un surtidor con [F]"
+    },
+    "GasMask": {
+      "name": "Máscara de gas",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "GearBox": {
+      "name": "Caja de cambios",
+      "tip": "Pulsa [F] para abrirlo y guardar objetos dentro"
+    },
+    "Generator": {
+      "name": "Generador",
+      "tip": "Mantén [F] con un Bidón de gasolina para repostarlo; un Soldador a menos de 8 m funciona con él"
+    },
+    "GolfCap": {
+      "name": "Gorra de golf",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "GolfClub": {
+      "name": "Palo de golf",
+      "tip": "Es un arma cuerpo a cuerpo contundente, útil para dejar inconscientes a los jugadores"
+    },
+    "GreenGloop": {
+      "name": "Desconocido",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "Grenade": {
+      "name": "Granada",
+      "tip": "Arma arrojadiza que explota, causando una fuerte conmoción y dejando inconscientes"
+    },
+    "GrindDisc": {
+      "name": "Disco de amolar",
+      "tip": "Un disco de repuesto para la Amoladora, se desgasta un poco con cada pasada"
+    },
+    "Grinder": {
+      "name": "Amoladora",
+      "tip": "Pulsa [F] en una defensa soldada para cortarla de un vehículo y quédate quieto; cada pasada gasta una carga de Batería de herramienta y desgasta un Disco de amolar, que se llevan en los bolsillos o la bolsa"
+    },
+    "GrnApple": {
+      "name": "Manzana verde",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "GunCase": {
+      "name": "Maletín de armas",
+      "tip": "Mueble: pulsa [F] con un objeto en la mano para exponerlo dentro, y con las manos vacías para recogerlo"
+    },
+    "Gyroscope": {
+      "name": "Unidad giroscópica",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "HackDevice": {
+      "name": "Interfaz de hackeo",
+      "tip": "Sirve para hackear teclados numéricos y abrir puertas (no las construidas por jugadores)"
+    },
+    "HalfRespirator": {
+      "name": "Media máscara respiratoria"
+    },
+    "Ham": {
+      "name": "Jamón",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "Hammer": {
+      "name": "Martillo",
+      "tip": "Repara el motor de un vehículo un poco roto: ponte delante y pulsa [E]. Si tiene capó, ábrelo primero."
+    },
+    "HandCuffs": {
+      "name": "Esposas",
+      "tip": "Mantén [F] junto a un jugador para esposarlo"
+    },
+    "HardDrive": {
+      "name": "Disco duro",
+      "tip": "Se usa para fabricar y en algunos puzzles"
+    },
+    "Headlight": {
+      "name": "Faro",
+      "tip": "Úsalo para reparar los faros de un vehículo: ponte delante y pulsa [F]"
+    },
+    "HeartShapedBox": {
+      "name": "Caja con forma de corazón",
+      "tip": "¡Dáselo a alguien especial!"
+    },
+    "Heatseeker": {
+      "name": "Lanzamisiles guiado",
+      "tip": "Pulsa [F] sobre una caja de munición en el suelo para cargarlo, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "HelmArmy": {
+      "name": "Casco militar",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "HerpDerp": {
+      "name": "Unidad de desparramación",
+      "tip": "Pulsa [F] para hacer el tonto"
+    },
+    "HockeyMask": {
+      "name": "Máscara de hockey",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "Holdall": {
+      "name": "Bolsa de deporte",
+      "tip": "Pulsa [F] para abrirlo y guardar objetos dentro"
+    },
+    "HotDog": {
+      "name": "Perrito caliente",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "HuntleyFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "HuntleyFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "HuntleyHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "HuntleyHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "HuntleyLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "HuntleyLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "HuntleyRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "HuntleyRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "HuntleyRearLeftDoorBad": {
+      "name": "Puerta trasera izquierda de %s (dañada)"
+    },
+    "HuntleyRearLeftDoorGood": {
+      "name": "Puerta trasera izquierda de %s (intacta)"
+    },
+    "HuntleyRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "HuntleyRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "HuntleyRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "HuntleyRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "HuntleyTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "HuntleyTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "IceCream": {
+      "name": "Helado",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "IceCreamBars": {
+      "name": "Polos de helado",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "IedBomb": {
+      "name": "AEI",
+      "tip": "Combínalo con diversos objetos mecánicos para fabricar distintos tipos de bombas"
+    },
+    "IedPhoneBomb": {
+      "name": "AEI con detonador telefónico",
+      "tip": "Combínalo con un Teléfono móvil de tu inventario para sincronizarlos, pulsa [F] para colocarlo y luego pulsa [F] con el teléfono en la mano para detonarlo"
+    },
+    "IedProxMine": {
+      "name": "AEI de proximidad",
+      "tip": "Pulsa [F] para armarlo en el suelo; 5 segundos después explota cuando alguien se acerca a menos de 6 m"
+    },
+    "IedTimebomb": {
+      "name": "AEI con temporizador",
+      "tip": "Un explosivo con detonación temporizada de 5 segundos; pulsa [F] para armarlo"
+    },
+    "IedTripMine": {
+      "name": "AEI con cable trampa",
+      "tip": "Pulsa [F] para armarlo en el suelo; explota cuando alguien intenta recogerlo"
+    },
+    "InsulDoor": {
+      "name": "Puerta aislada",
+      "tip": "Déjalo en el suelo y luego pulsa [F] sobre él con un Martillo y elige construirlo de pie (una pared) o tumbado (un suelo)"
+    },
+    "InsulPanel": {
+      "name": "Panel aislado",
+      "tip": "Déjalo en el suelo y luego pulsa [F] sobre él con un Martillo y elige construirlo de pie (una pared) o tumbado (un suelo)"
+    },
+    "IoUnit": {
+      "name": "Unidad de E/S",
+      "tip": "Se usa para fabricar"
+    },
+    "JourneyFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "JourneyFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "JourneyHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "JourneyHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "JourneyLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "JourneyLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "JourneyRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "JourneyRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "JourneyRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "JourneyRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "JourneyRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "JourneyRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "Ketchup": {
+      "name": "Kétchup",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "Key": {
+      "name": "Llave",
+      "tip": "Pulsa [F] en el lado del conductor del vehículo para el que se cortó, o de la moto que cierra su candado, para cerrarlo o abrirlo. Con un Motor se fabrica un Kit de cerrajero en un Banco de trabajo"
+    },
+    "Keycard": {
+      "name": "Tarjeta de acceso",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "Keypad": {
+      "name": "Teclado numérico",
+      "tip": "Pulsa [F] con esto en la parte trasera de una defensa construida con un Motor instalado para convertirla en una puerta protegida con código"
+    },
+    "Knife": {
+      "name": "Cuchillo de combate",
+      "tip": "Es un arma cuerpo a cuerpo afilada, eficaz para causar hemorragias graves"
+    },
+    "Knife2": {
+      "name": "Cuchillo de cocina",
+      "tip": "¡Apuñala a alguien con esto hoy!"
+    },
+    "Knife3": {
+      "name": "Cuchillo",
+      "tip": "Este objeto aún no tiene uso, pero una Máquina de chatarra lo convierte en Chatarra"
+    },
+    "Knuckles": {
+      "name": "Puño americano",
+      "tip": "Es un arma cuerpo a cuerpo contundente, útil para dejar inconscientes a los jugadores"
+    },
+    "LargeBackpack": {
+      "name": "Mochila grande",
+      "tip": "Pulsa [Y] para ponerte una bolsa, pulsa [N] sin nada en la mano para quitártela"
+    },
+    "LargeBox": {
+      "name": "Caja grande",
+      "tip": "Guarda objetos dentro para conservarlos tras los reinicios"
+    },
+    "LargeCarton": {
+      "name": "Cartón grande",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "LargeFrame": {
+      "tip": "Déjalo en el suelo y luego pulsa [F] sobre él con un Martillo y elige construirlo de pie (una pared) o tumbado (un suelo)"
+    },
+    "LaserPoint": {
+      "name": "Puntero láser",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "Lemon": {
+      "name": "Limón",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "LenKnocksRifle": {
+      "name": "The Len-Knocks",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "LinerunnerFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "LinerunnerFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "LinerunnerHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "LinerunnerHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "LinerunnerLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "LinerunnerLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "LinerunnerRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "LinerunnerRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "Locator": {
+      "name": "Localizador",
+      "tip": "Pulsa [F] en un teléfono móvil para sincronizarlo, y luego pulsa [F] para mostrar la distancia hasta él"
+    },
+    "LockBreaker": {
+      "name": "Kit de ganzúas electrónico",
+      "tip": "Pulsa [F] con ella en la puerta del conductor o el maletero de un vehículo cerrado para romper la cerradura, incluidas las fabricadas"
+    },
+    "Locker": {
+      "name": "Taquilla",
+      "tip": "Pulsa [F] para abrirlo y guardar objetos dentro"
+    },
+    "LockpickKit": {
+      "name": "Kit de ganzúas manual",
+      "tip": "Pulsa [F] con él en la puerta del conductor o el maletero de un vehículo cerrado para forzar la cerradura con ganzúas: fija cada perno por el tacto y el sonido. Las ganzúas se desgastan y se rompen"
+    },
+    "LocksmithKit": {
+      "name": "Kit de cerrajero",
+      "tip": "Úsalo con [F] en el lado del conductor de un vehículo para instalar una cerradura nueva y hacer una llave que lo proteja. Combinado con un Candado le corta una llave nueva, y el kit se conserva"
+    },
+    "LongCrate": {
+      "name": "Cajón",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "LongPlank": {
+      "name": "Tablón",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "M16Rifle": {
+      "name": "M16",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "M77RMRifle": {
+      "name": "M77-RM",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "M9Pistol": {
+      "name": "M9",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "M9PistolSD": {
+      "name": "M9 SD",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "MP5": {
+      "name": "MP5",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "Mac10": {
+      "name": "Mac 10",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "Mailbox": {
+      "name": "Buzón",
+      "tip": "Es un arma cuerpo a cuerpo"
+    },
+    "Meat": {
+      "name": "Carne",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "Meat2": {
+      "name": "Carne",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "MediumBag": {
+      "name": "Bolsa mediana",
+      "tip": "Pulsa [Y] para ponerte una bolsa, pulsa [N] sin nada en la mano para quitártela"
+    },
+    "MediumBox": {
+      "name": "Caja mediana",
+      "tip": "Guarda objetos dentro para conservarlos tras los reinicios"
+    },
+    "Medkit": {
+      "name": "Botiquín",
+      "tip": "Con esto puedes detener el sangrado y evitar desmayos, tuyos o de otros jugadores"
+    },
+    "MesaFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "MesaFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "MesaHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "MesaHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "MesaLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "MesaLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "MesaRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "MesaRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "MesaRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "MesaRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "MesaTailgateBad": {
+      "name": "Portón trasero de %s (dañado)"
+    },
+    "MesaTailgateGood": {
+      "name": "Portón trasero de %s (intacto)"
+    },
+    "MetPanel": {
+      "name": "Panel metálico",
+      "tip": "Déjalo en el suelo y luego pulsa [F] sobre él con un Martillo y elige construirlo de pie (una pared) o tumbado (un suelo)"
+    },
+    "MetalFrame": {
+      "name": "Panel metálico",
+      "tip": "Se usa para fabricar"
+    },
+    "MetalGate": {
+      "name": "Verja metálica",
+      "tip": "Déjalo en el suelo y luego pulsa [F] sobre él con un Martillo y elige construirlo de pie (una pared) o tumbado (un suelo)"
+    },
+    "MeteoriteBar": {
+      "name": "Barrita Meteorite"
+    },
+    "Microphone": {
+      "name": "Micrófono",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "MilkBottle": {
+      "name": "Botella de leche",
+      "tip": "Mantén [F] para beber de esto"
+    },
+    "MilkCarton": {
+      "name": "Brick de leche",
+      "tip": "Mantén [F] para beber de esto"
+    },
+    "Minigun": {
+      "name": "Minigún",
+      "tip": "Pulsa [R] para recargar y mantén [N] para quitar la munición"
+    },
+    "MobilePhone": {
+      "name": "Teléfono móvil",
+      "tip": "Se usa para fabricar; pulsa [F] con él en la mano para detonar una bomba telefónica sincronizada con él"
+    },
+    "Model70Rifle": {
+      "name": "Model 70",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "Molotov": {
+      "name": "Cóctel molotov",
+      "tip": "Arma arrojadiza que inflige quemaduras"
+    },
+    "MolotovEmpty": {
+      "name": "Molotov vacío",
+      "tip": "Echa gasolina aquí para hacer una bomba incendiaria arrojadiza"
+    },
+    "Money": {
+      "name": "Dinero de antes de la guerra",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "MoonbeamFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "MoonbeamFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "MoonbeamHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "MoonbeamHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "MoonbeamLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "MoonbeamLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "MoonbeamRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "MoonbeamRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "MoonbeamRearLeftDoorBad": {
+      "name": "Puerta trasera izquierda de %s (dañada)"
+    },
+    "MoonbeamRearLeftDoorGood": {
+      "name": "Puerta trasera izquierda de %s (intacta)"
+    },
+    "MoonbeamRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "MoonbeamRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "MoonbeamRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "MoonbeamRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "MoonbeamTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "MoonbeamTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "MotionSense": {
+      "name": "Sensor de movimiento",
+      "tip": "Se usa para fabricar"
+    },
+    "MotoHelmet": {
+      "name": "Casco de moto",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "MotocrossHelm": {
+      "name": "Casco de motocross",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "Motor": {
+      "name": "Motor",
+      "tip": "Pulsa [F] con esto en la parte trasera de una defensa construida para instalarlo (necesario antes de un Teclado numérico), también se usa para fabricar"
+    },
+    "Mustard": {
+      "name": "Mostaza",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "NULL": {
+      "tip": "Este objeto no es válido, ignóralo"
+    },
+    "NULL2": {
+      "tip": "Este objeto no es válido, ignóralo"
+    },
+    "NULL3": {
+      "tip": "Este objeto no es válido, ignóralo"
+    },
+    "NULL4": {
+      "tip": "Este objeto no es válido, ignóralo"
+    },
+    "Nailbat": {
+      "name": "Bate con clavos",
+      "tip": "Es un arma cuerpo a cuerpo contundente, útil para dejar inconscientes a los jugadores"
+    },
+    "NightVision": {
+      "name": "Visión nocturna",
+      "tip": "Póntelas con [F], enciéndelas y apágalas con [J]: ven en la oscuridad, funcionan con una Batería de herramienta"
+    },
+    "Note": {
+      "name": "Nota",
+      "tip": "Usa este objeto para escribir notas"
+    },
+    "OilCan": {
+      "name": "Aceitera",
+      "tip": "Este objeto aún no tiene uso, pero una Máquina de chatarra lo convierte en Chatarra"
+    },
+    "OilDrum": {
+      "name": "Bidón de aceite",
+      "tip": "Este objeto aún no tiene uso, pero una Máquina de chatarra lo convierte en Chatarra"
+    },
+    "OpenCardboardBox": {
+      "name": "Caja de cartón abierta",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "OpenCarton": {
+      "name": "Cartón abierto",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "Orange": {
+      "name": "Naranja",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "OrangeJuice": {
+      "name": "Zumo de naranja",
+      "tip": "Mantén [F] para beber de esto"
+    },
+    "PackingBox": {
+      "name": "Caja de embalaje",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "Padlock": {
+      "name": "Candado",
+      "tip": "Combínalo con un Kit de cerrajero para cortarle una llave (otra vez para una cerradura y llave nuevas) y luego con una Cadena para hacer un Candado y cadena"
+    },
+    "Pager": {
+      "name": "Busca",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "Pan": {
+      "name": "Cazo",
+      "tip": "¡Abofetea a alguien con esto hoy!"
+    },
+    "ParaBag": {
+      "name": "Mochila de paracaídas",
+      "tip": "Pulsa [Y] para ponerte una bolsa, pulsa [N] sin nada en la mano para quitártela"
+    },
+    "Parachute": {
+      "name": "Paracaídas",
+      "tip": "Pulsa [Y] para equiparlo, no puedes llevarlo mientras llevas una bolsa"
+    },
+    "Parrot": {
+      "name": "Sebastian",
+      "tip": "Este es un loro llamado Sebastian"
+    },
+    "PatriotFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "PatriotFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "PatriotHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "PatriotHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "PatriotLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "PatriotLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "PatriotRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "PatriotRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "PatriotRearLeftDoorBad": {
+      "name": "Puerta trasera izquierda de %s (dañada)"
+    },
+    "PatriotRearLeftDoorGood": {
+      "name": "Puerta trasera izquierda de %s (intacta)"
+    },
+    "PatriotRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "PatriotRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "PatriotRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "PatriotRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "PatriotTailgateBad": {
+      "name": "Portón trasero de %s (dañado)"
+    },
+    "PatriotTailgateGood": {
+      "name": "Portón trasero de %s (intacto)"
+    },
+    "PetrolBomb": {
+      "name": "Bomba de gasolina",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "PhatChips": {
+      "name": "Phat Chips"
+    },
+    "Pills": {
+      "name": "Pastillas",
+      "tip": "Los distintos tipos de pastillas tienen efectos diferentes, algunos buenos y otros malos, ¡ten cuidado!"
+    },
+    "PilotCap": {
+      "name": "Gorra de piloto",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "PisschBox": {
+      "name": "Caja de Pissh",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "Pizza": {
+      "name": "Pizza",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "PizzaBox": {
+      "name": "Caja de pizza",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "PizzaHat": {
+      "name": "Gorro de pizza",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "PizzaOnly": {
+      "name": "Pizza",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "PlantPot": {
+      "name": "Maceta",
+      "tip": "Déjala en el suelo y pulsa [F] sobre ella con Semillas para plantar, con una botella de agua para regar y con un Cuchillo para cosechar; pulsa [F] con las manos vacías para revisarla"
+    },
+    "PlotPole": {
+      "name": "Poste de parcela",
+      "tip": "Déjalo en el suelo para marcar una zona de parcela de 20 m a su alrededor; una Palanca lo vuelve a quitar"
+    },
+    "PoliceCap": {
+      "name": "Gorra de policía",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "PoliceFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "PoliceFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "PoliceHelm": {
+      "name": "Casco de policía",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "PoliceHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "PoliceHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "PoliceLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "PoliceLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "PoliceLvFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "PoliceLvFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "PoliceLvHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "PoliceLvHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "PoliceLvLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "PoliceLvLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "PoliceLvRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "PoliceLvRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "PoliceLvRearLeftDoorBad": {
+      "name": "Puerta trasera izquierda de %s (dañada)"
+    },
+    "PoliceLvRearLeftDoorGood": {
+      "name": "Puerta trasera izquierda de %s (intacta)"
+    },
+    "PoliceLvRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "PoliceLvRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "PoliceLvRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "PoliceLvRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "PoliceLvTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "PoliceLvTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "PoliceRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "PoliceRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "PoliceRearLeftDoorBad": {
+      "name": "Puerta trasera izquierda de %s (dañada)"
+    },
+    "PoliceRearLeftDoorGood": {
+      "name": "Puerta trasera izquierda de %s (intacta)"
+    },
+    "PoliceRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "PoliceRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "PoliceRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "PoliceRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "PoliceTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "PoliceTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "PoolCue": {
+      "name": "Taco de billar",
+      "tip": "Es un arma cuerpo a cuerpo contundente, útil para dejar inconscientes a los jugadores"
+    },
+    "PowerSupply": {
+      "name": "Fuente de alimentación",
+      "tip": "Se usa para fabricar"
+    },
+    "Pretzels": {
+      "name": "Pretzels"
+    },
+    "PumpShotgun": {
+      "name": "Escopeta",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "Pumpkin": {
+      "name": "Calabaza",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "PurpleMotoHelm": {
+      "name": "Casco de moto morado",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "PussyMask": {
+      "name": "Máscara de coño",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "Radio": {
+      "name": "Radio",
+      "tip": "Este objeto aún no tiene uso, pero una Máquina de chatarra lo convierte en Chatarra"
+    },
+    "RadioBox": {
+      "name": "Amplificador pequeño",
+      "tip": "Este objeto aún no tiene uso"
+    },
+    "RadioPole": {
+      "name": "Receptor",
+      "tip": "Se usa para fabricar"
+    },
+    "RadioSet": {
+      "name": "Equipo de radio",
+      "tip": "Colócalo cerca de un Generador en marcha o en un edificio con la red eléctrica encendida. Tiene gran alcance y puede emitir"
+    },
+    "Rake": {
+      "name": "Rastrillo",
+      "tip": "Es un arma cuerpo a cuerpo"
+    },
+    "RanchHat": {
+      "name": "Sombrero de ranchero",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "RancherFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "RancherFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "RancherHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "RancherHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "RancherLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "RancherLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "RancherRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "RancherRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "RancherRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "RancherRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "RancherTailgateBad": {
+      "name": "Portón trasero de %s (dañado)"
+    },
+    "RancherTailgateGood": {
+      "name": "Portón trasero de %s (intacto)"
+    },
+    "Ratchet": {
+      "name": "Carraca",
+      "tip": "Termina la reparación del motor de un vehículo ligeramente roto: ponte delante y pulsa [E]. Mantén [E] con el capó abierto para un menú: reparar el motor, o apretar y desatornillar la batería y el motor de arranque. También aprieta y quita piezas de carrocería. Si tiene capó, ábrelo primero."
+    },
+    "RawFish": {
+      "name": "Pez",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "RedApple": {
+      "name": "Manzana roja",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "RedMotoHelm": {
+      "name": "Casco de moto rojo",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "RedPanel": {
+      "name": "Panel rojo",
+      "tip": "Este objeto aún no tiene uso, pero una Máquina de chatarra lo convierte en Chatarra"
+    },
+    "RefineMachine": {
+      "name": "Máquina refinadora",
+      "tip": "Mete Chatarra dentro y échale combustible con un Bidón de gasolina; refina el metal en Metal refinado"
+    },
+    "RefinedMetal": {
+      "name": "Metal refinado",
+      "tip": "Se usa para fabricar y construir, por ejemplo el Banco de trabajo, la Taquilla y muebles"
+    },
+    "ReginaFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "ReginaFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "ReginaHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "ReginaHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "ReginaLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "ReginaLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "ReginaRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "ReginaRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "ReginaRearLeftDoorBad": {
+      "name": "Puerta trasera izquierda de %s (dañada)"
+    },
+    "ReginaRearLeftDoorGood": {
+      "name": "Puerta trasera izquierda de %s (intacta)"
+    },
+    "ReginaRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "ReginaRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "ReginaRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "ReginaRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "ReginaTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "ReginaTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "RemoteBomb": {
+      "name": "Bomba remota",
+      "tip": "Este objeto no es válido, ignóralo"
+    },
+    "RemoteControl": {
+      "name": "Controlador IR",
+      "tip": "Este objeto aún no tiene uso, pero una Máquina de chatarra lo convierte en Chatarra"
+    },
+    "RoadtrainFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "RoadtrainFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "RoadtrainHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "RoadtrainHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "RoadtrainLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "RoadtrainLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "RoadtrainRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "RoadtrainRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "RocketLauncher": {
+      "name": "Lanzacohetes RPG",
+      "tip": "Pulsa [F] sobre una caja de munición en el suelo para cargarlo, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "Rope": {
+      "name": "Cuerda"
+    },
+    "RubbishBag": {
+      "name": "Bolsa de desperdicios",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "Rucksack": {
+      "name": "Mochila de viaje",
+      "tip": "Pulsa [Y] para ponerte una bolsa, pulsa [N] sin nada en la mano para quitártela"
+    },
+    "RumpoFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "RumpoFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "RumpoHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "RumpoHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "RumpoLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "RumpoLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "RumpoRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "RumpoRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "RumpoRearLeftDoorBad": {
+      "name": "Puerta trasera izquierda de %s (dañada)"
+    },
+    "RumpoRearLeftDoorGood": {
+      "name": "Puerta trasera izquierda de %s (intacta)"
+    },
+    "RumpoRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "RumpoRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "RumpoRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "RumpoRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "RustyMetal": {
+      "name": "Chapa ondulada oxidada",
+      "tip": "Déjalo en el suelo y luego pulsa [F] sobre él con un Martillo y elige construirlo de pie (una pared) o tumbado (un suelo)"
+    },
+    "SabreFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "SabreFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "SabreHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "SabreHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "SabreLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "SabreLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "SabreRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "SabreRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "SabreRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "SabreRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "SabreTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "SabreTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "SadlerFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "SadlerFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "SadlerHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "SadlerHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "SadlerLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "SadlerLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "SadlerRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "SadlerRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "SadlerRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "SadlerRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "SadlerTailgateBad": {
+      "name": "Portón trasero de %s (dañado)"
+    },
+    "SadlerTailgateGood": {
+      "name": "Portón trasero de %s (intacto)"
+    },
+    "SaltedPeanuts": {
+      "name": "Cacahuetes salados"
+    },
+    "SandkingFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "SandkingFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "SandkingHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "SandkingHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "SandkingLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "SandkingLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "SandkingRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "SandkingRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "SandkingRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "SandkingRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "SandkingTailgateBad": {
+      "name": "Portón trasero de %s (dañado)"
+    },
+    "SandkingTailgateGood": {
+      "name": "Portón trasero de %s (intacto)"
+    },
+    "Satchel": {
+      "name": "Bolsa pequeña",
+      "tip": "Pulsa [Y] para ponerte una bolsa, pulsa [N] sin nada en la mano para quitártela"
+    },
+    "SatellitePhone": {
+      "name": "Teléfono satelital",
+      "tip": "Llega a todas las radios en su frecuencia desde cualquier lugar a cielo abierto. Necesita una Batería de herramienta y la gasta deprisa"
+    },
+    "Sawnoff": {
+      "name": "Escopeta recortada",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "ScrapMachine": {
+      "name": "Máquina de chatarra",
+      "tip": "Mete objetos dentro y échale combustible con un Bidón de gasolina; los convierte en Chatarra"
+    },
+    "ScrapMetal": {
+      "name": "Chatarra",
+      "tip": "Refínala en Metal refinado en una Máquina refinadora"
+    },
+    "Screwdriver": {
+      "name": "Destornillador",
+      "tip": "Repara el motor de un vehículo roto: ponte delante y pulsa [E]. Si tiene capó, ábrelo primero."
+    },
+    "SeedBag": {
+      "name": "Semillas",
+      "tip": "Úsalo con una Maceta para plantar semillas, usa agua para alimentar la planta, ¡puedes crear comida y más!"
+    },
+    "SemiAutoRifle": {
+      "name": "Fusil",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "SentinelFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "SentinelFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "SentinelHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "SentinelHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "SentinelLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "SentinelLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "SentinelRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "SentinelRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "SentinelRearLeftDoorBad": {
+      "name": "Puerta trasera izquierda de %s (dañada)"
+    },
+    "SentinelRearLeftDoorGood": {
+      "name": "Puerta trasera izquierda de %s (intacta)"
+    },
+    "SentinelRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "SentinelRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "SentinelRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "SentinelRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "SentinelTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "SentinelTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "SheriffHat": {
+      "name": "Sombrero de sheriff",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "Shield": {
+      "name": "Escudo",
+      "tip": "Te protege de los disparos cuando apunta hacia el tirador"
+    },
+    "ShipDoor": {
+      "name": "Puerta de barco",
+      "tip": "Déjalo en el suelo y luego pulsa [F] sobre él con un Martillo y elige construirlo de pie (una pared) o tumbado (un suelo)"
+    },
+    "ShippingBox": {
+      "name": "Caja de envío",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "Sign": {
+      "name": "Señal",
+      "tip": "Suéltala y luego pulsa [F] sobre ella para escribir en ella"
+    },
+    "SignShot": {
+      "name": "Señal",
+      "tip": "Úsalo para asustar a la gente (no se guarda tras los reinicios)"
+    },
+    "Sledgehammer": {
+      "name": "Mazo",
+      "tip": "Funciona bien lanzado contra la cara de alguien"
+    },
+    "SmallBox": {
+      "name": "Caja pequeña",
+      "tip": "Guarda objetos dentro para conservarlos tras los reinicios"
+    },
+    "SmallCrate": {
+      "name": "Cajón pequeño",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "SmallPanel": {
+      "name": "Panel metálico pequeño",
+      "tip": "Déjalo en el suelo y luego pulsa [F] sobre él con un Martillo y elige construirlo de pie (una pared) o tumbado (un suelo)"
+    },
+    "SmallTable": {
+      "name": "Mesa pequeña",
+      "tip": "Mueble: pulsa [F] con un objeto en la mano para ponerlo encima, y con las manos vacías para recogerlo"
+    },
+    "SnackMachine": {
+      "name": "Máquina expendedora"
+    },
+    "SniperRifle": {
+      "name": "Fusil de francotirador",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "Spade": {
+      "name": "Pala",
+      "tip": "Es un arma cuerpo a cuerpo contundente, útil para dejar inconscientes a los jugadores"
+    },
+    "Spanner": {
+      "name": "Llave fija",
+      "tip": "Repara el motor de un vehículo muy roto: ponte delante y pulsa [E]. Si tiene capó, ábrelo primero."
+    },
+    "Spas12": {
+      "name": "Spas 12",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "Spatula": {
+      "name": "Espátula",
+      "tip": "¡Abofetea a alguien con esto hoy!"
+    },
+    "SpecialArmour": {
+      "name": "Chaleco especial"
+    },
+    "SprayPaint": {
+      "name": "Pintura en espray",
+      "tip": "Úsalo para cegar temporalmente a los jugadores"
+    },
+    "StarterMotor": {
+      "name": "Motor de arranque",
+      "tip": "Un motor de arranque: pulsa [E] con el capó de un vehículo abierto para colocarlo y luego apriétalo con una Carraca con el motor apagado"
+    },
+    "Steak": {
+      "name": "Filete",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "StorageUnit": {
+      "name": "Unidad de almacenamiento",
+      "tip": "Se usa para fabricar"
+    },
+    "StrawHat": {
+      "name": "Sombrero de paja",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "StunGun": {
+      "name": "Táser",
+      "tip": "Cárgalo pulsando [F] sobre una Batería de herramienta en el suelo y luego ataca a los jugadores con él para inmovilizarlos durante 1 minuto"
+    },
+    "Suitcase": {
+      "name": "Maleta",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "SultanFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "SultanFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "SultanHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "SultanHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "SultanLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "SultanLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "SultanRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "SultanRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "SultanRearLeftDoorBad": {
+      "name": "Puerta trasera izquierda de %s (dañada)"
+    },
+    "SultanRearLeftDoorGood": {
+      "name": "Puerta trasera izquierda de %s (intacta)"
+    },
+    "SultanRearRightDoorBad": {
+      "name": "Puerta trasera derecha de %s (dañada)"
+    },
+    "SultanRearRightDoorGood": {
+      "name": "Puerta trasera derecha de %s (intacta)"
+    },
+    "SultanRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "SultanRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "SultanTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "SultanTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "SwatHelmet": {
+      "name": "Casco SWAT",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "Sword": {
+      "name": "Espada",
+      "tip": "Es un arma cuerpo a cuerpo afilada, eficaz para causar hemorragias graves"
+    },
+    "Table": {
+      "name": "Mesa",
+      "tip": "Mueble: pulsa [F] con un objeto en la mano para ponerlo encima, y con las manos vacías para recogerlo"
+    },
+    "Taco": {
+      "name": "Taco",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "TallFrame": {
+      "name": "Estructura metálica",
+      "tip": "Este objeto aún no tiene uso, pero una Máquina de chatarra lo convierte en Chatarra"
+    },
+    "TampaFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "TampaFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "TampaHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "TampaHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "TampaLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "TampaLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "TampaRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "TampaRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "TampaRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "TampaRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "TampaTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "TampaTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "Teargas": {
+      "name": "Gas lacrimógeno",
+      "tip": "Inútil como arma, pero útil como distracción o señal"
+    },
+    "Tec9": {
+      "name": "Tec 9",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "TentPack": {
+      "name": "Tienda plegada",
+      "tip": "Usa un Martillo con esto para montar una tienda"
+    },
+    "ThermalVision": {
+      "name": "Visión térmica",
+      "tip": "Póntelas con [F], enciéndelas y apágalas con [J]: muestran el calor corporal de día y de noche, funcionan con una Batería de herramienta"
+    },
+    "Timer": {
+      "name": "Temporizador",
+      "tip": "Se usa para fabricar"
+    },
+    "TntPhoneBomb": {
+      "name": "TNT con detonador telefónico",
+      "tip": "Combínalo con un Teléfono móvil de tu inventario para sincronizarlos, pulsa [F] para colocarlo y luego pulsa [F] con el teléfono en la mano para detonarlo"
+    },
+    "TntProxMine": {
+      "name": "TNT de proximidad",
+      "tip": "Pulsa [F] para armarlo en el suelo; 5 segundos después explota cuando alguien se acerca a menos de 6 m"
+    },
+    "TntTimebomb": {
+      "name": "TNT con temporizador",
+      "tip": "Un explosivo con detonación temporizada de 5 segundos; pulsa [F] para armarlo"
+    },
+    "TntTripMine": {
+      "name": "TNT con cable trampa",
+      "tip": "Pulsa [F] para armarlo en el suelo; explota cuando alguien intenta recogerlo"
+    },
+    "Tomato": {
+      "name": "Tomate",
+      "tip": "¡Tomate jugoso!"
+    },
+    "ToolBattery": {
+      "name": "Batería de herramienta",
+      "tip": "Alimenta la Amoladora desde tus bolsillos o bolsa, y carga un Táser: pulsa [F] sobre ella en el suelo con el Táser en la mano"
+    },
+    "ToolBox": {
+      "name": "Caja de herramientas",
+      "tip": "Pulsa [F] para abrirlo y guardar objetos dentro"
+    },
+    "TopHat": {
+      "name": "Sombrero de copa",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "Torso": {
+      "name": "Torso",
+      "tip": "Sabroso torso humano... puede que a su dueño original no le haga gracia"
+    },
+    "TowBar": {
+      "name": "Barra de remolque"
+    },
+    "TrashBag": {
+      "name": "Saco de basura",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "TruckCap": {
+      "name": "Gorra de camionero",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "VehicleWeapon": {
+      "tip": "Este objeto no es válido, ignóralo"
+    },
+    "WASR3Rifle": {
+      "name": "WASR-3",
+      "tip": "Pulsa [R] para recargar, pulsa [Y] para enfundar y mantén [N] para quitar la munición"
+    },
+    "WalkingCane": {
+      "name": "Bastón",
+      "tip": "Es un arma cuerpo a cuerpo contundente, útil para dejar inconscientes a los jugadores"
+    },
+    "WaltonFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "WaltonFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "WaltonHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "WaltonHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "WaltonLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "WaltonLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "WaltonRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "WaltonRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "WaltonRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "WaltonRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "WaltonTailgateBad": {
+      "name": "Portón trasero de %s (dañado)"
+    },
+    "WaltonTailgateGood": {
+      "name": "Portón trasero de %s (intacto)"
+    },
+    "WaterMachine": {
+      "name": "Purificador de agua",
+      "tip": "Mete dentro Botellas de agua con agua de mar y échale combustible con un Bidón de gasolina; purifica el agua"
+    },
+    "WeaponCrate": {
+      "name": "Caja de armas",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "WeddingCake": {
+      "name": "Tarta nupcial",
+      "tip": "Cómelo para recuperar comida"
+    },
+    "Welder": {
+      "name": "Soldador",
+      "tip": "Déjalo en el suelo y pulsa [F] para coger su soplete, con una Bombona de gas o una Bombona de gas pequeña conectada y un Generador con combustible a menos de 8 m; [F] con el soplete suelda al Airstream remolcable una defensa unida a él"
+    },
+    "Wheel": {
+      "name": "Rueda",
+      "tip": "Déjala en el suelo junto al buje vacío de un vehículo y luego pulsa [F] ahí con una Llave de ruedas para colocarla"
+    },
+    "WheelAlloy": {
+      "name": "Rueda de aleación"
+    },
+    "WheelAlloyFlat": {
+      "name": "Rueda de aleación (pinchada)"
+    },
+    "WheelClassic": {
+      "name": "Rueda clásica"
+    },
+    "WheelClassicFlat": {
+      "name": "Rueda clásica (pinchada)"
+    },
+    "WheelHeavy": {
+      "name": "Rueda de maquinaria pesada"
+    },
+    "WheelHeavyFlat": {
+      "name": "Rueda de maquinaria pesada (pinchada)"
+    },
+    "WheelKart": {
+      "name": "Rueda de kart"
+    },
+    "WheelKartFlat": {
+      "name": "Rueda de kart (pinchada)"
+    },
+    "WheelLighttruck": {
+      "name": "Rueda de camión ligero"
+    },
+    "WheelLighttruckFlat": {
+      "name": "Rueda de camión ligero (pinchada)"
+    },
+    "WheelLightvan": {
+      "name": "Rueda de furgoneta ligera"
+    },
+    "WheelLightvanFlat": {
+      "name": "Rueda de furgoneta ligera (pinchada)"
+    },
+    "WheelLock": {
+      "name": "Candado y cadena",
+      "tip": "Pulsa [F] en el lado del conductor de una moto u otro vehículo sin puertas para cerrarlo; la llave de su candado lo abre"
+    },
+    "WheelMonster": {
+      "name": "Rueda de monster truck"
+    },
+    "WheelMonsterFlat": {
+      "name": "Rueda de monster truck (pinchada)"
+    },
+    "WheelOffroad": {
+      "name": "Rueda todoterreno"
+    },
+    "WheelOffroadFlat": {
+      "name": "Rueda todoterreno (pinchada)"
+    },
+    "WheelRacing": {
+      "name": "Rueda de competición"
+    },
+    "WheelRacingFlat": {
+      "name": "Rueda de competición (pinchada)"
+    },
+    "WheelRim": {
+      "name": "Rueda con llanta de acero"
+    },
+    "WheelRimFlat": {
+      "name": "Rueda con llanta de acero (pinchada)"
+    },
+    "WheelSaloon": {
+      "name": "Rueda de berlina"
+    },
+    "WheelSaloonFlat": {
+      "name": "Rueda de berlina (pinchada)"
+    },
+    "WheelSmallcar": {
+      "name": "Rueda de coche pequeño"
+    },
+    "WheelSmallcarFlat": {
+      "name": "Rueda de coche pequeño (pinchada)"
+    },
+    "WheelSport": {
+      "name": "Rueda deportiva"
+    },
+    "WheelSportFlat": {
+      "name": "Rueda deportiva (pinchada)"
+    },
+    "WheelTractor": {
+      "name": "Rueda de tractor"
+    },
+    "WheelTractorFlat": {
+      "name": "Rueda de tractor (pinchada)"
+    },
+    "WheelTruck": {
+      "name": "Rueda de camión"
+    },
+    "WheelTruckFlat": {
+      "name": "Rueda de camión (pinchada)"
+    },
+    "Whisky": {
+      "name": "Whisky",
+      "tip": "Mantén [F] para beber de esto"
+    },
+    "WhiteMotoHelm": {
+      "name": "Casco de moto blanco",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "Wine1": {
+      "name": "Vino",
+      "tip": "Mantén [F] para beber de esto"
+    },
+    "Wine2": {
+      "name": "Vino",
+      "tip": "Mantén [F] para beber de esto"
+    },
+    "Wine3": {
+      "name": "Vino",
+      "tip": "Mantén [F] para beber de esto"
+    },
+    "WitchesHat": {
+      "name": "Sombrero de bruja",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "WoodLog": {
+      "name": "Tronco",
+      "tip": "Encuentra tres de estos, ponlos en una pila y usa un Mechero sobre ellos para crear un fuego. Tala árboles con una Motosierra para conseguir más"
+    },
+    "WoodPanel": {
+      "name": "Rampa de madera",
+      "tip": "Déjalo en el suelo y luego pulsa [F] sobre él con un Martillo y elige construirlo de pie (una pared) o tumbado (un suelo)"
+    },
+    "WoodenCrate": {
+      "name": "Caja de madera",
+      "tip": "Guarda objetos dentro, se conservan tras los reinicios"
+    },
+    "Workbench": {
+      "name": "Banco de trabajo",
+      "tip": "Mete dentro las piezas de fabricación y luego pulsa [F] sobre él con un Destornillador o un Martillo para fabricarlas; pulsa [F] con las manos vacías para abrirlo"
+    },
+    "WrappedMeat": {
+      "name": "Carne envuelta",
+      "tip": "Cocínalo y cómelo para recuperar comida"
+    },
+    "Wrench": {
+      "name": "Llave de ruedas",
+      "tip": "Quita o coloca una rueda: ponte junto a la rueda y pulsa [F], luego enrosca cada tuerca. Para colocar una rueda, déjala primero en el suelo junto al buje vacío"
+    },
+    "XmasHat": {
+      "name": "Gorro de Papá Noel",
+      "tip": "Póntelo pulsando [F]"
+    },
+    "YankeeFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "YankeeFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "YankeeHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "YankeeHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "YankeeLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "YankeeLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "YankeeRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "YankeeRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "YankeeRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "YankeeRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "YankeeTrunkBad": {
+      "name": "Tapa del maletero de %s (dañada)"
+    },
+    "YankeeTrunkGood": {
+      "name": "Tapa del maletero de %s (intacta)"
+    },
+    "YosemiteFrontBumperBad": {
+      "name": "Parachoques delantero de %s (dañado)"
+    },
+    "YosemiteFrontBumperGood": {
+      "name": "Parachoques delantero de %s (intacto)"
+    },
+    "YosemiteHoodBad": {
+      "name": "Capó de %s (dañado)"
+    },
+    "YosemiteHoodGood": {
+      "name": "Capó de %s (intacto)"
+    },
+    "YosemiteLeftDoorBad": {
+      "name": "Puerta izquierda de %s (dañada)"
+    },
+    "YosemiteLeftDoorGood": {
+      "name": "Puerta izquierda de %s (intacta)"
+    },
+    "YosemiteRearBumperBad": {
+      "name": "Parachoques trasero de %s (dañado)"
+    },
+    "YosemiteRearBumperGood": {
+      "name": "Parachoques trasero de %s (intacto)"
+    },
+    "YosemiteRightDoorBad": {
+      "name": "Puerta derecha de %s (dañada)"
+    },
+    "YosemiteRightDoorGood": {
+      "name": "Puerta derecha de %s (intacta)"
+    },
+    "YosemiteTailgateBad": {
+      "name": "Portón trasero de %s (dañado)"
+    },
+    "YosemiteTailgateGood": {
+      "name": "Portón trasero de %s (intacto)"
+    },
+    "ZebraBar": {
+      "name": "Barrita Zebra"
+    },
+    "ZorroMask": {
+      "name": "Máscara del Zorro",
+      "tip": "Póntela pulsando [F] y finge que eres el Zorro"
+    }
+  },
+  "items": {
+    "ammo": {
+      "unloaded": "descargada"
+    },
+    "bbq": {
+      "alreadyLit": "Ya está encendida",
+      "busy": "Ya se está cocinando algo",
+      "cooking": "Todavía se está cocinando",
+      "foodAdded": "Comida añadida",
+      "foodAddedFire": "Comida añadida\nTiempo de cocción: 1 minuto",
+      "foodCooked": "La comida ya está cocinada",
+      "grillFull": "La parrilla está llena",
+      "lit": "Barbacoa encendida\nTiempo de cocción: 30 segundos",
+      "needsFuel": "Necesita combustible de un Bidón de gasolina",
+      "petrolAdded": "1 L de gasolina añadido\n10 usos de barbacoa",
+      "petrolEmpty": "Bidón de gasolina vacío"
+    },
+    "body": {
+      "alreadyHarvested": "Ya se han aprovechado las partes comestibles (sabrosas) del cuerpo",
+      "armLeft": "Brazo I",
+      "armRight": "Brazo D",
+      "decomposed": "El cuerpo está demasiado descompuesto para aprovecharlo",
+      "groin": "Ingle",
+      "head": "Cabeza",
+      "legLeft": "Pierna I",
+      "legRight": "Pierna D",
+      "torso": "Torso"
+    },
+    "box": {
+      "dragHint": "Arrastra para mover. Doble clic para la primera acción. Clic derecho para ver todas.",
+      "empty": "Nada aquí",
+      "freeOfRoom": "{free} libres de {room}",
+      "full": "No queda sitio en {title}",
+      "ground": "Suelo",
+      "needsSpace": "Necesita {size}, solo {free} libres",
+      "noDrop": "Aquí no se puede meter nada"
+    },
+    "combo": {
+      "dialHelp": "Izquierda/Derecha: disco   Arriba/Abajo o 0-9: girar   S: revolver",
+      "openHelp": "Espacio: empujar el arco hacia abajo   R: guardar estos dígitos como código   Esc: salir",
+      "savedCode": "Combinación guardada: %s",
+      "shutHelp": "Espacio: empujar el arco (se abre con el código correcto)   Esc: salir"
+    },
+    "container": {
+      "bagSealed": "Deja la bolsa en el suelo para rasgarla",
+      "lockerFront": "Abre la taquilla desde el frente, mirando a su puerta",
+      "notEmpty": "El contenedor no está vacío"
+    },
+    "craft": {
+      "crafted": "Fabricado",
+      "deconstructed": "Desmontado",
+      "needTool": "Falta la herramienta necesaria",
+      "noRecipe": "No se pueden fabricar estos objetos"
+    },
+    "defence": {
+      "adjustOwnerOnly": "Solo quien lo construyó puede ajustarlo",
+      "advancedKeypadInstalled": "Teclado numérico avanzado instalado en la defensa",
+      "built": "Defensa construida",
+      "changed": "La defensa cambió mientras trabajabas en ella. Inténtalo de nuevo.",
+      "codeZeroHint": "Si dejas el código en 0, se podrá volver a establecer.",
+      "flatFromBelow": "No puedes quitar una defensa tumbada desde abajo",
+      "keypadInstalled": "Teclado instalado en la defensa",
+      "motorFirst": "¡Debes instalar un motor antes de instalar un teclado!",
+      "motorInstalled": "Motor instalado en la defensa",
+      "motorNotAllowed": "No puedes instalar un motor en ese tipo de defensa",
+      "moving": "Moviendo la defensa, aléjate.",
+      "noDropSpace": "No hay espacio libre cerca. Haz sitio antes de quitar esta defensa.",
+      "onlyFromInside": "Solo puedes quitar una defensa desde dentro",
+      "removed": "Defensa quitada",
+      "roofFromBelow": "Abre o cierra el techo desde abajo",
+      "roofOwnerOnly": "Solo quien construyó este marco puede abrir o cerrar su techo",
+      "standBehind": "Ponte justo detrás de la defensa para quitarla"
+    },
+    "door": {
+      "closed": "Cerrado",
+      "lockupOpen": "Desbloqueado: la puerta del trastero ya te deja entrar",
+      "opened": "Abierto"
+    },
+    "drug": {
+      "lsd": "LSD"
+    },
+    "fish": {
+      "casting": "Pescando...\nPulsa [F] para cancelar",
+      "lineTugging": "La caña tira...",
+      "needCloser": "Tienes que estar más cerca del agua",
+      "unlucky": "¡Mala suerte!"
+    },
+    "floodlight": {
+      "noPower": "Sin energía: pon una Batería de herramienta o usa un Generador con combustible a menos de 8 metros",
+      "off": "Foco de obra apagado",
+      "onBattery": "Foco de obra encendido: batería %d%%",
+      "onGenerator": "Foco de obra encendido: funciona con el Generador"
+    },
+    "furniture": {
+      "extraSlots": "Hacen falta %d huecos más"
+    },
+    "gear": {
+      "batteryChanged": "Batería cambiada: la vieja está en tu mano",
+      "filterFitted": "Filtro nuevo colocado",
+      "filterNeedsMask": "Ponte un respirador o una máscara de gas para colocar un filtro",
+      "filterSpent": "El filtro de tu máscara está agotado",
+      "fuelNotPetrol": "El bidón no contiene gasolina",
+      "fuelPoured": "Combustible vertido en la botella",
+      "gogglesFlat": "La batería de las gafas está agotada: usa una Batería de herramienta que tengas en la mano para cambiarla",
+      "gogglesNoGain": "La batería de las gafas tiene tanta carga como esta",
+      "maskUsedUp": "Tu máscara está gastada y se deshace",
+      "outOfCharge": "Sin carga",
+      "stunGunCharged": "Táser cargado"
+    },
+    "generator": {
+      "fuel": "Combustible del generador: %.2f / %.1f L",
+      "noFuel": "El generador no tiene combustible",
+      "none": "No hay ningún generador a menos de 15 metros de la toma",
+      "pluggedDistance": "Alargador enchufado a la red: generador a %d metros",
+      "started": "Generador arrancado: %.2f L en el depósito",
+      "stopToRefuel": "Para el generador antes de repostarlo",
+      "stopped": "Generador parado",
+      "unplugged": "Alargador desenchufado"
+    },
+    "inventory": {
+      "bleed": "Sangrado: %.2f",
+      "cannotPickUp": "No se puede recoger",
+      "carBattery": "Batería de coche: %d%%",
+      "combine": "Combinar",
+      "distance": "Distancia: %.3f",
+      "empty": "Vacío",
+      "emptySlot": "<Vacío>",
+      "equip": "Equipar",
+      "foodInfect": "Infec. comida",
+      "grindingPasses": "Amolando: %s de %s pasadas cortadas",
+      "handNotEmpty": "Necesitas la mano vacía para eso",
+      "healthStatus": "Estado de salud",
+      "hunger": "Hambre: %d%%",
+      "moveTo": "Mover a %s",
+      "moveToPockets": "Mover a los bolsillos",
+      "myPockets": "Mis bolsillos",
+      "noDropSpace": "No hay espacio libre para colocar este objeto.",
+      "notWornThere": "No se lleva ahí",
+      "pickUpContainer": "Recoger contenedor",
+      "pickedUp": "Recogido",
+      "pocketsCount": "Bolsillos (%d/%d)",
+      "poison": "Veneno: %d%%",
+      "radioSettings": "Ajustes de la radio",
+      "rename": "Cambiar el nombre",
+      "storeIn": "Guardar en %s",
+      "storeInPockets": "Guardar en los bolsillos",
+      "thirst": "Sed: %d%%",
+      "transferredRounds": "%d balas transferidas",
+      "turnOff": "Apagar",
+      "turnOn": "Encender",
+      "unconscious": "%.1f%% inconsciente",
+      "wallBlocked": "Bloqueado por una pared. Rodéala para alcanzar el objeto.",
+      "woundInfect": "Infec. herida"
+    },
+    "key": {
+      "bike": "Llave de moto",
+      "boat": "Llave de barco",
+      "car": "Llave de coche",
+      "helicopter": "Llave de helicóptero",
+      "padlock": "Llave de candado",
+      "plane": "Llave de avión",
+      "trailer": "Llave de remolque",
+      "truck": "Llave de camión"
+    },
+    "keypad": {
+      "accessGranted": "Acceso concedido",
+      "alreadyInstalled": "El teclado ya está instalado",
+      "hacked": "Teclado hackeado",
+      "installed": "Teclado instalado",
+      "wrongPasscode": "Código incorrecto"
+    },
+    "label": {
+      "batteryFlat": "batería agotada",
+      "blank": "en blanco",
+      "charged": "cargado",
+      "cooked": "cocinado",
+      "filter": "filtro",
+      "filterSpent": "filtro agotado",
+      "keyed": "con llave",
+      "uncharged": "descargado",
+      "uncooked": "crudo",
+      "unlocked": "Abierto"
+    },
+    "light": {
+      "noBattery": "%s (sin batería)",
+      "switchOff": "Apagar",
+      "switchOn": "Encender",
+      "takeBattery": "Sacar la batería",
+      "withBattery": "%s (batería %d%%)"
+    },
+    "lock": {
+      "alreadyHasLock": "Este vehículo ya tiene cerradura",
+      "broken": "Cerradura rota",
+      "cannotReach": "Desde aquí no llegas a la cerradura",
+      "chainLocked": "Cerrado con el candado y cadena.",
+      "chainMade": "Candado y cadena hecho. Su combinación es %s: apúntala.",
+      "chainNeedsNoDoors": "Un candado y cadena solo sirve para un vehículo sin puertas, usa un Kit de cerrajero",
+      "chainNoKey": "Ese candado y cadena no tiene llave.",
+      "chainNoRekey": "El candado está cerrado en la cadena y ya no se le puede cambiar la llave.",
+      "codeSet": "Código fijado.",
+      "combinationLocked": "Cerrado. Tu combinación es %s. Recuérdala: nada más lo abre.",
+      "containerLocked": "Está cerrado. Un Kit de ganzúas lo abre, o una Palanca fuerza el cierre",
+      "containerLockedHard": "Está cerrado, y demasiado bien para una Palanca. Hace falta un Kit de ganzúas",
+      "containerUnlocked": "La cerradura está fuera. Ábrelo",
+      "customLock": "Este vehículo tiene una cerradura personalizada, necesitas una llave para abrirlo",
+      "doorArmoured": "La puerta está blindada: no se llega a la cerradura",
+      "doorLocked": "La puerta está cerrada con llave",
+      "forcedDone": "Cerradura forzada. No volverá a cerrar nunca",
+      "forcedNoLock": "Esta cerradura ha sido forzada. Ya no cierra",
+      "gloveboxSmall": "En la guantera solo caben objetos pequeños",
+      "hotwired": "Puente hecho. A partir de ahora retuerce los cables para arrancar",
+      "ignitionCutting": "Haciendo una llave para el bombín del contacto...",
+      "ignitionForcedDone": "Contacto forzado. Ahora lo arranca cualquier Destornillador, y ninguna llave lo hará",
+      "ignitionForcedNeedScrew": "El contacto ha sido forzado: ahora solo lo gira un Destornillador",
+      "ignitionFused": "Se ha fundido un fusible en este cableado. Espera unos minutos",
+      "ignitionNeedCover": "Necesitas un Destornillador en la mano para quitar la tapa de la columna",
+      "ignitionNoKey": "Sin llave. Con un Kit de ganzúas o un Destornillador en la mano, mantén la tecla del motor para trabajar en el contacto",
+      "ignitionRestored": "El cableado está como estaba. La llave vuelve a servir",
+      "ignitionSpark": "Los cables chispean. Retuércelos otra vez",
+      "keyCrafted": "Llave fabricada",
+      "keyCutHotwired": "Llave hecha. No arrancará el motor hasta que se rehaga el cableado",
+      "keyNoFit": "Esta llave no encaja en esta cerradura",
+      "keyNotCut": "Esta llave no está hecha para ninguna cerradura",
+      "keypadNeedsKit": "Un teclado solo cede ante un Kit de ganzúas electrónico",
+      "lockpickOrForce": "Este vehículo está cerrado. Abre la cerradura con ganzúas o fuérzala con un Destornillador",
+      "nameKeyPrompt": "Ponle un nombre a esta llave (déjalo en blanco para borrarlo):",
+      "noDoors": "Este vehículo no tiene puertas que cerrar",
+      "noGlovebox": "Este vehículo no tiene guantera",
+      "noLock": "Este vehículo no tiene cerradura",
+      "noTrunk": "Este vehículo no tiene maletero",
+      "openPadlockFirst": "Abre primero el candado: el arco pasa por la cadena.",
+      "padlockNoKey": "Ese candado no tiene llave. Usa primero un Kit de cerrajero en él.",
+      "pickBusy": "Alguien ya está trabajando en esta cerradura",
+      "pickCharged": "Kit de ganzúas electrónico cargado",
+      "pickFlat": "El Kit de ganzúas electrónico está descargado: pulsa [F] junto a una Batería de herramienta con él en la mano",
+      "pickFull": "El Kit de ganzúas electrónico ya está cargado del todo",
+      "renameKey": "Cambiar el nombre de la llave",
+      "screwdriverNothing": "Aquí no hay nada que un Destornillador pueda girar",
+      "screwdriverSpent": "La punta del Destornillador se ha retorcido y roto",
+      "trunkForcedDone": "Cerradura del maletero forzada. El maletero no volverá a cerrar nunca",
+      "trunkLocked": "El maletero está cerrado con llave",
+      "trunkShut": "Abre el maletero primero",
+      "vehicleLocked": "Vehículo cerrado",
+      "vehicleUnlocked": "Vehículo abierto"
+    },
+    "machine": {
+      "cookTime": "Tiempo de cocción: %s",
+      "noItems": "No hay objetos dentro.",
+      "notEnoughFuel": "No hay combustible suficiente. La máquina necesita %.1f por objeto.",
+      "onlyAccepts": "Esta máquina solo acepta %s",
+      "processing": "La máquina está procesando\nQueda %s",
+      "refineHelpStart": "Pulsa 'Iniciar' para activar la máquina y refinar chatarra.\nCada pieza de chatarra se convierte en metal refinado.\n\nCombustible: %.1f",
+      "refineTitle": "Máquina refinadora",
+      "scrapHelpStart": "Pulsa 'Iniciar' para activar la máquina y convertir ciertos tipos de objetos en chatarra.\nLos objetos que no se puedan convertir en chatarra se destruirán.\n\nCombustible: %.1f",
+      "scrapMetal": "Chatarra",
+      "scrapTitle": "Máquina de chatarra",
+      "seaWaterBottle": "Botella de agua (agua de mar)",
+      "start": "Iniciar",
+      "timeFormat": "%d minutos %d segundos",
+      "title": "Máquina",
+      "waterHelpStart": "Pulsa 'Iniciar' para activar la máquina y purificar agua de mar.\nCada botella de agua de mar se convierte en una botella de agua.\n\nCombustible: %.1f",
+      "waterTitle": "Purificador de agua"
+    },
+    "menu": {
+      "putAway": "Guardarlo",
+      "takeOff": "Quitar"
+    },
+    "note": {
+      "tear": "Romper",
+      "title": "Nota",
+      "writePrompt": "Escribe un mensaje en la nota:"
+    },
+    "outfit": {
+      "aztecas": "Aztecas",
+      "ballas": "Ballas",
+      "biker": "Motero",
+      "business": "Ejecutivo",
+      "civilian": "Civil",
+      "cop": "Policía",
+      "country": "Campestre",
+      "criminal": "Criminal",
+      "daNang": "Da Nang",
+      "femaleLabel": "%s (mujer)",
+      "firefighter": "Bombero",
+      "groveStreet": "Grove Street",
+      "indian": "Indio",
+      "mafia": "Mafia",
+      "maleLabel": "%s (hombre)",
+      "mechanic": "Mecánico",
+      "medic": "Paramédico",
+      "military": "Militar",
+      "morganFreeman": "Morgan Freeman",
+      "rifa": "Rifa",
+      "southclaws": "Southclaws",
+      "swat": "S.W.A.T.",
+      "triad": "Triada",
+      "vagos": "Vagos"
+    },
+    "phone": {
+      "locatorSynced": "Localizador sincronizado, ya puedes localizar el teléfono.",
+      "traceFailed": "No se puede rastrear el teléfono móvil"
+    },
+    "plant": {
+      "bottleEmpty": "La botella está vacía",
+      "bottleNoWater": "La botella no contiene agua",
+      "harvested": "Planta cosechada",
+      "invalidSeed": "Tipo de semilla no válido.",
+      "no": "no",
+      "noActivePlant": "La maceta no contiene ninguna planta activa.",
+      "notGrown": "La planta aún no ha crecido del todo.",
+      "potTitle": "Maceta",
+      "seedsAdded": "Semillas añadidas a la maceta",
+      "status": "Activa: %s\nTipo de semilla: %s\nAgua: %d\nCrecimiento: %d/%d",
+      "waterAdded": "1 de agua añadido a la maceta",
+      "yes": "sí"
+    },
+    "plot": {
+      "entering": "Entrando en territorio reclamado",
+      "leaving": "Saliendo de territorio reclamado"
+    },
+    "power": {
+      "offLabel": "%s (apagado, %.2f L)",
+      "plugCord": "Enchufar el alargador a la toma del cuadro",
+      "runningLabel": "%s (en marcha, %.2f L)",
+      "unplugCord": "Desenchufar el alargador"
+    },
+    "progress": {
+      "beingTreated": "Recibiendo tratamiento",
+      "changingClothes": "Cambiando de ropa",
+      "forcingHasp": "Forzando el cierre",
+      "handcuffing": "Esposando",
+      "harvesting": "Aprovechando el cuerpo",
+      "pickingLock": "Abriendo la cerradura",
+      "refuelling": "Repostando...",
+      "removingHandcuffs": "Quitando esposas",
+      "treating": "Tratando"
+    },
+    "recipe": {
+      "chainsaw": "Mantén [F] junto a un árbol con una Motosierra con gasolina hasta que caiga; los Troncos quedan alrededor del tocón. Reposta la Motosierra en un Bidón de gasolina en el suelo. Un árbol talado vuelve a crecer a las tres semanas.",
+      "cooker": "Pon comida cruda sobre el fuego encendido. Produce comida cocinada en %s segundos.",
+      "fishing": "Lanza al agua. Espera %s–%s segundos (antes de los modificadores de habilidad) y luego recoge el sedal. No se garantiza una captura.",
+      "grill": "Dos huecos en la parrilla. Recarga con %s L de Gasolina para %s cocciones.",
+      "knifeMeat": "Usa un Cuchillo sobre un Torso durante 3 segundos para obtener carne cruda. Cada torso se puede aprovechar una vez al día.",
+      "machinePetrol": "Carga la máquina, échale Gasolina y selecciona Iniciar. Gasta %s de combustible por objeto introducido; tarda %s segundos por objeto más hasta %s segundos.",
+      "molotov": "Usa un Bidón de gasolina sobre el Molotov vacío; gasta %s L de Gasolina.",
+      "plant": "Usa semillas de este cultivo en una Maceta, riégala y cosecha la planta madura con un Cuchillo. Crecimiento: %s fases de %s segundos.",
+      "scrapMetal": "Cada Chatarra produce un Metal refinado.",
+      "scrapValue": "Valor en chatarra: %s. La producción por tanda está limitada a %s objetos.",
+      "seaWater": "Necesita una botella de agua de mar; produce el mismo volumen de agua purificada."
+    },
+    "sign": {
+      "body": "Introduce el texto que se mostrará abajo\nEscribir '\\' empezará una línea nueva.",
+      "title": "Señal"
+    },
+    "slot": {
+      "back": "ESPALDA",
+      "eyes": "OJOS",
+      "face": "CARA",
+      "hand": "MANO",
+      "head": "CABEZA",
+      "holster": "FUNDA",
+      "torso": "TORSO"
+    },
+    "toast": {
+      "ammoMixTin": "No puedes mezclar dos tipos de munición en una lata",
+      "ammoTypeMismatch": "El tipo de munición no coincide con la cargada en el arma",
+      "ate": "Te lo has comido",
+      "bagParachuteWorn": "No puedes ponerte una bolsa llevando un paracaídas",
+      "bagSlotUsed": "Ya llevas una bolsa",
+      "bagWorn": "Te has puesto la bolsa",
+      "calibreMismatch": "El calibre no coincide con el arma",
+      "carryNoVehicle": "Suelta eso antes de entrar",
+      "clothesOnDuty": "Sal de servicio antes de cambiarte de ropa",
+      "clothesWrongGender": "Ropa de otro sexo",
+      "containerFull": "Hacen falta más huecos",
+      "cuffedPlayer": "Jugador esposado",
+      "dbError": "Error del servidor",
+      "disarmedPlayer": "Jugador desarmado",
+      "equipped": "Equipado",
+      "explosiveLive": "¡Explosivo activo! Detona en menos de %d s. Aléjate.",
+      "fuseBurning": "¡La mecha sigue ardiendo! Suéltalo y aléjate. Detona en menos de %d s.",
+      "gaveItem": "Lo has entregado",
+      "glassIntact": "El cristal lo impide, rómpelo primero",
+      "gotItem": "Te han dado un objeto",
+      "handsFull": "Ya llevas un objeto en la mano",
+      "inventoryFull": "Los bolsillos están llenos",
+      "liquidEmpty": "Está vacío",
+      "nobodyNear": "No hay nadie lo bastante cerca",
+      "notHeld": "No llevas nada en la mano",
+      "notHungry": "No tienes hambre",
+      "notInContainer": "Ya no está ahí",
+      "notInWorld": "Ya no está",
+      "notOwner": "No es tuyo",
+      "notThirsty": "No tienes sed",
+      "notWearable": "Este objeto no se puede vestir",
+      "notWorn": "No hay nada equipado en ese hueco",
+      "parachuteBagWorn": "No puedes ponerte un paracaídas llevando una bolsa",
+      "parachuteWorn": "Ya llevas un paracaídas",
+      "removed": "Quitado",
+      "selfContainment": "No cabe dentro de sí mismo",
+      "takeOnly": "No se puede volver a meter nada en la máquina",
+      "targetBusy": "No puede cogerlo ahora mismo",
+      "targetHandsFull": "Tiene las manos ocupadas",
+      "tooBig": "Demasiado grande para guardarlo, va en un vehículo o en una caja",
+      "uncuffed": "Esposas quitadas",
+      "weaponNoAmmo": "Esta arma no tiene munición cargada",
+      "weaponUnloaded": "El arma ya está descargada"
+    },
+    "tweak": {
+      "blockingBuild": "Estás impidiendo que se construya un objeto, aléjate",
+      "finished": "Ajuste terminado",
+      "playersNearby": "No se puede mover el objeto con jugadores cerca",
+      "tooFar": "Demasiado lejos de la posición original de construcción"
+    },
+    "vehicle": {
+      "alreadyRepaired": "El vehículo ya está totalmente reparado",
+      "batteryAlready": "Ya hay una batería bajo el capó",
+      "batteryFitted": "Batería colocada",
+      "batteryFlat": "La batería está descargada",
+      "batteryPlaced": "Batería colocada suelta: apriétala con una Carraca",
+      "batteryTightened": "Batería apretada",
+      "batteryUnbolted": "Batería desatornillada: el coche no arrancará hasta que la aprietes",
+      "bonnetLocked": "El capó está cerrado: abre primero el vehículo",
+      "bonnetShut": "Abre primero el capó",
+      "canFull": "El bidón de gasolina está lleno",
+      "cowlLocked": "La cubierta del motor está cerrada: abre primero el vehículo",
+      "cowlShut": "Abre primero la cubierta del motor",
+      "engineBroken": "El motor está averiado",
+      "engineOn": "Apaga el motor primero",
+      "engineStalled": "El motor se ha calado",
+      "gasBottleMounted": "Has montado la bombona de gas",
+      "gasBottleNone": "No hay ninguna bombona en ese soporte",
+      "gasBottleRemoved": "Has quitado la bombona de gas",
+      "gasBottleSlotFull": "Ya hay una bombona en ese soporte",
+      "layWheel": "Deja la rueda junto al vehículo y sujeta una Llave de ruedas para colocarla.",
+      "needAnotherTool": "Necesitas otra herramienta para seguir reparando este vehículo",
+      "needRatchet": "Necesitas una Carraca",
+      "needTool": "Para seguir reparando este vehículo necesitas: %s",
+      "noBattery": "El motor no arranca: no hay batería",
+      "noBatteryIn": "No hay batería bajo el capó",
+      "noFuel": "Sin combustible",
+      "partFailed": "No se pudo cambiar la pieza de carrocería, conservas tus objetos",
+      "partInstalled": "Pieza de carrocería puesta sin apretar; apriétala con una Carraca o se soltará",
+      "partMissing": "No queda ninguna pieza ahí que quitar",
+      "partNotHere": "Colócate junto a la pieza correspondiente de un vehículo abierto y aparcado",
+      "partRemoved": "Pieza de carrocería quitada",
+      "partSecured": "Pieza de carrocería apretada",
+      "partSlotTaken": "Ya hay una pieza ahí. Quítala primero con una Carraca",
+      "partWrench": "Sujeta una Carraca para quitar una pieza de carrocería",
+      "pushHandbrake": "El freno de mano está puesto. Sube y quítalo primero.",
+      "pushTooHeavy": "Demasiado pesado para empujar. Con más Fuerza empujas vehículos más pesados.",
+      "refuelled": "Repostado",
+      "repaired": "Vehículo reparado",
+      "starterBad": "El motor no arranca: el motor de arranque está muerto",
+      "starterFitted": "Motor de arranque cambiado",
+      "starterIn": "El motor de arranque sigue puesto",
+      "starterOk": "El motor de arranque funciona, no hay nada que cambiar",
+      "starterPlaced": "Motor de arranque colocado suelto: apriétalo con una Carraca",
+      "starterRemoved": "Motor de arranque sacado",
+      "starterTightened": "Motor de arranque apretado",
+      "starterUnbolted": "Motor de arranque desatornillado: el coche no arrancará hasta que lo aprietes",
+      "tankFull": "El depósito está lleno",
+      "tightenBattery": "Aprieta la batería: el coche no arrancará",
+      "tightenStarter": "Aprieta el motor de arranque: el coche no arrancará",
+      "trailerAttached": "Remolque enganchado",
+      "trailerDetached": "Remolque desenganchado"
+    },
+    "weld": {
+      "attachFar": "Acércate al lugar donde va",
+      "attachNotDefence": "Sujeta una defensa para colocarla",
+      "attachNotDoor": "En la puerta del remolque solo va una puerta",
+      "attachUnsupported": "Sobresaldría del remolque ahí",
+      "attached": "Defensa colocada: suéldala para reforzarla",
+      "grindCut": "Las soldaduras del panel están cortadas y se desprende",
+      "grindNoBattery": "La Amoladora necesita una Batería de herramienta cargada en tus bolsillos o bolsa",
+      "grindNoDisc": "La Amoladora necesita un Disco de amolar en tus bolsillos o bolsa",
+      "grindNoPanel": "No hay ningún panel soldado al alcance para amolar",
+      "hoseNoWelder": "Deja primero un Soldador a menos de 2,5 metros",
+      "hoseOff": "Desconectado del Soldador",
+      "hoseOn": "Conectado al Soldador",
+      "noCylinder": "Conecta una Bombona de gas o una Bombona de gas pequeña al Soldador",
+      "noGas": "Al gas conectado al Soldador le queda muy poco para esta defensa",
+      "noPanel": "Coloca primero una defensa y luego suéldala con el soplete",
+      "noPower": "El Soldador necesita un Generador con combustible a menos de 8 metros",
+      "noSlots": "Este vehículo no admite defensas",
+      "priWelded": "Un panel soldado no sale con una Palanca, quítalo con una Amoladora",
+      "pried": "Panel arrancado",
+      "takeTorch": "Deja el Soldador en el suelo y coge su soplete",
+      "torchStowed": "El soplete ha vuelto al Soldador",
+      "welded": "Panel soldado"
+    },
+    "world": {
+      "adjust": "Ajustar",
+      "buildFlat": "Construir tumbado",
+      "buildStanding": "Construir de pie",
+      "pitchedTent": "Tienda montada"
+    }
+  },
+  "lib": {
+    "webview": {
+      "needBrowser": "El juego necesita el navegador de MTA. Actívalo en Ajustes."
+    }
+  },
+  "liquid": {
+    "Apple": "Zumo de manzana",
+    "BakingSoda": "Bicarbonato",
+    "CarbonatedWater": "Agua con gas",
+    "Champagne": "Champán",
+    "CopperOxide": "Óxido de cobre",
+    "Diesel": "Diésel",
+    "Ethanol": "Etanol",
+    "Fun": "Diversión",
+    "HydroAcid": "Ácido clorhídrico",
+    "IronOxide": "Óxido de hierro",
+    "IronPowder": "Hierro en polvo",
+    "Lemon": "Zumo de limón",
+    "Lemonade": "Limonada",
+    "Magnesium": "Magnesio",
+    "Milk": "Leche",
+    "Oil": "Aceite",
+    "Orange": "Zumo de naranja",
+    "Orangeade": "Naranjada",
+    "Petrol": "Gasolina",
+    "ProteinPowder": "Proteína en polvo",
+    "SeaWater": "Agua de mar",
+    "StrongThermite": "Mezcla de termita II",
+    "StrongWhiskey": "Whisky ácido",
+    "Sugar": "Azúcar",
+    "Thermite": "Mezcla de termita I",
+    "Turpentine": "Aguarrás",
+    "Water": "Agua",
+    "Whiskey": "Whisky americano",
+    "WineRed": "Vino tinto",
+    "WineWhite": "Vino blanco"
+  },
+  "lockpick": {
+    "force": {
+      "driveHelp": "Clava la hoja: golpea cuando el marcador pase por el centro",
+      "tip": "Punta",
+      "twistHelp": "Gira: mantén para dar fuerza, afloja para quedarte dentro de la franja"
+    },
+    "grip": {
+      "holding": "Aguanta",
+      "tooLoose": "Demasiado floja",
+      "tooTight": "Demasiado apretada"
+    },
+    "hud": {
+      "kitHelp": "El kit mantiene la tensión e ilumina el perno que traba. Mantén el botón del ratón, suelta al oír el clic.",
+      "pickHelp": "Rueda del ratón: tensión. Ve a un perno y mantén el botón del ratón para levantarlo; suelta al oír el clic para fijarlo.",
+      "picks": "Ganzúas",
+      "pinsSet": "%d / %d pernos fijados",
+      "tension": "Tensión"
+    },
+    "msg": {
+      "lastPickGone": "La última ganzúa del kit ha quedado inservible",
+      "pickSnapped": "La ganzúa se ha partido en la cerradura"
+    },
+    "pin": {
+      "alreadyUp": "Este perno ya está arriba",
+      "binds": "Este perno traba: sigue levantando",
+      "click": "¡Clic! Suelta ya",
+      "falseClickHint": "Clic falso: afloja la tensión del todo y sigue levantando",
+      "fellBack": "Ha vuelto a caer",
+      "freed": "Los pernos atascados están libres",
+      "overset": "Demasiado alto: se ha atascado. Afloja la tensión para soltarlo",
+      "set": "Fijado",
+      "setFell": "Se ha caído un perno fijado: más tensión",
+      "springy": "Blando: no es este perno"
+    },
+    "wire": {
+      "alarm": "Ese era el cable del inmovilizador",
+      "dash": "Se enciende el salpicadero",
+      "fuseBlew": "Se ha fundido un fusible. El cableado queda muerto unos minutos",
+      "fusesLeft": "Fusibles restantes: %d",
+      "ignition": "contacto",
+      "out": "El cable se suelta",
+      "relay": "relé",
+      "relayClacks": "Chasquea un relé",
+      "restoreHelp": "Separa los cables retorcidos: primero el de arranque, la batería al final",
+      "spark": "¡Cortocircuito! Saltan chispas",
+      "starter": "arranque",
+      "touchHelp": "Haz clic en una punta pelada y luego en otra para juntarlas",
+      "whirr": "El motor de arranque gira, pero no prende nada"
+    }
+  },
+  "loot": {
+    "category": {
+      "foodMedical": "Comida y medicinas",
+      "industrial": "Suministros industriales",
+      "lowGradeWeapons": "Armas de baja calidad",
+      "militaryWeapons": "Armas militares",
+      "ordnance": "Suministros de artillería"
+    },
+    "msg": {
+      "cacheSignal": "[RADIO DE EMERGENCIA]: SEÑAL DE ALIJO DE ARMAS: RUMBO: %.1fDEG DISTANCIA: %.1fM DESDE: %s",
+      "supplyDrop": "[RADIO DE EMERGENCIA]: LANZAMIENTO DE SUMINISTROS: #33CCFF\"%s\"#FFFF00 LLEGADA A: #FFAA00\"%s\"",
+      "unknownLocation": "un lugar desconocido",
+      "unknownType": "Desconocido"
+    },
+    "title": {
+      "lockupStash": "Alijo del trastero",
+      "supplyCrate": "Cajón de suministros",
+      "weaponCache": "Alijo de armas"
+    }
+  },
+  "power": {
+    "menu": {
+      "mainsOff": "Apagar el cuadro eléctrico",
+      "mainsOn": "Encender el cuadro eléctrico"
+    }
+  },
+  "radio": {
+    "command": {
+      "usage": "Uso: /freq <%.1f-%.1f> (ahora %.2f)"
+    },
+    "control": {
+      "power": "Encendido",
+      "volume": "Volumen"
+    },
+    "device": {
+      "boombox": "Radiocasete portátil",
+      "carRadio": "Radio del coche",
+      "cb": "Radio CB",
+      "comms": "Comunicaciones",
+      "dispatch": "Radio de la central",
+      "field": "Radio de campaña",
+      "marine": "Radio marina",
+      "satellitePhone": "Teléfono satelital",
+      "set": "Equipo de radio"
+    },
+    "error": {
+      "busy": "Alguien ya está emitiendo en %.2f",
+      "changed": "Alguien ha cambiado la radio mientras tanto: inténtalo de nuevo",
+      "noBattery": "Sin energía: pon una Batería de herramienta",
+      "noPower": "La radio no tiene energía",
+      "noRadio": "Necesitas una radio encendida para hacer eso",
+      "noRoom": "No hay sitio para la Batería de herramienta: libera las manos o haz sitio en los bolsillos",
+      "noSky": "El Teléfono satelital necesita cielo abierto",
+      "noSupply": "Sin energía: pon en marcha un Generador con combustible a menos de 8 metros, o usa un edificio con la red eléctrica encendida",
+      "noToolBattery": "Necesitas una Batería de herramienta en las manos, en los bolsillos o en la bolsa",
+      "notHeld": "Sujeta la radio en la mano para sintonizarla",
+      "receiveOnly": "Esta radio solo recibe",
+      "reserved": "%.2f pertenece a una emisora"
+    },
+    "hint": {
+      "listenOnly": "Solo escucha: hablas por la radio que encendiste primero",
+      "memory": "Mantén pulsado un botón de memoria para guardar la frecuencia",
+      "tabs": "Izquierda y derecha cambian de radio"
+    },
+    "menu": {
+      "useRadio": "Usar la radio"
+    },
+    "mode": {
+      "broadcast": "Emisión",
+      "earpiece": "Auricular",
+      "speaker": "Altavoz",
+      "twoWay": "Bidireccional"
+    },
+    "power": {
+      "eject": "Sacar la batería",
+      "install": "Poner la batería",
+      "mainsOrGenerator": "Red eléctrica o generador",
+      "noBattery": "Sin batería",
+      "vehicle": "Corriente del vehículo"
+    },
+    "station": {
+      "blueParlor": "Blue Parlor Radio",
+      "capitolWire": "Capitol Wire",
+      "emergencyBroadcast": "Emisión de Emergencia",
+      "jazzAgeBallroom": "Salón de la Era del Jazz",
+      "midnightReadings": "Lecturas de Medianoche",
+      "staticOrbit": "Static Orbit"
+    },
+    "status": {
+      "broadcasting": "Emitiendo en %.2f",
+      "memorySet": "Memoria %d fijada en %.2f",
+      "off": "OFF",
+      "radioOff": "Radio apagada",
+      "radioOn": "Radio encendida: %.2f",
+      "static": "ESTÁTICA",
+      "tuned": "Sintonizada en %.2f",
+      "twoWay": "BIDIR."
+    },
+    "tune": {
+      "askFrequency": "Introduce una frecuencia entre %.1f y %.1f",
+      "frequency": "Frecuencia"
+    }
+  },
+  "ranking": {
+    "column": {
+      "best": "Mejor",
+      "current": "Actual",
+      "ping": "Ping",
+      "timeAlive": "Tiempo vivo"
+    },
+    "status": {
+      "dead": "Muerto"
+    },
+    "time": {
+      "days": "%dd",
+      "hours": "%dh",
+      "minutes": "%dm"
+    },
+    "window": {
+      "onlineNow": "Conectados ahora",
+      "title": "Clasificación de supervivencia",
+      "topTen": "Top 10 de mejores marcas personales"
+    }
+  },
+  "replay": {
+    "camera": {
+      "follow": "Seguir",
+      "free": "Libre",
+      "orbit": "Órbita",
+      "side": "Lado",
+      "top": "Arriba"
+    },
+    "carried": {
+      "hands": "Manos",
+      "holster": "Funda",
+      "title": "Objetos que lleva",
+      "worn": "Puesto"
+    },
+    "control": {
+      "accelerate": "Acelerar",
+      "aim": "Apuntar",
+      "backward": "Atrás",
+      "brake": "Frenar",
+      "crouch": "Agacharse",
+      "engineBay": "Motor",
+      "enterExit": "Entrar/salir",
+      "fire": "Disparar",
+      "forward": "Adelante",
+      "glovebox": "Guantera",
+      "handbrake": "Freno de mano",
+      "horn": "Claxon",
+      "inventory": "Inventario",
+      "jump": "Saltar",
+      "left": "Izquierda",
+      "lock": "Cerrar",
+      "lookBehind": "Mirar atrás",
+      "nextWeapon": "Arma siguiente",
+      "previousWeapon": "Arma anterior",
+      "right": "Derecha",
+      "sprint": "Esprintar",
+      "walk": "Caminar"
+    },
+    "event": {
+      "broadcastStarted": "Empezó a emitir en {freq}",
+      "broadcastStopped": "Dejó de emitir",
+      "buildingMoved": "Movió {uname} ({pose})",
+      "buildingPlaced": "Colocó {uname}",
+      "buildingRemoved": "Desmontó {uname}",
+      "buildingRoofed": "Techó {uname}",
+      "buttonPressed": "Pulsó un botón",
+      "clothesChanged": "Se cambió de ropa",
+      "cookerFoodPlaced": "Puso comida en un hornillo",
+      "crafted": "Fabricó {uname}",
+      "crateOpened": "Abrió un cajón",
+      "died": "Murió ({cause})",
+      "doorDropped": "Soltó una puerta",
+      "doorHauled": "Cargó una puerta",
+      "dumpsterOpened": "Abrió un contenedor de basura",
+      "dutyChanged": "Servicio de staff cambiado",
+      "explosiveArmed": "Armó {uname}",
+      "explosiveDetonated": "{uname} detonado",
+      "floodlightSwitched": "Encendió/apagó un foco",
+      "foodCooked": "Comida cocinada",
+      "generatorStarted": "Arrancó un generador",
+      "generatorStopped": "Paró un generador",
+      "hitByWeapon": "Alcanzado por el arma {weapon}, perdió {loss}",
+      "itemCreated": "{uname} creado ({source})",
+      "itemDestroyed": "{uname} destruido ({reason})",
+      "itemDropped": "Soltó {uname}",
+      "itemGiven": "Dio {uname} a {to}",
+      "itemLoaded": "Cargó {uname} desde {world_uname}",
+      "itemMoved": "Movió {uname} ({direction})",
+      "itemPickedUp": "Recogió {uname}",
+      "itemPutAway": "Guardó {uname}",
+      "itemTaken": "Sacó {uname} de un contenedor",
+      "itemUnworn": "Se quitó el objeto de {slot}",
+      "itemWorn": "Se puso {uname} ({slot})",
+      "joined": "Entró al servidor",
+      "keypadBypassed": "Burló el teclado de {uname}",
+      "keypadFitted": "Instaló un teclado en {uname}",
+      "keypadOpened": "Abrió el teclado de {uname}",
+      "keypadWrongCode": "Código incorrecto en el teclado de {uname} (#{attempts})",
+      "left": "Salió del servidor ({quit_reason})",
+      "leverPulled": "Tiró de una palanca de corriente",
+      "lockupUnlocked": "Abrió un trastero",
+      "loggedIn": "Inició sesión",
+      "machineFinished": "La máquina terminó {uname}",
+      "radioBattery": "Batería de la radio: {action}",
+      "radioRefused": "Radio rechazada: {code}",
+      "radioSetting": "Ajustó {key} de una radio",
+      "radioSwitched": "Encendió/apagó una radio {device}",
+      "radioTuned": "Sintonizó una radio en {freq}",
+      "rescuedFromMap": "Rescatado de debajo del mapa",
+      "roofRefused": "Techo rechazado en {uname}",
+      "spawned": "Apareció en el mapa",
+      "staffAction": "Staff: {action} por {actor}",
+      "vehicleEngine": "Contacto del vehículo {vehicle_id}",
+      "vehicleEntered": "Subió al vehículo {vehicle_id} (modelo {model}, asiento {seat})",
+      "vehicleExited": "Bajó del vehículo {vehicle_id}",
+      "vehicleExploded": "El vehículo {vehicle_id} explotó",
+      "vehicleGloveboxOpened": "Abrió la guantera del vehículo {vehicle_id}",
+      "vehicleGunOverheated": "El arma del vehículo {vehicle_id} se sobrecalentó",
+      "vehicleLocked": "Cerró/abrió el vehículo {vehicle_id}",
+      "vehiclePartFitted": "Montó una pieza en el vehículo {vehicle_id}",
+      "vehiclePartRemoved": "Quitó una pieza del vehículo {vehicle_id}",
+      "vehiclePushed": "Empujó el vehículo {vehicle_id}",
+      "vehicleRefuelled": "Repostó el vehículo {vehicle_id}",
+      "vehicleRemoved": "Vehículo {vehicle_id} retirado ({reason})",
+      "vehicleRescued": "Vehículo {vehicle_id} rescatado",
+      "vehicleRopeTied": "Ató una cuerda al vehículo {vehicle_id}",
+      "vehicleRopeUntied": "Desató la cuerda del vehículo {vehicle_id}",
+      "vehicleSank": "El vehículo {vehicle_id} se hundió",
+      "vehicleStalled": "El motor del vehículo {vehicle_id} se caló ({code})",
+      "vehicleTowbarFitted": "Montó una barra de remolque en el vehículo {vehicle_id}",
+      "vehicleTowbarRemoved": "Quitó la barra de remolque del vehículo {vehicle_id}",
+      "vehicleTrailerAttached": "Enganchó un remolque al vehículo {vehicle_id}",
+      "vehicleTrailerDetached": "Desenganchó el remolque del vehículo {vehicle_id}",
+      "vehicleWheelFitted": "Puso una rueda al vehículo {vehicle_id}",
+      "vehicleWheelRemoved": "Quitó una rueda del vehículo {vehicle_id}",
+      "vendingBroken": "Rompió una máquina expendedora",
+      "wokeUp": "Despertó"
+    },
+    "protect": {
+      "ended": " >  Tu protección de la repetición ha terminado.",
+      "endedAttacked": " >  Tu protección de la repetición ha terminado: has atacado.",
+      "endedVehicle": " >  Tu protección de la repetición ha terminado: has subido a un vehículo.",
+      "protectedSeconds": " >  Estás protegido durante %d segundos: nadie puede herirte ni tocarte a ti ni a tu vehículo. Atacar a alguien o subir a un vehículo la termina.",
+      "timeLeft": "Protección de la repetición: %d s"
+    },
+    "session": {
+      "ended": " >  La repetición ha terminado.",
+      "higherStaff": " >  Repetición: esa cuenta es del staff de un nivel superior.",
+      "loading": " >  Repetición: cargando...",
+      "loadingCharacter": " >  Repetición: cargando %s (personaje %d)...",
+      "noSuchTarget": " >  Repetición: no existe ese jugador o personaje: %s",
+      "nothingRecorded": " >  Repetición: no se grabó nada de %s en ese intervalo.",
+      "ready": " >  Repetición lista: %d eventos. Retroceso o el botón Detener la terminan.",
+      "showingOwn": " >  %s te está mostrando una repetición de tu propio personaje. Retroceso o el botón Detener la terminan.",
+      "summary": " >  Repetición de %s: %d muestras, %d eventos, %d versiones de objetos, %d otros jugadores, %d vehículos (%d partes).",
+      "targetNothing": " >  Repetición: %s no tiene nada grabado en ese intervalo."
+    },
+    "ui": {
+      "banner": "REPETICIÓN",
+      "event": "Evento",
+      "go": "Ir",
+      "goTo": "Ir a",
+      "helpLine": "Tab: ratón   Espacio: reproducir   [ ]: velocidad   Flechas: avanzar/retroceder   RePág/AvPág: evento   C: cámara   Retroceso: detener",
+      "pause": "Pausa",
+      "paused": "(en pausa)",
+      "play": "Reproducir",
+      "player": "Jugador",
+      "skipIdle": "Saltar tiempo quieto",
+      "stop": "Detener",
+      "title": "Repetición",
+      "view": "Vista"
+    }
+  },
+  "seed": {
+    "apple": "Manzana",
+    "banana": "Plátano",
+    "lemon": "Limón",
+    "orange": "Naranja",
+    "tomato": "Tomate",
+    "unknown": "Desconocido"
+  },
+  "staff": {
+    "bugs": {
+      "alreadyListed": "¿Ya está en la lista? No lo avises otra vez: ve a donde te pasa y pulsa el botón.",
+      "attachShot": "Adjuntar la captura hecha al escribir /bug",
+      "closedNote": "Este aviso está cerrado. Si respondes, se vuelve a abrir.",
+      "colIssue": "Fallo",
+      "colKind": "Tipo",
+      "colPlayers": "Jugadores",
+      "colReport": "Aviso",
+      "expectLabel": "¿Qué esperabas que pasara? (opcional)",
+      "happensToMe": "A mí también me pasa",
+      "howToTitle": "Cómo escribir un aviso que podamos corregir",
+      "kindLabel": "¿Qué tipo de fallo es?",
+      "noReports": "Aún no has avisado de nada.",
+      "notedThanks": "Anotado, gracias. Encontrarás este fallo en Mis avisos.",
+      "reply": "Responder",
+      "sendAnyway": "Enviar igualmente",
+      "sendReport": "Enviar aviso",
+      "sending": "Enviando...",
+      "sentWithNote": "Se envía con tu aviso: dónde estás, tu vehículo, el objeto que llevas en las manos, ping, FPS y errores de script recientes.",
+      "stepsFirstNudge": "Los avisos con pasos se corrigen antes. Añádelos si puedes, o envíalo tal cual.",
+      "stepsLabel": "¿Cómo podemos hacer que vuelva a pasar? Paso a paso.",
+      "tabKnown": "Fallos conocidos",
+      "tabMine": "Mis avisos",
+      "tabReport": "Avisar de un fallo",
+      "thanksNumber": "¡Gracias! Tu aviso es el número %d. Las respuestas aparecerán aquí.",
+      "tipLanguage": "Escribe en tu idioma. Nosotros lo traducimos.",
+      "tipOne": "Un fallo por aviso.",
+      "tipOtherPlaces": "Los tramposos van a /report. Las apelaciones de ban y las ideas van a nuestro Discord, no aquí.",
+      "tipScreenshot": "Al escribir /bug se hace una captura de tu pantalla. Tú decides si la adjuntas.",
+      "tipSteps": "Cuenta lo que hiciste, paso a paso, para que podamos reproducirlo.",
+      "tipWhere": "Avisa donde ocurre. Tu posición, tu vehículo y el objeto que llevas en las manos se envían con el aviso.",
+      "updateToast": "El aviso de fallo %d tiene una novedad. Escribe /bug para leerla.",
+      "updatesLogin": "Tus avisos de fallos tienen %d novedad(es). Escribe /bug para leerlas.",
+      "whatHappened": "¿Qué pasó?",
+      "windowTitle": "Avisos de fallos",
+      "writeReport": "Escribir un aviso"
+    },
+    "command": {
+      "insufficientAuthority": " >  No tienes autoridad suficiente para usar ese comando."
+    },
+    "duty": {
+      "teleportedToYou": " >  %s#FFFF00 se ha teletransportado hasta ti",
+      "teleportedYou": " >  %s#FFFF00 te ha teletransportado"
+    },
+    "error": {
+      "alreadyOn": "Ya estás apuntado a ese fallo.",
+      "dailyLimit": "Has llegado al límite de avisos de fallos de hoy. ¡Gracias por todos!",
+      "emptyMessage": "Escribe un mensaje primero.",
+      "issueClosed": "Ese fallo está cerrado.",
+      "notFound": "Ese aviso ya no existe.",
+      "notYours": "Ese aviso no es tuyo.",
+      "saveFailed": "No se ha podido guardar; inténtalo de nuevo en un momento.",
+      "slowDown": "Espera unos segundos antes del siguiente mensaje.",
+      "tooShort": "Describe lo que pasó con un poco más de detalle (20 caracteres como mínimo).",
+      "tooSoon": "Has enviado un aviso hace un momento. Espera un minuto antes del siguiente."
+    },
+    "hint": {
+      "building": "Ponte junto a la estructura: tu posición queda registrada con el aviso.",
+      "combat": "Di quién estaba implicado y con qué arma. Avisa donde ocurrió si puedes.",
+      "crash": "Cuenta qué estabas haciendo en los segundos anteriores. Tus FPS y los errores recientes quedan registrados.",
+      "interface": "Di qué ventana o menú es y qué pulsaste. No todas las ventanas salen en la captura.",
+      "item": "Sostén el objeto o ponte encima de él: el objeto que llevas en las manos queda registrado con el aviso.",
+      "other": "Avisa donde ocurre: tu posición queda registrada con el aviso.",
+      "vehicle": "Siéntate en el vehículo o ponte a su lado: queda registrado con el aviso.",
+      "world": "Ponte en el punto exacto: tu posición queda registrada con el aviso."
+    },
+    "kind": {
+      "building": "Construcción",
+      "combat": "Combate",
+      "crash": "Cierre o lag",
+      "interface": "Interfaz",
+      "item": "Objeto",
+      "other": "Otra cosa",
+      "world": "Mundo o mapa"
+    },
+    "moderation": {
+      "banned": " >  #E85454¡Estás baneado! #FFFF00Motivo: #33CCFF%s",
+      "frozen": " >  Congelado por un administrador",
+      "frozenTimed": " >  Congelado por un administrador durante %d segundos",
+      "kicked": " >  Expulsado, motivo: #33CCFF%s",
+      "mutedFor": " >  Silenciado en el chat global durante #FFAA00%d #FFFF00segundos. Motivo: #33CCFF%s",
+      "mutedForever": " >  Estás silenciado de forma permanente.",
+      "mutedReason": " >  Silenciado en el chat global. Motivo: #33CCFF%s",
+      "mutedRemaining": " >  Estás silenciado. Tiempo restante: %s",
+      "unfrozen": " >  Ya no estás congelado.",
+      "unmuted": " >  Ya no estás silenciado.",
+      "warned": " >  Has recibido una advertencia (%d/5) por: %s. 5 advertencias = 1 día de baneo."
+    },
+    "reports": {
+      "noPlayerFound": " >  No se pudo encontrar ningún jugador.",
+      "noPlayerWithin100m": " >  No se encontró ningún jugador en 100 m"
+    },
+    "status": {
+      "confirmed": "Confirmado",
+      "duplicate": "Duplicado",
+      "fixed": "Corregido",
+      "inProgress": "En corrección",
+      "invalid": "No es un fallo",
+      "needInfo": "Falta información",
+      "new": "Nuevo",
+      "retest": "Corregido, pruébalo otra vez",
+      "wontfix": "No se corregirá"
+    }
+  },
+  "tutorial": {
+    "hint": {
+      "accessBag": "Puedes acceder a tu bolsa pulsando [H] y seleccionándola al final de la lista.",
+      "addedBag": "Has añadido un objeto a tu bolsa. Puedes acceder a tu bolsa pulsando [H] y seleccionándola al final de la lista.",
+      "addedContainer": "Has añadido un objeto a un contenedor. Los contenedores son lugares para guardar objetos, como maleteros, cajas y bolsas.",
+      "addedPockets": "Has guardado un objeto en tus bolsillos. Si tus bolsillos están llenos, el objeto irá a tu bolsa.",
+      "bagOnGround": "Pulsa [F] para abrir una bolsa que está en el suelo; mantén [F] para recogerla.",
+      "bars": "Salud, chaleco, hambre y sed son fichas de papel con diez casillas. Cuantas menos casillas sombreadas, peor: ámbar cuando está baja, rojo cuando es crítica, y en rojo empiezas a perder salud. En la nube tóxica, más fichas muestran la protección de tu máscara y el veneno.",
+      "beforeYouGo": "Antes de irte: [F] en la parte trasera de un vehículo abre el maletero y [G] en el asiento del conductor, la guantera. Ahí fuera, una carraca aprieta puertas sueltas y fija la batería.",
+      "bonnetEmpty": "Suelta lo que llevas con [N]. Luego ponte delante del vehículo y pulsa [E] para abrir el capó.",
+      "bonnetOpen": "Ponte delante del vehículo con las manos vacías y pulsa [E] para abrir el capó.",
+      "bonnetShut": "Primero vacía las manos con [N]. Luego pulsa [E] delante del vehículo para abrir el capó.",
+      "chat": "Pulsa [T] para hablar. Empiezas en el chat global, que leen todos los jugadores. /l <mensaje> solo llega a los jugadores a menos de 40 m, /r <mensaje> sale por una radio que lleves encima. Escritos solos, /g, /l o /r cambian a dónde habla [T].",
+      "dashboard": "El salpicadero: BAT se enciende con la batería baja y CHK con el motor dañado. La aguja de la derecha muestra la carga de la batería.",
+      "driveForward": "Mantén pulsada [W] para avanzar.",
+      "dropItem": "Cuando sueltas un objeto, otros jugadores pueden recogerlo. La mayoría de los tipos de objeto se pueden volver a recoger con [F].",
+      "engineFix": "Con esto en la mano: %s. Ponte junto al capó abierto y pulsa [E]. Espera a que termine la reparación.",
+      "engineOff": "El motor está encendido. Siéntate en el vehículo y pulsa [Y] para apagarlo.",
+      "fitWheel": "Pulsa [F] junto al buje vacío. Haz clic en una tuerca y mantén pulsado el botón del ratón hasta que quede puesta. Pon las 6.",
+      "fuelPour": "Ponte en el lado izquierdo, justo detrás de la puerta del conductor y delante de la rueda trasera. Ponte de cara al tapón y mira hacia él. Mantén [F] y no te muevas.",
+      "getIn": "Sube al vehículo: ponte junto a la puerta del conductor y pulsa [F].",
+      "getInEmpty": "Suelta lo que llevas con [N]. Luego sube al vehículo: ponte junto a la puerta del conductor y pulsa [F].",
+      "getOutForSeat": "Sal con [F] y vuelve a entrar por el lado del conductor.",
+      "getOutForTool": "Sal con [F] y recoge el objeto: %s.",
+      "handAmmo": "Esto muestra ~>~ el objeto en tu mano y su munición",
+      "help": "¿Perdido? Escribe /help cuando quieras: explica lo básico, las teclas y los comandos. /recipes muestra lo que puedes fabricar.",
+      "holstered": "Has enfundado un objeto. Los objetos enfundados se pueden sacar rápidamente pulsando [Y] otra vez.",
+      "introBag": "Esta es tu bolsa. Las bolsas son almacenamiento extra. Hay muchos tipos de bolsas de distintos tamaños.",
+      "introPockets": "Estos son los bolsillos de tu personaje. No son tu bolsa.",
+      "itemOptions": "Estas son tus opciones para el objeto seleccionado. Equipar lo pone en tu mano. Combinar intenta combinarlo con el objeto que tienes en la mano.",
+      "keyPrompts": "Esto te indica ~>~ qué teclas pulsar",
+      "noFuel": "El depósito está vacío. Primero llénalo con el bidón de gasolina.",
+      "noKey": "No hay llave. Mantén [Y] y elige hacer el puente o forzar el bombín de arranque.",
+      "nuts": "Haz clic en una tuerca y mantén pulsado el botón del ratón para girarla. Hazlo con las %d tuercas.",
+      "pickUpTool": "Recoge del suelo: %s. Ponte encima y pulsa [F].",
+      "placeWheel": "Ponte junto al buje vacío y pulsa [N] para dejar la rueda en el suelo.",
+      "putDownPickUp": "Suelta lo que llevas con [N]. Luego coge: %s.",
+      "radio": "El chat de radio necesita una radio: encuentra una, ponle una Batería de herramienta y enciéndela. /radio o [R] la abre para sintonizar (87.5-108). Los jugadores en la misma frecuencia y dentro de su alcance reciben tu /r. La mayoría de los vehículos tienen radio propia.",
+      "startForced": "Mantén [Y] con el objeto %s en la mano para arrancar el motor.",
+      "toolDone": "Esa herramienta ya hizo su trabajo. La lista de tareas muestra cuál necesitas ahora.",
+      "twistMenu": "Mantén [Y] y elige «%s». Inténtalo de nuevo si solo saltan chispas.",
+      "twistWires": "Mantén [Y] para retorcer los cables. Inténtalo de nuevo si solo saltan chispas.",
+      "tyresRemove": "Ponte junto a una rueda pinchada y pulsa [F]. Haz clic en una tuerca y mantén pulsado el botón del ratón hasta que salga. Quita las 6.",
+      "welcome": "¡Bienvenido al tutorial! Mira alrededor y prueba cosas. ¡Los mensajes de ayuda aparecerán aquí! Escribe /exit para salir del tutorial.",
+      "wheelLay": "Pulsa [N] para dejar la rueda en el suelo junto al vehículo. Luego sostén la llave de ruedas y pulsa [F].",
+      "wheelOff": "La rueda ya está quitada. Coge una rueda de repuesto y déjala junto al buje con [N]. Luego sostén esto y pulsa [F]: %s."
+    },
+    "msg": {
+      "complete": "¡Tutorial completado! Escribe /tutorial para salir.",
+      "done": "Ya has completado el tutorial.",
+      "goal": "Para salir del tutorial, repara el Bobcat, cambia sus ruedas pinchadas, llena su depósito y conduce.",
+      "roomLoading": "La sala del tutorial aún se está cargando. Si sigue así, vuelve a conectarte para intentarlo de nuevo."
+    },
+    "step": {
+      "changeTyres": "Cambia las ruedas pinchadas",
+      "checklist": "Lista de tareas",
+      "drive": "Conduce",
+      "fillTank": "Llena el depósito",
+      "good": "¡Bien!",
+      "openBonnet": "Abre el capó",
+      "repairEngine": "Repara el motor",
+      "startEngine": "Arranca el motor"
+    }
+  },
+  "ui": {
+    "list": {
+      "back": "Volver",
+      "options": "Opciones"
+    }
+  },
+  "vehicles": {
+    "armour": {
+      "attachHere": "colocar aquí",
+      "cancel": "cancelar",
+      "grinding": "Amolando",
+      "hangsOffTrailer": "Aquí sobresaldría del remolque",
+      "onlyDoor": "En la puerta solo va una puerta",
+      "prying": "Haciendo palanca",
+      "welding": "Soldando"
+    },
+    "bay": {
+      "repairEngine": "Reparar el motor",
+      "repairing": "Reparando",
+      "tightenBattery": "Apretar la batería",
+      "tightenStarter": "Apretar el motor de arranque",
+      "tighteningBattery": "Apretando la batería",
+      "tighteningStarter": "Apretando el motor de arranque",
+      "unboltBattery": "Desatornillar la batería",
+      "unboltStarter": "Desatornillar el motor de arranque",
+      "unboltingBattery": "Desatornillando la batería",
+      "unboltingStarter": "Desatornillando el motor de arranque"
+    },
+    "bodypart": {
+      "fitting": "Colocando pieza de carrocería",
+      "removing": "Quitando pieza de carrocería",
+      "tightening": "Apretando pieza de carrocería"
+    },
+    "bottle": {
+      "mounting": "Montando la bombona",
+      "taking": "Quitando la bombona"
+    },
+    "fuel": {
+      "fillCan": "Llenando el bidón",
+      "hangUpNozzle": "Colgar la pistola de combustible de aviación",
+      "hoseLimit": "La manguera no llega más lejos: la pistola ha vuelto al surtidor",
+      "jetOnly": "Esta aeronave funciona con combustible de aviación, no con gasolina.",
+      "petrolOnly": "Este vehículo funciona con gasolina, no con combustible de aviación.",
+      "pumpNoPower": "El surtidor no tiene corriente",
+      "refuelling": "Repostando",
+      "standAtCap": "Reposta por el tapón del depósito: ponte junto a él, de frente y mirándolo",
+      "takeNozzle": "Coger la pistola de combustible de aviación"
+    },
+    "general": {
+      "finishFirst": "Termina primero el trabajo actual en el vehículo",
+      "getOutFirst": "Sal del vehículo primero",
+      "needOtherTool": "Necesitas otra herramienta"
+    },
+    "ghost": {
+      "chainAgo": "Destruido en una explosión en cadena hace %s",
+      "chainBy": "Destruido en una explosión en cadena causada por %s hace %s",
+      "days": "%d d",
+      "explodedAgo": "Destruido en una explosión hace %s",
+      "explodedBy": "Destruido en una explosión causada por %s hace %s",
+      "hours": "%d h",
+      "minutes": "%d min",
+      "sunkAgo": "Hundido hace %s"
+    },
+    "handbrake": {
+      "off": "Freno de mano quitado",
+      "on": "Freno de mano puesto"
+    },
+    "ignition": {
+      "batteryFlat": "La batería está descargada: aflójala con una Carraca en el compartimento del motor ([%s]) y coloca una cargada",
+      "batteryLoose": "La batería está suelta: apriétala con una Carraca en el compartimento del motor ([%s])",
+      "bonnetOpen": "El capó está abierto y tapa la carretera: ciérralo desde la parte delantera del vehículo ([%s])",
+      "engineWrecked": "El motor está destrozado: repáralo con la herramienta %s en el compartimento del motor ([%s])",
+      "forceOption": "Forzar el bombín del contacto (no volverá a aceptar llave)",
+      "forceProgress": "Forzando el contacto",
+      "forcedNeedsScrewdriver": "El contacto ha sido forzado: mantén [%s] con un Destornillador en la mano para arrancar",
+      "hotwireOption": "Quitar la tapa y seguir los cables (puente)",
+      "hotwireProgress": "Haciendo el puente",
+      "noBattery": "Sin batería: coloca una Batería de coche en el compartimento del motor ([%s]) y apriétala con una Carraca",
+      "noKeyBox": "Sin llave: busca en la guantera ([%s]) o mantén [%s] con un Kit de ganzúas o un Destornillador en la mano",
+      "noKeyHold": "Sin llave: mantén [%s] con un Kit de ganzúas o un Destornillador en la mano",
+      "pickProgress": "Abriendo el contacto con ganzúas",
+      "restoreOption": "Volver a dejar el cableado (la llave vuelve a servir)",
+      "restoreProgress": "Rehaciendo el cableado",
+      "starterDead": "El motor de arranque está muerto: aflójalo con una Carraca en el compartimento del motor ([%s]) y coloca uno nuevo",
+      "starterLoose": "El motor de arranque está suelto: apriétalo con una Carraca en el compartimento del motor ([%s])",
+      "starterMissing": "Sin motor de arranque: coloca un Motor de arranque en el compartimento del motor ([%s]) y apriétalo con una Carraca",
+      "tankEmpty": "El depósito está vacío: llénalo con un Bidón de gasolina",
+      "wiresSparked": "Los cables solo han chispeado: mantén [%s] para retorcerlos otra vez"
+    },
+    "lock": {
+      "craftingKey": "Fabricando llave",
+      "fittingChain": "Colocando el candado y cadena",
+      "forceDoor": "Forzando la cerradura de la puerta",
+      "forceTrunk": "Forzando la cerradura del maletero",
+      "installingKeypad": "Instalando teclado",
+      "nothingLeft": "Ya no queda nada que cerrar en este vehículo",
+      "pickDoor": "Abriendo la cerradura de la puerta",
+      "pickTrunk": "Abriendo la cerradura del maletero"
+    },
+    "push": {
+      "handbrakeOn": "freno de mano puesto",
+      "push": "Empujar",
+      "stop": "Dejar de empujar",
+      "tooHeavy": "demasiado pesado"
+    },
+    "repair": {
+      "bitBroken": "¡Este vehículo está un poco roto! Para repararlo, equipa un martillo y pulsa [E] en la parte delantera del vehículo. Si tiene capó, ábrelo primero.",
+      "broken": "¡Este vehículo está roto! Para repararlo, equipa un destornillador y pulsa [E] en la parte delantera del vehículo. Si tiene capó, ábrelo primero.",
+      "slightlyBroken": "¡Este vehículo está ligeramente roto! Para repararlo, equipa una carraca y pulsa [E] en la parte delantera del vehículo. Si tiene capó, ábrelo primero.",
+      "veryBroken": "¡Este vehículo está muy roto! Para repararlo, equipa una llave fija y pulsa [E] en la parte delantera del vehículo. Si tiene capó, ábrelo primero."
+    },
+    "towing": {
+      "alreadyHasBar": "Este vehículo ya tiene barra de remolque",
+      "alreadyHitched": "Ya hay algo enganchado ahí",
+      "barFitted": "Barra de remolque montada",
+      "barOnRear": "La barra de remolque va en la parte trasera",
+      "barRemoved": "Barra de remolque quitada",
+      "doesNotFit": "Una barra de remolque no encaja en este vehículo",
+      "fitBarFirst": "Monta una barra de remolque para atar una cuerda aquí",
+      "fittingBar": "Montando la barra de remolque",
+      "removeBar": "Quitar la barra de remolque",
+      "removingBar": "Quitando la barra de remolque",
+      "ropeOffFirst": "Quita primero la cuerda o el remolque de la barra",
+      "ropeTied": "Cuerda atada: arranca con suavidad",
+      "ropeTooFar": "La cuerda no llega tan lejos",
+      "ropeUntied": "Cuerda desatada",
+      "tieFirst": "Ata primero la cuerda a una barra de remolque o enganche",
+      "tieToOther": "Ahora ata la cuerda a la parte delantera de otro vehículo"
+    },
+    "trunk": {
+      "gloveboxTitle": "Guantera de %s",
+      "occupied": "Alguien está mirando en este maletero",
+      "open": "Abrir el maletero",
+      "title": "Maletero de %s"
+    },
+    "wheel": {
+      "escapeStop": "Escape: parar",
+      "installingProgress": "Colocando rueda: %d tuercas",
+      "ratchet": "Carraca",
+      "removingProgress": "Quitando rueda: %d tuercas",
+      "standBeside": "Ponte junto a la rueda con la Llave de ruedas",
+      "takes": "Este vehículo lleva: %s",
+      "threadHint": "Haz clic en una tuerca o elige una con [A] y [D]. Mantén el botón del ratón o [Espacio] para apretarla.",
+      "unavailable": "El trabajo con ruedas no está disponible; inténtalo de nuevo en breve",
+      "undoHint": "Haz clic en una tuerca o elige una con [A] y [D]. Mantén el botón del ratón o [Espacio] para aflojarla."
+    }
+  },
+  "weapons": {
+    "damage": {
+      "bleeding": "(sangrando)",
+      "wounded": "Herido: %s  -%d PV"
+    },
+    "part": {
+      "body": "cuerpo",
+      "groin": "ingle",
+      "head": "cabeza",
+      "leftArm": "brazo izq.",
+      "leftLeg": "pierna izq.",
+      "rightArm": "brazo der.",
+      "rightLeg": "pierna der.",
+      "torso": "torso"
+    }
+  },
+  "world": {
+    "door": {
+      "pullChain": "(Mantener) Tirar de la cadena"
+    },
+    "facility": {
+      "airstripGate": "Puerta de la pista",
+      "blastDoor": "Puerta blindada",
+      "catwalk": "Pasarela",
+      "codeListHeader": "Códigos del sistema de seguridad. %s:",
+      "controlTower": "Torre de control",
+      "generator": "Generador",
+      "headquarters": "Cuartel general",
+      "innerDoor1": "Puerta interior 1",
+      "innerDoor2": "Puerta interior 2",
+      "mainControl": "Control principal",
+      "mainGate": "Puerta principal",
+      "passage1": "Pasadizo 1",
+      "passage2": "Pasadizo 2",
+      "shaft": "Pozo"
+    },
+    "note": {
+      "chilliad": "en el chilliad, ya estaba muerto cuando llegué",
+      "friendsHouse": "quien encuentre esto, decidí ir a casa de un amigo",
+      "hiddenKey": "he escondido la llave allí, no la encontrarán",
+      "howLong": "no sé cuánto tardarán en encontrarme",
+      "ranchLeft": "he dejado el rancho, me persiguen"
+    },
+    "puzzle": {
+      "computer": "Ordenador",
+      "door": "Puerta",
+      "doorLocked": "Tiras de la puerta, pero no se mueve; la cerradura parece resistente.\nNo hay forma de pasar por aquí sin una llave.\n¿Quizá deberías registrar el cobertizo?",
+      "doorUnlocked": "¡Has abierto la puerta misteriosa!",
+      "hddInstalled": "Instalas el disco duro sin electrocutarte, ¡bien hecho!",
+      "hddInstalling": "Empiezas a volver a conectar el disco duro al ordenador.",
+      "keypadBroken": "El teclado parece estar roto",
+      "keypadNearby": "Esta puerta tiene cierre electrónico controlado por un teclado numérico cercano.",
+      "noHardDisk": "Intentas encender el ordenador, pero falta el disco duro.\nTe preguntas dónde estará y lo encuentras muy sospechoso.\nNo hay nada útil cerca."
+    },
+    "tree": {
+      "noFuel": "No hay combustible en la motosierra"
+    }
+  }
+}

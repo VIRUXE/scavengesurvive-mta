@@ -174,7 +174,7 @@ addEventHandler("onColShapeHit", resourceRoot, function(hitElement, matchingDime
         destroyElement(source)
     end
     outputServerLog(string.format("[EXPLOSIVE] Prox bomb %d triggered by %s", data.itemId, getPlayerName(hitElement)))
-    triggerClientEvent(hitElement, "toastShown", hitElement, "PROXMIARMED")
+    triggerClientEvent(hitElement, "toastShown", hitElement, "common.bomb.proximityPrimed")
     setTimer(detonateItem, logic.PROX_TRIGGER_DELAY_MS, 1, data.itemId)
 end)
 
@@ -204,11 +204,11 @@ local function finishArming(player, itemId, trigger, uname)
         toast(player, ("TIMED_FUSE_ARMED:%d"):format(math.ceil(logic.TIMED_FUSE_MS / 1000)))
     elseif trigger == logic.TRIGGERS.PROXIMITY then
         outputServerLog(string.format("[EXPLOSIVE] Prox bomb %d placed by %s", itemId, getPlayerName(player)))
-        toast(player, "PROXMIARMED")
+        toast(player, "common.bomb.proximityPrimed")
         setTimer(armProximityMine, logic.PROX_ARM_DELAY_MS, 1, itemId)
     elseif trigger == logic.TRIGGERS.MOTION then
         outputServerLog(string.format("[EXPLOSIVE] Trip bomb %d placed by %s", itemId, getPlayerName(player)))
-        toast(player, "ARMEDBOMB")
+        toast(player, "explosives.bomb.armed")
         db.exec("UPDATE items SET data = JSON_SET(COALESCE(data, '{}'), '$.armed', 1) WHERE id = ?", { itemId })
     end
 end
@@ -228,7 +228,7 @@ addEventHandler("itemMoved", root, function(itemId, from, to, action, uname)
             return
         end
         setPedAnimation(player, "BOMBER", "BOM_Plant_Loop", -1, true, false, false, false)
-        toast(player, "ARMINGBOMB")
+        toast(player, "explosives.bomb.arming")
         local timer = setTimer(finishArming, logic.ARM_HOLD_MS, 1, player, itemId, t.explosive.trigger, uname)
         activeArming[player] = { itemId = itemId, timer = timer }
     end
@@ -642,7 +642,7 @@ function linkPhoneBomb(player, itemA, itemB)
     })
     setPedAnimation(player, "BOMBER", "BOM_PLANT_IN", -1, false, false, false, false)
     lastArmTick[player] = getTickCount()
-    toast(player, "ARMEDRADIOB")
+    toast(player, "explosives.radio.phonesSynced")
     return true
 end
 
@@ -688,7 +688,7 @@ addEventHandler("itemUseAttempted", root, function(itemId, uname)
                 if held and held.id == itemId then
                     exports.items:updateHeldData(player, data)
                 end
-                toast(player, "RADIOTRIGGD")
+                toast(player, "explosives.radio.triggered")
                 detonateItem(bombRow.id)
             end)
         end
@@ -735,7 +735,7 @@ addEventHandler("itemUseAttempted", root, function(itemId, uname)
                         if not isElement(player) then
                             return
                         end
-                        toast(player, (armed == 1) and "ARMEDBOMB" or "DISARMEDBOM")
+                        toast(player, (armed == 1) and "explosives.bomb.armed" or "explosives.bomb.disarmed")
                         exports.items:sendInventory(player)
                     end)
                 end)

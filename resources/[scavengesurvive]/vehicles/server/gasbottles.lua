@@ -181,8 +181,8 @@ return function(ctx)
         end
         cancelHoldAction(player)
         setPedAnimation(player, "COP_AMBIENT", "COPBROWSE_LOOP", -1, true, false, false, false)
-        local label = taking and lang.textFor(player, "Taking the bottle off")
-            or lang.textFor(player, "Mounting gas bottle")
+        local label = taking and lang.textFor(player, "vehicles.bottle.taking")
+            or lang.textFor(player, "vehicles.bottle.mounting")
         triggerClientEvent(player, "vehicleHoldStarted", player, label, HOLD_MS)
         local timer = setTimer(function(p, veh, which, heldId)
             activeActions[p] = nil

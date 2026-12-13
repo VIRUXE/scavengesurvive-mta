@@ -60,7 +60,12 @@ local SPREAD = 300
 
 local session = nil
 -- lang:begin
-local ROLES = { battery = "battery", ignition = "ignition", starter = "starter", relay = "relay" }
+local ROLES = {
+    battery = "common.label.battery",
+    ignition = "lockpick.wire.ignition",
+    starter = "lockpick.wire.starter",
+    relay = "lockpick.wire.relay",
+}
 -- lang:end
 
 local function sound(name, volume)
@@ -187,13 +192,9 @@ addEventHandler("onClientRender", root, function()
         dxDrawRectangle(0, 0, c.sw, c.sh, tocolor(255, 240, 200, 70))
     end
     local l = strings()
-    label(
-        session.mode == "restore" and l.text("Pull the twisted wires apart: starter first, battery last")
-            or l.text("Click one bare end, then another, to touch them together"),
-        300
-    )
-    label(l.format("Fuses left: %d", math.max(0, session.fuses - session.sparks)), 322)
-    label(l.text("Escape: stop"), 340)
+    label(session.mode == "restore" and l.text("lockpick.wire.restoreHelp") or l.text("lockpick.wire.touchHelp"), 300)
+    label(l.format("lockpick.wire.fusesLeft", math.max(0, session.fuses - session.sparks)), 322)
+    label(l.text("vehicles.wheel.escapeStop"), 340)
     if session.note and now < session.noteUntil then
         label(session.note, 282, false, tocolor(255, 220, 130, 240))
     end
@@ -271,12 +272,12 @@ end)
 
 -- lang:begin
 local NOTES = {
-    relay = "A relay clacks",
-    dash = "The dash lights up",
-    whirr = "The starter whirrs, but nothing fires",
-    spark = "A short! Sparks fly",
-    alarm = "That was the immobiliser",
-    out = "The wire comes free",
+    relay = "lockpick.wire.relayClacks",
+    dash = "lockpick.wire.dash",
+    whirr = "lockpick.wire.whirr",
+    spark = "lockpick.wire.spark",
+    alarm = "lockpick.wire.alarm",
+    out = "lockpick.wire.out",
 }
 -- lang:end
 
@@ -310,7 +311,7 @@ addEventHandler("lockpickEnded", localPlayer, function(result)
     end
     close()
     if result == "fused" then
-        exports.ui:actionTextShow(strings().text("A fuse blew. The loom is dead for a few minutes"), 3500)
+        exports.ui:actionTextShow(strings().text("lockpick.wire.fuseBlew"), 3500)
     end
 end)
 

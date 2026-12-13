@@ -314,10 +314,10 @@ function interactionActions()
         }
     end
     if li then
-        add("ladder", li, "Climb ladder")
+        add("ladder", li, "hud.action.climbLadder")
     end
     if zi then
-        add("zipline", zi, "Grab zipline")
+        add("zipline", zi, "hud.action.grabZipline")
     end
     return actions
 end

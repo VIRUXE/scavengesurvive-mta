@@ -9,8 +9,8 @@ M.LID_OPEN_PITCH = -105 -- degrees about the hinge on the back wall
 M.LID_MS = 650
 
 -- lang:begin
-M.TITLE = "Dumpster"
-M.HINT = "Open dumpster"
+M.TITLE = "dumpsters.dumpster.title"
+M.HINT = "common.dumpster.open"
 -- lang:end
 
 -- distance from (px, py, pz) to the dumpster's box, 0 inside it (the lid side can be climbed on, so z is clamped too)

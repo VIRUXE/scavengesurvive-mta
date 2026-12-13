@@ -38,18 +38,19 @@ local MODE_CHANNELS = { [0] = "local", [1] = "global", [2] = "radio", [3] = "sta
 local SERVER_ONLY = { kick = true, ban = true, mute = true, unmute = true, restart = true }
 -- lang:begin
 local TEXTS = {
-    near = "Near",
-    all = "Everyone",
-    radio = "Radio",
-    staff = "Staff",
-    nearHint = "Say it to the players near you",
-    allHint = "Say it to everyone",
-    radioHint = "Say it on your radio",
-    staffHint = "Say it to the staff",
-    metres = "%d m",
-    motd = "Message of the day",
+    near = "chat.mode.near",
+    all = "chat.mode.everyone",
+    radio = "common.mode.radio",
+    staff = "common.mode.staff",
+    nearHint = "chat.mode.nearHint",
+    allHint = "chat.mode.everyoneHint",
+    radioHint = "chat.mode.radioHint",
+    staffHint = "chat.mode.staffHint",
+    metres = "chat.mode.metres",
+    motd = "chat.info.motdTitle",
 }
-local PAGE_TEXTS = { "optional", "Tab" }
+-- the page's own texts, by the keys it asks for them with (web/src/chat/types.ts CHAT_TEXTS, the same list)
+local PAGE_TEXTS = { "chat.page.optional", "chat.page.tab" }
 -- lang:end
 
 local web = nil -- the webview; nil when the browser cannot be made
@@ -112,8 +113,8 @@ end
 
 local function pageView()
     local texts = {}
-    for _, english in ipairs(PAGE_TEXTS) do
-        texts[english] = lang.text(english)
+    for _, key in ipairs(PAGE_TEXTS) do
+        texts[key] = lang.text(key)
     end
     return {
         unit = unit(),

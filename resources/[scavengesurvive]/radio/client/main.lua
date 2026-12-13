@@ -43,28 +43,28 @@ local DIALOG = "radio:freq"
 
 -- lang:begin
 local T = {
-    USE = "Use radio",
-    POWER = "Power",
-    CLOSE = "Close",
-    VOLUME = "Volume",
-    SPEAKER = "Speaker",
-    EARPIECE = "Earpiece",
-    TWO_WAY = "Two-way",
-    BROADCAST = "Broadcast",
-    BATTERY = "Battery %d%%",
-    NO_BATTERY = "No battery",
-    INSTALL = "Put battery in",
-    EJECT = "Take battery out",
-    SUPPLY = "Mains or generator",
-    VEHICLE = "Vehicle power",
-    MEM_HINT = "Hold a memory button to store the frequency",
-    TABS_HINT = "Left and right switch radios",
-    LISTEN_ONLY = "Listening only: you talk on the radio you switched on first",
-    OFF = "OFF",
-    FREQUENCY = "Frequency",
-    ASK = "Enter a frequency between %.1f and %.1f",
-    ACCEPT = "Accept",
-    CANCEL = "Cancel",
+    USE = "radio.menu.useRadio",
+    POWER = "radio.control.power",
+    CLOSE = "common.help.close",
+    VOLUME = "radio.control.volume",
+    SPEAKER = "radio.mode.speaker",
+    EARPIECE = "radio.mode.earpiece",
+    TWO_WAY = "radio.mode.twoWay",
+    BROADCAST = "radio.mode.broadcast",
+    BATTERY = "common.inventory.batteryLevel",
+    NO_BATTERY = "radio.power.noBattery",
+    INSTALL = "radio.power.install",
+    EJECT = "radio.power.eject",
+    SUPPLY = "radio.power.mainsOrGenerator",
+    VEHICLE = "radio.power.vehicle",
+    MEM_HINT = "radio.hint.memory",
+    TABS_HINT = "radio.hint.tabs",
+    LISTEN_ONLY = "radio.hint.listenOnly",
+    OFF = "radio.status.off",
+    FREQUENCY = "radio.tune.frequency",
+    ASK = "radio.tune.askFrequency",
+    ACCEPT = "common.prompt.accept",
+    CANCEL = "common.action.cancel",
 }
 -- lang:end
 
@@ -360,10 +360,11 @@ addEventHandler("radioRefused", root, function(key, value)
     if not text then
         return
     end
-    if text:find("%%") then
+    local line = L(text)
+    if line:find("%%") then
         exports.ui:toast(lang.format(text, tonumber(value) or 0))
     else
-        exports.ui:toast(L(text))
+        exports.ui:toast(line)
     end
 end)
 
@@ -484,7 +485,7 @@ local function layout(e, d)
     if #list > 1 then
         local tw = PANEL.w / #list
         for i, other in ipairs(list) do
-            local name = L(devices.KIND_NAMES[other.kind] or "Radio")
+            local name = L(devices.KIND_NAMES[other.kind] or devices.KIND_NAMES.handheld)
             add("tab:" .. i, PANEL.x + (i - 1) * tw, TABS.y, tw - 1, TABS.h, name, other.ref == e.ref)
         end
     end
@@ -727,7 +728,7 @@ addEventHandler("onClientRender", root, function()
     box(PANEL.x, PANEL.y, PANEL.w, PANEL.h, rgba(face.body, 240))
     frame(PANEL.x, PANEL.y, PANEL.w, PANEL.h, rgba(face.trim), 2)
     draw.text({
-        text = L(devices.KIND_NAMES[e.kind] or "Radio"),
+        text = L(devices.KIND_NAMES[e.kind] or devices.KIND_NAMES.handheld),
         x = PANEL.x + 8,
         y = PANEL.y + 3,
         font = 2,

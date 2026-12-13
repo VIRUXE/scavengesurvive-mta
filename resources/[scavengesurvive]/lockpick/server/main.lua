@@ -170,7 +170,7 @@ local function wearTool(session, result)
     local total = math.floor((tonumber(data.wear) or 0) + wear + 0.5)
     if total >= tumbler.WEAR_MAX then
         exports.items:destroyItem(held.id, player, nil, "lockpick.wornOut")
-        toast(player, lang.textFor(player, "The last pick in the kit is done for"))
+        toast(player, lang.textFor(player, "lockpick.msg.lastPickGone"))
         return
     end
     local nextData = {}

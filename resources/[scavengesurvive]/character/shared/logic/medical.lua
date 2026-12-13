@@ -3,7 +3,8 @@
 -- hold actions and calls treat() at the end of one.
 local M = {}
 
--- M.tr(text): a label word in the reader's language; the client sets it to lib lang.text, identity elsewhere
+-- M.tr(key): a label word in the reader's language; the client sets it to lib lang.text, identity elsewhere (treat()'s
+-- messages hold keys that the server translates for each reader)
 M.tr = function(s)
     return s
 end
@@ -17,12 +18,32 @@ M.PILL_MS = 1000
 M.INJECT_MS = 1000
 M.DRUG_MS = 300000 -- every DefineDrugType in init.pwn
 M.DRUGS = { "Antibiotic", "Painkill", "Lsd", "Air", "Morphine", "Adrenaline", "Heroin" }
--- lang:begin
 M.BAG_DRUGS = { "Antibiotic", "Painkill", "Morphine", "Adrenaline" } -- a looted Doctor's Bag's drug
 M.PILLS = { "Antibiotics", "Painkiller", "LSD" } -- PILL_TYPE_* 0..2
 M.INJECTIONS = { "Morphine", "Adrenaline", "Heroin" } -- INJECT_TYPE_* 1..3, "Empty" is 0
 M.INJECTION_DRUG = { Empty = "Air", Morphine = "Morphine", Adrenaline = "Adrenaline", Heroin = "Heroin" }
+-- The drug, pill and injector ids above are data (item data JSON, characters.drugs, comparisons); the player reads
+-- these texts instead, through drugText.
+-- lang:begin
+M.NAMES = {
+    Antibiotic = "common.drugs.antibiotic",
+    Painkill = "common.drugs.painkill",
+    Lsd = "items.drug.lsd",
+    Air = "common.drugs.air",
+    Morphine = "character.drugs.morphine",
+    Adrenaline = "character.drugs.adrenaline",
+    Heroin = "common.drugs.heroin",
+    Antibiotics = "character.pills.antibiotics",
+    Painkiller = "character.pills.painkiller",
+    LSD = "character.pills.lsd",
+    Empty = "items.inventory.empty",
+}
 -- lang:end
+
+-- the text key of a drug, pill or injection id (the id itself when it has none)
+function M.drugText(id)
+    return M.NAMES[id] or tostring(id)
+end
 M.HEALING = { Bandage = true, Medkit = true, DoctorBag = true, AntiSepBandage = true }
 
 -- The hold an item starts (nil: not a treatment) and the skill that shortens it.
@@ -82,13 +103,13 @@ end
 -- The name extra upstream's OnItemNameRender shows: "Pills (LSD)", "Doctor's Bag (2/3, Morphine)".
 function M.label(uname, name, data)
     if uname == "Pills" then
-        return string.format("%s (%s)", name, tr(M.pill(data)))
+        return string.format("%s (%s)", name, tr(M.drugText(M.pill(data))))
     end
     if uname == "AutoInjec" then
-        return string.format("%s (%s)", name, tr(M.injection(data)))
+        return string.format("%s (%s)", name, tr(M.drugText(M.injection(data))))
     end
     if uname == "DoctorBag" and type(data) == "table" and (tonumber(data.charges) or 0) > 0 then
-        return string.format("%s (%d/3, %s)", name, tonumber(data.charges), tr(tostring(data.drug or "?")))
+        return string.format("%s (%d/3, %s)", name, tonumber(data.charges), tr(M.drugText(data.drug or "?")))
     end
     return name
 end
@@ -106,7 +127,9 @@ function M.needsTreatment(uname, data, patient)
     elseif uname == "Medkit" then
         return reducesBleed or wounds
     elseif uname == "DoctorBag" then
-        return bleed > 0 or wounds or infection.wound == true
+        return bleed > 0
+            or wounds
+            or infection.wound == true
             or (type(data) == "table" and data.drug == "Antibiotic" and infection.food == true)
     elseif uname == "Pills" then
         local pill = M.pill(data)
@@ -136,7 +159,7 @@ function M.treat(uname, data, patient, self, rng, rngInt)
         local reduced = M.reduceBleed(bleed)
         if reduced < bleed then
             r.bleed = reduced
-            r.messages[#r.messages + 1] = { "bleed", tr("Reduced bleedrate from %f to %f"), bleed, r.bleed }
+            r.messages[#r.messages + 1] = { "bleed", tr("character.medical.bleedReduced"), bleed, r.bleed }
             return true
         end
         return false
@@ -144,7 +167,7 @@ function M.treat(uname, data, patient, self, rng, rngInt)
 
     local function healWounds(n)
         r.removeWounds = n
-        r.messages[#r.messages + 1] = { "healed", tr("Healed %d wounds"), n }
+        r.messages[#r.messages + 1] = { "healed", tr("character.medical.woundsHealed"), n }
     end
 
     if uname == "Bandage" then
@@ -153,7 +176,7 @@ function M.treat(uname, data, patient, self, rng, rngInt)
             -- upstream infected the healer (SetPlayerInfectionIntensity(playerid, ...)): the port infects the patient
             if rng() < 0.33 then
                 r.infect.wound = true
-                r.messages[#r.messages + 1] = { "infected", tr("Your wound has become infected!") }
+                r.messages[#r.messages + 1] = { "infected", tr("character.medical.infected") }
             end
         end
     elseif uname == "AntiSepBandage" then

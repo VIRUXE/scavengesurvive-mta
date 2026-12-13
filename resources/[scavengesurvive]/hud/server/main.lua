@@ -5,8 +5,8 @@ local net = loadstring(exports.lib:getModule("net"), "=lib/net.lua")()
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 
 -- lang:begin
-local HOTWIRE_TIP = "Hotwired: hold Y to twist the wires"
-local TIP_FOOTER = "Type /tooltips to toggle these messages"
+local HOTWIRE_TIP = "hud.vehicle.hotwiredTip"
+local TIP_FOOTER = "common.tips.tooltipsFooter"
 -- lang:end
 local HOTWIRE_TIP_MS = 12000
 

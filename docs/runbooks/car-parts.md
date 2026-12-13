@@ -34,8 +34,9 @@ are the thin side up, bumpers on their edge; the carry offsets are the Bobcat's 
 
 Hand-edited from the `print` output: `data/generated/item_types.lua` (rows after the Bobcat's, unames in `M.order`),
 `sql/seed/0001_item_types.sql` (and the live DB), `loot/shared/item_rest.lua`, `bodyparts.lua` `MODELS`, and the loot
-rows. Item names are `partName` templates (`"%s Hood (Good)"`) with `partVehicle` put in by `lib` `lang.itemType` and
-`data` `itemName`, so each language translates about 18 templates instead of 800 names.
+rows. A part's name is a template, `item.<uname>.name` in `data/lang/en.json` (`"%s Hood (Good)"`, the row's
+`partName`), with `partVehicle` put in by `lib` `lang.itemType` and `data` `itemName`, so the vehicle's name stays as it
+is in every language; add the new unames' keys to `en.json` by hand (other languages fall back to English).
 
 Loot (`print loot`): a fixed total weight per table (`LOOT_BUDGET`: 12 in `world_industrial`, 4 in
 `vehicle_industrial`), split between the sets by the summed spawn chance of the vehicles each fits, evenly over a set's

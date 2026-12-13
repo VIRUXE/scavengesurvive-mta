@@ -263,7 +263,17 @@ return function(ctx)
                 end
             end)
         end
-        hold(player, vehicle, slot, held, lang.textFor(player, "Fitting body part"), HOLD_MS, nil, ready, commit)
+        hold(
+            player,
+            vehicle,
+            slot,
+            held,
+            lang.textFor(player, "vehicles.bodypart.fitting"),
+            HOLD_MS,
+            nil,
+            ready,
+            commit
+        )
     end
 
     -- Ratchet on a loose part: tighten it, it no longer shakes off.
@@ -290,7 +300,7 @@ return function(ctx)
             vehicle,
             slot,
             held,
-            lang.textFor(player, "Tightening body part"),
+            lang.textFor(player, "vehicles.bodypart.tightening"),
             SECURE_MS,
             WRENCH_ANIM,
             ready,
@@ -349,7 +359,7 @@ return function(ctx)
             vehicle,
             slot,
             held,
-            lang.textFor(player, "Removing body part"),
+            lang.textFor(player, "vehicles.bodypart.removing"),
             HOLD_MS,
             WRENCH_ANIM,
             ready,

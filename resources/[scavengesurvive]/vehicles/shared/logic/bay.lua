@@ -22,13 +22,13 @@ M.TIGHTEN_STARTER = "tighten_starter"
 
 -- lang:begin
 M.LABELS = {
-    pickup_battery = "Take out battery",
-    pickup_starter = "Take out starter motor",
-    repair_engine = "Repair engine",
-    unbolt_battery = "Unbolt battery",
-    tighten_battery = "Tighten battery",
-    unbolt_starter = "Unbolt starter motor",
-    tighten_starter = "Tighten starter motor",
+    pickup_battery = "common.bay.takeOutBattery",
+    pickup_starter = "common.bay.takeOutStarter",
+    repair_engine = "vehicles.bay.repairEngine",
+    unbolt_battery = "vehicles.bay.unboltBattery",
+    tighten_battery = "vehicles.bay.tightenBattery",
+    unbolt_starter = "vehicles.bay.unboltStarter",
+    tighten_starter = "vehicles.bay.tightenStarter",
 }
 -- lang:end
 

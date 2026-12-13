@@ -28,27 +28,22 @@ end
 
 -- lang:begin
 local NOTES = {
-    padlockKey = "Gives the padlock a new lock and you its key, in your inventory or on a Workbench. The kit is kept; "
-        .. "an older key no longer fits.",
-    lockChain = "The padlock needs its key first. The lock locks a bike or other doorless vehicle, "
-        .. "and the padlock's key opens it.",
-    comboChain = "The padlock has to be open. Set a code you'll remember on it first: the lock locks a bike or "
-        .. "other doorless vehicle, and only that code opens it.",
-    radioSet = "Runs off a fuelled Generator within 8 metres or a building with the mains on. Two-way, it reaches "
-        .. "further than any carried radio; in Broadcast mode your voice and radio lines go to everyone tuned to it.",
-    antennaMast = "Stand it within 6 metres of a Radio Set and the set reaches half as far again.",
+    padlockKey = "crafting.step.padlockKey",
+    lockChain = "crafting.step.lockKeyFirst",
+    comboChain = "crafting.step.lockCodeFirst",
+    radioSet = "crafting.step.radioSet",
+    antennaMast = "crafting.step.antennaMast",
 }
 -- the numbered steps the /recipes window shows (M.steps)
 local STEPS = {
-    combine = "Equip the %s, then choose Combine on the %s in your inventory.",
-    benchCombine = "Or put only the items above in a Workbench and, with a %s in hand, hold [F] at it for about %d "
-        .. "seconds; the result lies on the bench.",
-    hold = "Hold the %s.",
-    drop = "Drop the items above on the ground, close together.",
-    holdF = "Stand next to them and hold [F] for about %d seconds.",
-    findBench = "Find a Workbench, or build one (see Construction).",
-    fillBench = "Put only the items above in the Workbench.",
-    benchF = "Stand at the Workbench and hold [F] for about %d seconds.",
+    combine = "crafting.step.combine",
+    benchCombine = "crafting.step.benchCombine",
+    hold = "crafting.step.hold",
+    drop = "crafting.step.drop",
+    holdF = "crafting.step.holdF",
+    findBench = "crafting.step.findBench",
+    fillBench = "crafting.step.fillBench",
+    benchF = "crafting.step.benchF",
 }
 -- lang:end
 
@@ -270,7 +265,7 @@ function M.matchGround(availableCounts, toolUname)
 end
 
 -- a workbench set laid out on the ground with its tool in hand: upstream workbench.pwn OnPlayerConstruct refuses it
--- with NEEDWORKBE; nil when no workbench set lies there
+-- with crafting.craft.needWorkbench; nil when no workbench set lies there
 function M.matchNeedsWorkbench(availableCounts, toolUname)
     for _, r in ipairs(M.RECIPES) do
         if r.kind == "workbench" and r.tool == toolUname and hasIngredients(availableCounts, r) then

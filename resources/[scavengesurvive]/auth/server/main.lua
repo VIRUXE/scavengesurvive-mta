@@ -111,15 +111,15 @@ local function startCountdown(player)
         if not isElement(player) or not whitelistEnabled then
             return
         end
-        outputChatBox(t(player, "WHITELISTAC"), player, 255, 255, 0, true)
-        outputChatBox(t(player, "WHITELISTNO"), player, 255, 255, 0, true)
+        outputChatBox(t(player, "auth.whitelist.active"), player, 255, 255, 0, true)
+        outputChatBox(t(player, "auth.whitelist.notListed"), player, 255, 255, 0, true)
         log.event("session.kicked", {
             player = player,
             account_id = account.id,
             reason = "whitelistCountdown",
             msg = account.name .. " kicked: not whitelisted after the countdown",
         })
-        kickLater(player, lang.textFor(player, "Not in whitelist"))
+        kickLater(player, lang.textFor(player, "auth.access.notInWhitelist"))
     end, remaining, 1)
     countdown[player] = { timer = timer, ends = ends }
     triggerClientEvent(player, "whitelistCountdownChanged", player, math.ceil(remaining / 1000))
@@ -200,13 +200,7 @@ local function applyAutoWhitelist(leaving, announceTo)
     end
     setWhitelist(nextState, true, staffOnline)
     if not nextState and isElement(announceTo) then
-        outputChatBox(
-            " >  " .. lang.textFor(announceTo, "Auto-whitelist: Deactivated the whitelist."),
-            announceTo,
-            255,
-            255,
-            0
-        )
+        outputChatBox(" >  " .. lang.textFor(announceTo, "auth.whitelist.autoDeactivated"), announceTo, 255, 255, 0)
     end
 end
 
@@ -225,7 +219,7 @@ local function checkBan(player)
             for _, line in
                 ipairs(access.banLines(row, function(fmt, ...)
                     return lang.formatFor(p, fmt, ...)
-                end, lang.textFor(p, "Never")))
+                end, lang.textFor(p, "auth.access.never")))
             do
                 outputChatBox(line, p, 255, 80, 80)
             end
@@ -242,7 +236,7 @@ local function checkBan(player)
                 row.id,
                 getPlayerName(p),
             })
-            return kickLater(p, lang.formatFor(p, "Banned: %s", tostring(row.reason)))
+            return kickLater(p, lang.formatFor(p, "auth.access.banned", tostring(row.reason)))
         end
         if wantsPrompt[p] then
             wantsPrompt[p] = nil
@@ -375,12 +369,12 @@ addEventHandler("onPlayerQuit", root, function()
     started[source] = nil
 end)
 
--- An English text of shared/logic/email.lua in the dialog language: lang.textFor reads the session's language,
+-- A text key of shared/logic/email.lua in the dialog language: lang.textFor reads the session's language,
 -- which only exists after admit.
 local function trFor(player)
     local code = promptLang[player] or "en"
     return function(s)
-        return exports.data:translate(code, s) or s
+        return exports.data:t(code, s)
     end
 end
 
@@ -411,9 +405,9 @@ local function leave(player)
     if mode == "email" or mode == "code" then
         why = trFor(player)(emailLogic.TEXTS.leftReason)
     elseif mode == "register" then
-        why = lang.textFor(player, "Left without registering")
+        why = lang.textFor(player, "auth.login.leftWithoutRegistering")
     else
-        why = lang.textFor(player, "Left without logging in")
+        why = lang.textFor(player, "auth.login.leftWithoutLogin")
     end
     kickLater(player, why)
 end
@@ -464,7 +458,7 @@ function prompt(player)
         end
         if row == false then
             log.event("session.kicked", { player = player, reason = "accountLoadFailed" })
-            return kickLater(player, lang.textFor(player, "Account load failed"))
+            return kickLater(player, lang.textFor(player, "auth.login.loadFailed"))
         end
         if row and row.active == 0 then
             log.event("session.refused", {
@@ -473,7 +467,7 @@ function prompt(player)
                 reason = "inactive",
                 msg = getPlayerName(player) .. " refused: account inactive",
             })
-            return kickLater(player, lang.textFor(player, "Account inactive"))
+            return kickLater(player, lang.textFor(player, "auth.login.inactive"))
         end
         if not chosenLang[player] and not (row and row.lang) then
             return offerLanguage(player)
@@ -518,7 +512,7 @@ local function refuseIfOnline(player, account)
                 target = other,
                 msg = account.name .. " refused: account already online as " .. getPlayerName(other),
             })
-            kickLater(player, lang.textFor(player, "Account already online"))
+            kickLater(player, lang.textFor(player, "auth.login.alreadyOnline"))
             return true
         end
     end
@@ -768,15 +762,15 @@ function finish(player, ok, code, account, attempts, isNew, method)
         if access.whitelistAllows(true, row ~= nil and row ~= false, account.adminLevel) then
             return gate(p, account, isNew, method)
         end
-        outputChatBox(t(p, "WHITELISTAC"), p, 255, 255, 0, true)
-        outputChatBox(t(p, "WHITELISTNO"), p, 255, 255, 0, true)
+        outputChatBox(t(p, "auth.whitelist.active"), p, 255, 255, 0, true)
+        outputChatBox(t(p, "auth.whitelist.notListed"), p, 255, 255, 0, true)
         log.event("session.refused", {
             player = p,
             account_id = account.id,
             reason = "notWhitelisted",
             msg = account.name .. " refused: not whitelisted",
         })
-        kickLater(p, lang.textFor(p, "Not whitelisted"))
+        kickLater(p, lang.textFor(p, "auth.access.notWhitelisted"))
     end, player)
 end
 
@@ -903,7 +897,7 @@ local function setLanguage(player, account, code, via)
     account.langChosen = true
     setElementData(player, LANG_KEY, code, "broadcast", "deny")
     db.exec("UPDATE accounts SET lang = ? WHERE id = ?", { code, account.id })
-    outputChatBox(" >  " .. lang.formatFor(player, "Language set to %s.", code), player, 255, 255, 0)
+    outputChatBox(" >  " .. lang.formatFor(player, "auth.language.setTo", code), player, 255, 255, 0)
     log.event("session.languageSet", { player = player, account_id = account.id, lang = code, via = via })
 end
 
@@ -914,7 +908,7 @@ addCommandHandler("lang", function(player)
     end
     local account = session[player]
     if not account then
-        return outputChatBox(" >  " .. lang.textFor(player, "Log in first."), player, 255, 255, 0)
+        return outputChatBox(" >  " .. lang.textFor(player, "auth.login.logInFirst"), player, 255, 255, 0)
     end
     triggerClientEvent(player, "authLanguageOffered", player, exports.data:languages(), account.lang or "en")
 end)
@@ -935,7 +929,7 @@ addCommandHandler("tooltips", function(player)
     end
     account.tooltips = not account.tooltips
     db.exec("UPDATE accounts SET tooltips = ? WHERE id = ?", { account.tooltips and 1 or 0, account.id })
-    local key = account.tooltips and "TOOLTIPSON" or "TOOLTIPSOFF"
+    local key = account.tooltips and "auth.tooltip.enabled" or "auth.tooltip.disabled"
     outputChatBox(exports.data:t(account.lang, key), player, 255, 255, 0, true)
 end)
 
@@ -954,10 +948,10 @@ addCommandHandler("changepass", function(player, _, oldPw, newPw)
     local account = session[player]
     local langCode = account and account.lang or "en"
     if not account then
-        return outputChatBox(exports.data:t(langCode, "LOGGEDINREQ"), player, 255, 255, 0, true)
+        return outputChatBox(exports.data:t(langCode, "auth.login.needLogin"), player, 255, 255, 0, true)
     end
     if not oldPw or not newPw then
-        return outputChatBox(exports.data:t(langCode, "CHANGEPASSW"), player, 255, 255, 0, true)
+        return outputChatBox(exports.data:t(langCode, "auth.password.usage"), player, 255, 255, 0, true)
     end
     if changing[player] or not accounts then
         return

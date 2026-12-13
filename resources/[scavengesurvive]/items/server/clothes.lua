@@ -102,7 +102,7 @@ return function(ctx)
         local skin = clothes.skinFor(itemId, data)
         local female = skins.isFemale(getElementModel(player))
         if (clothes.gender(skin) == clothes.FEMALE) ~= female then
-            return toast(player, "CLOTHESWRGE")
+            return toast(player, "items.toast.clothesWrongGender")
         end
         if setElementVelocity and isElement(player) then
             setElementVelocity(player, 0, 0, 0)

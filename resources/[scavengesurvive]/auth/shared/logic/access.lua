@@ -10,14 +10,17 @@ access.BAN_SQL = "SELECT id, name, reason, by_name, DATE_FORMAT(created_at, '%Y-
     .. " AND (name = ? OR (ip IS NOT NULL AND ip = ?) OR (serial IS NOT NULL AND serial = ?))"
     .. " ORDER BY created_at DESC LIMIT 1"
 
--- Lines shown to a banned player (upstream dialog: Date / Reason / Unban). format(template, ...) is string.format
--- by default (the server passes lib lang.formatFor for the player), never the word for a ban without an end.
+-- Lines shown to a banned player (upstream dialog: Date / Reason / Unban). format(key, ...) is English by default
+-- (the server passes lib lang.formatFor for the player); never is the word for a ban without an end.
 -- lang:begin
-access.BAN_LINES = { "You are banned (since %s by %s).", "Reason: %s", "Unban: %s" }
+access.BAN_LINES = { "auth.ban.header", "auth.ban.reason", "auth.ban.unban" }
 -- lang:end
 function access.banLines(row, format, never)
-    format = format or string.format
-    local expires = (row.expires and row.expires ~= false) and tostring(row.expires) or (never or "Never")
+    format = format or function(key, ...)
+        return exports.data:t("en", key, ...)
+    end
+    local expires = (row.expires and row.expires ~= false) and tostring(row.expires)
+        or (never or exports.data:t("en", "auth.access.never"))
     local by = tostring(row.by_name or "Server")
     return {
         format(access.BAN_LINES[1], tostring(row.created), by),
@@ -80,18 +83,18 @@ function access.listedSql(n)
 end
 
 -- The upstream textdraw text, mm:ss (a line break where the textdraw had ~n~). tr(text) puts the two labels in
--- the reader's language (the client passes lib lang.text), identity by default.
+-- the reader's language (the client passes lib lang.text), English by default.
 -- lang:begin
-access.COUNTDOWN = { "Not whitelisted", "Time remaining: %02d:%02d" }
+access.COUNTDOWN = { "auth.access.notWhitelisted", "auth.access.timeRemaining" }
 -- lang:end
 function access.countdownText(seconds, tr)
     tr = tr or function(s)
-        return s
+        return exports.data:t("en", s)
     end
     seconds = math.max(0, math.floor(tonumber(seconds) or 0))
     local m, sec = math.floor(seconds / 60), seconds % 60
     local ok, remaining = pcall(string.format, tr(access.COUNTDOWN[2]), m, sec)
-    return tr(access.COUNTDOWN[1]) .. "\n" .. (ok and remaining or string.format(access.COUNTDOWN[2], m, sec))
+    return tr(access.COUNTDOWN[1]) .. "\n" .. (ok and remaining or tr(access.COUNTDOWN[2]))
 end
 
 -- Auto-login (upstream player/auto-ip-login, setting player.auto_ip_login, off by default): skip the password

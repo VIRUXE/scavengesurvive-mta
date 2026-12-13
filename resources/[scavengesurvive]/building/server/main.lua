@@ -495,10 +495,10 @@ local function handleDefenceInteract(player, row, mode)
     -- 1. Installing a Motor: works only from the back side
     if not door and tool == "Motor" and isBehind then
         if not t.defence.movable then
-            return toast(player, "DEFNOTMOVAB")
+            return toast(player, "items.defence.motorNotAllowed")
         end
         local ms = exports.character:skillTimeModifier(player, 6000, "Construction")
-        local label = lang.formatFor(player, "Modifying %s", lang.itemName(t.uname, player))
+        local label = lang.formatFor(player, "building.progress.modifying", lang.itemName(t.uname, player))
         holdDefenceAction(player, row, "Motor", label, ms, function(pl, cur)
             local curData = decodeData(cur.data)
             local curSt = defences.state(curData)
@@ -516,7 +516,7 @@ local function handleDefenceInteract(player, row, mode)
                 exports.items:resendWorldItem(cur.id)
                 if isElement(pl) then
                     exports.character:gainSkill(pl, "Construction")
-                    toast(pl, "DEFINSTMOTO")
+                    toast(pl, "items.defence.motorInstalled")
                 end
             end)
         end, distance)
@@ -526,12 +526,13 @@ local function handleDefenceInteract(player, row, mode)
     -- 2. Installing a Keypad or AdvancedKeypad: works only from the back side
     if not door and (tool == "Keypad" or tool == "AdvancedKeypad") and isBehind then
         if not st.motor then
-            return toast(player, "DEFNEEDMOTO")
+            return toast(player, "items.defence.motorFirst")
         end
         local keypadType = (tool == "AdvancedKeypad") and 2 or 1
-        local toastCode = (tool == "AdvancedKeypad") and "DEFINSTADKP" or "DEFINSTKEYP"
+        local toastCode = (tool == "AdvancedKeypad") and "items.defence.advancedKeypadInstalled"
+            or "items.defence.keypadInstalled"
         local ms = exports.character:skillTimeModifier(player, 6000, "Construction")
-        local label = lang.formatFor(player, "Modifying %s", lang.itemName(t.uname, player))
+        local label = lang.formatFor(player, "building.progress.modifying", lang.itemName(t.uname, player))
         holdDefenceAction(player, row, tool, label, ms, function(pl, cur)
             local curData = decodeData(cur.data)
             local curSt = defences.state(curData)
@@ -582,7 +583,7 @@ local function handleDefenceInteract(player, row, mode)
                 string.format("id=%s pos=%.1f,%.1f,%.1f", tostring(row.id), row.x or 0, row.y or 0, row.z or 0)
             )
         end)
-        toast(player, "DEFMOVINGIT")
+        toast(player, "items.defence.moving")
         moveDefence(row.id, player)
     elseif st.keypad then
         if isPasscodeUnset(st.passcode) then
@@ -595,8 +596,8 @@ local function handleDefenceInteract(player, row, mode)
             triggerClientEvent(player, "keypadOpened", player, row.id, false)
         end
     else
-        -- No keypad -> toast DEFMOVINGIT and move
-        toast(player, "DEFMOVINGIT")
+        -- No keypad -> toast items.defence.moving and move
+        toast(player, "items.defence.moving")
         moveDefence(row.id, player)
     end
 end
@@ -606,7 +607,7 @@ end
 local function activateDefence(row, t, pose, done, player)
     local x, y, z, rz, st = defences.build(t.defence, pose, row.x, row.y, row.z, row.rz)
     st = setGroundTilt(st, x, y, z, row.interior, row.dimension)
-    if tweak.blocked(player, row, touchesDefence(row, t.model, st, x, y, z, rz), "ITEMTWKBLOC") then
+    if tweak.blocked(player, row, touchesDefence(row, t.model, st, x, y, z, rz), "items.tweak.blockingBuild") then
         return
     end
     local d = decodeData(row.data)
@@ -650,7 +651,7 @@ function buildDefence(player, itemId, pose)
             return
         end
         local ms = exports.character:skillTimeModifier(c.player, defences.BUILD_MS, "Construction")
-        local label = lang.formatFor(c.player, "Building %s", lang.itemName(t.uname, c.player))
+        local label = lang.formatFor(c.player, "building.progress.building", lang.itemName(t.uname, c.player))
         holdDefenceAction(c.player, row, c.tool, label, ms, function(pl, cur)
             if defences.state(decodeData(cur.data)) then
                 return
@@ -721,7 +722,7 @@ local function adjustDefence(player, itemId)
         elseif behindWall(c.player, row) then
             code = "ITEM_WALL_BLOCKED"
         elseif movingDefences[row.id] then
-            code = "DEFMOVINGIT"
+            code = "items.defence.moving"
         elseif tonumber(st.owner) ~= c.cid and not staffOnDuty(c.player) then
             code = "DEFENCE_ADJUST_OWNER"
         end
@@ -856,7 +857,7 @@ function removeDefence(player, itemId)
             return
         end
         local ms = exports.character:skillTimeModifier(c.player, defences.REMOVE_MS, "Construction")
-        local label = lang.formatFor(c.player, "Removing %s", lang.itemName(t.uname, c.player))
+        local label = lang.formatFor(c.player, "building.progress.removing", lang.itemName(t.uname, c.player))
         holdDefenceAction(c.player, row, "Crowbar", label, ms, function(pl, cur)
             local curData = decodeData(cur.data)
             local curSt = defences.state(curData)
@@ -1003,7 +1004,7 @@ net.handler("keypadSubmitted", function(player, defenceId, enteredCode)
             log.event("building.keypadOpened", defenceLine(row, { player = c.player, attempts = attempts }))
 
             triggerClientEvent(c.player, "keypadClosed", c.player)
-            toast(c.player, "DEFMOVINGIT")
+            toast(c.player, "items.defence.moving")
             moveDefence(row.id, c.player)
         else
             -- Upstream wrong-code throttle: after 5 fails, cooldown grows by 4000 ms
@@ -1070,7 +1071,7 @@ net.handler("keypadInstallRequested", function(player, defenceId, newPasscode)
             if isElement(c.player) then
                 toast(c.player, "KEYPAD_INSTALLED")
                 if codeNum == 0 then
-                    toast(c.player, "DEFCODEZERO")
+                    toast(c.player, "items.defence.codeZeroHint")
                 end
             end
         end)
@@ -1098,7 +1099,7 @@ local function refreshPlotPoles()
                         setElementData(col, "plotpole.id", r.id, false)
                         addEventHandler("onColShapeHit", col, function(elem, matchingDim)
                             if matchingDim and getElementType(elem) == "player" then
-                                toast(elem, "PLOTPOLEENT")
+                                toast(elem, "items.plot.entering")
                             end
                         end)
                         addEventHandler("onColShapeLeave", col, function(elem, matchingDim)

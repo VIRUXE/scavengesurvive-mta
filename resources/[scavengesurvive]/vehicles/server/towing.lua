@@ -176,7 +176,7 @@ return function(ctx)
             unlink(tower)
             if tonumber(res.payload.held) == 1 and isElement(player) then
                 exports.items:setHeld(player, { id = itemId, uname = "Rope", hp = 3 })
-                toast(player, lang.textFor(player, "Rope untied"))
+                toast(player, lang.textFor(player, "vehicles.towing.ropeUntied"))
             else
                 triggerEvent("itemCreated", resourceRoot, itemId)
             end
@@ -200,7 +200,7 @@ return function(ctx)
             if isElement(player) then
                 exports.items:clearHeld(player)
                 exports.items:refreshPlayer(player)
-                toast(player, lang.textFor(player, "Rope tied: drive off gently"))
+                toast(player, lang.textFor(player, "vehicles.towing.ropeTied"))
             end
             if isElement(tower) and isElement(towed) and info[tower] then
                 info[tower].ropeTowId = tinf.id
@@ -242,12 +242,12 @@ return function(ctx)
     local function fitTowbar(player, vehicle, held)
         local inf = info[vehicle]
         if inf.towbar then
-            return toast(player, lang.textFor(player, "This vehicle already has a tow bar"))
+            return toast(player, lang.textFor(player, "vehicles.towing.alreadyHasBar"))
         end
         if not vlogic.canFitTowbar(vehicleType(vehicle)) then
-            return toast(player, lang.textFor(player, "A tow bar does not fit this vehicle"))
+            return toast(player, lang.textFor(player, "vehicles.towing.doesNotFit"))
         end
-        hold(player, vehicle, FIT_MS, lang.textFor(player, "Fitting tow bar"), "towbar", function()
+        hold(player, vehicle, FIT_MS, lang.textFor(player, "vehicles.towing.fittingBar"), "towbar", function()
             local cur = exports.items:getHeld(player)
             local cid = charId(player)
             if not cur or cur.id ~= held.id or not cid then
@@ -264,7 +264,7 @@ return function(ctx)
                 if isElement(player) then
                     exports.items:clearHeld(player)
                     exports.items:refreshPlayer(player)
-                    toast(player, lang.textFor(player, "Tow bar fitted"))
+                    toast(player, lang.textFor(player, "vehicles.towing.barFitted"))
                 end
                 if isElement(vehicle) and info[vehicle] then
                     info[vehicle].towbar = true
@@ -281,12 +281,12 @@ return function(ctx)
             return
         end
         if busyHitch(vehicle) then
-            return toast(player, lang.textFor(player, "Take the rope or trailer off the tow bar first"))
+            return toast(player, lang.textFor(player, "vehicles.towing.ropeOffFirst"))
         end
         if exports.items:getHeld(player) then
             return toast(player, "HANDS_FULL")
         end
-        hold(player, vehicle, REMOVE_MS, lang.textFor(player, "Removing tow bar"), "towbar", function()
+        hold(player, vehicle, REMOVE_MS, lang.textFor(player, "vehicles.towing.removingBar"), "towbar", function()
             local cid = charId(player)
             if not cid then
                 return
@@ -298,13 +298,13 @@ return function(ctx)
                 log.event("vehicle.towbarRemoved", vehicleLine(vehicle, fields), ok and "info" or "warn")
                 if not ok then
                     local text = code == "HANDS_FULL" and "HANDS_FULL"
-                        or code == "TOWING" and lang.textFor(player, "Take the rope or trailer off the tow bar first")
+                        or code == "TOWING" and lang.textFor(player, "vehicles.towing.ropeOffFirst")
                         or "DB_ERROR"
                     return toast(player, text)
                 end
                 if isElement(player) then
                     exports.items:setHeld(player, { id = itemId, uname = "TowBar", hp = 5 })
-                    toast(player, lang.textFor(player, "Tow bar removed"))
+                    toast(player, lang.textFor(player, "vehicles.towing.barRemoved"))
                 end
                 if isElement(vehicle) and info[vehicle] then
                     info[vehicle].towbar = false
@@ -321,39 +321,39 @@ return function(ctx)
             local p = pending[player]
             if p and p.tower == vehicle then
                 setPending(player, nil)
-                return toast(player, lang.textFor(player, "Rope untied"))
+                return toast(player, lang.textFor(player, "vehicles.towing.ropeUntied"))
             end
             if not M.hitch(vehicle) then
-                return toast(player, lang.textFor(player, "Fit a tow bar to tie a rope here"))
+                return toast(player, lang.textFor(player, "vehicles.towing.fitBarFirst"))
             end
             if busyHitch(vehicle) then
-                return toast(player, lang.textFor(player, "Something is already hitched there"))
+                return toast(player, lang.textFor(player, "vehicles.towing.alreadyHitched"))
             end
             setPending(player, vehicle)
-            return toast(player, lang.textFor(player, "Now tie the rope to the front of another vehicle"))
+            return toast(player, lang.textFor(player, "vehicles.towing.tieToOther"))
         end
         if not vlogic.isFront(angle) then
-            return toast(player, lang.textFor(player, "Tie the rope to a tow bar or hitch first"))
+            return toast(player, lang.textFor(player, "vehicles.towing.tieFirst"))
         end
         local p = pending[player]
         local tower = p and p.tower
         if not tower or not isElement(tower) or not info[tower] then
-            return toast(player, lang.textFor(player, "Tie the rope to a tow bar or hitch first"))
+            return toast(player, lang.textFor(player, "vehicles.towing.tieFirst"))
         end
         if tower == vehicle then
-            return toast(player, lang.textFor(player, "Now tie the rope to the front of another vehicle"))
+            return toast(player, lang.textFor(player, "vehicles.towing.tieToOther"))
         end
         if towerOf[vehicle] or towOf[vehicle] == tower then
-            return toast(player, lang.textFor(player, "Something is already hitched there"))
+            return toast(player, lang.textFor(player, "vehicles.towing.alreadyHitched"))
         end
         if busyHitch(tower) then
             setPending(player, nil)
-            return toast(player, lang.textFor(player, "Something is already hitched there"))
+            return toast(player, lang.textFor(player, "vehicles.towing.alreadyHitched"))
         end
         local ax, ay, az = getElementPosition(tower)
         local bx, by, bz = getElementPosition(vehicle)
         if getDistanceBetweenPoints3D(ax, ay, az, bx, by, bz) > rope.TIE_REACH then
-            return toast(player, lang.textFor(player, "The rope does not reach that far"))
+            return toast(player, lang.textFor(player, "vehicles.towing.ropeTooFar"))
         end
         setPending(player, nil)
         tie(player, tower, vehicle, held)
@@ -370,7 +370,7 @@ return function(ctx)
         end
         if uname == "TowBar" then
             if not vlogic.isRear(angle) then
-                toast(player, lang.textFor(player, "A tow bar goes on the rear"))
+                toast(player, lang.textFor(player, "vehicles.towing.barOnRear"))
             else
                 fitTowbar(player, vehicle, held)
             end

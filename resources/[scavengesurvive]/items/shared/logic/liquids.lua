@@ -6,7 +6,7 @@
 -- with one possible liquid (the Petrol Can) may carry only the amount, as vehicles write it.
 local M = {}
 
--- M.tr(text): a label word in the reader's language; the client sets it to lib lang.text, identity elsewhere
+-- M.tr(key): a label word in the reader's language; the client sets it to lib lang.text, the server to English
 M.tr = function(s)
     return s
 end
@@ -18,40 +18,40 @@ M.SIP_LITRES = 0.2
 M.HOLD_MS = 1000
 M.EMPTY_BELOW = 0.001 -- upstream: below this the label reads "Empty" and nothing can be drunk
 
--- name as shown in labels, food and thirst per 0.2 L sip. A drink quenches thirst (a 0.5 L Bottle of water gives 30,
--- a 1 L carton of juice 50 and 10 food); milk and juices feed a little, spirits and sea water dry the mouth, and
--- what is no drink keeps upstream's food penalty.
+-- name: the key of the name labels show (liquid.<id>), food and thirst per 0.2 L sip. A drink quenches thirst (a
+-- 0.5 L Bottle of water gives 30, a 1 L carton of juice 50 and 10 food); milk and juices feed a little, spirits and
+-- sea water dry the mouth, and what is no drink keeps upstream's food penalty.
 M.LIQUIDS = {
-    Water = { name = "Water", food = 0.0, thirst = 12.0 },
-    Milk = { name = "Milk", food = 4.0, thirst = 8.0 },
-    Orange = { name = "Orange Juice", food = 2.0, thirst = 10.0 },
-    Apple = { name = "Apple Juice", food = 2.0, thirst = 10.0 },
-    Whiskey = { name = "Whiskey", food = 0.1, thirst = -3.0 },
-    WineRed = { name = "Red Wine", food = 0.4, thirst = 4.0 },
-    WineWhite = { name = "White Wine", food = 0.4, thirst = 4.0 },
-    Champagne = { name = "Champagne", food = 0.2, thirst = 4.0 },
-    Ethanol = { name = "Ethanol", food = -44.1, thirst = 0.0 },
-    Turpentine = { name = "Turpentine", food = -101.0, thirst = 0.0 },
-    HydroAcid = { name = "Hydrochloric Acid", food = -101.0, thirst = 0.0 },
-    CarbonatedWater = { name = "Carbonated Water", food = 0.0, thirst = 11.0 },
-    Lemon = { name = "Lemon Juice", food = 1.0, thirst = 8.0 },
-    Sugar = { name = "Sugar", food = 0.8, thirst = 0.0 },
-    Petrol = { name = "Petrol", food = -8.0, thirst = 0.0 },
-    Diesel = { name = "Diesel", food = -8.0, thirst = 0.0 },
-    Oil = { name = "Oil", food = -8.0, thirst = 0.0 },
-    BakingSoda = { name = "Baking Soda", food = 0.1, thirst = 0.0 },
-    ProteinPowder = { name = "Protein Powder", food = 4.5, thirst = 0.0 },
-    IronPowder = { name = "Iron Powder", food = 0.0, thirst = 0.0 },
-    IronOxide = { name = "Iron Oxide", food = -5.0, thirst = 0.0 },
-    CopperOxide = { name = "Copper Oxide", food = -5.0, thirst = 0.0 },
-    Magnesium = { name = "Magnesium", food = 0.0, thirst = 0.0 },
-    StrongWhiskey = { name = "Acid Whiskey", food = -5.0, thirst = 0.0 },
-    Fun = { name = "Fun", food = -7.0, thirst = 0.0 },
-    Lemonade = { name = "Lemonade", food = 2.0, thirst = 10.0 },
-    Orangeade = { name = "Orangeade", food = 2.5, thirst = 10.0 },
-    Thermite = { name = "Thermite Mix I", food = -101.0, thirst = 0.0 },
-    StrongThermite = { name = "Thermite Mix II", food = -101.0, thirst = 0.0 },
-    SeaWater = { name = "Sea Water", food = 0.0, thirst = -40.0 },
+    Water = { name = "liquid.Water", food = 0.0, thirst = 12.0 },
+    Milk = { name = "liquid.Milk", food = 4.0, thirst = 8.0 },
+    Orange = { name = "liquid.Orange", food = 2.0, thirst = 10.0 },
+    Apple = { name = "liquid.Apple", food = 2.0, thirst = 10.0 },
+    Whiskey = { name = "liquid.Whiskey", food = 0.1, thirst = -3.0 },
+    WineRed = { name = "liquid.WineRed", food = 0.4, thirst = 4.0 },
+    WineWhite = { name = "liquid.WineWhite", food = 0.4, thirst = 4.0 },
+    Champagne = { name = "liquid.Champagne", food = 0.2, thirst = 4.0 },
+    Ethanol = { name = "liquid.Ethanol", food = -44.1, thirst = 0.0 },
+    Turpentine = { name = "liquid.Turpentine", food = -101.0, thirst = 0.0 },
+    HydroAcid = { name = "liquid.HydroAcid", food = -101.0, thirst = 0.0 },
+    CarbonatedWater = { name = "liquid.CarbonatedWater", food = 0.0, thirst = 11.0 },
+    Lemon = { name = "liquid.Lemon", food = 1.0, thirst = 8.0 },
+    Sugar = { name = "liquid.Sugar", food = 0.8, thirst = 0.0 },
+    Petrol = { name = "liquid.Petrol", food = -8.0, thirst = 0.0 },
+    Diesel = { name = "liquid.Diesel", food = -8.0, thirst = 0.0 },
+    Oil = { name = "liquid.Oil", food = -8.0, thirst = 0.0 },
+    BakingSoda = { name = "liquid.BakingSoda", food = 0.1, thirst = 0.0 },
+    ProteinPowder = { name = "liquid.ProteinPowder", food = 4.5, thirst = 0.0 },
+    IronPowder = { name = "liquid.IronPowder", food = 0.0, thirst = 0.0 },
+    IronOxide = { name = "liquid.IronOxide", food = -5.0, thirst = 0.0 },
+    CopperOxide = { name = "liquid.CopperOxide", food = -5.0, thirst = 0.0 },
+    Magnesium = { name = "liquid.Magnesium", food = 0.0, thirst = 0.0 },
+    StrongWhiskey = { name = "liquid.StrongWhiskey", food = -5.0, thirst = 0.0 },
+    Fun = { name = "liquid.Fun", food = -7.0, thirst = 0.0 },
+    Lemonade = { name = "liquid.Lemonade", food = 2.0, thirst = 10.0 },
+    Orangeade = { name = "liquid.Orangeade", food = 2.5, thirst = 10.0 },
+    Thermite = { name = "liquid.Thermite", food = -101.0, thirst = 0.0 },
+    StrongThermite = { name = "liquid.StrongThermite", food = -101.0, thirst = 0.0 },
+    SeaWater = { name = "liquid.SeaWater", food = 0.0, thirst = -40.0 },
 }
 
 function M.isContainer(t)
@@ -111,6 +111,7 @@ function M.capacity(t)
     return tonumber(t and t.categoryData and t.categoryData.capacity) or 0
 end
 
+-- the key of a liquid's name (pass it through tr), the id itself for an unknown liquid
 function M.liquidName(key)
     local l = key and M.LIQUIDS[key]
     return l and l.name or tostring(key or "?")
@@ -120,7 +121,7 @@ end
 function M.label(t, name, data)
     local amount, liquid = M.decode(t, data)
     if not liquid then
-        return name .. " (" .. tr("Empty") .. ")"
+        return name .. " (" .. tr("items.inventory.empty") .. ")"
     end
     return string.format("%s (%s %.1f/%.2f)", name, tr(M.liquidName(liquid)), amount, M.capacity(t))
 end

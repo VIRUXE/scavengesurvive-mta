@@ -451,7 +451,7 @@ local function combatLogged(player, st, quitReason)
     }, "warn")
     local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
     for _, p in ipairs(getElementsByType("player")) do
-        outputChatBox(lang.formatFor(p, "%s combat logged!", getPlayerName(player)), p, 255, 220, 0)
+        outputChatBox(lang.formatFor(p, "character.combat.combatLogged", getPlayerName(player)), p, 255, 220, 0)
     end
     return death.die(player, "combatlog", attacker, true)
 end

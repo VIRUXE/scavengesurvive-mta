@@ -91,9 +91,9 @@ return function(ctx)
     local function label(name, data)
         local st = machines.state(data)
         if st.running then
-            return lang.format("%s (running, %.2f L)", name, st.fuel)
+            return lang.format("items.power.runningLabel", name, st.fuel)
         end
-        return lang.format("%s (off, %.2f L)", name, st.fuel)
+        return lang.format("items.power.offLabel", name, st.fuel)
     end
 
     local function powerRunning()
@@ -113,7 +113,7 @@ return function(ctx)
         return {
             {
                 id = "cord:plug:" .. site,
-                label = lang.text("Plug the cord into the mains inlet"),
+                label = lang.text("items.power.plugCord"),
                 event = "cordPlugRequested",
                 target = site,
             },
@@ -456,7 +456,7 @@ return function(ctx)
             if c.gen == genId then
                 out[#out + 1] = {
                     id = "unplug:" .. id,
-                    label = lang.text("Unplug the cord"),
+                    label = lang.text("items.power.unplugCord"),
                     event = "cordUnplugRequested",
                     target = id,
                     element = obj,

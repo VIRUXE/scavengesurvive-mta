@@ -52,14 +52,14 @@ end
 local function draw()
     updateCamera()
     dxDrawRectangle(sw / 2 + (box.x - 320) * s, box.y * s, box.w * s, box.h * s, BOX)
-    text(lang.text("YOU ARE DEAD!"), 325, 2.0, WHITE)
+    text(lang.text("character.death.youAreDead"), 325, 2.0, WHITE)
     local hover = isHovered()
     if not hover then
-        text(">" .. lang.text("Play Again") .. "<", 349, 1.6, WHITE)
+        text(">" .. lang.text("character.death.playAgain") .. "<", 349, 1.6, WHITE)
     end
     dxDrawRectangle(0, 0, sw, sh, OVERLAY)
     if hover then
-        text(">" .. lang.text("Play Again") .. "<", 349, 1.6, HOVER)
+        text(">" .. lang.text("character.death.playAgain") .. "<", 349, 1.6, HOVER)
     end
 end
 
@@ -99,7 +99,7 @@ addEventHandler("knockedOut", root, function(durationMs)
     end
     if (tonumber(durationMs) or 0) > 0 then
         exports.ui:listClose()
-        exports.ui:progressStart(lang.text("Knocked out"), durationMs)
+        exports.ui:progressStart(lang.text("common.state.knockedOut"), durationMs)
     else
         exports.ui:progressCancel()
     end

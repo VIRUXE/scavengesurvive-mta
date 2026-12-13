@@ -37,7 +37,7 @@ return function(ctx)
             local until_ = seconds > 0 and ("until " .. tostring(res.payload.expires_at)) or "forever"
             ctx.msgStaff(1, " >  %s banned #33CCFF%s#FFFF00 (%s): %s", ctx.name(c.actor), c.name, until_, c.reason)
             if isElement(c.online) then
-                ctx.sayLang(c.online, "BANNEDMESSG", c.reason)
+                ctx.sayLang(c.online, "staff.moderation.banned", c.reason)
                 ctx.kick(c.online, c.actor, "Banned: " .. c.reason)
             end
         end, { actor = actor, name = name, reason = reason, online = online, accountId = account and account.id })
@@ -93,7 +93,7 @@ return function(ctx)
         M.release(actor)
         if isElement(t.online) and not state.frozen[t.online] then
             ctx.freeze(t.online)
-            ctx.sayLang(t.online, "FREEZEFROZE")
+            ctx.sayLang(t.online, "staff.moderation.frozen")
             state.banHolds[actor] = t.online
         end
     end

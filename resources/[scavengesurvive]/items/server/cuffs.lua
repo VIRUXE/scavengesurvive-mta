@@ -141,7 +141,8 @@ return function(ctx)
         a.timer = setTimer(tick, CHECK_MS, 0, player)
         active[player] = a
         beingCuffed[target] = player
-        local label = cuffing and lang.textFor(player, "Handcuffing") or lang.textFor(player, "Removing handcuffs")
+        local label = cuffing and lang.textFor(player, "items.progress.handcuffing")
+            or lang.textFor(player, "items.progress.removingHandcuffs")
         setPedAnimation(player, "CASINO", "DEALONE", -1, true, false, false, false)
         triggerClientEvent(player, "treatmentStarted", player, HOLD_MS, true, label)
         return true

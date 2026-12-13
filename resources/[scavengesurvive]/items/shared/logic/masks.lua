@@ -220,9 +220,9 @@ local function label(name, uname, data, tr)
     end
     local left = math.ceil(percent(data.filter, 100))
     if left <= 0 then
-        return string.format("%s (%s)", name, tr("filter spent"))
+        return string.format("%s (%s)", name, tr("items.label.filterSpent"))
     end
-    return string.format("%s (%s %d%%)", name, tr("filter"), left)
+    return string.format("%s (%s %d%%)", name, tr("items.label.filter"), left)
 end
 
 return {

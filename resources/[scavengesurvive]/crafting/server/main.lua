@@ -95,7 +95,7 @@ local function lockData(r, srcData)
     if r.copyData then
         local src = dataTable(srcData)
         local code, combo = tonumber(src.code), src.combo and tostring(src.combo)
-        local refused = (r.copyData == "Padlock" and not code and "LOCKPADNOKEY")
+        local refused = (r.copyData == "Padlock" and not code and "items.lock.padlockNoKey")
             or (r.copyData == "ComboPadlock" and (tonumber(src.shut) == 1 or src.shut == true) and "COMBOSHUT")
         if refused then
             return refused
@@ -209,7 +209,7 @@ net.handler("combineRequested", function(player, invItemId)
                 -- a padlock locked onto its chain is past re-keying
                 local pair = { [c.held.uname] = true, [row.uname] = true }
                 if pair.WheelLock and pair.LocksmithKit then
-                    return toast(c.player, "LOCKCHNREKEY")
+                    return toast(c.player, "items.lock.chainNoRekey")
                 end
                 return toast(c.player, "NO_RECIPE")
             end
@@ -348,8 +348,7 @@ local function tryGroundCraft(player, _cid, held, px, py, pz, rz, int, dim, quie
             end
             -- upstream workbench.pwn OnPlayerConstruct: a workbench set on the ground with its tool says so
             if craft.matchNeedsWorkbench(counts, c.toolUname) then
-                local code = exports.auth:getLanguage(c.player) or "en"
-                return toast(c.player, exports.data:t(code, "NEEDWORKBE"))
+                return toast(c.player, "crafting.craft.needWorkbench")
             end
             return toast(c.player, "NO_RECIPE")
         end
@@ -410,7 +409,8 @@ local function tryGroundCraft(player, _cid, held, px, py, pz, rz, int, dim, quie
         cancelHold(c.player)
         -- upstream craft-construct.pwn: the skill is the result's uniqueid, its value shortens the build time
         local ms = exports.character:skillTimeModifier(c.player, recipe.buildTime, recipe.result.uname)
-        local label = lang.formatFor(c.player, "Constructing %s", lang.itemName(recipe.result.uname, c.player))
+        local label =
+            lang.formatFor(c.player, "crafting.progress.constructing", lang.itemName(recipe.result.uname, c.player))
         triggerClientEvent(c.player, "craftHoldStarted", c.player, label, ms)
         -- the parts stay outlined while the hold lasts (items itemHoldTargetsShown)
         local partIds = {}
@@ -533,7 +533,8 @@ local function tryDeconstruct(player, _cid, held, px, py, _pz, _rz, int, dim, ta
         cancelHold(c.player)
         -- upstream craft-construct.pwn: removal time shortened by the skill of the item being taken apart, no gain
         local ms = exports.character:skillTimeModifier(c.player, info.duration, target.type_uname)
-        local label = lang.formatFor(c.player, "Deconstructing %s", lang.itemName(target.type_uname, c.player))
+        local label =
+            lang.formatFor(c.player, "crafting.progress.deconstructing", lang.itemName(target.type_uname, c.player))
         triggerClientEvent(c.player, "craftHoldStarted", c.player, label, ms)
         triggerClientEvent(c.player, "itemHoldTargetsShown", c.player, { tonumber(target.id) }, ms)
         playHoldAnim(c.player)
@@ -748,7 +749,8 @@ local function tryWorkbenchCraft(player, _cid, held, px, py, onMiss)
                     names[i], ids[i], has[it.type_uname] = it.type_uname, string.format("%d", it.id), true
                 end
                 -- a padlock locked onto its chain is past re-keying
-                local code = (#cRows == 2 and has.WheelLock and has.LocksmithKit) and "LOCKCHNREKEY" or "NO_RECIPE"
+                local code = (#cRows == 2 and has.WheelLock and has.LocksmithKit) and "items.lock.chainNoRekey"
+                    or "NO_RECIPE"
                 logCraftRefused(c2.player, code, {
                     mode = "workbench",
                     workbench_id = wb.id,
@@ -777,7 +779,8 @@ local function tryWorkbenchCraft(player, _cid, held, px, py, onMiss)
             cancelHold(c2.player)
             -- upstream workbench.pwn: 3.6 s per item on the bench, shortened by the skill of the result's uniqueid
             local ms = exports.character:skillTimeModifier(c2.player, craft.workbenchTime(recipe), recipe.result.uname)
-            local label = lang.formatFor(c2.player, "Crafting %s", lang.itemName(recipe.result.uname, c2.player))
+            local label =
+                lang.formatFor(c2.player, "crafting.progress.crafting", lang.itemName(recipe.result.uname, c2.player))
             triggerClientEvent(c2.player, "craftHoldStarted", c2.player, label, ms)
             -- upstream _wb_StartWorking: the player turns to the bench and works the till (INT_SHOP/SHOP_CASHIER)
             local bx, by, bz = tonumber(wb.x) or px, tonumber(wb.y) or py, tonumber(wb.z) or 0

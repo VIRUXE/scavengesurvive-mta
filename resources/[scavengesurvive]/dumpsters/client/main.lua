@@ -127,7 +127,7 @@ function interactionActions()
     return {
         {
             id = "dumpster:" .. i,
-            label = interactionLang.text("Open dumpster"),
+            label = interactionLang.text(logic.HINT),
             event = "dumpsterOpenRequested",
             target = i,
             element = state[i] and state[i].body or nil, -- hud outlines the selected entry's object in the world

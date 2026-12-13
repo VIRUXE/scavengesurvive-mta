@@ -5,13 +5,13 @@ local lastReport = 0
 local BLASTS = { [16] = true, [19] = true, [35] = true, [36] = true, [39] = true, [51] = true }
 -- lang:begin
 local PARTS = {
-    [3] = "torso",
-    [4] = "groin",
-    [5] = "left arm",
-    [6] = "right arm",
-    [7] = "left leg",
-    [8] = "right leg",
-    [9] = "head",
+    [3] = "weapons.part.torso",
+    [4] = "weapons.part.groin",
+    [5] = "weapons.part.leftArm",
+    [6] = "weapons.part.rightArm",
+    [7] = "weapons.part.leftLeg",
+    [8] = "weapons.part.rightLeg",
+    [9] = "weapons.part.head",
 }
 -- lang:end
 
@@ -51,10 +51,10 @@ addEventHandler("onClientPlayerDamage", root, function(attacker, weapon, bodypar
 end)
 
 addEventHandler("woundInflicted", root, function(bleedAdd, hpLoss, bodypart)
-    local part = PARTS[bodypart] and lang.text(PARTS[bodypart]) or lang.text("body")
-    local text = lang.format("Wounded: %s  -%d hp", part, math.floor(hpLoss + 0.5))
+    local part = PARTS[bodypart] and lang.text(PARTS[bodypart]) or lang.text("weapons.part.body")
+    local text = lang.format("weapons.damage.wounded", part, math.floor(hpLoss + 0.5))
     if bleedAdd > 0 then
-        text = text .. "  " .. lang.text("(bleeding)")
+        text = text .. "  " .. lang.text("weapons.damage.bleeding")
     end
     exports.ui:toast(text, 220, 60, 60)
 end)

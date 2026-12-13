@@ -9,39 +9,39 @@ local ICON_PATH = "images/voice.png"
 -- The channel names by chat mode (chat.MODE: 0 local, 1 global, 2 radio, 3 admin), as the stamp writes them.
 -- lang:begin
 local MODE_NAMES = {
-    [0] = "Local",
-    [1] = "Global",
-    [2] = "Radio",
-    [3] = "Staff",
+    [0] = "hud.voice.channelLocal",
+    [1] = "hud.voice.channelGlobal",
+    [2] = "common.mode.radio",
+    [3] = "common.mode.staff",
 }
 -- lang:end
 
-local function identity(s)
-    return s
+local function english(key)
+    return exports.data:t("en", key)
 end
 
 -- The transmitting stamp's text while the local player talks. listeners: how many hear them (the server's count),
 -- nil until it arrives; 0 says nobody does. The frequency is the radio readout's (radio resource), so radio mode
--- shows only "Radio" here. tr: the client's lang.text (identity elsewhere). Returns the text and whether nobody
+-- shows only "Radio" here. tr: the client's lang.text (English elsewhere). Returns the text and whether nobody
 -- hears.
 local function indicatorTitle(mode, listeners, tr)
-    tr = tr or identity
+    tr = tr or english
     local channel = tr(MODE_NAMES[mode] or MODE_NAMES[0])
     if listeners == 0 then
-        return string.format(tr("Nobody hears you [%s]"), channel), true
+        return string.format(tr("hud.voice.nobodyHears"), channel), true
     elseif listeners == 1 then
-        return string.format(tr("Talking [%s] - 1 hears you"), channel), false
+        return string.format(tr("hud.voice.talkingOneListener"), channel), false
     elseif listeners then
-        return string.format(tr("Talking [%s] - %d hear you"), channel, listeners), false
+        return string.format(tr("hud.voice.talkingListeners"), channel, listeners), false
     end
-    return string.format(tr("Talking [%s]"), channel), false
+    return string.format(tr("hud.voice.talking"), channel), false
 end
 
 -- A talking player's name in the list: the local player's own is marked
 local function formatName(name, isLocal, tr)
-    tr = tr or identity
+    tr = tr or english
     if isLocal then
-        return string.format(tr("%s (You)"), name or "Player")
+        return string.format(tr("hud.voice.nameYou"), name or "Player")
     end
     return name or "Player"
 end
