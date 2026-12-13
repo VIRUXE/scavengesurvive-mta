@@ -1,5 +1,5 @@
 -- luacheck: read globals setWorldProperty resetWorldProperty getTime engineRemoveShaderFromWorldTexture getCameraMatrix
--- luacheck: globals setFoliageSolid
+-- luacheck: globals setFoliageSolid replaceWorldTexture restoreWorldTexture
 -- The grid is dead: no street lamp, traffic light or neon glows, no lamp throws light on the ground, and no window is
 -- lit. Only what a player carries or burns lights the night (headlights, flashlights, fires, a Flood Light). Staff
 -- on duty (staff.duty element data) see the city lit, and any staff can switch it back on for themselves with
@@ -193,6 +193,7 @@ local lights = {} -- id -> { x, y, z, dx, dy, dz, radius, r, g, b, interior, dim
 local lightsDirty = true
 local MAX_ROOMS = 2 -- client/blackout.fx's Room0 .. Room1
 local rooms = {} -- id -> { x1, y1, z1, x2, y2, z2, r, g, b, fill, interior, dimension }
+local replacements = {} -- texture name -> the REPLACE variant drawing another resource's texture there
 
 local function setLightingValue(name, ...)
     dxSetShaderValue(shader, name, ...)
@@ -432,6 +433,57 @@ function setFoliageSolid(state)
         else
             engineRemoveShaderFromWorldTexture(foliage, name)
         end
+    end
+    return true
+end
+
+-- export: draw the world texture `name` with `texture` (a texture element of the caller's) instead of the game's
+-- own, lit as every other world texture is (client/blackout.fx REPLACE): for another resource's replacement of a
+-- texture this shader covers, which a shader of its own would take off the blackout. Undone by restoreWorldTexture,
+-- or by the texture element going away. False when the shader is not running here.
+function replaceWorldTexture(name, texture)
+    if type(name) ~= "string" or not isElement(texture) or getElementType(texture) ~= "texture" then
+        return false
+    end
+    restoreWorldTexture(name)
+    if not shader then
+        return false
+    end
+    local variant = dxCreateShader("client/blackout.fx", { REPLACE = "1" }, -9, 0, false, "world,object")
+    if not variant then
+        return false
+    end
+    dxSetShaderValue(variant, "Replacement", texture)
+    engineApplyShaderToWorldTexture(variant, name)
+    replacements[name] = { variant = variant, texture = texture }
+    terrainShaders[#terrainShaders + 1] = variant
+    addEventHandler("onClientElementDestroy", texture, function()
+        if replacements[name] and replacements[name].texture == source then
+            restoreWorldTexture(name)
+        end
+    end, false)
+    updateCap()
+    updateVision(getElementData(localPlayer, "items.vision"))
+    updateRooms()
+    lightsDirty = true
+    return true
+end
+
+-- export: the world texture `name` is the game's own again
+function restoreWorldTexture(name)
+    local r = replacements[name]
+    if not r then
+        return true
+    end
+    replacements[name] = nil
+    for i, variant in ipairs(terrainShaders) do
+        if variant == r.variant then
+            table.remove(terrainShaders, i)
+            break
+        end
+    end
+    if isElement(r.variant) then
+        destroyElement(r.variant)
     end
     return true
 end
