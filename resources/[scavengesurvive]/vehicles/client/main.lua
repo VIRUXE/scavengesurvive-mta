@@ -550,6 +550,30 @@ addEventHandler("onClientPreRender", root, function()
     brakeForced = want
 end)
 
+-- GTA's boat handling applies reverse thrust from brake_reverse whatever the engine state, so a boat switched off
+-- could still be driven backwards. The driver's reverse control is disabled while their boat's engine is off, and
+-- only that disable is undone afterwards (other resources toggle controls too).
+local reverseBlocked = false
+local function releaseReverse()
+    if reverseBlocked then
+        reverseBlocked = false
+        toggleControl("brake_reverse", true)
+    end
+end
+addEventHandler("onClientPreRender", root, function()
+    local v = drivenVehicle()
+    local want = v ~= nil and getVehicleType(v) == "Boat" and not getVehicleEngineState(v)
+    if want then
+        if not reverseBlocked and isControlEnabled("brake_reverse") then
+            reverseBlocked = true
+            toggleControl("brake_reverse", false)
+        end
+    else
+        releaseReverse()
+    end
+end)
+addEventHandler("onClientResourceStop", resourceRoot, releaseReverse)
+
 -- Duty vehicle-spawn overlay: the spawn points the server pushes to developer-level staff on duty
 -- (server/overlay.lua). A beam per point in 250 m coloured by state, a label within 60 m. /vehiclespots toggles it.
 local vSpots, vShown, vHinted = {}, true, false
