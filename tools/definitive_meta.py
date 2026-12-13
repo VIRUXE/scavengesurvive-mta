@@ -5,7 +5,7 @@
 `resources/[scavengesurvive]/definitive` holds everything this server takes from GTA San Andreas
 Definitive Edition, in one resource. definitive-mta (github.com/VIRUXE/definitive-mta) generates the
 data-file part and its meta.xml; the parts written for this server live in subfolders next to it
-(`visuals/`, `textures/`, `models/`). Run this after every regeneration: it lists every file of those subfolders in meta.xml
+(`visuals/`). Run this after every regeneration: it lists every file of those subfolders in meta.xml
 between two marker comments, replacing what an earlier run put there, and leaves the generated lines
 alone.
 """
@@ -23,45 +23,24 @@ END = "    <!-- server parts: end -->\n"
 INCLUDES = ["lib", "world"]
 
 # Each part's files: scripts are loaded by MTA in this order; everything else under the part is a
-# <file> its own scripts load (shared/logic modules, client modules, shaders). "exports" lists the
-# functions a part's scripts export, as (name, side).
+# <file> its own scripts load (shared/logic modules, client modules, shaders).
 PARTS = {
     "visuals": {
         "scripts": [("visuals/shared/events.lua", "shared"), ("visuals/client/main.lua", "client")],
     },
-    # textures/ and models/ are generated on the build machine (definitive-work). Their Lua and the
-    # models manifest are committed; their files/ (converted Rockstar textures and models) never are,
-    # see the resource's .gitignore. Without files/ the scripts log and carry on, and this tool lists
-    # files/ only where it exists, so the meta.xml in git never names them; on the server that has
-    # them, run this after copying them in and leave the resulting meta.xml lines uncommitted.
-    "textures": {"scripts": [("textures/client/main.lua", "client")]},
-    "models": {
-        "scripts": [("models/client/main.lua", "client")],
-        "exports": [("getDefinitiveModel", "client"), ("getDefinitiveSkins", "client")],
-    },
 }
-
-# The oldest MTA client the textures/ and models/ parts run on (engineLoadIMG and its image functions).
-IMAGE_CLIENT = "1.6.0-9.21695"
-
-# Files read only by tools on the server side, never sent to clients.
-SERVER_ONLY = {"models/manifest.json"}
 
 
 def block() -> str:
     lines = [f'    <include resource="{name}" />\n' for name in INCLUDES]
     for part, spec in PARTS.items():
-        if not (RESOURCE / part).is_dir():
-            continue
         scripts = dict(spec["scripts"])
         for path, kind in spec["scripts"]:
             lines.append(f'    <script src="{path}" type="{kind}" />\n')
         for f in sorted((RESOURCE / part).rglob("*")):
             rel = f.relative_to(RESOURCE).as_posix()
-            if f.is_file() and rel not in scripts and rel not in SERVER_ONLY:
+            if f.is_file() and rel not in scripts:
                 lines.append(f'    <file src="{rel}" />\n')
-        for name, side in spec.get("exports", []):
-            lines.append(f'    <export function="{name}" type="{side}" />\n')
     return BEGIN + "".join(lines) + END
 
 
@@ -72,9 +51,6 @@ def main() -> None:
     if "</meta>" not in text:
         raise SystemExit(f"{meta}: no </meta>")
     text = text.replace("</meta>", block() + "</meta>", 1)
-    if any((RESOURCE / part / "files").is_dir() for part in ("textures", "models")):
-        # Those parts load IMG archives, so clients older than IMAGE_CLIENT are asked to update.
-        text = re.sub(r'(<min_mta_version\b[^>]*\bclient=")[^"]*(")', rf"\g<1>{IMAGE_CLIENT}\g<2>", text, count=1)
     meta.write_text(text, encoding="utf-8")
     print(f"wrote {meta.relative_to(ROOT)}")
 

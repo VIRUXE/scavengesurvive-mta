@@ -39,9 +39,6 @@
 // edges of its leaves, but writes all of it into the depth buffer. Whatever is drawn later against that depth then
 // leaves a hole of sky in the tree's shape. This variant takes the alpha from the texture alone and cuts the leaves
 // out hard instead of blending them: a tree is there or it is not.
-//
-// REPLACE (another resource's texture drawn instead of the game's, replaceWorldTexture in client/blackout.lua, e.g.
-// definitive's Definitive Edition particle textures): samples Replacement where the others sample the game's own.
 texture gTexture0 < string textureState = "0,Texture"; >;
 float4x4 gViewInverse : VIEWINVERSE;
 float Cap = 1;
@@ -79,18 +76,10 @@ static const float NIGHT_SEEN = 0.45; // the darkest a surface shows through nig
 static const float NIGHT_SHADE = 0.75; // how much of its own shading adds to that
 static const float3 COLD = float3(0.0, 0.05, 0.4); // a cold surface through thermal vision, before its shading
 
-#ifdef REPLACE
-texture Replacement;
-sampler Sampler0 = sampler_state
-{
-    Texture = (Replacement);
-};
-#else
 sampler Sampler0 = sampler_state
 {
     Texture = (gTexture0);
 };
-#endif
 
 #ifdef WRECK_PAINT
 texture PaintMask;
@@ -256,9 +245,6 @@ technique fallback
 {
     pass P0
     {
-#ifdef REPLACE
-        Texture[0] = (Replacement);
-#endif
 #ifdef FOLIAGE
         AlphaOp[0] = SelectArg1;
         AlphaArg1[0] = Texture;
