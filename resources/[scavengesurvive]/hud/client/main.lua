@@ -24,8 +24,10 @@ end
 -- it only when it changed; a skill gained and a new zone go as events the page times itself. Nothing of the HUD shows
 -- until the page is ready, and there is no dx fallback (lib kicks a client whose browser never starts). GTA's stock
 -- components are all hidden but the crosshair.
--- Still dx, because they are per frame or in the world: the low-health darkness, the driver's dashboard
--- (client/dashboard.lua), the outlines of what F or E would work on, and the voice icons above talking players.
+-- The driver's dashboard is a second passive page of this resource (web/src/dash, built into dash/), driven by
+-- client/dashboard.lua from the render handler below.
+-- Still dx, because they are per frame or in the world: the low-health darkness, the outlines of what F or E would
+-- work on, and the voice icons above talking players.
 local function loadFile(path, chunkName)
     local f = fileOpen(path, true)
     local src = fileRead(f, fileGetSize(f))
@@ -56,7 +58,7 @@ local bars = loadFile("shared/logic/bars.lua", "=hud/bars.lua")
 local voiceLogic = loadFile("shared/logic/voice.lua", "=hud/voice.lua")
 local dashboardLogic = loadFile("shared/logic/dashboard.lua", "=hud/dashboardlogic.lua")
 local sw, sh = guiGetScreenSize()
--- the canvas the dashboard, the voice icons and keys.lua's engine bay menu draw on
+-- the canvas the voice icons and keys.lua's engine bay menu draw on (the dashboard's page is placed on it too)
 local ctx = { canvas = canvas, c = canvas.new(sw, sh) }
 ctx.draw = loadFile(":ui/client/draw.lua", "=ui/draw.lua")(ctx)
 local draw, c = ctx.draw, ctx.c
@@ -148,9 +150,7 @@ local voiceClient = loadFile("client/voice.lua", "=hud/voice.lua")({
 })
 local dashboard = loadFile("client/dashboard.lua", "=hud/dashboard.lua")({
     canvas = canvas,
-    c = c,
     logic = dashboardLogic,
-    load = loadFile,
 })
 
 -- lang:begin
@@ -1323,15 +1323,34 @@ end)
 
 -- drawing ----------------------------------------------------------------------------------------------------------
 
--- What stays dx: the low-health darkness, the outlines of what the last tick's key actions would work on, the
--- driver's dashboard and the voice icons above talking players. Staff spectating get only the voice icons (the rest
--- is their own, not the spectated player's). None of it waits for the page: only the strip and the stock components
--- follow it (applyVisibility), so a slow or dead page never costs the driver the dashboard.
+-- the vehicle the local player drives while its dashboard is due, and its data vehicle type: spawned, alive, the HUD
+-- not put away, not spectating; nil otherwise (client/dashboard.lua then hides its page)
+local function dashboardVehicle()
+    if not state.spawned or state.dead or state.hidden or page.spectating then
+        return nil
+    end
+    local vehicle = getPedOccupiedVehicle(localPlayer)
+    if not vehicle or getVehicleOccupant(vehicle, 0) ~= localPlayer then
+        return nil
+    end
+    local vt = vehicleType(getElementData(vehicle, "vehicles.type"))
+    if not vt then
+        return nil
+    end
+    return vehicle, vt
+end
+
+-- What stays dx: the low-health darkness, the outlines of what the last tick's key actions would work on and the
+-- voice icons above talking players. Staff spectating get only the voice icons (the rest is their own, not the
+-- spectated player's). The driver's dashboard is its own page (client/dashboard.lua), stepped here every frame and
+-- shown under the same conditions; it does not wait for the HUD strip's page, so a slow or dead strip never costs
+-- the driver the dashboard.
 addEventHandler("onClientRender", root, function()
     if not state.spawned or state.dead or state.hidden then
         return
     end
     if page.spectating then
+    dashboard.update(dashboardVehicle())
         voiceClient.render()
         return
     end
@@ -1342,13 +1361,6 @@ addEventHandler("onClientRender", root, function()
     for _, element in ipairs(outlined) do
         if isElement(element) then
             outline.draw(element)
-        end
-    end
-    local vehicle = getPedOccupiedVehicle(localPlayer)
-    if vehicle and getVehicleOccupant(vehicle, 0) == localPlayer then
-        local vt = vehicleType(getElementData(vehicle, "vehicles.type"))
-        if vt and dashboard.top(vt) then -- nil: this vehicle has no dashboard (a bicycle, a trailer)
-            dashboard.draw(vehicle, vt)
         end
     end
     voiceClient.render()
@@ -1461,3 +1473,4 @@ keysCtx.canvas = canvas
 keysCtx.c = c
 keysCtx.draw = draw
 loadFile("client/keys.lua", "=hud/keys.lua")(keysCtx)
+    dashboard.start() -- the dashboard's own page, beside the strip

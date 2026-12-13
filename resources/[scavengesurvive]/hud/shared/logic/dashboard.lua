@@ -55,7 +55,7 @@ function M.kmh(vx, vy, vz)
     return math.sqrt((vx or 0) ^ 2 + (vy or 0) ^ 2 + (vz or 0) ^ 2) * 180
 end
 
--- Which dashboard a vehicle type's driver sees (hud/client/dashboards/<name>.lua), nil for none: a vehicle with no
+-- Which dashboard a vehicle type's driver sees (a design of the web/src/dash page), nil for none: a vehicle with no
 -- engine or no tank (a bicycle, a trailer) has no instruments. A type names its own with `dash` (a sports car:
 -- dash = "sports"; likewise "classic", "offroad", "truck", "plant", "tank", "scooter", "quad", "hovercraft" and
 -- "jet"), else its category decides: an ordinary car, van or pickup has the standard cluster.

@@ -4,8 +4,8 @@ The interface is being rebuilt as web pages drawn by MTA's built-in browser (CEF
 and windows screen by screen. The inventory is the first screen. This page is the reference for how it is built, how to
 change it and how to add the next screen.
 
-Status (2026-12-12): the inventory, the chat, the HUD strip and the notes band are written and checked in a desktop
-browser. None of them has run in game yet; the list of what still needs checking there is at the end.
+Status (2026-12-13): the inventory, the chat, the HUD strip, the notes band and the driver's dashboard are written and
+checked in a desktop browser. None of them has run in game yet; the list of what still needs checking there is at the end.
 
 ## The look: a scavenger's flat lay
 
@@ -37,10 +37,14 @@ plain click on the empty bench (on no surface, slip, item, menu or card) puts it
 | `web/src/bridge/host.ts`, `mock.ts` | The page's end of the bridge; a stand-in game for the desktop preview. |
 | `web/src/inventory/` | The inventory screen (`Inventory.svelte`) and its 3D scene (`scene.ts`). |
 | `web/src/hud/`, `web/src/notes/` | The HUD strip (`Hud.svelte`, the held item's one-frame renderer `held.ts`) and the notes band (`Notes.svelte`), each with its `game.ts`, root, mock and preview page (`web/hud.html`, `web/notes.html`). |
+| `web/src/dash/`, `web/dash.html` | The driver's dashboard page: `DashRoot.svelte`, `renderer.ts` (the cached layers), `kit/` (the canvas kit), `designs/<name>.ts` (one per class of vehicle), `palette.ts`, `types.ts` (the contract), and the desktop preview (`web/dash.html`, `preview.ts`, `Preview.svelte`, `mockdash.ts`). |
+| `web/scripts/pages.mjs` | The table of every page the game build makes: entry, resource, folder and `meta.xml` markers. |
 | `web/src/design/` | Parts shared by screens: `MeterSlip`, `Stamp`, `TitleSlip`, `PaperTag` (`.svelte`), `motion.ts`, and `tokens.css`. |
 | `web/src/assets/` | Pictures built into the page: the body chart, surface tiles, `ground/<kind>.webp`. |
 | `resources/[scavengesurvive]/items/web/` | The built page (`index.html`, `app.js`, `app.css`) and `models/` (one GLB per item model + `index.json`). Generated, committed, listed in `items/meta.xml` between the `web:begin` / `web:end` markers. |
 | `resources/[scavengesurvive]/hud/web/`, `ui/web/` | The built HUD strip and notes band, as `items/web/` (generated, committed, `web:begin` / `web:end` in each `meta.xml`). No models: the HUD reads the items resource's. |
+| `hud/dash/` | The built dashboard page (`index.html`, `app.js`, `app.css`), a second page of the `hud` resource, listed in `hud/meta.xml` between `dash:begin` / `dash:end`. Generated, committed. |
+| `hud/client/dashboard.lua` | The dashboard's controller: steps the vehicle's state every frame, sends the view, reads the layout report. |
 | `hud/client/main.lua` | The HUD's controller: builds the view every 200 ms, sends it on change, reports `getHudRect`. |
 | `hud/shared/logic/bars.lua`, `watch.lua`, `voice.lua` | Pure: meter tones and thresholds, the clock and combat flag, the voice names and stamp text. |
 | `ui/client/webnotes.lua` | The notes band's controller, behind `ui`'s unchanged exports. |
@@ -64,8 +68,12 @@ cd web
 npm install
 npm run dev          # desktop preview with the stand-in game, http://localhost:5174
 npm run check        # svelte-check (static checking, like luacheck)
-npm run build:game   # builds into items/web/ and rewrites the <file> lines in items/meta.xml
+npm run build:game   # builds every page of scripts/pages.mjs into its resource's folder and rewrites its <file> lines
+                     # in that resource's meta.xml (items/web/, chat/web/, hud/web/, hud/dash/, ui/web/);
+                     # node scripts/build-game.mjs dash builds only the dashboard
 ```
+
+The dashboard's preview is a page of its own: `/dash.html` on the same dev server (see "Dashboard").
 
 The preview's surfaces can be picked in the address bar: `?ground=sand&bag=leather&side=plywood`. `#art` opens the
 first art prototype (kept for reference). The stand-in game also plays what Lua draws (the world behind, the dim, the
@@ -73,7 +81,7 @@ layer's fade): `I` opens and closes the inventory as the game's inventory key do
 knock-out does, Escape is the page's own; `window.mockGame` (`open`, `close`, `knockOut`, `isOpen`) does the same from a
 script, and in the preview `window.scene.frames` counts the 3D frames drawn, to check nothing is drawn while idle.
 
-Commit `web/` and the rebuilt `items/web/` together: production has no Node and serves what is committed.
+Commit `web/` and the rebuilt page folders (`items/web/`, `hud/dash/`, ...) together: production has no Node and serves what is committed.
 
 Rules the page follows, all of them forced by how MTA embeds the browser:
 
@@ -296,11 +304,17 @@ as large as its rect). `getHudRect(part)` adds the strip's own `x, y` and return
 without a part it returns the strip itself, and `false` while the HUD is not showing or the page has not said where the
 part is. The tutorial's pointer boxes use it in place of the old watch and key list coordinates.
 
-**What stays dx, and why.** Everything per frame or in world space: the low-health darkness rectangle, the driver's
-dashboard (`hud/client/dashboard.lua`), the overhead voice icons, the outlines (`outline.draw`) of what the key actions
-would work on, GTA's crosshair (the one stock component left on), and the on-foot radio face. A web page repaints the
-whole texture on every change, which is the wrong cost for something that changes every frame, and a page cannot
-draw into the world. `onClientRender` in `hud/client/main.lua` keeps only those.
+**What stays dx, and why.** Everything per frame or in world space: the low-health darkness rectangle, the overhead
+voice icons, the outlines (`outline.draw`) of what the key actions would work on, GTA's crosshair (the one stock
+component left on), and the on-foot radio face. A web page repaints the whole texture on every change, which is the
+wrong cost for something that changes every frame, and a page cannot draw into the world. `onClientRender` in
+`hud/client/main.lua` keeps only those and steps the dashboard.
+
+The driver's dashboard used to be on that list and is not any more. It changes every frame while the car moves, so the
+cost of a repaint is still there; it is accepted because the dashboard has a small browser of its own (a strip along the
+bottom centre, not the whole screen), draws one canvas from cached layers, and repaints only when the view or a
+smoothed needle changed, so a parked vehicle costs nothing. It has not been measured in game: see "Not yet verified in
+game". See "Dashboard" below.
 
 **The held item's model.** `held.ts` renders one WebGL frame when the held item changes and none otherwise (the canvas
 is then just a picture). The GLBs are not shipped a second time: the page reads them from the items resource at
@@ -333,6 +347,64 @@ text and every translation of it (`KICK_TEXT`) must stay at or under 64 bytes; a
 screen height (`ui/client/webnotes.lua`, built from `web/src/notes` into `ui/web/`). It shows the action text, the help
 tip and the progress strip. Lua keeps what is on show and sends it as events; the page times each note by its `ms` and Lua
 does not send a hide when a timed one runs out. A new note of a kind replaces the one showing. `webnotes.lua` sends them
+## Dashboard
+
+`hud` owns a second passive page, the driver's dashboard, built from `web/src/dash/` into `hud/dash/` (`node
+scripts/build-game.mjs dash`, or `npm run build:game`, which builds every page; its files are listed in `hud/meta.xml`
+between `dash:begin` / `dash:end`; `web/scripts/pages.mjs` is the table of pages). `hud/client/dashboard.lua` creates its
+browser at resource start (`webview.create({ page = "dash/index.html", passive = true, rect = rect, ... })`) beside the
+HUD strip's, and never destroys it.
+
+**The rect.** A strip at the bottom centre: from 30 canvas units left of where the on-foot radio readout keeps its left
+corner (87 units from the left edge) to 149 from the right edge (6 right of where the armed panels stop short of the HUD
+strip), a wider screen adding its extra half width to both sides, and from `Y_TOP` (384 on the 640 x 480 canvas, a little
+above the tallest design) down to the bottom of the screen. The page keeps the HUD's 640 x 480 canvas, so a design's
+numbers are canvas units; the view carries `px`, `half`, `x0` and `y0` to place them.
+
+**The view and the 33 ms send.** The contract is `web/src/dash/types.ts` (read its header). Each frame, from `hud`'s
+`onClientRender`, `update(vehicle, vt)` steps the state of the vehicle driven; at most every `SEND_MS` (33 ms) it builds
+the whole `DashView` (design, power and backlight, eased needles, lamps, ignition, radio set, flight and marine
+readings), encodes it with `toJSON` and sends it with `web.open("dash", view)` the first time (once the page is
+available) and `web.update` after, only when the JSON differs from the last one. Values are rounded in Lua so that a
+parked vehicle sends nothing. A new vehicle or design is sent at once. The layer is shown and hidden by Lua
+(`web.show`, 90 ms in and 110 ms out) while a driver of a vehicle with a dashboard is spawned, alive, not hidden and not
+spectating.
+
+**What Lua decides.** Every rule stays in Lua (`hud/shared/logic/dashboard.lua` and `dashboard.lua`): which design
+(`logic.design`), whether the panel is powered and the backlight's strength, which lamp is lit and when it flashes,
+the crank and stall performances and their sounds, the rev needle, the key's angle, the swing of a hotwired column's
+wires, the weapon's heat. The page draws what it is told and only smooths the needles, the key angle, the horizon, the
+heading and the wires between two views; lamps, booleans and the backlight apply at once, so a flicker flickers.
+
+**The layers.** `renderer.ts` draws one canvas, and only when something changed (a new view, or a smoothed channel still
+moving; the animation loop stops when the picture settles). The still parts are drawn once into cached layers
+(`kit/stage.ts`): the unlit object, the lit print at the backlight's strength (laid over the object at an alpha equal to
+the glow, with its bloom baked in), the live needles and lamps, and the glass on top. A frame is the object, the lit
+print, the live parts and the glass. The layers are drawn again when the size, the design, the speedometer's scale, the
+weapon or the radio kind change.
+
+**The layout report.** The page sends `layout { design, top, radio }` when the design showing or the size changes: the
+design it was asked for, the canvas y of its top edge, and the radio face's box in page pixels (absent when the design
+has no face). Lua drops a report for a design it no longer shows. `exports.hud:bottomSafeY()` returns that `top` while a
+dashboard shows (a default of 392 until the page has reported, 480 when none shows), and `radioFaceShown()` is true while
+the face's box is known; a click on the box (cursor up, and no list or dialog open) opens the vehicle's radio panel.
+
+**Adding or changing a design.** A design is `web/src/dash/designs/<name>.ts` on the canvas kit (`web/src/dash/kit/`;
+the guide, with every part of the kit, the passes and the materials, is the header of `kit/index.ts`). Name it in
+`DesignName` (`types.ts`), register it in `designs/index.ts` and make sure the name is in `DESIGNS` in `dashboard.lua`.
+Anything that reads a moving value goes inside `L.live`; colours come from `palette.ts` by name; a new photographed
+part goes into `web/src/assets/dash/` (WebP, originals in `textures/ui/dash/`, briefs in [ui-style.md](ui-style.md)).
+A design that is not on the page yet shows the standard cluster in its place, so a vehicle always has a dashboard (all
+fifteen designs Lua knows are on the page). Build, then commit `web/` with `hud/dash/`.
+
+**The preview and a headless screenshot.** `npm run dev` and open `/dash.html`: the page placed as the game places it,
+with controls for the vehicle's state and a stand-in for Lua (`mockdash.ts` builds the views the way `dashboard.lua`
+does). Every control can be set from the URL, so a headless screenshot is deterministic, for example
+`/dash.html?design=sports&speed=140&rpm=0.7&fuel=0.5&glow=1&powered=1&engine=1&lights=1&screen=1920x1080&bare`
+(`bare` hides the control panel, `screen=WxH` sets the screen size, `world=backdrop` uses a photo backdrop; the full list
+of parameters is in the header of `preview.ts`). `window.mockDash` (`set`, `crank`, `stall`, `layout`, `frames`) does
+the same from a script, and `?page` is the page itself.
+
 again when the page becomes available after they were asked for, and `tipIsShown` is answered from the same times.
 
 The exports keep their names and arguments (`toast`, `actionTextShow` / `Hide`, `tipShow` / `Hide`, `tipIsShown`,
@@ -346,7 +418,7 @@ The exports keep their names and arguments (`toast`, `actionTextShow` / `Hide`, 
 - **The help tip** is a larger note with a footer line in soft ink. **The progress strip** runs its pencil shading for the
   known duration as one CSS transition (the band is small, so the repaints while it runs are cheap); `progressCancel` takes
   it away, and a label is shown when the caller gives one.
-- **Lift.** The driver's dashboard is dx and tall, so the band is raised by `lift` rem (0.1 rem steps, at most 8) read from
+- **Lift.** The driver's dashboard (a page now, see "Dashboard") is tall, so the band is raised by `lift` rem (0.1 rem steps, at most 8) read from
   `exports.hud:bottomSafeY()` (a 640 x 480 canvas value; 480 while hud is not running) and sent with `update` when it
   changes. Checked every 250 ms.
 - **One-line hints of other resources** now go through the action text: goggles "Battery N%" (`items/client/goggles.lua`),
@@ -365,7 +437,7 @@ cancel Escape once); that the surface material ids from `processLineOfSight` fol
 tutorial's steps with the web inventory; walking with it open (that the camera turns the way the cursor goes,
 `CAMERA_RIGHT`, and that a click never fires or punches).
 
-The HUD strip and the notes band have not run in game at all. The specific risks:
+The HUD strip, the notes band and the dashboard have not run in game at all. The specific risks:
 
 - **The cross-resource model fetch.** Whether MTA's browser lets the HUD page read `http://mta/items/web/models/index.json`
   and the GLBs of another resource (and whether those files are downloaded to the client before the HUD asks). If it
@@ -386,5 +458,21 @@ The HUD strip and the notes band have not run in game at all. The specific risks
   left out); the tones' thresholds read against the real drain rates; the area slip on every zone border.
 
 ## Chat
+- **The dashboard's repaint cost.** Every repaint of a passive browser copies its whole texture; the strip is
+  large at 4K, and while driving the needles move on most frames (a repaint at the frame rate). The cached layers keep the
+  page's own work small, but the upload is not, and nothing has been measured at 1080p or 4K at driving frame rates.
+- **The `add` blend of a dark object.** A dashboard is a dark photographed object drawn over the world by a browser
+  texture, and the layer is faded with `web.show`; whether the blend and the fade leave its black bezels and housings
+  looking solid over a bright sky and a dark night has not been seen.
+- **The first view after getting in.** The page opens on the first view once it is ready; whether the layer shows
+  before the first draw (a blank strip, or the last vehicle's picture), and that the needles start at rest on a new
+  vehicle (`vehicle` serial).
+- **`bottomSafeY` against each design.** The notes band, the skill notice and the goggle battery line stay above the
+  top the page reports; each design's reported `top` against the real top edge, and `DEFAULT_TOP` (392) in the
+  meantime, are unchecked.
+- **The radio face click.** The click is matched against the box the page reports (page pixels) and the browser's place
+  on the screen; whether it lands on the face at every resolution and that a click on the cluster elsewhere does nothing.
+- **Hud restarting while driving.** `rr hud` while a player drives: whether both browsers come back, the dashboard
+  opens again on the first view, and `bottomSafeY` is right again.
 
 `chat/client/webchat.lua` creates a passive corner webview. Keep native chat available until the page reports ready. Only take keyboard focus while composing. The input event supplies online account names for parameter and @ completion. In global chat, the page sends a debounced `members` action with the prefix after `@`. Only a matching `members` reply can populate Discord rows. Selecting one inserts `@discord:username` so a matching game account stays distinct. Build `web/src/chat` with `npm run build:game` from `web/` and ship `chat/web/` with the resource.

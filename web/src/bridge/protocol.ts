@@ -8,6 +8,7 @@
 // request worked: the next "open"/"update" of the screen (or a "refuse") is the answer.
 
 import type { ChatView, Line } from "../chat/types";
+import type { DashLayout, DashView } from "../dash/types";
 import type { HudAreaEvent, HudSkillEvent, HudView } from "../hud/types";
 import type { NotesProgressEvent, NotesTextEvent, NotesTipEvent, NotesView } from "../notes/types";
 
@@ -25,6 +26,9 @@ export type ToPage =
   | { t: "open" | "update"; screen: "hud"; data: HudView }
   | { t: "event"; screen: "hud"; name: "skill"; data: HudSkillEvent } // a skill was gained: "+<name>" for 5 s
   | { t: "event"; screen: "hud"; name: "area"; data: HudAreaEvent } // a new zone was entered: its name for a few seconds
+  // the driver's dashboard (the hud resource's second page, web/src/dash): passive, opened while the player drives a
+  // vehicle with a dashboard; "update" carries the whole view again, at most every 33 ms and only when it changed
+  | { t: "open" | "update"; screen: "dash"; data: DashView }
   // the notes band (the ui resource's page): passive, opened once and never closed; "update" only when unit or texts
   // change. What it shows comes as events, each timed by the page from its ms (0 = until the matching "...Hidden").
   // The empty events carry {} (which Lua may send as []). The page sends no action.
@@ -52,6 +56,9 @@ export type FromPage =
   // the HUD strip says where its parts lie, so the tutorial can point at them: sent after the first render and whenever one
   // of them moves or changes size (at most once a frame, only when a number changed). A part not on screen is left out.
   | { t: "action"; screen: "hud"; action: "layout"; args: { held?: Rect; meters?: Rect; keys?: Rect } }
+  // the dashboard says the canvas y of its top edge and where its radio face lies (page pixels), whenever the design or
+  // the size changes (dash/types.ts)
+  | { t: "action"; screen: "dash"; action: "layout"; args: DashLayout }
   | { t: "ready"; agent: string; reducedMotion?: boolean } // the page loaded; agent = navigator.userAgent; reducedMotion: the player's system asks for less motion
   | { t: "action"; screen: "inventory"; action: "painted"; args: { revision: number } }
   | { t: "action"; screen: "inventory"; action: "move"; args: { key: string; to: string } } // drag an item into a box (box id)

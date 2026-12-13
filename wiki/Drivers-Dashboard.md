@@ -4,6 +4,8 @@ While you drive a vehicle with an engine and a fuel tank, an instrument cluster 
 
 <!-- shot:shot-dashboard -->
 
+Each class of vehicle has the instrument cluster it would really have, worn and photographed straight on: vinyl, carbon, walnut, aluminium or painted metal housings, chrome or black bezels, scratched glass over the dials. The printing, the needles, the warning lamps and the digital readouts are drawn live on top of it. Only the look changed; the instruments, lamps and ignition work as described below.
+
 What is described below is the cluster of an ordinary car, van or pickup. Other kinds of vehicle have a dashboard of their own, listed under [Other vehicles](#other-vehicles); the ignition switch, the backlight, the bulb check and the way a start or a stall plays out are the same on all of them. A bicycle has none.
 
 ## The dials

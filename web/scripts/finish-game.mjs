@@ -1,12 +1,14 @@
-// After the game build of a resource's page (WEB_PAGE, default items): writes web/index.html and lists every file of
-// <resource>/web/ between the web:begin / web:end markers of its meta.xml
-// (MTA serves a browser only the files its meta names).
+// After the game build of a page (WEB_PAGE, default items; scripts/pages.mjs): writes index.html into its folder
+// (<resource>/web/ for most) and lists every file of that folder between the page's markers in the resource's meta.xml
+// (web:begin / web:end for most; MTA serves a browser only the files its meta names).
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { pageOf } from "./pages.mjs";
 
-const resource = fileURLToPath(new URL(`../../resources/[scavengesurvive]/${process.env.WEB_PAGE ?? "items"}`, import.meta.url));
-const app = join(resource, "web");
+const page = pageOf();
+const resource = fileURLToPath(new URL(`../../resources/[scavengesurvive]/${page.resource}`, import.meta.url));
+const app = join(resource, page.folder);
 
 writeFileSync(
   join(app, "index.html"),
@@ -31,10 +33,11 @@ let xml;
 try {
   xml = readFileSync(meta, "utf8");
 } catch {
-  console.log(`${files.length} files in web/; no meta.xml yet`);
+  console.log(`${files.length} files in ${page.folder}/; no meta.xml yet`);
   process.exit(0);
 }
-const filled = xml.replace(/(<!-- web:begin -->)[\s\S]*?(\n[ \t]*<!-- web:end -->)/, (_, a, b) => a + files.map((f) => `\n    <file src="${f}" />`).join("") + b);
-if (filled === xml && !xml.includes("web:begin")) throw new Error("meta.xml has no web:begin / app:end markers");
+const markers = new RegExp(`(<!-- ${page.marker}:begin -->)[\\s\\S]*?(\\n[ \\t]*<!-- ${page.marker}:end -->)`);
+const filled = xml.replace(markers, (_, a, b) => a + files.map((f) => `\n    <file src="${f}" />`).join("") + b);
+if (filled === xml && !xml.includes(`${page.marker}:begin`)) throw new Error(`meta.xml has no ${page.marker}:begin / ${page.marker}:end markers`);
 writeFileSync(meta, filled);
-console.log(`${files.length} files of web/ listed in meta.xml`);
+console.log(`${files.length} files of ${page.folder}/ listed in meta.xml`);

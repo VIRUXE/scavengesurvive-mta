@@ -1,13 +1,13 @@
-// The build that ships in a resource (<resource>/web/): one classic script and one stylesheet (every file MTA serves is a
-// separate slow request and must be listed in meta.xml), for the oldest browser MTA 1.6 carries (Chromium 109). Each
-// resource that owns a page has an entry here; WEB_PAGE picks it (npm run build:game builds them all).
+// The build that ships in a resource (<resource>/web/, or another folder of it): one classic script and one stylesheet
+// (every file MTA serves is a separate slow request and must be listed in meta.xml), for the oldest browser MTA 1.6
+// carries (Chromium 109). Each page has an entry in scripts/pages.mjs; WEB_PAGE picks it (npm run build:game builds
+// them all).
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
+import { pageOf } from "./scripts/pages.mjs";
 
-const PAGES: Record<string, string> = { items: "src/game.ts", chat: "src/chat/game.ts", hud: "src/hud/game.ts", ui: "src/notes/game.ts" };
-const page = process.env.WEB_PAGE ?? "items";
-if (!PAGES[page]) throw new Error(`no web page for the resource "${page}"`);
+const page = pageOf();
 
 export default defineConfig({
   plugins: [svelte()],
@@ -15,9 +15,9 @@ export default defineConfig({
   publicDir: false,
   build: {
     target: "chrome109",
-    outDir: fileURLToPath(new URL(`../resources/[scavengesurvive]/${page}/web`, import.meta.url)),
+    outDir: fileURLToPath(new URL(`../resources/[scavengesurvive]/${page.resource}/${page.folder}`, import.meta.url)),
     emptyOutDir: false,
     cssCodeSplit: false,
-    lib: { entry: PAGES[page], formats: ["iife"], name: "webuiApp", fileName: () => "app.js", cssFileName: "app" },
+    lib: { entry: page.entry, formats: ["iife"], name: "webuiApp", fileName: () => "app.js", cssFileName: "app" },
   },
 });

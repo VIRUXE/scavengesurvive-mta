@@ -48,7 +48,7 @@ production and the dev box run 13.2.1 (RC) outside packages (`docs/runbooks/upgr
   `docs/ui-style.md` is the visual style every screen, picture and texture keeps to (read it before any design work; tokens
   in `web/src/design/tokens.css`), `docs/web-ui.md` is the technical reference ( the Lua/page contract in `web/src/bridge/protocol.ts`, the rules MTA's browser
   forces, surfaces, how to add a screen). Each resource ships its own page and creates its own browser through the `lib`
-  module `webview`; there is no shared interface resource. `npm run build:game` in `web/` writes `items/web/` and its
+  module `webview` (`hud` also ships the driver's dashboard page, `hud/dash/`, from `web/src/dash`); there is no shared interface resource. `npm run build:game` in `web/` writes `items/web/` and its
   `<file>` lines in `items/meta.xml` (never hand-edit either); `python -m tools.ui_models` exports the item models the page
   shows, `python -m tools.ui_ground_textures` the ground textures. Commit `web/` and the rebuilt `items/web/` together.
 - No tests: the project has none and none are ever to be created (user decision 2026-10-31).

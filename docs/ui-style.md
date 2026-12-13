@@ -30,6 +30,7 @@ element is wrong or not needed.
 | a list of choices | a paper note with the choices written on it |
 | details about a thing | a card held above the bench |
 | the game world | itself, visible and dimmed, never replaced by a backdrop |
+| the vehicle being driven | its real, worn instrument cluster, photographed straight on, bolted to the bottom of the screen |
 
 ## Rules
 
@@ -62,9 +63,17 @@ element is wrong or not needed.
 11. **Fits every screen.** Sizes in `rem`, the root size follows the screen height; check 1366x768, 1920x1080,
     2560x1440, 3440x1440 and 3840x2160. On an ultrawide the layout stays together in the middle.
 
+**The one exception is the driver's dashboard**, which is an object and not a screen of paper: it is the vehicle's own
+instrument cluster, so its colours are the object's (`web/src/dash/palette.ts`, not the tokens), its lamps and backlight
+are real light (the only place in the interface where light glows, against rule 7), and the legends printed on its dials
+are plain capitals as on a real dial, on the object and not on paper (against rules 3 and 4), and are not translated
+(against rule 10). Everything else about it keeps the rules: photographed, worn, no gradients as decoration, and still
+unless something changes.
+
 ## Tokens (`web/src/design/tokens.css`)
 
 Never write a colour, font or shadow literal in a screen; use a token, and add a token here first if one is missing.
+The one exception is the driver's dashboard, whose colours are the object's own (`web/src/dash/palette.ts`).
 
 | Token | Value | Use |
 | :--- | :--- | :--- |
@@ -143,6 +152,16 @@ another screen needs them.
 - **Target ring**: a place that can take the dragged thing gets a chalk inset ring, a place that cannot a red one.
 
 ## Motion
+- **The driver's dashboard** (`web/src/dash/`, the canvas kit in `kit/`, one design per class of vehicle in `designs/`):
+  the vehicle's own instrument cluster, worn, photographed straight on and bolted to the bottom of the screen. The
+  housings are photographed materials (vinyl, carbon, walnut, aluminium, olive steel, machinery yellow, gelcoat,
+  avionics grey, plastic), the bezels photographed chrome or black, with photographed dial faces, glass, hub caps, screws
+  and the ignition barrel (`web/src/assets/dash/`, originals in `textures/ui/dash/`). The print is drawn live in two
+  states, dull grey when the backlight is off and warm white at the backlight's strength when it is on; needles,
+  tell-tales and 7-segment LCDs are drawn live over it. The colours are the object's own and live in
+  `web/src/dash/palette.ts`, the one exception to "tokens only". Its lamps and backlight are real light, the one place
+  light glows. Instrument legends are print on the object, in plain capitals as real dials have them, and are not
+  translated. How it is built is in [web-ui.md](web-ui.md#dashboard).
 
 A screen is a set of things being put on the bench or taken off it, never a window sliding or popping. There is one
 moment of motion on open, a shorter one on close, and nothing in between but what answers the hand.
@@ -207,6 +226,23 @@ Before typing a brief into ChatGPT, check its message box is empty. Every genera
 ## Screens still to design, and how the idea carries
 
 These are directions, not decisions; settle each when it is built and record it above. (The HUD and its notes are
+**A keyed part** (a dashboard's bezel, dial face, hub cap, screw, ignition barrel):
+
+> Generate an image: a single *[the object: "chrome instrument bezel ring, worn, with a few scratches"]* seen perfectly
+> straight on, centred and filling the frame, completely flat to the camera with no perspective. *[Its wear and what
+> it is made of.]* Even soft light from above and slightly left, no cast shadow. Flat pure green background (#00ff00).
+> No text, no letters, no numbers, no markings, no logos.
+
+The green is keyed out to transparency. A dial face is blank: its print is drawn live.
+
+**A glass overlay** (the lens over a dial or a cluster):
+
+> Generate an image: the reflections, dust and fine scratches on a piece of instrument glass seen straight on, as
+> pale marks on pure black (#000000), filling the frame. A soft diagonal reflection, a few hairline scratches, specks
+> of dust and fingerprints. No object behind it, no text.
+
+It is laid over the cluster with the screen blend, so the black does nothing and only the marks show.
+
 built: see "Parts already built".)
 
 - **Crafting and /recipes**: a workbench top; ingredients as models laid in a row with a pencil plus between them,

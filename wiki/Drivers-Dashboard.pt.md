@@ -4,6 +4,8 @@ Enquanto conduzes um veículo com motor e depósito de combustível, aparece no 
 
 <!-- shot:shot-dashboard -->
 
+Cada classe de veículo tem o painel de instrumentos que teria na realidade, gasto e fotografado de frente: caixas de vinil, carbono, nogueira, alumínio ou metal pintado, aros cromados ou pretos, vidro riscado sobre os mostradores. A impressão, os ponteiros, as luzes de aviso e os visores digitais são desenhados em direto por cima. Só o aspeto mudou; os instrumentos, as luzes e a ignição funcionam como descrito abaixo.
+
 O que se descreve abaixo é o painel de um carro, carrinha ou pick-up normal. Os outros tipos de veículo têm um painel próprio, listado em [Outros veículos](#other-vehicles); o interruptor da ignição, a retroiluminação, o teste das lâmpadas e a forma como um arranque ou uma paragem decorrem são iguais em todos. Uma bicicleta não tem nenhum.
 
 ## Os mostradores {#the-dials}

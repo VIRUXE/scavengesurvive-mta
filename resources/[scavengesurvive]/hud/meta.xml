@@ -18,21 +18,6 @@
     <file src="client/interactions.lua"/>
     <file src="client/voice.lua"/>
     <file src="client/dashboard.lua"/>
-    <file src="client/dashboards/standard.lua"/>
-    <file src="client/dashboards/sports.lua"/>
-    <file src="client/dashboards/motorbike.lua"/>
-    <file src="client/dashboards/boat.lua"/>
-    <file src="client/dashboards/helicopter.lua"/>
-    <file src="client/dashboards/plane.lua"/>
-    <file src="client/dashboards/classic.lua"/>
-    <file src="client/dashboards/offroad.lua"/>
-    <file src="client/dashboards/truck.lua"/>
-    <file src="client/dashboards/plant.lua"/>
-    <file src="client/dashboards/tank.lua"/>
-    <file src="client/dashboards/scooter.lua"/>
-    <file src="client/dashboards/quad.lua"/>
-    <file src="client/dashboards/hovercraft.lua"/>
-    <file src="client/dashboards/jet.lua"/>
     <file src="shared/logic/bars.lua"/>
     <file src="shared/logic/keyactions.lua"/>
     <file src="shared/logic/watch.lua"/>
@@ -53,6 +38,12 @@
     <file src="web/app.js" />
     <file src="web/index.html" />
     <!-- web:end -->
+    <!-- the driver's dashboard page, built from web/src/dash (npm run build:game) -->
+    <!-- dash:begin -->
+    <file src="dash/app.css" />
+    <file src="dash/app.js" />
+    <file src="dash/index.html" />
+    <!-- dash:end -->
     <export function="setHidden" type="client"/>
     <export function="holdingReloadable" type="client"/>
     <export function="dashboardPreview" type="client"/>
