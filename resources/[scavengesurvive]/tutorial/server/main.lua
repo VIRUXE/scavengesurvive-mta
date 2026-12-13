@@ -516,8 +516,10 @@ addEventHandler("onResourceStart", resourceRoot, function()
         return
     end
     -- a tutorial a crash cut short leaves items lying in its dimension
+    -- (through world_items_pos, the few thousand items lying in the world: `items` has no index on dimension, and
+    -- reading all of it took 0.2 s)
     db.exec(
-        "DELETE FROM items WHERE dimension BETWEEN ? AND ? AND x IS NOT NULL",
+        "DELETE i FROM items i JOIN world_items_pos p ON p.item_id = i.id WHERE i.dimension BETWEEN ? AND ?",
         { logic.DIMENSION_BASE, logic.DIMENSION_BASE + logic.DIMENSION_COUNT - 1 }
     )
     -- characters already in the game when the resource (re)starts go in too

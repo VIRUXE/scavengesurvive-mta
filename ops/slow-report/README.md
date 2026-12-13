@@ -11,6 +11,8 @@ posts a digest of what it finds to Discord #tmp with the discord-relay bot. Pyth
   total and max `Query_time`, max `Lock_time`, max `Rows_examined`. A routine's timings come from its `CALL` (the inner
   statements log cumulative times). Top 8 groups by total time, the rest counted as omitted. Arguments are never
   shown, they hold player data.
+- Leaves out entries of another database than `scavengesurvive` (`SSMTA_SLOW_SCHEMA`), of the user `ops_pc`,
+  `mariadb-dump`'s table reads and the vehicles resource's load of `vehicle_spawn_poses` (`ignored()` in the script).
 - Follows the log by name: starts at the end of the file on its very first start, keeps its offset (and unposted
   entries) in `/var/lib/ssmta-slow-report/state.json`, reads the rest of the old file when the inode changes
   (logrotate, `FLUSH SLOW LOGS`), starts over when the file shrinks.
