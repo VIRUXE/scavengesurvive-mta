@@ -3383,7 +3383,7 @@
     },
     "WaterMachine": {
       "name": "Purificador de água",
-      "tip": "Coloca Garrafas de água com água do mar lá dentro e abastece-a com um Jerricã de gasolina, ela purifica a água"
+      "tip": "Coloca Garrafas de água com água não tratada lá dentro e abastece-a com um Jerricã de gasolina, ela purifica a água"
     },
     "WeaponCrate": {
       "name": "Caixote de armas",
@@ -3883,11 +3883,11 @@
       "scrapHelpStart": "Prime 'Iniciar' para ativar a máquina e converter certos tipos de itens em sucata.\nOs itens que não podem ser transformados em sucata metálica serão destruídos.\n\nCombustível: %.1f",
       "scrapMetal": "Sucata",
       "scrapTitle": "Máquina de sucata",
-      "seaWaterBottle": "Garrafa de água (água do mar)",
+      "seaWaterBottle": "Garrafa de água (água não tratada)",
       "start": "Iniciar",
       "timeFormat": "%d minutos %d segundos",
       "title": "Máquina",
-      "waterHelpStart": "Prime 'Iniciar' para ativar a máquina e purificar água do mar.\nCada garrafa de água do mar torna-se uma garrafa de água.\n\nCombustível: %.1f",
+      "waterHelpStart": "Prime 'Iniciar' para ativar a máquina e purificar água não tratada.\nCada garrafa de água não tratada torna-se uma garrafa de água.\n\nCombustível: %.1f",
       "waterTitle": "Purificador de água"
     },
     "menu": {
@@ -3975,7 +3975,7 @@
       "plant": "Usa sementes desta cultura num Vaso, rega-o e colhe a planta madura com uma Faca. Crescimento: %s fases de %s segundos.",
       "scrapMetal": "Cada Sucata produz um Metal refinado.",
       "scrapValue": "Valor em sucata: %s. A produção por lote está limitada a %s itens.",
-      "seaWater": "Requer uma garrafa de água do mar; produz água purificada com o mesmo volume."
+      "seaWater": "Requer uma garrafa de água não tratada; produz água purificada com o mesmo volume."
     },
     "sign": {
       "body": "Introduz o texto a mostrar abaixo\nEscrever '\\' começa uma nova linha.",
@@ -4151,6 +4151,8 @@
     "Orangeade": "Laranjada",
     "Petrol": "Gasolina",
     "ProteinPowder": "Proteína em pó",
+    "InlandWater": "Água doce não tratada",
+    "PoolWater": "Água de piscina",
     "SeaWater": "Água do mar",
     "StrongThermite": "Mistura de termite II",
     "StrongWhiskey": "Uísque ácido",

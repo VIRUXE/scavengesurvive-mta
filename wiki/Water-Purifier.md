@@ -3,7 +3,7 @@
 
 ![Water Purifier](images/items/958_cj_chip_maker.png)
 
-*Put Water Bottles of sea water inside and fuel it with a Petrol Can, it purifies the water.*
+*Put Water Bottles of untreated water inside and fuel it with a Petrol Can, it purifies the water.*
 
 | Property | Value |
 |:--|:--|

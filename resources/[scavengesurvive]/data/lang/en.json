@@ -3395,7 +3395,7 @@
     },
     "WaterMachine": {
       "name": "Water Purifier",
-      "tip": "Put Water Bottles of sea water inside and fuel it with a Petrol Can, it purifies the water"
+      "tip": "Put Water Bottles of untreated water inside and fuel it with a Petrol Can, it purifies the water"
     },
     "WeaponCrate": {
       "name": "Weapon Crate",
@@ -3895,11 +3895,11 @@
       "scrapHelpStart": "Press 'Start' to activate the machine and convert certain types of items into scrap.\nItems that cannot be turned into scrap metal will be destroyed.\n\nFuel amount: %.1f",
       "scrapMetal": "Scrap Metal",
       "scrapTitle": "Scrap Machine",
-      "seaWaterBottle": "Water Bottle (Sea Water)",
+      "seaWaterBottle": "Water Bottle (Untreated Water)",
       "start": "Start",
       "timeFormat": "%d minutes %d seconds",
       "title": "Machine",
-      "waterHelpStart": "Press 'Start' to activate the machine and purify sea water.\nEach bottle of sea water becomes a bottle of water.\n\nFuel amount: %.1f",
+      "waterHelpStart": "Press 'Start' to activate the machine and purify untreated water.\nEach bottle of untreated water becomes a bottle of water.\n\nFuel amount: %.1f",
       "waterTitle": "Water Purifier"
     },
     "menu": {
@@ -3987,7 +3987,7 @@
       "plant": "Use seeds of this crop in a Plant Pot, water it, and harvest the mature plant with a Knife. Growth: %s steps of %s seconds.",
       "scrapMetal": "Each Scrap Metal produces one Refined Metal.",
       "scrapValue": "Scrap value: %s. Batch output capped at %s items.",
-      "seaWater": "Requires a bottle of sea water; produces purified water with the same volume."
+      "seaWater": "Requires a bottle of untreated water; produces purified water with the same volume."
     },
     "sign": {
       "body": "Enter the text to display below\nTyping '\\' will start a new line.",
@@ -4163,6 +4163,8 @@
     "Orangeade": "Orangeade",
     "Petrol": "Petrol",
     "ProteinPowder": "Protein Powder",
+    "InlandWater": "Inland Water",
+    "PoolWater": "Pool Water",
     "SeaWater": "Sea Water",
     "StrongThermite": "Thermite Mix II",
     "StrongWhiskey": "Acid Whiskey",

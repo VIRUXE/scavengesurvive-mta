@@ -20,6 +20,9 @@ return function(ctx)
     -- lang:begin
     local MESSAGES = {
         HANDS_FULL = "items.toast.handsFull",
+        BOTTLE_FILLED_SeaWater = "liquid.SeaWater",
+        BOTTLE_FILLED_InlandWater = "liquid.InlandWater",
+        BOTTLE_FILLED_PoolWater = "liquid.PoolWater",
         LIQUID_EMPTY = "items.toast.liquidEmpty",
         CARRY_NO_VEHICLE = "items.toast.carryNoVehicle",
         WHEEL_LAY = "items.vehicle.layWheel",

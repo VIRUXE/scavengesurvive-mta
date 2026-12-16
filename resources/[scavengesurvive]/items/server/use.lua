@@ -149,7 +149,7 @@ return function(ctx)
                     return
                 end
                 local held = state.held[c.player]
-                if not held or (pot and ctx.garden.interact(c.player, held, pot)) then
+                if not held or held.id ~= itemId or (pot and ctx.garden.interact(c.player, held, pot)) then
                     return
                 end
                 ctx.drinking.start(c.player, held)

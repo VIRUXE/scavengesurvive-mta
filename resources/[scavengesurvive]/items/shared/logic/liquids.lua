@@ -51,8 +51,38 @@ M.LIQUIDS = {
     Orangeade = { name = "liquid.Orangeade", food = 2.5, thirst = 10.0 },
     Thermite = { name = "liquid.Thermite", food = -101.0, thirst = 0.0 },
     StrongThermite = { name = "liquid.StrongThermite", food = -101.0, thirst = 0.0 },
+    InlandWater = { name = "liquid.InlandWater", food = 0.0, thirst = 4.0 },
+    PoolWater = { name = "liquid.PoolWater", food = 0.0, thirst = -10.0 },
     SeaWater = { name = "liquid.SeaWater", food = 0.0, thirst = -40.0 },
 }
+
+M.UNTREATED = { SeaWater = true, InlandWater = true, PoolWater = true }
+
+-- The server has already checked immersion. Water surfaces have no salinity flag.
+-- Use horizontal bounds first so diving does not change a lake into sea water.
+local inland = {
+    { -1400, 2004, -448, 2824 }, -- Sherman reservoir
+    { -848, -2082, -464, -1864 }, -- backcountry lake
+    { -2048, -962, -2004, -758 }, -- mountain lake
+    { -2522, -310, -2382, -234 }, -- San Fierro golf course
+    { -2778, -522, -2662, -414 }, -- park pond
+    { 1928, -1222, 2012, -1178 }, -- Glen Park
+    { 1916, -233, 2131, 13 }, -- Fisher's Lagoon
+    { -450, 250, 2759, 700 }, -- Red County river
+    { -789, 1659, -599, 2004 }, -- below Sherman Dam
+    { -1100, -1800, -100, 250 }, -- Flint County waterways
+    { -450, 900, 100, 2004 }, -- Bone County river
+}
+
+function M.waterSource(x, y, z)
+    for _, bounds in ipairs(inland) do
+        if x >= bounds[1] and x <= bounds[3] and y >= bounds[2] and y <= bounds[4] then
+            return "InlandWater"
+        end
+    end
+    -- Remaining raised water surfaces are pools and ornamental basins.
+    return z > 1.9 and "PoolWater" or "SeaWater"
+end
 
 function M.isContainer(t)
     return type(t) == "table" and t.category == "liquid"
@@ -88,10 +118,8 @@ function M.decode(t, data)
     return amount, liquid
 end
 
--- Containers something fills again once empty: the Petrol Can at a fuel pump (vehicles/server/main.lua
--- fuelPumpInteractRequested). Nothing else refills a container (the upstream `reusable` flag in the type data is
--- read by no code), so every other emptied drink is rubbish.
-M.REFILLABLE = { GasCan = true }
+-- Petrol cans refill at pumps and empty bottles refill in water.
+M.REFILLABLE = { GasCan = true, Bottle = true }
 
 -- An empty container that is only rubbish now: a liquid type that can hold something, that nothing refills, with
 -- nothing drinkable left. Types with no liquids at all (Ketchup, Mustard) are never empty "after use" and stay.

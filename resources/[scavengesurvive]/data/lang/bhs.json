@@ -3383,7 +3383,7 @@
     },
     "WaterMachine": {
       "name": "Prečistač vode",
-      "tip": "Stavi boce morske vode unutra i napuni ga gorivom iz kanistera benzina, pročišćava vodu"
+      "tip": "Stavi boce neprečišćene vode unutra i napuni ga gorivom iz kanistera benzina, pročišćava vodu"
     },
     "WeaponCrate": {
       "name": "Sanduk s oružjem",
@@ -3883,11 +3883,11 @@
       "scrapHelpStart": "Stisni 'Pokreni' da aktiviraš mašinu i pretvoriš određene predmete u otpad.\nPredmeti koji se ne mogu pretvoriti u staro željezo bit će uništeni.\n\nKoličina goriva: %.1f",
       "scrapMetal": "Staro željezo",
       "scrapTitle": "Mašina za otpad",
-      "seaWaterBottle": "Boca vode (morska voda)",
+      "seaWaterBottle": "Boca vode (neprečišćena voda)",
       "start": "Pokreni",
       "timeFormat": "%d minuta %d sekundi",
       "title": "Mašina",
-      "waterHelpStart": "Stisni 'Pokreni' da aktiviraš mašinu i pročistiš morsku vodu.\nSvaka boca morske vode postaje boca vode.\n\nKoličina goriva: %.1f",
+      "waterHelpStart": "Stisni 'Pokreni' da aktiviraš mašinu i pročistiš neprečišćenu vodu.\nSvaka boca neprečišćene vode postaje boca vode.\n\nKoličina goriva: %.1f",
       "waterTitle": "Prečistač vode"
     },
     "menu": {
@@ -3975,7 +3975,7 @@
       "plant": "Posadi sjemenke ove kulture u saksiju, zalij je i uberi zrelu biljku nožem. Rast: %s koraka po %s sekundi.",
       "scrapMetal": "Svaki komad starog željeza daje jedan rafinisani metal.",
       "scrapValue": "Vrijednost u otpadu: %s. Jedna tura daje najviše %s predmeta.",
-      "seaWater": "Potrebna je boca morske vode; daje istu količinu pročišćene vode."
+      "seaWater": "Potrebna je boca neprečišćene vode; daje istu količinu pročišćene vode."
     },
     "sign": {
       "body": "Upiši tekst za prikaz ispod\nUpisom '\\' počinje novi red.",
@@ -4151,6 +4151,8 @@
     "Orangeade": "Oranžada",
     "Petrol": "Benzin",
     "ProteinPowder": "Proteinski prah",
+    "InlandWater": "Slatka voda",
+    "PoolWater": "Voda iz bazena",
     "SeaWater": "Morska voda",
     "StrongThermite": "Termitna smjesa II",
     "StrongWhiskey": "Kiselinski viski",

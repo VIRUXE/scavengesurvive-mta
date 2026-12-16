@@ -8,7 +8,7 @@ Três máquinas transformam lixo em material útil: a Máquina de sucata, a Máq
 |:--|:--|:--|
 | ![Máquina de sucata](images/items/20330_scrap_machine.png) **Máquina de sucata** | Quase tudo; os itens sem valor de sucata são destruídos | Sucata, uma peça por ponto de valor de sucata (no máximo 11 por cozedura) |
 | ![Máquina de refinação](images/items/943_generator_low.png) **Máquina de refinação** | Só Sucata | Um Metal refinado por cada Sucata |
-| ![Purificador de água](images/items/958_cj_chip_maker.png) **Purificador de água** | Só garrafas de água do mar; hoje nada enche uma garrafa com água do mar, por isso está parado | Uma garrafa de água limpa por cada garrafa, com a mesma quantidade |
+| ![Purificador de água](images/items/958_cj_chip_maker.png) **Purificador de água** | Garrafas de água do mar, de rios, de lagos ou de piscinas | Uma garrafa de água limpa por cada garrafa, com a mesma quantidade |
 
 A Máquina de sucata é uma trituradora montada num estrado que não se confunde com o Gerador: uma tremonha com faixas de aviso por cima de dois veios dentados, o Motor e a botija de combustível de um lado com o tubo de escape atrás, e a caixa de comando por cima da calha e do tabuleiro à frente. O fumo sai pelo escape enquanto ela trabalha.
 
@@ -27,7 +27,7 @@ Uma cozedura demora 90 segundos por item lá dentro mais até 30 segundos extra,
 
 - A Máquina de sucata soma o valor de sucata de tudo o que tem lá dentro (ver [Sucata](Scrap)) e produz essa quantidade de Sucata, no máximo 11. Um item sem valor de sucata não soma nada e é destruído.
 - A Máquina de refinação produz exatamente um Metal refinado por cada Sucata: 12 Sucatas dão 12 Metais refinados.
-- O Purificador de água transforma cada garrafa de água do mar numa garrafa de água com a mesma quantidade, uma garrafa por garrafa.
+- O Purificador de água transforma cada garrafa de água não tratada numa garrafa de água com a mesma quantidade, uma garrafa por garrafa.
 
 ## Gerador {#generator}
 O Gerador é uma máquina só de combustível, sem contentor e sem cozedura. É uma unidade portátil: toca `F` nele de mãos vazias para o apanhar e põe-no onde precisares. Abastece-o mantendo `F` junto a ele com um Jerricã de gasolina (o mesmo depósito de 100 unidades); manter `F` de mãos vazias diz-te o combustível que tem. Alimenta a Máquina de soldar usada para montar blindagem num veículo: a Máquina de soldar puxa de um Gerador com combustível a menos de 8 m, e cada soldadura gasta 5 unidades. Ver [Ferramentas](Tools) e [Blindagem de veículos](Vehicle-Armour).

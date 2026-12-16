@@ -3383,7 +3383,7 @@
     },
     "WaterMachine": {
       "name": "Msaffi dyal Lma",
-      "tip": "7ett fiha 9ra3i dyal lma dyal lb7er w 3emmerha b Bidon dyal Lisans, katn9i lma"
+      "tip": "7ett fiha 9ra3i dyal lma ma msaffich w 3emmerha b Bidon dyal Lisans, katn9i lma"
     },
     "WeaponCrate": {
       "name": "Caisse dyal Sla7",
@@ -3883,11 +3883,11 @@
       "scrapHelpStart": "Brek 'Bda' bach tch3el lmachine w t7awwel chi anwa3 dyal l7wayej l khorda.\nL7wayj li ma yt7awlouch l khorda ghadi yt7errsou.\n\nKemmiya dyal lisans: %.1f",
       "scrapMetal": "Khorda",
       "scrapTitle": "Machine dyal Khorda",
-      "seaWaterBottle": "9er3a dyal Lma (Lma dyal Lb7er)",
+      "seaWaterBottle": "9er3a dyal Lma (Lma ma msaffich)",
       "start": "Bda",
       "timeFormat": "%d d9i9a %d tanya",
       "title": "Machine",
-      "waterHelpStart": "Brek 'Bda' bach tch3el lmachine w tsaffi lma dyal lb7er.\nKol 9er3a dyal lma dyal lb7er katwelli 9er3a dyal lma.\n\nKemmiya dyal lisans: %.1f",
+      "waterHelpStart": "Brek 'Bda' bach tch3el lmachine w tsaffi lma ma msaffich.\nKol 9er3a dyal lma ma msaffich katwelli 9er3a dyal lma.\n\nKemmiya dyal lisans: %.1f",
       "waterTitle": "Msaffi dyal Lma"
     },
     "menu": {
@@ -3975,7 +3975,7 @@
       "plant": "Zre3 zzri3a dyal had nbat f Pot dyal Nbata, s9ih, w 7ssed nbat mlli ytyab b Mos. Nmou: %s mra7el dyal %s tanya.",
       "scrapMetal": "Kol Khorda katkherrej 7did Msaffi wa7ed.",
       "scrapValue": "9imat Khorda: %s. F kol merra ma kaykhrjouch kter men %s dyal l7wayej.",
-      "seaWater": "Khass 9er3a dyal lma dyal lb7er; katkhrej nfs lkemmiya dyal lma msaffi."
+      "seaWater": "Khass 9er3a dyal lma ma msaffich; katkhrej nfs lkemmiya dyal lma msaffi."
     },
     "sign": {
       "body": "Kteb text li bghiti ybane lta7t\nIla ktebti '\\' ghadi tbda ster jdid.",
@@ -4151,6 +4151,8 @@
     "Orangeade": "Mchroub limoun",
     "Petrol": "Lisans",
     "ProteinPowder": "Poudre dyal Proteine",
+    "InlandWater": "Lma dyal lwed",
+    "PoolWater": "Lma dyal lapisin",
     "SeaWater": "Lma dyal Lb7er",
     "StrongThermite": "Khalita dyal Thermite II",
     "StrongWhiskey": "Whisky Acid",

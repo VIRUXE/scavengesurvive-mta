@@ -135,4 +135,4 @@ Nenhum dos valores pode descer abaixo de 0, mas uma penalização grande esvazia
 ### Outros usos de uma garrafa {#other-uses-of-a-bottle}
 - A água de uma Garrafa ou Lata rega um Vaso: `F` junto ao vaso despeja 0,1 L nele, e com um vaso ao alcance isso tem prioridade sobre beber. Ver [Jardinagem](Gardening).
 - A gasolina despejada de um Jerricã de gasolina para um Molotov vazio faz um Molotov; ver [Explosivos](Explosives).
-- O Purificador de água transforma garrafas de água do mar em garrafas de água; ver [Máquinas](Machines).
+- Entra na água e prime `F` com uma Garrafa vazia na mão. Cada gole de água doce não tratada dá +4 de sede, a água de piscina custa 10 e a do mar custa 40. O Purificador de água trata os três tipos para obter +12 por gole. Ver [Máquinas](Machines).

@@ -8,7 +8,7 @@ Three machines turn junk into useful material: the Scrap Machine, the Refining M
 |:--|:--|:--|
 | ![Scrap Machine](images/items/20330_scrap_machine.png) **Scrap Machine** | Almost anything; items without a scrap value are destroyed | Scrap Metal, one piece per point of scrap value (at most 11 per cook) |
 | ![Refining Machine](images/items/943_generator_low.png) **Refining Machine** | Scrap Metal only | One Refined Metal per Scrap Metal |
-| ![Water Purifier](images/items/958_cj_chip_maker.png) **Water Purifier** | Bottles of sea water only; nothing fills a bottle with sea water today, so it stands idle | A bottle of clean water for every bottle, with the same amount |
+| ![Water Purifier](images/items/958_cj_chip_maker.png) **Water Purifier** | Bottles of sea, inland or pool water | A bottle of clean water for every bottle, with the same amount |
 
 The Scrap Machine is a skid-mounted shredder you can tell from the Generator at a glance: a hazard-striped hopper over two toothed shafts, the Motor and the fuel cylinder on one side with the exhaust stack behind them, and the control box above the chute and tray at the front. Its smoke rises from the stack while it cooks.
 
@@ -30,7 +30,7 @@ A cook takes 90 seconds per item inside plus up to 30 seconds more, and burns 3.
 
 - The Scrap Machine adds up the scrap value of everything inside (see [Scrap](Scrap)) and makes that many Scrap Metal, at most 11. An item with no scrap value adds nothing and is destroyed.
 - The Refining Machine makes exactly one Refined Metal for each Scrap Metal: 12 Scrap Metal give 12 Refined Metal.
-- The Water Purifier turns each bottle of sea water into a bottle of water with the same amount, one bottle for one bottle.
+- The Water Purifier turns each bottle of untreated water into a bottle of water with the same amount, one bottle for one bottle.
 
 ## Generator
 

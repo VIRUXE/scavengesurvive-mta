@@ -3383,7 +3383,7 @@
     },
     "WaterMachine": {
       "name": "Purificador de agua",
-      "tip": "Mete dentro Botellas de agua con agua de mar y échale combustible con un Bidón de gasolina; purifica el agua"
+      "tip": "Mete dentro Botellas de agua con agua sin tratar y échale combustible con un Bidón de gasolina; purifica el agua"
     },
     "WeaponCrate": {
       "name": "Caja de armas",
@@ -3883,11 +3883,11 @@
       "scrapHelpStart": "Pulsa 'Iniciar' para activar la máquina y convertir ciertos tipos de objetos en chatarra.\nLos objetos que no se puedan convertir en chatarra se destruirán.\n\nCombustible: %.1f",
       "scrapMetal": "Chatarra",
       "scrapTitle": "Máquina de chatarra",
-      "seaWaterBottle": "Botella de agua (agua de mar)",
+      "seaWaterBottle": "Botella de agua (agua sin tratar)",
       "start": "Iniciar",
       "timeFormat": "%d minutos %d segundos",
       "title": "Máquina",
-      "waterHelpStart": "Pulsa 'Iniciar' para activar la máquina y purificar agua de mar.\nCada botella de agua de mar se convierte en una botella de agua.\n\nCombustible: %.1f",
+      "waterHelpStart": "Pulsa 'Iniciar' para activar la máquina y purificar agua sin tratar.\nCada botella de agua sin tratar se convierte en una botella de agua.\n\nCombustible: %.1f",
       "waterTitle": "Purificador de agua"
     },
     "menu": {
@@ -3975,7 +3975,7 @@
       "plant": "Usa semillas de este cultivo en una Maceta, riégala y cosecha la planta madura con un Cuchillo. Crecimiento: %s fases de %s segundos.",
       "scrapMetal": "Cada Chatarra produce un Metal refinado.",
       "scrapValue": "Valor en chatarra: %s. La producción por tanda está limitada a %s objetos.",
-      "seaWater": "Necesita una botella de agua de mar; produce el mismo volumen de agua purificada."
+      "seaWater": "Necesita una botella de agua sin tratar; produce el mismo volumen de agua purificada."
     },
     "sign": {
       "body": "Introduce el texto que se mostrará abajo\nEscribir '\\' empezará una línea nueva.",
@@ -4151,6 +4151,8 @@
     "Orangeade": "Naranjada",
     "Petrol": "Gasolina",
     "ProteinPowder": "Proteína en polvo",
+    "InlandWater": "Agua dulce sin tratar",
+    "PoolWater": "Agua de piscina",
     "SeaWater": "Agua de mar",
     "StrongThermite": "Mezcla de termita II",
     "StrongWhiskey": "Whisky ácido",

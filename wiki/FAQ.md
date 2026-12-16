@@ -42,7 +42,7 @@ Short answers to the questions new players ask, with the page that has the long 
 
 **Does the Plot Pole protect my base?** No. It only tells everyone who comes within 20 m that they are entering or leaving claimed territory; it stops nobody from building, taking down or picking anything up. The defences do the protecting. See [Defences](Defences).
 
-**What does the Water Purifier take?** Bottles of sea water, and nothing fills a bottle with sea water today, so the machine stands idle. See [Machines](Machines).
+**What does the Water Purifier take?** Bottles of sea, inland or pool water. Stand in water with an empty bottle in hand and press `F`. See [Machines](Machines).
 
 **How do I get a Gun Case or a Cupboard?** You do not, for now: neither has a recipe and neither turns up as loot. See [Furniture](Furniture).
 

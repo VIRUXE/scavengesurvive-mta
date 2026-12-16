@@ -435,7 +435,8 @@ def load(wiki: Path, img: str) -> SimpleNamespace:
     d.scrap = scrap_values()
     d.machines = machine_results()
     d.slots = apparel_slots()
-    d.liquids = liquid_names()
+    texts = game_texts("en")
+    d.liquids = {key: texts.get(label, label) for key, label in liquid_names().items()}
     d.presets = explosive_presets()
     d.boxes, d.fixtures = world_spots()
     d.wheel_models, d.wheel_shares = wheel_styles()
@@ -542,8 +543,11 @@ def facts(d, u: str, it: dict) -> list[list]:
     elif cat == "food":
         rows += [[t("Bites"), cd["maxBites"]], [t("Food per bite"), num(cd["biteValue"])], [t("Can be cooked"), yesno(cd["canCook"])], [t("Infects when raw"), yesno(cd["canRawInfect"])]]
     elif cat == "liquid":
-        held = ", ".join(nm(d, d.liquids.get(lq[0], lq[0])) for lq in cd.get("liquids") or [])
-        rows += [[t("Capacity"), num(cd["capacity"]) + " L"], [t("Can hold"), held or t("nothing")], [t("Reusable"), yesno(cd.get("reusable"))]]
+        liquids = [lq[0] for lq in cd.get("liquids") or []]
+        if u == "Bottle":
+            liquids.extend(("SeaWater", "InlandWater", "PoolWater"))
+        held = ", ".join(nm(d, d.liquids.get(key, key)) for key in liquids)
+        rows += [[t("Capacity"), num(cd["capacity"]) + " L"], [t("Can hold"), held or t("nothing")], [t("Reusable"), yesno(u == "Bottle" or cd.get("reusable"))]]
     elif cat == "bag":
         rows.append([t("Slots when worn"), cd["bag_size"]])
     elif cat == "safebox":
@@ -614,7 +618,7 @@ def where(d, u: str) -> str:
     if u == d.machines.get("refine"):
         extras.append(t("Made by the Refining Machine out of %s, see [Machines](Machines).") % link(d, d.machines["scrap"]))
     if u == d.machines.get("water"):
-        extras.append(t("A Water Purifier turns one holding Sea Water into one holding Water, see [Machines](Machines)."))
+        extras.append(t("Stand in water with the empty bottle in hand and press `F`. The Water Purifier cleans sea, inland and pool water. See [Machines](Machines)."))
     if any(r["result"] == u for r in d.recipes):
         extras.append(t("Crafted, see below."))
     if u == "Wheel":

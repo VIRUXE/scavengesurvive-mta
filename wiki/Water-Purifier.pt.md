@@ -3,7 +3,7 @@
 
 ![Purificador de água](images/items/958_cj_chip_maker.png)
 
-*Coloca Garrafas de água com água do mar lá dentro e abastece-a com um Jerricã de gasolina, ela purifica a água.*
+*Coloca Garrafas de água com água não tratada lá dentro e abastece-a com um Jerricã de gasolina, ela purifica a água.*
 
 | Propriedade | Valor |
 |:--|:--|

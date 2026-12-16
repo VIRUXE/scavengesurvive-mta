@@ -3383,7 +3383,7 @@
     },
     "WaterMachine": {
       "name": "Purificateur d'eau",
-      "tip": "Mettez des Bouteilles d'eau remplies d'eau de mer dedans et alimentez-la avec un Jerrican d'essence, elle purifie l'eau"
+      "tip": "Mettez des Bouteilles d'eau remplies d'eau non traitée dedans et alimentez-la avec un Jerrican d'essence, elle purifie l'eau"
     },
     "WeaponCrate": {
       "name": "Caisse d'armes",
@@ -3883,11 +3883,11 @@
       "scrapHelpStart": "Appuyez sur « Démarrer » pour activer la machine et transformer certains types d'objets en ferraille.\nLes objets qui ne peuvent pas devenir de la ferraille seront détruits.\n\nQuantité de carburant : %.1f",
       "scrapMetal": "Ferraille",
       "scrapTitle": "Recycleur de ferraille",
-      "seaWaterBottle": "Bouteille d'eau (eau de mer)",
+      "seaWaterBottle": "Bouteille d'eau (eau non traitée)",
       "start": "Démarrer",
       "timeFormat": "%d minutes %d secondes",
       "title": "Machine",
-      "waterHelpStart": "Appuyez sur « Démarrer » pour activer la machine et purifier l'eau de mer.\nChaque bouteille d'eau de mer devient une bouteille d'eau.\n\nQuantité de carburant : %.1f",
+      "waterHelpStart": "Appuyez sur « Démarrer » pour activer la machine et purifier l'eau non traitée.\nChaque bouteille d'eau non traitée devient une bouteille d'eau.\n\nQuantité de carburant : %.1f",
       "waterTitle": "Purificateur d'eau"
     },
     "menu": {
@@ -3975,7 +3975,7 @@
       "plant": "Plantez les graines de cette culture dans un Pot de fleurs, arrosez-le, puis récoltez la plante mûre avec un Couteau. Croissance : %s étapes de %s secondes.",
       "scrapMetal": "Chaque Ferraille produit un Métal raffiné.",
       "scrapValue": "Valeur en ferraille : %s. Production par lot limitée à %s objets.",
-      "seaWater": "Nécessite une bouteille d'eau de mer ; produit le même volume d'eau purifiée."
+      "seaWater": "Nécessite une bouteille d'eau non traitée ; produit le même volume d'eau purifiée."
     },
     "sign": {
       "body": "Saisissez le texte à afficher ci-dessous\nTaper '\\' commence une nouvelle ligne.",
@@ -4151,6 +4151,8 @@
     "Orangeade": "Orangeade",
     "Petrol": "Essence",
     "ProteinPowder": "Protéine en poudre",
+    "InlandWater": "Eau douce non traitée",
+    "PoolWater": "Eau de piscine",
     "SeaWater": "Eau de mer",
     "StrongThermite": "Mélange de thermite II",
     "StrongWhiskey": "Whiskey acide",

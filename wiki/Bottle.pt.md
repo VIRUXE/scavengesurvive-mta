@@ -11,8 +11,8 @@
 | Categoria | Bebida |
 | Pontos de vida | 1 |
 | Capacidade | 0,5 L |
-| Pode levar | Água, Sumo de laranja, Água com gás, Sumo de limão, Limonada, Laranjada |
-| Reutilizável | não |
+| Pode levar | Água, Sumo de laranja, Água com gás, Sumo de limão, Limonada, Laranjada, Água do mar, Água doce não tratada, Água de piscina |
+| Reutilizável | sim |
 
 ## Onde encontrar
 
@@ -24,7 +24,7 @@
 | Malas de veículos, industrial | As malas de 39 tipos de veículo (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A e mais 34) | 3,6 % |
 | Malas de veículos, civil | As malas de 133 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 128) | 1,8 % |
 
-- Um Purificador de água transforma um com Água do mar num com Água, ver [Máquinas](Machines).
+- Entra na água com a garrafa vazia na mão e prime `F`. O Purificador de água trata água do mar, de rios, de lagos e de piscinas. Ver [Máquinas](Machines).
 
 ## Fabrico
 

@@ -3383,7 +3383,7 @@
     },
     "WaterMachine": {
       "name": "Purificator de apă",
-      "tip": "Pune înăuntru sticle de apă cu apă de mare și alimentează-o cu o canistră de benzină, purifică apa"
+      "tip": "Pune înăuntru sticle de apă cu apă netratată și alimentează-o cu o canistră de benzină, purifică apa"
     },
     "WeaponCrate": {
       "name": "Ladă de arme",
@@ -3883,11 +3883,11 @@
       "scrapHelpStart": "Apasă „Pornește” ca să activezi mașina și să transformi anumite tipuri de obiecte în fier vechi.\nObiectele care nu pot deveni fier vechi vor fi distruse.\n\nCantitate de combustibil: %.1f",
       "scrapMetal": "Fier vechi",
       "scrapTitle": "Mașină de reciclare",
-      "seaWaterBottle": "Sticlă de apă (apă de mare)",
+      "seaWaterBottle": "Sticlă de apă (apă netratată)",
       "start": "Pornește",
       "timeFormat": "%d minute %d secunde",
       "title": "Mașină",
-      "waterHelpStart": "Apasă „Pornește” ca să activezi mașina și să purifici apa de mare.\nFiecare sticlă de apă de mare devine o sticlă de apă.\n\nCantitate de combustibil: %.1f",
+      "waterHelpStart": "Apasă „Pornește” ca să activezi mașina și să purifici apa netratată.\nFiecare sticlă de apă netratată devine o sticlă de apă.\n\nCantitate de combustibil: %.1f",
       "waterTitle": "Purificator de apă"
     },
     "menu": {
@@ -3975,7 +3975,7 @@
       "plant": "Pune semințe din această cultură într-un ghiveci, ud-o și recoltează planta matură cu un cuțit. Creștere: %s etape a câte %s secunde.",
       "scrapMetal": "Fiecare bucată de fier vechi produce un metal rafinat.",
       "scrapValue": "Valoare la reciclare: %s. Producția pe tură este limitată la %s obiecte.",
-      "seaWater": "Necesită o sticlă cu apă de mare; produce apă purificată în aceeași cantitate."
+      "seaWater": "Necesită o sticlă cu apă netratată; produce apă purificată în aceeași cantitate."
     },
     "sign": {
       "body": "Introdu textul de afișat mai jos\nDacă tastezi „\\”, începi un rând nou.",
@@ -4151,6 +4151,8 @@
     "Orangeade": "Oranjadă",
     "Petrol": "Benzină",
     "ProteinPowder": "Pudră proteică",
+    "InlandWater": "Apă dulce netratată",
+    "PoolWater": "Apă de piscină",
     "SeaWater": "Apă de mare",
     "StrongThermite": "Amestec de termită II",
     "StrongWhiskey": "Whisky acid",

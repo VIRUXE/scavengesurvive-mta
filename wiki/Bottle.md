@@ -11,8 +11,8 @@
 | Category | Drink |
 | Hit points | 1 |
 | Capacity | 0.5 L |
-| Can hold | Water, Orange Juice, Carbonated Water, Lemon Juice, Lemonade, Orangeade |
-| Reusable | no |
+| Can hold | Water, Orange Juice, Carbonated Water, Lemon Juice, Lemonade, Orangeade, Sea Water, Inland Water, Pool Water |
+| Reusable | yes |
 
 ## Where to find it
 
@@ -24,7 +24,7 @@
 | Vehicle trunks, industrial | The trunks of 39 vehicle types (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A and 34 more) | 3.6 % |
 | Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 1.8 % |
 
-- A Water Purifier turns one holding Sea Water into one holding Water, see [Machines](Machines).
+- Stand in water with the empty bottle in hand and press `F`. The Water Purifier cleans sea, inland and pool water. See [Machines](Machines).
 
 ## Crafting
 

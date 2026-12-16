@@ -1,3 +1,4 @@
+-- luacheck: read_globals isElementInWater
 -- Drinking from a held liquid container (upstream itemtype/liquid-container.pwn _StartDrinking/_DrinkItem): the
 -- interact key starts a 1 s hold with the drinking animation; every finished hold takes a sip (shared/logic/
 -- liquids.lua) and starts the next one, so holding the key empties the container. Letting go, moving, a new item in
@@ -92,7 +93,7 @@ return function(ctx)
         end
     end
 
-    -- From the hand only; an empty container says so at once.
+    -- Filling is a single interaction, so the same press never drinks the collected water.
     function M.start(player, held)
         if active[player] or exports.character:isKnockedOut(player) or getPedOccupiedVehicle(player) then
             return
@@ -103,6 +104,11 @@ return function(ctx)
         end
         local _, liquid = liquids.decode(t, held.data)
         if not liquid then
+            if held.uname == "Bottle" and isElementInWater(player) then
+                local water = liquids.waterSource(getElementPosition(player))
+                ctx.writeHeldData(player, held.id, { amount = liquids.capacity(t), liquid = water })
+                return toast(player, "BOTTLE_FILLED_" .. water)
+            end
             return toast(player, "LIQUID_EMPTY")
         end
         local stats = exports.character:getStats(player)

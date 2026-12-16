@@ -2,7 +2,7 @@
 -- water-purifier.pwn): three constructed items, each with a 12-slot container and a fuel tank filled from a Petrol
 -- Can. A cook runs 90 s per item plus up to 30 s, burns 3.5 fuel per item and turns the contents into Scrap Metal
 -- (by the scrap value of each item, anything else destroyed), Refined Metal (one per Scrap Metal) or Water (every
--- bottle of sea water, its amount kept). State is the machine's item data: { machine = { fuel, cooking = { at, ms },
+-- bottle of untreated water, its amount kept). State is the machine's item data: { machine = { fuel, cooking = { at, ms },
 -- running } } with at the cook's unix start and ms its length; running = 1 while a Generator's engine runs. Pure: no
 -- MTA calls at file scope.
 local M = {}
@@ -233,7 +233,7 @@ function M.accepts(kind, t, data, liquids)
     elseif kind == "water" then
         if t and t.uname == "Bottle" then
             local amount, liquid = liquids.decode(t, data)
-            if liquid == "SeaWater" and amount > 0 then
+            if liquids.UNTREATED[liquid] and amount > 0 then
                 return true
             end
         end

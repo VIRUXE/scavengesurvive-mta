@@ -3383,7 +3383,7 @@
     },
     "WaterMachine": {
       "name": "Penjernih Air",
-      "tip": "Masukkan Botol Air berisi air laut ke dalamnya dan isi bahan bakarnya dengan Jeriken Bensin, mesin ini memurnikan airnya"
+      "tip": "Masukkan Botol Air berisi air mentah ke dalamnya dan isi bahan bakarnya dengan Jeriken Bensin, mesin ini memurnikan airnya"
     },
     "WeaponCrate": {
       "name": "Peti Senjata",
@@ -3883,11 +3883,11 @@
       "scrapHelpStart": "Tekan 'Mulai' untuk menyalakan mesin dan mengubah jenis benda tertentu menjadi besi tua.\nBenda yang tidak bisa dijadikan besi tua akan dihancurkan.\n\nJumlah bahan bakar: %.1f",
       "scrapMetal": "Besi Tua",
       "scrapTitle": "Mesin Penghancur Besi",
-      "seaWaterBottle": "Botol Air (Air Laut)",
+      "seaWaterBottle": "Botol Air (Air Mentah)",
       "start": "Mulai",
       "timeFormat": "%d menit %d detik",
       "title": "Mesin",
-      "waterHelpStart": "Tekan 'Mulai' untuk menyalakan mesin dan memurnikan air laut.\nSetiap botol air laut menjadi sebotol air.\n\nJumlah bahan bakar: %.1f",
+      "waterHelpStart": "Tekan 'Mulai' untuk menyalakan mesin dan memurnikan air mentah.\nSetiap botol air mentah menjadi sebotol air.\n\nJumlah bahan bakar: %.1f",
       "waterTitle": "Penjernih Air"
     },
     "menu": {
@@ -3975,7 +3975,7 @@
       "plant": "Tanam benih tanaman ini di Pot Tanaman, siram, lalu panen tanaman yang sudah matang dengan Pisau. Pertumbuhan: %s tahap, masing-masing %s detik.",
       "scrapMetal": "Setiap Besi Tua menghasilkan satu Logam Murni.",
       "scrapValue": "Nilai besi tua: %s. Hasil per proses dibatasi %s benda.",
-      "seaWater": "Membutuhkan sebotol air laut; menghasilkan air murni dengan volume yang sama."
+      "seaWater": "Membutuhkan sebotol air mentah; menghasilkan air murni dengan volume yang sama."
     },
     "sign": {
       "body": "Masukkan teks yang akan ditampilkan di bawah\nKetik '\\' untuk baris baru.",
@@ -4151,6 +4151,8 @@
     "Orangeade": "Air Jeruk Soda",
     "Petrol": "Bensin",
     "ProteinPowder": "Bubuk Protein",
+    "InlandWater": "Air Tawar",
+    "PoolWater": "Air Kolam Renang",
     "SeaWater": "Air Laut",
     "StrongThermite": "Campuran Termit II",
     "StrongWhiskey": "Wiski Asam",

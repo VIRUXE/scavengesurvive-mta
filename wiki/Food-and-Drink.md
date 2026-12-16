@@ -141,4 +141,4 @@ Neither value can go below 0, but a large penalty empties it at once and may sta
 
 - Water from a Bottle or Can waters a Plant Pot: `F` at the pot pours 0.1 L into it, and with a pot within reach that comes before drinking. See [Gardening](Gardening).
 - Petrol poured from a Petrol Can into an Empty Molotov makes a Molotov; see [Explosives](Explosives).
-- The Water Purifier turns bottles of sea water into bottles of water; see [Machines](Machines).
+- Stand in water and press `F` with an empty Bottle in hand. Inland water gives +4 thirst per sip, pool water costs 10 and sea water costs 40. The Water Purifier cleans all three for +12 per sip. See [Machines](Machines).

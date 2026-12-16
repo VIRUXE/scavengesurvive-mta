@@ -3383,7 +3383,7 @@
     },
     "WaterMachine": {
       "name": "Ūdens attīrītājs",
-      "tip": "Ieliec tajā Ūdens pudeles ar jūras ūdeni un uzpildi to ar Benzīna kannu – tā attīra ūdeni"
+      "tip": "Ieliec tajā Ūdens pudeles ar neattīrītu ūdeni un uzpildi to ar Benzīna kannu – tā attīra ūdeni"
     },
     "WeaponCrate": {
       "name": "Ieroču lāde",
@@ -3883,11 +3883,11 @@
       "scrapHelpStart": "Nospied 'Sākt', lai ieslēgtu iekārtu un pārvērstu noteiktus priekšmetus metāllūžņos.\nPriekšmeti, ko nevar pārvērst metāllūžņos, tiks iznīcināti.\n\nDegvielas daudzums: %.1f",
       "scrapMetal": "Metāllūžņi",
       "scrapTitle": "Lūžņu iekārta",
-      "seaWaterBottle": "Ūdens pudele (jūras ūdens)",
+      "seaWaterBottle": "Ūdens pudele (neattīrīts ūdens)",
       "start": "Sākt",
       "timeFormat": "%d minūtes %d sekundes",
       "title": "Iekārta",
-      "waterHelpStart": "Nospied 'Sākt', lai ieslēgtu iekārtu un attīrītu jūras ūdeni.\nKatra jūras ūdens pudele kļūst par dzeramā ūdens pudeli.\n\nDegvielas daudzums: %.1f",
+      "waterHelpStart": "Nospied 'Sākt', lai ieslēgtu iekārtu un attīrītu neattīrītu ūdeni.\nKatra neattīrīta ūdens pudele kļūst par dzeramā ūdens pudeli.\n\nDegvielas daudzums: %.1f",
       "waterTitle": "Ūdens attīrītājs"
     },
     "menu": {
@@ -3975,7 +3975,7 @@
       "plant": "Iestādi šīs kultūras sēklas Puķu podā, aplaisti to un nogatavojušos augu novāc ar Nazi. Augšana: %s soļi pa %s sekundēm.",
       "scrapMetal": "Katrs Metāllūžņu gabals dod vienu Attīrīta metāla gabalu.",
       "scrapValue": "Lūžņu vērtība: %s. Vienā reizē iznāk ne vairāk kā %s priekšmeti.",
-      "seaWater": "Vajag pudeli jūras ūdens; iegūsi tikpat daudz attīrīta ūdens."
+      "seaWater": "Vajag pudeli neattīrīta ūdens; iegūsi tikpat daudz attīrīta ūdens."
     },
     "sign": {
       "body": "Ievadi tekstu, kas tiks parādīts zemāk\nIerakstot '\\', sāksies jauna rindiņa.",
@@ -4151,6 +4151,8 @@
     "Orangeade": "Apelsīnu limonāde",
     "Petrol": "Benzīns",
     "ProteinPowder": "Proteīna pulveris",
+    "InlandWater": "Saldūdens",
+    "PoolWater": "Baseina ūdens",
     "SeaWater": "Jūras ūdens",
     "StrongThermite": "Termīta maisījums II",
     "StrongWhiskey": "Skābais viskijs",

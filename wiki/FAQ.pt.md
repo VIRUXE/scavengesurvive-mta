@@ -39,7 +39,7 @@ Respostas curtas às perguntas que os jogadores novos fazem, com a página que t
 
 **O Poste de terreno protege a minha base?** Não. Apenas avisa todos os que chegam a menos de 20 m de que estão a entrar ou a sair de território reclamado; não impede ninguém de construir, desmontar ou apanhar o que quer que seja. Quem protege são as defesas. Vê [Defesas](Defences).
 
-**O que aceita o Purificador de água?** Garrafas de água do mar, e hoje nada enche uma garrafa com água do mar, por isso a máquina fica parada. Vê [Máquinas](Machines).
+**O que aceita o Purificador de água?** Garrafas de água do mar, de rios, de lagos ou de piscinas. Entra na água com uma garrafa vazia na mão e prime `F`. Vê [Máquinas](Machines).
 
 **Como arranjo um Estojo de arma ou um Armário?** Não arranjas, por agora: nenhum tem receita e nenhum aparece como loot. Vê [Mobiliário](Furniture).
 

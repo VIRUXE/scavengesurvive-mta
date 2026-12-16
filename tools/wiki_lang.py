@@ -40,7 +40,7 @@ TEXTS = {
         "%s spawn points: %s": "%s pontos de aparecimento: %s",
         "; also ": "; também ",
         "; taken down again with a %s in %s, which gives the parts back": "; desmonta-se com %s em %s, que devolve as peças",
-        "A Water Purifier turns one holding Sea Water into one holding Water, see [Machines](Machines).": "Um Purificador de água transforma um com Água do mar num com Água, ver [Máquinas](Machines).",
+        "Stand in water with the empty bottle in hand and press `F`. The Water Purifier cleans sea, inland and pool water. See [Machines](Machines).": "Entra na água com a garrafa vazia na mão e prime `F`. O Purificador de água trata água do mar, de rios, de lagos e de piscinas. Ver [Máquinas](Machines).",
         "Already built in the world: %d (%s).": "Já construídos no mundo: %d (%s).",
         "Ammunition": "Munições",
         "Armour": "Colete",

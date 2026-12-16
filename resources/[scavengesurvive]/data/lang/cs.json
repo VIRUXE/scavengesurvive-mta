@@ -3383,7 +3383,7 @@
     },
     "WaterMachine": {
       "name": "Čistička vody",
-      "tip": "Vlož dovnitř Lahve s mořskou vodou a natankuj ho Kanystrem na benzín, vodu vyčistí"
+      "tip": "Vlož dovnitř Lahve s nečištěnou vodou a natankuj ho Kanystrem na benzín, vodu vyčistí"
     },
     "WeaponCrate": {
       "name": "Bedna se zbraněmi",
@@ -3883,11 +3883,11 @@
       "scrapHelpStart": "Zmáčkni 'Spustit' pro aktivaci stroje, který přemění některé předměty na šrot.\nPředměty, které nelze přeměnit na kovový šrot, budou zničeny.\n\nMnožství paliva: %.1f",
       "scrapMetal": "Kovový šrot",
       "scrapTitle": "Šrotovací stroj",
-      "seaWaterBottle": "Láhev vody (mořská voda)",
+      "seaWaterBottle": "Láhev vody (nečištěná voda)",
       "start": "Spustit",
       "timeFormat": "%d minut %d sekund",
       "title": "Stroj",
-      "waterHelpStart": "Zmáčkni 'Spustit' pro aktivaci stroje, který čistí mořskou vodu.\nKaždá láhev mořské vody se promění v láhev vody.\n\nMnožství paliva: %.1f",
+      "waterHelpStart": "Zmáčkni 'Spustit' pro aktivaci stroje, který čistí nečištěnou vodu.\nKaždá láhev nečištěné vody se promění v láhev vody.\n\nMnožství paliva: %.1f",
       "waterTitle": "Čistička vody"
     },
     "menu": {
@@ -3975,7 +3975,7 @@
       "plant": "Zasaď semena této plodiny do Květináče, zalij je a vzrostlou rostlinu sklidíš Nožem. Růst: %s kroků po %s sekundách.",
       "scrapMetal": "Každý Kovový šrot vyrobí jeden Rafinovaný kov.",
       "scrapValue": "Hodnota šrotu: %s. Výstup jedné dávky je omezen na %s předmětů.",
-      "seaWater": "Vyžaduje láhev mořské vody; vyrobí stejné množství čištěné vody."
+      "seaWater": "Vyžaduje láhev nečištěné vody; vyrobí stejné množství čištěné vody."
     },
     "sign": {
       "body": "Zadej text k zobrazení níže\nZadáním '\\' začneš nový řádek.",
@@ -4151,6 +4151,8 @@
     "Orangeade": "Oranžáda",
     "Petrol": "Benzín",
     "ProteinPowder": "Proteinový prášek",
+    "InlandWater": "Sladká voda",
+    "PoolWater": "Bazénová voda",
     "SeaWater": "Mořská voda",
     "StrongThermite": "Termitová směs II",
     "StrongWhiskey": "Kyselá whiskey",
