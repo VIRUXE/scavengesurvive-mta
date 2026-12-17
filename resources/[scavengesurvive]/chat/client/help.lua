@@ -11,7 +11,7 @@ local function loadFile(path, chunkName)
     return assert(loadstring(src, chunkName))()
 end
 local help = loadFile("shared/logic/help.lua", "=chat/help.lua")
-local chatLogic = loadFile("shared/logic/chat.lua", "=chat/chat.lua")
+local commands = loadFile("shared/logic/commands.lua", "=chat/commands.lua").COMMANDS
 local tips = loadFile("shared/logic/tips.lua", "=chat/tips.lua").TIPS
 local T = help.T
 local TOPICS = help.TOPICS
@@ -21,10 +21,21 @@ local PAD, MENU_W, BUTTON_H, BUTTON_GAP, FOOT_H = 12, 210, 34, 5, 44
 local YELLOW, WHITE, GREY = { 255, 200, 60 }, { 255, 255, 255 }, { 170, 170, 170 }
 local TIP_COLOUR, WARN_COLOUR = { 120, 225, 120 }, { 255, 120, 95 }
 local SELECTED, NORMAL = "FFFFC83C", "FFFFFFFF"
--- keys the help names that are not item binds: the radio, which the radio resource binds itself to R
-local FIXED_KEYS = { radio = "r" }
--- hud's default item keys (hud/client/keys.lua DEFAULTS): putaway stays unbound on purpose (hud answers Y itself,
--- MTA's team chat holds the key), so an unbound command shows its default
+-- luacheck: read globals getBoundKeys
+local FIXED_KEYS = { radio = "r", ranking = ".", help = "F1", channel = "tab", wheel = "mouse wheel", click = "mouse1" }
+local CONTROLS = {
+    crouch = "c",
+    sprint = "space",
+    walk = "lalt",
+    aim_weapon = "mouse2",
+    look_behind = "mouse3",
+    vehicle_look_behind = "mouse3",
+    horn = "h",
+    handbrake = "space",
+    sub_mission = "2",
+    vehicle_secondary_fire = "lctrl",
+    enter_exit = "f",
+}
 local DEFAULT_KEYS = {
     interact = "f",
     dropitem = "n",
@@ -33,6 +44,9 @@ local DEFAULT_KEYS = {
     reloadweapon = "r",
     chat = "t",
     enginebay = "e",
+    glovebox = "g",
+    goggles = "j",
+    voiceptt = "z",
 }
 
 local ui = nil -- the open window: { window, buttons, content = {elements}, page, inputMode }
@@ -71,12 +85,22 @@ local function keyOf(command)
     if FIXED_KEYS[command] then
         return FIXED_KEYS[command]
     end
-    local bound = getKeyBoundToCommand(command == "chat" and "chatbox" or command)
+    local default = CONTROLS[command]
+    if default then
+        local keys = getBoundKeys(command) or {}
+        return keys[default] and default or next(keys) or default
+    end
+    if command == "chat" then
+        local keys = getBoundKeys("chatbox") or {}
+        keys.y = nil -- MTA team chat, used here for putaway
+        return keys.t and "t" or next(keys) or DEFAULT_KEYS.chat
+    end
+    local bound = getKeyBoundToCommand(command)
     return bound or DEFAULT_KEYS[command]
 end
 
-local function text(english)
-    return help.fill(lang.text(english), keyOf)
+local function text(key)
+    return help.fill(lang.text(key), keyOf)
 end
 
 local function label(parent, x, y, w, h, str, font, colour, wrap)
@@ -123,33 +147,25 @@ local function showSteps(topic, x, y, w, h)
     end
 end
 
--- a two-column table; rows = { { left, right, colour = "#RRGGBB" } }, the left column yellow unless a colour is set
+-- Wrap both columns so longer translations and key combinations stay visible.
 local function showTable(columns, rows, x, y, w, h)
-    local grid = guiCreateGridList(x, y, w, h, false, ui.window)
-    ui.content[#ui.content + 1] = grid
-    guiSetFont(grid, BODY_FONT)
-    guiGridListSetSortingEnabled(grid, false)
-    guiGridListSetSelectionMode(grid, 2) -- nothing to select: it is a read-only table
-    guiGridListAddColumn(grid, columns[1], 0.3)
-    guiGridListAddColumn(grid, columns[2], 0.64)
-    for _, row in ipairs(rows) do
-        local r = guiGridListAddRow(grid)
-        local hex = row.colour and row.colour:match("^#(%x%x%x%x%x%x)$")
-        local rowColour = hex
-            and { tonumber(hex:sub(1, 2), 16), tonumber(hex:sub(3, 4), 16), tonumber(hex:sub(5, 6), 16) }
-        for col = 1, 2 do
-            local colour = rowColour or (col == 1 and YELLOW or WHITE)
-            guiGridListSetItemText(grid, r, col, tostring(row[col] or ""), false, false)
-            guiGridListSetItemColor(grid, r, col, colour[1], colour[2], colour[3])
-        end
+    local pane = guiCreateScrollPane(x, y, w, h, false, ui.window)
+    ui.content[#ui.content + 1] = pane
+    local left = math.floor((w - 24) * 0.36)
+    local right = w - 24 - left
+    local lineH = fontHeight(BODY_FONT) + 1
+    local cy = 2
+    local function row(values, font, colour)
+        local lines = math.max(wrappedLines(values[1], font, left - 16), wrappedLines(values[2], font, right - 4))
+        local height = lines * lineH + 4
+        label(pane, 0, cy, left - 12, height, values[1], font, colour, true)
+        label(pane, left, cy, right, height, values[2], font, WHITE, true)
+        cy = cy + height + 6
     end
-    return y + h
-end
-
-local function commandRows()
-    local code = lang.code()
-    local upstream = chatLogic.helpWindow(exports.data:t(code, "chat.info.commandsText"), lang.text).rows
-    return help.commandRows(upstream, lang.text)
+    row(columns, BUTTON_FONT, WHITE)
+    for _, values in ipairs(rows) do
+        row(values, BODY_FONT, YELLOW)
+    end
 end
 
 local showPage
@@ -175,15 +191,15 @@ local function setPage(page)
     local y = 30 + headH + 8
     local h = ui.h - y - FOOT_H - PAD
     if topic.kind == "keys" then
-        local tableH = h - 70
-        showTable({ lang.text(T.key), lang.text(T.action) }, help.keyRows(keyOf, lang.text), x, y, w, tableH)
         local str = lang.text(T.tipLabel) .. ":  " .. text(topic.tip)
         local lineH = fontHeight(BODY_FONT) + 1
         local lines = wrappedLines(str, BODY_FONT, w - 4)
+        local tableH = h - lines * lineH - 12
+        showTable({ lang.text(T.key), lang.text(T.action) }, help.keyRows(keyOf, lang.text), x, y, w, tableH)
         ui.content[#ui.content + 1] =
             label(ui.window, x, y + tableH + 8, w, lines * lineH + 2, str, BODY_FONT, TIP_COLOUR, true)
     elseif topic.kind == "commands" then
-        showTable({ lang.text(T.command), lang.text(T.action) }, commandRows(), x, y, w, h)
+        showTable({ lang.text(T.command), lang.text(T.description) }, help.commandRows(commands, lang.text), x, y, w, h)
     else
         showSteps(topic, x, y, w, h)
     end

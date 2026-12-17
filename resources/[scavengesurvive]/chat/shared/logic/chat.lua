@@ -174,34 +174,9 @@ end
 -- Info commands (upstream player/commands.pwn) as ui showInfo specs (CEGUI windows: a table, or coloured
 -- paragraphs from SA-MP dialog text).
 
--- GENCOMDHELP lines of upstream commands the port leaves out: /restartinfo (the port has no scheduled restart and
--- saves continuously, so upstream's restart and saving notes do not apply).
-chat.DROPPED_HELP = { restartinfo = true }
-
--- Upstream's /help ends with "coded and owned by Southclaws ... all rights reserved"; the port credits both instead.
--- lang:begin
-chat.HELP_FOOTER = "chat.help.footer"
--- lang:end
-
 -- tr(text): the window's own labels in the reader's language (the server passes lang.textFor for the player)
 local function identity(s)
     return exports.data:t("en", s)
-end
-
--- The /help window: each "#RRGGBB/command - description" line becomes a row in its colour; upstream's other text
--- (the ownership line) gives way to HELP_FOOTER.
-function chat.helpWindow(text, tr)
-    tr = tr or identity
-    local rows = {}
-    for line in (tostring(text or "") .. "\n"):gmatch("(.-)\n") do
-        local colour, cmd, desc = line:match("^%s*(#%x%x%x%x%x%x)(/%S+)%s+%-%s+(.+)$")
-        if cmd and not chat.DROPPED_HELP[cmd:sub(2)] then
-            rows[#rows + 1] = { cmd, desc, colour = colour }
-        end
-    end
-    local columns = { tr("chat.list.command"), tr("chat.list.description") }
-    local footer = "#AFAFAF" .. tr(chat.HELP_FOOTER)
-    return { title = tr("chat.info.generalTitle"), columns = columns, rows = rows, footer = footer }
 end
 
 -- /chatinfo: the text as coloured paragraphs.

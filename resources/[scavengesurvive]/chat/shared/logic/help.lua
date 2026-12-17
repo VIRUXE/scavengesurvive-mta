@@ -1,8 +1,4 @@
--- The /help window's content (client/help.lua draws it): short topics in plain words for a player who has never
--- played a survival game. Upstream's /help was only the GENCOMDHELP command list (core/player/commands.pwn) and
--- its crafting help sat behind /recipes (core/player/recipes.pwn Dialog_ShowCraftHelp); the port gathers the basics
--- in one place. {interact}, {putaway}, {dropitem}, {inventory}, {reloadweapon}, {enginebay} and {chat} stand for
--- the key the player has bound to that command, so the text names the key they really press.
+-- The in-game guide. Placeholders use the same key lookup as the rotating tips.
 local help = {}
 
 -- lang:begin
@@ -15,6 +11,7 @@ local T = {
     key = "chat.help.keyHeader",
     action = "chat.help.actionHeader",
     command = "chat.list.command",
+    description = "chat.list.description",
     hold = "chat.help.hold",
     tipLabel = "chat.help.tipLabel",
     warnLabel = "chat.help.warnLabel",
@@ -26,23 +23,13 @@ local T = {
         "chat.help.startFind",
         "chat.help.startSearch",
         "chat.help.startPickup",
-        "chat.help.startBars",
+        "chat.help.chooser",
+        "tutorial.hint.bars",
         "chat.help.startPlayers",
     },
     startTip = "chat.help.startTip",
 
     keysTitle = "chat.help.keysTitle",
-    keyInteract = "chat.help.keyInteract",
-    keyInteractHold = "chat.help.keyInteractHold",
-    keyPutaway = "chat.help.keyPutaway",
-    keyDropitem = "chat.help.keyDropitem",
-    keyInventory = "chat.help.keyInventory",
-    keyReload = "chat.help.keyReload",
-    keyChat = "chat.help.keyChat",
-    keyCarEngine = "chat.help.keyCarEngine",
-    keyCarLights = "chat.help.keyCarLights",
-    keyCarRadio = "chat.help.keyCarRadio",
-    keyEngine = "chat.help.keyEngine",
     keysTip = "chat.help.keysTip",
 
     aliveTitle = "chat.help.aliveTitle",
@@ -50,9 +37,12 @@ local T = {
         "chat.help.aliveEat",
         "chat.help.aliveDrink",
         "chat.help.aliveLowBars",
-        "chat.help.aliveRaw",
+        "chat.help.gas",
         "chat.help.aliveBleed",
         "chat.help.aliveBandage",
+        "chat.tips.wounds",
+        "chat.tips.dirtyBandage",
+        "chat.tips.antibiotics",
         "chat.help.aliveInventory",
     },
     aliveWarn = "chat.help.aliveWarn",
@@ -76,6 +66,8 @@ local T = {
         "chat.help.weaponsReload",
         "chat.help.weaponsHolster",
         "chat.help.weaponsMelee",
+        "chat.tips.raiseHands",
+        "chat.help.disarm",
     },
     weaponsWarn = "chat.help.weaponsWarn",
 
@@ -84,13 +76,16 @@ local T = {
         "chat.help.carsCondition",
         "chat.help.carsEnter",
         "chat.help.carsEngine",
+        "tutorial.hint.dashboard",
         "chat.help.carsFuel",
         "chat.help.carsBonnet",
         "chat.help.carsRepair",
+        "chat.help.tyres",
         "chat.help.carsTrunk",
         "chat.help.carsLock",
+        "chat.tips.carMoved",
+        "chat.tips.carLock",
     },
-    carsWarn = "chat.help.carsWarn",
 
     craftTitle = "chat.help.craftTitle",
     craftSteps = {
@@ -108,6 +103,7 @@ local T = {
         "chat.help.deathLoot",
         "chat.help.deathRespawn",
         "chat.help.deathQuit",
+        "chat.tips.quitHurt",
     },
     deathTip = "chat.help.deathTip",
 
@@ -115,6 +111,10 @@ local T = {
     talkSteps = {
         "chat.help.talkPress",
         "chat.help.talkChannels",
+        "chat.help.chatKeys",
+        "chat.help.voice",
+        "tutorial.hint.radio",
+        "chat.tips.radio",
         "chat.help.talkAdmins",
         "chat.help.talkReport",
         "chat.help.talkBug",
@@ -123,13 +123,16 @@ local T = {
     talkTip = "chat.help.talkTip",
 
     commandsTitle = "chat.help.commandsTitle",
-    cmdRecipes = "chat.commands.recipes",
-    cmdChatModes = "chat.help.cmdChatModes",
     cmdReport = "chat.help.cmdReport",
     cmdBug = "chat.help.cmdBug",
-    cmdLang = "chat.commands.lang",
-    cmdLock = "chat.commands.lock",
-    cmdRadio = "chat.commands.radio",
+    tutorialTitle = "chat.help.tutorialTitle",
+    tutorialSteps = { "tutorial.msg.goal", "chat.help.tutorialExit" },
+    foodTitle = "chat.help.foodTitle",
+    foodSteps = { "chat.tips.rawFood", "chat.tips.campfire", "chat.tips.salty", "chat.help.fish", "item.SeedBag.tip" },
+    buildTitle = "chat.help.buildTitle",
+    buildSteps = { "chat.tips.defences", "chat.help.placement", "chat.tips.keypad", "chat.help.doors" },
+    rankTitle = "ranking.window.title",
+    rankSteps = { "chat.help.ranking", "chat.help.skills" },
 }
 -- lang:end
 
@@ -139,40 +142,56 @@ help.T = T
 help.TOPICS = {
     { id = "start", title = T.startTitle, steps = T.startSteps, tip = T.startTip },
     { id = "keys", title = T.keysTitle, kind = "keys", tip = T.keysTip },
+    { id = "tutorial", title = T.tutorialTitle, steps = T.tutorialSteps },
     { id = "alive", title = T.aliveTitle, steps = T.aliveSteps, warn = T.aliveWarn },
+    { id = "food", title = T.foodTitle, steps = T.foodSteps },
     { id = "items", title = T.itemsTitle, steps = T.itemsSteps, tip = T.itemsTip },
     { id = "weapons", title = T.weaponsTitle, steps = T.weaponsSteps, warn = T.weaponsWarn },
-    { id = "cars", title = T.carsTitle, steps = T.carsSteps, warn = T.carsWarn },
+    { id = "cars", title = T.carsTitle, steps = T.carsSteps },
     { id = "craft", title = T.craftTitle, steps = T.craftSteps, tip = T.craftTip },
+    { id = "build", title = T.buildTitle, steps = T.buildSteps },
     { id = "death", title = T.deathTitle, steps = T.deathSteps, tip = T.deathTip },
+    { id = "ranking", title = T.rankTitle, steps = T.rankSteps },
     { id = "talk", title = T.talkTitle, steps = T.talkSteps, tip = T.talkTip },
     { id = "commands", title = T.commandsTitle, kind = "commands" },
 }
 
--- { command, text, hold } rows of the Keys table; hold = the row is "Hold <key>"
+-- The controls are identifiers, only their descriptions are translated.
 help.KEY_ROWS = {
-    { "interact", T.keyInteract },
-    { "interact", T.keyInteractHold, hold = true },
-    { "putaway", T.keyPutaway },
-    { "dropitem", T.keyDropitem },
-    { "inventory", T.keyInventory },
-    { "reloadweapon", T.keyReload },
-    { "chat", T.keyChat },
-    { "putaway", T.keyCarEngine, hold = true },
-    { "dropitem", T.keyCarLights },
-    { "radio", T.keyCarRadio },
-    { "enginebay", T.keyEngine },
-}
-
--- the port's commands upstream's GENCOMDHELP list does not name
-help.EXTRA_COMMANDS = {
-    { "/recipes", T.cmdRecipes },
-    { "/l  /g  /r", T.cmdChatModes },
-    { "/report <name>", T.cmdReport },
-    { "/bug", T.cmdBug },
-    { "/lang", T.cmdLang },
-    { "/lock", T.cmdLock },
-    { "/radio", T.cmdRadio },
+    { "ranking", "ranking.window.title", hold = true },
+    { "help", "chat.help.title" },
+    { "interact", "chat.help.keyInteract" },
+    { "interact", "chat.help.keyInteractHold", hold = true },
+    { "enter_exit", "hud.action.enter" },
+    { "wheel", "hud.action.chooseAction" },
+    { "click", "chat.help.confirm" },
+    { "putaway", "chat.help.keyPutaway" },
+    { "dropitem", "chat.help.keyDropitem" },
+    { "dropitem", "chat.help.removeGear" },
+    { "inventory", "chat.help.keyInventory" },
+    { "reloadweapon", "chat.help.keyReload" },
+    { "dropitem", "hud.weapon.holdUnload" },
+    { "interact", "hud.action.holdMachineMenu" },
+    { "goggles", "chat.help.light" },
+    { "enginebay", "chat.help.doors" },
+    { "walk", "chat.help.placement" },
+    { "crouch", "chat.help.sit", hold = true },
+    { "sprint", "chat.help.surrender", combo = "crouch" },
+    { "aim_weapon", "/aimshout", combo = "look_behind" },
+    { "vehicle_look_behind", "/aimshout", combo = "horn" },
+    { "chat", "chat.help.keyChat" },
+    { "channel", "chat.help.channel" },
+    { "voiceptt", "chat.help.voice" },
+    { "radio", "chat.help.keyCarRadio" },
+    { "enginebay", "chat.help.keyEngine" },
+    { "putaway", "chat.help.accessory" },
+    { "putaway", "chat.help.keyCarEngine", hold = true },
+    { "dropitem", "chat.help.keyCarLights" },
+    { "interact", "hud.action.openTrunk" },
+    { "glovebox", "chat.help.glovebox" },
+    { "handbrake", "hud.action.tapHandbrake" },
+    { "sub_mission", "hud.action.toggleLocks" },
+    { "vehicle_secondary_fire", "hud.action.hitchTrailer", alternate = "hud.action.unhitchTrailer" },
 }
 
 -- the default tr: English, for a caller with no player to translate for
@@ -188,7 +207,7 @@ end
 
 -- a text with its {command} tokens replaced by the keys bound to them
 function help.fill(text, keyOf)
-    return (tostring(text):gsub("{(%w+)}", function(command)
+    return (tostring(text):gsub("{([%w_]+)}", function(command)
         return keyLabel(command, keyOf)
     end))
 end
@@ -199,25 +218,35 @@ function help.keyRows(keyOf, tr)
     local rows = {}
     for _, row in ipairs(help.KEY_ROWS) do
         local key = keyLabel(row[1], keyOf)
+        if row.combo then
+            key = key .. " + " .. keyLabel(row.combo, keyOf)
+        end
         if row.hold then
             key = string.format(tr(T.hold), key)
         end
-        rows[#rows + 1] = { key, help.fill(tr(row[2]), keyOf) }
+        local action = row[2]:sub(1, 1) == "/" and row[2] or tr(row[2])
+        if row.alternate then
+            action = action .. " / " .. tr(row.alternate)
+        end
+        rows[#rows + 1] = { key, help.fill(action, keyOf) }
     end
     return rows
 end
 
--- the Commands table: upstream's GENCOMDHELP rows (chat.helpWindow) and then the port's own, all in one colour
--- per row; rows = { { "/cmd", "description", colour = "#RRGGBB" } }
-function help.commandRows(upstreamRows, tr)
+-- Reuse the public chat registry. Only the two player reports live in the staff registry.
+function help.commandRows(commands, tr)
     tr = tr or identity
     local rows = {}
-    for _, row in ipairs(upstreamRows or {}) do
-        rows[#rows + 1] = row
+    for _, command in ipairs(commands) do
+        local usage = "/" .. command.name
+        for _, param in ipairs(command.params or {}) do
+            local name = param.choices and table.concat(param.choices, "|") or tr(param.name)
+            usage = usage .. " " .. (param.optional and "[" .. name .. "]" or "<" .. name .. ">")
+        end
+        rows[#rows + 1] = { usage, tr(command.about) }
     end
-    for _, row in ipairs(help.EXTRA_COMMANDS) do
-        rows[#rows + 1] = { row[1], tr(row[2]), colour = "#FFFFFF" }
-    end
+    rows[#rows + 1] = { "/report", tr(T.cmdReport) }
+    rows[#rows + 1] = { "/bug", tr(T.cmdBug) }
     return rows
 end
 
