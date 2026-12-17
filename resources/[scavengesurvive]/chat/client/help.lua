@@ -308,7 +308,7 @@ end)
 
 -- F1 opens and closes the window. A raw key, not a bind: the open window sets "no_binds", and F1 has to close it too.
 addEventHandler("onClientKey", root, function(key, press)
-    if key ~= "f1" or not press or isMTAWindowActive() or isMainMenuActive() then
+    if key ~= FIXED_KEYS.help or not press or isMTAWindowActive() or isMainMenuActive() then
         return
     end
     cancelEvent()
