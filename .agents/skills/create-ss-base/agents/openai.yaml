@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scavenge & Survive Base Builder"
+  short_description: "Scout and model new player base locations in MTA"
+  default_prompt: "Use $create-ss-base to build a realistic Scavenge & Survive base shell at my coordinates or scout a site if I haven’t supplied one."
