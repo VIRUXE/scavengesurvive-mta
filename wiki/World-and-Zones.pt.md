@@ -23,6 +23,8 @@ Nas barricadas e nas pilhas de sucata encontram-se dois tipos de carro desmantel
 
 Os cinco barracões de tábuas nas colinas de Tierra Robada são refeitos na mesma implantação. As paredes têm espessura, a frente aberta é um vão com caixilho e as duas portas abertas, a divisão lateral mantém o seu telhado de chapa, e o telhado comprido é chapa ondulada enferrujada sobre barrotes e postes de madeira. O chão fica à altura antiga, por isso a encosta continua a aparecer por baixo.
 
+Debaixo da torre norte da ponte Gant, dois pontões dão acesso ao posto de manutenção. Aproxima-te de barco pelo lado de San Fierro ou nada até às escadas na ponta de qualquer dos pontões. A oficina tem espaço para construir, uma arrecadação separada e escadas para a sala de rádio. Leva as tuas próprias [defesas](Defences) para proteger a entrada e a arrecadação.
+
 ## Onde está o saque {#where-the-loot-is}
 Cada zona tem um conjunto fixo de pontos de saque e pode ter 2 itens por ponto, por isso as cidades são muito mais ricas do que o campo: Los Santos tem cerca de 4000 pontos de saque, San Fierro 3200, Las Venturas 2000, Red County 650, Bone County 550, Flint County 500 e Tierra Robada 180. Como e quando se enchem está em [Saque e reaparecimento](Loot-and-Respawn).
 

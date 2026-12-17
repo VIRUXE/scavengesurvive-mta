@@ -24,6 +24,8 @@ Road barricades and scrapyard piles contain two kinds of stripped car: a lowride
 
 The five plank huts on the Tierra Robada hills are rebuilt on the same footprint. The walls have thickness, the open front is a framed bay with both doors swung out, a side room keeps its own tin roof, and the long roof is rusted corrugated sheet on rafters and timber posts. The floor stays at the old height, so the slope still shows underneath.
 
+Under the north tower of Gant Bridge, two jetties lead up to the maintenance station. Approach from the San Fierro side by boat or swim to the steps at the end of either jetty. The workshop has room to build, with a separate storeroom and stairs to the radio room. Bring your own [defences](Defences) to secure the entrance and storeroom.
+
 ## Where the loot is
 
 Every zone has a fixed set of loot points and may hold 2 items per point, so the cities are far richer than the countryside: Los Santos has about 4,000 loot points, San Fierro 3,200, Las Venturas 2,000, Red County 650, Bone County 550, Flint County 500 and Tierra Robada 180. How and when they fill is on [Loot & Respawn](Loot-and-Respawn).
