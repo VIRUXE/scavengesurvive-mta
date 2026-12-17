@@ -1,0 +1,13 @@
+<meta>
+    <info author="Scavenge &amp; Survive" name="Gant Bridge north pier" type="script" description="Marine maintenance station and boat landing"/>
+    <min_mta_version client="1.6.0-9.21695"/>
+    <script src="server/main.lua" type="server"/>
+    <script src="client/main.lua" type="client" cache="false"/>
+    <file src="files/v2/pier.col"/>
+    <file src="files/v2/detail.col"/>
+    <file src="files/v2/pier.txd"/>
+    <file src="files/v2/pier.dff"/>
+    <file src="files/v2/radio.dff"/>
+    <file src="files/v2/fittings.dff"/>
+    <file src="files/v2/panes.dff"/>
+</meta>
