@@ -21,8 +21,8 @@ if ($Prod) {
     $remote = 'D=/gta/sa/mta/servers/scavengesurvive/mods/deathmatch; ' +
         'P=$(grep -oP ''\*dev\.http_pass" value="\K[^"]*'' $D/settings.xml); ' +
         'curl -sf -u "rcon:$P" -H "Content-Type: application/json" --data-binary @- http://127.0.0.1:22005/dev/call/rcon'
-    $json = $body | ssh -o BatchMode=yes nasa $remote
-    if ($LASTEXITCODE -ne 0) { throw "rcon request on nasa failed (ssh/curl exit $LASTEXITCODE; is the server up with the dev resource started?)" }
+    $json = $body | ssh -o BatchMode=yes thinkcentre $remote
+    if ($LASTEXITCODE -ne 0) { throw "rcon request on thinkcentre failed (ssh/curl exit $LASTEXITCODE; is the server up with the dev resource started?)" }
     $r = $json | ConvertFrom-Json
 } else {
     $xml = [xml](Get-Content -LiteralPath $Settings -Raw)

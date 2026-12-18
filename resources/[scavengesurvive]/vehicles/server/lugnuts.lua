@@ -180,12 +180,41 @@ return function(ctx)
         end, 200, 0)
     end
 
+    -- True when the player is in their private tutorial room (the server-set, client-denied tutorial.room data) and
+    -- the vehicle is the transient one sharing that room's dimension.
+    local function inTutorial(player, vehicle)
+        local room = getElementData(player, "tutorial.room")
+        if type(room) ~= "table" or not tonumber(room.dim) then
+            return false
+        end
+        local inf = info[vehicle]
+        return inf ~= nil
+            and inf.transient == true
+            and getElementInterior(player) == 0
+            and getElementInterior(vehicle) == 0
+            and getElementDimension(player) == room.dim
+            and getElementDimension(vehicle) == room.dim
+    end
+
+    -- A newcomer's mistake refused before the nuts: told why, logged like any other refusal.
+    local function tutorialRefuse(player, vehicle, wheel, code, key)
+        log.event(
+            "vehicle.wheelRefused",
+            vehicleLine(vehicle, { player = player, ok = false, code = code, wheel = wheel })
+        )
+        toast(player, lang.textFor(player, key))
+    end
+
     -- Taking a wheel off starts at once. Fitting needs a wheel of the vehicle's style laid within 3 m: a good one goes
     -- on before a flat one
     -- (a flat just taken off lies at the player's feet), the nearest of its kind, and
     -- the job is refused up front when there is none, so nobody turns every nut for nothing.
+    -- In the tutorial room a healthy tyre is never taken off, and a flat is never fitted.
     local function begin(player, vehicle, wheel, removing, held, px, py, pz, tires)
         if removing then
+            if tires[wheel] == 0 and inTutorial(player, vehicle) then
+                return tutorialRefuse(player, vehicle, wheel, "TUTORIAL_HEALTHY", "tutorial.hint.healthyWheel")
+            end
             return start(player, vehicle, wheel, removing, held, px, py, pz, tires)
         end
         -- only this vehicle's own wheel style fits: Truck wheels do not go on a Sport car
@@ -241,6 +270,10 @@ return function(ctx)
                 local heldNow = exports.items:getHeld(player)
                 if not current or activeActions[player] or not heldNow or heldNow.id ~= held.id then
                     return
+                end
+                -- good wheels sort first, so a flat here means no spare lies within reach
+                if wheels.isFlat(row.type_uname) and inTutorial(player, vehicle) then
+                    return tutorialRefuse(player, vehicle, wheel, "TUTORIAL_NEED_SPARE", "tutorial.hint.needSpare")
                 end
                 start(
                     player,

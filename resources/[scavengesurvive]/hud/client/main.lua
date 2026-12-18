@@ -420,13 +420,10 @@ local function settingDefence()
 end
 
 -- something else is drawn over the skill bars' corner: a window with the mouse up (inventory and other lists,
--- help, recipes, staff panels, the lug nut view), the tutorial checklist on the right, or the help tip (whose
+-- help, recipes, staff panels, the lug nut view) or the help tip (whose
 -- right end meets long skill names on 4:3)
 local function skillCornerTaken()
-    return isCursorShowing()
-        or uiListIsOpen()
-        or (running("tutorial") and exports.tutorial:checklistShown() == true)
-        or (running("ui") and exports.ui:tipIsShown() == true)
+    return isCursorShowing() or uiListIsOpen() or (running("ui") and exports.ui:tipIsShown() == true)
 end
 
 -- one meter slip (web/src/hud/types.ts MeterView): value 0..100 in whole numbers (so the view only changes when the

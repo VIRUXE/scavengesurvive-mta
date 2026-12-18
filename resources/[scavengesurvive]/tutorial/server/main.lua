@@ -27,7 +27,6 @@ local room, spawn = logic.ROOM, logic.SPAWN
 -- luacheck: push ignore 631
 -- lang:begin
 local GOAL = "tutorial.msg.goal"
-local COMPLETE = "tutorial.msg.complete"
 local DONE = "tutorial.msg.done"
 local ROOM_LOADING = "tutorial.msg.roomLoading"
 local DASHBOARD_TIP = "tutorial.hint.dashboard"
@@ -35,7 +34,7 @@ local EXTRAS_TIP = "tutorial.hint.beforeYouGo"
 -- lang:end
 -- luacheck: pop
 
--- player -> { charId, accountId, dim, entered, vehicle, ending, real = {...}, extrasTimer, checkTimer, guide }
+-- player -> session, including kit (item id -> uname) and stored (uname -> in a container)
 local sessions = {}
 local completed = {} -- account id -> true once its tutorial is completed (accounts.tutorial_done)
 
@@ -91,14 +90,15 @@ local function freeDimension()
     end
 end
 
-local function createKit(player, dim)
+local function createKit(player, s)
     local pending = #logic.ITEMS
     for _, it in ipairs(logic.ITEMS) do
         local data = it.data and toJSON(it.data, true):sub(2, -2) or nil
         local rz = it.spin and math.random() * 360 or 0
-        local params = { it.uname, nil, data, it.x, it.y, it.z, rz, 0, dim, nil, nil, n = 11 }
+        local params = { it.uname, nil, data, it.x, it.y, it.z, rz, 0, s.dim, nil, nil, n = 11 }
         db.call("item_create", params, function(res)
             if res and res.ok then
+                s.kit[tonumber(res.payload.item_id)] = it.uname
                 triggerEvent("itemCreated", resourceRoot, res.payload.item_id)
             else
                 util.log("tutorial", "warn", "no %s: %s", it.uname, res and res.code or "DB_ERROR")
@@ -222,11 +222,12 @@ local function checkCompleted(player, s)
         exports.vehicles:setVehicleLockState(v, 0)
     end
     local snap = snapshot(player, v)
-    local step, hint, tool = logic.guide(snap)
-    local key = step .. "|" .. hint .. "|" .. (tool or "")
+    snap.stored = s.stored
+    local step, hint, tool, progress = logic.guide(snap)
+    local key = step .. "|" .. hint .. "|" .. (tool or "") .. "|" .. (progress or "")
     if s.guide ~= key then
         s.guide = key
-        triggerClientEvent(player, "tutorialStepChanged", player, step, hint, tool)
+        triggerClientEvent(player, "tutorialStepChanged", player, step, hint, tool, progress)
     end
     if not snap.driver or not logic.completed(snap.health, snap.fuel, snap.engineOn, snap.kmh, snap.wheels) then
         return
@@ -235,7 +236,6 @@ local function checkCompleted(player, s)
     completed[s.accountId] = true
     db.exec("UPDATE accounts SET tutorial_done = 1 WHERE id = ?", { s.accountId })
     triggerClientEvent(player, "tutorialCompleted", player)
-    exports.ui:showTip(player, lang.textFor(player, COMPLETE), false, logic.COMPLETE_MS, true)
     s.extrasTimer = setTimer(function()
         if sessions[player] == s and not s.ending then
             exports.ui:showTip(player, lang.textFor(player, EXTRAS_TIP), false, logic.INTRO_MS, true)
@@ -281,7 +281,7 @@ net.handler("tutorialRoomReady", function(player, dim)
     if not getElementData(player, "auth.reauthProtection") then
         setElementFrozen(player, s.wasFrozen)
     end
-    createKit(player, dim)
+    createKit(player, s)
     createVehicle(player, s)
     -- A closure keeps the live session; MTA copies tables passed as timer arguments.
     s.checkTimer = setTimer(function()
@@ -291,7 +291,6 @@ net.handler("tutorialRoomReady", function(player, dim)
         end
     end, logic.CHECK_MS, 0)
     showTutorial(player, s)
-    exports.ui:showTip(player, tipText(player, "tutorial.hint.welcome"), false, logic.INTRO_MS, true)
     log.event("tutorial.started", { player = player, character_id = s.charId, account_id = s.accountId, dim = dim })
 end, { rate = 2 })
 
@@ -312,6 +311,8 @@ local function start(player, accountId)
         charId = charId,
         accountId = accountId,
         dim = dim,
+        kit = {},
+        stored = {},
         wasFrozen = isElementFrozen(player),
         real = { x, y, z, getElementInterior(player), getElementDimension(player) },
     }
@@ -452,12 +453,17 @@ addEventHandler("characterSpawned", root, function()
     startIfDue(source)
 end)
 
--- The tips an item move earns.
-addEventHandler("itemMoved", root, function(_, from, to, containerId)
+-- Kit tools go through the hand when put away or taken out. Moving between containers
+-- raises no itemMoved event, so remember only that the tool is stored, never which container.
+addEventHandler("itemMoved", root, function(itemId, from, to, containerId)
     local player = source
     local s = sessions[player]
     if not s or s.ending then
         return
+    end
+    local uname = s.kit[tonumber(itemId)]
+    if uname then
+        s.stored[uname] = to == "container"
     end
     if to ~= "container" then
         local key = logic.moveTipKey(from, to)

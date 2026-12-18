@@ -24,7 +24,7 @@ Tudo o que o HUD te diz sobre ti está numa faixa ao longo da margem direita do 
 - **Carimbos**: um carimbo de borracha para uma condição em vigor: `A respirar gás` enquanto o gás passa pela tua proteção, `A sangrar` enquanto sangras ([Hemorragias e feridas](Bleeding-and-Wounds)).
 - **Lista de teclas**: etiquetas de papel, a tecla em letra simples e a ação à mão; vê abaixo.
 - **Voz**: os nomes dos jogadores que ouves a falar e, enquanto falas, um carimbo com o teu canal; vê [Voz](Voice).
-- **Competências**: uma ficha `+Reparação` durante 5 segundos depois de uma ação treinar uma [competência](Skills) e, por baixo, uma ficha pequena por competência com a sua barra (as dez mais altas, quando tens mais). Ficam guardadas enquanto uma janela com o rato está aberta, a lista de verificação do tutorial ou uma dica de ajuda cobre o canto, ou estás a colocar uma defesa.
+- **Competências**: uma ficha `+Reparação` durante 5 segundos depois de uma ação treinar uma [competência](Skills) e, por baixo, uma ficha pequena por competência com a sua barra (as dez mais altas, quando tens mais). Ficam guardadas enquanto uma janela com o rato está aberta, uma dica de ajuda cobre o canto, ou estás a colocar uma defesa.
 - **Nome do veículo**: enquanto conduzes, o nome do veículo numa ficha de título. As portas, o motor, o combustível e a velocidade estão no [Painel do condutor](Drivers-Dashboard), em baixo ao centro; os danos vêem-se no próprio veículo, como fumo do motor e danos na carroçaria. Vê [Veículos](Vehicles), [Combustível](Fuel) e [Reparações e fechaduras](Repairing-and-Locks).
 - **Site**: o endereço do site do servidor a giz, no fundo.
 

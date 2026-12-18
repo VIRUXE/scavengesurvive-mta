@@ -6,16 +6,15 @@ import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { wiki } from "./scripts/wiki.mjs";
 import { execFileSync } from "node:child_process";
 
-// Preview exactly the view produced by chat/client/help.lua, including the real command registry.
-const helpPreview = (): Plugin => ({
-  name: "help-preview",
+const luaPreview = (name: "help" | "tutorial"): Plugin => ({
+  name: `${name}-preview`,
   configureServer(server) {
-    server.middlewares.use("/help-preview", (req, res) => {
+    server.middlewares.use(`/${name}-preview`, (req, res) => {
       const code = new URL(req.url ?? "/", "http://localhost").searchParams.get("lang") ?? "";
       const cwd = fileURLToPath(new URL("../", import.meta.url));
-      const lua = join(cwd, ".lua/bin/lua.exe");
+      const lua = join(cwd, process.platform === "win32" ? ".lua/bin/lua.exe" : ".lua/bin/lua");
       res.setHeader("Content-Type", "application/json");
-      res.end(execFileSync(existsSync(lua) ? lua : "lua", ["web/scripts/mock-help.lua", /^[a-z]{2,4}$/.test(code) ? code : "en"], { cwd }));
+      res.end(execFileSync(existsSync(lua) ? lua : "lua", [`web/scripts/mock-${name}.lua`, /^[a-z]{2,4}$/.test(code) ? code : "en"], { cwd }));
     });
   },
 });
@@ -36,7 +35,7 @@ const models = (): Plugin => ({
 
 export default defineConfig({
   base: "./",
-  plugins: [svelte(), models(), wiki(), helpPreview()],
+  plugins: [svelte(), models(), wiki(), luaPreview("help"), luaPreview("tutorial")],
   define: { __GAME__: "false" },
   server: { port: 5174, strictPort: true },
   build: { target: "chrome109" },

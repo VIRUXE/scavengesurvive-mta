@@ -5,7 +5,7 @@ M.DIMENSION_BASE = 61000
 M.DIMENSION_COUNT = 1000
 M.TIP_MS = 20000
 M.INTRO_MS = 25000
-M.COMPLETE_MS = 6000 -- the completion tip, before the extras tip takes its place
+M.COMPLETE_MS = 6000 -- leave the completion message on its own before the extras tip
 M.CHECK_MS = 1000
 M.ROOM_RETRY_MS = 5000
 M.VEHICLE_RETRY_MS = 10000 -- a Bobcat asked for and not there after this long is asked for again
@@ -124,11 +124,8 @@ local function needTool(held, tool)
     return held and "PUT_DOWN" or "PICK_UP"
 end
 
--- The step the player is on and what to tell them, from a live snapshot (nothing is remembered, so a step undone or
--- done out of order is always judged on how things stand): { bonnetOpen, health, wheels = {fl, rl, fr, rr}, fuel,
--- engineOn, ignition, seated, driver, kmh, held = uname or nil }. Returns step (index into STEPS), hint (a key in
--- the client's HINTS) and tool (the item the hint names, or nil).
-function M.guide(snap)
+-- The first unfinished task, even when repairs were undone or completed out of order.
+local function nextAction(snap)
     local held = snap.held
     local health = tonumber(snap.health) or 0
     -- 1: the bonnet (nothing left to open once the engine is mended)
@@ -142,7 +139,7 @@ function M.guide(snap)
     end
     -- 3: the tyres
     if not M.wheelsOk(snap.wheels) then
-        if snap.engineOn then
+        if snap.driver and snap.engineOn then
             return 3, "TYRES_ENGINE_OFF"
         end
         local missing = false
@@ -150,11 +147,14 @@ function M.guide(snap)
             missing = missing or (snap.wheels and snap.wheels[i]) == 2
         end
         if missing then
-            -- a good wheel of any stock style (WheelSport...), not a flat one and not the WheelLock
-            if held == "Wheel" or (held and held ~= "WheelLock" and held:match("^Wheel%u%l+$")) then
-                return 3, "TYRES_PLACE", "Wheel"
+            -- Only an inflated wheel of the Bobcat's style counts. The client knows whether one
+            -- already lies beside the hub, so it can direct the player to the spare or the wrench.
+            if held == "WheelLighttruck" then
+                return 3, "TYRES_PLACE", held
             elseif held == "Wrench" then
                 return 3, "TYRES_FIT", "Wrench"
+            elseif held then
+                return 3, "TYRES_WRONG", "Wrench"
             end
             return 3, "TYRES_HUB", "Wrench"
         end
@@ -187,6 +187,43 @@ function M.guide(snap)
     end
     -- 6: the road
     return 6, "DRIVE"
+end
+
+-- Only the active repair has a counter. A bare hub still needs work, and removing a good wheel
+-- must not give credit for fixing a flat one.
+local function repairProgress(step, snap)
+    if step == 2 then
+        local start = M.VEHICLE.health
+        local repaired = math.max(0, (tonumber(snap.health) or 0) - start)
+        return math.floor(100 * repaired / (M.REPAIRED_HEALTH - start))
+    elseif step == 3 then
+        local fixed = 0
+        for i = 1, 4 do
+            if M.VEHICLE.tires[i] ~= 0 then
+                fixed = fixed + 1
+            end
+            if (snap.wheels[i] or 0) ~= 0 then
+                fixed = fixed - 1
+            end
+        end
+        return math.max(0, fixed)
+    end
+end
+
+-- Returns the current STEPS index, hint, optional tool and optional progress (engine repair
+-- percent or tyres fixed). Sitting inside prevents all work on foot, even with the right tool.
+function M.guide(snap)
+    local step, hint, tool = nextAction(snap)
+    if step <= 4 and snap.seated and hint ~= "TYRES_ENGINE_OFF" then
+        hint, tool = "EXIT_REPAIR", nil
+    elseif snap.stored and snap.stored[tool] then
+        if hint == "PICK_UP" then
+            hint = "STORED"
+        elseif hint == "TYRES_HUB" then
+            hint = "TYRES_STORED"
+        end
+    end
+    return step, hint, tool, repairProgress(step, snap)
 end
 
 -- The key of the tip an item move earns: (from, to) as itemMoved reports them, containerKind the kind of the

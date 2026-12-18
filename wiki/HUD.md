@@ -24,7 +24,7 @@ Everything the HUD tells you about yourself is laid on a strip down the right ed
 - **Stamps**: a rubber stamp for a condition in effect: `Breathing gas` while gas gets past your protection, `Bleeding` while you bleed ([Bleeding & Wounds](Bleeding-and-Wounds)).
 - **Key list**: paper tags, the key in plain type and the action in handwriting; see below.
 - **Voice**: the names of the players you hear talking and, while you talk, a stamp with your channel; see [Voice](Voice).
-- **Skills**: a `+Repair` slip for 5 seconds after an action trains a [skill](Skills), and under it one small slip per skill with its bar (the ten highest when you have more). They are put away while a window with the mouse is open, the tutorial checklist or a help tip covers the corner, or you are placing a defence.
+- **Skills**: a `+Repair` slip for 5 seconds after an action trains a [skill](Skills), and under it one small slip per skill with its bar (the ten highest when you have more). They are put away while a window with the mouse is open, a help tip covers the corner, or you are placing a defence.
 - **Vehicle name**: while you drive, the vehicle's name on a title slip. The doors, engine, fuel and speed are on the [Driver's Dashboard](Drivers-Dashboard) at the bottom centre; damage shows on the vehicle itself, as engine smoke and body damage. See [Vehicles](Vehicles), [Fuel](Fuel) and [Repairing & Locks](Repairing-and-Locks).
 - **Website**: the address of the server's website in chalk at the foot.
 

@@ -16,6 +16,13 @@
     <script src="client/wind.lua" type="client"/>
     <script src="client/area_name.lua" type="client"/>
     <file src="shared/logic/tutorial.lua"/>
+    <file src="shared/logic/guide.lua"/>
+    <!-- the tutorial card page, built from web/src/tutorial (npm run build:game); its item models are the items resource's -->
+    <!-- web:begin -->
+    <file src="web/app.css" />
+    <file src="web/app.js" />
+    <file src="web/index.html" />
+    <!-- web:end -->
     <file src="files/tutorial_room.col"/>
     <file src="files/tutorial_room.txd"/>
     <file src="files/tutorial_room.dff"/>
