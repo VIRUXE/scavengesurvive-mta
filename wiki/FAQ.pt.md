@@ -33,7 +33,7 @@ Respostas curtas às perguntas que os jogadores novos fazem, com a página que t
 **Fui silenciado "do chat global" mas não consigo falar de todo.** Um silenciamento bloqueia todos os modos de chat e a voz, não só o global, durante todo o seu tempo; três linhas num segundo valem 30 segundos disso. Vê [Chat](Chat) e [Denúncias e banimentos](Reports-and-Bans).
 
 ## Itens e fabrico {#items-and-crafting}
-**A Motosserra precisa de gasolina para abater árvores?** Não. Abater não gasta gasolina nenhuma; a serra só gasta gasolina quando é usada como arma. Vê [Árvores e madeira](Trees-and-Wood).
+**A Motosserra precisa de gasolina para abater árvores?** Sim. Gasta gasolina enquanto corta e não corta vazia. Enche-a numa bomba de gasolina com a serra na mão, ou junta um Jerricã de gasolina e a serra com `F` (um na mão, o outro no chão). Vê [Árvores e madeira](Trees-and-Wood).
 
 **O que abre a Interface de hacking?** Só os teclados numéricos da Área 69. Não faz nada na prisão da caça aos códigos nem nos teclados que os jogadores montam nas suas próprias defesas. Vê [Área 69](Area-69).
 

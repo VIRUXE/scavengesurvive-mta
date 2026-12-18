@@ -10,7 +10,7 @@ Cerca de 3000 das árvores espalhadas por San Andreas podem ser abatidas com uma
 3. Uma árvore guarda o corte que levou: tu ou qualquer outra pessoa podem continuar mais tarde, até o servidor reiniciar.
 4. O último corte derruba-a. A árvore tomba (ou afunda-se no chão) e desaparece para toda a gente; 4 segundos depois, os seus Troncos de madeira ficam à volta do toco, a menos de 1,5 m.
 
-Abater não gasta gasolina na serra. A [competência de Silvicultura](Skills) cresce com cada árvore que abates e encurta o corte, até metade do tempo.
+A serra gasta gasolina enquanto corta e para quando fica seca: uma Motosserra cheia leva 2 L, cerca de 25 segundos de corte, o bastante para três ou quatro das árvores grandes. Para a abastecer, segura um Jerricã de gasolina e prime `F` junto à Motosserra no chão, segura a Motosserra e prime `F` junto a um Jerricã no chão (um litro por cada vez), ou segura a Motosserra junto a uma bomba de gasolina e prime `F` para a encher. A [competência de Silvicultura](Skills) cresce com cada árvore que abates e encurta o corte, até metade do tempo.
 
 Quanto demora uma árvore e o que dá, sem competência:
 

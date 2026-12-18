@@ -39,7 +39,7 @@ As armas afiadas fazem sangrar, as armas contundentes deixam inconsciente.
 | Espátula | 0,001 | 0 |
 | Caixa de correio, Pistola de choques | 0 | - |
 
-A Motosserra funciona a gasolina como arma: prime `F` junto a um Jerricã de gasolina no chão para a abastecer. Abater árvores para obter Troncos de madeira não precisa de gasolina nenhuma; vê [Árvores e madeira](Trees-and-Wood).
+A Motosserra (e o Lança-chamas) funciona a gasolina: com ela na mão prime `F` junto a um Jerricã de gasolina no chão ou a uma bomba de gasolina, ou segura o Jerricã e prime `F` junto à serra no chão. Abater árvores para obter Troncos de madeira também gasta gasolina; vê [Árvores e madeira](Trees-and-Wood).
 
 A Pistola de choques não abre ferida: carregada com uma Bateria de ferramenta, o seu próximo soco deixa a vítima inconsciente durante 60 segundos. Vê [Itens pequenos](Small-Items#stun-gun).
 

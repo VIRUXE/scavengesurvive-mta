@@ -3751,7 +3751,9 @@
       "gogglesNoGain": "A bateria dos óculos tem tanta carga como esta",
       "maskUsedUp": "A tua máscara está gasta e desfaz-se",
       "outOfCharge": "Sem carga",
-      "stunGunCharged": "Pistola de choques carregada"
+      "stunGunCharged": "Pistola de choques carregada",
+      "weaponFuelFull": "Já está cheia de gasolina",
+      "weaponRefuelled": "Abastecida: %.1f / %.1f L de gasolina"
     },
     "generator": {
       "fuel": "Combustível do gerador: %.2f / %.1f L",
@@ -3982,7 +3984,7 @@
       "treating": "A tratar"
     },
     "recipe": {
-      "chainsaw": "Mantém [F] junto a uma árvore com uma Motosserra abastecida até ela cair; os Troncos de madeira ficam à volta do tronco. Abastece a Motosserra num Jerricã de gasolina no chão. Uma árvore abatida volta a crescer ao fim de três semanas.",
+      "chainsaw": "Mantém [F] junto a uma árvore com uma Motosserra abastecida até ela cair; os Troncos de madeira ficam à volta do tronco. Abastece a Motosserra com [F] numa bomba de gasolina, num Jerricã de gasolina no chão, ou com o jerricã na mão junto à serra no chão. Uma árvore abatida volta a crescer ao fim de três semanas.",
       "cooker": "Põe comida crua no lume aceso. Fica cozinhada em %s segundos.",
       "fishing": "Lança para a água. Espera %s–%s segundos (antes dos modificadores de competência) e depois recolhe a linha. Não há garantia de apanhar peixe.",
       "grill": "Dois lugares na grelha. Abastece com %s L de gasolina para %s cozeduras.",

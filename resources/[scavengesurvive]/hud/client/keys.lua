@@ -773,8 +773,12 @@ return function(ctx)
             triggerServerEvent("fuelPumpInteractRequested", localPlayer)
             return requestWorldInteraction()
         end
-        if uname == "Chainsaw" then
-            triggerServerEvent("itemUseRequested", localPlayer, held.id)
+        -- a Chainsaw fells the tree in reach, fills at a pump in reach, or takes petrol from a can lying there
+        if uname == "Chainsaw" or uname == "Flamer" then
+            if uname == "Chainsaw" then
+                triggerServerEvent("itemUseRequested", localPlayer, held.id)
+            end
+            triggerServerEvent("fuelPumpInteractRequested", localPlayer)
             return requestWorldInteraction()
         end
         -- a Fishing Rod casts as far as the key was held (a bar fills over 10 s); with the line out F reels it in

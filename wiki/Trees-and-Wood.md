@@ -11,7 +11,7 @@ About 3,000 of the trees standing around San Andreas can be felled with a **Chai
 3. A tree keeps the cut it has taken: you or anyone else can carry on later, until the server restarts.
 4. The last cut fells it. The tree tips over (or sinks into the ground) and is gone for everyone; 4 seconds later its Wood Logs lie around the stump, within 1.5 m.
 
-Felling needs no petrol in the saw. The [Forestry skill](Skills) grows with every tree you fell and shortens the cut, down to half the time.
+The saw burns petrol while it cuts and stops when it runs dry: a full Chainsaw holds 2 L, about 25 seconds of cutting, enough for three or four of the big trees. To fuel it, hold a Petrol Can and press `F` at the Chainsaw lying on the ground, hold the Chainsaw and press `F` at a Petrol Can lying on the ground (a litre a press either way), or hold the Chainsaw at a fuel station pump and press `F` to fill it. The [Forestry skill](Skills) grows with every tree you fell and shortens the cut, down to half the time.
 
 How long a tree takes and what it gives, with no skill:
 

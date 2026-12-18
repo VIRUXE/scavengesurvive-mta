@@ -407,6 +407,7 @@ local smallItems = loadFile("server/smallitems.lua")({
     small = small,
     firework = loadFile("shared/logic/firework.lua"),
     liquids = liquids,
+    ammo = ammo,
     sendInventory = containers.sendInventory,
     ownedSql = OWNED_SQL,
     isBadInteract = isBadInteract,
@@ -1106,6 +1107,14 @@ function burnHeldFuel(player, units)
         return false
     end
     return hands.burnFuel(player, units)
+end
+
+-- vehicles/server/main.lua: a fuel pump fills the held Chainsaw or Flamer; the litres taken, false without one
+function fillHeldFuel(player, liquid, litres)
+    if not isElement(player) then
+        return false
+    end
+    return hands.fillFuel(player, liquid, litres)
 end
 
 -- crafting/server/export.lua: the machines, cooking and gathering recipes of the /recipes window in a language

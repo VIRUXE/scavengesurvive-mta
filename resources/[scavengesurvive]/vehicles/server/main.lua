@@ -1568,7 +1568,12 @@ local CAN_CAPACITY, PUMP_REACH, PUMP_LITRES_PER_TICK, PUMP_TICK_MS = 20.0, 2.0, 
 
 net.handler("fuelPumpInteractRequested", function(player)
     local held = exports.items:getHeld(player)
-    if not held or held.uname ~= "GasCan" or isPedDead(player) or activeActions[player] then
+    local heldType = held and exports.data:itemType(held.uname)
+    local liquidWeapon = heldType
+        and heldType.category == "weapon"
+        and type(heldType.categoryData) == "table"
+        and heldType.categoryData.liquid == "Petrol"
+    if not held or (held.uname ~= "GasCan" and not liquidWeapon) or isPedDead(player) or activeActions[player] then
         return
     end
     local px, py, pz = getElementPosition(player)
@@ -1581,6 +1586,23 @@ net.handler("fuelPumpInteractRequested", function(player)
     end
     if not pump then
         return
+    end
+    -- a Chainsaw or Flamer in hand is filled at once (items fillHeldFuel)
+    if liquidWeapon then
+        if pump.stock <= 0 then
+            return toast(player, "EMPTY")
+        end
+        local moved = exports.items:fillHeldFuel(player, "Petrol", pump.stock)
+        if not moved then
+            return
+        end
+        if moved <= 0 then
+            return toast(player, lang.textFor(player, "items.gear.weaponFuelFull"))
+        end
+        pump.stock = pump.stock - moved
+        setPedAnimation(player, "BOMBER", "BOM_Plant_In", 450, false, false, true, false)
+        toast(player, "REFUELLED")
+        return log.event("item.weaponRefuelled", { player = player, item_id = held.id, ok = true, litres = moved })
     end
     local amount = math.max(0, tonumber(held.data and held.data.amount) or CAN_CAPACITY)
     if amount >= CAN_CAPACITY then

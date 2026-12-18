@@ -40,7 +40,7 @@ Sharp weapons bleed, blunt weapons knock out.
 | Spatula | 0.001 | 0 |
 | Mailbox, Stun Gun | 0 | - |
 
-The Chainsaw runs on petrol as a weapon: press `F` at a Petrol Can lying on the ground to fuel it. Felling trees for Wood Logs needs no petrol at all; see [Trees & Wood](Trees-and-Wood).
+The Chainsaw (and the Flamer) runs on petrol: with it in hand press `F` at a Petrol Can lying on the ground or at a fuel station pump, or hold the Petrol Can and press `F` at the saw lying on the ground. Felling trees for Wood Logs burns petrol too; see [Trees & Wood](Trees-and-Wood).
 
 The Stun Gun opens no wound: charged from a Tool Battery, its next punch knocks the victim out for 60 seconds. See [Small Items](Small-Items#stun-gun).
 

@@ -19,6 +19,7 @@ return function(ctx)
     local isKnockedOut = ctx.isKnockedOut
     local clientItem, tornBagModel = ctx.clientItem, ctx.tornBagModel
     local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
+    local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
     local VANILLA_MELEE_MAX = 15
     local RELOAD_COOLDOWN_MS = 1000
     local GIVE_REACH = 1.5 -- metres to the player an item can be handed to
@@ -608,6 +609,24 @@ return function(ctx)
         return 0
     end
 
+    -- petrol from a fuel pump into the held liquid weapon (vehicles/server/main.lua): up to `litres`, as much as fits;
+    -- the litres taken (0 when full), false without one in hand or for another fuel
+    function M.fillFuel(player, liquid, litres)
+        local item = state.held[player]
+        local t = item and itemType(item.uname)
+        if not (ammo and ammo.isLiquidWeapon(t)) or t.categoryData.liquid ~= liquid then
+            return false
+        end
+        local units = ammo.fuelUnits(item.data)
+        local per = ammo.FUEL_UNITS_PER_LITRE
+        local add = math.min(ammo.fuelCapacity(t) - units, math.floor(math.max(0, tonumber(litres) or 0) * per))
+        if add <= 0 then
+            return 0
+        end
+        syncHeldData(player, item, { mag = units + add, reserve = 0 })
+        return add / per
+    end
+
     net.handler("itemReloadRequested", function(player)
         if not ammo or (isIncapacitated and isIncapacitated(player)) then
             return
@@ -720,11 +739,12 @@ return function(ctx)
     local function refuelWeaponFromCan(player, held, heldType, row)
         local rowType = itemType(row.uname)
         local amount, liquid = liquids.decode(rowType, decodeData(row.data))
-        if liquid ~= heldType.categoryData.liquid then
-            return toast(player, "items.inventory.empty")
-        end
-        local ok, code, nextData, canLeft = ammo.refuel(heldType, held.data, amount)
+        local ok, code, nextData, canLeft, litres = ammo.refuel(heldType, held.data, amount, liquid)
         if not ok then
+            log.event(
+                "item.weaponRefuelled",
+                { player = player, item_id = held.id, can_id = row.id, ok = false, code = code }
+            )
             return toast(player, code)
         end
         local canData = toJSON({ amount = canLeft, liquid = liquid }, true)
@@ -739,6 +759,17 @@ return function(ctx)
             if cur and cur.id == held.id then
                 syncHeldData(player, cur, nextData)
             end
+            local fuel = nextData.mag / ammo.FUEL_UNITS_PER_LITRE
+            local cap = ammo.fuelCapacity(heldType) / ammo.FUEL_UNITS_PER_LITRE
+            toast(player, lang.formatFor(player, "items.gear.weaponRefuelled", fuel, cap))
+            log.event("item.weaponRefuelled", {
+                player = player,
+                item_id = held.id,
+                can_id = row.id,
+                ok = true,
+                litres = litres,
+                fuel = fuel,
+            })
             if setPedAnimation then
                 setPedAnimation(player, "BOMBER", "BOM_Plant_In", -1, false, false, false, false)
             end

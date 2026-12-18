@@ -36,7 +36,7 @@ Short answers to the questions new players ask, with the page that has the long 
 
 ## Items and crafting
 
-**Does the Chainsaw need petrol to fell trees?** No. Felling uses no petrol at all; the saw only burns petrol when it is swung as a weapon. See [Trees & Wood](Trees-and-Wood).
+**Does the Chainsaw need petrol to fell trees?** Yes. It burns petrol while it cuts and will not cut when empty. Fill it at a fuel station pump with the saw in hand, or put a Petrol Can and the saw together with `F` (either one in hand, the other on the ground). See [Trees & Wood](Trees-and-Wood).
 
 **What does the Hack Interface open?** Only the keypads of Area 69. It does nothing at the code hunt's lockup or at keypads players fit to their own defences. See [Area 69](Area-69).
 

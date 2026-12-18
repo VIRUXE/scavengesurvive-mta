@@ -3763,7 +3763,9 @@
       "gogglesNoGain": "The battery in the goggles holds as much as this one",
       "maskUsedUp": "Your mask is used up and falls apart",
       "outOfCharge": "Out of charge",
-      "stunGunCharged": "Stun Gun Charged"
+      "stunGunCharged": "Stun Gun Charged",
+      "weaponFuelFull": "It is already full of petrol",
+      "weaponRefuelled": "Refuelled: %.1f / %.1f L of petrol"
     },
     "generator": {
       "fuel": "Generator fuel: %.2f / %.1f L",
@@ -3994,7 +3996,7 @@
       "treating": "Treating"
     },
     "recipe": {
-      "chainsaw": "Hold [F] next to a tree with a fuelled Chainsaw until it falls; the Wood Logs land around the trunk. Fuel the Chainsaw at a Petrol Can on the ground. A felled tree grows back after three weeks.",
+      "chainsaw": "Hold [F] next to a tree with a fuelled Chainsaw until it falls; the Wood Logs land around the trunk. Fuel the Chainsaw with [F] at a fuel pump, at a Petrol Can on the ground, or with the can in hand at the saw on the ground. A felled tree grows back after three weeks.",
       "cooker": "Place uncooked food on the lit cooker. Produces cooked food in %s seconds.",
       "fishing": "Cast into water. Wait %s–%s seconds before skill modifiers, then reel in. A catch is not guaranteed.",
       "grill": "Two grill spots. Refuel with %s L Petrol for %s cooks.",

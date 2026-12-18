@@ -71,22 +71,26 @@ function Ammo.fuelCapacity(def)
 end
 Ammo.FUEL_LITRES_PER_PRESS = 1.0
 
--- F with a Petrol Can lying there (upstream weapon/interact.pwn:105-135): up to a litre a press moves from the
--- can into the weapon, as 100 units a litre, until the weapon holds magSize * (1 + maxReserveMags) units.
--- Returns ok, code, nextData, nextCanLitres, litres
-function Ammo.refuel(def, data, canLitres)
+-- F with a Petrol Can lying there (upstream weapon/interact.pwn:105-135), or the can in hand at the weapon lying
+-- there: up to a litre a press moves from the can into the weapon, as 100 units a litre, until the weapon holds
+-- magSize * (1 + maxReserveMags) units. canLiquid is what the can holds (nil: not checked).
+-- Returns ok, code (a toast key when refused), nextData, nextCanLitres, litres
+function Ammo.refuel(def, data, canLitres, canLiquid)
     if not Ammo.isLiquidWeapon(def) then
         return false, "INVALID"
     end
+    if canLiquid and canLiquid ~= def.categoryData.liquid then
+        return false, "items.gear.fuelNotPetrol"
+    end
     if (tonumber(canLitres) or 0) <= 0 then
-        return false, "EMPTY"
+        return false, "items.bbq.petrolEmpty"
     end
     local cap = Ammo.fuelCapacity(def)
     local units = Ammo.fuelUnits(data)
     local room = (cap - units) / Ammo.FUEL_UNITS_PER_LITRE
     local litres = math.min(canLitres, Ammo.FUEL_LITRES_PER_PRESS, room)
     if litres <= 0 then
-        return false, "HANDS_FULL"
+        return false, "items.gear.weaponFuelFull"
     end
     local add = math.floor(litres * Ammo.FUEL_UNITS_PER_LITRE + 0.5)
     return true, "AMTRANS", { mag = units + add, reserve = 0 }, canLitres - litres, litres

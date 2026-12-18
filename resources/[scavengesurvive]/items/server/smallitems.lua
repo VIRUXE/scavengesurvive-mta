@@ -8,6 +8,7 @@
 --   Stun Gun: used with a Tool Battery it charges, a fist hit with it (weapons resource) knocks the target out;
 --   Electronic Lock Pick Kit: used with a Tool Battery lying there it charges, by the battery's share of 5 locks;
 --   Molotov: a Petrol Can used with an Empty Molotov pours 0.5 L and the bottle becomes a Molotov.
+--   Chainsaw, Flamer: a Petrol Can used with one lying there pours a litre into it.
 --   Shield: used from the hand it is planted standing in front of the player (weapons stops the shots it covers);
 --   HerpDerp: used, one of 25 random animations;
 --   Firework Box (#150): a Fire Lighter used on one lying there plants it, and 6 s later every client draws the
@@ -15,9 +16,9 @@
 --   Torso (the body a death leaves, #139): a tap of the interact key investigates it (bodyInspectRequested), a Knife
 --     used on it holds 3 s and takes one raw Meat, once, within a day.
 -- ctx = { db, net, state, type, charId, toast, destroy, destroyWorldItem, world, updateHeldData, decodeData,
---         small, liquids, sendInventory, ownedSql, dropHeld, garden, floodlight } built by server/main.lua; garden
---         (server/gardening.lua, #142) takes the Plant Pot pairs first, floodlight (server/floodlight.lua) the Tool
---         Battery into a Flood Light.
+--         small, liquids, ammo, sendInventory, ownedSql, dropHeld, garden, floodlight } built by server/main.lua;
+--         garden (server/gardening.lua, #142) takes the Plant Pot pairs first, floodlight (server/floodlight.lua) the
+--         Tool Battery into a Flood Light.
 return function(ctx)
     local db, net, state = ctx.db, ctx.net, ctx.state
     local itemType, charId, toast = ctx.type, ctx.charId, ctx.toast
@@ -483,6 +484,47 @@ return function(ctx)
         return true
     end
 
+    -- a Petrol Can in hand at a Chainsaw or Flamer lying there: a litre a press into it, as with the weapon in hand
+    -- at the can (hands.lua refuelWeaponFromCan)
+    local function fuelWorldWeapon(player, held, row)
+        local weaponType = itemType(row.uname)
+        local amount, liquid = liquids.decode(itemType(held.uname), held.data)
+        local ok, code, nextData, canLeft, litres = ctx.ammo.refuel(weaponType, decodeData(row.data), amount, liquid)
+        if not ok then
+            log.event(
+                "item.weaponRefuelled",
+                { player = player, item_id = row.id, can_id = held.id, ok = false, code = code }
+            )
+            toast(player, code)
+            return true
+        end
+        local sql = "UPDATE items SET data = ? WHERE id = ? AND x IS NOT NULL AND IFNULL(data, '') = ?"
+        local was = (row.data and row.data ~= false) and row.data or ""
+        db.exec(sql, { encode(nextData), row.id, was }, function(done, _, affected)
+            if not done or tonumber(affected) ~= 1 or not isElement(player) then
+                return
+            end
+            ctx.world.resendEverywhere(row.id)
+            local cur = state.held[player]
+            if cur and cur.id == held.id then
+                ctx.updateHeldData(player, { amount = canLeft, liquid = liquid })
+            end
+            local fuel = nextData.mag / ctx.ammo.FUEL_UNITS_PER_LITRE
+            local cap = ctx.ammo.fuelCapacity(weaponType) / ctx.ammo.FUEL_UNITS_PER_LITRE
+            toast(player, lang.formatFor(player, "items.gear.weaponRefuelled", fuel, cap))
+            log.event("item.weaponRefuelled", {
+                player = player,
+                item_id = row.id,
+                can_id = held.id,
+                ok = true,
+                litres = litres,
+                fuel = fuel,
+            })
+            setPedAnimation(player, "BOMBER", "BOM_Plant_In", 450, false, false, true, false)
+        end)
+        return true
+    end
+
     local BODY_ROW = "SELECT id, data, x, y, z, rz, interior, dimension FROM items WHERE id = ? "
         .. "AND type_uname = 'Torso' AND x IS NOT NULL AND container_id IS NULL AND holder_char_id IS NULL"
     local HARVEST_REACH = 3.0
@@ -598,7 +640,7 @@ return function(ctx)
         FireLighter = { FireworkBox = launchFirework },
         Locator = { MobilePhone = syncLocator },
         StunGun = { ToolBattery = chargeStunGun },
-        GasCan = { [small.MOLOTOV_FROM] = pourMolotov },
+        GasCan = { [small.MOLOTOV_FROM] = pourMolotov, Chainsaw = fuelWorldWeapon, Flamer = fuelWorldWeapon },
         Knife = { Torso = harvestBody },
     }
 
