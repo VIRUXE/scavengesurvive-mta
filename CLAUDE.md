@@ -51,6 +51,12 @@ production and the dev box run 13.2.1 (RC) outside packages (`docs/runbooks/upgr
   module `webview` (`hud` also ships the driver's dashboard page, `hud/dash/`, from `web/src/dash`); there is no shared interface resource. `npm run build:game` in `web/` writes `items/web/` and its
   `<file>` lines in `items/meta.xml` (never hand-edit either); `python -m tools.ui_models` exports the item models the page
   shows, `python -m tools.ui_ground_textures` the ground textures. Commit `web/` and the rebuilt `items/web/` together.
+- `docs/gtasa-model-style.md` is how Rockstar built the vanilla map, measured (triangle budgets, proportions, vertex
+  colour levels, texture size, density and palette), and the skill `gtasa-model-style` (body in `.agents/skills/`) is
+  its working rules: load it before modelling, texturing or prelighting any world model, prop or shell. Textures sharper
+  than vanilla are wanted; their palette, grime and baked light follow vanilla. `python -m tools.sa_style_survey check
+  <file.dff>` holds a model against the vanilla ranges (`scan`, `report`, `textures`, `texreport` redo the
+  measurements); `tools/sa_prelight.py` `bake(...)` paints vanilla-like day and night vertex colours in Blender.
 - No tests: the project has none and none are ever to be created (user decision 2026-10-31).
 - `ops/` (the small services that run beside the server on prod), `docs/runbooks/` (operations), `docs/staff-commands.md` (staff parity table), `docs/reviews/<date>-*.md` (live checks).
 
@@ -137,6 +143,7 @@ production and the dev box run 13.2.1 (RC) outside packages (`docs/runbooks/upgr
 
 - `pwsh tools/setup-dev.ps1` — hererocks Lua 5.1 + luacheck, stylua, Python deps.
 - `.lua/bin/luacheck.bat resources` · `stylua --check resources` · `python -m tools.dff_qa` (frame names of every DFF)
+- `python -m tools.sa_style_survey check <file.dff>` (a model against the vanilla style ranges)
 - `python -m tools.site_assets` (WebP assets for `site/`) · `python -m tools.site_i18n` (translation coverage) · `python -m tools.wiki_tables` (wiki tables and item pages into `wiki/`)
 - `pwsh server-config/run-local.ps1` — create DB, apply `sql/schema.sql` and seeds, link resources into the MTA server, start it.
 - `pwsh server-config/rcon.ps1 <command>` — drive the running server over its HTTP port (`help`, `players`, `rr items`,
