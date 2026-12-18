@@ -67,6 +67,12 @@ production and the dev box run 13.2.1 (RC) outside packages (`docs/runbooks/upgr
 - DB: identical connection string in every resource (`lib/modules/db.lua`), `batch=0`; anything touching more than one row is a stored procedure returning `SELECT ok, code, payload`.
   Each autocommitted write costs ~2 ms (the commit's log flush), a read ~0.1 ms: batch repeated writes into one
   procedure call taking a JSON array (`JSON_TABLE`, see `loot_roll`, `character_flush`) instead of one call per row.
+- Slow queries: `items` keeps about six history rows for each current one, so a read or delete that filters it on a
+  column without an index (`x`, `dimension`, `interior`, `data`) walks all of them, 110 ms that every other query of
+  the game waits behind (one queue). Reach items through `world_items_pos` (the ones on the ground), `type_uname`,
+  `loot_zone`, `container_id` or `holder_char_id`. A statement that reads a whole table on purpose says so in a
+  `/* slow-ok: why */` comment after its first keyword (no `?` inside); the slow query reporter (`ops/slow-report`)
+  posts any other expensive statement that keeps running to Discord.
 - No migration or procedure files: tables, procedures, functions, triggers and events are all changed live (DDL or
   `CREATE OR REPLACE …` straight against `scavengesurvive`), then `dump` and commit the regenerated `sql/schema.sql`
   (never hand-edit it); one-off data fixes run directly, no file (`docs/runbooks/change-database-schema.md`).

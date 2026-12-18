@@ -1541,14 +1541,17 @@ return function(ctx)
     -- ---------------------------------------------------------------------------------------------------------
     -- Economy (staffItemStatsRequested, /itemstats): counts per type by location, cached 60 s
 
-    local STATS_SQL = "SELECT i.type_uname AS uname, SUM(i.x IS NOT NULL) AS world,"
+    -- both statements read every item on purpose and say so in a "slow-ok" comment, which keeps them out of the
+    -- slow query report (ops/slow-report); the result is cached, so they run at most once a minute
+    local STATS_SQL = "SELECT /* slow-ok: staff item statistics */ i.type_uname AS uname,"
+        .. " SUM(i.x IS NOT NULL) AS world,"
         .. " SUM(i.x IS NOT NULL AND i.loot_spawn_id IS NOT NULL) AS loot, SUM(c.kind = 'inventory') AS inv,"
         .. " SUM(c.kind = 'bag') AS bag, SUM(c.kind = 'safebox') AS box,"
         .. " SUM(c.kind IN ('vehicle', 'glovebox')) AS veh, SUM(c.kind = 'supply') AS supply,"
         .. " SUM(i.holder_char_id IS NOT NULL) AS carried, COUNT(*) AS total"
         .. " FROM items i LEFT JOIN containers c ON c.id = i.container_id GROUP BY i.type_uname"
     -- measured 2026-12-08 on prod (28k items, 190k versions): ~100 ms; STATS_SQL ~200 ms
-    local BEFORE_SQL = "SELECT type_uname AS uname, COUNT(*) AS total"
+    local BEFORE_SQL = "SELECT /* slow-ok: staff item statistics */ type_uname AS uname, COUNT(*) AS total"
         .. " FROM items FOR SYSTEM_TIME AS OF TIMESTAMP NOW() - INTERVAL 24 HOUR GROUP BY type_uname"
     local COMPARE_ENABLED = true
     local STAT_COLS = { "world", "loot", "inv", "bag", "box", "veh", "supply", "carried", "total" }

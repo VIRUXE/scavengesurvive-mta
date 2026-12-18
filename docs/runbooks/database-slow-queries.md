@@ -44,14 +44,28 @@ reconnection. Performance Schema remains disabled; this capture uses the file lo
 ## Slow query reporter
 
 `ssmta-slow-report` (source in `ops/slow-report/`, runs on nasa as `mta` with `SupplementaryGroups=mysql`) follows the
-slow log and posts a digest to Discord #tmp: entries are collected for 60 s after the first unreported one, grouped by
-stored routine or by statement shape (literals replaced, cut short, no arguments), and sent as one message with count,
-total and max time, max lock time and max rows examined per group, top 8 groups by total time. At most one message a
-minute; Discord rate limits are honoured and a backlog of more than 5 digests drops the oldest (the next message
-reports the count). It survives log rotation and truncation and keeps its offset in
-`/var/lib/ssmta-slow-report/state.json`. `journalctl -u ssmta-slow-report` shows what it posted;
-`python3 ops/slow-report/slow_report.py --dry-run FILE` prints the digests for a copied slice of the log. Lowering
-`long_query_time` or a busy disk raises the volume of entries, not of messages. Details: `ops/slow-report/README.md`.
+slow log and posts to Discord #tmp only what somebody can act on. Since 2026-12-18 it no longer sends a digest of
+everything in the log: on this disk about one small synced write in a hundred takes 30 ms or more, so most entries
+are stalls, not slow queries. It tells the two apart by what a statement touched (rows examined, sent and written,
+pages accessed), never by how long it took, and posts in three cases:
+
+1. a statement that is expensive in itself and keeps running (5 s in all within a day, over 3 runs or more): once,
+   then nothing about that statement for a week;
+2. the database being held up: cheap statements were waiting for 15 s or more of the last 10 minutes (see the next
+   section for what to check): once a day at most;
+3. one expensive statement that ran 10 s or more: once a day at most.
+
+A statement that is slow on purpose says so in a `/* slow-ok: why */` comment right after its first keyword and is
+never reported; neither are other databases, the ops PC, `mariadb-dump`, or a root session on the server's socket.
+
+`journalctl -u ssmta-slow-report` shows what it posted. The whole picture, per statement and with its class, is
+`python3 ops/slow-report/slow_report.py --summary [--days N]` as root on nasa (statements are normalised, so the
+output can be shared); `--dry-run FILE` prints the messages the service would have posted for a copy of the log.
+Thresholds are environment variables. Details: `ops/slow-report/README.md`.
+
+The server logs a routine's `CALL` only when one of the plan flags in `log_slow_filter` (its default list) was set
+inside the routine, so a slow `vehicle_flush` often shows as its `COMMIT` and final `SELECT` alone. The reporter
+rebuilds the run from those.
 
 It leaves out what is not the game's or is expected to be slow: statements of other databases on the server, the
 ops PC's own queries (user `ops_pc`), `mariadb-dump` reading a table for a backup, and the vehicles resource loading
@@ -80,3 +94,11 @@ out while other services filled the memory. `grep VmSwap /proc/$(pidof mariadbd)
 
 What still gets through under heavy disk load is a statement that has to read or extend a data file (a page not in the
 buffer pool, a table growing): rare, and no setting removes it. Free space on the disk and fewer writers do.
+
+Measured 2026-12-18 on a quiet server: a 4 KiB write plus `fdatasync` on that disk (Samsung 870 QVO, QLC, 98% full)
+takes 2 to 4 ms typically, 30 ms or more one time in a hundred and over 100 ms about one time in a thousand (measured
+twice); the slow log has single statements held for over a second twice in a week. MariaDB waits on nothing of its own
+(`Innodb_log_waits`, `Innodb_buffer_pool_wait_free` and the row lock waits were all 0 after 15 hours, 61% of the
+buffer pool free, 3 s of CPU pressure against 79 s of IO pressure in
+`/sys/fs/cgroup/system.slice/mariadb.service/*.pressure`), so there is no setting left to turn: the cure is on the
+disk's side (free space on it, no bulk writers beside the database, a better drive).

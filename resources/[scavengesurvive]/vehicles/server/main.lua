@@ -205,12 +205,17 @@ end
 -- (spawn id, model) pairs that fit the point neither way (vehicle_spawn_removed): the point never rolls them
 local removed = {}
 local function loadPoses(cb)
-    db.query("SELECT spawn_id, model, flip, x, y, z, rx, ry, rz FROM vehicle_spawn_poses", {}, function(rows)
+    -- every row of both tables is wanted, 280k poses and 10k removed pairs once per start: "slow-ok" keeps the two
+    -- reads out of the slow query report
+    local sql = "SELECT /* slow-ok: every spawn pose, once per start */ spawn_id, model, flip, x, y, z, rx, ry, rz "
+        .. "FROM vehicle_spawn_poses"
+    local goneSql = "SELECT /* slow-ok: removed pairs, once per start */ spawn_id, model FROM vehicle_spawn_removed"
+    db.query(sql, {}, function(rows)
         poses = {}
         for _, r in ipairs(rows or {}) do
             poses[poseKey(r.spawn_id, r.model, r.flip)] = { r.x, r.y, r.z, r.rx, r.ry, r.rz }
         end
-        db.query("SELECT spawn_id, model FROM vehicle_spawn_removed", {}, function(gone)
+        db.query(goneSql, {}, function(gone)
             removed = {}
             for _, r in ipairs(gone or {}) do
                 removed[poseKey(r.spawn_id, r.model, 0)] = true
