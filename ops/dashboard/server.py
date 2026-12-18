@@ -252,16 +252,27 @@ def api_sessions(params):
 
 
 # The per-spawn state mirrors loot/server/overlay.lua (disabled -> items out -> cooldown). Its fourth state, "no zone
-# budget left", needs the game's in-memory allowance and is not shown here. One query: items are grouped once, not
-# looked up per spawn.
-LOOT_SQL = (
-    "SELECT s.id, s.x, s.y, s.table_name, s.zone, s.enabled, TIMESTAMPDIFF(SECOND, NOW(), st.next_roll_at), "
-    "COALESCE(o.total, 0), o.lying, s.z "
-    "FROM loot_spawns s LEFT JOIN loot_spawn_state st ON st.spawn_id = s.id "
-    "LEFT JOIN (SELECT loot_spawn_id, COUNT(*) AS total, "
-    "GROUP_CONCAT(CASE WHEN holder_char_id IS NULL AND container_id IS NULL THEN type_uname END "
-    "ORDER BY id SEPARATOR ', ') AS lying FROM items WHERE loot_spawn_id IS NOT NULL GROUP BY loot_spawn_id) o "
-    "ON o.loot_spawn_id = s.id WHERE s.interior = 0 AND s.dimension = 0"
+# budget left", needs the game's in-memory allowance and is not shown here.
+#
+# Three small reads, not one join (2026-12-18: the join was 180 ms a poll, 70 ms with the items read by zone, and sat
+# in the slow log either way). The points hardly ever change and their rows are fat (the ground JSON), so they are
+# read once a minute (17 ms); a poll reads the points on cooldown (1 ms) and the items at points (13 ms).
+LOOT_SPAWNS_SQL = (
+    "SELECT id, x, y, z, table_name, zone, enabled, interior <> 0 OR dimension <> 0 FROM loot_spawns ORDER BY id"
+)
+LOOT_DUE_SQL = (
+    "SELECT spawn_id, TIMESTAMPDIFF(SECOND, NOW(), next_roll_at) FROM loot_spawn_state WHERE next_roll_at > NOW()"
+)
+# The items come through their loot zone: ix_items_loot_zone ends in row_end, so only current rows are read, and an
+# item with a loot_spawn_id always carries its point's zone (item_create and loot_roll set both; loot_spawns.zone is
+# NOT NULL). "WHERE loot_spawn_id IS NOT NULL" alone walks every version in items, six history rows for each
+# current one.
+LOOT_ITEMS_SQL = (
+    "SELECT i.loot_spawn_id, COUNT(*), "
+    "GROUP_CONCAT(CASE WHEN i.holder_char_id IS NULL AND i.container_id IS NULL THEN i.type_uname END "
+    "ORDER BY i.id SEPARATOR ', ') "
+    "FROM (SELECT DISTINCT zone FROM loot_spawns) z JOIN items i ON i.loot_zone = z.zone "
+    "WHERE i.loot_spawn_id IS NOT NULL GROUP BY i.loot_spawn_id"
 )
 
 
@@ -275,13 +286,31 @@ def loot_state(enabled, due, total, lying):
     return READY
 
 
+loot_points = {"at": None, "rows": ()}
+
+
+def loot_spawn_rows():
+    """The points, re-read once a minute. Not through `cache`: build_loot already runs inside its lock."""
+    now = time.monotonic()
+    if loot_points["at"] is None or now - loot_points["at"] >= 60:
+        loot_points["rows"] = query(LOOT_SPAWNS_SQL)
+        loot_points["at"] = now
+    return loot_points["rows"]
+
+
 def build_loot():
-    spawns, counts = [], [0] * len(STATE_NAMES)
-    for r in query(LOOT_SQL):
-        state = loot_state(r[5], r[6], r[7], r[8])
+    points = loot_spawn_rows()
+    due = dict(query(LOOT_DUE_SQL))
+    items = {r[0]: (r[1], r[2]) for r in query(LOOT_ITEMS_SQL)}
+    spawns, counts, indoor = [], [0] * len(STATE_NAMES), 0
+    for sid, x, y, z, table, zone, enabled, inside in points:
+        if inside:
+            indoor += 1
+            continue
+        total, lying = items.get(sid, (0, None))
+        state = loot_state(enabled, due.get(sid), total, lying)
         counts[state] += 1
-        spawns.append([r[0], round(r[1], 1), round(r[2], 1), state, r[3], r[4], r[8] or "", round(r[9], 1)])  # z last: street view
-    indoor = query("SELECT COUNT(*) FROM loot_spawns WHERE interior <> 0 OR dimension <> 0")[0][0]
+        spawns.append([sid, round(x, 1), round(y, 1), state, table, zone, lying or "", round(z, 1)])  # z last: street view
     return {
         "states": STATE_NAMES,
         "counts": dict(zip(STATE_NAMES, counts)),
@@ -331,7 +360,8 @@ def api_loot_one(spawn_id):
 # The spawn link is cleared on pickup, but system-versioned items retain the original link. Join through that
 # history so carried, stored, dropped and deleted loot remains traceable. No new game logging or DB writes.
 LOOT_HISTORY_SQL = (
-    "SELECT i.id, i.type_uname, origin.spawn_id, s.zone, i.loot_spawn_id, i.holder_char_id, i.container_id, "
+    "SELECT /* slow-ok: loot timeline, reads every item version on request */ "
+    "i.id, i.type_uname, origin.spawn_id, s.zone, i.loot_spawn_id, i.holder_char_id, i.container_id, "
     "i.x, i.y, i.interior, i.dimension, UNIX_TIMESTAMP(i.created_at), "
     "UNIX_TIMESTAMP(i.row_start), UNIX_TIMESTAMP(i.row_end) "
     "FROM items FOR SYSTEM_TIME ALL AS i "

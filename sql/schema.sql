@@ -3841,7 +3841,9 @@ BEGIN
   
   DELETE FROM items WHERE holder_char_id = p_char_id;
   DELETE i FROM items i JOIN containers c ON c.id = i.container_id WHERE c.owner_char_id = p_char_id;
-  DELETE FROM items WHERE dimension = p_dimension AND x IS NOT NULL;
+  -- what lies on the ground of the tutorial's dimension, found through world_items_pos (every item on the ground,
+  -- current rows only): items has no index on dimension, and a scan of it reads all its history
+  DELETE i FROM world_items_pos p STRAIGHT_JOIN items i ON i.id = p.item_id WHERE i.dimension = p_dimension;
   UPDATE characters SET alive = 0, died_at = IFNULL(died_at, NOW()) WHERE id = p_char_id;
   COMMIT;
   SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT() AS payload;

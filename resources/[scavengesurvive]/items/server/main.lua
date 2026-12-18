@@ -800,11 +800,16 @@ function destroyWorldItemsNear(x, y, z, radius, interior, dimension, done)
         return false
     end
     local by = callerName()
-    local sql = "SELECT id FROM items WHERE x IS NOT NULL AND interior <=> ? AND dimension <=> ?"
-        .. " AND x BETWEEN ? AND ? AND y BETWEEN ? AND ? AND POW(x - ?, 2) + POW(y - ?, 2) + POW(z - ?, 2) <= ?"
-    local box = { x - radius, x + radius, y - radius, y + radius, x, y, z, radius * radius }
-    local params = { interior, dimension, unpack(box) }
-    params.n = 10
+    -- the broad phase goes through world_items_pos (the items on the ground, current rows only, spatial index); the
+    -- box is a metre wider than the sphere, which stays the exact test. Filtering items itself on x and y walked
+    -- the whole table, its history included.
+    local reach = radius + 1
+    local sql = "SELECT i.id FROM world_items_pos p JOIN items i ON i.id = p.item_id"
+        .. " WHERE MBRContains(ST_GeomFromText(?), p.pos) AND i.interior <=> ? AND i.dimension <=> ?"
+        .. " AND POW(i.x - ?, 2) + POW(i.y - ?, 2) + POW(i.z - ?, 2) <= ?"
+    local wkt = geometry.polygonWKT(x - reach, y - reach, x + reach, y + reach)
+    local params = { wkt, interior, dimension, x, y, z, radius * radius }
+    params.n = 7
     db.query(sql, params, function(rows)
         if not rows or #rows == 0 then
             return cb and cb(0, not rows and "DB_ERROR" or nil)

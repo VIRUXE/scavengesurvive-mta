@@ -136,11 +136,25 @@ local function armProximityMine(itemId)
     )
 end
 
+-- Only the proximity types are read (ix_items_type): asking every item for "$.armed" walked all of items, history
+-- included, 150 ms that every other query of the game waited behind on each start.
 local function loadArmedProxMines()
+    local types = {}
+    for _, uname in ipairs(exports.data:itemTypes() or {}) do
+        local t = itemType(uname)
+        if t and t.explosive and t.explosive.trigger == logic.TRIGGERS.PROXIMITY then
+            types[#types + 1] = uname
+        end
+    end
+    if #types == 0 then
+        return
+    end
     local sql = "SELECT id, type_uname, x, y, z, interior, dimension, data FROM items "
-        .. "WHERE container_id IS NULL AND holder_char_id IS NULL AND x IS NOT NULL "
+        .. "WHERE type_uname IN ("
+        .. string.rep("?, ", #types - 1)
+        .. "?) AND container_id IS NULL AND holder_char_id IS NULL AND x IS NOT NULL "
         .. "AND JSON_UNQUOTE(JSON_EXTRACT(data, '$.armed')) = '1'"
-    db.query(sql, {}, function(rows)
+    db.query(sql, types, function(rows)
         if not rows then
             return
         end
