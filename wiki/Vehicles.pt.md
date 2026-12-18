@@ -163,7 +163,7 @@ O depósito está em litros, a mala em espaços, a probabilidade de aparecimento
 | ![](images/vehicles/500_mesa.png) | Mesa | camião | Civil | [Roda todo-o-terreno](Offroad-Wheel) | 77 L | 48 | 70 |
 |  | Monster | camião | Único | [Roda de monster truck](Monster-Truck-Wheel) | 90 L | 12 | 2 |
 |  | Monster A | camião | Único | [Roda de monster truck](Monster-Truck-Wheel) | 90 L | 8 | 1,5 |
-|  | Monster B | camião | Único | [Roda de monster truck](Monster-Truck-Wheel) | 90 L | 8 | 1,5 |
+|  | Monster B | camião | Único | [Roda de monster truck](Monster-Truck-Wheel) | 90 L | 44 | 1,5 |
 |  | Mr Whoopee | camião | Civil | [Roda de carrinha ligeira](Light-Van-Wheel) | 50 L | 30 | 3 |
 |  | Mule | camião | Industrial | [Roda de camião ligeiro](Light-Truck-Wheel) | 80 L | 70 | 22 |
 |  | Newsvan | camião | Civil | [Roda de carrinha ligeira](Light-Van-Wheel) | 60 L | 40 | 6 |

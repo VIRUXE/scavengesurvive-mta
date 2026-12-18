@@ -282,7 +282,7 @@ Fuel tank is in litres, trunk in slots, spawn chance in percent.
 | ![](images/vehicles/500_mesa.png) | Mesa | truck | Civilian | [Offroad Wheel](Offroad-Wheel) | 77 L | 48 | 70 |
 |  | Monster | truck | Unique | [Monster Truck Wheel](Monster-Truck-Wheel) | 90 L | 12 | 2 |
 |  | Monster A | truck | Unique | [Monster Truck Wheel](Monster-Truck-Wheel) | 90 L | 8 | 1.5 |
-|  | Monster B | truck | Unique | [Monster Truck Wheel](Monster-Truck-Wheel) | 90 L | 8 | 1.5 |
+|  | Monster B | truck | Unique | [Monster Truck Wheel](Monster-Truck-Wheel) | 90 L | 44 | 1.5 |
 |  | Mr Whoopee | truck | Civilian | [Light Van Wheel](Light-Van-Wheel) | 50 L | 30 | 3 |
 |  | Mule | truck | Industrial | [Light Truck Wheel](Light-Truck-Wheel) | 80 L | 70 | 22 |
 |  | Newsvan | truck | Civilian | [Light Van Wheel](Light-Van-Wheel) | 60 L | 40 | 6 |

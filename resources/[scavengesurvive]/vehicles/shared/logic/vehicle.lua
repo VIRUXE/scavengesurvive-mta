@@ -154,6 +154,9 @@ local FIXED_FUEL_CAP_OFFSETS = {
     [545] = { -1.0, -1.9, 0.0 }, -- Hustler
     -- BF Injection: off its centre line, which a 2.4 m wide buggy leaves 1.7 m from anyone at its side
     [424] = { -0.85, 1.08, 0.43 },
+    -- Monster B: its own cap sits on the right, high over the rear wheel, out of reach on foot (WinFast, 2026-12-18);
+    -- now on the left rear corner of the bed, behind the wheel
+    [557] = { -1.2, -3.0, 0.3 },
     -- turbine aircraft
     [425] = { -1.15, -0.65, -0.7 }, -- Hunter, below the left weapons pylon
     [519] = { -1.15, 3.7, -0.65 }, -- Shamal, forward of the wing

@@ -23,7 +23,7 @@ To fill a can: stand within 2 m of a pump, hold the can in your hands and use th
 ## Refuelling a vehicle
 
 1. Hold a Petrol Can with fuel in it.
-2. Stand at the vehicle's fuel cap, face it and look at it, then press `F` (the key line shows *Refuel* when you are in the right spot). Most cars have the cap on the left side, behind the driver's door; some have it on the right, and aircraft have a service point on the left of the fuselage, behind or ahead of the wing. The Voodoo, Glendale, Savanna, Broadway, Tornado and Hustler used to have it in the middle of the tail and now have it on the left rear quarter. Anywhere else a tip tells you to refuel at the fuel cap.
+2. Stand at the vehicle's fuel cap, face it and look at it, then press `F` (the key line shows *Refuel* when you are in the right spot). Most cars have the cap on the left side, behind the driver's door; some have it on the right, and aircraft have a service point on the left of the fuselage, behind or ahead of the wing. The Voodoo, Glendale, Savanna, Broadway, Tornado and Hustler used to have it in the middle of the tail and now have it on the left rear quarter. The Monster B, whose cap sat high over its right rear wheel where nobody on foot could reach it, has it on the left rear corner of the bed, behind the wheel. Anywhere else a tip tells you to refuel at the fuel cap.
 3. A 3 second bar runs and up to 10 litres move from the can into the tank.
 
 If the tank is already full you are told so; an empty can is refused. A full tank can be reached with several cans, since one hold moves at most 10 litres.
