@@ -13,7 +13,7 @@ Scavenge & Survive is a PvP survival game on a decayed San Andreas, where suppli
 > - [HUD](HUD): what the screen shows and what it leaves out.
 > - [FAQ](FAQ): short answers to the questions new players ask.
 >
-> The interface comes in ten languages; `/lang <code>` switches ([Commands](Commands)). The in-game `/help` window repeats the basics.
+> Press `F1` or type `/help` to open the field guide in game. Search for an item, a command or a problem like bleeding. The quick guide shows your own keys. The wiki uses the defaults and is available in English and Portuguese. Use `/lang <code>` to change the game language ([Commands](Commands)).
 
 ## The world
 

@@ -23,7 +23,8 @@ the same applies to that player. `/additem` alone opens the Items window; the it
    On join A reads the orange `Scavenge and Survive (Copyright (C) 2016 Barnaby "Southclaws" Keene)` line and, when
    a MoTD is set, `MoTD: …`; B reads `A has joined`. A quitting shows B `A left the server.`, a timeout `A lost
    connection.`, a kick nothing (#84).
-   `/help` opens a CEGUI window with a coloured Command / Description table and the port credit footer; `/chatinfo`
+   `/help` opens the WebUI field guide. Search for Medkit, follow a link, go back, check the map layers and
+   press Escape. Check that F1 toggles it and that searching never sends chat or fires a bind. `/chatinfo` opens
    a CEGUI window of coloured, indented paragraphs; `/welcome` re-shows the welcome box closable at once; `/rules` a
    numbered table of `server.rules` (entries split on `|`, "Nothing listed yet." when empty); `/admins` every account
    with `admin_level > 0` (Name, Rank in its colour, "online" when logged in); `/credits` a Contributor /

@@ -11,7 +11,7 @@
   import Stamp from "../design/Stamp.svelte";
   import TitleSlip from "../design/TitleSlip.svelte";
   import { arrive, glide, leave, press, settle } from "../design/motion";
-  import { HeldRender } from "./held";
+  import { HeldRender } from "../design/held";
   import type { HudView } from "./types";
 
   let {

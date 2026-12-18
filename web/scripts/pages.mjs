@@ -4,6 +4,7 @@
 // of its own (the hud resource's HUD strip in web/, its driver's dashboard in dash/).
 export const PAGES = {
   items: { entry: "src/game.ts", resource: "items", folder: "web", marker: "web" },
+  help: { entry: "src/help/game.ts", resource: "chat", folder: "help", marker: "help" },
   chat: { entry: "src/chat/game.ts", resource: "chat", folder: "web", marker: "web" },
   hud: { entry: "src/hud/game.ts", resource: "hud", folder: "web", marker: "web" },
   ui: { entry: "src/notes/game.ts", resource: "ui", folder: "web", marker: "web" },

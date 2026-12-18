@@ -3,6 +3,11 @@ local help = {}
 
 -- lang:begin
 local T = {
+    guide = "chat.help.guide",
+    wiki = "chat.help.wiki",
+    search = "chat.help.search",
+    none = "chat.help.none",
+    defaults = "chat.help.defaults",
     title = "chat.help.title",
     hint = "chat.help.hint",
     back = "chat.help.back",
@@ -18,16 +23,15 @@ local T = {
 
     startTitle = "chat.help.startTitle",
     startSteps = {
-        "chat.help.startIntro",
-        "chat.help.startDie",
-        "chat.help.startFind",
         "chat.help.startSearch",
         "chat.help.startPickup",
-        "chat.help.chooser",
-        "tutorial.hint.bars",
-        "chat.help.startPlayers",
+        "chat.help.itemsPockets",
+        "chat.help.itemsSee",
+        "chat.help.aliveEat",
+        "chat.help.aliveDrink",
+        "chat.help.aliveBandage",
     },
-    startTip = "chat.help.startTip",
+    startWarn = "chat.help.startPlayers",
 
     keysTitle = "chat.help.keysTitle",
     keysTip = "chat.help.keysTip",
@@ -44,12 +48,14 @@ local T = {
         "chat.tips.dirtyBandage",
         "chat.tips.antibiotics",
         "chat.help.aliveInventory",
+        "tutorial.hint.bars",
     },
     aliveWarn = "chat.help.aliveWarn",
 
     itemsTitle = "chat.help.itemsTitle",
     itemsSteps = {
         "chat.help.itemsHands",
+        "chat.help.chooser",
         "chat.help.itemsPockets",
         "chat.help.itemsBig",
         "chat.help.itemsBag",
@@ -140,7 +146,7 @@ help.T = T
 
 -- the topics in reading order; kind "steps" is a numbered list, "keys" and "commands" are tables
 help.TOPICS = {
-    { id = "start", title = T.startTitle, steps = T.startSteps, tip = T.startTip },
+    { id = "start", title = T.startTitle, steps = T.startSteps, warn = T.startWarn },
     { id = "keys", title = T.keysTitle, kind = "keys", tip = T.keysTip },
     { id = "tutorial", title = T.tutorialTitle, steps = T.tutorialSteps },
     { id = "alive", title = T.aliveTitle, steps = T.aliveSteps, warn = T.aliveWarn },
@@ -248,6 +254,37 @@ function help.commandRows(commands, tr)
     rows[#rows + 1] = { "/report", tr(T.cmdReport) }
     rows[#rows + 1] = { "/bug", tr(T.cmdBug) }
     return rows
+end
+
+-- Localised quick reference. The longer articles never cross the Lua bridge.
+function help.view(code, commands, keyOf, tr)
+    local topics, labels = {}, {}
+    local names = { "guide", "wiki", "search", "none", "defaults", "title", "hint", "back", "next", "close" }
+    for _, name in ipairs(names) do
+        labels[name] = tr(T[name])
+    end
+    labels.tipLabel, labels.warnLabel = tr(T.tipLabel), tr(T.warnLabel)
+    local function line(key)
+        return key and help.fill(tr(key), keyOf)
+    end
+    for i, topic in ipairs(help.TOPICS) do
+        local page = { id = topic.id, title = tr(topic.title), tip = line(topic.tip), warn = line(topic.warn) }
+        if topic.kind == "keys" then
+            page.columns = { tr(T.key), tr(T.action) }
+            page.rows = help.keyRows(keyOf, tr)
+        elseif topic.kind == "commands" then
+            page.columns = { tr(T.command), tr(T.description) }
+            page.rows = help.commandRows(commands, tr)
+        else
+            page.steps = {}
+            for j, key in ipairs(topic.steps) do
+                local item = key:match("^(item%.[^.]+)%.tip$")
+                page.steps[j] = (item and tr(item .. ".name") .. " — " or "") .. line(key)
+            end
+        end
+        topics[i] = page
+    end
+    return { code = code, labels = labels, topics = topics }
 end
 
 return help

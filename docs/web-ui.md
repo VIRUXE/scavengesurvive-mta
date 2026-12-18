@@ -36,6 +36,7 @@ plain click on the empty bench (on no surface, slip, item, menu or card) puts it
 | `web/src/bridge/protocol.ts` | The contract between Lua and the page. Change it first, then both sides. |
 | `web/src/bridge/host.ts`, `mock.ts` | The page's end of the bridge; a stand-in game for the desktop preview. |
 | `web/src/inventory/` | The inventory screen (`Inventory.svelte`) and its 3D scene (`scene.ts`). |
+| `web/src/help/`, `web/help.html` | Field guide, article reader and map. Built into `chat/help/` alongside the passive chat in `chat/web/`. |
 | `web/src/hud/`, `web/src/notes/` | The HUD strip (`Hud.svelte`, the held item's one-frame renderer `held.ts`) and the notes band (`Notes.svelte`), each with its `game.ts`, root, mock and preview page (`web/hud.html`, `web/notes.html`). |
 | `web/src/dash/`, `web/dash.html` | The driver's dashboard page: `DashRoot.svelte`, `renderer.ts` (the cached layers), `kit/` (the canvas kit), `designs/<name>.ts` (one per class of vehicle), `palette.ts`, `types.ts` (the contract), and the desktop preview (`web/dash.html`, `preview.ts`, `Preview.svelte`, `mockdash.ts`). |
 | `web/scripts/pages.mjs` | The table of every page the game build makes: entry, resource, folder and `meta.xml` markers. |
@@ -57,7 +58,7 @@ plain click on the empty bench (on no surface, slip, item, menu or card) puts it
 | `tools/ui_ground_textures.py` | Exports the game's ground textures. |
 | `textures/ui/` | Originals of the generated pictures (git-ignored scratch). |
 
-**One browser per resource.** There is no shared interface resource: the resource that owns a screen ships its page
+**One browser per page.** There is no shared interface resource: the resource that owns a screen ships its page
 and creates its browser through `webview`. A full-screen screen is a full-screen texture; a passive page (the chat, the
 HUD, the notes) is a texture only as large as its rect. A resource creates its browser at start and never destroys it.
 
@@ -88,7 +89,7 @@ Rules the page follows, all of them forced by how MTA embeds the browser:
 - **Draw only on change.** Every repaint uploads the whole browser texture to the GPU, so nothing animates while
   idle; the 3D scene renders only while something moves.
 - **One script, one stylesheet.** Every file MTA serves is a slow separate request and must be a `<file>` in
-  `meta.xml`. Pictures are built into the bundle; only the GLBs are separate files.
+  `meta.xml`. Pictures are built into the bundle except for the GLBs and the field guide's map layers.
 - **Target Chromium 109** (the Windows 7/8 build of MTA): no CSS nesting, no popover, no View Transitions.
 - **Sizes in `rem`.** `Root.svelte` sets the root font size from the screen height, so one layout fits 1366x768 up to
   4K; on an ultrawide the columns stay together in the middle (`width: min(100vw, 220vh)`).
@@ -322,7 +323,7 @@ bottom centre, not the whole screen), draws one canvas from cached layers, and r
 smoothed needle changed, so a parked vehicle costs nothing. It has not been measured in game: see "Not yet verified in
 game". See "Dashboard" below.
 
-**The held item's model.** `held.ts` renders one WebGL frame when the held item changes and none otherwise (the canvas
+**The held item's model.** `web/src/design/held.ts` renders one WebGL frame when the held item changes and none otherwise (the canvas
 is then just a picture). The GLBs are not shipped a second time: the page reads them from the items resource at
 `http://mta/items/web/models/` (`setModelBase` in `web/src/models.ts`; `models/` beside the page in the desktop
 preview). Without WebGL, or when the model does not load, the name slip stands alone.
@@ -478,6 +479,30 @@ The HUD strip, the notes band and the dashboard have not run in game at all. The
   110 ms fades of a passive page; the `lift` against each dashboard; the layout report's rects against the tutorial's
   pointer boxes; that `takePlayerScreenShot` shows the strip; spectating another player (the stats poll, the breath
   left out); the tones' thresholds read against the real drain rates; the area slip on every zone border.
+
+## Field guide
+
+F1 and `/help` open a full-screen browser owned by chat. `chat/client/help.lua` sends only the quick guide, translated
+labels, live bindings and public command rows from `chat/shared/logic/help.lua`. The chat composer releases focus
+before opening it. Escape, F1 and the Close slip return input to the game. The slash key focuses search. Up and down
+pick a result, Enter opens it, left goes back and right turns the page.
+
+Write full articles once in `wiki/<Page>.md` and `wiki/<Page>.pt.md`. Keep generated item pages in
+`tools/wiki_tables.py` and its translation data. The website points to the MkDocs build of this directory.
+The GitHub wiki forwards to it via `.github/workflows/pages.yml`. The game ships an offline snapshot.
+`web/scripts/wiki.mjs` compiles the same Markdown into two compressed books, with local links, tables and
+section anchors. It reads the map layers and captions from World-and-Zones and copies their PNGs from
+`docs/images/map/`. Website screenshots stay on the site. Item pages use the inventory models.
+Portuguese and Brazilian Portuguese open the Portuguese book. Other languages open English. Both books
+are selectable without changing the player's UI language. The wiki describes default keys.
+
+After editing the wiki run `npm run build:game -- help` and `npm run check:wiki` in `web/`. The check reads the
+shipped books and compares them with the source, including the map files and internal section links.
+Ship `chat/help/` and `chat/meta.xml` with the change. The links from quick topics to articles live in
+`web/src/help/book.ts`. Use the existing language keys in the quick guide for instructions that need live bindings.
+
+Preview at `/help.html` or `/help.html?lang=pt` on the dev server. The preview runs the real Lua view builder
+through `web/scripts/mock-help.lua` using the project's Lua 5.1 and dkjson. No Lua interpreter is needed for the Vite build.
 
 ## Chat
 

@@ -12,7 +12,7 @@ Scavenge & Survive é um jogo de sobrevivência PvP num San Andreas decadente, o
 > - [HUD](HUD): o que o ecrã mostra e o que deixa de fora.
 > - [Perguntas frequentes](FAQ): respostas curtas às perguntas dos jogadores novos.
 >
-> A interface existe em dez línguas; `/lang <código>` muda-a ([Comandos](Commands)). A janela `/help` do jogo repete o essencial.
+> Prime `F1` ou escreve `/help` para abrir o guia de campo no jogo. Pesquisa um item, um comando ou um problema como uma hemorragia. O guia rápido mostra as tuas teclas. A wiki usa as teclas predefinidas e está disponível em inglês e português. Usa `/lang <código>` para mudar a língua do jogo ([Comandos](Commands)).
 
 ## O mundo {#the-world}
 Todo o San Andreas está aberto, dividido em sete zonas que decidem quanto loot tem cada região; não há zonas seguras. Ver [Mundo e zonas](World-and-Zones) para as zonas, o loot e o tempo, e [Saque e reaparecimento](Loot-and-Respawn) para saber como o mundo se volta a encher.

@@ -17,6 +17,21 @@
     <file src="shared/logic/commands.lua"/>
     <file src="shared/logic/help.lua"/>
     <file src="shared/logic/tips.lua"/>
+    <!-- help:begin -->
+    <file src="help/app.css" />
+    <file src="help/app.js" />
+    <file src="help/index.html" />
+    <file src="help/maps/drops.png" />
+    <file src="help/maps/features.png" />
+    <file src="help/maps/fixtures.png" />
+    <file src="help/maps/loot.png" />
+    <file src="help/maps/overview.png" />
+    <file src="help/maps/puzzles.png" />
+    <file src="help/maps/shelters.png" />
+    <file src="help/maps/spawns.png" />
+    <file src="help/maps/vehicles.png" />
+    <file src="help/maps/zones.png" />
+    <!-- help:end -->
     <!-- the web chat page, built from web/src/chat (npm run build:game) -->
     <!-- web:begin -->
     <file src="web/app.css" />

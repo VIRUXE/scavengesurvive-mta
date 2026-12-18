@@ -6,6 +6,7 @@
   --paper-lit: #fff6dc; /* paper under the pointer */
   --ink: #2b2a22;
   --ink-soft: #5a5343; /* second line of a label, a menu's title */
+  --rule: rgba(43, 42, 34, 0.22); /* faint ruling on a page */
   --print-line: rgba(43, 42, 34, 0.55); /* the printed outline of a meter's ten boxes */
   /* chalk: text written straight on a surface or on the world, always with --shadow-text under it */
   --chalk: #f3ecd6;

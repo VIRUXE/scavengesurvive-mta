@@ -1,4 +1,4 @@
-// The held item on the HUD: its 3D model lying on a scrap of tarp, seen from above under the one lamp. One frame is drawn
+// A HUD or field guide item lying on a scrap of tarp, seen from above under the one lamp. One frame is drawn
 // when the item (or the size of the strip) changes and nothing after it: there is no animation loop, because in MTA
 // every painted frame of the browser is a full texture upload.
 import * as THREE from "three";

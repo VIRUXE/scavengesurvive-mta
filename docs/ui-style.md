@@ -81,6 +81,7 @@ The one exception is the driver's dashboard, whose colours are the object's own 
 | `--paper-lit` | `#fff6dc` | paper under the pointer |
 | `--ink` | `#2b2a22` | text on paper |
 | `--ink-soft` | `#5a5343` | second line, small print |
+| `--rule` | `rgba(43, 42, 34, 0.22)` | faint ruled lines in the field guide |
 | `--print-line` | `rgba(43, 42, 34, 0.55)` | the printed outline of a meter's ten boxes |
 | `--chalk` | `#f3ecd6` | text on a surface or the world |
 | `--pencil` | `#b3261e` | wound circles, written warnings |
@@ -148,6 +149,10 @@ another screen needs them.
 - **Progress strip**: a printed strip of boxes that pencil shading fills for the known duration, as one CSS transition,
   with an optional handwritten label; it goes when full or when the action is cancelled.
 - **Note menu** (`menu`): paper list of actions; the first action is bold; the row under the pointer turns to ink.
+- **Field guide** (`web/src/help/`): stitched leather ring binder. The left leaf is a ruled index with a search slip.
+  The right leaf holds numbered instructions, a reference table or a wiki article in plain print with handwritten headings.
+  A strip of tarp taped to the page carries real models and clickable name slips. The map is a foldout from the same
+  atlas as the website. The selected row is ink, the warning is red pencil. The binder arrives once and rests.
 - **Detail card** (`.card`): paper held above the bench, follows the pointer.
 - **Paper button**: paper, plain type, key name in soft ink (none on the inventory now: Escape, the inventory key or a
   click on the empty bench puts it away).

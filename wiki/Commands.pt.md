@@ -42,7 +42,7 @@ Vê [Chat](Chat) e [Rádio](Radio).
 ## Informação {#information}
 | Comando | O que faz |
 |:--|:--|
-| `/help` | Abre a janela de ajuda (o `F1` também a abre e fecha). |
+| `/help` | Abre o guia de campo. Pesquisa no guia rápido e na wiki ao mesmo tempo ou explora o [mapa](World-and-Zones#the-map). Prime `F1` para abrir ou fechar. |
 | `/rules` | Mostra as regras do servidor. |
 | `/admins` | Lista o staff e quem está online. |
 | `/motd` | Mostra a mensagem do dia. |

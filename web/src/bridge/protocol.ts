@@ -7,12 +7,14 @@
 // Lua stays the source of truth. The page shows what it is told, asks for things to happen, and never assumes a
 // request worked: the next "open"/"update" of the screen (or a "refuse") is the answer.
 
+import type { HelpView } from "../help/types";
 import type { ChatView, Line } from "../chat/types";
 import type { DashLayout, DashView } from "../dash/types";
 import type { HudAreaEvent, HudSkillEvent, HudView } from "../hud/types";
 import type { NotesProgressEvent, NotesTextEvent, NotesTipEvent, NotesView } from "../notes/types";
 
 export type ToPage =
+  | { t: "open" | "update"; screen: "help"; data: HelpView }
   // the chat (the chat resource's page): always shown, so it is opened once and never closed
   | { t: "open" | "update"; screen: "chat"; data: ChatView }
   | { t: "event"; screen: "chat"; name: "line"; data: Line } // a line arrived

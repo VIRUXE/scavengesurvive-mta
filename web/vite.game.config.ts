@@ -6,11 +6,12 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { pageOf } from "./scripts/pages.mjs";
+import { wiki } from "./scripts/wiki.mjs";
 
 const page = pageOf();
 
 export default defineConfig({
-  plugins: [svelte()],
+  plugins: [svelte(), wiki()],
   define: { __GAME__: "true", "process.env.NODE_ENV": '"production"' },
   publicDir: false,
   build: {
