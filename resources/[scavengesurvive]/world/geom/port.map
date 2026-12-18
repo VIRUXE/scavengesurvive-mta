@@ -25586,6 +25586,18 @@
 <object model="1810" posX="418.8740" posY="2540.2840" posZ="15.6090" rotX="0.0" rotY="0.0" rotZ="88.5" interior="0"/>
 <object model="1738" posX="420.4890" posY="2542.1940" posZ="16.2580" rotX="0.0" rotY="0.0" rotZ="180" interior="0"/>
 <object model="1763" posX="421.0590" posY="2540.2940" posZ="15.6090" rotX="0.0" rotY="0.0" rotZ="275" interior="0"/>
+<object model="2147" posX="2764.2720" posY="-1601.8510" posZ="9.9170" rotX="0.0" rotY="0.0" rotZ="0" interior="0"/>
+<object model="1810" posX="2761.8450" posY="-1604.6400" posZ="9.9210" rotX="0.0" rotY="0.0" rotZ="180" interior="0"/>
+<object model="1810" posX="2763.0950" posY="-1603.2520" posZ="9.9210" rotX="0.0" rotY="0.0" rotZ="0" interior="0"/>
+<object model="948" posX="2759.8470" posY="-1601.7880" posZ="9.9170" rotX="0.0" rotY="0.0" rotZ="90" interior="0"/>
+<object model="948" posX="2754.6870" posY="-1601.8280" posZ="9.9170" rotX="0.0" rotY="0.0" rotZ="90" interior="0"/>
+<object model="948" posX="2749.7170" posY="-1601.7980" posZ="9.9170" rotX="0.0" rotY="0.0" rotZ="90" interior="0"/>
+<object model="2025" posX="2752.2560" posY="-1601.8060" posZ="9.9190" rotX="0.0" rotY="0.0" rotZ="0" interior="0"/>
+<object model="2173" posX="2760.9510" posY="-1601.8530" posZ="13.1220" rotX="0.0" rotY="0.0" rotZ="0" interior="0"/>
+<object model="1671" posX="2761.4200" posY="-1602.7850" posZ="13.5820" rotX="0.0" rotY="0.0" rotZ="180" interior="0"/>
+<object model="2007" posX="2763.6230" posY="-1601.8140" posZ="13.1180" rotX="0.0" rotY="0.0" rotZ="0" interior="0"/>
+<object model="948" posX="2759.7170" posY="-1601.9180" posZ="13.1170" rotX="0.0" rotY="0.0" rotZ="90" interior="0"/>
+<object model="2200" posX="2756.5290" posY="-1601.4790" posZ="13.1210" rotX="0.0" rotY="0.0" rotZ="0" interior="0"/>
 <removeWorldObject model="18258" radius="3" posX="-1638.3570" posY="-2239.4260" posZ="30.7510" interior="0"/>
 <removeWorldObject model="18230" radius="3" posX="-2811.0300" posY="-1523.9110" posZ="140.1260" interior="0"/>
 </map>

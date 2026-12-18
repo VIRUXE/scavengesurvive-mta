@@ -97,6 +97,32 @@ M.HAULED = {
         fallMs = 1400,
     },
 }
+
+-- East Beach, model 17541. The original shutters are different widths. Each rolls into its own pocket in the lintel.
+-- Their hand chains hang inside, on the middle pier, reached from 1.6 m in so the wall keeps them from the street.
+local function eastBeach(id, mesh, model, y, z, lift, chainY)
+    local x = 2765.5301
+    local scale = 0.76 -- the 3.4 m hoist must fit below the 3.28 m brick soffit
+    local offset = 0.14 * scale
+    M.PROPS[#M.PROPS + 1] = { 20306, 2765.3701 - offset, chainY, 10.43, 0, 0, 90, 0, chainScale = scale }
+    M.HAULED[#M.HAULED + 1] = {
+        id = id,
+        model = model, -- server collision id in tools/geom_overlay.py
+        asset = { dff = mesh, txd = "eb_shutters", dist = 180 },
+        world = 0,
+        closed = { x, y, z, 0, 0, 90 },
+        open = { x, y, z + lift, 0, 0, 90 },
+        reach = { 2763.75, chainY, 10.9 },
+        chain = { 2765.4901, chainY, 11.5 },
+        label = PULL_CHAIN,
+        upMs = 7000,
+        downMs = 5500,
+        fallMs = 1400,
+    }
+end
+eastBeach("ebSouth", "eb_south", 20347, -1615.1488, 11.309375, 2.8, -1612.4408)
+eastBeach("ebNorth", "eb_north", 20348, -1606.4828, 11.275375, 2.732, -1609.5108)
+
 M.HAUL_REACH = 1.5 -- the hold starts within this of `reach`; walking past HAUL_REACH + 1.0 drops the door
 
 -- the pose of a hauled door at t (0 closed .. 1 open), each value straight between its poses as moveObject runs them

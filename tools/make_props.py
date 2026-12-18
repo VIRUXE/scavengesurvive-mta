@@ -3368,6 +3368,7 @@ def render_props() -> str:
     entries = PROPS_TABLE + PREBUILT + [dict(id=p["model"], name=p["asset"], dist=80, prop_txd="bobcat_parts") for p in PARTS] + COPIES + props_rows() + wheel_rows() + bag_rows() + carry_rows() + shaft_rows()
     entries.append(prison_roof_row())
     entries.append(dict(id=20346, name="zt_shaft", dist=299))  # tools/build_zombotech.py
+    # 20347, 20348: East Beach shutters' server collision ids (world/files/eb_*.col); the next prop is 20349
     def extra(p):  # a vanilla model whose physical properties it takes, IDE flags it is drawn with
         return "".join(f", {k} = {p[k]}" for k in ("parent", "ideFlags") if p.get(k) is not None)
 

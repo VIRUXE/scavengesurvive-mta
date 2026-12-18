@@ -2588,6 +2588,9 @@ id = 16326
 path = "../../house_shell/files/des_nmot_02.col"
 id = 16673
 [[col]]
+path = "../../house_shell/files/east_beach_v2.col"
+id = 17541
+[[col]]
 path = "../../house_shell/files/logcabinn01.col"
 id = 18259
 [[col]]
@@ -2596,3 +2599,9 @@ id = 18267
 [[col]]
 path = "../files/drvin_projhut.col"
 id = 16001
+[[col]]
+path = "../files/eb_south.col"
+id = 20347
+[[col]]
+path = "../files/eb_north.col"
+id = 20348

@@ -13,6 +13,7 @@ local doors = loadFile("shared/logic/doors.lua", "=world/doors.lua")
 local puzzles = loadFile("shared/logic/puzzles.lua", "=world/puzzles.lua")
 local area69 = loadFile("shared/logic/area69.lua", "=world/area69.lua")
 local models = loadstring(exports.lib:getModule("models"), "=lib/models.lua")()
+local shutterModels = loadstring(exports.lib:getModule("model_loader"), "=lib/model_loader.lua")().new()
 local standins = loadstring(exports.lib:getModule("standins"), "=lib/standins.lua")()
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 
@@ -33,8 +34,17 @@ local function model(id)
     return id
 end
 
-local function place(m, p, world)
-    local id = model(m)
+local function place(m, p, world, asset)
+    local id, err
+    if asset then
+        id, err = shutterModels.loadModel(asset)
+        if not id then
+            outputDebugString(("world: failed to load %s (%s)"):format(asset.dff, err), 1)
+            return nil
+        end
+    else
+        id = model(m)
+    end
     local obj = id and createObject(id, p[1], p[2], p[3], p[4], p[5], p[6])
     if obj then
         setElementDimension(obj, world and world > 0 and world or 0)
@@ -338,7 +348,12 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
     standins.track(resourceRoot)
     for _, list in ipairs({ doors.PROPS, puzzles.PROPS }) do
         for _, p in ipairs(list) do
-            place(p[1], { p[2], p[3], p[4], p[5], p[6], p[7] }, p[8])
+            local obj = place(p[1], { p[2], p[3], p[4], p[5], p[6], p[7] }, p[8])
+            if obj and p.chainScale then
+                setObjectScale(obj, p.chainScale)
+                -- The small wheel's unscaled collision would hang above the bracket.
+                setElementCollisionsEnabled(obj, false)
+            end
         end
     end
     for _, r in ipairs(doors.REMOVALS) do
@@ -349,7 +364,7 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
         doorObjects[id] = place(d.model, d.closed, d.world)
     end
     for _, d in ipairs(doors.HAULED) do
-        hauledObjects[d.id] = place(d.model, d.closed, d.world)
+        hauledObjects[d.id] = place(d.model, d.closed, d.world, d.asset)
     end
     triggerServerEvent("doorHaulStateRequested", localPlayer)
     keypad = place(puzzles.KEYPAD.model, puzzles.KEYPAD.pos, 0)
@@ -360,7 +375,11 @@ end)
 addEventHandler("onClientResourceStop", resourceRoot, function()
     for id in pairs(hauledById) do
         stopHauledSound(id)
+        if isElement(hauledObjects[id]) then
+            destroyElement(hauledObjects[id])
+        end
     end
+    shutterModels.freeAll()
     for _, r in ipairs(doors.REMOVALS) do
         restoreWorldModel(r[1], r[2], r[3], r[4], r[5])
     end

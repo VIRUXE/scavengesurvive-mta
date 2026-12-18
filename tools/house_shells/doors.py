@@ -22,8 +22,9 @@ from tools.trailer_shells.doors import OUT as TRAILERS_OUT
 from tools.trailer_shells.doors import UPRIGHT, removals, removed
 from tools.trailer_shells.prep import BUILD
 
-HOUSES = {3241: "conhoos2", 3303: "des_bighus03", 3304: "des_bighus02", 3305: "des_bighus01", 7596: "tamomotel1", 16051: "des_westsaloon_01", 16280: "des_farmhouse1", 16326: "des_byoffice", 16673: "des_nmot_02", 18259: "logcabinn01", 18267: "logcabinn"}  # vanilla model -> shell
+HOUSES = {3241: "conhoos2", 3303: "des_bighus03", 3304: "des_bighus02", 3305: "des_bighus01", 7596: "tamomotel1", 16051: "des_westsaloon_01", 16280: "des_farmhouse1", 16326: "des_byoffice", 16673: "des_nmot_02", 17541: "east_beach", 18259: "logcabinn01", 18267: "logcabinn"}  # vanilla model -> shell
 TXD = {"logcabinn": "logcabinn01"}  # a shell wearing another one's dictionary (files/<txd>.txd)
+BUILDING = {"east_beach": "east_beach_v2"}  # new facade URL, same interior door
 MAPS = {"logcabinn"}  # shells upstream's maps place copies of: the client hangs their doors once the maps are built
 OUT = TRAILERS_OUT.with_name("houses.lua")
 
@@ -55,7 +56,7 @@ def main(argv=None) -> int:
         lines += [
             "    {",
             f"        model = {model},",
-            f'        dff = "{name}",',
+            f'        dff = "{BUILDING.get(name, name)}",',
             f'        door = "{name}_door",',
         ]
         if name in TXD:

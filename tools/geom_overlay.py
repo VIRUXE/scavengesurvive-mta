@@ -43,8 +43,9 @@ from tools.spawn_ground import MODEL_PACKS, RES, lua_models  # noqa: E402
 OUT = RES / "world" / "geom"
 MANIFEST_COL = re.compile(r'\[(\d+)\] = \{[^}]*?\bcol = "([^"]+)"')
 SHELL = RES / "house_shell"
-# vanilla models the world resource rebuilds (its client/textures.lua): (vanilla id, COL name in world/files)
-WORLD_COLS = [(16001, "drvin_projhut")]
+# World replacements and the movable East Beach leaves. The latter are placed
+# at runtime by world/server/buttons.lua so the overlay never blocks an open bay.
+WORLD_COLS = [(16001, "drvin_projhut"), (20347, "eb_south"), (20348, "eb_north")]
 PLACEMENT = RES / "maps" / "shared" / "logic" / "placement.lua"
 
 

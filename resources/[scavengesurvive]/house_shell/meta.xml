@@ -20,6 +20,11 @@
     <file src="files/cw2_logcabins_door.dff"/>
     <file src="files/cw2_logcabins_door.col"/>
     <file src="houses.lua"/>
+    <file src="files/east_beach_v2.txd"/>
+    <file src="files/east_beach_v2.dff"/>
+    <file src="files/east_beach_v2.col"/>
+    <file src="files/east_beach_door.dff"/>
+    <file src="files/east_beach_door.col"/>
     <file src="files/des_bighus01.txd"/>
     <file src="files/des_bighus01.dff"/>
     <file src="files/des_bighus01.col"/>

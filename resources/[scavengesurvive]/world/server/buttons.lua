@@ -289,7 +289,47 @@ return function(ctx)
         return m.t0 + (m.t1 - m.t0) * f
     end
 
+    -- East Beach's rollers are client objects. Mirror each one as a live
+    -- collision object after the world overlay supplies its COL, including
+    -- partially raised stops. Only a moving door needs a polling timer.
+    local function moveCollision(h)
+        if h.handle then
+            sageomMoveObject(h.handle, unpack(doors.hauledPose(h.d, tNow(h))))
+        end
+    end
+
+    local function registerShutters(tries)
+        if type(sageomAddObject) ~= "function" or type(sageomMoveObject) ~= "function" then
+            return
+        end
+        if not getElementData(root, "geom.overlay") or getElementData(root, "geom.stale") then
+            if tries > 0 then
+                setTimer(registerShutters, 500, 1, tries - 1)
+            end
+            return
+        end
+        for _, h in pairs(hauled) do
+            if h.d.asset and not h.handle then
+                h.handle = sageomAddObject(h.d.model, unpack(doors.hauledPose(h.d, tNow(h))))
+                if not h.handle then
+                    outputDebugString("world: missing shutter collision for " .. h.d.id, 1)
+                end
+            end
+        end
+    end
+
+    addEventHandler("onResourceStop", resourceRoot, function()
+        for _, h in pairs(hauled) do
+            if h.handle and type(sageomRemoveObject) == "function" then
+                sageomRemoveObject(h.handle)
+            end
+        end
+    end)
+
     local function sendHaul(h, target)
+        if not target then
+            moveCollision(h)
+        end
         local to = audience(target)
         if not to then
             return
@@ -309,7 +349,7 @@ return function(ctx)
             return
         end
         h.t, h.move = tNow(h), nil
-        for _, tm in ipairs({ m.timer, m.watch }) do
+        for _, tm in pairs({ m.timer, m.watch, m.collision }) do
             if isTimer(tm) then
                 killTimer(tm)
             end
@@ -334,6 +374,11 @@ return function(ctx)
                 sendHaul(h)
             end
         end, math.max(50, ms), 1)
+        if h.d.asset then
+            m.collision = setTimer(function()
+                moveCollision(h)
+            end, 50, 0)
+        end
         sendHaul(h)
         return m
     end
@@ -457,6 +502,7 @@ return function(ctx)
     end
 
     function M.start()
+        registerShutters(240)
         placeCodeParts()
         broadcast()
     end

@@ -17,6 +17,7 @@ Edifícios onde podes entrar. São cenário que o mapa coloca no mundo: podes en
 | Motel com pátio | 1 | 1 | o motel de três pisos à volta de um pátio em Redsands East, Las Venturas; 61 quartos atrás de 92 portas, duas escadas |
 | Saloon | 1 | 1 | o saloon de dois pisos com fachada falsa e alpendre na cidade fantasma de Las Brujas, em Bone County; porta dupla na frente |
 | Cabanas de madeira | 1 fila de 6 | 1 | seis cabanas de uma divisão lado a lado, em Flint County |
+| Garagem de East Beach | 1 | 1 | o bloco de tijolo com dois estores em East Beach, Los Santos; estores puxados à mão por correntes e uma porta entre eles |
 
 **Casas de cidade.** Cada uma tem um exterior modelado e um interior oco atrás da entrada, por isso podes entrar diretamente da rua.
 
@@ -40,6 +41,8 @@ Edifícios onde podes entrar. São cenário que o mapa coloca no mundo: podes en
 **Saloon.** O saloon de dois pisos no extremo sul da rua de Las Brujas, a cidade fantasma de Bone County: uma fachada falsa de adobe com alpendre e, atrás dela, um salão de tábuas. A porta da frente é dupla, duas folhas com vidro que abrem uma a uma. Lá dentro fica a sala do bar, com o comprimento do salão, e uma escada encostada à parede sul; em cima, debaixo do telhado descaído, há um sótão com um corrimão à volta do vão da escada e um quarto da frente atrás das duas janelas de cima. As seis janelas da frente têm vidro, pode haver loot nos dois pisos, e o edifício inteiro tem texturas envelhecidas só dele: caixilhos e portas cinzentos e a descascar, adobe rachado, tábuas fendidas e chapa enferrujada.
 
 **Cabanas de madeira.** Seis cabanas de uma divisão em fila ao lado da estrada de Flint County. Cada uma tem a sua porta batente e janelas com vidro.
+
+**Garagem de East Beach.** O bloco de tijolo com os dois estores em East Beach, Los Santos (2766, -1611). Atrás deles há uma garagem de cerca de 18 por 16 m com uma oficina e, no topo de uma escada, um mezanino com dois quartos, um escritório, uma sala e uma cozinha atrás de três portas batentes. Os estores mantêm as medidas originais, cerca de 2,7 m de altura: cabem carros, carrinhas e pick-ups, mas não camiões altos. Cada um funciona à mão como o portão de carga do armazém do Harry Plums: mantém E na corrente, por dentro no pilar do meio, e ele sobe enquanto puxas, para onde largas e cai fechado se te afastares com a corrente na mão. As correntes só existem por dentro, por isso ninguém abre da rua uma garagem fechada; a pé entra-se pela porta batente no pilar entre os estores.
 
 ## Reboques {#trailers}
 Nove tipos de reboque parados no campo têm entrada. Cada um tem divisões revestidas, janelas com vidro e cortinas, e uma porta que bate: anda contra ela para a empurrar. Não têm trinco.

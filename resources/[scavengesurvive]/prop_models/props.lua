@@ -140,4 +140,5 @@ return {
     [20344] = { dff = "capitol_shaft_mr", txd = "capitol_shaft", dist = 299 },
     [20345] = { dff = "prison_roof_net", txd = "prison_roof_net", dist = 300, ideFlags = 2097156 },
     [20346] = { dff = "zt_shaft", txd = "zt_shaft", dist = 299 },
+    -- 20347, 20348 are taken: the East Beach shutters' server collision (world/files/eb_*.col, world/geom/overlay.toml)
 }

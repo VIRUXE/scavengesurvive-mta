@@ -35,6 +35,11 @@
     <file src="files/drvin_projhut.col"/>
     <file src="files/wreck_paint.dds"/>
     <file src="files/wreck_palette.png"/>
+    <file src="files/eb_shutters.txd"/>
+    <file src="files/eb_south.dff"/>
+    <file src="files/eb_south.col"/>
+    <file src="files/eb_north.dff"/>
+    <file src="files/eb_north.col"/>
     <file src="shared/logic/features.lua"/>
     <file src="shared/logic/fixtures.lua"/>
     <file src="shared/logic/buttons.lua"/>

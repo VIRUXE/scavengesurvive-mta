@@ -52,7 +52,7 @@ files["resources/**/*_models/server/**"] = { std = "lua51+mta_shared+mta_server"
 files["resources/**/loot/client/**"] = { std = "lua51+mta_shared+mta_client", globals = { "interactionActions", "nearbyCrate", "tryOpenCrate" }, read_globals = { "createEffect", "moveObject" } }
 -- isPedDucked and getVehicleController postdate the generated .luacheck/mta_server.lua list
 files["resources/**/weapons/server/**"] = { std = "lua51+mta_shared+mta_server", read_globals = { "isPedDucked", "getVehicleController" } }
-files["resources/**/world/server/**"] = { std = "lua51+mta_shared+mta_server", globals = { "getWeather", "setGlobalWeather" }, read_globals = { "getTime" } }
+files["resources/**/world/server/**"] = { std = "lua51+mta_shared+mta_server", globals = { "getWeather", "setGlobalWeather" }, read_globals = { "getTime", "sageomAddObject", "sageomMoveObject", "sageomRemoveObject" } }
 files["resources/**/world/client/**"] = { std = "lua51+mta_shared+mta_client", globals = { "isSheltered", "interactionActions", "chooseInteraction", "buttonInteractionActions", "tryInteract", "nearbyFeature", "buttonInteract", "buttonNear", "setLight", "removeLight", "setRoomLight", "removeRoomLight" }, read_globals = { "dxDrawLine3D", "getBoundKeys", "moveObject", "stopObject", "dxCreateShader", "dxSetShaderValue", "engineApplyShaderToWorldTexture", "restoreWorldModel", "setAmbientSoundEnabled", "playSFX3D", "setSoundMaxDistance", "setSoundSpeed", "setSoundVolume", "stopSound" } }
 files["resources/**/world/data/**"] = { std = "lua51", max_line_length = false }
 files["resources/**/vehicles/shared/data/**"] = { std = "lua51", max_line_length = false }

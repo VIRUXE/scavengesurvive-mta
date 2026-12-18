@@ -18,6 +18,7 @@ Buildings you can walk into. They are scenery that the map places in the world: 
 | Courtyard motel | 1 | 1 | the three-storey motel round a courtyard in Redsands East, Las Venturas; 61 rooms behind 92 doors, two stairs |
 | Saloon | 1 | 1 | the two-storey saloon with the false front and porch in the Las Brujas ghost town, Bone County; double front door |
 | Log cabins | 1 row of 6 | 1 | six one-room cabins side by side, Flint County |
+| East Beach garage | 1 | 1 | the brick block with two roller shutters in East Beach, Los Santos; shutters hauled by hand on chains, a door between them |
 
 **Town houses.** Each has a modelled exterior and a hollow interior behind the entrance, so you can walk straight in from the street.
 
@@ -41,6 +42,8 @@ Buildings you can walk into. They are scenery that the map places in the world: 
 **Saloon.** The two-storey saloon at the south end of the street in Las Brujas, the ghost town in Bone County: an adobe false front with a porch, a board hall behind it. The double front door is a pair of glazed leaves that swing one by one. Behind them is the bar room, as long as the hall, with a stair up the south wall; upstairs, under the sagging roof, are a loft with a rail round the stair well and a front room behind the two upper windows. All six front windows are glazed, loot can lie on both floors, and the whole building wears weathered textures of its own: grey, flaking window frames and doors, cracked adobe, split boards and rusted tin.
 
 **Log cabins.** Six one-room cabins in a row beside the Flint County road. Each has its own swinging door and glazed windows.
+
+**East Beach garage.** The brick block with the two roller shutters in East Beach, Los Santos (2766, -1611). Behind them is a garage about 18 by 16 m with a workshop, and a mezzanine up a stair with two bedrooms, an office, a living room and a kitchen behind three swinging doors. The shutters keep the original sizes, about 2.7 m high, so cars, vans and pickups fit but tall trucks do not. Each is worked by hand like the loading door of Harry Plums' warehouse: hold E at its chain, inside on the middle pier, and it rolls up while you haul, stops where you let go, and drops shut if you walk off with the chain in hand. The chains hang only inside, so the street can't open a shut garage; the way in on foot is the swinging door in the pier between the shutters.
 
 ## Trailers
 
