@@ -55,6 +55,11 @@ BAYS = [
 WICKET = (6.60, 7.70, 2.25)
 STAIR, RUN, N = 1.6, 5.12, 18
 LAND = STAIR + RUN
+# Both bays stay clear to drive into. The stair climbs behind the middle pier, north of the wicket, to a landing
+# that bridges to the loft; the front wing of the loft starts past the north bay's jamb.
+SX = 7.80
+PLAT, DOCK = 7.74, 1.70
+WING = 15.30
 # GTA Scout texture selections. Retain the retail mip chains.
 SURFACES = {
     "vegashse5": "ws_garagedoor2_green",
@@ -356,14 +361,17 @@ def structure():
     for x in (4.65, 10.85):
         box("Trusses", (x - 0.14, 0.24, TOP - 0.48), (x + 0.14, END, TOP), CAST, 3, "WEB")
     box("Gallery", (10.8, LAND, DECK - 0.24), (R, END, DECK), CAST, 3, "WSBT", True)
-    box("Gallery", (12.55, 0.24, DECK - 0.24), (R, LAND, DECK), CAST, 3, "WSBT", True)
+    box("Gallery", (WING, 0.24, DECK - 0.24), (R, LAND, DECK), CAST, 3, "WSBT", True)
+    box("Gallery", (PLAT, LAND, DECK - 0.24), (10.8, LAND + DOCK, DECK), CAST, 3, "WSNBT", True)
     box("Gallery", (10.8, LAND, DECK - 0.48), (11.13, END, DECK - 0.24), CAST, 2, "WESB", True)
     for x, y, h in [
         (10.97, LAND + 0.18, DECK - 0.48),
         (10.97, 11.55, DECK - 0.48),
         (10.97, 16.17, DECK - 0.48),
-        (12.74, 0.46, DECK - 0.24),
-        (12.74, 5.05, DECK - 0.24),
+        (WING + 0.19, 0.46, DECK - 0.24),
+        (WING + 0.19, 5.05, DECK - 0.24),
+        (PLAT + 0.18, LAND + 0.18, DECK - 0.24),
+        (PLAT + 0.18, LAND + DOCK - 0.18, DECK - 0.24),
     ]:
         box("Pillars", (x - 0.18, y - 0.18, 0), (x + 0.18, y + 0.18, h), CAST, 2.4, "WESN", True)
         for side in "WESN":
@@ -379,6 +387,18 @@ def rail(x, y, b, z, rise=0, skip_first=False):
         box("Balustrade", (x - 0.036, v - 0.036, max(h - 0.08, 0)), (x + 0.036, v + 0.036, h + 1.02), STEEL, 1, "WESNT")
     for h, w in [(0.51, 0.032), (1.02, 0.05)]:
         beam("Balustrade", x, y, b, z + h, z + h + rise, w, w, STEEL)
+
+
+def rail_x(a, b, y, z, ends=(True, True)):
+    # The same balustrade along the facade's axis, for the edges that face the street or the back wall.
+    # An end that meets another rail's post leaves its own out.
+    count = math.ceil((b - a) / 1.65)
+    for i in range(int(not ends[0]), count + int(ends[1])):
+        u = a + i * (b - a) / count
+        box("Balustrade", (u - 0.036, y - 0.036, z - 0.08), (u + 0.036, y + 0.036, z + 1.02), STEEL, 1, "WESNT")
+    for h, w in [(0.51, 0.032), (1.02, 0.05)]:
+        box("Balustrade", (a, y - w, z + h - w), (b, y + w, z + h + w), STEEL, 1, "SNBT")
+    boxes.append(((a, y - 0.07, z), (b, y + 0.07, z + 1.06)))
 
 
 def beam(label, x, y, b, z, c, w, h, mat):
@@ -399,18 +419,29 @@ def stairs():
     for i in range(N):
         y = STAIR + i * RUN / N
         z = (i + 1) * DECK / N
-        box("Flight", (10.87, y, z - 0.065), (12.48, y + RUN / N, z), TREAD, 0.65, "SNBT")
-    for x in (10.9, 12.45):
+        box("Flight", (SX, y, z - 0.065), (SX + 1.61, y + RUN / N, z), TREAD, 0.65, "SNBT")
+    for x in (SX + 0.03, SX + 1.58):
         beam("Stringers", x, STAIR, LAND, 0.128, DECK - 0.064, 0.061, 0.128, STEEL)
         rail(x, STAIR, LAND, 0.08, DECK)
-    rail(10.90, LAND, END, DECK, skip_first=True)
-    rail(12.56, 0.24, STAIR, DECK)
+    # The landing: its outer edge, its back, and the front from the stair to the wing along the loft's edge.
+    back = LAND + DOCK - 0.06
+    rail(SX + 0.03, LAND, back, DECK, skip_first=True)
+    rail_x(SX + 0.03, 10.90, back, DECK, (False, True))
+    rail_x(SX + 1.58, WING + 0.06, LAND + 0.04, DECK, (False, False))
+    rail(10.90, back, END, DECK, skip_first=True)
+    rail(WING + 0.06, 0.24, LAND + 0.04, DECK)
     for z in (DECK + 0.47, DECK + 0.96):
-        box("Balustrade", (12.5, 0.25, z), (R, 0.33, z + 0.084), STEEL)
-    for x in (12.56, 14.28, 15.84, 17.42):
+        box("Balustrade", (WING, 0.25, z), (R, 0.33, z + 0.084), STEEL)
+    for x in (WING + 0.06, 16.40, 17.42):
         box("Balustrade", (x - 0.04, 0.25, DECK), (x + 0.04, 0.33, DECK + 1.03), STEEL, 1, "WESN")
-    boxes.append(((12.5, 0.24, DECK), (R, 0.35, DECK + 1.04)))
-    boxes.extend([((10.8, LAND, DECK), (10.99, END, DECK + 1.06)), ((12.44, 0.24, DECK), (12.58, STAIR, DECK + 1.06))])
+    boxes.append(((WING, 0.24, DECK), (R, 0.35, DECK + 1.04)))
+    boxes.extend(
+        [
+            ((10.8, back, DECK), (10.99, END, DECK + 1.06)),
+            ((WING - 0.01, 0.24, DECK), (WING + 0.13, LAND, DECK + 1.06)),
+            ((PLAT, LAND, DECK), (PLAT + 0.16, LAND + DOCK, DECK + 1.06)),
+        ]
+    )
 
 
 def room(label, x, y, b, z, ceiling, door, win, wall):
@@ -436,22 +467,17 @@ def room(label, x, y, b, z, ceiling, door, win, wall):
 
 def interiors():
     room("Ground room", 11.12, 11.65, END, 0, DECK - 0.24, 12.23, 13.96, 11.49)
-    room("Front room", 14.32, 1.25, 6.40, DECK, TOP, 1.94, 3.79, 6.4)
-    box("Front room", (14.32, 1.09, DECK), (R, 1.25, TOP), PAINT, 2.9, "SNW", True)
     room("Rear room", 13.55, 10.2, END, DECK, TOP, 10.98, 13.34, 10.04)
-    # The upper corridor has a return over the foot of the stairs.
-    rail(12.56, STAIR, LAND, DECK, skip_first=True)
-    boxes.append(((12.5, STAIR, DECK), (12.62, LAND, DECK + 1.06)))
 
 
 def practicals():
-    for y in (3, 7.1, 11, 14.65):
-        for x in (2.05, 8.25):
-            box("Fluorescents", (x - 1.06, y - 0.158, 5.58), (x + 1.06, y + 0.158, 5.72), STEEL, 1, "WESNT")
-            box("Fluorescents", (x - 1.01, y - 0.14, 5.56), (x + 1.01, y + 0.14, 5.58), TUBE, show="B", uv=(0, 0, 1, 1))
-            for u in (x - 0.80, x + 0.80):
-                box("Hangers", (u - 0.013, y - 0.013, 5.72), (u + 0.013, y + 0.013, TOP), STEEL, 1, "WESN")
-            lamps.append(((x, y, 5.38), 8, (160, 138, 115)))
+    # The last tube hangs over the north bay, which the loft no longer roofs.
+    for x, y in [*((x, y) for y in (3, 7.1, 11, 14.65) for x in (2.05, 8.25)), (12.6, 3)]:
+        box("Fluorescents", (x - 1.06, y - 0.158, 5.58), (x + 1.06, y + 0.158, 5.72), STEEL, 1, "WESNT")
+        box("Fluorescents", (x - 1.01, y - 0.14, 5.56), (x + 1.01, y + 0.14, 5.58), TUBE, show="B", uv=(0, 0, 1, 1))
+        for u in (x - 0.80, x + 0.80):
+            box("Hangers", (u - 0.013, y - 0.013, 5.72), (u + 0.013, y + 0.013, TOP), STEEL, 1, "WESN")
+        lamps.append(((x, y, 5.38), 8, (160, 138, 115)))
     for x, y, z in [
         (16.8, 4.68, 2.39),
         (16.8, 8.92, 2.39),
@@ -691,7 +717,7 @@ def workshop():
                 box("Tables", (u - 0.048, v - 0.048, 0.008), (u + 0.048, v + 0.048, h - 0.085), WOOD, 1, "WESN", True)
 
     table(14.17, 9.02, 0.395, 0.76, 0.48)
-    table(14.8, 3.1, 0.485, 0.97, 0.815)
+    table(8.75, LAND + 0.85, 0.6, 0.4, 0.815)  # the break table, under the landing
     box("TV unit", (16.71, 7.84, 0), (R, 10.07, 0.59), WOOD, 1, "WSNT", True)
     box("TV unit", (16.80, 8.27, 0.59), (17.46, 9.63, 1.56), STEEL, 1, "SNT", True)
     box("TV unit", (16.80, 8.27, 0.59), (17.46, 9.63, 1.56), "mp_cj_big_telly1", show="W", uv=(0, 0.51, 1, 1))
@@ -711,8 +737,8 @@ def furnishings():
     # using the centre of its rotated visual footprint.
     layout = [
         (2147, 16.98, 1.33, 0, -90),
-        (1810, 13.90, 3.53, 0, 90),
-        (1810, 15.69, 2.75, 0, -90),
+        (1810, 8.75, LAND + 0.21, 0, 180),
+        (1810, 8.75, LAND + 1.49, 0, 0),
         (948, 16.96, 5.78, 0, 0),
         (948, 16.92, 10.94, 0, 0),
         (948, 16.95, 15.91, 0, 0),
@@ -787,21 +813,22 @@ def export_col():
     def slope(x):
         return [(x, y0, h / 2), (x, y1, DECK)]
 
-    l, t = slope(10.86)
-    r, u = slope(12.50)
+    west, east = SX - 0.01, SX + 1.63
+    l, t = slope(west)
+    r, u = slope(east)
     # Each tread centre is on the ramp. Last half-tread is the level transition.
     add_quad([l, r, u, t], 0)
-    add_quad([t, u, (12.50, LAND, DECK), (10.86, LAND, DECK)], 0)
-    for x in (10.9, 12.45):
+    add_quad([t, u, (east, LAND, DECK), (west, LAND, DECK)], 0)
+    for x in (SX + 0.03, SX + 1.58):
         side = [(x, y0, 0), (x, y1, DECK - 0.18), (x, y1, DECK + 1.08), (x, y0, 1.15)]
         add_quad(side, 0)
         add_quad(side[::-1], 0)
     # Solid underside and riser, avoiding an invisible block across the well.
-    add_quad([(10.86, y0, 0), (10.86, y1, DECK - 0.18), (12.5, y1, DECK - 0.18), (12.5, y0, 0)], 0)
-    add_quad([(10.86, y0, 0), (12.5, y0, 0), r, l], 0)
+    add_quad([(west, y0, 0), (west, y1, DECK - 0.18), (east, y1, DECK - 0.18), (east, y0, 0)], 0)
+    add_quad([(west, y0, 0), (east, y0, 0), r, l], 0)
     m.face_groups.append(
         col.TFaceGroup(
-            model_point((10.8, LAND, -0.01)), model_point((12.6, STAIR - 0.02, DECK + 1.10)), start, len(m.mesh_faces) - 1
+            model_point((SX - 0.07, LAND, -0.01)), model_point((SX + 1.73, STAIR - 0.02, DECK + 1.10)), start, len(m.mesh_faces) - 1
         )
     )
     for lo, hi in boxes:
@@ -833,10 +860,9 @@ def room_bounds(x, y, z, a, b, c):
 
 rooms = [
     room_bounds(L, 0.24, 0, 10.8, END, TOP),
-    room_bounds(12.55, 0.24, 0, R, 6.72, DECK - 0.24),
+    room_bounds(WING, 0.24, 0, R, 6.72, DECK - 0.24),
     room_bounds(11.13, LAND, 0, R, 11.49, DECK - 0.24),
     room_bounds(11.28, 11.65, 0, R, END, DECK - 0.24),
-    room_bounds(14.48, 1.25, DECK, R, 6.40, TOP),
     room_bounds(13.71, 10.2, DECK, R, END, TOP),
 ]
 (TEMP / "placement.json").write_text(json.dumps({"doors": doors, "props": props, "rooms": rooms}, indent=2))
@@ -856,10 +882,10 @@ scene.render.resolution_percentage = 100
 scene.world = bpy.data.worlds.new("Dusk")
 scene.world.color = (0.065, 0.075, 0.10)
 for i, (position, radius, color) in enumerate(lamps):
-    lamp = bpy.data.lights.new("Tube" if i < 8 else "Practical", "POINT")
+    lamp = bpy.data.lights.new("Tube" if i < 9 else "Practical", "POINT")
     lamp.color = tuple((v / max(color)) ** 2 for v in color)
-    lamp.energy = 370 if i < 8 else (100 if radius > 4 else 50)
-    lamp.shadow_soft_size = 0.84 if i < 8 else 0.25
+    lamp.energy = 370 if i < 9 else (100 if radius > 4 else 50)
+    lamp.shadow_soft_size = 0.84 if i < 9 else 0.25
     obj = bpy.data.objects.new(lamp.name, lamp)
     obj.location = position
     lights.objects.link(obj)

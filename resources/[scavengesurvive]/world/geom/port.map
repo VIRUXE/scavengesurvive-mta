@@ -25587,8 +25587,8 @@
 <object model="1738" posX="420.4890" posY="2542.1940" posZ="16.2580" rotX="0.0" rotY="0.0" rotZ="180" interior="0"/>
 <object model="1763" posX="421.0590" posY="2540.2940" posZ="15.6090" rotX="0.0" rotY="0.0" rotZ="275" interior="0"/>
 <object model="2147" posX="2764.2720" posY="-1601.8510" posZ="9.9170" rotX="0.0" rotY="0.0" rotZ="0" interior="0"/>
-<object model="1810" posX="2761.8450" posY="-1604.6400" posZ="9.9210" rotX="0.0" rotY="0.0" rotZ="180" interior="0"/>
-<object model="1810" posX="2763.0950" posY="-1603.2520" posZ="9.9210" rotX="0.0" rotY="0.0" rotZ="0" interior="0"/>
+<object model="1810" posX="2758.4790" posY="-1610.2260" posZ="9.9210" rotX="0.0" rotY="0.0" rotZ="270" interior="0"/>
+<object model="1810" posX="2757.6010" posY="-1609.7560" posZ="9.9210" rotX="0.0" rotY="0.0" rotZ="90" interior="0"/>
 <object model="948" posX="2759.8470" posY="-1601.7880" posZ="9.9170" rotX="0.0" rotY="0.0" rotZ="90" interior="0"/>
 <object model="948" posX="2754.6870" posY="-1601.8280" posZ="9.9170" rotX="0.0" rotY="0.0" rotZ="90" interior="0"/>
 <object model="948" posX="2749.7170" posY="-1601.7980" posZ="9.9170" rotX="0.0" rotY="0.0" rotZ="90" interior="0"/>

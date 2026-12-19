@@ -70,7 +70,7 @@ def check_windows(geo):
         depth = a[:, 1] + s * u[:, 1] + t * v[:, 1]
         return np.any((s >= 0) & (t >= 0) & (s + t <= 1) & (np.abs(depth - y) < 0.55))
 
-    for x, y, z in [(-51.74833, -33.73616, -10.375), (-41.57833, -30.53616, -7.175), (-51.12833, -31.30616, -7.175)]:
+    for x, y, z in [(-51.74833, -33.73616, -10.375), (-51.12833, -31.30616, -7.175)]:
         for offset in (0.15, 0.45, 0.83, 1.06, 1.41, 1.71):
             for height in (1.34, 1.58, 1.79):
                 assert not blocked(x - offset, y, z + height), (x, offset, height)
@@ -116,10 +116,9 @@ def validate(files, placement):
             assert all(all(lo - 1e-5 <= v <= hi + 1e-5 for lo, v, hi in zip(panel.min, pt, panel.max)) for pt in geo.vertices)
         else:
             # The closed leaf should stop inside the far jamb of each opening.
-            assert len(placement["doors"]) == 4 and len(model.boxes) == 1
+            assert len(placement["doors"]) == 3 and len(model.boxes) == 1
             ends = [
                 (-51.063, -33.736, -10.357),
-                (-40.773, -30.536, -7.157),
                 (-49.813, -31.306, -7.157),
                 (-37.908, -38.281, -10.357),
             ]
@@ -142,7 +141,7 @@ def validate(files, placement):
     headers = txd_headers(files["east_beach.txd"])
     assert used == set(headers), used ^ set(headers)
     assert all(h["mips"] >= 2 and not h["alpha"] for h in headers.values())
-    print(len(used), "texture bindings, 54 clear window rays, 3 mullions and 4 closed door spans verified")
+    print(len(used), "texture bindings, 36 clear window rays, 2 mullions and 3 closed door spans verified")
 
 
 def main():
