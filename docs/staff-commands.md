@@ -181,9 +181,12 @@ the level again on every action.
   row (`bug_status`, `bug_assign`, `bug_known`, `bug_goto`).
 - **Discord**: `#staff` gets every new report, status change and reply. A report that reaches Confirmed, Being fixed,
   Fixed please retest or Fixed gets a post in the public `#issues` forum (English description and reporter name only),
-  whose tag, title and archived state follow the report. Player and staff replies are mirrored into the thread; a
-  message there from an Admin or Moderator becomes a staff reply to the reporter, anyone else's an internal note; a tag
-  changed by hand changes the status; a post a member opens there becomes a report. The 43 posts the forum held on
+  whose title and state follow the report: the thread is open while the report is, archived once it is closed, and
+  carries the Needs Testing tag while it waits for a retest (the other tags, Visual, Mechanics and so on, are set by
+  hand and kept). The reporter's Discord member, matched by name, is added to the thread. Player and staff replies are
+  mirrored into the thread; a message there from an Admin or Moderator becomes a staff reply to the reporter, anyone
+  else's an internal note; Needs Testing put on by hand sets Fixed please retest; a post a member opens there becomes
+  a report. The 43 posts the forum held on
   2026-12-10 were imported with their conversations (`docs/runbooks/discord-bridge.md`).
 - Tables `bug_reports`, `bug_messages`, `bug_affected`; procedures `bug_file`, `bug_message_add`, `bug_status_set`,
   `bug_me_too`. Log kinds `staff.bugReported`, `staff.bugReplied`, `staff.bugJoined`, `staff.bugShotsPruned`.
