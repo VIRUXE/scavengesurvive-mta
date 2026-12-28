@@ -23,12 +23,35 @@ local function replace(id, path)
     return true
 end
 
-addEventHandler("onResourceStart", resourceRoot, function()
-    if not sageomIsReady() or not replace(12847, "files/native.col") or not replace(12848, "files/visual.col") then
+local function install()
+    if not replace(12847, "files/native.col") or not replace(12848, "files/visual.col") then
         restore()
-        cancelEvent(true, "Stillwater could not register its collision")
-        return
+        return false
     end
     outputServerLog("stillwater: factory and gate collisions ready")
+    return true
+end
+
+-- At a server start the module is still loading its world in the background.
+local function waitForWorld(tries)
+    if sageomIsReady() then
+        if not install() then
+            outputDebugString("stillwater: could not register its collision", 1)
+        end
+    elseif tries < 120 then
+        setTimer(waitForWorld, 500, 1, tries + 1)
+    else
+        outputDebugString("stillwater: world did not load within 60 s", 1)
+    end
+end
+
+addEventHandler("onResourceStart", resourceRoot, function()
+    if type(sageomReplaceCOL) ~= "function" then
+        cancelEvent(true, "Stillwater needs ml_sageom")
+    elseif not sageomIsReady() then
+        waitForWorld(0)
+    elseif not install() then
+        cancelEvent(true, "Stillwater could not register its collision")
+    end
 end)
 addEventHandler("onResourceStop", resourceRoot, restore)
