@@ -8,7 +8,7 @@
 -- again every frame, as it moves with the hand); the shader draws the MAX_LIGHTS of them nearest the camera in the
 -- player's interior and dimension onto the buildings and objects round them.
 -- A building lit by its own mains (power: a Generator wired to its box) registers its room (setRoomLight /
--- removeRoomLight); inside the MAX_ROOMS of them in the player's interior and dimension the cap is lifted.
+-- removeRoomLight); the closest MAX_ROOMS in the player's interior and dimension control the light and tubes.
 -- Goggles switched on (items: the local player's "items.vision" element data, "nightvision" / "thermalvision") see
 -- through it: the shader then shows the buildings as that vision does, to match what GTA's own effect does to
 -- everything else.
@@ -316,36 +316,45 @@ function setLight(id, x, y, z, dx, dy, dz, radius, r, g, b, interior, dimension,
     return true
 end
 
--- the rooms in the player's interior and dimension go into the shader (the first MAX_ROOMS by id), the rest dark
+-- All shader variants use the same nearest rooms. Measure to the box so the camera's own room comes first.
 local function updateRooms()
     if not shader then
         return
     end
     local int, dim = getElementInterior(localPlayer), getElementDimension(localPlayer)
-    local ids = {}
-    for id, r in pairs(rooms) do
+    local cx, cy, cz = getCameraMatrix()
+    local near = {}
+    for _, r in pairs(rooms) do
         if r.interior == int and r.dimension == dim then
-            ids[#ids + 1] = id
+            local x = math.max(r.x1 - cx, cx - r.x2, 0)
+            local y = math.max(r.y1 - cy, cy - r.y2, 0)
+            local z = math.max(r.z1 - cz, cz - r.z2, 0)
+            r.distanceSq = x * x + y * y + z * z
+            near[#near + 1] = r
         end
     end
-    table.sort(ids)
+    table.sort(near, function(a, b)
+        return a.distanceSq < b.distanceSq
+    end)
     for i = 0, MAX_ROOMS - 1 do
-        local r = rooms[ids[i + 1] or ""]
+        local r = near[i + 1]
         local key = "Room" .. i
         if r then
             setLightingValue(key .. "Min", r.x1, r.y1, r.z1, r.fill)
-            setLightingValue(key .. "Max", r.x2, r.y2, r.z2, 1)
-            setLightingValue(key .. "Col", r.r, r.g, r.b, 1)
+            setLightingValue(key .. "Max", r.x2, r.y2, r.z2, r.lit and 1 or 0)
+            setLightingValue(key .. "Col", r.r, r.g, r.b, r.invFade)
         else
             setLightingValue(key .. "Min", 0, 0, -10000, 0)
             setLightingValue(key .. "Max", 0, 0, -10000, 0)
+            setLightingValue(key .. "Col", 0, 0, 0, 1)
         end
     end
 end
 
 -- export: a room lit by its building's mains (an id of the caller's own, e.g. "mains:<site>"): the box x1 .. x2,
 -- y1 .. y2, z1 .. z2, the light's colour r, g, b (0 .. 1) and how much it adds (fill), in that interior and dimension
-function setRoomLight(id, x1, y1, z1, x2, y2, z2, r, g, b, fill, interior, dimension)
+-- fade is the spill distance in metres. A room with lit=false still controls its fluorescent texture.
+function setRoomLight(id, x1, y1, z1, x2, y2, z2, r, g, b, fill, interior, dimension, fade, lit)
     if type(id) ~= "string" or not tonumber(x1) or not tonumber(x2) then
         return false
     end
@@ -360,6 +369,8 @@ function setRoomLight(id, x1, y1, z1, x2, y2, z2, r, g, b, fill, interior, dimen
         g = tonumber(g) or 1,
         b = tonumber(b) or 1,
         fill = tonumber(fill) or 0.3,
+        invFade = 1 / math.max(tonumber(fade) or 4, 0.001),
+        lit = lit ~= false,
         interior = tonumber(interior) or 0,
         dimension = tonumber(dimension) or 0,
     }
@@ -531,6 +542,14 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
             end
         end
         applyWreckPaint()
+        -- A separate glow pass would override blackout on unpowered tubes while another site is lit.
+        local tubes, technique = dxCreateShader("client/blackout.fx", { TUBES = "1" }, -9, 0, false, "world,object")
+        if tubes and technique == "lit" then
+            engineApplyShaderToWorldTexture(tubes, "ws_fluorescent2")
+            terrainShaders[#terrainShaders + 1] = tubes
+        elseif tubes then
+            destroyElement(tubes)
+        end
         -- (a variant among the terrain's: it takes every lighting value they take)
         foliage = dxCreateShader("client/blackout.fx", { FOLIAGE = "1" }, -9, 0, false, "world")
         if foliage then
@@ -538,7 +557,7 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
         end
         setTimer(updateCap, 1000, 0)
         setTimer(updateLights, 250, 0)
-        -- a change of interior or dimension changes which rooms count
+        -- Re-select rooms as the camera moves or the player changes interior or dimension.
         setTimer(updateRooms, 1000, 0)
         updateRooms()
         updateVision(getElementData(localPlayer, "items.vision"))

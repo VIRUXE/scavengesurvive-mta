@@ -44,6 +44,8 @@ Edifícios onde podes entrar. São cenário que o mapa coloca no mundo: podes en
 
 **Garagem de East Beach.** O bloco de tijolo com os dois estores em East Beach, Los Santos (2766, -1611). Atrás deles há uma garagem de cerca de 18 por 16 m com uma oficina e um mezanino com dois quartos, um escritório, uma sala e uma cozinha atrás de duas portas batentes. Os dois vãos ficam livres para entrar de carro: a escada sobe atrás do pilar entre os estores. Os estores mantêm as medidas originais, cerca de 2,7 m de altura: cabem carros, carrinhas e pick-ups, mas não camiões altos. Cada um funciona à mão como o portão de carga do armazém do Harry Plums: mantém E na corrente, por dentro no pilar do meio, e ele sobe enquanto puxas, para onde largas e cai fechado se te afastares com a corrente na mão. As correntes só existem por dentro, por isso ninguém abre da rua uma garagem fechada; a pé entra-se pela porta batente no pilar entre os estores.
 
+**Luzes da garagem.** De dentro da garagem, olha para a rua. O quadro elétrico fica na parede entre o estore da direita e o canto. Coloca um [Gerador](Generator) a menos de 15 m do quadro. Se o deixares na rua, abre esse estore para passar o cabo. Põe o Gerador a trabalhar, liga uma [Extensão elétrica](Extension-Cord) ao quadro e puxa a alavanca para iluminar a oficina e o mezanino. À noite, as luzes do teto iluminam os dois lugares de estacionamento e os candeeiros de parede iluminam as divisões do fundo. Os estores continuam a abrir-se à mão.
+
 ## Reboques {#trailers}
 Nove tipos de reboque parados no campo têm entrada. Cada um tem divisões revestidas, janelas com vidro e cortinas, e uma porta que bate: anda contra ela para a empurrar. Não têm trinco.
 

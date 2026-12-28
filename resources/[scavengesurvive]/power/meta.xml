@@ -6,7 +6,6 @@
     <script src="shared/events.lua" type="shared"/>
     <script src="server/main.lua" type="server"/>
     <script src="client/main.lua" type="client"/>
-    <file src="client/tube.fx"/>
     <file src="shared/logic/mains.lua"/>
     <file src="data/sites.lua"/>
     <export function="setFeed" type="server"/>

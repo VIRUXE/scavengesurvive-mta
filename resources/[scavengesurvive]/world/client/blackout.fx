@@ -16,10 +16,10 @@
 // cannot run ps_2_a gets the plain blackout and no lights.
 //
 // A building lit by its own mains (the power resource, a Generator wired to its box) is up to two rooms,
-// RoomNMin / RoomNMax (xyz; Min.w = the light added over the night colours, Max.w = 1 while lit) and RoomNCol:
+// RoomNMin / RoomNMax (xyz; Min.w = the light added over the night colours, Max.w = 1 while lit) and RoomNCol
+// (rgb, w = inverse fade distance):
 // inside one the cap is lifted, so the building's baked night colours (its lamps' pools) show as GTA lit them, and
-// the room's light is added on top. Past the room's box the light dies off over ROOM_FADE metres, so it spills out of
-// a doorway or a ramp and fades instead of stopping at a hard edge.
+// the room's light is added on top. Each room sets how far the light spills past its walls.
 //
 // Goggles (items/client/goggles.lua) see through the dark. Vision is (night, thermal), each 0 or 1, set while GTA's
 // own vision effect is on: that effect relights peds, vehicles and objects itself, and the buildings follow here.
@@ -74,7 +74,6 @@ float4 Room1Col = float4(0, 0, 0, 0);
 
 static const float GLOW = 4.0; // metres round the lamp lit whichever way they lie
 static const float MAX_LIGHT = 1.6;
-static const float ROOM_FADE = 4.0;
 static const float NIGHT_SEEN = 0.45; // the darkest a surface shows through night vision
 static const float NIGHT_SHADE = 0.75; // how much of its own shading adds to that
 static const float3 COLD = float3(0.0, 0.05, 0.4); // a cold surface through thermal vision, before its shading
@@ -149,11 +148,10 @@ float3 capped(float4 diffuse)
     return seen(cappedAt(diffuse, Cap), diffuse);
 }
 
-// 1 inside the room while it is lit, falling to 0 at ROOM_FADE metres outside its box, else 0
-float inside(float4 mn, float4 mx, float3 wp)
+float inside(float4 mn, float4 mx, float3 wp, float invFade)
 {
     float3 past = max(max(mn.xyz - wp, wp - mx.xyz), 0);
-    return saturate(1 - length(past) / ROOM_FADE) * mx.w;
+    return saturate(1 - length(past) * invFade);
 }
 
 float3 spot(float4 pos, float4 dir, float4 col, float3 wp)
@@ -171,19 +169,28 @@ float4 psLit(float4 diffuse : COLOR0, float2 uv : TEXCOORD0, float3 wp : TEXCOOR
 #ifdef WRECK_PAINT
     float3 added = spot(Light0Pos, Light0Dir, Light0Col, wp) + spot(Light1Pos, Light1Dir, Light1Col, wp)
         + spot(Light2Pos, Light2Dir, Light2Col, wp);
-    float room = inside(Room0Min, Room0Max, wp);
+    float room = inside(Room0Min, Room0Max, wp, Room0Col.w) * Room0Max.w;
     added += Room0Col.rgb * Room0Min.w * room;
 #else
     float3 added = spot(Light0Pos, Light0Dir, Light0Col, wp) + spot(Light1Pos, Light1Dir, Light1Col, wp)
         + spot(Light2Pos, Light2Dir, Light2Col, wp) + spot(Light3Pos, Light3Dir, Light3Col, wp);
-    float in0 = inside(Room0Min, Room0Max, wp);
-    float in1 = inside(Room1Min, Room1Max, wp);
+    float in0 = inside(Room0Min, Room0Max, wp, Room0Col.w);
+    float in1 = inside(Room1Min, Room1Max, wp, Room1Col.w);
+#ifdef TUBES
+    // The tube material has bright day AND night prelight. Dim it inside a mains room even at noon.
+    diffuse.rgb = lerp(diffuse.rgb, cappedAt(diffuse, 0.12), step(1, max(in0, in1)));
+#endif
+    in0 *= Room0Max.w;
+    in1 *= Room1Max.w;
     float room = saturate(in0 + in1);
     added += Room0Col.rgb * Room0Min.w * in0 + Room1Col.rgb * Room1Min.w * in1;
 #endif
     float3 light = min(cappedAt(diffuse, lerp(Cap, 1, room)) + added * Gain, MAX_LIGHT);
     float4 surface = tex2D(Sampler0, uv);
-#ifdef DIRT_DETAIL
+#ifdef TUBES
+    // Only the fittings inside a powered room glow. Elsewhere keep the normal blackout and flashlights.
+    light = lerp(light, float3(1.15, 1.2, 1.3), step(1, room));
+#elif defined(DIRT_DETAIL)
     // One repeat per two metres, in world space so the grain crosses mesh joins. The mip chain averages toward
     // neutral grey (x1) at a distance. Only literals the shader already has: one more and ps_2_a runs out of constant
     // registers, and ps_3_0 gets no texture coordinates from GTA's fixed-function vertex stage (flat ground).

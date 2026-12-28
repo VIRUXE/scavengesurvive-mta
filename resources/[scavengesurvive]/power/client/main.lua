@@ -1,8 +1,8 @@
 -- Mains boxes on the client (shared/logic/mains.lua, data/sites.lua): every site's box and lever are this client's
 -- objects (the lever turns on the box when the server's state says so), and a lit site lights its room: the world
--- resource's blackout shader lifts its cap inside the room (world:setRoomLight), the fittings' tubes glow
--- (client/tube.fx on ws_fluorescent2 inside the room only) and a point light under each fitting lights peds and
--- vehicles. The interaction chooser offers the lever at a box in reach.
+-- resource's blackout shader lifts its cap and lights the tubes inside the room (world:setRoomLight),
+-- and a point light under each fitting lights peds and vehicles. The interaction chooser offers the lever
+-- at a box in reach.
 local models = loadstring(exports.lib:getModule("models"), "=lib/models.lua")()
 local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
 
@@ -17,14 +17,12 @@ local mains = loadFile("shared/logic/mains.lua", "=power/mains.lua")
 local sites = loadFile("data/sites.lua", "=power/sites.lua")
 local byId = mains.index(sites)
 
-local TUBE_TEXTURES = { "ws_fluorescent2" }
 local LIGHT_COLOUR = { 0.86, 0.93, 1.0 } -- cool white fluorescent
 local ROOM_FILL = 0.3 -- how much light the lit room adds over the building's own night colours
 local PED_LIGHT_RADIUS = 9.0
 
 local objects = {} -- site id -> { box, lever, angle, target, from, start, lights = { point lights } }
 local state = {} -- site id -> { lever, lit } as the server last sent it
-local tube -- the glowing tubes' shader
 
 -- lib sounds out of GTA's collision bank (world client/buttons.lua does the same): a metal clunk for the lever
 local function clunk(x, y, z)
@@ -92,60 +90,31 @@ local function worldRunning()
     return res and getResourceState(res) == "running"
 end
 
-local function lightOff(s, o)
+local function clearLights(o)
     for _, l in ipairs(o.lights or {}) do
         if isElement(l) then
             destroyElement(l)
         end
     end
     o.lights = nil
-    if s.room and worldRunning() then
-        exports.world:removeRoomLight("mains:" .. s.id)
-    end
-end
-
-local function tubeRooms()
-    if not tube then
-        return
-    end
-    local n = 0
-    for _, s in ipairs(sites) do
-        if s.room and state[s.id] and state[s.id].lit and n < 2 then
-            local r = s.room
-            dxSetShaderValue(tube, "Room" .. n .. "Min", r[1], r[2], r[3], 1)
-            dxSetShaderValue(tube, "Room" .. n .. "Max", r[4], r[5], r[6], 1)
-            n = n + 1
-        end
-    end
-    for i = n, 1 do
-        dxSetShaderValue(tube, "Room" .. i .. "Min", 0, 0, -10000, 0)
-        dxSetShaderValue(tube, "Room" .. i .. "Max", 0, 0, -10000, 0)
-    end
-    -- on the tubes only while a room is lit: otherwise world's blackout shader keeps them as dark as the rest
-    for _, t in ipairs(TUBE_TEXTURES) do
-        if n > 0 then
-            engineApplyShaderToWorldTexture(tube, t)
-        else
-            engineRemoveShaderFromWorldTexture(tube, t)
-        end
-    end
 end
 
 local function lightOn(s, o)
-    lightOff(s, o)
-    if not s.room then -- a jet fuel pump's site powers the pump, nothing lights
-        return
-    end
     o.lights = {}
     for _, f in ipairs(s.fittings) do
-        local l = createLight(0, f[1], f[2], f[3] - 0.6, s.lightRadius or PED_LIGHT_RADIUS, 220, 235, 255)
+        local radius = f.radius or s.lightRadius or PED_LIGHT_RADIUS
+        local l = createLight(0, f[1], f[2], f[3] - 0.6, radius, 220, 235, 255)
         if l then
             setElementInterior(l, s.interior or 0)
             setElementDimension(l, s.dimension or 0)
             o.lights[#o.lights + 1] = l
         end
     end
-    if worldRunning() then
+end
+
+-- The shader needs the bounds even with the power off, to dim the tubes' baked daytime glow.
+local function updateRoom(s, lit)
+    if s.room and worldRunning() then
         local r, c = s.room, LIGHT_COLOUR
         exports.world:setRoomLight(
             "mains:" .. s.id,
@@ -160,7 +129,9 @@ local function lightOn(s, o)
             c[3],
             ROOM_FILL,
             s.interior or 0,
-            s.dimension or 0
+            s.dimension or 0,
+            s.roomFade or 4,
+            lit
         )
     end
 end
@@ -179,15 +150,16 @@ addEventHandler("mainsStateChanged", resourceRoot, function(states)
                 local x, y, z = mains.pivot(s)
                 clunk(x, y, z)
             end
-            if st.lit and not (before and before.lit) then
-                lightOn(s, o)
-            elseif not st.lit and before and before.lit then
-                lightOff(s, o)
+            if s.room and (not before or st.lit ~= before.lit) then
+                clearLights(o)
+                if st.lit then
+                    lightOn(s, o)
+                end
+                updateRoom(s, st.lit)
             end
             state[id] = { lever = st.lever, lit = st.lit }
         end
     end
-    tubeRooms()
 end)
 
 local function nearSite()
@@ -261,10 +233,6 @@ addEventHandler("onClientResourceStart", resourceRoot, function()
     for _, s in ipairs(sites) do
         place(s)
     end
-    tube = dxCreateShader("client/tube.fx", 1, 0, false, "world,object")
-    if tube then
-        tubeRooms()
-    end
     triggerServerEvent("mainsStateRequested", localPlayer)
 end)
 
@@ -276,10 +244,20 @@ addEventHandler("customModelsChanged", root, function()
     end
 end)
 
+-- Restore the room bounds if world starts after power or restarts while a generator is running.
+addEventHandler("onClientResourceStart", root, function(res)
+    if res == getResourceFromName("world") then
+        for id, st in pairs(state) do
+            updateRoom(byId[id], st.lit)
+        end
+    end
+end)
+
 addEventHandler("onClientResourceStop", resourceRoot, function()
     for id, o in pairs(objects) do
-        if o.lights then
-            lightOff(byId[id], o)
+        clearLights(o)
+        if byId[id].room and worldRunning() then
+            exports.world:removeRoomLight("mains:" .. id)
         end
     end
 end)

@@ -5,9 +5,10 @@
 --   box      x, y, z, rz of the box's origin (the centre of its back, on the wall), its front (+Y) out from the wall
 --   floor    the floor's height under the box (a plugged cord lies there)
 --   room    x1, y1, z1, x2, y2, z2: the volume the lights reach
---   fittings the light fittings' centres (a point light hangs just under each)
---   lightRadius how far each of those point lights reaches (default 9 m). GTA's lights pass through walls, so a
---            building standing in the open keeps it under the distance from a fitting to the ground outside
+--   roomFade metres beyond the room before the building light dies away (default 4)
+--   fittings light positions x, y, z before the 0.6 m drop, with an optional radius per fitting
+--   lightRadius default radius in metres (9 if omitted). GTA gives full intensity to half the radius, then
+--            fades linearly to zero. Allow for height and overlap at player level. Walls don't block these lights.
 --   cordPath x, y on the floor a plugged cord runs through from the Generator's side to the inlet's foot, so it goes
 --            round walls instead of through them (in order, the Generator end first)
 --   watts    what the lights draw from the generator
@@ -58,6 +59,44 @@ return {
         },
         watts = 1300, -- two 60 W lamps and the projector: its arc lamp's rectifier and the motor
     },
+    {
+        -- 17541, inside the street wall just south of the south shutter, facing west. The chains and
+        -- wicket are on the middle pier. Workshop (right, inward, up) here is (0, 0.24, 1.45).
+        id = "eastbeach_garage",
+        name = "East Beach garage",
+        box = { 2765.369, -1618.741, 11.372, 90 },
+        floor = 9.922,
+        interior = 0,
+        dimension = 0,
+        -- The shutters' backs are at x 2765.490 and the closed wicket's street face at 2765.515.
+        room = { 2749.2, -1619.75, 9.912, 2765.497, -1601.23, 16.382 },
+        roomFade = 0.01,
+        -- At 4.96 m above the slab, 8.1 m keeps two lights in reach across the bays. The front row
+        -- fades out about 4.1 m past the shutters at ped height. The building shader stays inside.
+        lightRadius = 8.1,
+        fittings = {
+            { 2762.61, -1616.691, 15.482 },
+            { 2762.61, -1610.491, 15.482 },
+            { 2758.51, -1616.691, 15.482 },
+            { 2758.51, -1610.491, 15.482 },
+            { 2754.61, -1616.691, 15.482 },
+            { 2754.61, -1610.491, 15.482 },
+            { 2750.96, -1616.691, 15.482 },
+            { 2750.96, -1610.491, 15.482 },
+            { 2762.61, -1606.141, 15.482 },
+            -- The north rooms are beyond the ceiling rows. Use the sconce lamp positions and
+            -- shorter reach from practicals() in tools/house_shells/east_beach.py on both levels.
+            { 2760.93, -1601.941, 12.312, radius = 5.6 },
+            { 2756.69, -1601.941, 12.312, radius = 5.6 },
+            { 2750.96, -1601.941, 12.312, radius = 5.6 },
+            { 2762.21, -1601.941, 15.512, radius = 5.6 },
+            { 2757.41, -1601.941, 15.512, radius = 5.6 },
+            { 2752.06, -1601.941, 15.512, radius = 5.6 },
+        },
+        watts = 9 * 2 * 58 + (6 + 3) * 60, -- twin tubes, six sconces and three table lamps
+        -- From the apron through the open south bay, then behind the jamb to the inlet.
+        cordPath = { { 2766.15, -1616.7 }, { 2764.9, -1616.7 } },
+    },
     -- the four airfields' jet fuel pumps, placed with Ariane (2026-12-04): the front faces the apron
     {
         -- SF airport: north-east of the three hose tanks (apfuel2_SFSe), facing the apron to the east
@@ -90,7 +129,7 @@ return {
         watts = 750,
     },
     {
-        -- Verdant Meadows: on the apron's north edge between the fuel yard (by_fuelfence) and the helipad (by_helimarkings),
+        -- Verdant Meadows: north apron edge between the fuel yard (by_fuelfence) and helipad (by_helimarkings),
         -- facing the helipad
         id = "pump_vm",
         name = "Verdant Meadows jet fuel pump",

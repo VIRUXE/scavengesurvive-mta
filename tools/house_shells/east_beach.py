@@ -45,6 +45,7 @@ PIVOT = Vector((2803.3984375, -1573.8046875, 20.296875))
 ORIGIN = Vector((2765.6101, -1618.7408, 9.921875)) - PIVOT
 L, R, END, TOP = -1.0, 17.50, 16.4, 6.45
 DECK = 3.20
+COL_LIGHT = 0x2B  # lae2_1.col: day 11 (low nibble), night 2
 # The two bays aren't the same size. Vertices on 17541 in BL, BR, TR, TL order.
 BAYS = [
     ("eb_south", 1.131, 6.053, 2.775, (957, 956, 952, 953)),
@@ -470,9 +471,14 @@ def interiors():
     room("Rear room", 13.55, 10.2, END, DECK, TOP, 10.98, 13.34, 10.04)
 
 
+TUBE_ROWS = (3, 7.1, 11, 14.65)
+TUBE_LINES = (2.05, 8.25)
+NORTH_TUBE = 12.6
+
+
 def practicals():
     # The last tube hangs over the north bay, which the loft no longer roofs.
-    for x, y in [*((x, y) for y in (3, 7.1, 11, 14.65) for x in (2.05, 8.25)), (12.6, 3)]:
+    for x, y in [*((x, y) for y in TUBE_ROWS for x in TUBE_LINES), (NORTH_TUBE, TUBE_ROWS[0])]:
         box("Fluorescents", (x - 1.06, y - 0.158, 5.58), (x + 1.06, y + 0.158, 5.72), STEEL, 1, "WESNT")
         box("Fluorescents", (x - 1.01, y - 0.14, 5.56), (x + 1.01, y + 0.14, 5.58), TUBE, show="B", uv=(0, 0, 1, 1))
         for u in (x - 0.80, x + 0.80):
@@ -489,6 +495,72 @@ def practicals():
         box("Sconces", (R - 0.18, y - 0.18, z - 0.14), (R, y + 0.18, z + 0.14), STEEL, 1, "SNBT")
         box("Sconces", (R - 0.18, y - 0.18, z - 0.14), (R, y + 0.18, z + 0.14), TUBE, show="W", uv=(0, 0, 1, 1))
         lamps.append(((x, y, z), 5.6, (254, 162, 78)))
+
+
+def conduit():
+    """The box is a separate power object. Continue its 32 mm steel tube in the shell, without collision."""
+    label = "Mains conduit"
+
+    def pipe(points, normal=(0, 0, 1), sides=6):
+        # A run lies in one plane. Share a mitred ring at each change of direction.
+        path, u = list(map(Vector, points)), Vector(normal)
+        axes = [(b - a).normalized() for a, b in itertools.pairwise(path)]
+        rings = []
+        for p, before, after in zip(path, [axes[0], *axes], [*axes, axes[-1]]):
+            tangent = (before + after).normalized()
+            v = tangent.cross(u) / tangent.dot(before)
+            rings.append(
+                [
+                    p + 0.016 * (u * math.cos(angle) + v * math.sin(angle))
+                    for angle in (math.tau * i / sides for i in range(sides))
+                ]
+            )
+        for a, b in itertools.pairwise(rings):
+            for i in range(sides):
+                face(label, (a[i - 1], a[i], b[i], b[i - 1]), STEEL, 1)
+
+    # build_mains_box: local (0.075, 0.075, 0.500), turned 90 degrees about Z. Match the ten
+    # sides at the joint, enclosing the 1 mm black insert. Change to six inside the first saddle.
+    # Subtract the houses.lua placement before converting to Blender's single precision.
+    x, y, start = plan((2765.369 - 0.075 - 2803.398, -1618.741 + 0.075 + 1573.805, 11.372 + 0.500 - 20.297))
+    pipe([(x, y, start), (x, y, 2.17)], (0, 1, 0), 10)
+    for level in (2.17, 3.7, 5.22):
+        box(label, (x - 0.066, 0.24, level - 0.025), (x + 0.066, 0.26, level + 0.025), STEEL, 0.5, "WENBT")
+        box(label, (x - 0.024, 0.26, level - 0.021), (x + 0.024, y + 0.024, level + 0.021), STEEL, 0.5, "WENBT")
+
+    # Below the trusses, level with the fitting bodies. Both elbows have a short 45 degree section.
+    z, cross, end = 5.65, 2.48, NORTH_TUBE
+    pipe([(x, y, 2.17), (x, y, z - 0.1), (x, y + 0.1, z), (x, 1.15, z)], (1, 0, 0))
+    pipe(
+        [
+            (x, 1.15, z),
+            (x, cross - 0.1, z),
+            (x + 0.1, cross, z),
+            (end - 0.1, cross, z),
+            (end, cross + 0.1, z),
+            (end, TUBE_ROWS[0] - 0.15, z),
+        ]
+    )
+
+    def hanger(a, b, top):
+        box(label, (a - 0.012, b - 0.012, z), (a + 0.012, b + 0.012, top), STEEL, 1, "WESN")
+
+    hanger(x, 1.15, TOP - 0.35)
+    # Coupling where the two bend planes meet under the first truss.
+    box(label, (x - 0.025, 1.125, z - 0.024), (x + 0.025, 1.175, z + 0.024), STEEL, 0.5)
+    for a in (4.65, 10.85):
+        hanger(a, cross, TOP - 0.48)
+    for a in TUBE_LINES:
+        # Suspended T junction with a cover underneath. Through-wire the cases in each row.
+        box(label, (a - 0.012, cross - 0.012, z + 0.08), (a + 0.012, cross + 0.012, TOP), STEEL, 1, "WESN")
+        box(label, (a - 0.115, cross - 0.09, z - 0.08), (a + 0.115, cross + 0.09, z + 0.08), STEEL, 0.6, "WESNT")
+        box(label, (a - 0.125, cross - 0.1, z - 0.1), (a + 0.125, cross + 0.1, z - 0.08), STEEL, 0.4)
+        pipe([(a, cross + 0.08, z), (a, TUBE_ROWS[0] - 0.15, z)], (1, 0, 0))
+        for b, c in itertools.pairwise(TUBE_ROWS):
+            pipe([(a, b + 0.15, z), (a, c - 0.15, z)], (1, 0, 0))
+        for b in (5.04, 9.04, 13.05):
+            hanger(a, b, TOP - 0.35)
+    return make_part(label, game)
 
 
 def write_mesh(g, parts, transform):
@@ -522,6 +594,11 @@ def write_mesh(g, parts, transform):
     assert len(g.vertices) < 65536
 
 
+def box_surface(material):
+    # SA reads box lighting from byte 3 (DragonFF's brightness). Faces use TFace.light.
+    return col.TSurface(material, 0, COL_LIGHT, 0)
+
+
 def moving_part(ob, name, lo, hi, surface):
     leaf = read_dff(native("lbeachblok1z_lae2.dff"))
     clump = leaf.clumps[0]
@@ -540,7 +617,7 @@ def moving_part(ob, name, lo, hi, surface):
     m.model_name = name
     m.version = 3
     m.bounds = col.TBounds(lo, hi, centre, radius)
-    m.boxes = [col.TBox(m.bounds.min, m.bounds.max, col.TSurface(surface, 0, 0, 86))]
+    m.boxes = [col.TBox(m.bounds.min, m.bounds.max, box_surface(surface))]
     (TEMP / (name + ".col")).write_bytes(col.coll(m).write_memory())
 
 
@@ -610,6 +687,10 @@ def build():
     workshop()
     parts = [make_part(k, game) for k in batches]
     bake(parts, lamps=lamps, interior=True)
+    # Keep the fine pipework out of the original shell's occlusion bake.
+    run = conduit()
+    bake([run], lamps=lamps, interior=True)
+    parts.append(run)
     print(summary(parts))
     write_mesh(geo, parts, model_point)
     (TEMP / (NAME + ".dff")).write_bytes(building.write_memory(0x36003))
@@ -798,7 +879,9 @@ def export_col():
         i = len(m.mesh_verts)
         m.mesh_verts.extend(model_point(p) for p in points)
         # COL faces have clockwise winding when viewed from the collidable side.
-        m.mesh_faces.extend([col.TFace(i, i + 2, i + 1, material, 76), col.TFace(i, i + 3, i + 2, material, 76)])
+        m.mesh_faces.extend(
+            [col.TFace(i, i + 2, i + 1, material, COL_LIGHT), col.TFace(i, i + 3, i + 2, material, COL_LIGHT)]
+        )
 
     # Remove the two shutter faces, updating the original broad-phase groups.
     for f in m.mesh_faces[45:47]:
@@ -834,7 +917,7 @@ def export_col():
     for lo, hi in boxes:
         x, y, z = lo
         a, b, hgt = hi
-        m.boxes.append(col.TBox(model_point((x, b, z)), model_point((a, y, hgt)), col.TSurface(0, 0, 0, 76)))
+        m.boxes.append(col.TBox(model_point((x, b, z)), model_point((a, y, hgt)), box_surface(0)))
         proxy = bpy.data.objects.new("COL_box", None)
         proxy.empty_display_type = "CUBE"
         proxy.location = (Vector(hi) + Vector(lo)) / 2
