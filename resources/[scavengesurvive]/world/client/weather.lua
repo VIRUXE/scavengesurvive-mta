@@ -20,7 +20,10 @@ end)
 -- luacheck: read globals getFarClipDistance
 local SHELTER_CHECK_MS = 250
 local ROOF = 25 -- metres up to look for a roof
-local WALL = 20 -- metres around to look for walls
+local WALL = 20 -- metres around in which any wall counts
+local HALL = 90 -- metres around in which a wall counts if the roof reaches it: a warehouse or a hangar, not the
+-- buildings across the street from a flyover or a petrol station's canopy
+local WALL_GAP = 0.5 -- metres short of a far wall where its roof is looked for
 local RAYS = 8 -- rays around, evenly spread
 local WALLS_NEEDED = 6 -- of them that must hit: a doorway or two may stand open
 local LEAVE_CHECKS = 2 -- checks in the open before the weather returns (a ray slipping through a gap)
@@ -31,6 +34,17 @@ local sheltered, open = false, 0
 
 local function blocked(x, y, z, dx, dy, dz)
     return not isLineOfSightClear(x, y, z, x + dx, y + dy, z + dz, true, false, false, true, true, false, false)
+end
+
+-- whether the place is closed on the side of the unit vector dx, dy
+local function walled(x, y, z, dx, dy)
+    local hit, hx, hy =
+        processLineOfSight(x, y, z, x + dx * HALL, y + dy * HALL, z, true, false, false, true, true, false, false)
+    if not hit then
+        return false
+    end
+    return getDistanceBetweenPoints2D(x, y, hx, hy) <= WALL
+        or blocked(hx - dx * WALL_GAP, hy - dy * WALL_GAP, z, 0, 0, ROOF)
 end
 
 local function underRoof()
@@ -49,7 +63,7 @@ local function underRoof()
     local walls = 0
     for i = 1, RAYS do
         local a = i * 2 * math.pi / RAYS
-        if blocked(x, y, z, math.cos(a) * WALL, math.sin(a) * WALL, 0) then
+        if walled(x, y, z, math.cos(a), math.sin(a)) then
             walls = walls + 1
         end
     end
