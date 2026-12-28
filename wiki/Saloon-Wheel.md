@@ -12,9 +12,8 @@
 
 ## Where to find it
 
-Not found as loot.
+Found wherever a [Wheel](Wheel) is listed as loot: 25.0 % of those finds are this wheel.
 
-- Found wherever a [Wheel](Wheel) is listed as loot: 26.7 % of those finds are this wheel.
 - Taken off a vehicle it fits with a [Tyre Wrench](Tyre-Wrench).
 - The only wheel these 19 vehicle types take: Admiral, Bravura, Elegant, Emperor, Fortune, Greenwood, Intruder, Majestic, Nebula, Police Car, Premier, Primo, Regina, Solair, Sunrise, Tahoma, Taxi, Vincent, Willard.
 

@@ -12,9 +12,8 @@
 
 ## Where to find it
 
-Not found as loot.
+Found wherever a [Wheel](Wheel) is listed as loot: 0.2 % of those finds are this wheel.
 
-- Found wherever a [Wheel](Wheel) is listed as loot: 0.2 % of those finds are this wheel.
 - Taken off a vehicle it fits with a [Tyre Wrench](Tyre-Wrench).
 - The only wheel these 3 vehicle types take: Monster, Monster A, Monster B.
 

@@ -12,9 +12,8 @@
 
 ## Onde encontrar
 
-Não aparece como saque.
+Aparece onde quer que [Roda](Wheel) esteja na lista de saque: 4,0 % desses achados são esta roda.
 
-- Aparece onde quer que [Roda](Wheel) esteja na lista de saque: 3,2 % desses achados são esta roda.
 - Tira-se de um veículo onde serve com [Chave de rodas](Tyre-Wrench).
 - A única roda que estes 18 tipos de veículo levam: Alpha, Banshee, Buffalo, Bullet, Cheetah, Comet, Elegy, Euros, Feltzer, Infernus, Jester, Phoenix, Stratum, Sultan, Super GT, Turismo, Uranus, ZR-350.
 

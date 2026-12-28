@@ -25,7 +25,7 @@
 | Saque do mundo, civil | 7 674 pontos de aparecimento: 3 006 em Los Santos, 2 632 em San Fierro, 1 373 em Las Venturas, 285 em Red County, 164 em Bone County, 143 em Flint County, 71 em Tierra Robada (116 delas dentro de casas) | 0,6 % |
 | Malas de veículos, polícia | As malas de 9 tipos de veículo (Enforcer, FBI Rancher, FBI Truck, HPV1000, Police Car e mais 4) | 5,4 % |
 | Malas de veículos, civil | As malas de 133 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 128) | 1,4 % |
-| Entrega de abastecimentos "Armas de baixa qualidade" | 36 pontos de entrega | 8,2 % |
+| Entrega de abastecimentos "Armas de baixa qualidade" | 36 pontos de entrega | 8,9 % |
 
 ## Fabrico
 

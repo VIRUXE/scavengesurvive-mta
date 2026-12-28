@@ -12,9 +12,8 @@
 
 ## Onde encontrar
 
-Não aparece como saque.
+Aparece onde quer que [Roda](Wheel) esteja na lista de saque: 0,2 % desses achados são esta roda.
 
-- Aparece onde quer que [Roda](Wheel) esteja na lista de saque: 0,2 % desses achados são esta roda.
 - Tira-se de um veículo onde serve com [Chave de rodas](Tyre-Wrench).
 - A única roda que estes 3 tipos de veículo levam: Monster, Monster A, Monster B.
 

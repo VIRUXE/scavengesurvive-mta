@@ -28,8 +28,8 @@ Outros itens chamados Balas .357: [Balas .357 (`Ammo357Tracer`)](357-Rounds-Ammo
 | Saque do mundo, militar | 106 pontos de aparecimento: 56 em Bone County, 32 em San Fierro, 18 em Las Venturas | 1,3 % |
 | Saque do mundo, civil | 7 674 pontos de aparecimento: 3 006 em Los Santos, 2 632 em San Fierro, 1 373 em Las Venturas, 285 em Red County, 164 em Bone County, 143 em Flint County, 71 em Tierra Robada (116 delas dentro de casas) | 0,4 % |
 | Malas de veículos, militar | As malas de 6 tipos de veículo (Barracks, Hunter, Hydra, Launch, Patriot e mais 1) | 1,5 % |
-| Entrega de abastecimentos "Armas militares" | 36 pontos de entrega; também os esconderijos de armas (186 em San Fierro) | 7,0 % |
-| Entrega de abastecimentos "Armas de baixa qualidade" | 36 pontos de entrega | 2,3 % |
+| Entrega de abastecimentos "Armas militares" | 36 pontos de entrega; também os esconderijos de armas (186 em San Fierro) | 5,7 % |
+| Entrega de abastecimentos "Armas de baixa qualidade" | 36 pontos de entrega | 3,0 % |
 
 ## Fabrico
 

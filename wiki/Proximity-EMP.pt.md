@@ -18,7 +18,7 @@
 
 | Origem | Onde | Parte da tabela |
 |:--|:--|--:|
-| Entrega de abastecimentos "Provisões de artilharia" | 36 pontos de entrega | 10,9 % |
+| Entrega de abastecimentos "Provisões de artilharia" | 36 pontos de entrega | 8,8 % |
 
 - Fabricado, ver abaixo.
 

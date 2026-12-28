@@ -65,7 +65,7 @@ GROUPS = {"weapon": "Weapons", "ammo": "Ammunition", "food": "Food", "liquid": "
 CHARGES = {"EMP": "EMP", "INCEN": "Incendiary", "SMALL": "Small", "MEDIUM": "Medium", "LARGE": "Large"}
 TRIGGERS = {"TIMED": "Timed", "PROXIMITY": "Proximity", "MOTION": "Motion", "RADIO": "Radio"}
 SLOTS = {"hat": "Hat", "mask": "Mask", "eyes": "Goggles, over the eyes", "armour": "Armour", "bag": "Bag, worn on the back"}
-KINDS = ("world", "vehicle", "airdrop")
+KINDS = ("world", "vehicle", "airdrop", "vending")
 NOT_SEE_ALSO = {"Item-Catalogue", "Item-Sizes", "Scrap"}
 # tooltips of en.json (item.<uname>.tip) that describe upstream rather than the port (their Portuguese: wiki_lang.TOOLTIPS_PT)
 PROX_MINE = "Press [F] to plant and arm it: it primes after 5 seconds, then any player who comes within 6 m sets it off"
@@ -570,6 +570,10 @@ def trigger(e: dict) -> str:
 
 def source_label(d, table: str) -> str:
     kind, _, rest = table.partition("_")
+    if table == "vehicle_glovebox":
+        return t("Gloveboxes")
+    if table == "vending_snacks":
+        return t("Vending machines")
     if kind == "world":
         return t("World loot, %s") % t(rest.replace("_", " "))
     if kind == "vehicle":
@@ -579,6 +583,10 @@ def source_label(d, table: str) -> str:
 
 def source_where(d, table: str) -> str:
     kind = table.partition("_")[0]
+    if table == "vehicle_glovebox":
+        return t("Inside vehicles with a glovebox")
+    if table == "vending_snacks":
+        return link(d, "SnackMachine")
     parts = []
     if kind == "world":
         zones = Counter({z: n for (tb, z), n in d.spawns.items() if tb == table})
@@ -606,7 +614,7 @@ def where(d, u: str) -> str:
         if mine and kind in KINDS:
             found.append((KINDS.index(kind), -mine / total * 100, table))
     rows = [[source_label(d, table), source_where(d, table), pct(-share)] for _, share, table in sorted(found)]
-    out = [md(["Source", "Where", "Share of the table"], rows, "llr") if rows else t("Not found as loot.") + "\n"]
+    out = [md(["Source", "Where", "Share of the table"], rows, "llr")] if rows else []
     extras = []
     if u in d.boxes:
         extras.append(t("Lies at %s fixed spots in the world (GTA's own boxes, crates and bags), put back a while after it is taken.") % thousands(d.boxes[u]))
@@ -628,11 +636,13 @@ def where(d, u: str) -> str:
         whole = "Wheel" + style
         fits = sorted({v["name"] for v in d.vehicles.values() if wheel_of(d, v) == whole})
         if u == whole:
-            extras.append(t("Found wherever a %s is listed as loot: %s of those finds are this wheel.") % (link(d, "Wheel"), pct(d.wheel_shares[style])))
+            out.append(t("Found wherever a %s is listed as loot: %s of those finds are this wheel.") % (link(d, "Wheel"), pct(d.wheel_shares[style])) + "\n")
             extras.append(t("Taken off a vehicle it fits with a %s.") % link(d, "Wrench"))
         else:
             extras.append(t("What a burst tyre comes off as, with a %s; fitted again, the tyre is still burst.") % link(d, "Wrench"))
         extras.append(t("The only wheel these %d vehicle types take: %s.") % (len(fits), ", ".join(fits)))
+    if not out:
+        out.append(t("Not found as loot.") + "\n")
     if extras:
         out.append("\n" + "\n".join("- " + x for x in extras) + "\n")
     return "".join(out)

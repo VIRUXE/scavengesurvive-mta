@@ -12,9 +12,8 @@
 
 ## Onde encontrar
 
-Não aparece como saque.
+Aparece onde quer que [Roda](Wheel) esteja na lista de saque: 8,5 % desses achados são esta roda.
 
-- Aparece onde quer que [Roda](Wheel) esteja na lista de saque: 7,9 % desses achados são esta roda.
 - Tira-se de um veículo onde serve com [Chave de rodas](Tyre-Wrench).
 - A única roda que estes 7 tipos de veículo levam: Huntley, Landstalker, Merit, Sentinel, Stafford, Stretch, Washington.
 

@@ -25,8 +25,8 @@ Outros itens chamados Cartuchos de caçadeira: [Cartuchos de caçadeira (`AmmoBu
 | Origem | Onde | Parte da tabela |
 |:--|:--|--:|
 | Saque do mundo, militar | 106 pontos de aparecimento: 56 em Bone County, 32 em San Fierro, 18 em Las Venturas | 1,1 % |
-| Entrega de abastecimentos "Armas militares" | 36 pontos de entrega; também os esconderijos de armas (186 em San Fierro) | 8,3 % |
-| Entrega de abastecimentos "Armas de baixa qualidade" | 36 pontos de entrega | 8,2 % |
+| Entrega de abastecimentos "Armas militares" | 36 pontos de entrega; também os esconderijos de armas (186 em San Fierro) | 7,3 % |
+| Entrega de abastecimentos "Armas de baixa qualidade" | 36 pontos de entrega | 7,2 % |
 
 ## Fabrico
 

@@ -225,7 +225,7 @@ the level again on every action.
 - `/duty` swaps to the upstream duty skin (217 male / 211 female), turns name tags on and sets element data
   `staff.duty`; `weapons` ignores player hits on a victim or from an attacker with that flag. `items` gives no GTA
   weapon for the held item while the flag is on (the item stays in hand and is armed again when duty ends), and the
-  staff client swallows the fire keys on foot, so staff on duty neither shoot nor punch. `character` fills hp to 100 and stops the
+  staff client swallows the fire keys on foot, so staff on duty neither shoot nor punch. The same client holds a clear sky (`dutyWeatherChanged`, which also carries the duty flag and the world clock) and the clock at 12:00 while on duty and not spectating; going off duty sets the world clock back at once. `character` fills hp to 100 and stops the
   bleeding for the whole duty, keeps the character's own hp and bleed (what every save writes meanwhile, so a quit on
   duty heals nothing) and puts them back when duty ends.
 - Level 4 and above, on duty or not, get a chat line when any player leaves (`Name has left (Quit)`, or the kick/ban

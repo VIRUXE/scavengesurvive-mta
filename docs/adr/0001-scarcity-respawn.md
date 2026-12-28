@@ -175,3 +175,40 @@ share as any street point.
   satchels and the like); building parts and containers, taken 10–47 % of the time they appeared (panels, gates,
   crate doors, boxes, keypads, grinders, motors), are raised; firearms in `world_civilian` drop by about 40 %, so guns
   come from the police and military points the draw now favours.
+
+## Correction (2026-12-13) — spare wheels and all 17 loot tables
+
+From 6 to 13 December at 17:38 server time, 29,012 distinct items appeared at loot points. Of 854 inflated
+wheels, 37 were Offroad. At the end of the week nine Offroad wheels still lay on points. None of the 37 had
+entered a player's hands or a container. Count each item id once across `items FOR SYSTEM_TIME ALL`, using
+its original `loot_spawn_id` to identify world loot. A pickup clears that field on the current row.
+
+The sum of model spawn chances ignored which models fit each spawn point. Of 1,431 vehicles with a wheel
+style in the active fleet, 73 took Offroad wheels and 64 of the fleet's 1,119 missing wheels were Offroad (5.7%).
+Truck wheels accounted for 4.5% of missing wheels and 7.3% of wheel rolls. The new fixed shares in
+`roll.WHEEL_STYLES` approximate the fleet mix and missing wheels, with at least two per thousand for each
+style. Offroad goes from 4% to 6% and Truck from 7.3% to 4%. The same mix applies to trunks. The generic
+Wheel weight and rooftop exclusion stay in place.
+
+Civilian and industrial tables gained 4.8% and 5.5% in total weight since 20 November. Players passed over
+all 508 rubbish bags, 262 notes and 215 truck caps. They took 25 of 137 keypads, 24 of 81 rusty sheets and
+33 of 188 medium and large boxes. Halving the three bag weights and trimming other overlooked items makes
+room for repair supplies and backpacks in civilian areas and building materials, storage and equipment at
+industrial sites.
+
+Each table keeps its total weight and every previously eligible item. This preserves the expected number
+of candidates, though the chance of an empty roll can still change. Zone budgets, cooldowns, crate sizes,
+drop timers, server limits and disabled rows stay the same.
+
+- Medical sites favour treatment supplies over notes. Survivor sites favour bags and field supplies.
+  Police and military sites give more weight to their specialist gear and less to caps and common tools.
+- Fourteen days of container history matched to stocking events showed demand for fuel, batteries, motors
+  and backpacks in trunks. The four trunk tables favour vehicle supplies and their own specialist gear.
+  Gloveboxes favour small provisions. A Combination Padlock now goes into a trunk under its database key
+  `ComboPadlock`. The display name caused four rejected inserts in the last week.
+- Food and Medical drops had two Burger rows. A single row remains and food, drinks and medical supplies
+  take more of the space previously given to tools. Industrial drops favour keypads, motors and storage.
+  The two weapons tables favour replenishment. Ordnance weights keep rare variants scarce.
+- Evidence is thin for some pools. The week saw one industrial supply drop, no military or ordnance
+  supply drops and no vending refills. The military table also supplied six caches. Where pickups were
+  sparse, the pool's purpose guided the changes. Vending favours filling snacks, all one slot each.

@@ -18,7 +18,7 @@
 
 | Source | Where | Share of the table |
 |:--|:--|--:|
-| Supply drop "Ordnance Supplies" | 36 drop points | 10.9 % |
+| Supply drop "Ordnance Supplies" | 36 drop points | 8.8 % |
 
 - Crafted, see below.
 

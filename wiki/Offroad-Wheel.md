@@ -12,9 +12,8 @@
 
 ## Where to find it
 
-Not found as loot.
+Found wherever a [Wheel](Wheel) is listed as loot: 6.0 % of those finds are this wheel.
 
-- Found wherever a [Wheel](Wheel) is listed as loot: 4.0 % of those finds are this wheel.
 - Taken off a vehicle it fits with a [Tyre Wrench](Tyre-Wrench).
 - The only wheel these 5 vehicle types take: BF Injection, Bandito, Mesa, Patriot, Sandking.
 

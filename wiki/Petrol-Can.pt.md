@@ -19,10 +19,10 @@
 | Origem | Onde | Parte da tabela |
 |:--|:--|--:|
 | Saque do mundo, industrial | 2 431 pontos de aparecimento: 791 em Los Santos, 406 em Las Venturas, 386 em San Fierro, 273 em Flint County, 270 em Red County, 233 em Bone County, 72 em Tierra Robada | 3,5 % |
-| Saque do mundo, sobrevivente | 825 pontos de aparecimento: 227 em San Fierro, 225 em Los Santos, 113 em Las Venturas, 85 em Red County, 77 em Flint County, 66 em Bone County, 32 em Tierra Robada; também as malas de 22 tipos de veículo (APC-30, Bandito, Berkley RC Van, Doomride, Freeway e mais 17) | 2,7 % |
-| Saque do mundo, civil | 7 674 pontos de aparecimento: 3 006 em Los Santos, 2 632 em San Fierro, 1 373 em Las Venturas, 285 em Red County, 164 em Bone County, 143 em Flint County, 71 em Tierra Robada (116 delas dentro de casas) | 1,3 % |
-| Malas de veículos, industrial | As malas de 39 tipos de veículo (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A e mais 34) | 4,5 % |
-| Malas de veículos, civil | As malas de 133 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 128) | 1,7 % |
+| Saque do mundo, sobrevivente | 825 pontos de aparecimento: 227 em San Fierro, 225 em Los Santos, 113 em Las Venturas, 85 em Red County, 77 em Flint County, 66 em Bone County, 32 em Tierra Robada; também as malas de 22 tipos de veículo (APC-30, Bandito, Berkley RC Van, Doomride, Freeway e mais 17) | 3,3 % |
+| Saque do mundo, civil | 7 674 pontos de aparecimento: 3 006 em Los Santos, 2 632 em San Fierro, 1 373 em Las Venturas, 285 em Red County, 164 em Bone County, 143 em Flint County, 71 em Tierra Robada (116 delas dentro de casas) | 1,4 % |
+| Malas de veículos, industrial | As malas de 39 tipos de veículo (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A e mais 34) | 5,6 % |
+| Malas de veículos, civil | As malas de 133 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 128) | 2,5 % |
 | Entrega de abastecimentos "Comida e medicamentos" | 36 pontos de entrega | 4,2 % |
 
 ## Fabrico
@@ -35,4 +35,4 @@ Vale 2 [Sucata](Scrap-Metal) numa Máquina de sucata, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Fogueira e grelhador](Campfire-and-BBQ), [Baterias e motores de arranque](Car-Batteries-and-Starters), [Combinar](Combining), [Explosivos](Explosives), [Comida e bebida](Food-and-Drink), [Combustível](Fuel), [Mobiliário](Furniture), [Primeiros passos](Getting-Started), [Máquinas](Machines), [Armas corpo a corpo](Melee-Weapons)
+[Fogueira e grelhador](Campfire-and-BBQ), [Baterias e motores de arranque](Car-Batteries-and-Starters), [Combinar](Combining), [Explosivos](Explosives), [Perguntas frequentes](FAQ), [Comida e bebida](Food-and-Drink), [Combustível](Fuel), [Mobiliário](Furniture), [Primeiros passos](Getting-Started), [Máquinas](Machines), [Armas corpo a corpo](Melee-Weapons), [Árvores e madeira](Trees-and-Wood)

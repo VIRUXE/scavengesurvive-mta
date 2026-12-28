@@ -21,6 +21,8 @@ Loot lies at about 11,000 fixed loot points spread over the seven zones of the m
 
 A roll tries 3 to 5 slots at the point (3 at many of them), and each slot produces an item only with the point's own spawn chance, 5 to 35 % depending on the point and 20 % at a typical one. Most rolls therefore leave one item or nothing, a few leave several; the items are drawn from the point's loot table, each kind at most once per roll, and never more than 6. A roll larger than the allowance left is cut short.
 
+Look in industrial yards and garages for spare [wheels](Wheel), building panels and storage boxes. Civilian points can also turn up wheels, backpacks and parts for repairs. Wheels never spawn on rooftops. Of every 100 wheels found as loot, about six fit [offroad vehicles](Offroad-Wheel). Check the wheel column in [Vehicles](Vehicles) before hauling one back.
+
 ### Cooldown
 
 After a point rolls, it waits 6 hours, give or take up to 50 % (3 to 9 hours), before it can roll again, even if the roll left nothing. The wait counts from the roll, not from the pickup, so a point emptied late can roll again at once.

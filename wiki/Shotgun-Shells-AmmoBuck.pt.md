@@ -29,7 +29,7 @@ Outros itens chamados Cartuchos de caçadeira: [Cartuchos de caçadeira (`AmmoFl
 | Malas de veículos, polícia | As malas de 9 tipos de veículo (Enforcer, FBI Rancher, FBI Truck, HPV1000, Police Car e mais 4) | 1,8 % |
 | Malas de veículos, industrial | As malas de 39 tipos de veículo (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A e mais 34) | 0,6 % |
 | Malas de veículos, civil | As malas de 133 tipos de veículo (AT-400, Admiral, Alpha, Andromada, BF Injection e mais 128) | 0,3 % |
-| Entrega de abastecimentos "Armas de baixa qualidade" | 36 pontos de entrega | 7,0 % |
+| Entrega de abastecimentos "Armas de baixa qualidade" | 36 pontos de entrega | 8,6 % |
 
 ## Fabrico
 

@@ -12,9 +12,8 @@
 
 ## Where to find it
 
-Not found as loot.
+Found wherever a [Wheel](Wheel) is listed as loot: 8.5 % of those finds are this wheel.
 
-- Found wherever a [Wheel](Wheel) is listed as loot: 9.1 % of those finds are this wheel.
 - Taken off a vehicle it fits with a [Tyre Wrench](Tyre-Wrench).
 - The only wheel these 14 vehicle types take: Airstream, Ambulance, Berkley RC Van, BoxBurg, Boxville, Burrito, Camper, Hotdog, Journey, Moonbeam, Mr Whoopee, Newsvan, Pony, Rumpo.
 

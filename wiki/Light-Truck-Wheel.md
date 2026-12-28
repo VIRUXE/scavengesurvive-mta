@@ -12,9 +12,8 @@
 
 ## Where to find it
 
-Not found as loot.
+Found wherever a [Wheel](Wheel) is listed as loot: 15.5 % of those finds are this wheel.
 
-- Found wherever a [Wheel](Wheel) is listed as loot: 15.1 % of those finds are this wheel.
 - Taken off a vehicle it fits with a [Tyre Wrench](Tyre-Wrench).
 - The only wheel these 17 vehicle types take: Benson, Bobcat, Bobcat Camper, FBI Rancher, Mule, Picador, Rancher, Rancher Lure, Ranger, Sadler, Sadler Damaged, Slamvan, Tow Truck, Utility, Walton, Yosemite, Yosemite Dually.
 

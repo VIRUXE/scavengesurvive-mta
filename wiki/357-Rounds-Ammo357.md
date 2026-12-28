@@ -28,8 +28,8 @@ Other items called .357 Rounds: [.357 Rounds (`Ammo357Tracer`)](357-Rounds-Ammo3
 | World loot, military | 106 spawn points: 56 in Bone County, 32 in San Fierro, 18 in Las Venturas | 1.3 % |
 | World loot, civilian | 7,674 spawn points: 3,006 in Los Santos, 2,632 in San Fierro, 1,373 in Las Venturas, 285 in Red County, 164 in Bone County, 143 in Flint County, 71 in Tierra Robada (116 of them inside houses) | 0.4 % |
 | Vehicle trunks, military | The trunks of 6 vehicle types (Barracks, Hunter, Hydra, Launch, Patriot and 1 more) | 1.5 % |
-| Supply drop "Military Weapons" | 36 drop points; also the weapon caches (186 in San Fierro) | 7.0 % |
-| Supply drop "Low Grade Weapons" | 36 drop points | 2.3 % |
+| Supply drop "Military Weapons" | 36 drop points; also the weapon caches (186 in San Fierro) | 5.7 % |
+| Supply drop "Low Grade Weapons" | 36 drop points | 3.0 % |
 
 ## Crafting
 

@@ -12,9 +12,8 @@
 
 ## Onde encontrar
 
-Não aparece como saque.
+Aparece onde quer que [Roda](Wheel) esteja na lista de saque: 1,6 % desses achados são esta roda.
 
-- Aparece onde quer que [Roda](Wheel) esteja na lista de saque: 1,9 % desses achados são esta roda.
 - Tira-se de um veículo onde serve com [Chave de rodas](Tyre-Wrench).
 - A única roda que estes 8 tipos de veículo levam: Baggage Box A, Baggage Box B, Caddy, Forklift, Mower, Sweeper, Tug, Tug Stairs.
 

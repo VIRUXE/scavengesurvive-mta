@@ -16,7 +16,7 @@
 
 | Origem | Onde | Parte da tabela |
 |:--|:--|--:|
-| Saque do mundo, industrial | 2 431 pontos de aparecimento: 791 em Los Santos, 406 em Las Venturas, 386 em San Fierro, 273 em Flint County, 270 em Red County, 233 em Bone County, 72 em Tierra Robada | 0,4 % |
+| Saque do mundo, industrial | 2 431 pontos de aparecimento: 791 em Los Santos, 406 em Las Venturas, 386 em San Fierro, 273 em Flint County, 270 em Red County, 233 em Bone County, 72 em Tierra Robada | 0,6 % |
 
 ## Fabrico
 
@@ -28,4 +28,4 @@ Vale 6 [Sucata](Scrap-Metal) numa Máquina de sucata, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Área 69](Area-69), [Cinema drive-in](Drive-In-Cinema), [Combustível](Fuel), [Inventário](Inventory), [Máquinas](Machines), [Rádio](Radio), [Ferramentas](Tools), [Reboques e rebocar](Trailers-and-Towing), [Blindagem de veículos](Vehicle-Armour)
+[Área 69](Area-69), [Cinema drive-in](Drive-In-Cinema), [Combustível](Fuel), [Casas e reboques](Houses-and-Trailers), [Inventário](Inventory), [Máquinas](Machines), [Rádio](Radio), [Ferramentas](Tools), [Reboques e rebocar](Trailers-and-Towing), [Blindagem de veículos](Vehicle-Armour)

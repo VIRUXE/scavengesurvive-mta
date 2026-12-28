@@ -12,9 +12,8 @@
 
 ## Onde encontrar
 
-Não aparece como saque.
+Aparece onde quer que [Roda](Wheel) esteja na lista de saque: 25,0 % desses achados são esta roda.
 
-- Aparece onde quer que [Roda](Wheel) esteja na lista de saque: 26,7 % desses achados são esta roda.
 - Tira-se de um veículo onde serve com [Chave de rodas](Tyre-Wrench).
 - A única roda que estes 19 tipos de veículo levam: Admiral, Bravura, Elegant, Emperor, Fortune, Greenwood, Intruder, Majestic, Nebula, Police Car, Premier, Primo, Regina, Solair, Sunrise, Tahoma, Taxi, Vincent, Willard.
 

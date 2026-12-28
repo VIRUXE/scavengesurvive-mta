@@ -18,6 +18,8 @@ O saque está em cerca de 11 000 pontos fixos espalhados pelas sete zonas do map
 
 Cada sorteio tenta 3 a 5 ranhuras no ponto (3 em muitos deles), e cada ranhura só produz um item com a probabilidade própria do ponto, de 5 a 35 % consoante o ponto e 20 % num ponto típico. A maior parte dos sorteios deixa por isso um item ou nada, e alguns deixam vários; os itens saem da tabela de saque do ponto, cada tipo no máximo uma vez por sorteio, e nunca mais de 6. Um sorteio maior do que o crédito que resta é cortado.
 
+Procura [rodas](Wheel) sobresselentes, painéis de construção e caixas de arrumação nos parques industriais e nas oficinas. Nos pontos civis também podes encontrar rodas, mochilas e peças para reparações. Nunca aparecem rodas nos telhados. Em cada 100 rodas que aparecem como saque, cerca de seis servem em [veículos todo-o-terreno](Offroad-Wheel). Consulta a coluna das rodas em [Veículos](Vehicles) antes de carregares uma até ao carro.
+
 ### Tempo de espera {#cooldown}
 Depois de um ponto ser sorteado, espera 6 horas, com uma variação até 50 % (3 a 9 horas), antes de poder ser sorteado outra vez, mesmo que o sorteio não tenha deixado nada. A espera conta a partir do sorteio, não da recolha, por isso um ponto esvaziado tarde pode ser sorteado logo a seguir.
 

@@ -29,7 +29,7 @@ Other items called Shotgun Shells: [Shotgun Shells (`AmmoFlechette`)](Shotgun-Sh
 | Vehicle trunks, police | The trunks of 9 vehicle types (Enforcer, FBI Rancher, FBI Truck, HPV1000, Police Car and 4 more) | 1.8 % |
 | Vehicle trunks, industrial | The trunks of 39 vehicle types (Articulated, Articulated Trailer, Articulated Trailer 2, Baggage, Baggage Box A and 34 more) | 0.6 % |
 | Vehicle trunks, civilian | The trunks of 133 vehicle types (AT-400, Admiral, Alpha, Andromada, BF Injection and 128 more) | 0.3 % |
-| Supply drop "Low Grade Weapons" | 36 drop points | 7.0 % |
+| Supply drop "Low Grade Weapons" | 36 drop points | 8.6 % |
 
 ## Crafting
 
