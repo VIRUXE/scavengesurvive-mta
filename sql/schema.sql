@@ -3551,6 +3551,156 @@ BEGIN
   END IF;
 END//
 
+CREATE OR REPLACE PROCEDURE `pot_add`(IN p_pot_id INT, IN p_kind INT, IN p_water INT)
+BEGIN
+  
+  
+  
+  DECLARE v_pot INT DEFAULT NULL;
+  DECLARE v_data LONGTEXT DEFAULT NULL;
+  DECLARE v_path VARCHAR(16) DEFAULT '$.pot';
+  DECLARE v_active INT DEFAULT 0;
+  DECLARE v_kind INT DEFAULT 0;
+  DECLARE v_water INT DEFAULT 0;
+  DECLARE v_growth INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT id, data INTO v_pot, v_data FROM items
+    WHERE id = p_pot_id AND type_uname = 'PlantPot' AND x IS NOT NULL
+      AND container_id IS NULL AND holder_char_id IS NULL FOR UPDATE;
+  IF v_pot IS NULL THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_IN_WORLD' AS code, NULL AS payload;
+  ELSE
+    IF JSON_TYPE(v_data) = 'ARRAY' AND JSON_TYPE(JSON_EXTRACT(v_data, '$[0]')) = 'OBJECT' THEN
+      SET v_path = '$[0].pot';
+    ELSEIF v_data IS NULL OR JSON_TYPE(v_data) <> 'OBJECT' THEN
+      SET v_data = '{}'; 
+    END IF;
+    SET v_active = IF(IFNULL(CAST(JSON_VALUE(v_data, CONCAT(v_path, '.active')) AS SIGNED), 0) = 1, 1, 0);
+    SET v_kind = IFNULL(CAST(JSON_VALUE(v_data, CONCAT(v_path, '.kind')) AS SIGNED), 0);
+    SET v_water = IFNULL(CAST(JSON_VALUE(v_data, CONCAT(v_path, '.water')) AS SIGNED), 0) + IFNULL(p_water, 0);
+    SET v_growth = IFNULL(CAST(JSON_VALUE(v_data, CONCAT(v_path, '.growth')) AS SIGNED), 0);
+    IF p_kind > 0 THEN
+      SET v_active = 1, v_kind = p_kind, v_growth = 0;
+    END IF;
+    UPDATE items SET data = JSON_SET(v_data, v_path, JSON_OBJECT(
+        'active', CAST(v_active AS SIGNED), 'kind', CAST(v_kind AS SIGNED),
+        'water', CAST(v_water AS SIGNED), 'growth', CAST(v_growth AS SIGNED)))
+      WHERE id = v_pot;
+    COMMIT;
+    SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('pot_id', CAST(v_pot AS SIGNED),
+      'water', CAST(v_water AS SIGNED), 'growth', CAST(v_growth AS SIGNED)) AS payload;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `pot_grow`()
+BEGIN
+  
+  
+  
+  DECLARE v_ids LONGTEXT DEFAULT NULL;
+  DECLARE v_pots LONGTEXT DEFAULT NULL;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  
+  SELECT JSON_ARRAYAGG(id), JSON_ARRAYAGG(JSON_OBJECT(
+      'id', CAST(id AS SIGNED),
+      'k', CAST(COALESCE(JSON_VALUE(data, '$.pot.kind'), JSON_VALUE(data, '$[0].pot.kind'), 0) AS SIGNED),
+      'w', CAST(COALESCE(JSON_VALUE(data, '$.pot.water'), JSON_VALUE(data, '$[0].pot.water'), 0) AS SIGNED),
+      'g', CAST(COALESCE(JSON_VALUE(data, '$.pot.growth'), JSON_VALUE(data, '$[0].pot.growth'), 0) AS SIGNED)))
+    INTO v_ids, v_pots FROM items
+    WHERE type_uname = 'PlantPot' AND x IS NOT NULL AND container_id IS NULL AND holder_char_id IS NULL
+      AND COALESCE(JSON_VALUE(data, '$.pot.active'), JSON_VALUE(data, '$[0].pot.active')) = 1
+    FOR UPDATE;
+  IF v_ids IS NOT NULL THEN
+    UPDATE items i
+      JOIN JSON_TABLE(v_pots, '$[*]' COLUMNS (
+        id INT PATH '$.id', k INT PATH '$.k', w INT PATH '$.w', g INT PATH '$.g')) j ON j.id = i.id
+      SET i.data = JSON_SET(i.data, IF(JSON_TYPE(i.data) = 'ARRAY', '$[0].pot', '$.pot'), JSON_OBJECT(
+        'active', IF(j.g + IF(j.w > 0, 1, -1) > 0, 1, 0),
+        'kind', IF(j.g + IF(j.w > 0, 1, -1) > 0, j.k, 0),
+        'water', IF(j.g + IF(j.w > 0, 1, -1) > 0, GREATEST(j.w - 1, 0), 0),
+        'growth', GREATEST(j.g + IF(j.w > 0, 1, -1), 0)));
+  END IF;
+  COMMIT;
+  SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('ids', JSON_EXTRACT(IFNULL(v_ids, '[]'), '$')) AS payload;
+END//
+
+CREATE OR REPLACE PROCEDURE `pot_harvest`(IN p_pot_id INT, IN p_kind INT, IN p_grows INT, IN p_crop VARCHAR(32))
+BEGIN
+  
+  
+  
+  
+  
+  DECLARE v_pot INT DEFAULT NULL;
+  DECLARE v_data LONGTEXT DEFAULT NULL;
+  DECLARE v_path VARCHAR(16) DEFAULT '$.pot';
+  DECLARE v_active INT DEFAULT 0;
+  DECLARE v_kind INT DEFAULT 0;
+  DECLARE v_growth INT DEFAULT 0;
+  DECLARE v_x FLOAT DEFAULT NULL;
+  DECLARE v_y FLOAT DEFAULT NULL;
+  DECLARE v_z FLOAT DEFAULT NULL;
+  DECLARE v_rz FLOAT DEFAULT NULL;
+  DECLARE v_interior TINYINT DEFAULT NULL;
+  DECLARE v_dimension INT DEFAULT NULL;
+  DECLARE v_cat VARCHAR(16) DEFAULT NULL;
+  DECLARE v_size INT DEFAULT NULL;
+  DECLARE v_hp SMALLINT DEFAULT 5;
+  DECLARE v_item INT DEFAULT NULL;
+  DECLARE v_cont INT DEFAULT NULL;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SELECT uname, category, container_size, max_hitpoints INTO p_crop, v_cat, v_size, v_hp
+    FROM item_types WHERE uname = p_crop; 
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT id, data, x, y, z, rz, interior, dimension
+    INTO v_pot, v_data, v_x, v_y, v_z, v_rz, v_interior, v_dimension FROM items
+    WHERE id = p_pot_id AND type_uname = 'PlantPot' AND x IS NOT NULL
+      AND container_id IS NULL AND holder_char_id IS NULL FOR UPDATE;
+  IF JSON_TYPE(v_data) = 'ARRAY' THEN
+    SET v_path = '$[0].pot';
+  END IF;
+  SET v_active = IFNULL(CAST(JSON_VALUE(v_data, CONCAT(v_path, '.active')) AS SIGNED), 0);
+  SET v_kind = IFNULL(CAST(JSON_VALUE(v_data, CONCAT(v_path, '.kind')) AS SIGNED), 0);
+  SET v_growth = IFNULL(CAST(JSON_VALUE(v_data, CONCAT(v_path, '.growth')) AS SIGNED), 0);
+  IF v_pot IS NULL THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_IN_WORLD' AS code, NULL AS payload;
+  ELSEIF v_active <> 1 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NO_PLANT' AS code, NULL AS payload;
+  ELSEIF NOT (v_kind <=> p_kind) THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'OTHER_PLANT' AS code, NULL AS payload;
+  ELSEIF p_grows IS NULL OR v_growth < p_grows THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_GROWN' AS code, NULL AS payload;
+  ELSEIF p_crop IS NOT NULL AND v_cat IS NULL THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'UNKNOWN_TYPE' AS code, NULL AS payload;
+  ELSE
+    UPDATE items SET data = JSON_SET(data, v_path, JSON_OBJECT('active', 0, 'kind', 0, 'water', 0, 'growth', 0))
+      WHERE id = v_pot;
+    IF p_crop IS NOT NULL THEN
+      INSERT INTO items (type_uname, hitpoints, data, x, y, z, rz, interior, dimension, loot_spawn_id, loot_zone, despawn_at)
+        VALUES (p_crop, v_hp, NULL, v_x, v_y, v_z + 0.5, v_rz, v_interior, v_dimension, NULL, NULL, NULL);
+      SET v_item = LAST_INSERT_ID();
+      IF v_cat IN ('bag', 'safebox') THEN
+        INSERT INTO containers (kind, size, owner_item_id) VALUES (v_cat, IFNULL(v_size, 8), v_item);
+        SET v_cont = LAST_INSERT_ID();
+      END IF;
+    END IF;
+    COMMIT;
+    SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('pot_id', CAST(v_pot AS SIGNED), 'item_id', CAST(v_item AS SIGNED),
+      'container_id', CAST(v_cont AS SIGNED)) AS payload;
+  END IF;
+END//
+
 CREATE OR REPLACE PROCEDURE `radio_drain`(IN p_rows LONGTEXT)
 BEGIN
   DECLARE v_rows INT DEFAULT 0;

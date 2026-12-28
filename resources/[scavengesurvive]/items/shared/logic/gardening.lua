@@ -1,6 +1,7 @@
 -- Gardening (upstream core/item/plantpot.pwn and seedbag.pwn, #142): what a bag of Seeds holds, how a Plant Pot
 -- takes seeds, water and the knife, how the plant grows step by step and what the pot shows meanwhile.
--- Pure rules; the server applies them to the item rows, the client draws the plant.
+-- Pure rules; the client draws the plant. What changes a pot's row (seeds, water, the growth step, the harvest) is
+-- applied to it by the procedures pot_add, pot_grow and pot_harvest in sql/schema.sql.
 local M = {}
 
 -- M.tr(key): a label word in the reader's language; the client sets it to lib lang.text, the server to English
@@ -33,7 +34,9 @@ M.SEEDS = {
 M.SPROUT_MODEL, M.SPROUT_RISE = 2194, 0.1966 -- the sprout climbs this far over the growth
 M.MAX_SEEDS = 4 -- a looted bag holds random(5) = 0..4 seeds
 M.POUR_LITRES = 0.1 -- one pour from a bottle; 1 water per 0.1 L
-M.GROW_MS = 600000 -- one growth step (upstream: one per server start)
+-- One growth step (upstream: one per server start). Its rule is the procedure pot_grow in sql/schema.sql: watered,
+-- the plant drinks 1 and grows 1; dry, it shrinks 1 and dies at 0.
+M.GROW_MS = 600000
 M.POT, M.BAG = "PlantPot", "SeedBag"
 
 local function unwrap(data)
@@ -98,23 +101,17 @@ function M.empty()
     return { active = false, kind = 0, water = 0, growth = 0 }
 end
 
--- the data to store for a pot state
-function M.encodePot(pot)
-    return { active = pot.active and 1 or 0, kind = pot.kind, water = pot.water, growth = pot.growth }
-end
-
--- Seeds on a pot: ok, next pot, next seeds; false when the bag is empty
-function M.plant(pot, seeds)
+-- Seeds on a pot: ok, next seeds (one of their kind goes into the pot); false when the bag is empty
+function M.plant(seeds)
     if not seeds or seeds.amount <= 0 or not M.SEEDS[seeds.kind] then
         return false
     end
-    local next_ = { active = true, kind = seeds.kind, water = pot.water, growth = 0 }
-    return true, next_, { amount = seeds.amount - 1, kind = seeds.kind }
+    return true, { amount = seeds.amount - 1, kind = seeds.kind }
 end
 
--- A liquid container on a pot: ok, next pot, the container's next data; or false and the toast code.
--- liquids = items/shared/logic/liquids.lua, t = the container's type, data its data.
-function M.water(pot, liquids, t, data)
+-- A liquid container on a pot: ok, the water units for the pot, the container's next data; or false and the toast
+-- code. liquids = items/shared/logic/liquids.lua, t = the container's type, data its data.
+function M.water(liquids, t, data)
     local amount, liquid = liquids.decode(t, data)
     if not liquid or amount <= 0 then
         return false, "items.plant.bottleEmpty"
@@ -123,9 +120,7 @@ function M.water(pot, liquids, t, data)
         return false, "items.plant.bottleNoWater"
     end
     local pour = math.min(M.POUR_LITRES, amount)
-    local next_ =
-        { active = pot.active, kind = pot.kind, water = pot.water + math.floor(pour * 10 + 0.5), growth = pot.growth }
-    return true, next_, { amount = amount - pour, liquid = liquid }
+    return true, math.floor(pour * 10 + 0.5), { amount = amount - pour, liquid = liquid }
 end
 
 -- A knife on a pot: ok, the crop uname (nil for a bush), the emptied pot; or false and the toast code.
@@ -141,23 +136,6 @@ function M.harvest(pot)
         return false, "items.plant.notGrown"
     end
     return true, kind.crop, M.empty()
-end
-
--- One growth step: watered, the plant drinks and grows; dry, it shrinks and dies at 0.
-function M.grow(pot)
-    if not pot.active then
-        return pot
-    end
-    local next_ = { active = true, kind = pot.kind, water = pot.water, growth = pot.growth }
-    if next_.water > 0 then
-        next_.water, next_.growth = next_.water - 1, next_.growth + 1
-    else
-        next_.growth = next_.growth - 1
-    end
-    if next_.growth <= 0 then
-        return M.empty()
-    end
-    return next_
 end
 
 -- What stands on the pot: model and height above the pot's origin, or nil for nothing (empty, or just planted)
