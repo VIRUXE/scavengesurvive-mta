@@ -256,13 +256,15 @@ local UPSERT_BUDGET = "INSERT INTO world_budget (category, zone, cap, remainder,
 
 -- retires every abandoned vehicle in one statement; RETURNING hands back the ids whose elements go too. A vehicle with
 -- a lock fitted (a cut key or a lock and chain: key_code; a combination chain or a walk-in door keypad: keypad_code)
--- is someone's and never retired. A trailer takes no key (only the Airstream's walk-in door takes a lock), so its age
+-- is someone's and never retired; nor is one whose custom lock somebody forced (custom_lock_forced), or breaking a lock
+-- would also start the countdown (2026-12-25: Kaija's TowTruck, forced by another player a week before). A trailer
+-- takes no key (only the Airstream's walk-in door takes a lock), so its age
 -- runs from the last time it was hooked up: one hitched now is never retired, and every hitch, the one put back after
 -- a restart included, and every unhitch stamps it (2026-12-04: Kaija's Artict1, hitched to her parked tanker through
 -- every restart, was retired three days after she last hitched it by hand, with her cargo in it). The derived table
 -- lets the DELETE read the hitches of the table it deletes from.
 local DELETE_ABANDONED = "DELETE FROM vehicles WHERE left_spawn = 1 AND sunk = 0 "
-    .. "AND lock_grade <> 3 AND keypad_code IS NULL "
+    .. "AND lock_grade <> 3 AND custom_lock_forced = 0 AND keypad_code IS NULL "
     .. "AND COALESCE(last_used_at, updated_at) < DATE_SUB(NOW(), INTERVAL ? DAY) "
     .. "AND id NOT IN (SELECT trailer_id FROM (SELECT trailer_id FROM vehicles WHERE trailer_id IS NOT NULL) hooked) "
     .. "RETURNING id, type_uname, x, y, z"
@@ -2433,7 +2435,8 @@ end
 -- A Keypad on a walk-in door (the towable Airstream): installed by a hold at the door, the owner then sets a 4 digit
 -- code on the same keypad UI as a defence's (building client). The door stays locked; the right code opens it (it
 -- locks again once it is shut), anyone inside opens it freely. A Lock Breaker takes the keypad out with the lock.
-local BREAK_LOCK_SQL = "UPDATE vehicles SET locked = 0, lock_grade = 1, key_code = ?, keypad_code = NULL WHERE id = ?"
+local BREAK_LOCK_SQL = "UPDATE vehicles SET locked = 0, lock_grade = 1, custom_lock_forced = 0, "
+    .. "key_code = ?, keypad_code = NULL WHERE id = ?"
 local KEYPAD_HOLD_MS = 6000
 local KEYPAD_COOLDOWN_MS = 2000
 -- via: what took it off ("broken" by a Lock Breaker, "staff" from the vehicle manager)
@@ -3219,7 +3222,12 @@ do
                 inf.lockGrade = vlogic.GRADE_BUSTED
                 setVehicleLocked(vehicle, false)
                 setElementData(vehicle, "vehicles.locked", 0, "broadcast", "deny")
-                db.exec("UPDATE vehicles SET locked = 0, lock_grade = 0 WHERE id = ?", { inf.id })
+                -- custom_lock_forced reads the grade before it is cleared: SET assigns left to right
+                db.exec(
+                    "UPDATE vehicles SET custom_lock_forced = IF(lock_grade = 3, 1, custom_lock_forced), "
+                        .. "locked = 0, lock_grade = 0 WHERE id = ?",
+                    { inf.id }
+                )
             end
             markUsed(vehicle)
             log.event("vehicle.lockBusted", vehicleLine(vehicle, { player = player, part = work.part or "door" }))

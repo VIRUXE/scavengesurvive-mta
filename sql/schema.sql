@@ -346,10 +346,10 @@ CREATE TABLE IF NOT EXISTS `items` (
   PRIMARY KEY (`id`,`row_end`),
   UNIQUE KEY `uq_items_container_slot` (`container_id`,`slot`,`row_end`),
   UNIQUE KEY `uq_items_holder_kind` (`holder_char_id`,`holder_kind`,`row_end`),
-  KEY `ix_items_loot_spawn` (`loot_spawn_id`,`row_end`),
   KEY `ix_items_type` (`type_uname`),
   KEY `ix_items_loot_zone` (`loot_zone`,`row_end`),
   KEY `ix_items_despawn` (`row_end`,`despawn_at`),
+  KEY `ix_items_loot_spawn` (`loot_spawn_id`,`row_end`),
   PERIOD FOR SYSTEM_TIME (`row_start`, `row_end`),
   CONSTRAINT `fk_items_container` FOREIGN KEY (`container_id`) REFERENCES `containers` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_items_type` FOREIGN KEY (`type_uname`) REFERENCES `item_types` (`uname`),
@@ -657,6 +657,7 @@ CREATE TABLE IF NOT EXISTS `vehicles` (
   `fuel` float NOT NULL DEFAULT 0,
   `locked` tinyint(1) NOT NULL DEFAULT 0,
   `lock_grade` tinyint(4) NOT NULL DEFAULT 1,
+  `custom_lock_forced` tinyint(1) NOT NULL DEFAULT 0,
   `trunk_grade` tinyint(4) NOT NULL DEFAULT 1,
   `ignition` tinyint(4) NOT NULL DEFAULT 0,
   `handbrake` tinyint(1) DEFAULT NULL,
@@ -1164,8 +1165,14 @@ BEGIN
   DECLARE v_id INT;
   DECLARE v_slot VARCHAR(16);
   DECLARE v_len INT DEFAULT JSON_LENGTH(p_ring, '$[0]');
+  -- row_end spells out "current rows only". MariaDB 13 leaves the implicit system-versioning condition out of a cursor
+  -- in a procedure a connection has cached once another connection ALTERs items, so the cursor read every history
+  -- version: on 2026-12-13 a live index change at 19:48 made KaijaLV's death at 22:20 walk all 5,531 versions of
+  -- everything that character had ever held or kept, and drop 701 items of other players and bases at the corpse.
   DECLARE cur CURSOR FOR
-    SELECT id FROM items WHERE holder_char_id = p_char_id OR container_id = p_inv ORDER BY id FOR UPDATE;
+    SELECT id FROM items
+      WHERE (holder_char_id = p_char_id OR container_id = p_inv) AND row_end = TIMESTAMP'2106-02-07 06:28:15.999999'
+      ORDER BY id FOR UPDATE;
   DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
   SET p_n = 0;
   OPEN cur;
@@ -3837,8 +3844,6 @@ BEGIN
   DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
   SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
   START TRANSACTION;
-  
-  
   DELETE FROM items WHERE holder_char_id = p_char_id;
   DELETE i FROM items i JOIN containers c ON c.id = i.container_id WHERE c.owner_char_id = p_char_id;
   -- what lies on the ground of the tutorial's dimension, found through world_items_pos (every item on the ground,

@@ -138,11 +138,15 @@ return function(ctx)
         end
     end
 
-    -- An item's row changed in place (a tent pitched or packed): the diff only resends ids a client lacks, so
-    -- forgetting the id makes every client's next sync re-add the row and update the object in place.
+    -- An item's row changed in place (a tent pitched or packed): marking the id stale makes every client's next sync
+    -- send the row again and update the object in place, or remove the object if the item left that client's range
+    -- meanwhile. Forgetting the id lost that removal: a staff edit then a move within one sync left a built panel
+    -- drawn on a client where it had stood (2026-12-13).
     function M.resendEverywhere(itemId)
         for _, sent in pairs(state.sent) do
-            sent[itemId] = nil
+            if sent[itemId] then
+                sent[itemId] = "stale"
+            end
         end
     end
 

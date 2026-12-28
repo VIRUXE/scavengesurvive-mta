@@ -7,6 +7,11 @@ against the database and `sql/schema.sql` is regenerated from it.
 **Prerequisites:** a fresh backup (`backup-restore.md`); the server stopped for DDL on a table players write to
 (`items`, `characters`, `vehicles`, `accounts`); procedures, triggers, events and seeds can be changed live.
 
+**Replica rule:** run every DDL and routine change with `scavengesurvive` as the default database (`mariadb -u root
+scavengesurvive …`, not `mariadb -u root -e "ALTER TABLE scavengesurvive.…"`): the binlog only carries DDL whose
+default database is `scavengesurvive`, so anything else never reaches the replica on juniper and breaks it
+(`mariadb-replica.md`).
+
 ## How the files relate
 
 - `sql/schema.sql` is the current database: one `CREATE TABLE IF NOT EXISTS` per table, then a `DELIMITER //` block
@@ -25,6 +30,12 @@ against the database and `sql/schema.sql` is regenerated from it.
    refuses it (error 4119).
 2. Run it against the live database:
    `mariadb -u root scavengesurvive -e "SET SESSION system_versioning_alter_history = KEEP; ALTER TABLE …"`.
+   After any DDL on a system-versioned table, flush the procedures the game server's connections have cached: run
+   any routine DDL, e.g. `CREATE OR REPLACE PROCEDURE _flush_sp_cache() BEGIN END; DROP PROCEDURE _flush_sp_cache;`.
+   MariaDB 13 otherwise drops the implicit current-rows condition from cursors in those cached procedures, so they
+   read every history version. On 2026-12-13 an index change on `items` at 19:48 made KaijaLV's death at 22:20 drop
+   701 items belonging to other players and bases at the corpse. A cursor over a versioned table also spells out
+   `row_end = TIMESTAMP'2106-02-07 06:28:15.999999'` (see `character_drop_items`).
 3. Regenerate the schema: `python -m tools.sqltool --db scavengesurvive dump`, then `git diff sql/schema.sql` must
    show only the change you made.
 4. Verify on the live server (no automated tests).
