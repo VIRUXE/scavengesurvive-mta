@@ -1,0 +1,17 @@
+<meta>
+    <info author="Scavenge and Survive" type="script" name="Stillwater" description="Temporary test of Montgomery's open Sprunk plant"/>
+    <min_mta_version client="1.6.0-9.21695"/>
+    <script type="server" src="server.lua"/>
+    <script type="client" src="props.lua"/>
+    <script type="client" src="client.lua"/>
+    <file src="files/mill.txd"/>
+    <file src="files/shell.col"/>
+    <file src="files/visual.col"/>
+    <file src="files/shell.dff"/>
+    <file src="files/gantry.dff"/>
+    <file src="files/tanks.dff"/>
+    <file src="files/line.dff"/>
+    <file src="files/post.dff"/>
+    <file src="files/lamps.dff"/>
+    <file src="files/growth.dff"/>
+</meta>

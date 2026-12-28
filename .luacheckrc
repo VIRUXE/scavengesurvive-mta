@@ -12,6 +12,9 @@ stds.mta_client = dofile(".luacheck/mta_client.lua")
 -- the tow getters, the dummy setters and getVehicleController postdate the generated .luacheck/mta_client.lua list
 files["resources/**/yosemite_dually/client/**"] = { std = "lua51+mta_shared+mta_client", read_globals = { "getVehicleTowingVehicle", "getVehicleController", "getVehicleModelDummyDefaultPosition", "setVehicleModelDummyPosition" } }
 files["resources/**/school_bus/client.lua"] = { std = "lua51+mta_shared+mta_client", read_globals = { "engineRequestModel", "engineFreeModel" } }
+files["resources/**/stillwater/client.lua"] = { std = "lua51+mta_shared+mta_client", read_globals = { "stillwaterProps", "engineRequestModel", "engineFreeModel", "engineSetModelLODDistance", "restoreWorldModel", "engineRestoreModel", "engineRestoreCOL", "setElementDoubleSided" } }
+files["resources/**/stillwater/props.lua"] = { std = "lua51", globals = { "stillwaterProps" } }
+files["resources/**/stillwater/server.lua"] = { std = "lua51+mta_shared+mta_server", read_globals = { "sageomIsReady", "sageomReplaceCOL", "sageomRestoreCOL" } }
 files["resources/**/bobcat_camper/client.lua"] = { std = "lua51+mta_shared+mta_client", read_globals = { "engineRequestModel", "engineFreeModel", "getVehicleDoorOpenRatio" } }
 files["resources/**/vehicles/client/wheel_hd.lua"] = { std = "lua51+mta_shared+mta_client", globals = { "baseModel" }, read_globals = { "dxCreateShader", "dxSetShaderValue", "engineApplyShaderToWorldTexture", "engineRemoveShaderFromWorldTexture", "getVehicleUpgradeOnSlot" } }
 files["resources/**/lib/shared/**"] = { std = "lua51+mta_shared", globals = { "getModule" } }
