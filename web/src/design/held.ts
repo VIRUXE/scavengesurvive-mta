@@ -2,6 +2,7 @@
 // when the item (or the size of the strip) changes and nothing after it: there is no animation loop, because in MTA
 // every painted frame of the browser is a full texture upload.
 import * as THREE from "three";
+import { send } from "../bridge/host";
 import { AXIS, loadModel, setModelBase } from "../models";
 
 declare const __GAME__: boolean; // true in the build that ships in the resource
@@ -24,6 +25,10 @@ export class HeldRender {
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    // Chromium takes the context away when its GPU process restarts (three keeps it restorable): the one frame drawn
+    // is gone with it, so it is drawn again once the context is back
+    canvas.addEventListener("webglcontextlost", this.lost);
+    canvas.addEventListener("webglcontextrestored", this.restored);
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -102,7 +107,17 @@ export class HeldRender {
     this.frames++;
   }
 
+  private lost = () => {
+    send({ t: "error", text: "webgl context lost (held)" }); // to the game log: how often clients lose it
+  };
+
+  private restored = () => {
+    this.draw();
+  };
+
   dispose() {
+    this.renderer.domElement.removeEventListener("webglcontextlost", this.lost);
+    this.renderer.domElement.removeEventListener("webglcontextrestored", this.restored);
     this.renderer.dispose();
   }
 }

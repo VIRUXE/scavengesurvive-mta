@@ -3,6 +3,7 @@
 // items there and draws only while something is still moving, because in MTA every painted frame of the browser is a
 // full texture upload.
 import * as THREE from "three";
+import { send } from "../bridge/host";
 import { AXIS, modelOf } from "../models";
 import type { Pose } from "./arrival";
 
@@ -47,6 +48,7 @@ export class Scene {
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    canvas.addEventListener("webglcontextlost", this.lost);
     canvas.addEventListener("webglcontextrestored", this.restored);
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.localClippingEnabled = true;
@@ -252,6 +254,10 @@ export class Scene {
     if (moving || live) this.frame = requestAnimationFrame(this.step);
   };
 
+  private lost = () => {
+    send({ t: "error", text: "webgl context lost (inventory)" }); // to the game log: how often clients lose it
+  };
+
   private restored = () => {
     if (this.bodies.size) this.wake();
   };
@@ -275,6 +281,7 @@ export class Scene {
 
   dispose() {
     this.reset();
+    this.renderer.domElement.removeEventListener("webglcontextlost", this.lost);
     this.renderer.domElement.removeEventListener("webglcontextrestored", this.restored);
     this.lamp.shadow.dispose();
     this.cloth.geometry.dispose();
