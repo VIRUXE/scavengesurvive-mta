@@ -26,7 +26,7 @@ Everything the HUD tells you about yourself is laid on a strip down the right ed
 - **Voice**: the names of the players you hear talking and, while you talk, a stamp with your channel; see [Voice](Voice).
 - **Skills**: a `+Repair` slip for 5 seconds after an action trains a [skill](Skills), and under it one small slip per skill with its bar (the ten highest when you have more). They are put away while a window with the mouse is open, a help tip covers the corner, or you are placing a defence.
 - **Vehicle name**: while you drive, the vehicle's name on a title slip. The doors, engine, fuel and speed are on the [Driver's Dashboard](Drivers-Dashboard) at the bottom centre; damage shows on the vehicle itself, as engine smoke and body damage. See [Vehicles](Vehicles), [Fuel](Fuel) and [Repairing & Locks](Repairing-and-Locks).
-- **Website**: the address of the server's website in chalk at the foot.
+- The **website** address `scavengesurvive-reborn.com` appears beside the SS emblem at the bottom right.
 
 GTA's own radar, money, clock, wanted stars, health and armour bars, weapon icon, area name and breath meter are hidden; only the **crosshair** stays while aiming. Other players have no name tag and no health bar over their heads: you only know who someone is by what they tell you. (Staff on duty see their own tags, see [Reports & Bans](Reports-and-Bans).) Staff on duty see no meters of their own; while spectating a player they see that player's.
 

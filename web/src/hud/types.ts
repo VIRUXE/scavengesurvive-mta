@@ -90,7 +90,7 @@ export type HudView = {
   // May arrive as {} or missing.
   skills: SkillView[];
   vehicle: { name: string } | null; // the driven vehicle's name for the title slip; null when not driving. Arrives missing for null.
-  url: string; // the website, chalk text at the foot of the strip: "scavengesurvive-reborn.com"
+  url: string; // alt text for the website mark at the foot of the strip ("scavengesurvive-reborn.com"), empty to hide it
   texts: Record<string, string>; // translations of HUD_TEXTS, keyed by the same dotted keys; may arrive as [] or missing
 };
 

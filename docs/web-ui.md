@@ -275,7 +275,8 @@ there is any), each a ten-box slip; stamps ("Breathing gas" while gas gets in, "
 `keyactions.lua` plus the interact and engine bay lines); the voice list and the "transmitting" stamp with the channel;
 a "+skill" slip for 5 s when a skill is gained; the learned skills as small slips at the foot (at most 10, hidden while
 the cursor, a list, the tutorial checklist, the help tip or a defence being set covers the corner); the driven vehicle's
-name as a title slip; the website URL in chalk at the foot. The compass bearing of the old watch is gone.
+name as a title slip. When `view.url` is set, the foot shows the static website mark (`site_mark.webp`, inlined in
+the page) with the URL as its alt text. The compass bearing of the old watch is gone.
 
 **Rects and unit.** `rect()` in `main.lua` is `x = screen width - width, y = 0, width, screen height` with
 `width = min(screen width, 26 rem)`. Every size in the page is in `rem`; Lua sends the root font size over 16 px as

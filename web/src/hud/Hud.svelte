@@ -2,9 +2,10 @@
   // The HUD strip down the right edge of the screen (docs/ui-style.md): everything the player keeps an eye on, as
   // things laid toward the edge. From the top: the clock on a tag, a new area's name, the held item on its scrap of tarp,
   // the meter slips, the stamps, the key tags, who is talking; at the foot the skills, a skill just gained, the vehicle
-  // driven and the website in chalk. Slips arrive and leave with the room opening and closing around them, and a
+  // driven and the website mark. Slips arrive and leave with the room opening and closing around them, and a
   // level fills over a moment; nothing moves while nothing changes (docs/ui-style.md "Motion").
   import { onMount, tick } from "svelte";
+  import siteMark from "../assets/site_mark.webp";
   import type { Rect } from "../bridge/protocol";
   import MeterSlip from "../design/MeterSlip.svelte";
   import PaperTag from "../design/PaperTag.svelte";
@@ -228,7 +229,7 @@
     {#each view.vehicle ? [view.vehicle] : [] as v (v.name)}
       <div class="row" in:arrive out:leave><TitleSlip tag="p">{v.name}</TitleSlip></div>
     {/each}
-    {#if view.url}<span class="url">{view.url}</span>{/if}
+    {#if view.url}<img class="site-mark" src={siteMark} alt={view.url} />{/if}
   </div>
 </div>
 
@@ -238,8 +239,8 @@
     position: fixed; inset: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem;
     padding: 0.9rem 1.1rem 0.8rem 0.6rem; user-select: none; -webkit-user-select: none; pointer-events: none;
   }
-  .top { flex: 0 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: flex-end; gap: 0.55rem; padding: 0.2rem 0.15rem 0.4rem 0.6rem; }
-  .foot { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 0.4rem; }
+  .top { --block-gap: 0.55rem; flex: 0 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: flex-end; gap: var(--block-gap); padding: 0.2rem 0.15rem 0.4rem 0.6rem; }
+  .foot { flex: 1 0 auto; display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 0.4rem; }
   .row { display: flex; justify-content: flex-end; }
 
   /* the clock: the time in plain figures on a paper tag; in a fight it is ringed in red pencil, drawn in and out */
@@ -251,7 +252,7 @@
 
   /* the held item: its model on a scrap of tarp, a label pinned at the scrap's lower edge */
   .held { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--motion-hud-move) var(--ease-hud), margin-bottom var(--motion-hud-move) var(--ease-hud), opacity var(--motion-hud-move) var(--ease-hud); }
-  .held.gone { grid-template-rows: 0fr; margin-bottom: -0.55rem; opacity: 0; }
+  .held.gone { grid-template-rows: 0fr; margin-bottom: calc(-1 * var(--block-gap)); opacity: 0; }
   .held-in { min-height: 0; display: flex; flex-direction: column; align-items: flex-end; overflow: clip; overflow-clip-margin: 1.4rem; }
   .scrap { position: relative; border-radius: var(--corner); background: linear-gradient(var(--tint-tarp), var(--tint-tarp)), url("../assets/tarp.webp") 0 0 / 15rem 15rem; box-shadow: var(--shadow-scrap); transform: rotate(1.1deg); }
   .scrap.gone { display: none; }
@@ -274,8 +275,14 @@
   .stamps { gap: 0.5rem; padding: 0.15rem 0.1rem; }
   /* a block with nothing in it takes no room, the gap above it included; it closes and opens with its slips */
   .meters, .stamps, .keys, .voice { transition: margin-bottom var(--motion-hud-move) var(--ease-hud), padding var(--motion-hud-move) var(--ease-hud); }
-  .meters.none, .stamps.none, .keys.none, .voice.none { margin-bottom: -0.55rem; }
+  .meters.none, .stamps.none, .keys.none, .voice.none { margin-bottom: calc(-1 * var(--block-gap)); }
   .stamps.none { padding-top: 0; padding-bottom: 0; }
+
+  /* Leave room for the foot when a long list of key tags fills a short screen. */
+  @media (max-height: 850px) {
+    .top:has(.keys > :nth-child(9)) { --block-gap: 0.24rem; }
+    .top:has(.keys > :nth-child(9)) > :is(.meters, .stamps, .keys, .voice) { gap: 0.15rem; }
+  }
 
   /* who is talking: their names on small slips; the player's own talking is a stamp */
   .name { margin: 0; font: 600 0.75rem/1.15 var(--hand); color: var(--ink); background: var(--paper); padding: 0.2rem 0.5rem 0.14rem; box-shadow: var(--shadow-paper); max-width: 20rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -285,5 +292,5 @@
   .skills { flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 0.25rem; padding: 0 0.1rem; }
   .skills :global(.meter > span:first-child) { flex: 1; overflow: hidden; text-overflow: ellipsis; max-width: 14rem; }
 
-  .url { color: var(--chalk); font: 0.8rem/1 var(--plain); text-shadow: var(--shadow-text); padding-top: 0.1rem; }
+  .site-mark { flex: none; width: 17rem; aspect-ratio: 816 / 138; }
 </style>

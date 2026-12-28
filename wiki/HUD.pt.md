@@ -26,7 +26,7 @@ Tudo o que o HUD te diz sobre ti está numa faixa ao longo da margem direita do 
 - **Voz**: os nomes dos jogadores que ouves a falar e, enquanto falas, um carimbo com o teu canal; vê [Voz](Voice).
 - **Competências**: uma ficha `+Reparação` durante 5 segundos depois de uma ação treinar uma [competência](Skills) e, por baixo, uma ficha pequena por competência com a sua barra (as dez mais altas, quando tens mais). Ficam guardadas enquanto uma janela com o rato está aberta, uma dica de ajuda cobre o canto, ou estás a colocar uma defesa.
 - **Nome do veículo**: enquanto conduzes, o nome do veículo numa ficha de título. As portas, o motor, o combustível e a velocidade estão no [Painel do condutor](Drivers-Dashboard), em baixo ao centro; os danos vêem-se no próprio veículo, como fumo do motor e danos na carroçaria. Vê [Veículos](Vehicles), [Combustível](Fuel) e [Reparações e fechaduras](Repairing-and-Locks).
-- **Site**: o endereço do site do servidor a giz, no fundo.
+- O endereço do **site** `scavengesurvive-reborn.com` aparece ao lado do emblema SS, no canto inferior direito.
 
 O radar, o dinheiro, o relógio, as estrelas de procurado, as barras de vida e de colete, o ícone da arma, o nome da área e o medidor de fôlego do próprio GTA estão escondidos; só a **mira** fica enquanto apontas. Os outros jogadores não têm etiqueta de nome nem barra de vida por cima da cabeça: só sabes quem alguém é pelo que te disser. (A equipa de serviço vê etiquetas próprias, vê [Denúncias e banimentos](Reports-and-Bans).) A equipa de serviço não vê medidores seus; ao observar um jogador vê os dele.
 

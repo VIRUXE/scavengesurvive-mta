@@ -63,7 +63,7 @@ element is wrong or not needed.
 11. **Fits every screen.** Sizes in `rem`, the root size follows the screen height; check 1366x768, 1920x1080,
     2560x1440, 3440x1440 and 3840x2160. On an ultrawide the layout stays together in the middle.
 
-**The one exception is the driver's dashboard**, which is an object and not a screen of paper: it is the vehicle's own
+**The driver's dashboard** is an exception because it is the vehicle's own
 instrument cluster, so its colours are the object's (`web/src/dash/palette.ts`, not the tokens), its lamps and backlight
 are real light (the only place in the interface where light glows, against rule 7), and the legends printed on its dials
 are plain capitals as on a real dial, on the object and not on paper (against rules 3 and 4), and are not translated
@@ -230,8 +230,12 @@ over it in `CLOTH` (10 to 40 percent) so labels and models stand out. Materials 
 > above", with its wear, any face that will carry text "completely blank".]* No text, no letters, no numbers, no
 > symbols, no logos anywhere. Square image.
 
-The green is keyed out to transparency. Pictures never contain words (they cannot be translated); every word is
-live text on top.
+The green is keyed out to transparency. Keep words as live text on top so they can be translated.
+
+**The HUD website mark** is the exception. The game title and web address are never translated, so both are in
+the picture. Beside the round SS emblem, the loading screen's white Bank Gothic title sits above the larger address.
+Only `-reborn` uses ember (`rgb(255, 122, 0)`). A black shadow keeps the mark legible without a panel.
+Rebuild `web/src/assets/site_mark.webp` with `python -m tools.ui_site_mark` using MTA's installed font.
 
 **A keyed part** (a dashboard's bezel, dial face, hub cap, screw, ignition barrel):
 
