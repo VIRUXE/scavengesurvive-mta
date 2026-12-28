@@ -1,0 +1,68 @@
+diff --git a/app.js b/app.js
+index cbb48c7..34c7661 100644
+--- a/app.js
++++ b/app.js
+@@ -66,6 +66,9 @@ for (let botconfig of config.bots) {
+         if (config.slashCommands && !slashCommands) {
+             const SlashCommands = require("./library/SlashCommands");
+             slashCommands = new SlashCommands(bot, config.slashCommands);
++            const StaffScreenshot = require("./library/StaffScreenshot");
++            const staffRoles = (config.bugForum && config.bugForum.staffRoles) || [];
++            bot.staffScreenshot = new StaffScreenshot(bot, { staffRoles }, () => channelSessions.get(bot.channelName));
+             slashCommands.start();
+         }
+         if (config.bugForum && !bot.bugForum) {
+diff --git a/library/PacketManager.js b/library/PacketManager.js
+index 3fbf956..0d80e4f 100644
+--- a/library/PacketManager.js
++++ b/library/PacketManager.js
+@@ -9,6 +9,7 @@ const PlayerEventHandler    = require("./handler/PlayerEventHandler");
+ const MapManagerHandler     = require("./handler/MapManagerHandler");
+ const WebradioHandler       = require("./handler/WebradioHandler");
+ const BugHandler            = require("./handler/BugHandler");
++const ScreenshotHandler     = require("./handler/ScreenshotHandler");
+ 
+ class PacketManager {
+     constructor() {
+@@ -23,6 +24,7 @@ class PacketManager {
+         this.register(new MapManagerHandler());
+         this.register(new WebradioHandler());
+         this.register(new BugHandler());
++        this.register(new ScreenshotHandler());
+     }
+ 
+     /**
+diff --git a/library/SlashCommands.js b/library/SlashCommands.js
+index 21acf90..074871a 100644
+--- a/library/SlashCommands.js
++++ b/library/SlashCommands.js
+@@ -2,6 +2,7 @@
+ const Discord = require("discord.js");
+ const Recipes = require("./Recipes");
+ const Alive = require("./Alive");
++const StaffScreenshot = require("./StaffScreenshot");
+ 
+ const HOST = "sv.scavengesurvive-reborn.com";
+ const WIKI = "https://wiki.scavengesurvive-reborn.com";
+@@ -141,6 +142,7 @@ class SlashCommands {
+         }));
+         defs.push(RECIPE);
+         defs.push(ALIVE);
++        defs.push(StaffScreenshot.DEFINITION);
+         try {
+             await this.bot.guild.commands.set(defs);
+             console.log(`SlashCommands registered ${defs.length} commands`);
+@@ -209,6 +211,13 @@ class SlashCommands {
+             await this.onRecipe(interaction);
+             return;
+         }
++        if (
++            interaction.commandName === StaffScreenshot.DEFINITION.name &&
++            (interaction.isAutocomplete() || interaction.isChatInputCommand())
++        ) {
++            await this.bot.staffScreenshot.onInteraction(interaction);
++            return;
++        }
+         if (!interaction.isChatInputCommand()) return;
+         if (interaction.commandName === ALIVE.name) {
+             await interaction.deferReply();

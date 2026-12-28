@@ -9,3 +9,5 @@ addEvent("onDiscordPacket", false) -- triggered by the third-party discord resou
 addEvent("lootSpawned", false) -- successful scarcity-budget loot placements
 -- server-local: a bug.posted / bug.reply / bug.tagged packet from the Discord issues forum (staff handles it)
 addEvent("discordBugPacketReceived", false)
+-- server-local: a shot.take / shot.players packet of the staff channel's /screenshot (staff handles it)
+addEvent("discordShotPacketReceived", false)

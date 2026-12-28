@@ -191,6 +191,16 @@ the level again on every action.
 - Tables `bug_reports`, `bug_messages`, `bug_affected`; procedures `bug_file`, `bug_message_add`, `bug_status_set`,
   `bug_me_too`. Log kinds `staff.bugReported`, `staff.bugReplied`, `staff.bugJoined`, `staff.bugShotsPruned`.
 
+## Screenshots from Discord (`/screenshot <player>`)
+
+A slash command of the Discord bot, answered only in the staff channel and only to members with the Admin or Moderator
+role; the name autocompletes from the players online. The relay asks the game (`staff/server/discordshots.lua`), which
+takes a 1280x720 picture and leaves it in `staff/discordshots/` for a minute, where the relay reads it. It shows the
+game and its HUD, without the chat box or anything drawn over MTA's own windows. A player who has the game minimised or
+screenshots turned off in MTA's settings gives a message instead. Every request for an online player is a
+`staff_actions` row (`discord_screenshot`, the Discord username as actor, the Discord id and the outcome in the
+details). Discord members are not linked to accounts, so staff levels are not compared: staff can capture staff.
+
 ## Rules carried over from upstream
 
 - A staff member may act only on players of a **lower** level, or on themselves (`level1.pwn` "return 3").

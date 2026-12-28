@@ -128,6 +128,17 @@ function sendBugForum(packet, payload)
     return true
 end
 
+-- The staff channel's /screenshot (staff/server/discordshots.lua, the relay's library/StaffScreenshot.js).
+local SHOT_PACKETS = { ["shot.result"] = true, ["shot.names"] = true }
+function sendStaffShot(packet, payload)
+    local res = bridge()
+    if not res or not SHOT_PACKETS[packet] or type(payload) ~= "table" then
+        return false
+    end
+    call(res, "send", packet, payload)
+    return true
+end
+
 addEventHandler("discordMembersQueried", root, function(request, query)
     local res = bridge()
     if res then
@@ -216,6 +227,9 @@ addEventHandler("onDiscordPacket", root, function(packet, payload)
     end
     if BUG_ANSWERS[packet] and type(payload) == "table" then
         return triggerEvent("discordBugPacketReceived", root, packet, payload)
+    end
+    if packet == "shot.take" or packet == "shot.players" then
+        return triggerEvent("discordShotPacketReceived", root, packet, payload)
     end
     if packet ~= "text.message" or type(payload) ~= "table" then
         return

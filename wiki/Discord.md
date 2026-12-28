@@ -18,7 +18,7 @@ What crosses from Discord to the game:
 
 - A message typed in `#in-game-chat` appears for everyone whose global receiver is on, as a global line: `[Discord] name: text`. `/quiet` hides these together with the rest of global chat ([Chat](Chat)).
 
-Nothing else comes in: nobody on Discord can run game commands or read local chat.
+Nothing else comes in: nobody on Discord can run game commands or read local chat. The one exception is the staff, who can take a screenshot of a player's game from their own channel ([Reports & Bans](Reports-and-Bans)).
 
 ## Bot commands
 

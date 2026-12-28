@@ -430,6 +430,7 @@ for _, name in ipairs({
     "bans",
     "reports",
     "bugs",
+    "discordshots",
     "ghosts",
     "esp",
     "places",

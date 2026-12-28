@@ -17,7 +17,7 @@ O que passa do Discord para o jogo:
 
 - Uma mensagem escrita em `#in-game-chat` aparece para todos os que têm o recetor global ligado, como linha global: `[Discord] nome: texto`. O `/quiet` esconde-as juntamente com o resto do chat global ([Chat](Chat)).
 
-Mais nada entra: ninguém no Discord pode executar comandos do jogo nem ler o chat local.
+Mais nada entra: ninguém no Discord pode executar comandos do jogo nem ler o chat local. A única exceção é o staff, que pode tirar uma captura de ecrã do jogo de um jogador a partir do seu próprio canal ([Denúncias e banimentos](Reports-and-Bans)).
 
 ## Comandos do bot {#bot-commands}
 O bot responde a alguns comandos de barra em qualquer canal do servidor de Discord:

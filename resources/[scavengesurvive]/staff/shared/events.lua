@@ -9,6 +9,8 @@ addEvent("itemStaffOpFinished", false)
 addEvent("chatTextTranslated", false)
 -- discordchat passes on the Discord issues forum's packets: (packet, payload), handled in server/bugs.lua
 addEvent("discordBugPacketReceived", false)
+-- and the staff channel's /screenshot: (packet, payload), handled in server/discordshots.lua
+addEvent("discordShotPacketReceived", false)
 -- what getChatCommands returns for the source player may have changed (duty on or off, /setadmin); chat handles it
 addEvent("staffAccessChanged", false)
 -- /clearchat: chat handles it and clears its clients' boxes
