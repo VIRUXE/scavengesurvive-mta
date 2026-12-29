@@ -11,6 +11,9 @@ import bmesh
 import bpy
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.dff_facing import close_backs  # noqa: E402
+
 spec = json.loads(Path(sys.argv[sys.argv.index("--") + 1]).read_text())
 MESHES = ["bonnet", "boot", "door_lf", "door_rf", "door_lr", "door_rr", "bump_front", "bump_rear"]
 WHEELS = ["wheel_rf_dummy", "wheel_lf_dummy", "wheel_rb_dummy", "wheel_lb_dummy"]
@@ -127,9 +130,8 @@ def build_model(job, out, used):
             asset = f"{job['name']}_{mesh}_{suffix}"
             # The object name becomes the DFF's frame name, which GTA cuts at 23 characters: a cut name ending in
             # "_dam" ("sentinel_bump_front_dam|_part") is loaded as a damaged atomic and MTA then writes past the
-            # model info it allocated (heap corruption, client crashes). So no "_dam" in the frame name at all.
-            tag = "dmg" if suffix == "dam" else suffix
-            obj = bpy.data.objects.new(f"{job['name']}_{mesh}_{tag}_part", src.data.copy())
+            # model info it allocated (heap corruption, client crashes). So every part's frame is just "part".
+            obj = bpy.data.objects.new("part", src.data.copy())
             coll.objects.link(obj)
             obj.data.transform(src.matrix_world)
             pts = [v.co for v in obj.data.vertices]
@@ -147,6 +149,8 @@ def build_model(job, out, used):
                 bm.normal_update()
                 bm.to_mesh(obj.data)
                 bm.free()
+            else:  # bumpers and door windows: whatever shows its back once off the car gets one
+                close_backs(obj.data)
             obj.dff.type = "OBJ"
             for name, color in [("Day", (0.9, 0.9, 0.9, 1.0)), ("Night", (0.27, 0.27, 0.288, 1.0))]:
                 layer = obj.data.color_attributes.new(name=name, type="BYTE_COLOR", domain="CORNER")
@@ -193,6 +197,7 @@ def build_model(job, out, used):
             bpy.ops.export_col.scene(filepath=str(Path(out) / (asset + ".col")), export_version="3",
                                      only_selected=True)
             bpy.data.objects.remove(col, do_unlink=True)
+            obj.name = asset  # leaves the name "part" free for the next one
             rot, lift, foot = rest_pose(mesh, tuple(size))
             fx, fy, fz = foot
             big = max(fx, fy)

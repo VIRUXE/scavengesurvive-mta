@@ -329,6 +329,10 @@ def cmd_build(args):
     result["share"] = {str(k): v for k, v in SHARE.items()}
     DATA.write_text(json.dumps(result, indent=1, sort_keys=True))
     print(f"written {DATA.relative_to(ROOT)} and {len(list(files.glob('*.dff')))} parts")
+    from tools.dff_facing import holes  # noqa: PLC0415
+
+    if holes(sorted(files.glob("*.dff")), "car_parts"):
+        sys.exit(1)
 
 
 def cmd_manifest(_args):
