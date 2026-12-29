@@ -118,6 +118,9 @@ production and the dev box run 13.2.1 (RC) outside packages (`docs/runbooks/upgr
   ending in `_dam` as a damaged part, which on a model from `engineRequestModel` corrupts the client's heap (the
   2026-11 crashes). A tool that exports DFFs names its objects accordingly, and `python -m tools.dff_qa` is clean before
   every commit that adds or rebuilds a model.
+- The game draws a face from its front only, Blender both sides: every new or rebuilt model passes
+  `python -m tools.dff_facing <file.dff>` (faces looking inwards are holes in game) and is rendered with backface
+  culling on, from behind too, before it goes to prod.
 - Git: commit straight to `main`; never create a branch unless asked. On prod the resources are a symlink into this
   clone, so switching branches there swaps the files the live server runs.
 - Never commit `server-config/local.settings.xml` (holds the DB password).
@@ -148,7 +151,7 @@ production and the dev box run 13.2.1 (RC) outside packages (`docs/runbooks/upgr
 ## Commands
 
 - `pwsh tools/setup-dev.ps1` — hererocks Lua 5.1 + luacheck, stylua, Python deps.
-- `.lua/bin/luacheck.bat resources` · `stylua --check resources` · `python -m tools.dff_qa` (frame names of every DFF)
+- `.lua/bin/luacheck.bat resources` · `stylua --check resources` · `python -m tools.dff_qa` (frame names of every DFF) · `python -m tools.dff_facing <file.dff>` (faces that look inwards)
 - `python -m tools.sa_style_survey check <file.dff>` (a model against the vanilla style ranges)
 - `python -m tools.site_assets` (WebP assets for `site/`) · `python -m tools.site_i18n` (translation coverage) · `python -m tools.wiki_tables` (wiki tables and item pages into `wiki/`)
 - `pwsh server-config/run-local.ps1` — create DB, apply `sql/schema.sql` and seeds, link resources into the MTA server, start it.

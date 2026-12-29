@@ -104,9 +104,24 @@ sharp texture belong is everything else about it.
 ## Check before calling it done
 
 ```sh
-python -m tools.sa_style_survey check <file.dff>      # mesh, vertex colours and texture palette against vanilla
+python -m tools.sa_style_survey check <file.dff>      # mesh, vertex colours, texture palette, faces looking inwards
+python -m tools.dff_facing <file.dff>                 # the last of those alone, with the places
 python -m tools.dff_qa
 ```
+
+**The game draws a face from its front only; Blender draws both sides.** A face wound inwards looks fine in every
+Blender render and is a hole in game (the Weapon Rack, 2026-12-29: 44 of 208 faces, found by a player). So:
+
+- Set `material.use_backface_culling = True` on every material before rendering a model to judge it, and render it
+  from behind and from both sides as well as from the front. Look at each picture for gaps before showing it.
+- Never run `recalc_face_normals` on faces that share no vertices (boards built quad by quad): it guesses. Wind them
+  outwards in the builder and give the `make_props.py` row `"wound": True`.
+- Import a DFF for such a render with `read_mat_split=True, remove_doubles=False`: by default the importer merges a
+  face with its reversed twin, and a part that is solid in game looks open.
+- A panel taken off a vanilla vehicle is a single skin: give whatever shows its back a reversed second face
+  (`tools/build_bobcat_parts.py`).
+- `dff_facing` must report 0 inward faces. The one exception is a model seen only from inside (a shaft, a room).
+- Load the Blender skills too (`blender-director`, `prop-artist` or `hard-surface`, and `qa-review` before shipping).
 
 Fix every line marked `!` or explain why the model is a real exception. Then look at it where it will stand: in
 Ariane beside its vanilla neighbours, by day and at night (`environment --hour 12`, `--hour 23`), using the scratch

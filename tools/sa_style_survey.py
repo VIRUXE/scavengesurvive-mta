@@ -958,8 +958,13 @@ def check(args: argparse.Namespace) -> int:
                     flaws.append(f"mean brightness {row['lum']:.0f} (vanilla median 126, p90 179)")
                 if flaws:
                     print(f"  ! texture {row['tex']}: " + "; ".join(flaws))
+        from tools.dff_facing import LIMIT, look  # noqa: PLC0415
+
+        share, where = look(path)
+        if share > LIMIT:
+            print(f"  ! {share:.0%} of what is seen is the back of a face, a hole in game: {', '.join(where)} (tools/dff_facing.py)")
         serious = {"day lum median", "edge median m"}
-        bad += bool(not day or any(k in serious for k, _ in notes))
+        bad += bool(not day or share > LIMIT or any(k in serious for k, _ in notes))
     return 1 if bad else 0
 
 
