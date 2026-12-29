@@ -38,6 +38,7 @@
 - [Mesa](Table) (a ferramenta, fica)
 - [Banco de bar](Barstool) (a ferramenta, fica)
 - [Mesa pequena](Small-Table) (a ferramenta, fica)
+- [Suporte de armas](Weapon-Rack) (a ferramenta, fica)
 - [Chave](Key) (a ferramenta, fica)
 - [Conjunto de rádio](Radio-Set) (a ferramenta, fica)
 - [IED](IED) (a ferramenta, fica)

@@ -23,6 +23,7 @@ Os ingredientes marcados com *mantido* ficam no chão. A construção falha se u
 | Mesa | Chave de fendas | Metal refinado, 4x Tronco de madeira | 28,5 s | 25 s |
 | Banco de bar | Chave de fendas | Roupa, Metal refinado, 2x Tronco de madeira | 22,5 s | 22 s |
 | Mesa pequena | Chave de fendas | 4x Tronco de madeira | 22,5 s | 22 s |
+| Suporte de armas | Chave de fendas | 5x Tronco de madeira, 1x Metal refinado | 28,5 s | 25 s |
 | Máquina de sucata | Chave de fendas | Cilindro de gás, Unidade flutuadora, Motor, Fonte de alimentação | 30 s | 25 s |
 | Máquina de refinação | Chave de fendas | Cilindro de gás, Unidade flutuadora, Painel metálico, Motor, Fonte de alimentação | 30 s | 25 s |
 | Purificador de água | Chave de fendas | Balde, Cilindro de gás, Motor, Fonte de alimentação | 30 s | 25 s |

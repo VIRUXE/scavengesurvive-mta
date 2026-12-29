@@ -35,6 +35,7 @@ worldCtx.small = small
 worldCtx.gardening = gardening
 worldCtx.machines = machines
 worldCtx.furniture = loadModule("shared/logic/furniture.lua")
+worldCtx.weaponrack = loadModule("shared/logic/weaponrack.lua")
 worldCtx.vending = loadModule("shared/logic/vending.lua")
 worldCtx.floodlight = loadModule("client/floodlight.lua")({
     flood = loadModule("shared/logic/floodlight.lua"),

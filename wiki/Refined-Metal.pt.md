@@ -26,6 +26,7 @@ Não aparece como saque.
 - [Secretária](Desk) (1 gastos)
 - [Mesa](Table) (1 gastos)
 - [Banco de bar](Barstool) (1 gastos)
+- [Suporte de armas](Weapon-Rack) (1 gastos)
 - [Large Frame](Large-Frame) (4 gastos)
 - [Mastro de antena](Antenna-Mast) (2 gastos)
 - [Painel metálico](Metal-Panel-MetalFrame) (4 gastos)

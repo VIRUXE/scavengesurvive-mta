@@ -48,6 +48,7 @@
     <file src="client/flashlight.lua"/>
     <file src="client/power.lua"/>
     <file src="shared/logic/furniture.lua"/>
+    <file src="shared/logic/weaponrack.lua"/>
     <file src="shared/logic/firework.lua"/>
     <file src="client/firework.lua"/>
     <file src="shared/logic/vending.lua"/>
@@ -365,6 +366,7 @@
     <file src="web/models/m20336.glb" />
     <file src="web/models/m20337.glb" />
     <file src="web/models/m2034.glb" />
+    <file src="web/models/m20349.glb" />
     <file src="web/models/m2037.glb" />
     <file src="web/models/m2038.glb" />
     <file src="web/models/m2039.glb" />

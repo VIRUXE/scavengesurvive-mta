@@ -831,5 +831,6 @@ INSERT INTO item_types (uname,name,model,size,max_hitpoints,category,category_da
 ('SatellitePhone','Satellite Phone',20337,1,1,'generic',NULL),
 ('Boombox','Boombox',2226,6,3,'generic',NULL),
 ('RadioSet','Radio Set',2101,10,5,'generic',NULL),
-('AntennaMast','Antenna Mast',3876,10,5,'generic',NULL)
+('AntennaMast','Antenna Mast',3876,10,5,'generic',NULL),
+('WeaponRack','Weapon Rack',20349,12,12,'generic',NULL)
 ON DUPLICATE KEY UPDATE name=VALUES(name), model=VALUES(model), size=VALUES(size), max_hitpoints=VALUES(max_hitpoints), category=VALUES(category), category_data=VALUES(category_data);

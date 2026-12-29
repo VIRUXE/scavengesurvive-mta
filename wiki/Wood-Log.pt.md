@@ -31,6 +31,7 @@
 - [Mesa](Table) (4 gastos)
 - [Banco de bar](Barstool) (2 gastos)
 - [Mesa pequena](Small-Table) (4 gastos)
+- [Suporte de armas](Weapon-Rack) (5 gastos)
 
 ## Sucata
 

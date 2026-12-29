@@ -35,4 +35,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Firearms](Firearms), [Holster](Holster)
+[Firearms](Firearms), [Furniture](Furniture), [Holster](Holster)

@@ -39,7 +39,7 @@ Five items of each size; the [Item Catalogue](Item-Catalogue) lists every item w
 | 9 | 4 | [Crate Door](Crate-Door), [Fish](Fish), [Metal Door](Metal-Door), [Plank](Plank) |
 | 10 | 10 | [Antenna Mast](Antenna-Mast), [Corrugated Metal](Corrugated-Metal), [Insulated Doorway](Insulated-Doorway), [Metal Gate](Metal-Gate), [Metal Panel](Metal-Panel-MetPanel) |
 | 11 | 2 | [Small Metal Panel](Small-Metal-Panel), [Wood Ramp](Wood-Ramp) |
-| 12 | 7 | [Cupboard](Cupboard), [Gun Case](Gun-Case), [Locker](Locker), [Refining Machine](Refining-Machine), [Scrap Machine](Scrap-Machine) |
+| 12 | 8 | [Cupboard](Cupboard), [Gun Case](Gun-Case), [Locker](Locker), [Refining Machine](Refining-Machine), [Scrap Machine](Scrap-Machine) |
 | 14 | 4 | [Desk](Desk), [Garage Door](Garage-Door), [Metal Frame](Metal-Frame), [Table](Table) |
 | 20 | 2 | [Large Frame](Large-Frame), [Snack Machine](Snack-Machine) |
 <!-- /table:sizes -->

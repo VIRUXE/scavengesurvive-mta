@@ -3406,6 +3406,10 @@
       "name": "Caixote de armas",
       "tip": "Guarda itens aqui dentro, ficam guardados entre reinícios"
     },
+    "WeaponRack": {
+      "name": "Suporte de armas",
+      "tip": "Mobília: prime [F] com uma arma longa na mão para a pores no suporte e de mãos vazias para tirares aquela para que olhas"
+    },
     "WeddingCake": {
       "name": "Bolo de casamento",
       "tip": "Come isto para obteres valor nutritivo"
@@ -3738,7 +3742,9 @@
       "onGenerator": "Projetor ligado: a funcionar com o Gerador"
     },
     "furniture": {
-      "extraSlots": "São precisas mais %d ranhuras"
+      "extraSlots": "São precisas mais %d ranhuras",
+      "rackFull": "O suporte está cheio",
+      "rackRefused": "O suporte só leva espingardas, caçadeiras e a MP5"
     },
     "gear": {
       "batteryChanged": "Bateria trocada: a antiga está na tua mão",

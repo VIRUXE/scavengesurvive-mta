@@ -307,6 +307,9 @@
     <file src="files/walkie_talkie.col"/>
     <file src="files/walkie_talkie.dff"/>
     <file src="files/walkie_talkie.txd"/>
+    <file src="files/weapon_rack.col"/>
+    <file src="files/weapon_rack.dff"/>
+    <file src="files/weapon_rack.txd"/>
     <file src="files/welder.col"/>
     <file src="files/welder.dff"/>
     <file src="files/welder.txd"/>

@@ -30,7 +30,7 @@
 
 **Usado em**
 
-- desmontar 11 tipos de item construído (fica)
+- desmontar 12 tipos de item construído (fica)
 
 ## Sucata
 

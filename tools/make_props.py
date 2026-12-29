@@ -47,6 +47,10 @@ then runs itself in Blender (DragonFF) for each prop's dff and col.
                      red lining, latches on the front (-Y); vanilla textures (KIT_TEXTURES, found with gta-scout). Two
                      boxes of collision, the base and the open lid. The Locksmith Kit item.
 
+    weapon_rack 20349  a free-standing wooden gun rack, 1.2 x 0.38 x 1.0 m: two planks cut back above the shelf, a lip that keeps
+                     the butts in and a notched rail for five barrels, front -Y; two vanilla woods (RACK_TEXTURES, found with
+                     gta-scout), light baked by sa_prelight. The Weapon Rack item.
+
     chain    20258   about 0.6 m of steel chain lying in a loose S: oval links of 8 mm wire, 46 x 28 mm, flat and upright by
                      turns, chrome pipe wrapped round the wire. The Chain item.
     padlock  20259   a laminated steel padlock, 0.05 x 0.026 x 0.042 m body standing on its base: seven galvanised plates
@@ -3261,6 +3265,71 @@ def build_refined_metal(ctx):
     return _metal_box()
 
 
+# The Weapon Rack (WeaponRack): five long guns stand upright side by side, butts on the shelf, barrels in the notched rail.
+# items/shared/logic/weaponrack.lua places the guns by the same bays, shelf and rail. Front is -Y (the builder's side).
+RACK_TEXTURES = [("cj_furniture.txd", "CJ_WOOD6"), ("cj_furniture.txd", "CJ_WOOD_DARK")]
+RACK_BAYS = [-0.44, -0.22, 0.0, 0.22, 0.44]
+RACK_SHELF_Z = 0.085
+
+
+def build_weapon_rack(ctx):
+    bm, paint = ctx["bm"], ctx["paint"]
+    WOOD, DARK = 0, 1
+    white = (1.0, 1.0, 1.0, 1.0)  # sa_prelight.bake paints the real light (the row's `bake`)
+    count = [0]
+
+    def face(verts, along, material, across=None):
+        """One flat face, the grain (the texture's v) running along axis `along`, 0.6 m a tile."""
+        lo = [min(v[i] for v in verts) for i in range(3)]
+        hi = [max(v[i] for v in verts) for i in range(3)]
+        spans = sorted((i for i in range(3) if i != along), key=lambda i: hi[i] - lo[i])
+        across = spans[-1] if across is None else across
+        if hi[along] - lo[along] < 1e-6:  # a board's end: end grain, no length to follow
+            along, across = spans[-1], spans[0]
+        shift = count[0] * 0.37
+        uvs = [((v[across] - lo[across]) / 0.6 + shift, (v[along] - lo[along]) / 0.6 + shift * 0.7) for v in verts]
+        paint(bm.faces.new([bm.verts.new(v) for v in verts]), uvs, white, white, material)
+
+    def board(x0, x1, y0, y1, z0, z1, along, material=WOOD, skip=""):
+        count[0] += 1
+        p = {(i, j, k): ((x0, x1)[i], (y0, y1)[j], (z0, z1)[k]) for i in (0, 1) for j in (0, 1) for k in (0, 1)}
+        sides = {
+            "x": [(0, 0, 0), (0, 0, 1), (0, 1, 1), (0, 1, 0)], "X": [(1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)],
+            "y": [(0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)], "Y": [(0, 1, 0), (0, 1, 1), (1, 1, 1), (1, 1, 0)],
+            "z": [(0, 0, 0), (0, 1, 0), (1, 1, 0), (1, 0, 0)], "Z": [(0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)],
+        }
+        for key, corners in sides.items():
+            if key not in skip:
+                face([p[c] for c in corners], along, material)
+
+    # the two ends: a plank cut back above the shelf, as deep at the foot as a gun needs and slim at the rail
+    profile = [(-0.21, 0.0), (0.17, 0.0), (0.17, 1.0), (0.0, 1.0), (-0.03, 0.93), (-0.21, 0.2)]
+    for x0, x1 in ((-0.6, -0.56), (0.56, 0.6)):
+        count[0] += 1
+        face([(x0, y, z) for y, z in reversed(profile)], 2, WOOD)
+        face([(x1, y, z) for y, z in profile], 2, WOOD)
+        for i, (y, z) in enumerate(profile):
+            y2, z2 = profile[(i + 1) % len(profile)]
+            if z == z2 == 0.0:
+                continue  # stands on the floor
+            face([(x0, y2, z2), (x1, y2, z2), (x1, y, z), (x0, y, z)], 1 if abs(y2 - y) > abs(z2 - z) else 2, WOOD, 0)
+    board(-0.56, 0.56, -0.17, 0.14, 0.05, RACK_SHELF_Z, 0, DARK, "xXyY")  # the shelf
+    board(-0.56, 0.56, -0.2, -0.17, 0.03, 0.15, 0, WOOD, "xX")  # the lip that keeps the butts in
+    board(-0.56, 0.56, 0.14, 0.165, 0.03, 0.2, 0, WOOD, "xX")
+    board(-0.56, 0.56, 0.1, 0.13, 0.4, 0.5, 0, WOOD, "xX")  # the middle rail, notched for the stocks
+    board(-0.56, 0.56, 0.1, 0.14, 0.85, 0.96, 0, WOOD, "xX")  # the top rail and its fingers, a barrel between two
+    mid = [(a + b) / 2 for a, b in zip(RACK_BAYS, RACK_BAYS[1:])]
+    for x in mid:
+        board(x - 0.075, x + 0.075, 0.0, 0.1, 0.87, 0.92, 0, WOOD, "Y")
+        board(x - 0.05, x + 0.05, 0.0, 0.1, 0.42, 0.48, 0, WOOD, "Y")
+        board(x - 0.012, x + 0.012, -0.17, 0.14, RACK_SHELF_Z, 0.13, 1, WOOD, "yYz")
+    for x0, x1, hide in ((-0.56, -0.475, "xY"), (0.475, 0.56, "XY")):
+        board(x0, x1, 0.0, 0.1, 0.87, 0.92, 0, WOOD, hide)
+    for x0, x1, hide in ((-0.56, -0.5, "xY"), (0.5, 0.56, "XY")):
+        board(x0, x1, 0.0, 0.1, 0.42, 0.48, 0, WOOD, hide)
+    return [((0.0, -0.02, 0.5), (0.6, 0.19, 0.5))]
+
+
 PROPS_TABLE = [
     {"name": "ls_hatch", "id": 20201, "dist": 150, "source": "zombtest1.txd", "textures": ["pave_manhole1"], "build": build_ls_hatch},
     {"name": "welder", "id": 20202, "dist": 100, "source": "dynbarrels.txd", "textures": ["redmetal", "yellowmetal", "alumplat64"], "build": build_welder},
@@ -3311,6 +3380,7 @@ PROPS_TABLE = [
     {"name": "scrap_machine", "id": 20330, "dist": 100, "sources": SCRAP_TEXTURES, "build": build_scrap_machine},
     {"name": "scrap_metal", "id": 20331, "dist": 40, "source": "cs_scrapyard.txd", "textures": ["Was_scrpyd_bale_exh"], "build": build_scrap_metal},
     {"name": "refined_metal", "id": 20332, "dist": 40, "source": "hubprops2_sfse.txd", "textures": ["Alumox64b"], "build": build_refined_metal},
+    {"name": "weapon_rack", "id": 20349, "dist": 100, "sources": RACK_TEXTURES, "build": build_weapon_rack, "bake": True, "wound": True},
     {"name": "flood_light", "id": 20300, "dist": 120, "sources": FLOOD_TEXTURES, "build": build_flood_light},
     {"name": "shutter_chain", "id": 20306, "dist": 80, "sources": HOIST_TEXTURES, "build": build_shutter_chain},
     {"name": "mains_box", "id": 20307, "dist": 80, "sources": MAINS_TEXTURES, "build": build_mains_box},
@@ -3368,7 +3438,7 @@ def render_props() -> str:
     entries = PROPS_TABLE + PREBUILT + [dict(id=p["model"], name=p["asset"], dist=80, prop_txd="bobcat_parts") for p in PARTS] + COPIES + props_rows() + wheel_rows() + bag_rows() + carry_rows() + shaft_rows()
     entries.append(prison_roof_row())
     entries.append(dict(id=20346, name="zt_shaft", dist=299))  # tools/build_zombotech.py
-    # 20347, 20348: East Beach shutters' server collision ids (world/files/eb_*.col); the next prop is 20349
+    # 20347, 20348: East Beach shutters' server collision ids (world/files/eb_*.col); 20349 is weapon_rack, the next prop is 20350
     def extra(p):  # a vanilla model whose physical properties it takes, IDE flags it is drawn with
         return "".join(f", {k} = {p[k]}" for k in ("parent", "ideFlags") if p.get(k) is not None)
 
@@ -3377,6 +3447,7 @@ def render_props() -> str:
         return p.get("prop_txd") or p["name"]
 
     lines += [f'    [{p["id"]}] = {{ dff = "{p["name"]}", txd = "{txd_name(p)}", dist = {p["dist"]}{extra(p)} }},' for p in entries]
+    lines.append("    -- 20347, 20348 are taken: the East Beach shutters' server collision (world/files/eb_*.col, world/geom/overlay.toml)")
     return "\n".join(lines + ["}", ""])
 
 
@@ -3527,7 +3598,8 @@ def build_in_blender(out_dir: Path, names) -> None:
         grafted = set()  # vanilla faces keep their own winding
         ctx = {"bm": bm, "paint": paint, "box": box, "tube": tube, "graft": graft}
         boxes = prop["build"](ctx)
-        if name != "ls_hatch":
+        # `wound`: the builder winds every face outwards itself; recalc guesses wrong on faces that share no vertices
+        if name != "ls_hatch" and not prop.get("wound"):
             bmesh.ops.recalc_face_normals(bm, faces=[f for f in bm.faces if f not in grafted])
         bm.normal_update()
         bm.to_mesh(mesh)
@@ -3540,6 +3612,8 @@ def build_in_blender(out_dir: Path, names) -> None:
             bsdf = next(n for n in material.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
             node = material.node_tree.nodes.new("ShaderNodeTexImage")
             node.image = image
+            if prop.get("bake"):  # vanilla materials are white, the colour is the texture's
+                bsdf.inputs["Base Color"].default_value = (1.0, 1.0, 1.0, 1.0)
             material.node_tree.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
             mesh.materials.append(material)
 
@@ -3548,6 +3622,12 @@ def build_in_blender(out_dir: Path, names) -> None:
         obj.dff.day_cols = True
         obj.dff.night_cols = True
         model.objects.link(obj)
+        if prop.get("bake"):  # vanilla-like day and night light instead of the build function's colours
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            from tools.sa_prelight import bake
+
+            bpy.context.view_layer.update()
+            bake([obj], interior=True)
 
         for i, (centre, half) in enumerate(boxes):
             col = bpy.data.objects.new(f"{name}_col" if i == 0 else f"{name}_col{i}", None)
@@ -3568,6 +3648,7 @@ def main(argv=None) -> int:
     import argparse
     import subprocess
 
+    from tools.dff_facing import holes
     from tools.extract_ped_models import find_blender
     from tools.extract_samp_models import detect_gta, merge_txd, read_img_entry, read_img_index, trim_txd
     from tools.stock_wheels import GTA_DIRS
@@ -3608,7 +3689,9 @@ def main(argv=None) -> int:
     res = subprocess.run(cmd, capture_output=True, text=True)
     out = res.stdout + res.stderr
     print("\n".join(line for line in out.splitlines() if "make_props" in line or "Error" in line))
-    return 0 if res.returncode == 0 and all((FILES / f"{n}.dff").is_file() for n in names) else 1
+    if res.returncode or not all((FILES / f"{n}.dff").is_file() for n in names):
+        return 1
+    return 1 if holes([FILES / f"{n}.dff" for n in names], "make_props") else 0
 
 
 if __name__ == "__main__":

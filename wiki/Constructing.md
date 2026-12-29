@@ -25,6 +25,7 @@ Ingredients marked *kept* stay on the ground. The build fails if one of the used
 | Table | Screwdriver | Refined Metal, 4x Wood Log | 28.5 s | 25 s |
 | Barstool | Screwdriver | Clothes, Refined Metal, 2x Wood Log | 22.5 s | 22 s |
 | Small Table | Screwdriver | 4x Wood Log | 22.5 s | 22 s |
+| Weapon Rack | Screwdriver | 5x Wood Log, 1x Refined Metal | 28.5 s | 25 s |
 | Scrap Machine | Screwdriver | Gas Cylinder, Fluctuator Unit, Motor, Power Supply | 30 s | 25 s |
 | Refining Machine | Screwdriver | Gas Cylinder, Fluctuator Unit, Metal Panel, Motor, Power Supply | 30 s | 25 s |
 | Water Purifier | Screwdriver | Bucket, Gas Cylinder, Motor, Power Supply | 30 s | 25 s |

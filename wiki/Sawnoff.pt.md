@@ -35,4 +35,4 @@ Não dá sucata: uma Máquina de sucata destrói-o, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Armas de fogo](Firearms), [Coldre](Holster)
+[Armas de fogo](Firearms), [Mobiliário](Furniture), [Coldre](Holster)

@@ -49,6 +49,7 @@ return {
     [20330] = { dff = "scrap_machine", txd = "scrap_machine", dist = 100 },
     [20331] = { dff = "scrap_metal", txd = "scrap_metal", dist = 40 },
     [20332] = { dff = "refined_metal", txd = "refined_metal", dist = 40 },
+    [20349] = { dff = "weapon_rack", txd = "weapon_rack", dist = 100 },
     [20300] = { dff = "flood_light", txd = "flood_light", dist = 120 },
     [20306] = { dff = "shutter_chain", txd = "shutter_chain", dist = 80 },
     [20307] = { dff = "mains_box", txd = "mains_box", dist = 80 },

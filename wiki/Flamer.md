@@ -29,4 +29,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Melee Weapons](Melee-Weapons)
+[Furniture](Furniture), [Melee Weapons](Melee-Weapons)

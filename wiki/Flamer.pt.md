@@ -29,4 +29,4 @@ Não dá sucata: uma Máquina de sucata destrói-o, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Armas corpo a corpo](Melee-Weapons)
+[Mobiliário](Furniture), [Armas corpo a corpo](Melee-Weapons)

@@ -747,6 +747,7 @@ return {
     WaltonTailgateGood = "21151_walton_boot_ok.png",
     WaterMachine = "958_cj_chip_maker.png",
     WeaponCrate = "20418_wbox_weaponcrate.png",
+    WeaponRack = "20349_weapon_rack.png",
     WeddingCake = "19525_weddingcake1.png",
     Welder = "20202_welder.png",
     Wheel = "20222_wheel.png",

@@ -28,6 +28,7 @@ local fishing = loadFile("shared/logic/fishing.lua")
 local gardening = loadFile("shared/logic/gardening.lua")
 local machines = loadFile("shared/logic/machines.lua")
 local furniture = loadFile("shared/logic/furniture.lua")
+local weaponrack = loadFile("shared/logic/weaponrack.lua")
 -- the logic modules' label words take a key; on the server, without a reader, they read in English
 for _, m in ipairs({ ammo, clothes, cooking, liquids, small, gardening, machines }) do
     m.tr = function(key)
@@ -487,6 +488,7 @@ containers.setMachines(machines, liquids)
 -- desks, tables, the gun case and the cupboard (#148)
 local furnitureCtx = { db = db, state = state, type = itemType, toast = toast, world = world, hands = hands }
 furnitureCtx.furniture, furnitureCtx.decodeData, furnitureCtx.charId = furniture, hands.decodeData, charId
+furnitureCtx.weaponrack = weaponrack
 local furnitureSrv = loadFile("server/furniture.lua")(furnitureCtx)
 hands.setFurniture(furnitureSrv)
 -- the snack machines: glass to break, then a take-only container (shared/logic/vending.lua)
@@ -511,6 +513,7 @@ local staffItems = loadFile("server/staff.lua")({
     containers = containers,
     machines = machines,
     furniture = furniture,
+    weaponrack = weaponrack,
     vending = vendingSrv,
     type = itemType,
     charId = charId,

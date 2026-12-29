@@ -38,6 +38,7 @@
 - [Table](Table) (the tool, kept)
 - [Barstool](Barstool) (the tool, kept)
 - [Small Table](Small-Table) (the tool, kept)
+- [Weapon Rack](Weapon-Rack) (the tool, kept)
 - [Key](Key) (the tool, kept)
 - [Radio Set](Radio-Set) (the tool, kept)
 - [IED](IED) (the tool, kept)

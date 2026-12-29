@@ -34,4 +34,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Firearms](Firearms), [Holster](Holster), [Supply Drops](Supply-Drops), [Weapons Caches](Weapons-Caches)
+[Firearms](Firearms), [Furniture](Furniture), [Holster](Holster), [Supply Drops](Supply-Drops), [Weapons Caches](Weapons-Caches)

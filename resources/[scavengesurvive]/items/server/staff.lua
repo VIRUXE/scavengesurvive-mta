@@ -255,6 +255,12 @@ return function(ctx)
                         ctx.vending.refresh(ownerId)
                     elseif ownerId and ctx.furniture and ctx.furniture.isDisplay(r.owner_uname) then
                         refreshDisplay(ownerId, tonumber(r.id))
+                    elseif ownerId and ctx.weaponrack and ctx.weaponrack.is(r.owner_uname) then
+                        db.exec("CALL weapon_rack_sync(?)", { ownerId }, function(ok)
+                            if ok then
+                                world.resendEverywhere(ownerId)
+                            end
+                        end)
                     end
                 end
             end)

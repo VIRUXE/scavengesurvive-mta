@@ -13,6 +13,7 @@ M.TYPES = {
     Cupboard = { z = 0.35, rx = -90, ry = -90, display = true },
     Barstool = { z = 0.48 },
     SmallTable = { z = 0.45 },
+    WeaponRack = { z = 1.0 }, -- port item: guns stand in it (shared/logic/weaponrack.lua), nothing lies on it
 }
 M.DISPLAY_SIZE = 5
 M.ON_TOP_REACH = 0.6 -- metres from the furniture's centre an item still counts as lying on it

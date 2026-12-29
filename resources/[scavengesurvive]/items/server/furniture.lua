@@ -4,10 +4,12 @@ local spatial = loadstring(exports.lib:getModule("spatial"), "=lib/spatial.lua")
 -- (furniture_display_put); with empty hands it takes the shown item back (furniture_display_take) or whatever lies
 -- on top; with nothing shown or on top, the furniture itself goes to the hands (port deviation: upstream's
 -- OnPlayerPickUpItem breaks for furniture, which only a Crowbar took down).
--- ctx = { db, state, type, toast, world, hands, furniture, decodeData, charId } built by server/main.lua.
+-- A Weapon Rack (shared/logic/weaponrack.lua) works the same way with five bays: a long gun goes into the free one the
+-- player looks at, and empty hands take the gun they look at (weapon_rack_put, weapon_rack_take).
+-- ctx = { db, state, type, toast, world, hands, furniture, weaponrack, decodeData, charId } built by server/main.lua.
 return function(ctx)
     local db, state, world, hands, furniture = ctx.db, ctx.state, ctx.world, ctx.hands, ctx.furniture
-    local toast, decodeData = ctx.toast, ctx.decodeData
+    local toast, decodeData, weaponrack = ctx.toast, ctx.decodeData, ctx.weaponrack
     local lang = loadstring(exports.lib:getModule("lang"), "=lib/lang.lua")()
     local log = loadstring(exports.lib:getModule("log"), "=lib/log.lua")()
     local M = {}
@@ -69,22 +71,37 @@ return function(ctx)
         end)
     end
 
+    -- the rack's bays from the one the player looks at outwards, as the JSON array its procedures take
+    local function bays(player, row)
+        local x, y = getElementPosition(player)
+        local _, _, heading = getElementRotation(player)
+        return "[" .. table.concat(weaponrack.bayOrder(row, x, y, heading), ",") .. "]"
+    end
+
     local function putInCase(player, cid, held, row)
+        local rack = weaponrack.is(row.uname)
+        if rack and not weaponrack.takes(ctx.type(held.uname)) then
+            return toast(player, lang.textFor(player, weaponrack.TEXT.refused))
+        end
         if held.data then
             hands.queueData(held)
         end
         hands.flushData(held.id)
-        db.call("furniture_display_put", { cid, held.id, row.id, furniture.DISPLAY_SIZE }, function(res, c)
+        local proc = rack and "weapon_rack_put" or "furniture_display_put"
+        db.call(proc, { cid, held.id, row.id, rack and bays(player, row) or furniture.DISPLAY_SIZE }, function(res, c)
             logProc("item.putAway", c.player, res, {
                 item_id = c.itemId,
                 uname = c.uname,
                 container_id = c.caseId,
                 container_uname = c.caseUname,
-                via = "display",
+                via = rack and "rack" or "display",
                 character_id = cid,
             })
             if not isElement(c.player) then
                 return
+            end
+            if res and res.code == "RACK_FULL" then
+                return toast(c.player, lang.textFor(c.player, weaponrack.TEXT.full))
             end
             if res and res.code == "CONTAINER_FULL" then
                 local required = res.payload and tonumber(res.payload.required) or 1
@@ -101,12 +118,14 @@ return function(ctx)
     end
 
     local function takeFromCase(player, cid, row)
-        db.call("furniture_display_take", { cid, row.id }, function(res, c)
+        local rack = weaponrack.is(row.uname)
+        local proc = rack and "weapon_rack_take" or "furniture_display_take"
+        db.call(proc, rack and { cid, row.id, bays(player, row) } or { cid, row.id }, function(res, c)
             logProc("item.taken", c.player, res, {
                 item_id = res and res.ok and res.payload and tonumber(res.payload.item_id) or nil,
                 container_id = c.caseId,
                 container_uname = c.caseUname,
-                via = "display",
+                via = rack and "rack" or "display",
                 character_id = cid,
             })
             if res and res.code == "EMPTY" and isElement(c.player) and not state.held[c.player] then
@@ -167,7 +186,7 @@ return function(ctx)
         if not furniture.is(row.uname) then
             return false
         end
-        local display = furniture.isDisplay(row.uname)
+        local display = furniture.isDisplay(row.uname) or weaponrack.is(row.uname)
         if held then
             if display then
                 putInCase(player, cid, held, row)

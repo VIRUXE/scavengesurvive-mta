@@ -30,7 +30,7 @@
 
 **Used in**
 
-- taking down 11 kinds of built item (kept)
+- taking down 12 kinds of built item (kept)
 
 ## Scrap
 

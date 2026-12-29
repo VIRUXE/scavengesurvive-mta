@@ -26,6 +26,7 @@ Not found as loot.
 - [Desk](Desk) (1 used up)
 - [Table](Table) (1 used up)
 - [Barstool](Barstool) (1 used up)
+- [Weapon Rack](Weapon-Rack) (1 used up)
 - [Large Frame](Large-Frame) (4 used up)
 - [Antenna Mast](Antenna-Mast) (2 used up)
 - [Metal Panel](Metal-Panel-MetalFrame) (4 used up)

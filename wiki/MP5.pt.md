@@ -34,4 +34,4 @@ Não dá sucata: uma Máquina de sucata destrói-o, ver [Sucata](Scrap).
 
 ## Ver também
 
-[Armas de fogo](Firearms), [Coldre](Holster), [Lançamentos de provisões](Supply-Drops), [Esconderijos de armas](Weapons-Caches)
+[Armas de fogo](Firearms), [Mobiliário](Furniture), [Coldre](Holster), [Lançamentos de provisões](Supply-Drops), [Esconderijos de armas](Weapons-Caches)

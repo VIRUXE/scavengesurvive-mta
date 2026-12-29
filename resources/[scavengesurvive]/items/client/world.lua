@@ -15,6 +15,7 @@ return function(ctx)
     local gardening = ctx.gardening
     local machines = ctx.machines
     local furniture = ctx.furniture
+    local weaponrack = ctx.weaponrack
     local vending = ctx.vending
     local floodlight = ctx.floodlight
     local power = ctx.power
@@ -199,9 +200,11 @@ return function(ctx)
                 list[#list + 1] = e[key]
             end
         end
-        for _, obj in ipairs(e.snacks or {}) do
-            if isElement(obj) then
-                list[#list + 1] = obj
+        for _, set in ipairs({ e.snacks or {}, e.guns or {} }) do
+            for _, obj in ipairs(set) do
+                if isElement(obj) then
+                    list[#list + 1] = obj
+                end
             end
         end
         return list
@@ -325,6 +328,15 @@ return function(ctx)
         e.glass, e.snacks = nil, nil
     end
 
+    local function clearGuns(e)
+        for _, obj in ipairs(e.guns or {}) do
+            if isElement(obj) then
+                destroyElement(obj)
+            end
+        end
+        e.guns = nil
+    end
+
     -- every element an item draws with, destroyed (a row that left the world, or a replay's version of one)
     local function destroyEntry(e, id)
         clearVending(e)
@@ -354,6 +366,7 @@ return function(ctx)
         if isElement(e.shown) then
             destroyElement(e.shown)
         end
+        clearGuns(e)
         if isElement(e.covering) then
             destroyElement(e.covering)
         end
@@ -681,6 +694,9 @@ return function(ctx)
         for _, part in ipairs(e.parts or {}) do
             itemElements[part] = true
         end
+        for _, gun in ipairs(e.guns or {}) do
+            itemElements[gun] = true
+        end
     end
 
     -- Upstream retextures the tent parts with stock GTA textures (SetDynamicObjectMaterial); here a replace
@@ -992,6 +1008,27 @@ return function(ctx)
         end
     end
 
+    -- the guns standing in a Weapon Rack, placed from the rack's own matrix, so they follow it onto a slope
+    local function updateGuns(e, r)
+        clearGuns(e)
+        if not weaponrack.is(r.uname) or not isElement(e.obj) then
+            return
+        end
+        e.guns = {}
+        local rack = getElementMatrix(e.obj)
+        for slot, gun in pairs(weaponrack.guns(r.data)) do
+            local gt = itemType(gun.uname)
+            local pose = gt and weaponrack.gunMatrix(rack, slot, gt.model, gun.id)
+            local obj = pose and createObject(models.forType(gt), r.x, r.y, r.z)
+            if obj then
+                place(obj, r)
+                setElementMatrix(obj, pose)
+                models.applyTint(obj, gt)
+                e.guns[#e.guns + 1] = obj
+            end
+        end
+    end
+
     -- the panel over a built Large Frame (upstream largeframe.pwn: SA-MP 19908 at z + 2.6, rotated 0, 90, rz), while
     -- data.defence.covered; it is a roof, so it collides
     local function updateCovering(e, r)
@@ -1148,6 +1185,7 @@ return function(ctx)
             power.update(r.id, e, r)
         end
         updateShown(e, r)
+        updateGuns(e, r)
         updateCovering(e, r)
         updateVending(e, r)
         markItemElements(e)
@@ -1197,6 +1235,7 @@ return function(ctx)
                 floodlight.update(r.id, e, r)
                 power.update(r.id, e, r)
                 updateShown(e, r)
+                updateGuns(e, r)
                 updateCovering(e, r)
                 updateVending(e, r)
                 markItemElements(e)

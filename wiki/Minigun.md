@@ -32,4 +32,4 @@ Cannot be scrapped: a Scrap Machine destroys it, see [Scrap](Scrap).
 
 ## See also
 
-[Firearms](Firearms)
+[Firearms](Firearms), [Furniture](Furniture)

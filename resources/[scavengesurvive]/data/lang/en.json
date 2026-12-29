@@ -3418,6 +3418,10 @@
       "name": "Weapon Crate",
       "tip": "Store items inside this, they are saved over restarts"
     },
+    "WeaponRack": {
+      "name": "Weapon Rack",
+      "tip": "Furniture: press [F] with a long gun in hand to stand it in the rack, and with empty hands to take the one you look at"
+    },
     "WeddingCake": {
       "name": "Wedding Cake",
       "tip": "Eat this for food value"
@@ -3750,7 +3754,9 @@
       "onGenerator": "Flood Light on: running off the Generator"
     },
     "furniture": {
-      "extraSlots": "Extra %d slots required"
+      "extraSlots": "Extra %d slots required",
+      "rackFull": "The rack is full",
+      "rackRefused": "The rack only holds rifles, shotguns and the MP5"
     },
     "gear": {
       "batteryChanged": "Battery changed: the old one is in your hand",

@@ -34,6 +34,6 @@ A Wood Log is a size 1 item. What they are for:
 
 - A **Campfire**: 3 Wood Logs lit with a Lighter, see [Campfire & BBQ](Campfire-and-BBQ). A burnt-out campfire leaves Burnt Logs, not Wood Logs.
 - A **Workbench**: 4 Wood Logs and 2 Refined Metal built with a Hammer, see [Workbench](Workbench).
-- **Furniture**: a Desk (3 logs), a Table (4), a Barstool (2) or a Small Table (4) with a Screwdriver, see [Constructing](Constructing) and [Furniture](Furniture).
+- **Furniture**: a Desk (3 logs), a Table (4), a Barstool (2), a Small Table (4) or a Weapon Rack (5) with a Screwdriver, see [Constructing](Constructing) and [Furniture](Furniture).
 
 Wood Logs also turn up in the crates lying around the map ([Containers & Bags](Containers-and-Bags)), rarely at industrial loot points, and in Food and Medical [supply drops](Supply-Drops). The Chainsaw itself is a rare industrial find and comes in Industrial Supplies drops; see [Melee Weapons](Melee-Weapons) for its other use.

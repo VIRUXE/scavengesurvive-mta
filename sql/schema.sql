@@ -4321,6 +4321,96 @@ BEGIN
   END IF;
 END//
 
+CREATE OR REPLACE PROCEDURE `weapon_rack_put`(IN p_char_id INT, IN p_item_id INT, IN p_rack_id INT, IN p_bays JSON)
+BEGIN
+  
+  
+  DECLARE v_rack INT DEFAULT NULL;
+  DECLARE v_uname VARCHAR(32) DEFAULT NULL;
+  DECLARE v_cont INT DEFAULT NULL;
+  DECLARE v_slot INT DEFAULT NULL;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT id INTO v_rack FROM items WHERE id = p_rack_id AND x IS NOT NULL AND type_uname = 'WeaponRack' FOR UPDATE;
+  SELECT type_uname INTO v_uname FROM items
+    WHERE id = p_item_id AND holder_char_id = p_char_id AND holder_kind = 'held' FOR UPDATE;
+  IF v_rack IS NULL THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_FOUND' AS code, NULL AS payload;
+  ELSEIF v_uname IS NULL THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_HELD' AS code, NULL AS payload;
+  ELSE
+    SELECT id INTO v_cont FROM containers WHERE owner_item_id = p_rack_id FOR UPDATE;
+    IF v_cont IS NULL THEN
+      INSERT INTO containers (kind, size, owner_item_id) VALUES ('safebox', 5 * JSON_LENGTH(p_bays), p_rack_id);
+      SET v_cont = LAST_INSERT_ID();
+    END IF;
+    SET v_slot = (SELECT b.slot FROM JSON_TABLE(p_bays, '$[*]' COLUMNS (n FOR ORDINALITY, slot INT PATH '$')) b
+      WHERE NOT EXISTS (SELECT 1 FROM items i WHERE i.container_id = v_cont AND i.slot = b.slot) ORDER BY b.n LIMIT 1);
+    IF v_slot IS NULL THEN
+      ROLLBACK;
+      SELECT 0 AS ok, 'RACK_FULL' AS code, NULL AS payload;
+    ELSE
+      UPDATE items SET holder_char_id = NULL, holder_kind = NULL, container_id = v_cont, slot = v_slot WHERE id = p_item_id;
+      CALL weapon_rack_sync(p_rack_id);
+      COMMIT;
+      SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('slot', CAST(v_slot AS SIGNED)) AS payload;
+    END IF;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `weapon_rack_sync`(IN p_rack_id INT)
+BEGIN
+  
+  
+  DECLARE v_guns LONGTEXT DEFAULT NULL;
+  SELECT JSON_MERGE_PATCH(JSON_OBJECTAGG(CONCAT('s', i.slot), i.type_uname), JSON_OBJECTAGG(CONCAT('i', i.slot), i.id)) INTO v_guns
+    FROM items i JOIN containers k ON k.id = i.container_id WHERE k.owner_item_id = p_rack_id;
+  IF v_guns IS NULL THEN
+    UPDATE items SET data = JSON_REMOVE(data, '$.rack') WHERE id = p_rack_id AND data IS NOT NULL;
+  ELSE
+    UPDATE items SET data = JSON_SET(IFNULL(data, '{}'), '$.rack', JSON_COMPACT(v_guns)) WHERE id = p_rack_id;
+  END IF;
+END//
+
+CREATE OR REPLACE PROCEDURE `weapon_rack_take`(IN p_char_id INT, IN p_rack_id INT, IN p_bays JSON)
+BEGIN
+  
+  DECLARE v_rack INT DEFAULT NULL;
+  DECLARE v_cont INT DEFAULT NULL;
+  DECLARE v_item INT DEFAULT NULL;
+  DECLARE v_held INT DEFAULT 0;
+  DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+  START TRANSACTION;
+  SELECT id INTO v_rack FROM items WHERE id = p_rack_id AND x IS NOT NULL AND type_uname = 'WeaponRack' FOR UPDATE;
+  SELECT COUNT(*) INTO v_held FROM items WHERE holder_char_id = p_char_id AND holder_kind = 'held' FOR UPDATE;
+  SELECT id INTO v_cont FROM containers WHERE owner_item_id = p_rack_id FOR UPDATE;
+  IF v_cont IS NOT NULL THEN
+    
+    SELECT i.id INTO v_item FROM items i
+      LEFT JOIN JSON_TABLE(p_bays, '$[*]' COLUMNS (n FOR ORDINALITY, slot INT PATH '$')) b ON b.slot = i.slot
+      WHERE i.container_id = v_cont ORDER BY IFNULL(b.n, 99), i.slot LIMIT 1;
+  END IF;
+  IF v_rack IS NULL THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'NOT_FOUND' AS code, NULL AS payload;
+  ELSEIF v_item IS NULL THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'EMPTY' AS code, NULL AS payload;
+  ELSEIF v_held > 0 THEN
+    ROLLBACK;
+    SELECT 0 AS ok, 'HANDS_FULL' AS code, NULL AS payload;
+  ELSE
+    UPDATE items SET container_id = NULL, slot = NULL, holder_char_id = p_char_id, holder_kind = 'held' WHERE id = v_item;
+    CALL weapon_rack_sync(p_rack_id);
+    COMMIT;
+    SELECT 1 AS ok, 'OK' AS code, JSON_OBJECT('item_id', CAST(v_item AS SIGNED)) AS payload;
+  END IF;
+END//
+
 CREATE OR REPLACE PROCEDURE `weapon_unload`(
   IN p_char_id INT, IN p_weapon_id INT, IN p_weapon_data JSON,
   IN p_ammo_uname VARCHAR(32), IN p_ammo_data JSON,

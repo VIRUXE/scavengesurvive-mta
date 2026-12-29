@@ -419,6 +419,7 @@ Vários itens diferentes podem partilhar o mesmo nome (há, por exemplo, três t
 | ![](images/items/2663_cj_bs_bag.png) | [Sementes](Seeds) | 2 |
 | ![](images/items/327_gun_boxwee.png) | [Sensor de movimento](Motion-Sensor) | 1 |
 | ![](images/items/20331_scrap_metal.png) | [Sucata](Scrap-Metal) | 1 |
+| ![](images/items/20349_weapon_rack.png) | [Suporte de armas](Weapon-Rack) | 12 |
 | ![](images/items/20272_tnt.png) | [TNT](TNT) | 2 |
 | ![](images/items/20285_tnt_trip.png) | [TNT com fio de tropeçar](Trip-Mine-TNT) | 2 |
 | ![](images/items/20284_tnt_timer.png) | [TNT com temporizador](Timed-TNT) | 2 |

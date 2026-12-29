@@ -90,6 +90,7 @@ local GROUND = {
     { "Table", "Screwdriver", 28500, { RefinedMetal = 1, WoodLog = 4 }, remove = 25000 },
     { "Barstool", "Screwdriver", 22500, { RefinedMetal = 1, WoodLog = 2, Clothes = 1 }, remove = 22000 },
     { "SmallTable", "Screwdriver", 22500, { WoodLog = 4 }, remove = 22000 },
+    { "WeaponRack", "Screwdriver", 28500, { RefinedMetal = 1, WoodLog = 5 }, remove = 25000 }, -- port recipe
     -- a key copy: the cut key stays and the new key takes its data (upstream locksmith.pwn OnPlayerConstructed)
     { "Key", "Screwdriver", 18500, { Key = 1, Motor = 1 }, { Key = 1 }, tweak = false, copyData = "Key" },
     { "LargeFrame", "Sledgehammer", 30000, { RefinedMetal = 4 }, remove = 22000, defence = "horizontal" },

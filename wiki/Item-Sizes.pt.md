@@ -36,7 +36,7 @@ Cinco itens de cada tamanho; o [Catálogo de itens](Item-Catalogue) lista todos 
 | 9 | 4 | [Peixe](Fish), [Porta de caixote](Crate-Door), [Porta metálica](Metal-Door), [Tábua](Plank) |
 | 10 | 10 | [Chapa ondulada](Corrugated-Metal), [Chapa ondulada enferrujada](Rusty-Corrugated-Metal), [Conjunto de rádio](Radio-Set), [Mastro de antena](Antenna-Mast), [Mesa pequena](Small-Table) |
 | 11 | 2 | [Painel metálico pequeno](Small-Metal-Panel), [Rampa de madeira](Wood-Ramp) |
-| 12 | 7 | [Armário](Cupboard), [Bancada de trabalho](Workbench), [Cacifo](Locker), [Estojo de arma](Gun-Case), [Máquina de refinação](Refining-Machine) |
+| 12 | 8 | [Armário](Cupboard), [Bancada de trabalho](Workbench), [Cacifo](Locker), [Estojo de arma](Gun-Case), [Máquina de refinação](Refining-Machine) |
 | 14 | 4 | [Estrutura metálica](Metal-Frame), [Garage Door](Garage-Door), [Mesa](Table), [Secretária](Desk) |
 | 20 | 2 | [Large Frame](Large-Frame), [Máquina de snacks](Snack-Machine) |
 <!-- /table:sizes -->

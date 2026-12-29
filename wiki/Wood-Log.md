@@ -31,6 +31,7 @@
 - [Table](Table) (4 used up)
 - [Barstool](Barstool) (2 used up)
 - [Small Table](Small-Table) (4 used up)
+- [Weapon Rack](Weapon-Rack) (5 used up)
 
 ## Scrap
 

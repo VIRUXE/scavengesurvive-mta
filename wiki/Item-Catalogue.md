@@ -436,6 +436,7 @@ Several different items can share a name (there are, for example, three kinds of
 | ![](images/items/18961_captrucker1.png) | [Trucker Cap](Trucker-Cap) | 1 |
 | ![](images/items/2976_green_gloop.png) | [Unknown](Unknown) | 3 |
 | ![](images/items/958_cj_chip_maker.png) | [Water Purifier](Water-Purifier) | 12 |
+| ![](images/items/20349_weapon_rack.png) | [Weapon Rack](Weapon-Rack) | 12 |
 | ![](images/items/19525_weddingcake1.png) | [Wedding Cake](Wedding-Cake) | 1 |
 | ![](images/items/20202_welder.png) | [Welder](Welder) | 6 |
 | ![](images/items/20222_wheel.png) | [Wheel](Wheel) | 5 |
