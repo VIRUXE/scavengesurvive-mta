@@ -9,6 +9,7 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.bobcat_parts import PARTS
+from tools.dff_facing import close_backs
 from tools.extract_samp_models import merge_txd
 out = ROOT / 'resources/[scavengesurvive]/prop_models/files'
 source = json.loads(Path(sys.argv[sys.argv.index('--')+1]).read_text())['assets'][0]
@@ -43,6 +44,9 @@ for p in PARTS:
         mesh.normal_update()
         mesh.to_mesh(obj.data)
         mesh.free()
+    else:
+        # Bumpers and door windows are single skins too: whatever shows its back once off the car gets a second face.
+        close_backs(obj.data)
     obj.dff.type='OBJ'
     # Vehicle meshes rely on the car renderer's lighting. Ordinary objects need their own day/night prelighting.
     for name, color in [('Day', (0.9, 0.9, 0.9, 1.0)), ('Night', (0.27, 0.27, 0.288, 1.0))]:

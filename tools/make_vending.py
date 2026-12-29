@@ -343,10 +343,8 @@ def build_in_blender(gta: Path, out: Path, preview: Path | None) -> None:
                     j = (k + 1) % sides
                     self.quad(rings[i][k], rings[i][j], rings[i + 1][j], rings[i + 1][k], mat, (0, 0, 1, 1), shade)
 
-        def finish(self, name, natives, cols, recalc=True):
-            bm = self.bm
-            if recalc:
-                bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        def finish(self, name, natives, cols):
+            bm = self.bm  # every face is wound outwards as built; recalc_face_normals guesses wrong on loose faces
             mesh = bpy.data.meshes.new(name)
             bm.to_mesh(mesh)
             bm.free()
@@ -413,12 +411,14 @@ def build_in_blender(gta: Path, out: Path, preview: Path | None) -> None:
             for j in range(ny):
                 a, b = grid[1, i, j], grid[1, i, j + 1]
                 c, d = grid[-1, i, j + 1], grid[-1, i, j]
-                m.face([a, b, c, d], [(i / nx, j / ny), (i / nx, (j + 1) / ny)] * 2, 0, 0.7)
+                co, uv = [a, b, c, d], [(i / nx, j / ny), (i / nx, (j + 1) / ny)] * 2
+                m.face(co if i == 0 else co[::-1], uv if i == 0 else uv[::-1], 0, 0.7)
         for j in (0, ny):
             for i in range(nx):
                 a, b = grid[1, i, j], grid[1, i + 1, j]
                 c, d = grid[-1, i + 1, j], grid[-1, i, j]
-                m.face([a, b, c, d], [(i / nx, j / ny), ((i + 1) / nx, j / ny)] * 2, 0, 0.7)
+                co, uv = [a, b, c, d], [(i / nx, j / ny), ((i + 1) / nx, j / ny)] * 2
+                m.face(co if j else co[::-1], uv if j else uv[::-1], 0, 0.7)
 
     def build_bar(m, dims):
         """A wrapped bar: a rounded body along X with the label wrapped round it, flattened crimped fins at both ends."""
@@ -435,7 +435,7 @@ def build_in_blender(gta: Path, out: Path, preview: Path | None) -> None:
             v0, v1 = k / segs, (k + 1) / segs
             # the top half shows the label, the underside its back: v runs across, u along the bar
             vv0, vv1 = (0.5 + 0.5 * math.cos(2 * math.pi * k / segs) * 0.98), (0.5 + 0.5 * math.cos(2 * math.pi * (k + 1) / segs) * 0.98)
-            m.face([(x0, y0, z0), (x1, y0, z0), (x1, y1, z1), (x0, y1, z1)], [(0.06, vv0), (0.94, vv0), (0.94, vv1), (0.06, vv1)], 0, 0.9)
+            m.face([(x0, y1, z1), (x1, y1, z1), (x1, y0, z0), (x0, y0, z0)], [(0.06, vv1), (0.94, vv1), (0.94, vv0), (0.06, vv0)], 0, 0.9)
         for sgn, xe, xi in ((-1, -bw / 2, x0), (1, bw / 2, x1)):
             # the fin: from the body's outline down to a flat crimped edge
             for k in range(segs):
@@ -443,9 +443,8 @@ def build_in_blender(gta: Path, out: Path, preview: Path | None) -> None:
                 f0, f1 = (y0 * 1.05, bt / 2), (y1 * 1.05, bt / 2)
                 u = 0.0 if sgn < 0 else 1.0
                 co = [(xi, y0, z0), (xi, y1, z1), (xe, f1[0], f1[1]), (xe, f0[0], f0[1])]
-                if sgn > 0:
-                    co = co[::-1]
-                m.face(co, [(0.06 if sgn < 0 else 0.94, 0.5)] * 2 + [(u, 0.5)] * 2, 0, 0.75)
+                uv = [(0.06 if sgn < 0 else 0.94, 0.5)] * 2 + [(u, 0.5)] * 2
+                m.face(co[::-1] if sgn < 0 else co, uv[::-1] if sgn < 0 else uv, 0, 0.75)
 
     def build_box(m, dims, front=(0, 0, 1, 1), back=None, side=None):
         bw, bl, bt = dims
@@ -473,7 +472,7 @@ def build_in_blender(gta: Path, out: Path, preview: Path | None) -> None:
             nat = vanilla(COOKIES)
             natives = [nat[:12] + nat[12:12 + 12 + 8] + tex.encode().ljust(32, b"\0") + nat[12 + 12 + 8 + 32:]]
         bw, bl, bt = s["dims"]
-        m.finish(name, natives, [((0, 0, bt / 2), (bw / 2, bl / 2, max(bt / 2, 0.01)))], recalc=s["shape"] not in ("bag", "bar"))
+        m.finish(name, natives, [((0, 0, bt / 2), (bw / 2, bl / 2, max(bt / 2, 0.01)))])
 
     # ---- the machine
     reset()
@@ -512,8 +511,7 @@ def build_in_blender(gta: Path, out: Path, preview: Path | None) -> None:
                 path.append((cx + r * math.cos(a), -0.33 + 0.64 * k / (turns * steps), zt + r + 0.004 + r * math.sin(a)))
             m.sweep(path, 0.0035, 4, CH, 0.75)
     natives = [vanilla(SHEET), vanilla(PANEL), vanilla(DARK), vanilla(EDGE), vanilla(CHROME)]
-    # the boxes and coils are wound outward as built; recalculating flips some of the cabinet's walls inside out
-    m.finish("snack_machine", natives, [((0, 0, H / 2), (hx, hy, H / 2))], recalc=False)
+    m.finish("snack_machine", natives, [((0, 0, H / 2), (hx, hy, H / 2))])
 
     # ---- the glass, intact
     def glass_mesh(name, broken):
@@ -568,7 +566,7 @@ def build_in_blender(gta: Path, out: Path, preview: Path | None) -> None:
             px[..., 3] = np.clip(px[..., 3] * 2.0, 0, 0.85)
         w, h = px.shape[1], px.shape[0]
         m.finish(name, [native_rgba("snack_glass", w, h, to_bgra(px), True)],
-                 [((0, GLASS_Y, (WINDOW[2] + WINDOW[3]) / 2), ((WINDOW[1] - WINDOW[0]) / 2, 0.005, (WINDOW[3] - WINDOW[2]) / 2))], recalc=False)
+                 [((0, GLASS_Y, (WINDOW[2] + WINDOW[3]) / 2), ((WINDOW[1] - WINDOW[0]) / 2, 0.005, (WINDOW[3] - WINDOW[2]) / 2))])
 
     glass_mesh("snack_glass", False)
     glass_mesh("snack_glass_broken", True)
@@ -678,6 +676,7 @@ def main(argv=None) -> int:
     import argparse
     import subprocess
 
+    from tools.dff_facing import holes
     from tools.extract_ped_models import find_blender
     from tools.extract_samp_models import detect_gta
     from tools.make_props import PROP_MODELS, PROPS, render_props, write_meta
@@ -706,7 +705,9 @@ def main(argv=None) -> int:
     out = res.stdout + res.stderr
     print("\n".join(line for line in out.splitlines() if "make_vending" in line or "Error" in line or "Traceback" in line))
     names = [r["name"] for r in props_rows()]
-    return 0 if res.returncode == 0 and all((FILES / f"{n}.dff").is_file() for n in names) else 1
+    if res.returncode or not all((FILES / f"{n}.dff").is_file() for n in names):
+        return 1
+    return 1 if holes([FILES / f"{n}.dff" for n in names], "make_vending") else 0
 
 
 if __name__ == "__main__":
