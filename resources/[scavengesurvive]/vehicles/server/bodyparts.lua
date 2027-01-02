@@ -57,6 +57,7 @@ return function(ctx)
         d.hood, d.tailgate = getVehicleDoorState(vehicle, 0), getVehicleDoorState(vehicle, 1)
         local inf = ctx.info[vehicle]
         d.loose = looseNames(loose or (inf and inf.loose))
+        d.hubs = ctx.hubPose(vehicle) -- where it settled on four bare hubs (updateWheelFreeze), nil otherwise
         return d
     end
 

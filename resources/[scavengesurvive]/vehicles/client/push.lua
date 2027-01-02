@@ -104,6 +104,7 @@ end
 local function holdable(v)
     if
         not isEmpty(v)
+        or allFlat(v) -- held against a ped it could not drop onto its hubs; the server freezes it once it has
         or getElementData(v, "vehicles.pushedBy")
         or isElementAttached(v)
         or getVehicleTowingVehicle(v)

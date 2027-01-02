@@ -638,5 +638,9 @@ return function(ctx)
                 how = how,
             })
         )
+        -- on four bare hubs it is still frozen on that client at the height it was held at
+        if how == "floor" and getElementSyncer(v) == p then
+            ctx.dropAgain(v)
+        end
     end, { rate = 60 })
 end

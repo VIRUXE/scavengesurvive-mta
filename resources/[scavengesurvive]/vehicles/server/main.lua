@@ -445,58 +445,155 @@ end
 -- A vehicle on four bare hubs is frozen once it has dropped onto them. Only a syncing client's physics drops it: frozen
 -- with no syncer (just created, or nobody near when the last wheel came off), it stayed at the height its wheels had
 -- held it at and floated there for good, the frozen pose being what every restart restored (2026-12-05, Rancher Lure
--- #3434). So the freeze waits for a syncer and gives it two seconds to settle the vehicle first.
+-- #3434). So the freeze waits for a syncer, and comes as soon as the fall is over: unfrozen on a slope it slides, and
+-- letting it go at every start of the resource walked it downhill. The pose it settled in is saved with its damage
+-- (`hubs`); a row still at that pose is frozen at once, and one moved off it since drops again.
 local updateWheelFreeze = (function()
-    local wheelFreezeTimers = {}
-    local wheelFreezeWaiting = {} -- vehicle -> true: on four hubs, unfrozen until a client syncs it
+    local POLL_MS = 100
+    local MOVED = 0.05 -- metres from where it was let go: the syncer's physics has it
+    local LANDED = 0.01 -- vertical speed (metres per 1/50 s) under which the fall is over
+    local FALLING = 0.06 -- faster down than this it is still in the air, whatever the time
+    local DROP_MS = 2000 -- from its first move to the freeze at the latest (a slide down a steep slope)
+    local NUDGE_MS, NUDGE = 500, -0.005 -- a car just created can rest in the air until something wakes its physics
+    local STILL_MS = 20000 -- never moved for all the nudges, with its syncer this close: it was on its hubs already
+    local STILL_R = 50
+    local OFF_POSE = 0.15 -- metres off its settled pose that something moved it
+
+    local drops = {} -- vehicle -> { timer, x, y, z, at, movedAt }: unfrozen until it has dropped; no timer: no syncer
+    local settled = {} -- vehicle -> { x, y, z } it was frozen at
+
     local function allHubs(v)
         local frontLeft, rearLeft, frontRight, rearRight = getVehicleWheelStates(v)
         return frontLeft == 2 and rearLeft == 2 and frontRight == 2 and rearRight == 2
     end
 
-    local function update(v)
-        if isTimer(wheelFreezeTimers[v]) then
-            killTimer(wheelFreezeTimers[v])
+    local function offPose(v, pose)
+        local x, y, z = getElementPosition(v)
+        return getDistanceBetweenPoints3D(x, y, z, pose[1], pose[2], pose[3]) > OFF_POSE
+    end
+
+    local function stopTimer(d)
+        if d and isTimer(d.timer) then
+            killTimer(d.timer)
         end
-        wheelFreezeTimers[v] = nil
-        wheelFreezeWaiting[v] = nil
+    end
+
+    -- The position is set again so the syncer, which slid on until the freeze reached it, goes back to this one.
+    local function settle(v)
+        local x, y, z = getElementPosition(v)
+        local rx, ry, rz = getElementRotation(v)
+        stopTimer(drops[v])
+        drops[v] = nil
+        setElementVelocity(v, 0, 0, 0)
+        setElementAngularVelocity(v, 0, 0, 0)
+        setElementFrozen(v, true)
+        setElementPosition(v, x, y, z)
+        setElementRotation(v, rx, ry, rz)
+        settled[v] = { x, y, z }
+    end
+
+    local function poll(v, d)
+        if not isElement(v) or drops[v] ~= d or not allHubs(v) then
+            return stopTimer(d)
+        end
+        local syncer = getElementSyncer(v)
+        if not syncer then
+            d.x = nil
+            return stopTimer(d) -- onElementStartSync takes it up again
+        end
+        if isElementFrozen(v) then -- held by something else (a replay, staff): it drops once let go
+            d.x = nil
+            return
+        end
+        local now = getTickCount()
+        local x, y, z = getElementPosition(v)
+        if not d.x then
+            d.x, d.y, d.z, d.at, d.movedAt, d.nudged = x, y, z, now, nil, 0
+        end
+        if not d.movedAt and getDistanceBetweenPoints3D(x, y, z, d.x, d.y, d.z) < MOVED then
+            local px, py, pz = getElementPosition(syncer)
+            if now - d.at >= STILL_MS and getDistanceBetweenPoints3D(x, y, z, px, py, pz) <= STILL_R then
+                settle(v)
+            elseif now - d.nudged >= NUDGE_MS then
+                d.nudged = now
+                setElementVelocity(v, 0, 0, NUDGE)
+            end
+            return
+        end
+        d.movedAt = d.movedAt or now
+        local _, _, vz = getElementVelocity(v)
+        if math.abs(vz) < LANDED or (now - d.movedAt >= DROP_MS and vz > -FALLING) then
+            settle(v)
+        end
+    end
+
+    local function watch(v)
+        local d = drops[v]
+        stopTimer(d)
+        d.x = nil
+        d.timer = setTimer(function() -- a closure: setTimer copies a table passed as an argument
+            poll(v, d)
+        end, POLL_MS, 0)
+    end
+
+    -- pose: where the saved row had settled, nil when it has not
+    local function update(v, pose)
+        stopTimer(drops[v])
+        drops[v], settled[v] = nil, nil
         -- Restoring saved wheel states can run while the restart handoff puts an aircraft back in flight.
         local vehicleType = getVehicleType(v)
         if vehicleType == "Plane" or vehicleType == "Helicopter" then
             return
         end
+        if allHubs(v) and type(pose) == "table" and #pose == 3 and not offPose(v, pose) then
+            setElementFrozen(v, true)
+            settled[v] = pose
+            return
+        end
+        setElementFrozen(v, false)
         if allHubs(v) then
-            if not getElementSyncer(v) then
-                setElementFrozen(v, false)
-                wheelFreezeWaiting[v] = true
-                return
+            drops[v] = {}
+            if getElementSyncer(v) then
+                watch(v)
             end
-            wheelFreezeTimers[v] = setTimer(function()
-                wheelFreezeTimers[v] = nil
-                if not isElement(v) or not allHubs(v) then
-                    return
-                end
-                if getElementSyncer(v) then
-                    setElementFrozen(v, true)
-                else
-                    wheelFreezeWaiting[v] = true
-                end
-            end, 2000, 1)
-        else
-            setElementFrozen(v, false)
         end
     end
 
+    lockwork.hubs = {
+        pose = function(v)
+            return settled[v]
+        end,
+        -- a client held it still while it should have dropped (client/floorhold.lua)
+        dropAgain = function(v)
+            if drops[v] or settled[v] then
+                update(v)
+            end
+        end,
+    }
+
+    -- A settled one moved while frozen (staff, a rescue, a tow) would hang where it was put: it drops again there.
+    setTimer(function()
+        for v, pose in pairs(settled) do
+            if
+                isElementFrozen(v)
+                and not (info[v] and info[v].replayHold)
+                and not getVehicleTowingVehicle(v)
+                and offPose(v, pose)
+            then
+                update(v)
+            end
+        end
+    end, 1000, 0)
+
     addEventHandler("onElementStartSync", resourceRoot, function()
-        if wheelFreezeWaiting[source] then
-            update(source)
+        if drops[source] then
+            watch(source)
         end
     end)
 
     addEventHandler("onElementDestroy", resourceRoot, function()
-        if getElementType(source) == "vehicle" then
-            wheelFreezeWaiting[source] = nil
-        end
+        stopTimer(drops[source])
+        drops[source], settled[source] = nil, nil
     end)
 
     return update
@@ -565,7 +662,7 @@ local function applyDamage(v, d)
     local t = d.tires
     if t and #t == 4 then
         setVehicleWheelStates(v, t[1], t[2], t[3], t[4])
-        updateWheelFreeze(v)
+        updateWheelFreeze(v, d.hubs)
     end
 end
 
@@ -4787,7 +4884,7 @@ do
     local src = fileRead(f, fileGetSize(f))
     fileClose(f)
     local ctx = { bp = bp, db = db, util = util, info = info, activeActions = activeActions }
-    ctx.log, ctx.vehicleLine = log, vehicleLine
+    ctx.log, ctx.vehicleLine, ctx.hubPose = log, vehicleLine, lockwork.hubs.pose
     ctx.cancel, ctx.toLocal, ctx.toWorld, ctx.toast = cancelHoldAction, toLocal, toWorld, toast
     bodySrv = assert(loadstring(src, "=vehicles/bodyparts.lua"))()(ctx)
 end
@@ -4887,6 +4984,7 @@ do
         vehicleLine = vehicleLine,
         setSunk = setSunk,
         wreckHealth = vlogic.HEALTH_MIN,
+        dropAgain = lockwork.hubs.dropAgain,
         isTowed = function(v)
             return towSrv.towed(v)
         end,
